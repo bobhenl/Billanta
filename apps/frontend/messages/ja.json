@@ -649,7 +649,6 @@
       "dialogTitle": "取引先に情報を入力してもらう",
       "dialogHint": "取引先にリンクが届き、明細と金額を確認したうえで、氏名、住所、会社IDまたは VAT番号を入力します。入力内容は取引先一覧に追加され、保存済みの情報が上書きされることはありません。",
       "emailLabel": "取引先のメールアドレス",
-      "emailPlaceholder": "name@company.com",
       "emailHint": "リンクをコピーしてご自身で送る場合は空欄のままにしてください。",
       "autoIssue": "入力完了後に請求書を自動で発行・送信する",
       "autoIssueHint": "入力内容が保存済みの取引先情報と食い違わない場合のみ実行されます。食い違う場合、下書きはあなたの確認を待ちます。",
@@ -727,7 +726,6 @@
       "description": "内容",
       "quantity": "数量",
       "unitPrice": "単価",
-      "vatRate": "VAT",
       "lineTotal": "合計",
       "discount": "値引き"
     },
@@ -824,7 +822,6 @@
     "issuedOn": "発行日 {date}",
     "pay": {
       "account": "口座番号",
-      "iban": "IBAN",
       "amount": "金額",
       "copy": "コピー",
       "copied": "コピーしました",
@@ -832,7 +829,6 @@
     },
     "print": "印刷／PDF",
     "downloadPdf": "PDF をダウンロード",
-    "downloadPdfShort": "PDF",
     "confidentialItem": "非公開の明細",
     "sealed": {
       "noKey": "一部のテキストは暗号化されています。全文は元のメールに記載されたリンクから確認できます。",
@@ -873,7 +869,6 @@
       "expenseDateLabel": "発行日／課税取引日",
       "categoryLabel": "カテゴリ",
       "receiptFileUrlLabel": "領収書のリンク",
-      "receiptFileUrlPlaceholder": "https://…",
       "cancel": "キャンセル",
       "submit": "経費を保存",
       "editTitle": "経費を編集",
@@ -976,7 +971,6 @@
       "unknownSupplier": "不明な仕入先",
       "total": "税込合計",
       "base": "課税標準",
-      "vat": "VAT {rate} %",
       "amounts": "金額",
       "supplier": "仕入先",
       "details": "詳細",
@@ -1222,8 +1216,6 @@
       },
       "paypal": {
         "connect": "PayPal を連携",
-        "clientId": "Client ID",
-        "secret": "Secret",
         "credentialsHint": "developer.paypal.com → Apps & Credentials で REST アプリを作成し、Transaction search を有効にして、Client ID と Secret をコピーしてください。受け取った入金のみを読み取り、キーは暗号化して保存します。",
         "sandbox": "テストアカウント（サンドボックス）",
         "sandboxHint": "PayPal サンドボックスのキーの場合のみチェックしてください。その入金は実際のものではありません。",
@@ -1246,15 +1238,12 @@
           "text": "ČSOB、KB、Tatra banka、Revolut、その他の EEA の銀行。"
         },
         "fio": {
-          "title": "Fio banka",
           "text": "照会専用の API トークン、1 時間ごとに同期。"
         },
         "paypal": {
-          "title": "PayPal",
           "text": "Client ID と Secret。手数料は請求書に計上されます。"
         },
         "stripe": {
-          "title": "Stripe",
           "text": "照会専用の制限付きキー。手数料は請求書に計上されます。"
         }
       },
@@ -1554,8 +1543,6 @@
     "channels": {
       "title": "連携チャネル",
       "description": "Telegram の音声メッセージから請求書を作成できます。",
-      "telegram": "Telegram",
-      "whatsapp": "WhatsApp",
       "statusLinked": "連携済み",
       "statusNotLinked": "未連携",
       "linkedAs": "{handle} として連携済み",
@@ -1699,8 +1686,6 @@
         "schedule": "スケジュール",
         "lastRun": "最終実行"
       },
-      "typeGoogleDrive": "Google Drive",
-      "typeWebhook": "Webhook",
       "typeLocal": "ローカルにダウンロード",
       "scheduleDaily": "毎日",
       "scheduleWeekly": "毎週",
@@ -1732,8 +1717,6 @@
         "button": "Webhook を追加",
         "title": "Webhook の送信先を追加",
         "description": "署名付き JSON としてデータを指定の URL に送信します。",
-        "urlLabel": "Webhook URL",
-        "urlPlaceholder": "https://example.com/faktur-webhook",
         "urlHint": "データは署名付き JSON（X-Faktur-Signature ヘッダー）としてこのアドレスに POST されます。",
         "scheduleLabel": "スケジュール",
         "cancel": "キャンセル",
@@ -1816,7 +1799,6 @@
         "needsKey": "先に上でキーを保存してください。"
       },
       "platform": {
-        "title": "Billanta AI",
         "limit": "1 日あたり最大 {limit} 回の自動入力",
         "unavailable": "このサーバーでは設定されていません。"
       },
@@ -1955,7 +1937,6 @@
           "description": "書類、添付ファイル、取引先、金額をブラウザ内で暗号化"
         },
         "eet": {
-          "title": "EET",
           "description": "現金売上の登録（EET 2.0）"
         },
         "payoutImports": {
@@ -2364,7 +2345,6 @@
       "actionHints": {
         "apiKeys": "キーはこれらの権限設定に関係なく、会社全体へのフルアクセス権を持ちます。"
       },
-      "actionsCount": "{granted}/{total}",
       "summaryWithout": "除外：{list}",
       "locked": {
         "backup": "バックアップ",
@@ -2699,7 +2679,6 @@
         "print": "概要を印刷",
         "epoLink": "財務行政局 EPO",
         "epoHow": "「Načíst soubor」でファイルを読み込み、確認して送信します。",
-        "csszLink": "ČSSZ ePortal",
         "csszHow": "報告書を XML でアップロードするか、データボックス経由で送信します。",
         "errors": {
           "form_not_published": "当局はこの年の様式をまだ公表していません。",
@@ -2818,7 +2797,6 @@
         "itemQuantity": "数量",
         "itemUnit": "単位",
         "itemPrice": "単価",
-        "itemVat": "VAT",
         "noVat": "VAT なし",
         "itemRemove": "明細を削除",
         "addItem": "明細を追加",
@@ -3087,7 +3065,6 @@
       "saved": "メール設定を保存しました",
       "saveFailed": "保存に失敗しました",
       "preview": "プレビュー",
-      "previewFromAddress": "fakturace@billanta.cz",
       "previewReplyTo": "返信先",
       "previewNote": "サンプルデータです。実際のメールはメールソフトによって多少異なって表示される場合があります。",
       "moreVars": "その他の変数 →",
@@ -3145,7 +3122,6 @@
         "web": "ウェブサイト",
         "address": "登記住所",
         "bank_account": "銀行口座",
-        "iban": "IBAN",
         "today": "今日の日付",
         "year": "今年",
         "base": "VAT 抜きの課税標準額",
@@ -3211,15 +3187,9 @@
         "saveFirst": "先に変更を保存してください",
         "remove": "削除",
         "add": "Webhook を追加",
-        "save": "Webhook を保存",
-        "kinds": {
-          "discord": "Discord",
-          "slack": "Slack",
-          "json": "JSON"
-        }
+        "save": "Webhook を保存"
       },
       "api": {
-        "title": "REST API",
         "hint": "API では、ネットショップや自社システムから請求書を読み取り、請求書の下書き、テンプレート、プロジェクト、工数を作成できます。",
         "description": "API キーを作成して、ネットショップ、CRM、独自のスクリプトを接続します。すべてのエンドポイントはドキュメントに記載されています。",
         "keys": "API キーを管理",
@@ -3253,7 +3223,6 @@
       "presetsHint": "クリックすると、編集可能な案内文が入力された状態で追加されます。",
       "presets": {
         "paypal": {
-          "label": "PayPal",
           "instructions": "PayPal で … 宛てにお支払いください。備考欄に '{number}' をご記入ください。"
         },
         "offset": {
@@ -3435,7 +3404,6 @@
       },
       "sources": {
         "fakturoid": {
-          "name": "Fakturoid",
           "steps": [
             "最も簡単なのは直接連携です。Fakturoid でユーザーアカウント設定を開き、API v3 セクションから Client ID と Client secret をコピーしてください。",
             "下のステップ 3 に入力してください。請求書、前受金請求書、訂正書類、アドレス帳全体、為替レート、入金、元の PDF を読み込みます。その場合、取引先のステップは省略できます。",
@@ -3443,7 +3411,6 @@
           ]
         },
         "idoklad": {
-          "name": "iDoklad",
           "steps": [
             "発行済み請求書の一覧で請求書を選択し、Excel または CSV にエクスポートします。",
             "Excel ファイルになった場合は、CSV（UTF-8）形式で保存し直してください。",
@@ -3451,7 +3418,6 @@
           ]
         },
         "bitfaktura": {
-          "name": "bitfaktura",
           "steps": [
             "最も簡単なのは直接連携です。BitFaktura で Settings → Account settings → Integration を開き、API 認証コードをコピーしてください。",
             "下のステップ 3 にアカウント名（例：company.bitfaktura.cz の company）とコードを入力してください。請求書、取引先リスト全体（まだ請求していない取引先も含む）、為替レート、支払方法を読み込みます。その場合、ステップ 2 の取引先 CSV は省略できます。",
@@ -3459,14 +3425,12 @@
           ]
         },
         "faktorio": {
-          "name": "faktorio",
           "steps": [
             "発行済み請求書と取引先を CSV にエクスポートします。",
             "取引先を先にアップロードし、その後に請求書をアップロードします。"
           ]
         },
         "invoiceNinja": {
-          "name": "Invoice Ninja",
           "steps": [
             "Settings で Import | Export を開き、Invoices と Clients を CSV にエクスポートします。",
             "先にクライアントを取引先としてアップロードし、その後に請求書をアップロードします。"
@@ -3481,7 +3445,6 @@
           ]
         },
         "superfaktura": {
-          "name": "SuperFaktura",
           "steps": [
             "請求書一覧で、移行したい期間を絞り込みます。",
             "一覧を Excel（.xlsx）または CSV でダウンロードします。",
@@ -3489,7 +3452,6 @@
           ]
         },
         "vyfakturuj": {
-          "name": "Vyfakturuj",
           "steps": [
             "書類一覧で、移行したい期間の発行済み請求書を絞り込みます。",
             "CSV または Excel でダウンロードします。エクスポートで明細行を選べる場合は含めてください。請求書のすべての行を取り込みます。",
@@ -3497,7 +3459,6 @@
           ]
         },
         "kros": {
-          "name": "KROS Fakturácia",
           "steps": [
             "発行済み請求書の一覧で、移行する書類を選択します。",
             "一覧を Excel（.xlsx）または CSV にエクスポートします。",
@@ -3505,7 +3466,6 @@
           ]
         },
         "billdu": {
-          "name": "Billdu",
           "steps": [
             "Billdu のウェブアプリで請求書一覧を開き、書類のエクスポート機能を探します。",
             "CSV または Excel と、移行したい期間を選択します。",
@@ -3561,7 +3521,6 @@
         "api": {
           "lead": "API 経由で BitFaktura から請求書、取引先、元の PDF を直接読み込みます。コードはこのインポートにのみ使用し、保存しません。終了後に BitFaktura で新しいコードを発行しても問題ありません。",
           "account": "BitFaktura アカウント",
-          "accountPlaceholder": "company.bitfaktura.cz",
           "token": "API 認証コード",
           "load": "プレビューを読み込む",
           "privacy": "BitFaktura からは読み取るだけで、何も変更しません。"
@@ -3589,10 +3548,7 @@
         },
         "fakturoid": {
           "lead": "API 経由で Fakturoid から請求書、取引先、元の PDF を直接読み込みます。認証情報はこのインポートにのみ使用し、保存しません。終了後に Fakturoid で新しい Client secret を発行しても問題ありません。",
-          "clientId": "Client ID",
-          "clientSecret": "Client secret",
           "account": "アカウント（任意）",
-          "accountPlaceholder": "mycompany",
           "accountHint": "Fakturoid アカウントを複数お持ちの場合のみ必要です。ブラウザのアドレスを貼り付けても構いません。",
           "privacy": "Fakturoid からは読み取るだけで、何も変更しません。",
           "source": "Fakturoid から {invoices, plural, other {# 件の書類}}と{contacts, plural, other {# 件の取引先}}を読み込みました。",
@@ -3921,7 +3877,6 @@
       "back": "設定に戻る"
     },
     "eet": {
-      "title": "EET 2.0",
       "lead": "対面での現金・カード払いの売上の登録。",
       "loadError": "EET の設定を読み込めませんでした。",
       "saved": "保存しました",
@@ -3930,7 +3885,6 @@
         "title": "Pokladní certifikát（レジ証明書）",
         "eic": "EIČ",
         "validity": "有効期間",
-        "validRange": "{from} – {to}",
         "issuer": "発行者",
         "none": "証明書はまだアップロードされていません。税務ポータルの DIS+ アプリで生成できます。",
         "eicMismatch": "証明書の EIČ が会社の DIČ と一致しません。この会社の証明書であることを確認してください。",
@@ -4089,7 +4043,6 @@
       "rate": "レート {rate}（{date}）= {home}",
       "rateMissing": "為替レートが見つかりません。下書きで入力してください。",
       "reverseCharge": "リバースチャージ、VAT {rate} %",
-      "vatRate": "VAT {rate} %",
       "reviewNote": "要確認",
       "noDocuments": "この月に記録するものはありません。",
       "confirm": "下書きを作成（{n}）",
@@ -4307,12 +4260,6 @@
     "loadError": "プランを読み込めませんでした。ページを再読み込みしてください。",
     "checkoutSuccess": "ありがとうございます。お支払いが完了しました。数秒後にプランが有効になります。",
     "checkoutCanceled": "お支払いが完了していません。料金は請求されていません。",
-    "planNames": {
-      "free": "Free",
-      "start": "Start",
-      "plus": "Plus",
-      "business": "Business"
-    },
     "trialBanner": {
       "active": "{plan} プランを無料でお試し中です。残り {days, plural, other {# 日}}です。",
       "ended": "{plan} の無料トライアルが終了しました。データはすべて残っており、有料機能は閲覧のみ可能です。",
@@ -5170,6 +5117,55 @@
       "contact_in_use": "この取引先は書類で使用されているため削除できません。"
     }
   },
+  "municipalityPages": {
+    "regionLabel": "州",
+    "districtLabel": "郡",
+    "countryCz": "チェコ",
+    "countrySk": "スロバキア",
+    "breadcrumbBrowse": "市町村",
+    "heading": "{name} の事業者向け請求書ソフト",
+    "lead": "請求書の発行、VAT の管理、ISDOC へのエクスポートができます。{name} でも、チェコやスロバキアのほかの地域でも同じように使えます。",
+    "body": "Billanta は ISDOC 形式で請求書を発行し、取引先情報を ARES から自動入力し、採番と VAT税率を正しく管理します。Telegram や WhatsApp で請求書を口述することもできます。内容は下書きになり、あなたが確認して初めて発行されます。",
+    "localNote": "ISDOC、ARES、VAT税率は、{district} を含むチェコとスロバキア全域で同じように機能します。Billanta には地域ごとの設定も別アカウントも必要ありません。",
+    "cta": "無料アカウントを作成",
+    "browseCta": "{region} のすべての市町村を見る",
+    "indexTitle": "市町村別の請求書ソフト",
+    "indexLead": "州を選ぶと、お住まいの市町村のページが見つかります。Billanta はチェコとスロバキアのどこでも同じように使えます。",
+    "indexCoverageNote": "現在 {count, plural, other {# 市町村}}を掲載しています。",
+    "otherCountry": "スロバキアの市町村はスロバキア語版にあります →",
+    "regionMunicipalityCount": "{count, plural, other {# 市町村}}",
+    "expandListLabel": "一覧を表示",
+    "backToIndex": "市町村一覧に戻る",
+    "districtTitle": "{district} 郡のその他の市町村",
+    "districtCount": "{district} 郡は、一覧に {count, plural, other {# 市町村}}が掲載されています。",
+    "metaDescription": "{name}（{district} 郡）：QR 決済付き請求書、ISDOC、VAT チェック、登記簿の照会。個人事業主と法人向け、無料で始められます。",
+    "whereTitle": "{name} の位置",
+    "seatPosition": "郡の中心都市から{dir, select, n {北} ne {北東} e {東} se {南東} s {南} sw {南西} w {西} other {北西}}へ {km, number} km",
+    "regionPosition": "州都から{dir, select, n {北} ne {北東} e {東} se {南東} s {南} sw {南西} w {西} other {北西}}へ {km, number} km",
+    "isDistrictSeat": "{district} 郡の中心都市です。",
+    "isRegionSeat": "州都です（{region}）。",
+    "mapLink": "地図で表示（OpenStreetMap）↗",
+    "taxTitle": "個人事業主の手続き窓口",
+    "taxNoteCz": "個人事業主は住所地、法人は登記上の所在地によって管轄が決まります。申告と VAT はポータル MOJE daně からオンラインで提出でき、Billanta が数値を準備します。",
+    "taxNoteSk": "個人事業主は住所地、法人は登記上の所在地によって管轄が決まります。申告と VAT は財務行政ポータルからオンラインで提出でき、Billanta が数値を準備します。",
+    "nearbyTitle": "近隣の市町村",
+    "km": "{km, number} km",
+    "countryLabel": "国",
+    "socialNote": "個人事業主は住所地に基づき、社会保険の前払い保険料と年間の収支概要をここに提出します。",
+    "healthNoteCz": "健康保険は、ご自身で選んだ健康保険会社に納めます。住んでいる場所は関係ありません。",
+    "healthNoteSk": "健康保険は、ご自身で選んだ健康保険会社に納めます。住んでいる場所は関係ありません。",
+    "tradeNoteCz": "営業許可はどの営業許可局でも、オンラインでも登録できます。同じ届出で、税務、社会保険、健康保険の登録も行われます。",
+    "tradeNoteSk": "営業許可はどの郡役所（営業許可部門）でも、または slovensko.sk からオンラインでも登録できます。",
+    "nearbyMajorTitle": "近隣の主要都市",
+    "majorTowns": "主要都市",
+    "nearbyMajorItem": "{dir, select, n {北} ne {北東} e {東} se {南東} s {南} sw {南西} w {西} other {北西}}へ {km, number} km",
+    "accountantsTitle": "会計士 – {region}",
+    "accountantsNote": "Billanta のディレクトリに掲載され、この州の顧客に対応していると申告している会計士です。掲載はすべて手作業で承認していますが、選ぶのはあなたです。",
+    "accountantsEmpty": "この地域にはまだ会計士が掲載されていません。会計士をお探しの場合、Billanta ならファイルをメールでやり取りせずに書類へのアクセスを共有できます。",
+    "accountantsJoin": "{name} やその周辺の会計士の方へ：無料で掲載できます →",
+    "populationCz": "人口 {count, plural, other {# 人}}（チェコ統計局、2025年1月1日時点）。",
+    "populationSk": "人口 {count, plural, other {# 人}}（スロバキア統計局、2025年6月30日時点）。"
+  },
   "mobile": {
     "more": "その他",
     "explore": "見る",
@@ -5618,7 +5614,6 @@
       "description": "明細の説明",
       "quantity": "数量",
       "unitPrice": "単価",
-      "vat": "VAT",
       "remove": "明細を削除",
       "add": "明細を追加",
       "unit": "単位",
@@ -5637,7 +5632,6 @@
     },
     "totals": {
       "base": "小計",
-      "vat": "VAT",
       "total": "合計",
       "alreadyPaid": "支払い済み",
       "alreadyPaidHint": "事前に受け取った手付金や支払い。金額または合計に対する割合で入力します。全額が支払い済みの場合、発行時に請求書は入金済みになります。",
@@ -5853,6 +5847,15 @@
       "hint": "会社のメンバー全員が書類の履歴で確認できます。"
     }
   },
+  "toasts": {
+    "invoiceCreated": "請求書の下書きを保存しました",
+    "saved": "保存しました",
+    "emailChanged": "メールアドレスを変更しました。次回からは新しいアドレスでログインしてください。",
+    "emailChangeTaken": "このアドレスはその間に別のアカウントで使用されました。",
+    "emailChangeInvalid": "リンクが無効か、有効期限が切れています。もう一度変更を申請してください。",
+    "emailVerified": "メールアドレスを確認しました。ありがとうございます。",
+    "emailVerifyInvalid": "リンクが無効か、有効期限が切れています。ダッシュボードから新しいリンクを送信してください。"
+  },
   "doc": {
     "detailTitle": "書類の詳細",
     "loadError": "書類を読み込めませんでした。",
@@ -5864,7 +5867,6 @@
     "totalDue": "ご請求金額",
     "withoutVat": "税抜合計",
     "vatTotal": "VAT合計",
-    "vatAt": "VAT {rate} %",
     "reverseChargeNote": "VATは取引先が申告します（リバースチャージ）。",
     "customer": "取引先",
     "noCustomer": "取引先が未入力です",
@@ -5890,7 +5892,6 @@
     "bulkPartial": "{ok} 件完了、{failed} 件失敗",
     "columnsButton": "列",
     "sumLabel": "合計（取消済みと見積書を除く）",
-    "sumHome": "≈ {amount}",
     "sumHomeHint": "外貨は各請求書のレートで換算しています。",
     "rowActions": "書類の操作",
     "type": {
@@ -5937,15 +5938,13 @@
       "orderNumber": "注文番号",
       "paidAt": "入金日",
       "sentAt": "送信日",
-      "internalNote": "社内メモ",
-      "eetPok": "EET POK"
+      "internalNote": "社内メモ"
     },
     "items": {
       "description": "品目",
       "quantity": "数量",
       "unitPrice": "単価",
       "discount": "値引き",
-      "vat": "VAT",
       "total": "税抜"
     },
     "actions": {
@@ -6102,7 +6101,6 @@
       "sources": {
         "manual": "手動",
         "ai": "AI（音声、Telegram/WhatsApp）",
-        "api": "API",
         "recurring": "定期請求",
         "import": "インポート",
         "profile_order": "プロフィールからの注文",
@@ -6380,6 +6378,346 @@
     },
     "recurringLink": "定期請求"
   },
+  "invite": {
+    "title": "チームへの招待",
+    "heading": "{company} からチームに招待されました",
+    "asRole": "{role} として参加します。",
+    "accept": "招待を承諾",
+    "accepted": "チームメンバーになりました。",
+    "failed": "承諾に失敗しました",
+    "alreadyAccepted": "この招待はすでに承諾されています。",
+    "expired": "この招待は有効期限が切れています。新しい招待をご依頼ください。",
+    "emailMismatch": "この招待は {email} 宛てです。そのメールアドレスでログインしてください。",
+    "notFound": "招待が見つかりません",
+    "notFoundHint": "リンクが無効か、招待が取り消されました。",
+    "toDashboard": "ダッシュボードへ",
+    "toLogin": "ログイン",
+    "signup": {
+      "intro": "ご自身の会社は必要ありません。名前とパスワードだけで、すぐにチームに参加できます。",
+      "nameLabel": "氏名",
+      "namePlaceholder": "山田 花子",
+      "tosLabel": "18歳以上であり、<tos>利用規約</tos>に同意します。<privacy>プライバシーポリシー</privacy>を読みました。",
+      "submit": "アカウントを作成して参加",
+      "emailTaken": "このメールアドレスのアカウントはすでにあります。ログインして招待を承諾してください。",
+      "invalid": "この招待は無効になりました。新しい招待をご依頼ください。"
+    },
+    "accessTitle": "アクセスできる範囲",
+    "accessManage": "チームと会社の設定も管理できるようになります。"
+  },
+  "templates": {
+    "title": "請求書テンプレート",
+    "lead": "繰り返し発行する請求書をテンプレートとして保存し、ワンクリックで発行できます。1件ずつでも、複数の取引先にまとめてでも発行可能です。テンプレートは任意の書類の「テンプレートとして保存」から作成するか、用意されたスターターから始められます。",
+    "bulkCta": "一括請求",
+    "loadError": "テンプレートを読み込めませんでした。",
+    "saved": "保存済みテンプレート（{count}）",
+    "emptyTitle": "保存済みのテンプレートはまだありません",
+    "emptyHint": "任意の請求書を開き、メニューから「テンプレートとして保存」を選択してください。または、下のスターターから始めてください。",
+    "anyCustomer": "取引先の指定なし",
+    "menu": "テンプレートの操作",
+    "use": "書類を作成",
+    "useNamed": "テンプレート {name} から書類を作成",
+    "bulk": "一括請求",
+    "rename": "名前と説明を編集",
+    "delete": "削除",
+    "deleteTitle": "テンプレートを削除しますか？",
+    "deleteBody": "テンプレート「{name}」を削除します。このテンプレートから作成した書類は変更されません。",
+    "moreItems": "+ ほか {count} 件",
+    "usage": "{count} 回使用 · {when}",
+    "neverUsed": "未使用",
+    "starters": "スターター",
+    "startersHint": "一般的な明細が入力済みのフォームです。取引先と価格を追加するだけです。",
+    "name": "名前",
+    "description": "説明",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "renamed": "テンプレートを更新しました。",
+    "deleted": "テンプレートを削除しました。",
+    "failed": "操作に失敗しました：{reason}",
+    "presets": {
+      "hourly": {
+        "name": "時間単位の業務",
+        "description": "時間単位で請求するコンサルティング、開発、サービス。",
+        "items": {
+          "0": "コンサルティング"
+        }
+      },
+      "retainer": {
+        "name": "月額顧問契約",
+        "description": "毎月定額のサービス（管理、サポート、保守など）。",
+        "items": {
+          "0": "月額サービス料"
+        }
+      },
+      "goods": {
+        "name": "商品の販売",
+        "description": "個数単位の商品と送料。",
+        "items": {
+          "0": "商品",
+          "1": "送料"
+        }
+      },
+      "advance": {
+        "name": "プロジェクトの前払い",
+        "description": "作業開始前の前払い請求書。",
+        "items": {
+          "0": "プロジェクト前払い金"
+        }
+      },
+      "quote": {
+        "name": "プロジェクト見積書",
+        "description": "プロジェクトのフェーズごとに分けた見積書。",
+        "items": {
+          "0": "分析と計画",
+          "1": "デザイン",
+          "2": "実装"
+        }
+      },
+      "rent": {
+        "name": "賃料",
+        "description": "月額賃料と共益費の前払い。",
+        "items": {
+          "0": "賃料",
+          "1": "共益費の前払い"
+        }
+      },
+      "units": {
+        "hour": "時間",
+        "month": "か月",
+        "piece": "個"
+      }
+    }
+  },
+  "bulk": {
+    "title": "一括請求",
+    "lead": "テンプレートと取引先を選ぶと、取引先ごとに同じ明細の書類が作成されます。顧問契約、会費、賃料などに便利です。",
+    "noTemplates": "まずテンプレートが必要です",
+    "noTemplatesHint": "一括請求は保存済みのテンプレートから始めます。既存の請求書から、またはギャラリーのスターターからテンプレートを作成してください。",
+    "step1": "1. テンプレート",
+    "step2": "2. 取引先",
+    "step3": "3. 発行",
+    "itemsCount": "{count, plural, other {# 件の明細}}",
+    "selectedCount": "選択中：{count}",
+    "search": "取引先を検索（名称、ID、メールアドレス、市区町村）",
+    "selectAll": "すべて選択（{count}）",
+    "noContacts": "取引先はまだありません。",
+    "noEmail": "メールアドレスなし",
+    "issueDate": "発行日",
+    "issueNow": "すぐに発行する（番号を割り当てる）",
+    "summary": "<b>{count, plural, other {# 件の書類}}</b>を作成します。合計金額は税抜 <b>{total}</b> です。",
+    "submitDrafts": "{count, plural, other {# 件の下書き}}を作成",
+    "submitIssue": "{count, plural, other {# 件の書類}}を発行",
+    "doneDrafts": "{count, plural, other {# 件の下書き}}を作成しました。",
+    "doneIssued": "{count, plural, other {# 件の書類}}を発行しました。",
+    "errors": {
+      "template": "テンプレートを選択してください。",
+      "contacts": "取引先を1件以上選択してください。",
+      "tooMany": "一度に選択できる取引先は最大 {max} 件です。",
+      "failed": "一括請求に失敗しました：{reason}"
+    }
+  },
+  "palette": {
+    "open": "アプリ内を検索",
+    "trigger": "検索…",
+    "placeholder": "請求書、取引先、ページを検索、または請求内容を入力…",
+    "empty": "見つかりませんでした。",
+    "navigate": "移動",
+    "select": "開く",
+    "typoHint": "誤字があっても検索できます",
+    "draft": "下書き",
+    "aiInvoice": "AI で請求書を作成：「{q}」",
+    "aiHint": "AI が取引先、明細、支払期日を入力します",
+    "groups": {
+      "ai": "AI",
+      "actions": "操作",
+      "invoices": "請求書",
+      "contacts": "取引先",
+      "pages": "ページ"
+    },
+    "actions": {
+      "newInvoice": "新規請求書",
+      "newProforma": "新規前払い請求書",
+      "newQuote": "新規見積書",
+      "newExpense": "新規経費",
+      "newContact": "新規取引先",
+      "bulk": "一括請求",
+      "export": "会計士向けエクスポート",
+      "invite": "チームメンバーを招待",
+      "shortcuts": "キーボードショートカット"
+    },
+    "pages": {
+      "templates": "請求書テンプレート",
+      "netIncome": "税引後（手取り収入）",
+      "taxReturn": "確定申告の基礎資料",
+      "flatTax": "定額税（paušální daň）は得か？",
+      "paymentAudit": "年間の支払い監査"
+    },
+    "keywords": {
+      "newInvoice": "発行 作成 追加 書類 請求書",
+      "newProforma": "前払い 前受金 手付金 proforma",
+      "newQuote": "見積 見積もり 提案",
+      "newExpense": "領収書 レシート 請求書 費用 経費",
+      "newContact": "取引先 顧客 会社 連絡先",
+      "bulk": "複数 請求書 一括 まとめて",
+      "exportData": "pohoda csv xml 会計士 エクスポート",
+      "invite": "会計士 チーム アクセス 招待",
+      "dashboard": "ホーム 概要",
+      "bank": "明細 入金 支払い 消込",
+      "profile": "パスワード アカウント",
+      "company": "ico vat 住所 ロゴ 会社",
+      "invoiceSettings": "採番 番号 支払期日",
+      "modules": "事業 業種 モジュール",
+      "team": "会計士 アクセス 権限",
+      "billing": "プラン サブスクリプション 支払い 料金",
+      "backup": "ダウンロード データ バックアップ",
+      "channels": "telegram whatsapp",
+      "apiKeys": "api キー 連携",
+      "shortcuts": "キーボード ホットキー ctrl ショートカット",
+      "notifications": "アラート ベル プッシュ メール 通知",
+      "numbering": "採番 番号 形式 接頭辞",
+      "emails": "テンプレート 件名 送信者 メール 文面",
+      "variables": "プレースホルダー テキスト 変数",
+      "paymentMethods": "支払い paypal 相殺 現金",
+      "publicProfile": "名刺 ウェブサイト 問い合わせ プロフィール",
+      "import": "bitfaktura fakturoid idoklad excel csv 移行 引っ越し インポート",
+      "integrations": "webhook discord slack カレンダー ics rss 連携",
+      "bankAccounts": "iban 口座番号 銀行 qr",
+      "logo": "署名 印鑑 画像 ロゴ",
+      "invoiceFields": "フォーム 項目 カスタム項目",
+      "reminders": "リマインダー 未払い 期限超過 督促",
+      "invoiceDefaults": "既定値 支払期日 vat 備考 通貨 言語",
+      "password": "パスワード 変更 サインイン ログイン",
+      "preferences": "言語 テーマ ダークモード 外観",
+      "cardPayments": "stripe カード オンライン決済",
+      "webhooks": "discord slack webhook",
+      "calendar": "ics google カレンダー 支払期日",
+      "epo": "税務ポータル vat 管理明細書 xml epo",
+      "bankConnections": "fio psd2 paypal 接続 同期",
+      "taxReturn": "確定申告 収入 経費 年 基礎",
+      "flatTax": "定額税 概算 計算 お得",
+      "bankRules": "ルール 消込 銀行 支払い 自動 カテゴリ",
+      "confidential": "機密モード 暗号化 e2ee 保管庫 プライバシー",
+      "referrals": "招待 紹介 クレジット 報酬 リファラル",
+      "website": "ウェブサイト ホーム 料金 ガイド",
+      "exchangeRate": "為替レート cnb 外貨 eur usd",
+      "twoFactor": "2fa 二段階認証 totp 認証アプリ コード",
+      "contactVisibility": "表示範囲 閲覧 取引先 チーム アクセス 非公開",
+      "sealDocuments": "暗号化 書類 請求書 保管庫",
+      "sealAttachments": "暗号化 添付ファイル ファイル 領収書",
+      "sealContacts": "暗号化 取引先 顧客 購入者",
+      "sealAmounts": "暗号化 金額 価格 合計",
+      "vaultMethods": "パスキー 指紋 顔認証 保管庫 パスワード ロック解除",
+      "vaultRecovery": "復旧コード 復元 パスワード紛失",
+      "vaultCategories": "カテゴリ 暗号化対象 添付ファイル 取引先 金額",
+      "vaultEmails": "メール 暗号化 書類 pdf 送信",
+      "vaultOutbox": "送信トレイ 保留 メール pdf 送信 キュー",
+      "vaultDevice": "デバイス 記憶 ロック解除 ブラウザ",
+      "vaultIntegrity": "コード 検証 整合性 ハッシュ 署名",
+      "serverView": "サーバーから見える内容 エンベロープ 暗号文"
+    },
+    "aiSearch": "請求書を AI で検索",
+    "aiOpen": "AI に質問／自然な言葉で検索",
+    "aiToggle": "AI モード（Tab）",
+    "aiTab": "AI モード",
+    "aiPlaceholder": "例：9月の Alza 宛ての未払い請求書…",
+    "aiIntro": "探しているものを普通の文章で入力してください。ステータス、期間、通貨、取引先を読み取り、絞り込んだ一覧を開きます。請求書の内容を入力すれば、AI が下書きを作成します。",
+    "aiExamples": {
+      "ex1": "今月の未払い請求書",
+      "ex2": "期限超過",
+      "ex3": "先月 EUR で入金済み",
+      "ex4": "今年の前払い請求書"
+    },
+    "nlStatus": {
+      "draft": "下書き",
+      "issued": "未払い",
+      "overdue": "期限超過",
+      "paid": "入金済み",
+      "cancelled": "取消済み"
+    },
+    "sections": {
+      "bankAccounts": "銀行口座",
+      "logo": "ロゴと署名",
+      "invoiceFields": "請求書の項目",
+      "reminders": "リマインダー",
+      "invoiceDefaults": "請求書の既定値",
+      "password": "パスワードとログイン",
+      "preferences": "言語と外観",
+      "cardPayments": "カード決済（Stripe）",
+      "webhooks": "Discord と Slack の Webhook",
+      "calendar": "支払期日カレンダー",
+      "epo": "税務ポータルへの提出（EPO）",
+      "bankConnections": "銀行連携",
+      "exchangeRate": "外貨の為替レート",
+      "contactVisibilityWhere": "取引先 – 取引先の詳細",
+      "vaultMethods": "パスキーとロック解除方法",
+      "serverViewWhere": "暗号化された書類の詳細"
+    }
+  },
+  "shortcuts": {
+    "title": "キーボードショートカット",
+    "groups": {
+      "general": "全般",
+      "create": "作成",
+      "goTo": "移動",
+      "invoiceForm": "請求書フォーム"
+    },
+    "palette": "検索と操作",
+    "search": "このページを検索",
+    "help": "この一覧",
+    "newInvoice": "新規請求書",
+    "newInvoiceAnywhere": "新規請求書（入力欄からも可）",
+    "newProforma": "新規前払い請求書",
+    "newExpense": "新規経費",
+    "newContact": "新規取引先",
+    "goDashboard": "ダッシュボード",
+    "goInvoices": "請求書",
+    "goExpenses": "経費",
+    "goBank": "銀行",
+    "goContacts": "取引先",
+    "goSettings": "設定",
+    "saveDraft": "保存",
+    "saveIssue": "保存して発行",
+    "runAi": "AI 自動入力を実行",
+    "note": "1文字のショートカットはテキスト入力欄の外で使えます。Ctrl+N はブラウザが使用するため、N／Alt+N を使用します。Mac では Ctrl の代わりに ⌘ を使用してください。",
+    "saveForm": "フォームを保存（経費、取引先、設定など）",
+    "filters": "フィルターを開く／閉じる"
+  },
+  "notifications": {
+    "bell": "通知",
+    "bellUnread": "通知 – 未読 {count} 件",
+    "title": "通知",
+    "readAll": "すべて既読にする",
+    "settings": "通知設定",
+    "empty": "新しいお知らせはまだありません。何かあればお知らせします。"
+  },
+  "qrScan": {
+    "title": "請求書の QR コードを読み取る",
+    "hint": "書類の QR 決済コードまたは QR 請求書コードにカメラを向けてください。画像はお使いの端末内でのみ処理されます。",
+    "denied": "カメラへのアクセスが許可されていません。ブラウザで許可するか、書類の写真をアップロードしてください。",
+    "unsupported": "このブラウザはカメラに対応していません。代わりに写真または PDF をアップロードしてください。",
+    "close": "閉じる"
+  },
+  "dictation": {
+    "start": "音声入力",
+    "stop": "音声入力を停止",
+    "listening": "聞き取り中…（タップで停止）",
+    "denied": "マイクが許可されていません。ブラウザで許可するか、テキストを入力してください。",
+    "failed": "音声入力を開始できませんでした。"
+  },
+  "netEstimate": {
+    "label": "手取り額",
+    "flatRate": "概算経費",
+    "rate": "概算 {rate} %",
+    "noFlat": "概算経費なし",
+    "lines": {
+      "withoutVat": "VAT抜き",
+      "fee": "決済手数料",
+      "fxLoss": "為替差損",
+      "fxGain": "為替差益",
+      "tax": "所得税 15 %",
+      "insurance": "社会保険 + 健康保険",
+      "caveat": "控えめな見積もりです。その年の税額控除と最低前払い保険料を使い切るまでは、最大 {full} が手元に残ります。"
+    }
+  },
   "welcome": {
     "title": "Billanta へようこそ",
     "subtitle": "簡単な質問が 3 つあります。すべて後から「設定」で変更できます。",
@@ -6419,6 +6757,27 @@
     "countrySoon": "近日対応予定",
     "countryLocked": "すでに請求書を発行しているため、国は変更できません。",
     "countryNotSupported": "この国にはまだ対応していません。"
+  },
+  "registry": {
+    "label": "会社登記簿",
+    "options": {
+      "auto": "自動（CZ + SK）",
+      "CZ": "チェコ – ARES",
+      "SK": "スロバキア – RPO",
+      "FR": "フランス",
+      "NO": "ノルウェー",
+      "PL": "ポーランド – NIP",
+      "EU": "EU – VAT番号（VIES）",
+      "DE": "ドイツ（LEI）",
+      "AT": "オーストリア（LEI）",
+      "IT": "イタリア（LEI）",
+      "GB": "イギリス",
+      "US": "アメリカ（LEI）",
+      "WORLD": "全世界（LEI）",
+      "FI": "フィンランド",
+      "DK": "デンマーク",
+      "CH": "スイス"
+    }
   },
   "featurePages": {
     "indexTitle": "請求書作成の機能",
@@ -7931,6 +8290,348 @@
       "localAccountHint": "取引先が通常使う形式で入力してください（例：ソートコードと口座番号、またはルーティング番号と口座番号）。"
     }
   },
+  "publicProfile": {
+    "services": "サービス",
+    "contact": "連絡先",
+    "ico": "会社ID",
+    "dic": "VAT番号",
+    "cta": {
+      "button": "問い合わせを送信",
+      "subject": "お問い合わせ – {company}",
+      "body": "こんにちは。\n\n以下について関心があります：\n\n"
+    },
+    "poweredBy": "<brand>Billanta</brand> で作成したプロフィール – フリーランスと事業者のための請求書サービス",
+    "order": {
+      "button": "注文",
+      "title": "注文",
+      "hint": "サービスを選び、請求先情報を入力してください。{company} が注文内容を確認し、ご連絡します。",
+      "service": "サービス",
+      "noService": "自分で入力した項目のみ",
+      "quantity": "数量",
+      "estimate": "約 {amount}。最終価格は提供者が確定します。",
+      "priceLater": "価格は提供者が追加します。",
+      "customItems": "その他の項目",
+      "customItemsHint": "ほかに必要なものをお知らせください。価格は提供者が追加します。",
+      "itemDescription": "必要なもの",
+      "addItem": "項目を追加",
+      "removeItem": "項目を削除",
+      "buyerTitle": "請求先情報",
+      "note": "備考",
+      "notePlaceholder": "納期、詳細、その他",
+      "submit": "注文を送信",
+      "legal": "送信すると、注文の処理と請求書の発行のために、入力した情報が提供者に共有されます。",
+      "doneTitle": "注文を送信しました",
+      "doneText": "{company} が内容を確認し、請求書を発行します。ほかに必要な手続きはありません。",
+      "payTitle": "前払い",
+      "payHint": "{company} は前払いをお願いしています。以下の情報でお支払いいただくか、銀行アプリで QR コードを読み取ってください。",
+      "payAmount": "金額",
+      "payAccount": "口座番号",
+      "payVs": "可変シンボル",
+      "payRecipient": "受取人",
+      "payNote": "提供者が入金を照合できるよう、必ずこの可変シンボルをご使用ください。請求書は提供者から届きます。",
+      "errors": {
+        "invalid": "強調表示された項目をご確認ください。",
+        "closed": "この会社は現在、注文を受け付けていません。",
+        "limit": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+        "daily_cap": "この会社には本日多くの注文が届いています。明日もう一度お試しください。",
+        "unknown_service": "このサービスは提供が終了しました。ページを再読み込みしてください。",
+        "custom_items_disabled": "この会社は独自項目の注文を受け付けていません。ページを再読み込みしてください。",
+        "empty_order": "サービスを選ぶか、項目を追加してください。",
+        "items": "項目をご確認ください（説明は2文字以上）。",
+        "failed": "問題が発生しました。もう一度お試しください。"
+      }
+    },
+    "message": {
+      "button": "問い合わせ",
+      "title": "メッセージを送る",
+      "hint": "メッセージは {company} に直接届きます。返信はあなたのメールアドレス宛てに届きます。",
+      "name": "お名前",
+      "email": "メールアドレス",
+      "about": "件名",
+      "aboutGeneral": "一般的なお問い合わせ",
+      "message": "メッセージ",
+      "submit": "メッセージを送信",
+      "legal": "送信すると、返信のために、お名前、メールアドレス、メッセージが会社に共有されます。",
+      "doneTitle": "メッセージを送信しました",
+      "doneText": "{company} がメッセージを受け取りました。あなたのメールアドレス宛てに返信が届きます。",
+      "errors": {
+        "invalid": "強調表示された項目をご確認ください。",
+        "closed": "この会社は現在、プロフィールからのメッセージを受け付けていません。",
+        "limit": "メッセージが多すぎます。しばらくしてからもう一度お試しください。",
+        "daily_cap": "この会社には本日多くのメッセージが届いています。明日もう一度お試しください。",
+        "failed": "問題が発生しました。もう一度お試しください。",
+        "name": "お名前を入力してください（2文字以上）。",
+        "email": "有効なメールアドレスを入力してください。",
+        "message": "メッセージは5～2000文字で入力してください。",
+        "serviceId": "件名をもう一度選択してください。"
+      }
+    }
+  },
+  "time": {
+    "title": "工数管理",
+    "description": "作業時間を記録し、未請求の時間を請求書の下書きにできます。",
+    "noTenant": "まず会社の設定を完了してください。",
+    "loadError": "工数管理を読み込めませんでした。",
+    "error": "問題が発生しました。",
+    "kpi": {
+      "week": "今週",
+      "unbilled": "未請求",
+      "unbilledHours": "請求対象 {hours} 時間",
+      "projects": "進行中のプロジェクト"
+    },
+    "period": {
+      "week": "今週",
+      "month": "今月",
+      "lastMonth": "先月",
+      "all": "すべて"
+    },
+    "allStates": "すべて",
+    "state": {
+      "unbilled": "未請求",
+      "billed": "請求済み",
+      "nonbillable": "請求対象外"
+    },
+    "searchPlaceholder": "内容、プロジェクト、取引先で検索…",
+    "columns": {
+      "date": "日付",
+      "description": "内容",
+      "project": "プロジェクト",
+      "contact": "取引先",
+      "duration": "時間",
+      "amount": "金額",
+      "state": "ステータス",
+      "rate": "単価"
+    },
+    "whatAreYouWorkingOn": "何の作業をしていますか？",
+    "noProject": "プロジェクトなし",
+    "noDescription": "（内容なし）",
+    "start": "開始",
+    "stop": "停止",
+    "stopped": "{time} 時間を記録しました",
+    "addManual": "手動で追加",
+    "editEntry": "記録を編集",
+    "from": "開始",
+    "durationHint": "例：1:30、1.5、90m。",
+    "durationRead": "{time} 時間として記録します。",
+    "rateHint": "空欄の場合はプロジェクトの単価を使用します。",
+    "billable": "請求対象",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "saved": "保存しました",
+    "added": "記録を追加しました",
+    "delete": "削除",
+    "deleted": "削除しました",
+    "deleteConfirm": "この記録を削除しますか？",
+    "draft": "下書き",
+    "select": "選択",
+    "selectAll": "請求対象をすべて選択",
+    "selected": "{count} 件選択中",
+    "clearSelection": "選択を解除",
+    "sumLabel": "{count, plural, other {# 件の記録}}の合計",
+    "empty": "まだ記録はありません。タイマーを開始するか、作業を手動で追加してください。",
+    "emptyFiltered": "フィルターに一致する記録はありません。",
+    "invoice": {
+      "action": "請求する",
+      "groupBy": "請求書の明細行",
+      "groupHint": "記録を請求書の明細行にまとめる方法です。発行前に確認できる下書きが作成されます。",
+      "group": {
+        "project": "プロジェクトごとに1行",
+        "day": "1日ごとに1行",
+        "entry": "記録ごとに1行"
+      },
+      "pickContact": "取引先を選択…",
+      "manyContacts": "1つの取引先の記録を選択してください。",
+      "manyCurrencies": "1つの通貨の記録を選択してください。",
+      "done": "請求書の下書きを作成しました"
+    },
+    "projects": {
+      "title": "プロジェクト",
+      "new": "新規プロジェクト",
+      "edit": "プロジェクトを編集",
+      "name": "名前",
+      "noContact": "取引先なし",
+      "contactHint": "このプロジェクトの記録は、この取引先に請求されます。",
+      "currency": "通貨",
+      "color": "色",
+      "total": "合計",
+      "archive": "アーカイブ",
+      "restore": "復元",
+      "archived": "プロジェクトをアーカイブしました",
+      "restored": "プロジェクトを復元しました",
+      "showArchived": "アーカイブ済み（{count}）",
+      "hideArchived": "アーカイブ済みを非表示",
+      "deleteConfirm": "プロジェクトを削除しますか？記録は残り、プロジェクトなしになります。",
+      "deleted": "プロジェクトを削除しました",
+      "empty": "プロジェクトに単価と取引先を設定しておくと、作業時間をすばやく請求できます。"
+    },
+    "dashboard": {
+      "title": "工数管理",
+      "week": "今週",
+      "unbilled": "未請求",
+      "running": "計測中",
+      "open": "開く"
+    }
+  },
+  "clientPortal": {
+    "title": "{name} 様の書類",
+    "lead": "書類をタップすると、支払い情報が表示されます。",
+    "outstanding": "お支払い残高",
+    "overdueOf": "うち {amount} が期限超過",
+    "allPaid": "すべてお支払い済みです。ありがとうございます。",
+    "filterLabel": "書類を絞り込む",
+    "filters": {
+      "all": "すべて",
+      "unpaid": "未払い",
+      "paid": "支払済み",
+      "quotes": "見積書"
+    },
+    "empty": "書類はありません。",
+    "unnumbered": "番号なし",
+    "due": "支払期日 {date}",
+    "validUntil": "有効期限 {date}",
+    "types": {
+      "invoice": "請求書",
+      "proforma": "前払い請求書",
+      "credit_note": "赤伝（クレジットノート）",
+      "quote": "見積書"
+    },
+    "state": {
+      "overdue": "期限超過",
+      "unpaid": "未払い",
+      "paid": "支払済み",
+      "accepted": "承認済み",
+      "rejected": "辞退",
+      "quote": "見積書",
+      "issued": "発行済み",
+      "cancelled": "取消済み"
+    },
+    "footer": "このリンクは {company} から送られたものです。他の人と共有しないでください",
+    "notFoundTitle": "ポータルが見つかりません",
+    "notFoundBody": "リンクが無効か、取り消されています。発行者に新しいリンクをご依頼ください。",
+    "titleNoName": "あなたの書類"
+  },
+  "reports": {
+    "pageTitle": "レポート",
+    "exportsLink": "会計士・官公庁向けエクスポート →",
+    "noTenant": "まず会社または事業を設定してください。",
+    "loadError": "レポートを読み込めませんでした。",
+    "title": "期間の概要",
+    "hint": "VAT抜き、直前の同じ長さの期間との比較",
+    "openReports": "詳細レポート →",
+    "from": "開始",
+    "to": "終了",
+    "vsPrevious": "前期間比",
+    "paidCount": "{count, plural, other {# 件の請求書が入金済み}}",
+    "days": "{count, number} 日",
+    "exportCsv": "会計士向けにエクスポート（CSV）",
+    "exportHint": "選択した期間とフィルターに該当する書類を、Excel で使える形式で出力します。期間は課税取引日に基づきます。",
+    "docCount": "{count, plural, other {# 件の書類}}",
+    "inCurrency": "金額は {currency} 建てで、換算していません。",
+    "converted": "{count, plural, other {他の通貨の書類 # 件}}は、書類に保存されたレートで {home} に換算しています。",
+    "missingRate": "{count, plural, other {他の通貨の書類 # 件はレートが保存されていないため、含まれていません。}}",
+    "expensesUnfiltered": "経費は通貨でのみ絞り込まれ、その他のフィルターは適用されません。",
+    "outstandingHint": "未払いと期限超過：期間内の書類の税込金額から一部入金を差し引いた額。",
+    "byCurrency": "通貨別の売上",
+    "noRate": "レートなし",
+    "chartKind": {
+      "label": "グラフの種類",
+      "bars": "棒グラフ",
+      "line": "折れ線グラフ",
+      "area": "面グラフ"
+    },
+    "filters": {
+      "label": "フィルター",
+      "currency": "通貨",
+      "allCurrencies": "すべての通貨（{home} 換算）",
+      "language": "書類の言語",
+      "allLanguages": "すべての言語",
+      "customer": "取引先",
+      "allCustomers": "すべての取引先",
+      "type": "書類の種類",
+      "allTypes": "すべての種類",
+      "status": "ステータス",
+      "allStatuses": "すべてのステータス",
+      "clear": "フィルターをクリア"
+    },
+    "docTypes": {
+      "invoice": "請求書",
+      "proforma": "前払い請求書",
+      "credit_note": "クレジットノート"
+    },
+    "statuses": {
+      "paid": "入金済み",
+      "unpaid": "未払い",
+      "overdue": "期限超過",
+      "cancelled": "取消済み"
+    },
+    "pies": {
+      "customers": "取引先別の売上",
+      "currencies": "通貨別の売上",
+      "types": "種類別の書類（税込）",
+      "payment": "入金済みと未払い（税込）",
+      "empty": "この期間には何もありません。",
+      "others": "その他",
+      "unpaidNotDue": "未払い（期日前）"
+    },
+    "topCustomers": "期間内の上位取引先",
+    "customerMeta": "{count, plural, other {# 件の請求書}} · {share} %",
+    "presets": {
+      "thisMonth": "今月",
+      "lastMonth": "先月",
+      "thisQuarter": "今四半期",
+      "lastQuarter": "前四半期",
+      "thisYear": "今年",
+      "lastYear": "昨年",
+      "last12": "12か月",
+      "all": "全期間"
+    },
+    "grain": {
+      "day": "日別",
+      "week": "週別",
+      "month": "月別"
+    },
+    "kpi": {
+      "revenue": "売上",
+      "expenses": "費用",
+      "profit": "利益",
+      "collected": "入金額",
+      "invoiceCount": "発行した請求書",
+      "averageInvoice": "請求書の平均額",
+      "vat": "売上VAT",
+      "daysToPay": "平均入金日数",
+      "outstanding": "未払い",
+      "overdue": "期限超過",
+      "customers": "取引先",
+      "newCustomers": "新規取引先"
+    },
+    "customize": {
+      "button": "カスタマイズ",
+      "title": "レポートの指標",
+      "recommendedTitle": "ご利用状況に基づくおすすめ",
+      "noVat": "VAT登録事業者ではないため、VAT は非表示です。",
+      "noVatIdentified": "識別対象者でリバースチャージの請求書がないため、VAT は非表示です。",
+      "noExpenses": "経費がまだ記録されていないため、経費と利益は非表示です。",
+      "allRelevant": "該当するすべての指標を表示しています。",
+      "noExpensesHint": "経費はまだ記録されていません",
+      "reset": "おすすめに戻す",
+      "cancel": "キャンセル",
+      "save": "保存",
+      "saved": "保存しました",
+      "failed": "保存できませんでした：{reason}",
+      "notUsed": "未使用",
+      "notVatPayer": "VAT登録事業者ではありません",
+      "moveUp": "前へ移動",
+      "moveDown": "後ろへ移動",
+      "dragToReorder": "ドラッグして並べ替え"
+    },
+    "flatTaxLink": "定額税は得か？ →",
+    "taxReturnLink": "確定申告の概要 →",
+    "netIncomeLink": "税引後",
+    "sealedNote": "{count, plural, other {金額が暗号化された書類 # 件}}は合計に含まれていません。",
+    "paymentAuditLink": "支払い監査",
+    "returnSummaryLink": "VAT／GST 申告の概要",
+    "accountingLink": "会計"
+  },
   "siteSearch": {
     "title": "サイト内検索",
     "label": "検索キーワード",
@@ -7975,6 +8676,272 @@
     },
     "contactColor": "取引先の色ラベル（{color}）です。意味は取引先の詳細画面で自由に決められます。たとえば「VIP」や「支払いが遅い」などです。",
     "contactColorPlain": "取引先の色ラベルです。意味は取引先の詳細画面で自由に決められます。"
+  },
+  "audit": {
+    "title": "操作履歴",
+    "description": "会社内で誰が、いつ、何を作成・編集・送信・削除したか。",
+    "filterLabel": "種類で絞り込む",
+    "empty": "まだ変更はありません。",
+    "loadError": "履歴を読み込めませんでした。",
+    "loadMore": "さらに古い履歴を読み込む",
+    "loading": "読み込み中…",
+    "reason": "理由",
+    "changed": "変更",
+    "reordered": "並べ替え",
+    "yes": "はい",
+    "no": "いいえ",
+    "actor": {
+      "user": "ユーザー",
+      "ai": "AI アシスタント",
+      "api_key": "API キー",
+      "system": "システム",
+      "customer": "取引先"
+    },
+    "entities": {
+      "all": "すべて",
+      "invoice": "書類",
+      "contact": "取引先",
+      "tenant": "事業者情報",
+      "bank_account": "銀行口座",
+      "member": "チーム",
+      "api_key": "API キー",
+      "import": "インポート",
+      "expense": "経費",
+      "oauth_app": "連携アプリ"
+    },
+    "docTypes": {
+      "invoice": "請求書",
+      "proforma": "前払い請求書",
+      "credit_note": "クレジットノート",
+      "quote": "見積書"
+    },
+    "actions": {
+      "converted": "{to}を作成しました。元の書類：",
+      "any": {
+        "created": "作成しました",
+        "updated": "編集しました",
+        "deleted": "削除しました"
+      },
+      "invoice": {
+        "created": "下書きを作成しました：",
+        "updated": "下書きを編集しました：",
+        "edited_issued": "発行済みの書類を編集しました：",
+        "deleted": "下書きを削除しました：",
+        "issued": "発行しました：",
+        "sent": "メールで送信しました：",
+        "reminder_sent": "リマインダーを送信しました：",
+        "marked_paid": "入金済みにしました：",
+        "partial_payment": "一部入金を記録しました：",
+        "marked_unpaid": "未払いに戻しました：",
+        "paid_from_bank": "銀行の入金を消込しました：",
+        "link_rotated": "公開リンクを再発行しました：",
+        "cancelled": "取り消しました：",
+        "sent_corrected": "訂正版を送信しました：",
+        "buyer_details_requested": "取引先に情報の入力を依頼しました：",
+        "buyer_details_submitted": "請求先情報を入力しました：",
+        "buyer_details_cancelled": "取引先への情報入力依頼を終了しました：",
+        "profile_order": "公開プロフィールからの注文で作成しました：",
+        "link_renamed": "公開リンクの名前を変更しました",
+        "send_waiting_pdf": "PDF 付きで送信待ちにしました：",
+        "locked": "ロックしました：",
+        "unlocked": "ロックを解除しました：",
+        "made_private": "アクセスを制限しました：",
+        "made_shared": "アクセス制限を解除しました：",
+        "order_invoice": "プラットフォームの注文から作成しました：",
+        "downloaded": "ダウンロードしました：",
+        "downloaded_public": "公開リンクからダウンロードしました："
+      },
+      "tenant": {
+        "updated": "会社情報を編集しました",
+        "logo_uploaded": "ロゴをアップロードしました",
+        "logo_removed": "ロゴを削除しました",
+        "number_formats_updated": "書類の採番を変更しました",
+        "vault_wrap_removed": "保管庫のロック解除方法を削除しました",
+        "vault_password_replaced": "保管庫のパスワードを変更しました",
+        "vault_seal_new_off": "新しい書類の暗号化をオフにしました",
+        "vault_recovery_replaced": "保管庫の復旧コードを再発行しました",
+        "vault_enabled": "機密モードをオンにしました",
+        "vault_categories_changed": "機密モードのカテゴリを変更しました",
+        "vault_passkey_added": "重要な変更を確認するパスキーを追加しました",
+        "order_issuing_changed": "注文の請求書発行設定を変更しました"
+      },
+      "bank_account": {
+        "created": "銀行口座を追加しました：",
+        "updated": "銀行口座を編集しました：",
+        "deleted": "銀行口座を削除しました："
+      },
+      "contact": {
+        "created": "取引先を追加しました：",
+        "updated": "取引先を編集しました：",
+        "deleted": "取引先を削除しました：",
+        "visibility_changed": "担当者と表示範囲を変更しました："
+      },
+      "member": {
+        "invited": "招待しました：",
+        "invitation_revoked": "招待を取り消しました：",
+        "updated": "権限を変更しました：",
+        "removed": "チームから削除しました：",
+        "left": "会社から退出しました"
+      },
+      "api_key": {
+        "created": "API キーを作成しました：",
+        "revoked": "API キーを無効にしました："
+      },
+      "import": {
+        "bitfaktura": "BitFaktura からデータをインポートしました",
+        "csv": "CSV から書類をインポートしました",
+        "contacts_csv": "CSV から取引先をインポートしました",
+        "fakturoid": "Fakturoid からデータをインポートしました",
+        "guest": "アカウントなしで作成した請求書を取り込みました"
+      },
+      "expense": {
+        "made_private": "経費へのアクセスを制限しました：",
+        "made_shared": "経費へのアクセス制限を解除しました："
+      },
+      "oauth_app": {
+        "oauth_granted": "アプリを連携しました：",
+        "oauth_revoked": "アプリの連携を解除しました："
+      }
+    },
+    "fields": {
+      "documentType": "書類の種類",
+      "contactId": "取引先",
+      "issueDate": "発行日",
+      "dueDate": "支払期日",
+      "taxableSupplyDate": "取引日",
+      "currency": "通貨",
+      "bankAccountId": "銀行口座",
+      "exchangeRate": "為替レート",
+      "paymentMethod": "支払方法",
+      "paymentMethodLabel": "支払方法の名称",
+      "paymentInstructions": "支払いの案内",
+      "variableSymbol": "可変シンボル",
+      "constantSymbol": "定数シンボル",
+      "specificSymbol": "特定シンボル",
+      "orderNumber": "注文番号",
+      "noteAbove": "明細の上のテキスト",
+      "noteBelow": "明細の下のテキスト",
+      "internalNote": "社内メモ",
+      "issuePlace": "発行地",
+      "issuedByName": "発行者",
+      "customFields": "カスタム項目",
+      "amountPaid": "入金額",
+      "language": "書類の言語",
+      "reverseCharge": "リバースチャージ",
+      "lineItems": "明細",
+      "total": "合計",
+      "email": "メールアドレス",
+      "invoiceNumber": "書類番号",
+      "role": "ロール",
+      "permissions": "権限",
+      "account": "口座",
+      "label": "名称",
+      "accountNumber": "口座番号",
+      "bankCode": "銀行コード",
+      "iban": "IBAN",
+      "swift": "SWIFT",
+      "sortOrder": "並び順",
+      "companyName": "会社名",
+      "legalName": "名称",
+      "ico": "会社ID",
+      "dic": "税番号",
+      "dicVatPayer": "VAT登録事業者",
+      "isVatPayer": "VAT登録事業者",
+      "addressStreet": "番地",
+      "addressCity": "市区町村",
+      "addressPostalCode": "郵便番号",
+      "addressCountry": "国",
+      "bankAccountNumber": "請求書に記載する口座番号",
+      "bankAccountBankCode": "請求書に記載する銀行コード",
+      "bankAccountIban": "請求書に記載する IBAN",
+      "bankAccountSwift": "請求書に記載する SWIFT",
+      "defaultLocale": "既定の言語",
+      "defaultDueDays": "既定の支払期間（日数）",
+      "defaultPaymentMethod": "既定の支払方法",
+      "defaultNoteBelow": "明細の下の既定テキスト",
+      "phone": "電話番号",
+      "website": "ウェブサイト",
+      "registryNote": "登記簿の記載",
+      "emailPrefs": "メール設定",
+      "templateVars": "変数",
+      "paymentMethods": "支払方法",
+      "publicProfile": "公開プロフィール",
+      "enabledModules": "モジュール",
+      "webhooks": "Webhook",
+      "aiMode": "AI モード",
+      "cardPaymentsEnabled": "カード決済",
+      "isPerson": "個人",
+      "isStarred": "スター付き",
+      "color": "色",
+      "importedInvoices": "新しい書類",
+      "importedContacts": "新しい取引先",
+      "updatedContacts": "更新された取引先",
+      "archivedPdfs": "保存した元の PDF",
+      "skippedRows": "スキップした行",
+      "numberFormat": "番号の形式",
+      "nextNumber": "次の番号",
+      "publicSlug": "リンク名",
+      "stepUp": "確認方法",
+      "vaultWrap": "保管庫のロック解除方法",
+      "sealNew": "新しい書類を暗号化",
+      "isPrivate": "非公開",
+      "ownerUserId": "担当者",
+      "contactScope": "閲覧できる取引先",
+      "vaultCategories": "オフにしたカテゴリ",
+      "accessLock": "アクセス制限",
+      "accessLockUserId": "制限した人",
+      "invoiceScope": "閲覧できる請求書",
+      "expenseScope": "閲覧できる経費",
+      "orderId": "注文",
+      "oauthClientId": "アプリ",
+      "draftReason": "下書きのままにした理由",
+      "orderIssuing": "注文の請求書発行",
+      "orderIssuingDailyLimit": "1日あたりの請求書数",
+      "orderIssuingMaxAmount": "請求書の上限額",
+      "format": "形式"
+    },
+    "values": {
+      "invoice": "請求書",
+      "proforma": "前払い請求書",
+      "credit_note": "赤伝（クレジットノート）",
+      "quote": "見積書",
+      "bank_transfer": "銀行振込",
+      "cash": "現金",
+      "card": "カード",
+      "cash_on_delivery": "代金引換",
+      "other": "その他",
+      "owner": "オーナー",
+      "admin": "管理者",
+      "accountant": "会計士",
+      "viewer": "閲覧のみ",
+      "totp": "認証アプリのコード",
+      "recovery": "リカバリーコード",
+      "password": "パスワード",
+      "recent_sign_in": "直近のログイン",
+      "passkey": "パスキー",
+      "private": "非公開",
+      "own": "自分のもののみ",
+      "edit_own": "自分のもののみ編集",
+      "all": "会社全体",
+      "issue_not_requested": "発行が要求されていません",
+      "scope_missing": "このアプリまたはキーには発行の権限がありません",
+      "order_issuing_off": "注文からの発行がオフになっています",
+      "issuer_missing": "この機能をオンにしたユーザーが、すでにオーナーまたは管理者ではありません",
+      "daily_limit_reached": "1日の上限に達しました",
+      "amount_over_limit": "金額が上限を超えています",
+      "rate_unavailable": "為替レートを取得できませんでした",
+      "issue_failed": "発行に失敗しました"
+    },
+    "cleared": "クリア済み",
+    "filters": {
+      "action": "操作",
+      "anyAction": "すべての操作",
+      "member": "ユーザー",
+      "anyMember": "すべてのユーザー",
+      "from": "開始日",
+      "to": "終了日",
+      "reset": "フィルターをクリア"
+    }
   },
   "comparePage": {
     "title": "Billanta と他サービスの比較",
@@ -10677,6 +11644,95 @@
       }
     }
   },
+  "holidays": {
+    "newYear": "元日",
+    "slovakRepublic": "スロバキア共和国成立記念日",
+    "epiphany": "公現祭",
+    "goodFriday": "聖金曜日",
+    "easterMonday": "イースターマンデー",
+    "labourDay": "メーデー",
+    "victoryDay": "ヨーロッパ戦勝記念日",
+    "cyrilMethodius": "聖キュリロスと聖メトディオスの日",
+    "janHus": "ヤン・フスの日",
+    "snp": "スロバキア民衆蜂起記念日",
+    "constitution": "憲法記念日",
+    "ourLadyOfSorrows": "悲しみの聖母の日",
+    "statehood": "チェコ国家の日",
+    "independence": "独立記念日",
+    "allSaints": "諸聖人の日",
+    "freedomDemocracy": "自由と民主主義のための闘争の日",
+    "christmasEve": "クリスマスイブ",
+    "christmasDay": "クリスマス",
+    "stStephen": "聖ステファノの日"
+  },
+  "buyerDetails": {
+    "title": "請求先情報をご入力ください",
+    "intro": "{supplier} があなた宛ての{document}を準備しています。宛名となる情報をお知らせください。",
+    "documentType": {
+      "invoice": "請求書",
+      "proforma": "前払い請求書",
+      "quote": "見積書"
+    },
+    "supplier": "発行元",
+    "amount": "金額",
+    "withoutVat": "{amount}（VAT抜き）",
+    "dueDate": "支払期日 {date}",
+    "item": "品目",
+    "quantity": "数量",
+    "total": "合計",
+    "ico": "会社ID",
+    "dic": "VAT番号",
+    "doneTitle": "ありがとうございます。情報を受け付けました",
+    "doneText": "このあと {supplier} が請求書を仕上げます。このページは閉じていただいて構いません。",
+    "privacy": "この情報は書類作成のために {supplier} にのみ共有されます。",
+    "form": {
+      "title": "請求先情報",
+      "hint": "{supplier} はこの情報を宛名として書類を作成します。",
+      "kind": "お客様の区分",
+      "company": "法人または個人事業主",
+      "person": "個人",
+      "country": "国",
+      "ico": "会社ID（IČO）",
+      "dic": "VAT番号（DIČ）",
+      "vatId": "VAT番号",
+      "lookup": "登記簿から読み込む",
+      "lookupNeedsIco": "先に会社IDを入力してください。",
+      "lookupNeedsVat": "先にVAT番号を入力してください。",
+      "lookupNotFound": "登記簿に該当がありませんでした。情報を手動でご入力ください。",
+      "lookupDone": "情報を読み込みました。内容をご確認ください。",
+      "companyName": "会社名・屋号",
+      "personName": "氏名",
+      "street": "番地・建物名",
+      "city": "市区町村",
+      "postalCode": "郵便番号",
+      "email": "請求書送付先のメールアドレス",
+      "submit": "情報を送信",
+      "errors": {
+        "invalid": "ハイライトされた項目をご確認ください。",
+        "closed": "このリンクは無効になっています。発行元に新しいリンクをご依頼ください。",
+        "submitted": "情報はすでに送信済みです。",
+        "limit": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+        "failed": "エラーが発生しました。もう一度お試しください。",
+        "field": "この項目をご確認ください。",
+        "ico_required": "チェコまたはスロバキアの会社には会社IDが必要です。",
+        "ico_format": "会社IDは8桁です。",
+        "ico_foreign": "会社ID（IČO）はチェコとスロバキアの会社のみが対象です。",
+        "dic_format": "VAT番号の形式が正しくないようです。",
+        "email_required": "発行元から連絡できるよう、メールアドレスを入力してください。",
+        "required": "この項目は必須です。",
+        "phone_format": "電話番号の形式が正しくないようです。"
+      },
+      "optional": "任意",
+      "phone": "電話番号",
+      "companySearch": "登記簿から会社を検索",
+      "companySearchHint": "会社名、会社ID、または市区町村を入力し始めて、該当する会社を選んでください。残りの項目は自動で入力されます。"
+    },
+    "trust": {
+      "verifiedAres": "{supplier} はチェコの商業登記簿（ARES）で確認済みです。",
+      "verifiedRpo": "{supplier} はスロバキアの法人登記簿（RPO）で確認済みです。",
+      "private": "このリンクは非公開です。入力した情報はこの発行元だけが閲覧できます。"
+    }
+  },
   "referrals": {
     "title": "招待してクレジットを獲得",
     "description": "知り合いの事業者や顧客を招待しましょう。有料プランを契約して継続した会社 1 社ごとに、ご自身のサブスクリプションに使えるクレジットを獲得できます。",
@@ -10927,6 +11983,107 @@
     "aiReviewed": "この記事は AI の支援を受けて下書きし、公開前に担当者が確認しています。誤りを見つけた場合は<contact>お知らせください</contact>。",
     "toc": "目次"
   },
+  "adminBlog": {
+    "title": "ブログ",
+    "description": "AIの下書きキューとすべての記事です。クリックしない限り何も公開されません。",
+    "empty": "記事はまだありません。",
+    "editTitle": "記事を編集",
+    "warningCount": "{n, plural, other {# 件の警告}}",
+    "status": {
+      "draft": "下書き",
+      "pending_review": "確認待ち",
+      "published": "公開済み",
+      "rejected": "却下"
+    },
+    "kind": {
+      "manual": "手動",
+      "tax_deadlines": "税務の期限",
+      "brief": "ブリーフからAI作成",
+      "tool_howto": "ツールの使い方",
+      "trade_invoicing": "業種別の請求書発行"
+    },
+    "drafts": {
+      "taxTitle": "月ごとの税務の期限",
+      "taxHint": "導入文とヒントはAIが書き、期限の一覧は税務カレンダーからプログラムで生成します。",
+      "year": "年",
+      "month": "月",
+      "generate": "下書きを作成",
+      "briefTitle": "ブリーフから記事を作成",
+      "briefHint": "トピック、確認済みの事実、出典を入力してください。AIがそれをもとに下書きを作成します（週3本まで）。",
+      "topic": "トピック",
+      "nothingNew": "その月はすでに記事があるか、期限がありません。",
+      "created": "下書きを作成しました。"
+    },
+    "fields": {
+      "locale": "言語",
+      "slug": "スラッグ",
+      "translationKey": "翻訳キー",
+      "title": "タイトル",
+      "description": "概要",
+      "body": "本文",
+      "bodyHint": "段落は空行で区切ってください。使用可能：## 見出し、### 小見出し、- 箇条書き、**太字**、[リンク](https://…)。",
+      "sources": "出典",
+      "sourcesPlaceholder": "タイトル | https://…  （1行に1件）",
+      "facts": "事実",
+      "factsHint": "チェック用の資料です。本文中のすべての数値は、ここまたは出典のタイトルに含まれている必要があります。空欄の場合、数値はチェックされません。"
+    },
+    "warningsTitle": "チェックで問題が見つかりました",
+    "warningsAfterSave": "警告は保存時に再計算されます。",
+    "edit": "編集",
+    "preview": "プレビュー",
+    "save": "保存",
+    "saved": "保存しました。",
+    "publishAnyway": "警告を確認しました。このまま公開します",
+    "publish": "公開",
+    "published": "記事を公開しました。",
+    "reject": "却下",
+    "rejected": "記事を却下しました。",
+    "unpublish": "公開を取り消す",
+    "unpublished": "記事を下書きに戻しました。",
+    "delete": "削除",
+    "deleteConfirm": "この記事を削除しますか？この操作は元に戻せません。",
+    "deleted": "削除しました。",
+    "saveBeforePublish": "公開されるのは保存済みのバージョンです。先に変更を保存してください。",
+    "errors": {
+      "post_has_warnings": "この記事には警告があります。確認済みであることをチェックボックスで示してください。",
+      "slug_taken": "このスラッグはこの言語ですでに使われています。",
+      "weekly_draft_limit": "今週はすでにブリーフから3本の下書きが作成されています。来週もう一度お試しください。",
+      "ai_platform_unavailable": "AIが設定されていません（APIキーがありません）。",
+      "ai_refused": "AIがこの記事の作成を拒否しました。ブリーフを変更してください。",
+      "ai_unparseable": "AIの応答を処理できませんでした。もう一度お試しください。",
+      "generic": "操作に失敗しました（{code}）。"
+    },
+    "warnings": {
+      "title_length": "タイトルは10～140文字にしてください。",
+      "description_length": "概要は50～320文字にしてください。",
+      "body_too_short": "本文が短すぎます。",
+      "body_truncated": "本文が完結した文で終わっていません。途中で切れている可能性があります。",
+      "no_sources": "出典がありません。",
+      "banned_phrase": "本文に禁止された約束や表現（例：「保証」）が含まれています。",
+      "raw_html": "本文にHTMLが含まれています。",
+      "bad_link": "リンク先は https:// またはこのサイト内のページ（/…）のみ指定できます。",
+      "unknown_number": "本文に、事実にも出典にもない数値が含まれています。",
+      "absolute_claim": "事実にない「必ず」や「絶対に～ない」といった表現が本文に含まれています。",
+      "em_dash": "本文にemダッシュが含まれています。enダッシュ「–」を使ってください。",
+      "law_reference": "本文で、事実にない条項、またはリンクが不明な法律が引用されています。"
+    },
+    "autopublish": {
+      "title": "自動投稿",
+      "hint": "自社データ（ツール、業種）から作成する下書きです。オンにした種類は、すべてのチェックに合格し、法改正に関する内容ではなく、かつその言語で過去7日間の自動投稿が{n}本以下の場合にのみ自動で公開されます。それ以外はすべて承認待ちとなり、税務の期限に関する記事は常に承認が必要です。",
+      "kinds": {
+        "tool_howto": "毎週火曜日に新しい使い方記事を1本、チェコ語とスロバキア語で。",
+        "trade_invoicing": "毎週火曜日に新しい業種を1つ、チェコ語とスロバキア語で。"
+      },
+      "thisWeek": "過去7日間の自動公開：cs {cs}/{n}、sk {sk}/{n}。",
+      "on": "自動公開はオンです。",
+      "off": "自動公開はオフです。",
+      "topic": "記事の種類",
+      "draftNext": "次のトピックを作成",
+      "allWritten": "この種類のすべてのトピックについて、その言語の記事がすでにあります。",
+      "published": "記事はすべてのチェックに合格し、公開されました。",
+      "badge": "自動"
+    }
+  },
   "unsubscribe": {
     "title": "配信停止",
     "intro": "{company} に関する{what}の配信を停止します。その他のメールは引き続き届きます。",
@@ -11097,6 +12254,161 @@
         "generic": "申請を送信できませんでした。もう一度お試しください。"
       }
     }
+  },
+  "companyLookup": {
+    "group": "登記簿から",
+    "placeholder": "会社名、個人事業主名または会社ID",
+    "empty": "見つかりませんでした。会社IDで検索するか、別の表記をお試しください。",
+    "ico": "ID",
+    "searchingSlovak": "スロバキアの登記簿も検索しています…"
+  },
+  "vatCheck": {
+    "checking": "VAT番号を確認しています…",
+    "state": {
+      "payer": "VAT納税義務者として確認済み",
+      "unreliable": "信頼性に問題のあるVAT納税義務者",
+      "not_registered": "VAT納税義務者ではありません",
+      "valid": "VIESで有効",
+      "invalid": "VIESで無効"
+    },
+    "source": {
+      "ADIS": "チェコのVAT納税義務者登録簿より",
+      "VIES": "EUのVIESシステムより",
+      "none": "情報源不明"
+    }
+  },
+  "adminAccountants": {
+    "title": "会計士ディレクトリ – 審査",
+    "description": "新規および編集された掲載情報は、承認されるまでディレクトリに表示されません。",
+    "loadError": "掲載情報を読み込めませんでした。",
+    "statusLabel": "掲載ステータス",
+    "status": {
+      "pending": "審査待ち",
+      "approved": "承認済み",
+      "rejected": "却下",
+      "withdrawn": "取り下げ"
+    },
+    "empty": "該当するものはありません。",
+    "updated": "{date} に編集",
+    "ico": "会社ID",
+    "fields": {
+      "places": "対応地域",
+      "services": "サービス",
+      "languages": "対応言語",
+      "price": "料金",
+      "contact": "連絡先"
+    },
+    "note": "会計士へのメモ",
+    "notePlaceholder": "任意。却下する場合は理由を記入してください。",
+    "approve": "承認",
+    "reject": "却下",
+    "approved": "掲載情報を承認しました。",
+    "rejected": "掲載情報を却下しました。",
+    "changed": "この間に会計士が掲載情報を編集しました。新しいバージョンを読み込みましたので、もう一度ご確認ください。",
+    "failed": "操作に失敗しました",
+    "withdrawnHint": "会計士が掲載情報を取り下げました。再度保存されたら、もう一度審査できます。",
+    "partner": {
+      "label": "パートナープログラム",
+      "status": {
+        "none": "申請なし",
+        "pending": "承認待ち",
+        "approved": "承認済み",
+        "rejected": "却下"
+      },
+      "withListing": "会計士パートナープログラムも承認する",
+      "approve": "パートナープログラムを承認",
+      "reject": "パートナープログラムを却下",
+      "revoke": "パートナープログラムを取り消す",
+      "approvedToast": "パートナープログラムを承認しました。",
+      "rejectedToast": "パートナープログラムを却下しました。",
+      "notReviewable": "パートナープログラムは、掲載情報が承認済みの場合にのみ承認できます。"
+    }
+  },
+  "annualEstimate": {
+    "year": "年",
+    "incomeCzk": "年間収入（CZK）",
+    "incomeEur": "年間収入（EUR）",
+    "income": "収入",
+    "expenses": "経費",
+    "actualMode": "実額経費",
+    "actualExpenses": "実額経費",
+    "start": "年の途中での事業",
+    "startFull": "通年",
+    "startFrom": "{date} から（{months, plural, other {# か月}}）",
+    "paidSocial": "支払済みの社会保険料（任意）",
+    "paidHealth": "支払済みの健康保険料（任意）",
+    "paidHint": "この年に支払った前払い額です。入力すると、残りの支払額または過払い額が表示されます。",
+    "balance": "支払額（+）／過払い額（−）",
+    "nextAdvance": "新しい月額前払い額",
+    "total": "税金＋保険料の合計",
+    "paramsFallback": "この年のパラメーターはまだありません。{year} 年の値を使用しています。",
+    "downloadCsv": "CSVをダウンロード",
+    "csvName": "tax-and-insurance-estimate",
+    "resultTitle": "試算結果",
+    "perMonth": "月額",
+    "disclaimer": "結果はあくまで概算であり、会計士や税理士への相談に代わるものではありません。事業所得のみを対象とし、基本の納税者控除のみを適用しています。子ども、所得控除、その他の所得は考慮していません。この結果をもとに申告や支払いを行う前に、会計士または当局のウェブサイトでご確認ください。",
+    "cz": {
+      "modes": {
+        "30": "概算経費 30 % – 事業用資産の賃貸（上限 CZK {cap}）",
+        "40": "概算経費 40 % – 自由業、著作権使用料（上限 CZK {cap}）",
+        "60": "概算経費 60 % – その他の事業（上限 CZK {cap}）",
+        "80": "概算経費 80 % – 手工業、農業（上限 CZK {cap}）"
+      },
+      "flatExpenses": "概算経費 {rate} %",
+      "profit": "所得",
+      "taxBase": "課税標準（100未満切り捨て）",
+      "taxCredit": "納税者控除",
+      "incomeTax": "所得税",
+      "incomeTaxHint": "15 %、平均賃金の36倍を超える部分は23 %。基本の納税者控除のみを適用し、子ども・配偶者・所得控除は含みません。",
+      "social": "社会保険料",
+      "socialHint": "所得の55 %に対して29.2 %。事業を営んだ各月について、主たる事業の最低基準額以上となります。",
+      "health": "健康保険料",
+      "healthHint": "所得の50 %に対して13.5 %。事業を営んだ各月について、平均賃金の半額以上となります。",
+      "params": "{year} 年は、平均賃金 CZK {wage}、納税者控除 CZK {credit}、社会保険の最低基準額を平均賃金の {share} %（主たる事業）として計算しています。",
+      "paramsShareChange": "{year} 年 {month} 月から最低基準額は {share} % に下がります（社会保険の前払い額は CZK {advance} 以上）。",
+      "startHint": "保険料の最低基準額は事業を営んだ月のみが対象です。納税者控除と概算経費の上限は満額のままです。"
+    },
+    "sk": {
+      "flatMode": "概算経費 60 %（上限 {cap}）",
+      "actualHint": "支払った社会保険料と健康保険料は含めないでください。これらは別途控除されます。",
+      "flatExpenses": "概算経費 60 %",
+      "paidInsurance": "支払済みの保険料",
+      "taxBase": "課税標準",
+      "allowance": "納税者の基礎控除（nezdaniteľná časť）",
+      "taxable": "課税対象額",
+      "incomeTax": "所得税",
+      "incomeTaxReduced": "所得税（15 %）",
+      "incomeTaxHint": "収入が EUR 100,000（2024年は EUR 60,000）以下の場合は15 %、それ以外は19 %、課税標準のうち最低生活費の176.8倍を超える部分は25 %。2026年からは EUR 43,983 まで19 %、EUR 60,349 まで25 %、EUR 75,010 まで30 %、それを超える部分は35 %です。児童手当やその他の控除は含みません。",
+      "health": "年間の健康保険料",
+      "healthHint": "算定基礎額（所得を1.486で割った額）の {rate} %。事業を営んだ各月について最低基準額以上となります。",
+      "social": "{year} 年7月からの社会保険料",
+      "socialNone": "なし",
+      "socialHint": "社会保険庁（Sociálna poisťovňa）が確定申告書をもとに決定します。基準額は所得を1.486と月数で割った額で、最低基準額と最高基準額の範囲内となります。収入が基準額未満の場合、納付義務はありません。",
+      "socialMicroHint": "収入が基準額をわずかに上回っているため、2026年7月から軽減されたミクロ拠出金（mikroodvod）が適用されます。",
+      "total": "年間の税金＋保険料",
+      "totalHint": "所得税、年間の健康保険料、および年内に支払った社会保険料です。",
+      "params": "{year} 年は、最低生活費 {zm}、概算経費の上限 {cap} として計算しています。",
+      "socialFallback": "翌年の社会保険のパラメーターはまだ公表されていません。{year} 年7月からの値を使用しています。",
+      "startHint": "健康保険の最低基準額は事業を営んだ月のみが対象です。概算経費の上限と基礎控除は満額のままです。",
+      "paidSocialHint": "年内に支払った社会保険料です。課税標準を減らします。",
+      "paidHealthHint": "年内に支払った健康保険料の前払い額です。課税標準を減らし、年次精算で清算されます。"
+    },
+    "csvNote": "備考",
+    "csvDisclaimer": "保証のない概算です。確定申告や税理士への相談に代わるものではありません。数値は使用前にご確認ください。"
+  },
+  "linkName": {
+    "title": "お客様用リンク",
+    "label": "リンクのカスタム名",
+    "placeholder": "例：web-redesign",
+    "hint": "読みやすくするためだけのものです。リンクを開くのは末尾のキーなので、すでに送ったリンクも引き続き使えます。空欄にすると標準の形式になります。",
+    "save": "保存",
+    "saved": "リンク名を保存しました",
+    "cleared": "リンクを標準の形式に戻しました",
+    "invalid": "英字、数字、ハイフンを使用してください。",
+    "failed": "保存できませんでした",
+    "copy": "コピー",
+    "copied": "リンクをコピーしました",
+    "rename": "リンク名を変更"
   },
   "demo": {
     "cta": "デモを試す",
@@ -11297,6 +12609,431 @@
       "accountant": "授業向けの設定：会計士の視点で見る VAT 登録済みの会社。「銀行」から始めます。",
       "flatTax": "授業向けの設定：定額税制度を利用する、サンプル書類のある個人事業主。請求書一覧から始めます。"
     }
+  },
+  "classroom": {
+    "title": "クラスルーム",
+    "description": "生徒が自分の会社を使って請求書発行を練習するクラスです。",
+    "loadError": "クラスルームを読み込めませんでした。ページを再読み込みしてください。",
+    "backToClasses": "クラス一覧に戻る",
+    "rejected": {
+      "title": "申請は承認されませんでした",
+      "body": "誤りと思われる場合は、学校のウェブサイトへのリンクを添えて再度申請するか、お問い合わせください。"
+    },
+    "pending": {
+      "title": "申請は承認待ちです",
+      "body": "{school} を確認しています。通常1営業日以内に完了し、結果はメールでお知らせします。"
+    },
+    "suspended": {
+      "title": "学校のアカウントは停止されています",
+      "body": "現在、生徒はクラスに参加できません。理由に心当たりがない場合は、お問い合わせください。"
+    },
+    "signedInAs": "{name} · {school}",
+    "classes": {
+      "title": "あなたのクラス",
+      "empty": "クラスはまだありません。下から最初のクラスを作成してください。",
+      "students": "{n, plural, other {生徒 # 人}}",
+      "coTeaching": "共同担当",
+      "ended": "終了、{date} に削除",
+      "until": "{date} まで"
+    },
+    "tracks": {
+      "basic": {
+        "title": "基礎",
+        "body": "初めての請求書、取引先、VAT登録のない個人事業主。小中学校向け。"
+      },
+      "standard": {
+        "title": "標準",
+        "body": "VAT、前払い請求書、赤伝（クレジットノート）、銀行、経費、見積書。高校・商業高校向け。"
+      },
+      "advanced": {
+        "title": "上級",
+        "body": "リバースチャージ、外貨、VAT申告も扱います。専門学校、大学、講座向け。"
+      }
+    },
+    "apply": {
+      "title": "教員の登録",
+      "intro": "クラスルームは教員の方は無料です。学校の確認が済むと、クラスを作成できます。",
+      "country": "国",
+      "countryCZ": "チェコ",
+      "countrySK": "スロバキア",
+      "ico": "学校ID（IČO）",
+      "lookup": "検索",
+      "schoolName": "学校名",
+      "address": "住所",
+      "level": "学校の種類",
+      "levels": {
+        "zs": "小中学校",
+        "ss": "高等学校",
+        "vos": "高等専門学校",
+        "vs": "大学",
+        "course": "講座・その他の教育"
+      },
+      "webUrl": "学校のウェブサイト",
+      "name": "お名前",
+      "subject": "担当科目",
+      "expectedStudents": "おおよその生徒数",
+      "terms": "送信すると、データ処理契約を含む<link>学校向け利用規約</link>に同意したものとみなされます。署名は不要です。",
+      "emailHint": "学校のメールアドレスを使うと承認が早くなります。同じドメインの同僚は、その後待たずに参加できます。",
+      "submit": "申請を送信"
+    },
+    "create": {
+      "title": "新しいクラス",
+      "name": "クラス名",
+      "namePlaceholder": "例：3A – 経済",
+      "track": "レベル",
+      "suggested": "おすすめ",
+      "kinds": "生徒用の会社の種類",
+      "kindsHint": "生徒は参加時に1つ選びます。1種類だけの場合は選択不要です。",
+      "language": "言語",
+      "endsAt": "授業の終了日",
+      "endsAtHint": "終了後、クラスは30日間閲覧のみとなり、その後削除されます。空欄にすると学年末になります。",
+      "seeded": "サンプルデータで開始",
+      "seededHint": "練習用に、会社にいくつかの取引先と請求書が登録されます。オフの場合は空の状態で始まります。",
+      "submit": "クラスを作成"
+    },
+    "invite": {
+      "title": "同僚を招待",
+      "body": "{school} の同僚は、登録するとすぐに承認済みの教員になります。",
+      "placeholder": "colleague@school.cz",
+      "submit": "招待を送信",
+      "sent": "招待を送信しました。"
+    },
+    "detail": {
+      "copied": "コピーしました。",
+      "owner": "作成者：{name}",
+      "endedTitle": "授業は終了しました",
+      "endedBody": "クラスは現在閲覧のみです。延長しない場合、{date} に削除されます。",
+      "join": {
+        "title": "参加コード",
+        "body": "生徒はリンクを開くか、/join でコードを入力します。メールアドレスやパスワードは不要です。",
+        "copy": "リンクをコピー",
+        "rotate": "新しいコード",
+        "rotateConfirm": "古いコードは使えなくなります。すでにクラスにいる生徒には影響しません。続けますか？",
+        "open": "参加受付中（{n} / {max}）"
+      },
+      "retention": {
+        "title": "クラスの有効期間",
+        "endsAt": "授業の終了日",
+        "deletesAt": "削除日",
+        "body": "終了後、生徒の会社は30日間閲覧でき、その後削除されます。授業終了の1か月前と1週間前にメールでお知らせします。",
+        "pickDate": "新しい終了日（任意）",
+        "extend": "1学年分延長",
+        "extendTo": "選択した日まで延長",
+        "extended": "クラスを延長しました。",
+        "download": "進捗をダウンロード（CSV）"
+      },
+      "students": {
+        "title": "{n, plural, other {生徒（#）}}",
+        "empty": "まだ誰も参加していません。生徒にリンクまたはコードを送ってください。",
+        "nickname": "ニックネーム",
+        "code": "個人コード",
+        "open": "会社を開く",
+        "newCode": "新しいコード",
+        "newCodeConfirm": "{name} の新しい個人コードを作成しますか？古いコードは使えなくなり、生徒はログアウトされます。",
+        "newCodeTitle": "新しい個人コード",
+        "newCodeBody": "このコードを生徒に渡してください。生徒は /join の「個人コードを持っている」から入力します。",
+        "remove": "削除",
+        "removeConfirm": "{name} を会社ごと削除しますか？この操作は元に戻せません。",
+        "kinds": "会社の種類：{kinds}"
+      },
+      "teachers": {
+        "title": "教員",
+        "ownerLabel": "作成者",
+        "remove": "削除",
+        "pick": "同僚を選択",
+        "add": "共同担当を追加",
+        "none": "同じ学校の教員はまだ誰もいません。同僚はクラス一覧から招待できます。"
+      },
+      "delete": {
+        "title": "クラスを削除",
+        "body": "クラスとすべての生徒の会社を削除します。この操作は元に戻せません。",
+        "confirm": "{name} と、そのすべての生徒の会社を本当に削除しますか？",
+        "submit": "クラスを削除"
+      }
+    },
+    "milestones": {
+      "contact_created": "取引先",
+      "invoice_issued": "請求書",
+      "invoice_vat": "VAT付き請求書",
+      "invoice_foreign_currency": "外貨",
+      "invoice_reverse_charge": "リバースチャージ",
+      "proforma_converted": "前払い請求書 → 請求書",
+      "quote_created": "見積書",
+      "credit_note_issued": "赤伝（クレジットノート）",
+      "invoice_paid": "入金",
+      "bank_matched": "消込済みの入金",
+      "expense_recorded": "経費",
+      "recurring_created": "定期請求書",
+      "time_logged": "工数記録"
+    },
+    "banner": {
+      "student": "{nickname} · クラス {className}",
+      "teacher": "{nickname} の会社 · クラス {className}",
+      "practice": "練習用の会社です。実際には何も送信されません。{date} に削除されます。",
+      "ended": "クラスは終了しました。閲覧やPDFのダウンロードはできますが、変更はできません。{date} に削除されます。",
+      "showCode": "個人コードを表示",
+      "leave": "ログアウト",
+      "leaveConfirm": "ログアウトしますか？個人コードを使えば戻ってこられます。",
+      "backToClass": "クラスに戻る",
+      "team": "チーム {team} · クラス {className}",
+      "teacherTeam": "チーム {team} の会社 · クラス {className}",
+      "teamName": "チーム {team}",
+      "accountant": "{who} の帳簿を担当しています · クラス {className}",
+      "modes": {
+        "review": "確認のみ：すべて閲覧できますが、変更はできません。",
+        "bookkeeper": "経費や入出金を記録し、レポートを作成します。請求書はオーナーが発行します。",
+        "full": "請求書を含め、会社の書類業務をすべて担当します。"
+      }
+    },
+    "errors": {
+      "generic": "エラーが発生しました。もう一度お試しください。",
+      "classroom_already_teacher": "このアカウントはすでに教員として登録されています。",
+      "classroom_application_pending": "申請はすでに承認待ちです。",
+      "classroom_too_many_applications": "このアカウントからの申請が多すぎます。しばらくしてからもう一度お試しください。",
+      "classroom_too_many_invites": "本日は同僚を招待しすぎました。明日もう一度お試しください。",
+      "classroom_not_teacher": "この操作は承認済みの教員のみが行えます。",
+      "classroom_class_limit": "有効なクラス数の上限に達しました。古いクラスを削除するか、期間終了をお待ちください。",
+      "classroom_invalid_end": "終了日は未来の日付で、13か月以内である必要があります。",
+      "classroom_owner_only": "この操作はクラスを作成した教員のみが行えます。",
+      "classroom_invalid_teacher": "この同僚は追加できません。同じ学校の承認済み教員である必要があります。",
+      "classroom_school_suspended": "学校のアカウントは停止されています。お問い合わせください。",
+      "classroom_not_found": "クラスまたは生徒はすでに存在しません。",
+      "classroom_ended": "クラスは終了しており、現在は閲覧のみです。",
+      "not_found": "見つかりません。",
+      "forbidden": "この操作を行う権限がありません。",
+      "classroom_closed": "クラスは終了または停止されているため、新しく作成することはできません。",
+      "classroom_invalid_kind": "このクラスではこの会社の種類を使用していません。",
+      "classroom_unavailable": "現在、会社にデータを用意できませんでした。もう一度お試しください。",
+      "classroom_team_limit": "このクラスのチーム数は上限に達しています。",
+      "classroom_team_name_taken": "このクラスにはすでに同じ名前のチームがあります。",
+      "classroom_team_taken": "この生徒はすでに別のチームに所属しています。",
+      "classroom_team_full": "チームは満員です。",
+      "classroom_team_empty": "チームにはまだメンバーがいません。先に誰かを追加してください。",
+      "classroom_company_limit": "これ以上会社を作成できません。生徒またはチームごとに最大3社までです。",
+      "classroom_company_owner": "生徒またはチームを選択してください。",
+      "classroom_partner_same": "異なる2つの会社を選択してください。",
+      "classroom_accountant_member": "この生徒はすでにこの会社のオーナーまたはチームメンバーです。",
+      "classroom_accountant_limit": "この生徒はすでに上限数の会社の帳簿を担当しています。",
+      "classroom_invalid_mode": "このクラスではこのモードを使用できません。"
+    },
+    "groups": {
+      "teamOwner": "チーム {name}",
+      "teams": {
+        "title": "チーム",
+        "body": "チームのメンバーは1つの共有の会社で作業します。各生徒が所属できるチームは1つまでです。",
+        "empty": "チームはまだありません。",
+        "name": "チーム名",
+        "create": "チームを作成",
+        "addMember": "生徒を追加",
+        "removeMember": "{name} をチームから外す",
+        "delete": "チームを削除",
+        "deleteConfirm": "チーム {name} とその会社を削除しますか？生徒自身の会社は残ります。"
+      },
+      "companies": {
+        "title": "追加の会社",
+        "body": "生徒やチームは、仕入先に対する顧客など、別の会社を持つこともできます。生徒の会社と同じようにデータが用意され、クラスとともに削除されます。",
+        "empty": "他の会社はまだありません。",
+        "owner": "対象",
+        "kind": "会社の種類",
+        "label": "会社名（任意）",
+        "create": "会社を作成",
+        "created": "会社を作成しました。",
+        "open": "会社を開く",
+        "delete": "会社を削除",
+        "deleteConfirm": "会社 {name} を削除しますか？この操作は元に戻せません。",
+        "progress": "{max} 件中 {n} 件完了"
+      },
+      "partners": {
+        "title": "取引パートナー",
+        "body": "クラス内の2つの会社がお互いを取引先として登録し、相互に請求書を発行できるようにします。受け取った側の会社は、相手の請求書を経費として記録します。",
+        "a": "1つ目の会社",
+        "b": "2つ目の会社",
+        "submit": "接続",
+        "done": "{n, plural, =0 {これらの会社はすでにお互いを登録済みです。} other {取引先を # 件追加しました。}}"
+      },
+      "accountants": {
+        "title": "会計士役の生徒",
+        "body": "生徒がクラス内の別の会社の会計士となり、自分の会社と同じように切り替えて使えます。モードによって、その会社でできることが決まります。",
+        "empty": "まだ誰も他の会社の帳簿を担当していません。",
+        "student": "生徒",
+        "company": "会社",
+        "mode": "モード",
+        "assign": "割り当て",
+        "remove": "削除",
+        "row": "{student} が帳簿を担当：{company}",
+        "modes": {
+          "review": {
+            "title": "確認",
+            "hint": "会計士はすべてを閲覧できますが、変更はできません。クラスメートの書類のチェックに適しています。"
+          },
+          "bookkeeper": {
+            "title": "記帳担当",
+            "hint": "会計士は経費、銀行、レポートを記録し、請求書は閲覧のみです。請求書はオーナーが発行します。"
+          },
+          "full": {
+            "title": "フルアクセス",
+            "hint": "会計士は、請求書の発行や取り消しを含め、オーナーができることをすべて行えます。"
+          }
+        }
+      }
+    }
+  },
+  "classroomJoin": {
+    "title": "クラスに参加",
+    "notFound": {
+      "title": "クラスが見つかりませんでした",
+      "body": "コードを確認するか、先生に新しいリンクをもらってください。",
+      "retry": "コードをもう一度入力"
+    },
+    "signedIn": {
+      "title": "自分のアカウントでログインしています",
+      "body": "クラスへの参加にアカウントは使いません。ログアウトするか、プライベートウィンドウでリンクを開いてください。"
+    },
+    "heading": "クラス {className}",
+    "ended": "このクラスの授業は終了しました。自分の会社の閲覧のみできます。",
+    "closed": "先生が参加受付を締め切りました。すでにクラスにいる場合は、個人コードを使ってください。",
+    "nickname": "ニックネーム",
+    "nicknameHint": "フルネームは使わないでください。先生がわかるニックネームで十分です。",
+    "kind": "どんな会社を経営しますか？",
+    "join": "クラスに参加",
+    "joining": "会社を準備しています…",
+    "privacy": "メールアドレスやパスワードは不要です。会社は練習用で、クラス終了の30日後に削除されます。",
+    "privacyLink": "<link>保存するデータと閲覧できる人</link>",
+    "haveCode": "すでにクラスに参加していて、個人コードを持っている",
+    "personalCode": "個人コード",
+    "personalCodeHint": "コードは最初に参加したときに表示されました。わからない場合は、先生に新しいコードをもらってください。",
+    "reenter": "自分の会社に戻る",
+    "newHere": "初めて参加する",
+    "done": {
+      "title": "ようこそ、{nickname} さん！",
+      "body": "これがあなたの個人コードです。メモしておいてください。別の端末やログアウト後に、自分の会社に戻るときに使います。",
+      "copy": "コードをコピー",
+      "copied": "コードをコピーしました。",
+      "continue": "メモしたので続ける"
+    },
+    "errors": {
+      "classroom_not_found": "このコードのクラスは見つかりませんでした。",
+      "classroom_closed": "このクラスの参加受付は締め切られています。",
+      "classroom_class_full": "クラスは満員です。先生に伝えてください。",
+      "classroom_school_full": "学校の生徒数が上限に達しています。先生に伝えてください。",
+      "classroom_nickname_taken": "このニックネームはクラスの誰かがすでに使っています。別のものを選んでください。",
+      "classroom_invalid_nickname": "ニックネームは2～30文字で、英字・数字・スペース・ピリオドが使えます。",
+      "classroom_invalid_kind": "表示されている会社の種類から1つ選んでください。",
+      "classroom_reenter_invalid": "この個人コードは見つかりません。確認するか、先生に新しいコードをもらってください。",
+      "classroom_locked_out": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+      "classroom_signed_in": "自分のアカウントでログインしています。ログアウトするか、プライベートウィンドウを使ってください。",
+      "classroom_unavailable": "現在、参加できません。しばらくしてからもう一度お試しください。",
+      "rate_limited": "このネットワークからの試行回数が多すぎます。数分後にもう一度お試しください。",
+      "not_found": "クラス機能は有効になっていません。",
+      "forbidden": "リクエストが拒否されました。ページを再読み込みして、もう一度お試しください。"
+    }
+  },
+  "adminClassroom": {
+    "title": "クラスルーム – 教員の申請",
+    "description": "学校と教員を確認してください。承認すると、学校とそのメールドメインも確認済みになります。",
+    "loadError": "申請を読み込めませんでした。",
+    "empty": "申請はありません。",
+    "status": {
+      "pending": "審査待ち",
+      "approved": "承認済み",
+      "rejected": "却下"
+    },
+    "emailVerified": "メール確認済み",
+    "emailUnverified": "メール未確認",
+    "ico": "ID",
+    "fields": {
+      "school": "学校",
+      "address": "住所",
+      "web": "ウェブサイト",
+      "schoolState": "学校のステータス",
+      "subject": "担当科目",
+      "expectedStudents": "生徒数",
+      "invited": "招待",
+      "note": "メモ"
+    },
+    "verification": {
+      "pending": "未確認",
+      "verified": "確認済み",
+      "rejected": "却下"
+    },
+    "suspended": "停止中",
+    "invitedYes": "同じ学校の同僚から招待",
+    "domain": "学校のメールドメイン",
+    "domainHint": "このドメインの同僚は自動的に承認されます。学校のドメインであること（gmail などではないこと）を確認してから入力してください。",
+    "note": "メモ",
+    "noteHint": "却下した場合、教員にメールで送られます。",
+    "approve": "承認",
+    "reject": "却下",
+    "approved": "教員を承認しました。",
+    "rejected": "申請を却下しました。",
+    "suspend": "学校を停止",
+    "unsuspend": "学校を復元",
+    "suspendConfirm": "{school} を停止しますか？すべてのクラスで新しい生徒の参加が締め切られ、教員は生徒の会社にアクセスできなくなります。",
+    "suspendedDone": "学校を停止しました。",
+    "unsuspended": "学校を復元しました。",
+    "failed": "失敗しました",
+    "rejectConfirm": "{name} を却下しますか？この教員のクラスは終了して30日間閲覧のみとなり、他のクラスからも外されます。",
+    "manage": "管理"
+  },
+  "offline": {
+    "offline": "オフライン",
+    "offlineHint": "接続がありません。下書きはこの端末に保存され、オンラインに戻ったときに送信されます。",
+    "waiting": "{count, plural, other {# 件待機中}}",
+    "title": "同期待ち",
+    "onlineNote": "自動的に送信されます。下書きはお客様には送信されず、番号も付きません。",
+    "offlineNote": "この端末がオンラインに戻ると送信されます。",
+    "kindContact": "取引先",
+    "kindInvoice": "下書き",
+    "statusPending": "同期待ち",
+    "statusFailed": "保存できませんでした（{code}）",
+    "statusConflict": "この会社IDの取引先はすでに存在します：{name}",
+    "useExisting": "既存の取引先を使用",
+    "retry": "再試行",
+    "discard": "破棄",
+    "discardConfirm": "この項目を破棄しますか？この端末から削除され、送信されることはありません。",
+    "leaveConfirm": "{count, plural, other {# 件の下書きがまだ同期されていません}}。続けると、同期待ちのものはすべてこの端末から削除されます。続けますか？",
+    "contactQueued": "取引先はこの端末に保存され、オンラインになると送信されます。",
+    "invoiceQueued": "請求書の下書きはこの端末に保存され、オンラインになるとすぐに送信されます。",
+    "noCustomer": "取引先なし",
+    "queuedContact": "同期待ちの取引先",
+    "issueNeedsConnection": "請求書の発行には接続が必要です。下書きとして保存し、オンラインになってから発行してください。",
+    "issueNeedsSyncedCustomer": "取引先がまだサーバーに届いていません。請求書を下書きとして保存し、取引先の同期後に発行してください。",
+    "editNeedsConnection": "保存済みの書類の編集には接続が必要です。",
+    "searchNeedsConnection": "取引先や登記簿の検索には接続が必要です。オフラインでは、スター付きの取引先またはオフラインで作成した取引先を選択できます。",
+    "formNote": "オフラインです。下書きはこの端末に保存され、オンラインになると送信されます。番号は発行時に付きます。",
+    "aiNeedsConnection": "AIと音声入力には接続が必要です。テキストはここに残るので、オンラインに戻ってから実行してください。",
+    "copyNeedsConnection": "他の請求書からのコピーには接続が必要です。",
+    "kindVoice": "音声メモ",
+    "voiceRecord": "音声メモを録音",
+    "voiceStop": "録音を停止 {time} / {max}",
+    "voiceLabel": "音声メモ（{duration}）",
+    "voiceQueued": "音声メモはこの端末に保存されました。オンラインになると、確認用の請求書の下書きになります。",
+    "voiceHint": "オフラインです。請求書の内容を音声メモで吹き込んでください。オンラインになると文字起こしして、確認用の下書きを用意します。発行はご自身で行います。",
+    "voiceUnsupported": "このブラウザでは録音できません。",
+    "voiceMicDenied": "Billanta にはマイクへのアクセスが必要です。ブラウザの設定で許可してください。",
+    "voiceTooShort": "録音が短すぎます。",
+    "voiceTooLong": "録音が大きすぎます。もう少し短くしてください。",
+    "voiceNotSaved": "音声メモをこの端末に保存できませんでした。",
+    "voiceErrors": {
+      "voice_unavailable": "現在、音声メモは利用できません。後でもう一度お試しいただくか、メモを破棄してください。",
+      "voice_empty": "録音から音声を聞き取れませんでした。",
+      "voice_too_large": "録音が大きすぎて処理できません。",
+      "ai_disabled": "この会社ではAIがオフになっています。設定 → AI でオンにするか、メモを破棄してください。",
+      "ai_key_missing": "ご自身のAIキーがありません。設定 → AI で追加してください。"
+    }
+  },
+  "shareQr": {
+    "button": "共有／QRコード",
+    "title": "このページを共有",
+    "lead": "スマートフォンでQRコードを読み取るか、ポスターやスライド用にダウンロードしてください。",
+    "alt": "{url} へのQRコード",
+    "promoLabel": "プロモーションコード（任意）",
+    "promoPlaceholder": "例：MEETUP26",
+    "promoHint": "コードを指定すると、QRコードはイベントやコワーキングなどのグループ参加ページにつながります。コードは当社が発行するため、作ったコードは使えません。",
+    "copy": "リンクをコピー",
+    "copied": "リンクをコピーしました。",
+    "failed": "うまくいきませんでした。もう一度お試しください。",
+    "share": "スマートフォンから共有"
   },
   "schools": {
     "seoTitle": "学校向け Billanta – 授業で無料で使える請求書発行",
@@ -12081,6 +13818,242 @@
       "contactBody": "貴社のプラットフォームと販売事業者についてお聞かせください。コード、QR コード、そのまま使える短い紹介文をお送りします。"
     }
   },
+  "adminPosters": {
+    "title": "ポスターとチラシ",
+    "description": "学校、クリエイター、イベント、自治体の掲示板向けの、QRコード付きA4・A5ポスターとA6チラシです。そのまま印刷でき、白黒にも対応しています。",
+    "fields": {
+      "template": "対象",
+      "lang": "ポスターの言語",
+      "target": "QRコードのリンク先",
+      "size": "サイズ",
+      "promo": "プロモーションコード（任意）",
+      "event": "イベント名（任意）",
+      "tabs": "切り取り式の短冊"
+    },
+    "templates": {
+      "school": "学校",
+      "courses": "職業訓練・起業講座",
+      "creators": "クリエイター・フリーランス",
+      "communities": "小規模事業者のコミュニティ",
+      "event": "イベント（ワークショップ、ミートアップ）",
+      "coworking": "コワーキング（会員向け）",
+      "local": "地元の職人（掲示板）",
+      "expats": "在住外国人（英語）",
+      "generic": "一般"
+    },
+    "langs": {
+      "cs": "チェコ語",
+      "sk": "スロバキア語",
+      "en": "英語"
+    },
+    "targets": {
+      "demo": "デモ",
+      "pricing": "料金",
+      "signup": "登録",
+      "home": "トップページ",
+      "forSchools": "学校向けページ",
+      "forCreators": "クリエイター向けページ",
+      "events": "イベントページ",
+      "forCourses": "講座向け（/for-courses）",
+      "forCommunities": "コミュニティ向け（/for-communities）",
+      "forExpats": "在住外国人向け（/for-expats）"
+    },
+    "sizes": {
+      "a4": "A4ポスター",
+      "a3": "A3ポスター",
+      "a5": "A5ポスター",
+      "a6": "A6チラシ",
+      "a6x4": "A6チラシ（A4用紙に4枚）"
+    },
+    "eventPlaceholder": "例：Startup Weekend Brno",
+    "tabsHint": "掲示板用の、QRコードとアドレス入りの切り取り式短冊です。",
+    "apply": "プレビューを更新",
+    "print": "印刷",
+    "printHint": "印刷ダイアログで倍率を100 %に設定し、ヘッダーとフッターをオフにしてください。PDFにする場合は「PDFに保存」を選択します。",
+    "qrTarget": "QRコードのリンク先：",
+    "promoHint": "コードを指定すると、QRコードは /join/CODE につながり、手入力できるようコードが大きく印刷されます。"
+  },
+  "posters": {
+    "scan": "読み取るか、アクセスしてください",
+    "codeLabel": "あなたのコード",
+    "eventLine": "{event} の参加者の方へ",
+    "foot": "月10件まで無料。カード登録は不要です。",
+    "tabTitle": "オンライン請求書",
+    "templates": {
+      "school": {
+        "eyebrow": "生徒と先生のために",
+        "headline": "チャイムが鳴る前に、初めての請求書を発行しよう。",
+        "lead": "メールアドレスもパスワードも不要なデモ会社。架空のデータで、VAT、QR決済、督促を試せます。",
+        "benefits": [
+          {
+            "title": "登録不要のデモ",
+            "text": "24時間使えるサンプル会社。メール送信も課金もありません。"
+          },
+          {
+            "title": "本番と同じ",
+            "text": "請求書の記載要件、VAT、ISDOC、会計士向けの画面を同じデータで体験できます。"
+          },
+          {
+            "title": "起業するときに",
+            "text": "サンプルを削除して、ご自身の会社IDで自分のアカウントをそのまま使い続けられます。"
+          }
+        ]
+      },
+      "creators": {
+        "eyebrow": "クリエイター・フリーランスのために",
+        "headline": "契約がまとまったら、30秒で請求書を送信。",
+        "lead": "ブランドや代理店に、コルナまたはユーロで請求。QR決済とEUのVAT番号チェックに対応。",
+        "benefits": [
+          {
+            "title": "請求書にQR決済",
+            "text": "取引先は口座番号を入力し直さずに、銀行アプリから支払えます。"
+          },
+          {
+            "title": "EUの取引先",
+            "text": "VIESでのVAT番号チェックと、請求書へのリバースチャージ表示。"
+          },
+          {
+            "title": "音声メッセージから請求書",
+            "text": "Telegram や WhatsApp で吹き込むだけ。Billanta が下書きを作り、あなたが確認します。"
+          }
+        ]
+      },
+      "event": {
+        "eyebrow": "ワークショップ・ミートアップのために",
+        "headline": "ここからすぐに請求書を。ノートPCでもスマホでも。",
+        "lead": "フリーランスと小規模事業者のための、チェコ・スロバキアの請求書サービス。ISDOC、VAT、商業登記簿、VIESをすべてのプランで利用できます。",
+        "benefits": [
+          {
+            "title": "会社IDを入力すれば、残りは自動入力",
+            "text": "チェコとスロバキアの商業登記簿から取引先情報を取得します。"
+          },
+          {
+            "title": "会計士に必要なものをそのまま",
+            "text": "ISDOCに加え、Pohoda と Money S3 向けのエクスポート。"
+          },
+          {
+            "title": "上限額を見守ります",
+            "text": "VAT登録の基準に対する売上高と、期限入りの税務カレンダー。"
+          }
+        ]
+      },
+      "local": {
+        "eyebrow": "職人・個人事業主のために",
+        "headline": "現場で、スマホから請求書を。",
+        "lead": "お客様の会社ID、品目、金額を入力するだけ。Billanta がVATを計算し、QR決済を付けて請求書をメールで送ります。",
+        "benefits": [
+          {
+            "title": "たまに使うだけなら無料",
+            "text": "月10件まで含まれ、カード登録は不要です。"
+          },
+          {
+            "title": "お客様にQRコード",
+            "text": "口座番号を入力し直さずに、その場でスマホから支払えます。"
+          },
+          {
+            "title": "インストール不要",
+            "text": "スマホでもパソコンでも使え、データはバックアップされます。"
+          }
+        ]
+      },
+      "generic": {
+        "eyebrow": "オンライン請求書",
+        "headline": "QR決済付きの請求書を30秒で。",
+        "lead": "チェコ、スロバキアほか20か国のフリーランスと小規模事業者向け。書類の手間なし、インストール不要。",
+        "benefits": [
+          {
+            "title": "ISDOC、VAT、CZ・SK対応",
+            "text": "チェコとスロバキアのルールに沿って、コルナまたはユーロで請求書を作成。"
+          },
+          {
+            "title": "ARESから情報を取得",
+            "text": "会社IDを入力すれば、取引先情報が自動入力されます。"
+          },
+          {
+            "title": "督促は自動で送信",
+            "text": "請求書の支払期日が過ぎると、お客様にメールでお知らせします。"
+          }
+        ]
+      },
+      "courses": {
+        "eyebrow": "起業講座のために",
+        "headline": "事業は最初の請求書から始まります。今日、送ってみましょう。",
+        "lead": "サンプル会社で練習し、会社IDを取得したらそのまま本番で使えます。",
+        "benefits": [
+          {
+            "title": "登録不要のデモ",
+            "text": "24時間使えるサンプル会社。メールアドレスもパスワードも不要です。"
+          },
+          {
+            "title": "会社IDから取引先を登録",
+            "text": "IDを入力すれば、商業登記簿から情報が自動入力されます。"
+          },
+          {
+            "title": "上限額と期限",
+            "text": "VAT登録の基準に対する売上高と、期限入りの税務カレンダー。"
+          }
+        ]
+      },
+      "communities": {
+        "eyebrow": "小規模事業者のコミュニティのために",
+        "headline": "書類仕事を減らして、本業に時間を。",
+        "lead": "個人事業主と小規模事業者のための請求書サービス。スマホでもパソコンでも。",
+        "benefits": [
+          {
+            "title": "QR決済付きの請求書",
+            "text": "取引先は口座番号を入力し直さずに、銀行アプリから支払えます。"
+          },
+          {
+            "title": "会計士に必要なものをそのまま",
+            "text": "ISDOCに加え、Pohoda と Money S3 向けのエクスポート。"
+          },
+          {
+            "title": "督促は自動で送信",
+            "text": "請求書の支払期日が過ぎると、お客様にメールでお知らせします。"
+          }
+        ]
+      },
+      "coworking": {
+        "eyebrow": "コワーキング会員のために",
+        "headline": "コーヒーが冷める前に、請求書が完成。",
+        "lead": "フリーランスと小規模事業者のための請求書サービス。ノートPCでもスマホでも。",
+        "benefits": [
+          {
+            "title": "会社IDを入力すれば、残りは自動入力",
+            "text": "チェコとスロバキアの商業登記簿から取引先情報を取得します。"
+          },
+          {
+            "title": "QR決済付きの請求書",
+            "text": "取引先は口座番号を入力し直さずに、銀行アプリから支払えます。"
+          },
+          {
+            "title": "会計士に必要なものをそのまま",
+            "text": "ISDOCに加え、Pohoda と Money S3 向けのエクスポート。"
+          }
+        ]
+      },
+      "expats": {
+        "eyebrow": "チェコ・スロバキア在住の外国人のために",
+        "headline": "チェコの請求書を、英語で。",
+        "lead": "アプリはすべて英語で使えます。請求書はチェコとスロバキアのルールに沿って作成されます。",
+        "benefits": [
+          {
+            "title": "2か国語の請求書",
+            "text": "項目名はチェコ語と英語で併記（例：Datum vystavení / Issue date）。"
+          },
+          {
+            "title": "ユーロ、ドルなどに対応",
+            "text": "取引日のチェコ国立銀行（ČNB）レートが自動入力され、VATはCZKに換算されます。"
+          },
+          {
+            "title": "会社IDから取引先を登録",
+            "text": "IČOを入力すれば、登記簿から情報が自動入力されます。"
+          }
+        ]
+      }
+    },
+    "scanOrType": "読み取るか、次のアドレスでコードを入力："
+  },
   "promo": {
     "signupNote": "プロモーションコード {code} は、会社の設定が完了した時点で適用されます。",
     "appliedToast": "プロモーションコード {code} を適用しました：{benefit}。",
@@ -12107,6 +14080,68 @@
       "promo_plan_conflict": "この会社は別のプランを支払い済みです。その期間が終了した後にコードを利用できます。",
       "promo_rate_limited": "試行回数が多すぎます。1 時間後にもう一度お試しください。",
       "forbidden": "プロモーションコードを利用できるのは、会社のオーナーまたは管理者のみです。"
+    }
+  },
+  "adminPromoCodes": {
+    "title": "プロモーションコード",
+    "description": "イベント、クリエイター、学校向けのコードです。コードはオフにするだけで削除はしません。利用済みの会社は引き続き特典を保持します。",
+    "loadError": "プロモーションコードを読み込めませんでした。",
+    "empty": "プロモーションコードはまだありません。",
+    "failed": "失敗しました",
+    "created": "コードを作成しました。",
+    "activated": "コードをオンにしました。",
+    "deactivated": "コードをオフにしました。",
+    "activate": "オンにする",
+    "deactivate": "オフにする",
+    "inactive": "オフ",
+    "validity": "有効期間 {from} – {until}",
+    "used": "{used} 件利用",
+    "usedOf": "{used} / {max} 件利用",
+    "paying": "{count, plural, other {有料 # 件}}",
+    "kind": {
+      "event": "イベント",
+      "creator": "クリエイター",
+      "school": "学校",
+      "other": "その他"
+    },
+    "form": {
+      "title": "新しいコード",
+      "code": "コード",
+      "kind": "種類",
+      "benefitType": "特典",
+      "trialDays": "トライアル日数",
+      "freeMonths": "無料期間（月）",
+      "value": "金額",
+      "plan": "プラン",
+      "maxRedemptions": "最大利用回数",
+      "unlimited": "無制限",
+      "ownerLabel": "所有者",
+      "ownerPlaceholder": "例：Startup Week Brno",
+      "validFrom": "有効期間の開始",
+      "validUntil": "有効期間の終了",
+      "note": "メモ",
+      "submit": "コードを作成",
+      "referralCode": "クリエイターの紹介コード",
+      "referralPlaceholder": "任意。報酬の対象になります",
+      "businessPreset": "事業の種類",
+      "presetNone": "利用者が選択",
+      "defaultLocale": "ページの言語",
+      "localeVisitor": "訪問者の言語",
+      "moreDetails": "その他の設定"
+    },
+    "errors": {
+      "code_taken": "このコードはすでに存在します。",
+      "invalid_dates": "終了日が開始日より前になっています。",
+      "referral_unknown": "その紹介コードは存在しません。"
+    },
+    "referrer": "紹介者 {code}",
+    "copyLink": "リンクをコピー",
+    "copied": "リンクをコピーしました。",
+    "downloadQr": "QRコードをダウンロード",
+    "locale": {
+      "cs": "チェコ語",
+      "sk": "スロバキア語",
+      "en": "英語"
     }
   },
   "join": {
@@ -12745,6 +14780,209 @@
       ]
     }
   },
+  "taxReturn": {
+    "metaTitle": "確定申告用サマリー",
+    "title": "確定申告用サマリー {year}",
+    "titleSk": "確定申告用サマリー {year}（スロバキア）",
+    "back": "レポート",
+    "notAdvice": "書類の集計であり、税務アドバイスではありません。申告前に、必要に応じて会計士と一緒に数値をご確認ください。申告内容の責任はご自身にあります。",
+    "noTenant": "先に会社の請求情報を入力してください。",
+    "loadError": "サマリーを読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "ratesUnavailable": "一部の外貨建て書類に為替レートがなく、取得もできませんでした。しばらくしてからもう一度お試しください。",
+    "yearLabel": "年",
+    "downloadPdf": "PDFをダウンロード",
+    "downloadCsv": "CSVをダウンロード",
+    "runningYear": "{year} 年はまだ進行中です。数値は年末まで変わり、その申告は翌年に行います。",
+    "income": "入金済み請求書からの収入",
+    "incomeAccrual": "発行済み請求書からの収入",
+    "invoiceCount": "{count, plural, other {書類 # 件}}、赤伝（クレジットノート）は差し引き済み",
+    "actualExpenses": "実額経費の合計",
+    "expenseCount": "{count, plural, other {経費 # 件}}",
+    "basisCash": "現金主義の記録：収入は入金日、経費は支払日で計上。",
+    "basisAccrual": "発生主義の会計：収入は取引日で計上。",
+    "vatPayerYes": "VAT登録事業者のため、金額はVAT抜きです。",
+    "vatPayerNo": "VAT登録事業者ではないため、金額は総額です。",
+    "missingRates": "{count, plural, other {為替レートのない外貨建て書類 # 件は含まれていません。}}",
+    "categoriesTitle": "カテゴリー別の経費",
+    "uncategorised": "未分類",
+    "noExpenses": "この年の経費はありません。",
+    "legalEntity": "法人は法人所得税の申告（DPPO）を行います。概算経費と定額税は適用されず、利益は会計帳簿で決まります。これらの合計は照合用としてお使いください。",
+    "legalEntitySk": "法人は法人所得税の申告（DPPO）を行います。概算経費は適用されず、利益は会計帳簿で決まります。これらの合計は照合用としてお使いください。",
+    "flatTitle": "概算経費と実額経費の比較",
+    "flatTitleSk": "概算経費と実額経費の比較",
+    "flatLead": "チェコ所得税法 § 7 (7) により、実額経費の代わりに収入の一定割合を経費として計上できます。割合は事業内容によって異なり、それぞれ年間の上限があります。",
+    "flatLeadSk": "スロバキアでは概算経費率は1種類（§ 6 (10) ZDP）で、年間の上限があります。支払った保険料はこれとは別に控除されます。",
+    "rateLabel": "事業内容",
+    "rates": {
+      "30": "30 % – 事業用資産の賃貸。",
+      "40": "40 % – 自由業や特別法に基づくその他の事業、著作権収入。",
+      "60": "60 % – その他の営業（大半の一般・資格・許可営業）。",
+      "80": "80 % – 手工業、農業、林業、水管理業。"
+    },
+    "flatRow": "概算経費率 {rate} %（上限 {cap}）",
+    "capped": "上限",
+    "better": {
+      "flat": "{rate} %の概算経費のほうが、実額経費より経費が多くなります。",
+      "actual": "実額経費のほうが、{rate} %の概算経費より多くなります。",
+      "equal": "{rate} %の概算経費と実額経費は同額です。"
+    },
+    "estimateTitle": "税金と保険料の概算",
+    "estimateLead": "基本の納税者控除を適用した後の所得税と、今年の料率・最低額で計算した年間の社会保険料・健康保険料です。",
+    "estimateLeadSk": "基本の基礎控除を適用した後の所得税と、今年の料率で計算した年間の保険料です。",
+    "option": {
+      "flat_expenses": "概算経費",
+      "actual_expenses": "実額経費"
+    },
+    "expenses": "経費",
+    "profit": "所得",
+    "tax": "所得税",
+    "social": "社会保険料",
+    "health": "健康保険料",
+    "socialSk": "支払済みの社会保険料",
+    "healthSk": "年間の健康保険料",
+    "total": "年間合計",
+    "skInsuranceNote": "支払済みの保険料は 設定 → 請求情報 の前払い額から取得し、どちらの方式でも課税標準を減らします。",
+    "noParams": "{year} 年の料率と上限はまだ公表されていないため、税額の概算はありません。合計額と期限は有効です。",
+    "flatTaxTitle": "定額税（paušální daň）",
+    "flatTaxLead": "所得税、社会保険料、健康保険料をまとめて毎月1回支払う制度です（§ 2a ZDP）。収入が CZK 200万以下のVAT非登録事業者が対象で、1月10日までの届出で加入します。",
+    "flatTaxBand": "この収入では区分 {band} となり、年間 {total} です。",
+    "flatTaxNo": {
+      "vat_payer": "VAT登録事業者は定額税を利用できません。",
+      "over_limit": "この収入では定額税を利用できません（上限は CZK 200万、低い概算経費率の場合はそれ未満）。",
+      "no_data": "この年の定額税の金額データがありません。"
+    },
+    "best": {
+      "flat_tax": "この概算では、定額税が最も安くなります。",
+      "flat_expenses": "この概算では、概算経費を使う通常の方式が最も安くなります。",
+      "actual_expenses": "この概算では、実額経費を使う通常の方式が最も安くなります。"
+    },
+    "inFlatTaxRegime": "設定上、定額税の制度を利用中です。年の途中で離脱したり上限を超えたりしていなければ、通常は確定申告も保険の報告書も提出不要です。",
+    "flatTaxCalculator": "定額税計算ツールで詳しく比較",
+    "deadlinesTitle": "申告期限",
+    "deadline": {
+      "CZ": {
+        "paper": "書面",
+        "electronic": "電子申告（データボックス、Moje daně）",
+        "advisor": "税理士経由（委任状を最初の期限までに提出）"
+      },
+      "SK": {
+        "paper": "通常の期限",
+        "extended": "延長の届出後"
+      }
+    },
+    "diffTitle": "チェコとスロバキアの違い",
+    "diff": {
+      "cz": "チェコ",
+      "sk": "スロバキア",
+      "flatLabel": "概算経費",
+      "flatCz": "事業内容別：{caps}。",
+      "flatSk": "一律 {rate} %、年間上限 {cap}。",
+      "deadlineLabel": "申告期限",
+      "deadlineCz": "書面は {paper}、電子申告は {electronic}、税理士経由は {advisor}。",
+      "deadlineSk": "{paper}。税務署に届け出た場合は {extended}（国外所得がある場合は最長6か月）。",
+      "insuranceLabel": "保険料",
+      "insuranceCz": "個人事業主本人の保険料は税務上の経費になりません（§ 25 ZDP）。",
+      "insuranceSk": "支払った保険料は、概算経費に加えて課税標準から控除されます。",
+      "flatTaxLabel": "定額税",
+      "flatTaxCz": "あり。収入が CZK 200万以下のVAT非登録事業者が対象。",
+      "flatTaxSk": "なし。収入が少ない場合は15 %の軽減所得税率が適用されます。",
+      "formLabel": "提出するもの",
+      "formCz": "個人所得税の確定申告書。その後1か月以内に ČSSZ と健康保険会社への報告書。",
+      "formSk": "B型の確定申告書。社会保険庁は税務署から所得情報を受け取ります。"
+    },
+    "notesTitle": "備考",
+    "noteInsurance": "個人事業主の社会保険料・健康保険料の前払い額は税務上の経費にならないため（§ 25 (1) h) ZDP）、経費には含まれていません。",
+    "noteInsuranceSk": "支払った社会保険料・健康保険料は、概算経費と実額経費のどちらの場合も課税標準から控除されます（§ 6 (10) および (11) ZDP）。",
+    "noteEstimate": "概算では基本の納税者控除のみを使用し、その他の控除、所得控除、その他の所得（給与、賃貸）は含みません。",
+    "noteEstimateSk": "概算では基本の基礎控除のみを使用し、その他の控除、児童手当、その他の所得は含みません。",
+    "noteData": "数値はアプリ内の書類のみから算出しています。ここにない収入や経費（書類のない現金取引、その他の事業）はご自身で加えてください。",
+    "nudge": {
+      "title": "{year} 年の確定申告",
+      "body": "書類をもとに、{year} 年の収入、カテゴリー別の経費、概算経費、期限をまとめました。会計士向けのPDFとCSVを無料でご用意しています。",
+      "cta": "サマリーを開く",
+      "dismiss": "非表示"
+    },
+    "landing": {
+      "seoTitle": "チェコ・スロバキアの個人事業主向け 無料の確定申告用サマリー {year}",
+      "eyebrow": "所得税の確定申告",
+      "title": "確定申告用サマリー {year}",
+      "lead": "Billanta は入金済み請求書の収入とカテゴリー別の経費を集計し、概算経費と比較して、申告期限を表示します。チェコとスロバキアに対応し、PDFとCSVで出力できます。",
+      "cta": "無料アカウントを作成",
+      "demo": "デモを試す",
+      "free": "サマリーは無料プランを含むすべてのプランでご利用いただけます。",
+      "featuresTitle": "サマリーの内容",
+      "features": {
+        "income": {
+          "title": "入金済み請求書からの収入",
+          "body": "1年分を入金日ごとに集計。赤伝（クレジットノート）は差し引き、外貨は書類のレートで換算します。"
+        },
+        "categories": {
+          "title": "カテゴリー別の経費",
+          "body": "材料、サービス、ソフトウェア、出張など。未分類の経費も含みます。"
+        },
+        "flat": {
+          "title": "概算経費か実額経費か",
+          "body": "すべての概算経費率と年間上限を、実額経費と並べて表示します。"
+        },
+        "flatTax": {
+          "title": "定額税",
+          "body": "チェコの個人事業主向けに、定額税との比較と、税金・保険料の概算を表示します。"
+        },
+        "deadlines": {
+          "title": "申告期限",
+          "body": "書面、電子申告、税理士経由の期限を、週末や祝日を考慮して表示します。"
+        },
+        "export": {
+          "title": "会計士向けのPDFとCSV",
+          "body": "ワンクリックで出力。税務アドバイスではなく申告の基礎資料であることを明記しています。"
+        }
+      },
+      "country": {
+        "CZ": {
+          "title": "チェコ – {year} 年の申告",
+          "deadline": {
+            "paper": "書面",
+            "electronic": "電子申告",
+            "advisor": "税理士経由"
+          },
+          "flat": "概算経費：{caps}。",
+          "extra": "収入が CZK 200万以下のVAT非登録事業者は定額税を利用可能。ČSSZ と健康保険会社への報告書は申告後1か月以内に提出。"
+        },
+        "SK": {
+          "title": "スロバキア – {year} 年の申告",
+          "deadline": {
+            "paper": "通常の期限",
+            "extended": "延長の届出後"
+          },
+          "flat": "概算経費は収入の {rate} %、年間上限 {cap}。",
+          "extra": "支払った保険料は概算経費に加えて控除されます。スロバキアに定額税はありません。"
+        }
+      },
+      "calculatorsTitle": "税金計算ツール",
+      "calculatorsLead": "登録不要：チェコ・スロバキアの個人事業主向けの税金・保険料計算、定額税の比較、最低前払い額。",
+      "faqTitle": "よくある質問",
+      "faq": [
+        {
+          "q": "これは税務アドバイスですか？",
+          "a": "いいえ。ご自身の書類を集計し、法定税率で概算したものです。申告前に、必要に応じて会計士や税理士と一緒に数値をご確認ください。"
+        },
+        {
+          "q": "概算経費が実額経費より有利になるのはどんなときですか？",
+          "a": "実額経費が、事業内容に応じて認められる収入の割合より少ない場合です。サマリーでは両方の数値を年間上限とともに並べて表示します。"
+        },
+        {
+          "q": "無料ですか？",
+          "a": "はい。無料プランを含むすべてのプランで、チェコとスロバキアの個人事業主のどちらもご利用いただけます。"
+        },
+        {
+          "q": "他の通貨で請求している場合は？",
+          "a": "外貨建ての請求書は、書類に保存されたレートで換算されます。レートのない書類は別途一覧表示されるので、漏れが生じません。"
+        }
+      ],
+      "disclaimer": "税率、上限、期限は、該当年のチェコおよびスロバキアの所得税法と税務手続法に基づいています。情報は目安であり、税理士への相談に代わるものではありません。"
+    },
+    "notSupported": "確定申告用の資料は、現在のところチェコとスロバキアのルールにのみ対応しています。"
+  },
   "newsletter": {
     "signup": {
       "title": "税金と請求書に関する変更のお知らせ",
@@ -12803,6 +15041,124 @@
         "consent_required": "購読には同意が必要です。",
         "user_not_found": "アカウントが見つかりません。",
         "failed": "保存できませんでした。"
+      }
+    }
+  },
+  "adminNewsletter": {
+    "title": "ニュースレター",
+    "description": "同意を確認済みの購読者向けのお知らせです。各号はメールキューを通じて分割送信され、必ず配信停止リンクが付きます。",
+    "loadError": "ニュースレターを読み込めませんでした。",
+    "stats": "購読者",
+    "statuses": {
+      "pending": "確認待ち",
+      "confirmed": "確認済み",
+      "unsubscribed": "配信停止"
+    },
+    "topicCounts": "トピック別（確認済み）",
+    "newIssue": "新しい号",
+    "draftFromBlog": "ブログと期限から下書きを作成",
+    "locale": "言語",
+    "country": "国",
+    "allCountries": "チェコとスロバキア",
+    "topics": "トピック（配信対象）",
+    "subject": "件名",
+    "body": "本文（markdown：## 見出し、- 箇条書き、**太字**、[リンク](https://…)）",
+    "save": "下書きを保存",
+    "delete": "削除",
+    "deleteConfirm": "この下書きを削除しますか？",
+    "preview": "プレビュー",
+    "send": "送信",
+    "sendConfirm": "この号を {count} 人の購読者に送信しますか？この操作は元に戻せません。",
+    "audience": "受信者：{count}",
+    "queued": "キュー登録済み：{count}",
+    "issues": "各号",
+    "noIssues": "まだ号はありません。",
+    "issueStatuses": {
+      "draft": "下書き",
+      "sending": "送信中",
+      "sent": "送信済み"
+    },
+    "edit": "編集",
+    "close": "閉じる",
+    "saved": "保存しました",
+    "sendStarted": "送信を開始しました",
+    "errors": {
+      "issue_not_editable": "送信済みの号は編集できません。",
+      "issue_already_sent": "この号はすでに送信済みです。",
+      "issue_not_found": "号が見つかりません。",
+      "unsubscribe_unavailable": "配信停止リンク用の署名キーがありません。",
+      "failed": "操作に失敗しました。"
+    }
+  },
+  "embeds": {
+    "qr": {
+      "title": "QR決済",
+      "alt": "支払い用QRコード",
+      "scan": "銀行アプリで読み取ってください。",
+      "account": "口座",
+      "vs": "支払識別番号（VS）",
+      "message": "メッセージ",
+      "invalid": "このリンクの口座番号は無効です。"
+    },
+    "vat": {
+      "frameTitle": "VAT計算ツール"
+    },
+    "builder": {
+      "tabs": {
+        "badge": "バッジ",
+        "qr": "QR決済",
+        "pay": "支払いボタン",
+        "vat": "VAT計算ツール"
+      },
+      "lang": "言語",
+      "langs": {
+        "cs": "チェコ語",
+        "sk": "スロバキア語",
+        "en": "英語"
+      },
+      "theme": "スタイル",
+      "light": "ライト",
+      "dark": "ダーク",
+      "kind": "バッジ",
+      "format": "形式",
+      "image": "画像",
+      "html": "プレーンHTML",
+      "account": "口座番号またはIBAN",
+      "name": "受取人",
+      "nameHint": "スロバキアの銀行（PAY by square）では必須です。",
+      "amount": "金額（任意）",
+      "currency": "通貨",
+      "vs": "支払識別番号（VS）",
+      "message": "受取人へのメッセージ",
+      "invoice": "請求書の公開リンク",
+      "invoiceHint": "請求書の詳細画面（リンクを共有）からコピーしてください。",
+      "invalidAccount": "口座番号またはIBANが無効です。",
+      "needAccount": "口座番号を入力すると、プレビューとコードが表示されます。",
+      "invalidInvoice": "これは請求書の公開リンクではありません。",
+      "needInvoice": "請求書の公開リンクを貼り付けると、ボタンとコードが表示されます。",
+      "preview": "プレビュー",
+      "code": "ウェブサイト用のコード",
+      "copy": "コードをコピー",
+      "copied": "コピーしました",
+      "copyFailed": "コードをコピーできませんでした。",
+      "keepLink": "ウィジェットの下のリンクは残してください。このリンクがあるおかげでウィジェットを無料でご提供できています。"
+    },
+    "sections": {
+      "settings": {
+        "title": "ウェブサイト用のバッジとウィジェット",
+        "description": "バッジ、QR決済、計算ツールをサイトに設置できます。リンクにはあなたのコードが含まれるため、そこからの登録はあなたの実績になります。"
+      },
+      "partners": {
+        "title": "ウェブサイト用のバッジ",
+        "description": "当社と提携していることを訪問者に示しましょう。コードをサイトにコピーするだけです。"
+      },
+      "accountants": {
+        "title": "Billanta パートナーバッジ",
+        "description": "アプリに精通していることを顧客に示しましょう。ウェブサイトのフッターやサービス紹介ページにコードを設置してください。"
+      },
+      "calculator": {
+        "title": "計算ツールをウェブサイトに設置",
+        "description": "税金や事業運営について書いていますか？スニペット1つで、VAT計算ツールを記事に埋め込めます。無料で、広告やトラッキングもありません。"
       }
     }
   },
@@ -13532,6 +15888,394 @@
       "text": "あなたが誰で、何を発行するかを教えていただければ、そのケースに必要な記載事項を一覧にします。"
     }
   },
+  "paymentReminders": {
+    "indexTitle": "無料の支払督促状・催告書テンプレート",
+    "indexName": "支払督促状テンプレート",
+    "indexDescription": "チェコ法に基づく支払督促状、支払催告書、提訴前通知のテンプレートです。債務者と金額を入力し、トーンを選んで、テキストをコピーするかPDFをダウンロードしてください。",
+    "indexLead": "期限切れの請求書に対する3種類の書面です。丁寧なリマインダーから、法的措置前の通知まで揃っています。下のジェネレーターが内容を入力してくれるので、テキストをメールにコピーするかPDFをダウンロードしてください。登録は不要です。",
+    "step": "ステップ {n}",
+    "howTitle": "未払いの請求書への対処法",
+    "how": [
+      "支払期日の数日後に、丁寧なリマインダーを送ります。単に見落とされていることもよくあります。",
+      "それでも入金がない場合は、新しい期限と遅延損害金についての記載を添えて支払催告書を送ります。",
+      "提訴する前に、少なくとも7日前までに提訴前通知を送ります。これがないと、裁判所が訴訟費用を認めない場合があります。",
+      "すべての書面は、送付した証拠とあわせて保管してください。"
+    ],
+    "common": {
+      "whenTitle": "送るタイミング",
+      "fieldsTitle": "書面に記載すべき内容",
+      "fieldsLead": "法律で要件が定められている項目には、該当条文へのリンクを付けています。",
+      "pitfallsTitle": "注意点",
+      "otherTitle": "その他のテンプレート",
+      "allTemplates": "督促状テンプレート一覧",
+      "invoiceTemplates": "請求書テンプレート",
+      "rulesNote": "これらのテンプレートはチェコ法に基づくもので、法的助言ではありません。高額または争いのある債権については、弁護士にご相談ください。"
+    },
+    "auto": {
+      "title": "督促は Billanta におまかせ",
+      "text": "Billanta で発行した請求書の支払期日が過ぎると、請求書とQR決済へのリンク付きの丁寧なリマインダーメールが取引先に自動で届きます。送信間隔と最大回数は自由に設定でき、入金があればすぐに停止します。",
+      "cta": "無料アカウントを作成",
+      "more": "自動督促のしくみ"
+    },
+    "fromInvoices": {
+      "title": "請求書の支払期日が過ぎましたか？支払督促状テンプレート",
+      "text": "リマインダー、支払催告書、提訴前通知。オンラインで入力して、コピーするかPDFをダウンロードできます。"
+    },
+    "items": {
+      "reminder": {
+        "name": "支払督促状",
+        "title": "未払い請求書の支払督促状テンプレート",
+        "description": "期限切れの請求書に対する、丁寧またはきっぱりとした督促状です。必要事項を入力し、テキストをメールにコピーするか、無料のPDFをダウンロードしてください。",
+        "lead": "支払期日後の最初の書面です。請求書を示し、新しい期限を設定します。",
+        "when": [
+          "督促状は支払期日の数日後、通常は3～7日後に送ります。取引先は支払期日の翌日から履行遅滞となりますが、最初の書面は主に請求書の存在を思い出してもらうためのものです。",
+          "督促状の形式は法律で定められていません。契約で別段の定めがない限り、メールで十分です。"
+        ],
+        "fields": [
+          {
+            "name": "請求書番号、金額、支払期日",
+            "text": "取引先が支払いを見つけて照合しやすくするためです。"
+          },
+          {
+            "name": "債務者が履行遅滞にあることの記載",
+            "text": "期日までに支払わない者は履行遅滞となります。最初の督促状では事実を淡々と記載すれば十分です。",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "新しい期限と支払情報",
+            "text": "具体的な日付と口座番号。できれば支払参照番号として請求書番号を指定します。"
+          },
+          {
+            "name": "支払済みの場合は連絡してほしい旨",
+            "text": "支払いと督促状が行き違うことはよくあります。丁寧な一文で無用な争いを避けられます。"
+          }
+        ],
+        "pitfalls": [
+          "送る前に銀行明細を確認してください。支払済みの請求書に督促状を送ると、関係を損ないます。",
+          "事実に即し、脅すような表現は避けてください。強めのトーンは支払催告書で使います。",
+          "督促状で期限が延びるわけではありません。遅延損害金は、新しい期限にかかわらず支払期日の翌日から発生します。"
+        ]
+      },
+      "demand": {
+        "name": "支払催告書",
+        "title": "遅延損害金付き支払催告書テンプレート",
+        "description": "法定の遅延損害金と CZK 1,200 の回収費用を記載した支払催告書です。オンラインで入力し、コピーするかPDFをダウンロードしてください。",
+        "lead": "2通目の書面です。より強い調子で、遅延損害金と債権回収費用を記載します。",
+        "when": [
+          "督促状で効果がなかった場合、通常は支払期日の2～4週間後に支払催告書を送ります。",
+          "債務者に対し、未払い額に加えて遅延損害金や、事業者間であれば債権回収費用も負担する可能性があることを伝えます。"
+        ],
+        "fields": [
+          {
+            "name": "未払い額と請求書",
+            "text": "請求書番号、金額、および債務者が履行遅滞となった基準の支払期日。",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "遅延損害金",
+            "text": "債権者は法定の遅延損害金を請求できます。年率は、遅滞が始まった暦半期の初日に有効なチェコ国立銀行のレポレートに8パーセントポイントを加えたものです。",
+            "rule": "§1970 OZ, §2 NVU"
+          },
+          {
+            "name": "債権回収費用",
+            "text": "1件の債権につき最低 CZK 1,200。事業者に対してのみ請求してください。",
+            "rule": "§3 NVU"
+          },
+          {
+            "name": "新しい期限と支払情報",
+            "text": "入金期限となる具体的な日付と、支払先。"
+          }
+        ],
+        "pitfalls": [
+          "遅延損害金は、督促状の日付ではなく支払期日の翌日から計算してください。",
+          "契約で独自の利率や違約金を定めている場合は、法定利率ではなく契約を根拠にしてください。",
+          "消費者に CZK 1,200 を請求しないでください。"
+        ]
+      },
+      "preAction": {
+        "name": "提訴前通知",
+        "title": "未払い請求書の提訴前通知テンプレート",
+        "description": "提訴前通知（チェコ民事訴訟法 § 142a に基づく履行の催告）です。提訴の少なくとも7日前までに送らないと、訴訟費用を回収できない場合があります。",
+        "lead": "裁判前の最後の書面です。これがないと訴訟費用が戻ってこない場合があります。",
+        "when": [
+          "債権を裁判で回収すると決めたら、提訴前通知を送ります。",
+          "勝訴した原告が訴訟費用を受け取れるのは、提訴の少なくとも7日前までに、被告の送達先住所、住所または登記上の所在地へ履行の催告を送っていた場合に限られます。"
+        ],
+        "fields": [
+          {
+            "name": "明示的な履行の催告",
+            "text": "債務者が何を、いつまでに支払わなければならないかを、書面で明確に示す必要があります。",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "債務者の住所",
+            "text": "送達先住所、住所または登記上の所在地。商業登記簿または ARES で確認してください。",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "法的措置の予告",
+            "text": "期限までに支払いがない場合は提訴し、訴訟費用も請求する旨。"
+          },
+          {
+            "name": "遅延損害金と費用",
+            "text": "未払い額に法定の遅延損害金を加え、事業者間であれば債権回収費用も加えます。",
+            "rule": "§1970 OZ, §3 NVU"
+          }
+        ],
+        "pitfalls": [
+          "通知の送付から提訴までに、少なくとも7日空ける必要があります。",
+          "書留郵便または債務者のデータボックス（datová schránka）で送り、送付の証拠を保管してください。裁判で必要になります。",
+          "メールだけで送った通知は、証明が難しくなります。"
+        ]
+      }
+    }
+  },
+  "reminderGenerator": {
+    "title": "書面に入力",
+    "preview": "プレビュー",
+    "copy": "テキストをコピー",
+    "copied": "コピーしました",
+    "pdf": "PDFをダウンロード",
+    "note": "データは一切保存しません。PDFはあなたのためだけに作成され、すぐに破棄されます。",
+    "preActionHint": "通知は書留郵便または債務者のデータボックスで送り、送付の証拠を保管してください。",
+    "fields": {
+      "kind": "書面の種類",
+      "tone": "トーン",
+      "polite": "丁寧",
+      "firm": "きっぱり",
+      "creditor": "債権者（あなた）",
+      "creditorPh": "Jan Novák、会社ID 12345678",
+      "debtor": "債務者",
+      "debtorPh": "Firma s.r.o.、会社ID 87654321",
+      "invoice": "請求書番号",
+      "due": "支払期日",
+      "amount": "未払い額",
+      "currency": "通貨",
+      "account": "口座番号",
+      "accountPh": "123456789/0100",
+      "accountHint": "任意。未入力の場合は請求書記載の口座を参照します。",
+      "deadline": "新しい支払期限",
+      "days": "{n, plural, other {# 日}}"
+    },
+    "blank": {
+      "invoice": "[請求書番号]",
+      "amount": "[金額]",
+      "due": "[支払期日]",
+      "dayAfter": "[支払期日の翌日]",
+      "deadline": "[新しい期限]",
+      "creditor": "[あなたのお名前]",
+      "debtor": "[債務者]",
+      "date": "[日付]"
+    },
+    "file": {
+      "reminder": "payment-reminder",
+      "demand": "demand-for-payment",
+      "preAction": "pre-action-notice"
+    },
+    "errors": {
+      "copy": "テキストをコピーできませんでした。プレビューから選択してください。",
+      "rateLimited": "短時間にPDFを作成しすぎました。しばらくしてからもう一度お試しください。",
+      "busy": "現在サーバーが混み合っています。しばらくしてからもう一度お試しください。",
+      "failed": "PDFを作成できませんでした。もう一度お試しください。"
+    },
+    "letter": {
+      "from": "差出人：{creditor}",
+      "to": "宛先：{debtor}",
+      "date": "日付：{date}",
+      "subject": "件名：{title} – 請求書番号 {invoice}",
+      "payAccount": "口座 {account} へ",
+      "payInvoice": "請求書記載の口座へ",
+      "closing": "よろしくお願いいたします。",
+      "reminder": {
+        "title": "支払督促状",
+        "polite": {
+          "greeting": "お世話になっております。",
+          "body": [
+            "請求書番号 {invoice}（{amount}）の支払期日は {due} でしたが、現時点でまだ入金を確認できておりませんので、ご連絡いたします。",
+            "お手数ですが、{deadline} までに、{pay}お支払いください。支払参照番号には請求書番号をご記入ください。",
+            "すでにお支払い済みの場合は、本状は破棄してください。よろしくお願いいたします。"
+          ]
+        },
+        "firm": {
+          "greeting": "お世話になっております。",
+          "body": [
+            "請求書番号 {invoice}（{amount}）は支払期日 {due} を過ぎても未払いのままです。{dayAfter} より履行遅滞となっています。",
+            "{deadline} までに、{pay}お支払いくださいますようお願いいたします。",
+            "期限までに入金がない場合は、法定の遅延損害金もあわせて請求いたします。"
+          ]
+        }
+      },
+      "demand": {
+        "title": "支払催告書",
+        "polite": {
+          "greeting": "お世話になっております。",
+          "body": [
+            "先日ご連絡いたしましたが、支払期日 {due} の請求書番号 {invoice}（{amount}）について、いまだ入金を確認できておりません。",
+            "つきましては、{deadline} までに、{pay}お支払いくださいますようお願いいたします。",
+            "なお、{dayAfter} より履行遅滞となっており、未払い額に加えて法定の遅延損害金を請求させていただく場合がありますので、ご了承ください。",
+            "お支払いが難しい事情がある場合は、ご連絡ください。解決策についてご相談に応じます。"
+          ]
+        },
+        "firm": {
+          "greeting": "お世話になっております。",
+          "body": [
+            "支払期日 {due} の請求書番号 {invoice}（{amount}）のお支払いを請求いたします。{dayAfter} より履行遅滞となっています。",
+            "未払い額を {deadline} までに、{pay}お支払いください。",
+            "未払い額に加えて、チェコ国立銀行のレポレートに8パーセントポイントを加えた法定の遅延損害金と、債権回収費用として CZK 1,200 を請求いたします。",
+            "期限までに入金がない場合は、債権回収を委託いたします。"
+          ]
+        }
+      },
+      "preAction": {
+        "title": "提訴前通知",
+        "polite": {
+          "greeting": "お世話になっております。",
+          "body": [
+            "本状をもって、チェコ民事訴訟法 § 142a に基づき履行を催告いたします。",
+            "支払期日 {due} の請求書番号 {invoice}（{amount}）が、まだお支払いいただけておりません。{dayAfter} より履行遅滞となっています。",
+            "未払い額を法定の遅延損害金とあわせて、{deadline} までに、{pay}お支払いください。",
+            "期限までに入金がない場合は、訴訟を提起し、訴訟費用もあわせて請求いたします。できればそれは避けたいと考えておりますので、お支払いが難しい場合はご連絡ください。"
+          ]
+        },
+        "firm": {
+          "greeting": "お世話になっております。",
+          "body": [
+            "本状をもって、チェコ民事訴訟法 § 142a に基づき履行を催告いたします。",
+            "再三の督促にもかかわらず、支払期日 {due} の請求書番号 {invoice}（{amount}）がお支払いいただけておりません。{dayAfter} より履行遅滞となっています。",
+            "未払い額を、法定の遅延損害金および債権回収費用 CZK 1,200 とあわせて、{deadline} までに、{pay}お支払いください。",
+            "期限までに入金がない場合は、事前の通知なく訴訟を提起し、訴訟費用もあわせて請求いたします。"
+          ]
+        }
+      }
+    }
+  },
+  "schoolLessons": {
+    "hubName": "学校向け",
+    "indexName": "授業",
+    "indexTitle": "学校ですぐに使える請求書の授業",
+    "indexMetaTitle": "学校・大学向け 請求書の授業 – ワークシート付きの授業案",
+    "indexLead": "チェコの請求書とVATを学ぶ45分の授業を3つのレベルで用意しています。中学校の金融リテラシーから、大学でのVAT申告や会計士との連携まで。授業の目標、教員向けメモ、登録不要のデモで取り組む課題、解答付きワークシートを揃えています。無料で、印刷にもプロジェクターにも対応します。",
+    "indexMeta": "中学校・高校・大学・講座向けの、チェコの請求書とVATを学ぶ45分の授業案。請求書とは何か、記載事項、課税時期、VAT税率、赤伝（クレジットノート）、前払い、督促、VAT申告、管理報告書、銀行明細の消込。解答付きワークシート。",
+    "howTitle": "授業の進め方",
+    "how": [
+      "各授業には、目標、授業計画、該当条文へのリンク付きの重要用語の解説、教員向けメモが含まれています。",
+      "生徒は Billanta のデモでステップごとの課題に取り組みます。デモは登録もメールアドレスも不要で、生徒一人ひとりにサンプルデータ入りの会社が用意されます。",
+      "ワークシートは生徒用（解答なし）で印刷してください。解答と解答付きの印刷は、教員アカウントでログインすると表示されます。"
+    ],
+    "rvpNote": "中学校の授業は金融リテラシーに、高校の授業は商業高校向けチェコ枠組みカリキュラム（RVP）の経済・会計の内容に対応しています。どの学年・科目に割り当てるかは学校が決めます。",
+    "lawBasis": "授業はチェコ法に基づいています。法令へのリンクはチェコ語の原文につながります。",
+    "minutes": "{n} 分",
+    "lessonNumber": "第 {n} 回",
+    "openLesson": "授業を開く",
+    "allLessons": "すべての授業",
+    "goals": "授業の目標",
+    "timeline": "授業計画",
+    "teacherNotes": "教員向けメモ",
+    "concepts": "重要な概念",
+    "task": "デモの課題",
+    "check": "完了の目安",
+    "worksheet": "ワークシート",
+    "worksheetName": "氏名・クラス：",
+    "answer": "教員向けの解答",
+    "law": "法令",
+    "lawNote": "リンク先は zakonyprolidi.cz に掲載されている現行のチェコ語統合版です。",
+    "tools": "関連するガイドと計算ツール",
+    "demoCta": "デモを開く",
+    "demoPick": "デモで会社「{kind}」を選んでください。登録は不要です。",
+    "teacherOnly": "教員専用 – 生徒用の印刷には表示されません。",
+    "printStudent": "生徒用に印刷",
+    "printTeacher": "解答付きで印刷",
+    "checked": "法令の参照は {date} に最終確認しました。法律は改正されることがあるため、授業の前に最新の条文をご確認ください。授業は教育目的のものであり、税務アドバイスではありません。",
+    "skAlternative": "スロバキアの個人事業主向け税金計算ツール",
+    "levelNav": "レベル",
+    "tracks": {
+      "basic": {
+        "name": "中学校",
+        "audience": "金融リテラシー、13～15歳",
+        "lead": "請求書とは何か、どう発行するか、いつ支払われるか、丁寧な督促状の送り方。生徒向けの税法の内容はありません。",
+        "short": "中学校"
+      },
+      "standard": {
+        "name": "高校",
+        "audience": "商業高校・経済系コース",
+        "lead": "法律に基づく請求書の記載事項、VAT、前払い、赤伝（クレジットノート）、督促。",
+        "short": "高校"
+      },
+      "advanced": {
+        "name": "専門学校・大学・講座",
+        "audience": "専門学校、大学、職業訓練講座",
+        "lead": "VAT申告と管理報告書、海外の取引先、銀行明細の消込、会計士との連携。",
+        "short": "大学"
+      }
+    },
+    "answersLocked": "解答は教員がログインすると表示されます。",
+    "answersLogin": "ログイン",
+    "answersSignup": "教員アカウントを作成",
+    "country": {
+      "title": "他の国で同じ演習を",
+      "lead": "この授業はチェコとスロバキアの法律に基づいています。別の国を選ぶと、その国のルールと数値で同じ種類の問題に取り組めます。",
+      "pick": "国",
+      "source": "当社の計算ツールと同じ国別データから作成しています。数値をもとに採点する前に、公式の情報源をご確認ください。",
+      "q": {
+        "no_tax": "{country} には全国一律のVATまたは同様の税がありますか？",
+        "standard_rate": "{country} の {tax} の標準税率は何%ですか？",
+        "reduced_rates": "{country} にはどのような {tax} の軽減税率がありますか？",
+        "tax_from_net": "{tax} 抜きの価格が {net} です。税率 {rate} % の場合、{tax} はいくらで、合計はいくらですか？",
+        "tax_from_gross": "{tax} {rate} % 込みの価格が {gross} です。そのうち {tax} はいくらで、税抜き価格はいくらですか？",
+        "registration": "{country} の事業者は、どのような場合に {tax} の登録が必要ですか？",
+        "small_business": "{country} の小規模事業者は {tax} の対象外でいられますか？その場合、請求書に何を記載する必要がありますか？",
+        "required_fields": "{country} のすべての請求書に記載が必要な項目を挙げてください。",
+        "document_title": "{country} の請求書には、どのような表題を付ける必要がありますか？",
+        "gapless": "{country} では、請求書番号は途切れのない連番である必要がありますか？",
+        "retention": "{country} の事業者は、請求書をどのくらいの期間保存する必要がありますか？",
+        "supply_date": "{country} の請求書には、発行日に加えて取引日も記載する必要がありますか？",
+        "home_currency": "外貨で請求する場合、{country} の請求書には {tax} を {currency} でも記載する必要がありますか？",
+        "reverse_charge": "取引先が税を納める場合（リバースチャージ）、{country} の請求書には何を記載する必要がありますか？",
+        "customer_vat_id": "{country} の請求書には、取引先のVAT番号を記載する必要がありますか？",
+        "einvoicing": "{country} では、いつから事業者間で電子インボイスの送付が義務になりますか？"
+      },
+      "a": {
+        "no_tax": "いいえ。{country} には全国一律の税率はありません。そのような税がないか、税率が州や地域ごとに定められています。",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "ありません。標準税率のみです。",
+        "tax_from_net": "{tax} は {amount}、合計は {gross} です。",
+        "tax_from_gross": "{tax} は {amount}、税抜き価格は {net} です。",
+        "registration": "売上高が {amount} を超えた時点です。",
+        "small_business": "はい、{amount} 未満であれば可能です。その場合、請求書には次のように記載します：{note}",
+        "document_title": "「{title}」",
+        "gapless_yes": "はい、番号の欠番は認められません。",
+        "gapless_no": "いいえ、番号は一意である必要がありますが、欠番は認められます。",
+        "retention": "{years, plural, other {# 年}}",
+        "supply_date_yes": "はい、取引日は必須の記載事項です。",
+        "supply_date_no": "いいえ、発行日だけで十分です。",
+        "home_currency_yes": "はい、{tax} は {currency} でも記載する必要があります。",
+        "home_currency_no": "いいえ、請求書の通貨だけで十分です。",
+        "customer_vat_id_yes": "はい、少なくとも一部の取引先（例：海外の事業者）については必要です。",
+        "customer_vat_id_no": "必須の記載事項ではありませんが、一般的には記載されています。",
+        "einvoicing_from": "{date} からです。",
+        "einvoicing_none": "現時点ではそのような義務はありません。"
+      }
+    }
+  },
+  "coworkingPoster": {
+    "title": "コワーキング用ポスター",
+    "lead": "キッチン、受付、会議室に貼れるQRコード付きのポスターです。ブラウザから直接印刷するか、PDFとして保存してください。",
+    "back": "コワーキングのページに戻る",
+    "sizeLabel": "サイズ",
+    "download": "ポスターをダウンロード",
+    "printHint": "印刷ダイアログが開きます。プリンターまたは「PDFに保存」を選んでください。倍率は100%のままにしてください。",
+    "withInvite": "ポスターのQRコードには、あなたの会社の招待コード（{code}）が含まれています。このコードから登録して有料プランを始めた会社ごとに、クレジットを獲得できます。",
+    "generic": "現在、QRコードは当社のウェブサイトにつながります。ログインすると、あなたの会社の招待コードが含まれるようになり、新しい会社の登録でクレジットを獲得できます。",
+    "login": "ログイン",
+    "groupCode": "会員特典付きで、全会員共通の固定コードをご希望ですか？当社で設定し、ポスターに掲載します。",
+    "contact": "お問い合わせ",
+    "mailSubject": "コワーキングスペース用のコードとポスターについて",
+    "qrTarget": "QRコードのリンク先：",
+    "ctaTitle": "壁に貼れるポスター",
+    "ctaBody": "A4またはA3、そのまま印刷できます。ログインしていれば、QRコードにあなたの会社の招待コードが含まれます。",
+    "ctaButton": "ポスターをダウンロード"
+  },
   "contact": {
     "title": "お問い合わせ",
     "lead": "連絡方法、Billanta の運営者、よくある質問への回答をまとめています。",
@@ -13562,6 +16306,939 @@
     "privacyTitle": "個人データ",
     "privacyBody": "上記の運営者がお客様の個人データの管理者です。プライバシーポリシーでは、処理するデータの内容と、権利（アクセス、訂正、削除など）の行使方法を説明しています。",
     "legalTitle": "法的文書"
+  },
+  "netIncome": {
+    "title": "税引き後",
+    "intro": "入金済み請求書から、所得税、社会保険料・健康保険料、共通経費を差し引いた手取り額です。収入を分け合う複数のパートナーにも対応しています。",
+    "back": "レポート",
+    "noTenant": "先に会社を作成してください。",
+    "loadError": "計算を読み込めませんでした。もう一度お試しください。",
+    "notSupported": "税引き後の計算は、現在のところチェコのルール（概算経費、ČSSZ、健康保険会社）にのみ対応しています。",
+    "periodKindLabel": "期間",
+    "periodKind": {
+      "month": "月",
+      "quarter": "四半期",
+      "year": "年"
+    },
+    "prev": "前の期間",
+    "next": "次の期間",
+    "quarterLabel": "{year}年 第{q}四半期",
+    "missingRates": "{count, plural, other {為替レートのない請求書 # 件は含まれていません。}}",
+    "cards": {
+      "income": "総収入",
+      "taxes": "税金と保険料",
+      "afterTaxes": "税引き後",
+      "net": "手取り"
+    },
+    "creditsHint": {
+      "month": "月単位では、年間の税額控除の1/12と概算経費上限の1/12を使用します。実際の税額は1年単位で算定されるため、各月の合計が年間の額と一致しない場合があります。",
+      "quarter": "四半期単位では、年間の税額控除の1/4と概算経費上限の1/4を使用します。実際の税額は1年単位で算定されます。",
+      "year": "年単位では、確定申告と同様に、年間の税額控除と概算経費上限を全額使用します。"
+    },
+    "table": {
+      "title": "計算",
+      "titlePartners": "パートナー別の計算",
+      "metric": "項目",
+      "share": "持分 {percent} %",
+      "total": "合計",
+      "income": "収入",
+      "flatExpenses": "概算経費",
+      "base": "課税標準",
+      "taxBeforeCredits": "控除前の税額",
+      "credits": "税額控除",
+      "incomeTax": "所得税",
+      "social": "社会保険料",
+      "health": "健康保険料",
+      "taxes": "税金と保険料の合計",
+      "fees": "手数料・換算差額",
+      "sharedExpenses": "共通経費",
+      "net": "手取り",
+      "refund": "追加納付／還付"
+    },
+    "formula": "課税標準 = 収入 − 概算経費 {flat} %。税金は課税標準の {tax} %、社会保険料は課税標準の {socialBase} % に対して {socialRate} %、健康保険料は課税標準の {healthBase} % に対して {healthRate} %。",
+    "estimateNote": "概算です。最低前払い額、23 %の税率区分、課税標準の端数処理は考慮していません。確定申告や年次報告書に代わるものではありません。",
+    "partnerFallback": "パートナー {n}",
+    "partnerMe": "自分",
+    "months": {
+      "title": "月別",
+      "hint": "各月を税額控除の1/12で個別に計算しています。月ごとの比較に便利です。",
+      "month": "月",
+      "income": "収入",
+      "taxes": "税金と保険料",
+      "net": "手取り"
+    },
+    "list": {
+      "title": "期間内の収入（{count}）",
+      "hint": "入金済みの請求書を入金日ごとに集計し、設定のその他の収入を加えています。外貨建て請求書は為替レートで換算した金額に課税されます。実際の入金額がそれより少ない分（PayPal の手数料、不利なレートなど）は「手数料・換算差額」の行に表示され、手取りからのみ差し引かれます。",
+      "hintVat": "入金済みの請求書を入金日ごとにVAT抜きで集計し、設定のその他の収入を加えています。外貨建て請求書は為替レートで換算した金額に課税されます。実際の入金額がそれより少ない分は「手数料・換算差額」の行に表示され、手取りからのみ差し引かれます。",
+      "empty": "この期間に入金済みの請求書はありません。",
+      "show": "すべての収入を表示（{count}）",
+      "paidOn": "{date} 入金",
+      "source": {
+        "czk": "CZK建て",
+        "received": "実際の入金額",
+        "converted": "レートで換算"
+      },
+      "extra": "その他の収入",
+      "splitLabel": "請求書 {number} の配分",
+      "saved": "配分を保存しました。",
+      "failed": "配分を保存できませんでした。",
+      "filter": "タグで絞り込む",
+      "filterAll": "すべて",
+      "fees": "手数料・換算差額 {amount}"
+    },
+    "shares": {
+      "custom": "独自の比率…",
+      "apply": "比率を適用"
+    },
+    "config": {
+      "title": "計算の設定",
+      "readOnly": "設定を変更できるのは、会社のオーナーまたは管理者のみです。",
+      "rates": "料率",
+      "fields": {
+        "flat_expense_percent": "概算経費",
+        "flat_expense_cap": "1人あたりの概算経費の年間上限",
+        "income_tax_percent": "所得税",
+        "social_rate_percent": "社会保険料",
+        "social_base_percent": "算定基礎 – 社会保険",
+        "health_rate_percent": "健康保険料",
+        "health_base_percent": "算定基礎 – 健康保険"
+      },
+      "ratesHintLabel": "社会保険が55 %なのはなぜ？",
+      "ratesHint": "2024年以降、チェコの社会保険の算定基礎は所得の55 %（以前は50 %）で、健康保険の算定基礎は50 %のままです。60 %の概算経費の上限は年間 1,200,000 CZK です。上限なしにする場合は空欄にしてください。",
+      "partners": "パートナー",
+      "partnersHint": "各パートナーは自分の持分について個別に課税されます。持分は比率で指定します。1、1、1なら3分の1ずつ、1と2なら3分の1と3分の2です。",
+      "partnerName": "名前",
+      "partnerShare": "持分",
+      "partnerCredits": "年間の税額控除",
+      "partnerFallback": "パートナー {n}",
+      "addPartner": "パートナーを追加",
+      "remove": "削除",
+      "creditsHintLabel": "税額控除に含まれるものは？",
+      "creditsHint": "年間の税額控除の合計です。納税者1人あたり 30,840 CZK に、該当する場合は配偶者、子どもなどの控除を加えます。控除で税額がマイナスになることはなく、最大でゼロまでです。",
+      "sharedExpenses": "共通経費",
+      "sharedExpensesHint": "事業コスト（家賃、ソフトウェアなど）で、比率に応じて手取りから差し引かれます。課税標準は概算経費から計算されるため、課税標準には影響しません。",
+      "label": "説明",
+      "amount": "金額",
+      "per": "単位",
+      "perMonth": "月",
+      "perYear": "年",
+      "splitOf": "配分：{label}",
+      "addExpense": "経費を追加",
+      "extraIncome": "その他の収入",
+      "extraIncomeHint": "請求書以外の収入（例：手数料収入、為替差益）。請求書と同じ方法で課税されます。",
+      "date": "日付",
+      "addExtra": "収入を追加",
+      "save": "設定を保存",
+      "saved": "設定を保存しました。",
+      "resetRates": "既定の料率",
+      "yearTitle": "{year} 年の設定",
+      "prevYear": "前年",
+      "nextYear": "翌年",
+      "yearInherited": "{year} 年にはまだ独自の設定がないため、{from} 年の値が適用されます。",
+      "yearDefault": "{year} 年にはまだ独自の設定がないため、一般的な値が適用されます。",
+      "copyFrom": "{from} 年からコピー",
+      "createYear": "{year} 年を設定",
+      "yearHint": "料率と控除は年ごとに変わります。変更は選択した年と、独自の設定がない以降の年に適用されます。",
+      "taxScope": "課税対象者",
+      "scopePerPartner": "パートナーごとに個別",
+      "scopeOnePerson": "納税者は1人、結果を分配",
+      "scopeOnePersonHint": "概算経費とその上限、控除、税金、保険料は、個人事業主1人の場合と同じように収入全体に対して1回だけ計算し、その結果を持分で分けます。変更は選択した年と、独自の設定がない以降の年に適用されます。",
+      "partnerCreditsIn": "{year} 年の税額控除",
+      "perOnce": "1回のみ",
+      "from": "開始",
+      "to": "終了",
+      "partnerMember": "チームメンバー",
+      "partnerMemberNone": "チーム外",
+      "partnerClaimOwn": "本人が作成した請求書は本人のものとする",
+      "credits": {
+        "none": "税額控除なし",
+        "taxpayer": "納税者控除（{amount} CZK）",
+        "spouse": "納税者＋配偶者（{amount} CZK）",
+        "custom": "その他の金額…",
+        "customAmount": "年間の控除合計"
+      },
+      "secondaryActivityHint": "年間所得が {amount} CZK 未満の場合、社会保険料はかかりません。健康保険料は実際の所得から支払い、最低額はありません。",
+      "secondaryActivityUnknown": "{year} 年の基準額はまだ不明のため、社会保険料は常に計上されます。",
+      "secondaryActivityState": "副業としての事業：",
+      "secondaryWholeYear": "通年",
+      "secondaryNone": "なし",
+      "secondaryActivityChange": "会社の設定で変更",
+      "secondaryActivityPartial": "副業ではない月が1か月あるごとに、基準額は12分の1ずつ下がります。主たる事業の月は常に保険の対象です。",
+      "secondaryActivityLegacy": "以前このレポートでオンにされました。現在は会社の設定で指定します。",
+      "secondaryActivityLegacyClear": "オフにする",
+      "actual": {
+        "title": "その年に実際に支払った額",
+        "hint": "確定申告と保険の報告書を提出したら、実際に支払った額を入力してください。各パートナーの請求書に応じて配分されます。",
+        "actual_tax": "所得税",
+        "actual_social": "社会保険料",
+        "actual_health": "健康保険料",
+        "actual_refund": "追加納付（+）／還付（−）",
+        "refundHint": "後から支払った額はプラス、還付された過払い額はマイナス記号を付けて入力してください。空欄の場合は概算値を使用します。"
+      }
+    },
+    "errors": {
+      "duplicate_partner": "2人のパートナーのIDが同じです。1人を削除して、もう一度追加してください。",
+      "shares_must_be_positive": "少なくとも1つの持分をゼロより大きくしてください。",
+      "generic": "設定を保存できませんでした。数値を確認して、もう一度お試しください。",
+      "expense_date_required": "1回のみの経費には日付が必要です。",
+      "expense_range_invalid": "経費の終了日が開始日より前になっています。",
+      "duplicate_partner_user": "チームメンバーは1人のパートナーにのみ紐付けられます。",
+      "partner_user_not_member": "その人はすでにチームにいません。",
+      "partner_limit": "パートナーを増やすには上位プランが必要です。Free 1人、Start 2人、Plus 3人、Business 10人。有料プランでは「プランとお支払い」からパートナーを追加できます。"
+    },
+    "noAccess": {
+      "title": "オーナー、管理者、パートナーのみ",
+      "body": "税引き後レポートには各パートナーの収入と税金が表示されるため、閲覧できるのは会社のオーナー、管理者、およびレポート設定でパートナーに紐付けられたチームメンバーのみです。"
+    },
+    "split": "配分",
+    "onePersonNote": "税金は合計額に対して1回計算し、持分で分けています。",
+    "tips": {
+      "title": "ヒント",
+      "dismiss": "ヒントを非表示",
+      "open": "編集",
+      "openYear": "設定を確認",
+      "yearMissing": "{year} 年には独自の設定がないため、{from} 年の料率と控除を使用しています。今年変更があった場合は、コピーして調整してください。",
+      "yearMissingDefault": "{year} 年には独自の設定がないため、一般的な料率と控除を使用しています。今年の設定を行ってください。",
+      "noCredits": "{name}：基本の納税者控除も含め、税額控除が設定されていません。",
+      "noCreditsOne": "納税者に、基本の納税者控除も含め、税額控除が設定されていません。",
+      "capReached": "{name}：概算経費が年間上限に達したため、それを超える収入には全額課税されます。",
+      "capReachedOne": "概算経費が年間上限に達したため、それを超える収入には全額課税されます。",
+      "highBand": "{name}：課税標準が23 %の税率区分（年間 {limit}、期間に応じて按分）を超えています。概算では基本税率のみを使用しているため、実際の税額はこれより高くなります。",
+      "highBandOne": "課税標準が23 %の税率区分（年間 {limit}、期間に応じて按分）を超えています。概算では基本税率のみを使用しているため、実際の税額はこれより高くなります。",
+      "singleEarner": "収入があるのは {name} だけです。税金を支払うのが1人だけであれば、この年を「納税者は1人」に設定してください。"
+    },
+    "sealed": {
+      "locked": "このレポートには、金額が封印された書類 {count, plural, other {# 件}}がまだ含まれていません。保管庫のロックを解除すると、このブラウザーで追加されます。",
+      "unreadable": "{count, plural, other {# 件の書類を開けませんでした}}。そのため、レポートには封印されていない書類のみが表示されます。",
+      "failed": "封印された書類（{count} 件）を読み込めませんでした。レポートには封印されていない書類のみが表示されます。ページを再読み込みしてください。"
+    },
+    "actual": {
+      "badgeActual": "実績",
+      "badgeEstimate": "見込み",
+      "note": "「実績」と表示された行は、{year} 年分として実際に支払われた額を、パートナー間で所得に応じて按分したものです。",
+      "noteProrated": "「実績」と表示された行は、{year} 年分として支払われた額のうち、年間所得に占める今期の割合に応じた部分を、パートナー間で所得に応じて按分したものです。"
+    }
+  },
+  "bankRules": {
+    "title": "入出金ルール",
+    "intro": "請求書と照合できなかった入出金の扱いを決めます。ルールは取り込みと同期のたびに、新しい未照合の入出金にのみ適用されます。請求書との照合が常に優先されます。",
+    "backToBank": "銀行に戻る",
+    "noTenant": "まず会社を選択するか作成してください。",
+    "loadError": "ルールを読み込めませんでした。",
+    "newRule": "新しいルール",
+    "empty": "ルールはまだありません",
+    "emptyHint": "例：携帯電話会社への支払いを経費として記録する、銀行手数料を無視する。入出金のメニューからルールを作成することもできます。",
+    "list": {
+      "order": "ルールは上から順に試され、入出金に最初に当てはまったルールが使われます。",
+      "enabled": "ルール有効",
+      "off": "無効",
+      "moveUp": "上へ移動",
+      "moveDown": "下へ移動",
+      "edit": "編集",
+      "delete": "削除",
+      "enabledDone": "ルールを有効にしました。",
+      "disabledDone": "ルールを無効にしました。"
+    },
+    "field": {
+      "counterparty_name": "相手先",
+      "counterparty_account": "支払人の口座またはメールアドレス",
+      "message": "受取人へのメッセージ",
+      "variable_symbol": "可変シンボル（支払識別番号）",
+      "any": "すべての項目"
+    },
+    "operator": {
+      "contains": "を含む",
+      "equals": "と完全に一致",
+      "regex": "正規表現に一致"
+    },
+    "direction": {
+      "any": "入金と出金",
+      "in": "入金",
+      "out": "出金"
+    },
+    "summary": {
+      "between": "金額 {min}～{max}",
+      "atLeast": "金額 {min} 以上",
+      "atMost": "金額 {max} 以下",
+      "and": " かつ ",
+      "or": " または "
+    },
+    "action": {
+      "ignore": "無視する",
+      "draft_expense": "確認用の経費を作成",
+      "draft_invoice": "請求書の下書きを作成",
+      "import_only": "次の語を含む明細のみ取り込む"
+    },
+    "actionHint": {
+      "ignore": "入出金は無視済みとしてマークされます。いつでも照合対象に戻せます。",
+      "draft_expense": "出金のみ対象です。「要確認」ラベル付きの経費を作成し、入出金にひも付けます。",
+      "draft_invoice": "入金のみ対象です。確認用の請求書の下書きを作成します。発行するかどうかは常にご自身で決めます。",
+      "import_only": "PSD2 で接続した個人口座向けです。相手先またはメッセージにいずれかの語を含む明細のみ、入金・出金とも保存されます。それ以外は Billanta に届きません。このルールがない口座では、入金のみが取り込まれます。"
+    },
+    "form": {
+      "titleNew": "新しいルール",
+      "titleEdit": "ルールを編集",
+      "name": "名前",
+      "namePlaceholder": "例：Vodafone – 携帯電話",
+      "conditions": "条件",
+      "conditionsHint": "「を含む」と「と完全に一致」では、大文字・小文字やアクセント記号は区別されません。方向、通貨、金額は常に一致する必要があります。",
+      "field": "項目",
+      "operator": "比較方法",
+      "value": "値",
+      "valuePlaceholder": "例：Vodafone",
+      "addCondition": "条件を追加",
+      "removeCondition": "条件を削除",
+      "advanced": "詳細設定：正規表現",
+      "regexHint": "正規表現（JavaScript、大文字・小文字を区別しない）、最大 200 文字。例：^VODAFONE や invoice \\d+/2026。処理に極端に時間がかかるおそれのあるパターン（(a+)+ のような入れ子の繰り返し、後方参照、先読み）は保存できません。",
+      "direction": "方向",
+      "currency": "通貨",
+      "currencyAny": "すべて",
+      "minAmount": "金額（以上）",
+      "maxAmount": "金額（以下）",
+      "amountHint": "金額は符号なしで比較されます。出金の 500 は 500 として扱われます。",
+      "action": "処理内容",
+      "category": "経費カテゴリー",
+      "categoryNone": "カテゴリーなし",
+      "contact": "取引先",
+      "contactNone": "支払人のメールアドレスで判定",
+      "enabled": "ルールを有効にする",
+      "cancel": "キャンセル",
+      "save": "保存",
+      "saveAndApply": "保存して既存分に適用",
+      "saved": "ルールを保存しました。",
+      "created": "ルールを作成しました。",
+      "textMatch": "条件の組み合わせ方",
+      "textMatchAll": "すべての条件を満たす（AND）",
+      "textMatchAny": "いずれかの条件を満たす（OR）"
+    },
+    "preview": {
+      "title": "プレビュー",
+      "count": "{count, plural, other {# 件の未照合の入出金}}がこのルールに当てはまります。",
+      "loading": "集計中…",
+      "incomplete": "ルールが対象とする入出金を確認するには、条件を 1 つ以上追加してください。",
+      "more": "ほか {count} 件",
+      "onlyUnmatched": "プレビューには現在未照合の入出金のみが表示されます。まだ何も変更されません。"
+    },
+    "apply": {
+      "button": "既存分に適用",
+      "confirmTitle": "ルール「{name}」を既存の入出金に適用しますか？",
+      "what": {
+        "ignore": "無視済みとしてマークされます。",
+        "draft_expense": "それぞれが確認用の経費になります。",
+        "draft_invoice": "それぞれが確認用の請求書の下書きになります。"
+      },
+      "rematchFirst": "まず、入出金と請求書の照合をもう一度試みます。",
+      "done": "{applied, plural, other {# 件の入出金}}にルールを適用しました。",
+      "doneMore": "{applied, plural, other {# 件の入出金}}にルールを適用しました。残り {remaining} 件です。もう一度実行してください。",
+      "nothing": "現在、このルールに当てはまる未照合の入出金はありません。"
+    },
+    "delete": {
+      "title": "ルールを削除しますか？",
+      "body": "ルール「{name}」が削除されます。すでに処理された入出金はそのまま残ります。",
+      "confirm": "削除",
+      "done": "ルールを削除しました。"
+    },
+    "errors": {
+      "generic": "処理できませんでした",
+      "rule_needs_condition": "テキストまたは金額の条件を 1 つ以上追加してください。方向だけでは、すべての入出金が対象になってしまいます。",
+      "invalid_amount_range": "「金額（以上）」は「金額（以下）」以下にしてください。",
+      "invalid_regex": "正規表現が無効か、200 文字を超えています。",
+      "unsafe_regex": "この正規表現は処理に時間がかかりすぎるおそれがあります。簡単にしてください（入れ子の繰り返し、後方参照、先読みは使わず、* と + は合わせて 2 個まで）。",
+      "action_needs_outgoing": "経費は出金からのみ作成できます。方向を「出金」に設定してください。",
+      "action_needs_incoming": "請求書の下書きは入金からのみ作成できます。方向を「入金」に設定してください。",
+      "contact_not_found": "選択した取引先はもう存在しません。",
+      "bank_rule_not_found": "このルールはもう存在しません。",
+      "forbidden": "ルールを変更する権限がありません。",
+      "import_rule_needs_words": "語を 1 つ以上入力してください。",
+      "import_rule_needs_psd2": "取り込み時に絞り込めるのは、PSD2 で接続した口座のみです。",
+      "import_rule_not_applicable": "このルールは次回の同期で取り込む内容を決めるだけです。保存済みの入出金には適用できません。",
+      "bank_connection_not_found": "選択した口座はもう存在しません。"
+    },
+    "importOnly": {
+      "account": "口座",
+      "allAccounts": "PSD2 で接続したすべての口座",
+      "removedAccount": "削除された口座",
+      "keywords": "語（カンマ区切り）",
+      "keywordsPlaceholder": "例：Google, Meta",
+      "hint": "大文字・小文字は区別されませんが、アクセント記号は区別されます。語は相手先名、口座番号、メッセージのどこにあってもかまいません。次回の同期から適用され、保存済みの入出金には適用されません。このようなルールが複数ある場合、いずれかに当てはまる明細が保存されます。",
+      "summary": "{account}：{words} を含む明細のみ"
+    }
+  },
+  "amounts": {
+    "hide": "金額を隠す",
+    "show": "金額を表示"
+  },
+  "updateNotice": {
+    "text": "Billanta の新しいバージョンがあります。正しく動作させるため、ページを再読み込みしてください。",
+    "reload": "再読み込み"
+  },
+  "planLimits": {
+    "from": "{plan} プラン以上",
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "documents": "今月の書類：{used} / {limit}",
+    "aiCredits": "今月の AI クレジット残り：{remaining} / {limit}",
+    "apiRequests": "今月の API リクエスト：{used} / {limit}",
+    "tasteLeft": "無料でお試し：残り {left} 回",
+    "planRequired": "この機能は {plan} プランに含まれています。",
+    "documentsOut": "今月、プランに含まれる書類 {limit} 件をすべて発行しました。{plan} プランにすると追加で発行でき、または来月 1 日から再び発行できます。",
+    "buyPack": "パックを購入",
+    "packLeft": "パックの残り：{left}",
+    "documentsOutPack": "または、使い切るまで有効な 10 件の書類パックを購入できます。"
+  },
+  "vault": {
+    "settingsLink": "機密モードの設定",
+    "unlock": {
+      "title": "機密モードのロックを解除",
+      "lead": "暗号化されたテキストはお使いのブラウザー内でのみ開かれます。パスワードやコードがサーバーに送信されることはありません。",
+      "cancel": "戻る",
+      "submit": "ロック解除",
+      "passkeyButton": "パスキーを使用",
+      "methods": {
+        "password": "保管庫パスワード",
+        "recovery": "リカバリーコード",
+        "passkey": "パスキー"
+      },
+      "password": "保管庫パスワード",
+      "currentPassword": "現在の保管庫パスワード",
+      "recovery": "リカバリーコード",
+      "newPasswordRequired": "新しい保管庫パスワード（10 文字以上）",
+      "newPasswordOptional": "新しい保管庫パスワード（任意、忘れた場合）",
+      "passkeyLead": "ブラウザーから指紋、顔、またはセキュリティキーを求められます。",
+      "settingsHint": "パスワード、パスキー、リカバリーコードの管理はこちら：",
+      "errors": {
+        "passwordShort": "新しいパスワードは 10 文字以上にしてください。",
+        "passkeyFailed": "パスキーで解除できませんでした。パスワードまたはリカバリーコードをお試しください。",
+        "saveFailed": "新しいパスワードを保存できませんでした。もう一度お試しください。",
+        "recoveryMalformed": "リカバリーコードは 30 文字（5 文字 × 6 グループ）です。ご確認ください。",
+        "noPassword": "保管庫パスワードがまだ設定されていません。リカバリーコードでロックを解除して設定してください。",
+        "wrongSecret": "パスワードまたはコードが一致しません。",
+        "unlockFailed": "ロックを解除できませんでした。もう一度お試しください。"
+      }
+    },
+    "text": {
+      "locked": "暗号化済み",
+      "otherKey": "別の鍵で暗号化されています",
+      "unlock": "ロック解除"
+    },
+    "seal": {
+      "button": {
+        "invoice": "暗号化",
+        "contact": "取引先の書類を暗号化",
+        "company": "会社全体を暗号化"
+      },
+      "title": {
+        "invoice": "この書類を暗号化",
+        "contact": "この取引先のすべての書類を暗号化",
+        "company": "会社のすべての書類を暗号化"
+      },
+      "cancel": "戻る",
+      "confirm": "暗号化",
+      "progress": "暗号化中… {n}",
+      "lead": "暗号化すると、内容を見られるのはあなたと鍵を持つメンバーだけになり、サーバーは読み取れません。",
+      "what": "明細の説明とメモ（明細の上・下、および社内メモ）が暗号化されます。",
+      "keeps": "レポートとダッシュボードは引き続き使えます。このボタンでは金額、日付、可変シンボルは暗号化されません。金額には専用の「金額」カテゴリーがあります。",
+      "loses": "暗号化された書類の PDF、ISDOC、UBL は、お使いのブラウザーだけが作成します。サーバーがメールに添付するのは、ブラウザーから送られたファイルが一度だけ通過する場合のみで、保存はしません。テキスト検索はロック解除後、ブラウザー内でのみ行われます。",
+      "locked": "ロックされた書類はスキップされます。",
+      "done": "{n, plural, other {# 件の書類を暗号化しました}}。",
+      "nothing": "暗号化する対象はありませんでした。",
+      "failed": "暗号化に失敗しました。すでに暗号化された書類は暗号化されたままです。"
+    },
+    "editor": {
+      "lockedTitle": "この書類は暗号化されています",
+      "lockedLead": "編集するにはロックを解除してください。書類はお使いのブラウザー内でのみ開かれます。",
+      "otherKey": "この書類は、この会社が持っていない鍵で暗号化されています。",
+      "unlock": "ロック解除",
+      "sealFailed": "書類を暗号化できませんでした。何も保存されていません。",
+      "sealToggle": "この書類を暗号化",
+      "sealOnHint": "明細の説明とメモを見られるのは、あなたと鍵を持つメンバーだけです。PDF、ISDOC、UBL はブラウザーが作成し、品目の候補もブラウザー内でのみ照合されます。",
+      "sealOffHint": "書類はこれまでどおり暗号化せずに保存されます。",
+      "aiConsent": "このテキストを AI に送信 – サーバーと AI プロバイダーに一度だけ送られ、保存されません",
+      "aiConsentHint": "サーバーはテキストを保存もログ記録もしません。AI から返された内容は、保存時にブラウザー内で暗号化されます。この同意は今回の 1 回の実行にのみ適用されます。",
+      "amountsPartlyPaid": "暗号化された金額は、一部入金がある状態では保存できません。入金額を消去し、全額支払われた時点で書類を支払済みにしてください。"
+    },
+    "actions": {
+      "blocked": "暗号化されたテキストを開けませんでした。正しい鍵で保管庫のロックを解除して、もう一度お試しください。",
+      "sendHint": "この書類は暗号化されているため、サーバーは PDF や ISDOC を作成できません。機密モードの設定に応じて、リンクを今すぐ送信してブラウザーから PDF を送るか、リンクのみを送信します。",
+      "linkCopied": "鍵付きリンクをコピーしました",
+      "keyLink": "取引先向けの鍵付きリンク",
+      "copyLink": "コピー",
+      "emailWaiting": "メールは PDF を待っています。機密モードのロックを解除したブラウザーから送信されます。上部のお知らせをご覧ください。",
+      "pdfFollows": "リンクを送信しました。上部のお知らせから、PDF を追加のメールで送信してください。",
+      "unlockFirst": "ロックを解除しないと、暗号化された添付ファイルは追加できません。",
+      "decryptFailed": "添付ファイルを復号できませんでした。",
+      "passFiles": "{n, plural, other {暗号化されたファイル # 件を添付}}",
+      "passFilesHint": "ファイルはブラウザーで復号され、このメールのためにサーバーを一度だけ通過します。サーバーは保存もログ記録もしません。",
+      "passFilesWaiting": "この書類はブラウザーによる PDF 作成を待っていますが、添付ファイルをサーバー上で待機させることはできません。「PDF/ISDOC を添付」にもチェックを入れてまとめて送信するか、添付なしでメールを送信してください。",
+      "pdfLocal": "PDF はブラウザーが作成します。サーバーが暗号化されたテキストを見ることはありません。",
+      "isdocLocal": "ISDOC はブラウザーが作成します。サーバーが暗号化されたテキストを見ることはありません。",
+      "attachOnce": "PDF/ISDOC を添付 – ファイルは送信のためにサーバーを一度だけ通過し、保存されません",
+      "attachOnceHint": "PDF と ISDOC はブラウザーが作成します。サーバーはこの 1 通のメールで取引先に渡すだけで、保存もログ記録もしません。",
+      "ublLocal": "UBL はブラウザーが作成します。サーバーが暗号化されたテキストを見ることはありません。"
+    },
+    "categories": {
+      "recommended": "おすすめ",
+      "planned": "近日公開",
+      "losesTitle": "使えなくなる機能：",
+      "texts": {
+        "title": "明細の説明とメモ",
+        "description": "提供した内容の説明と書類上のメモ。金額、日付、シンボルは読み取れる状態のままです。",
+        "loses": [
+          "Peppol での送信：送信した XML を読み取れる形でサーバーに保管することが法律で求められるため、テキストが暗号化された書類は Peppol で送信できません",
+          "サーバー上でのテキスト検索と品目候補（ロック解除後はブラウザーが処理します）",
+          "明示的なクリックなしの AI 自動入力（テキストは確認した場合にのみ一度だけサーバー経由で AI に送られ、保存されません）",
+          "公開リンク：取引先が全文を見られるのは、書類詳細から取得した鍵付きリンクからのみです。鍵なしのリンク（自動リマインダーのリンクなど）では、取引先が以前に完全なリンクを開いた端末でのみ表示されます",
+          "サーバーが作成する会計士向けエクスポートでの読み取り可能なテキスト（Pohoda、Money、CSV では「[Důvěrný obsah]」と表示され、復号したテキスト入りのエクスポートはブラウザーが作成します）"
+        ],
+        "changes": [
+          "PDF、ISDOC、UBL はブラウザーが作成します",
+          "PDF/ISDOC のメール添付：ファイルはブラウザーが作成し、サーバーを一度だけ通過して保存されません"
+        ]
+      },
+      "attachments": {
+        "title": "添付ファイルと領収書",
+        "description": "書類に添付したファイルと経費の領収書。",
+        "loses": [
+          "AI が領収書を読み取るのは、その都度同意した場合のみです。ファイルはサーバーを通過し、保存されません",
+          "暗号化された添付ファイルは、取引先向けの共有リンクに含まれません",
+          "請求書メールに含まれるのは、送信時にロックを解除して確認した場合のみです",
+          "会計士が開けるのは、自分の鍵を持つチームメンバーとしてのみです。エクスポートにファイルは含まれません"
+        ],
+        "how": [
+          "各ファイルはサーバーに送られる前に、ブラウザー内で個別の鍵により暗号化されます。",
+          "ファイル名と種類も暗号化されます。サーバーが知るのはサイズとアップロード日だけです。",
+          "プレビューとダウンロードはブラウザー内で復号されます。",
+          "以前の添付ファイルは、「既存の添付ファイルを暗号化」で暗号化するまで読み取れる状態のままです。"
+        ]
+      },
+      "contacts": {
+        "title": "取引先の名前と住所",
+        "description": "取引先の名前、住所、担当者、電話番号、社内メモ。会社 ID、VAT 番号、国は読み取れる状態のままです。",
+        "loses": [
+          "取引先の検索と候補表示はブラウザー内でのみ行われます",
+          "ARES は会社 ID のみで照会し、何も保存しません。名前が登録簿に送られることはありません",
+          "支払人名による入金の照合では、暗号化された名前は参照されません（可変シンボルによる照合は引き続き機能します）",
+          "暗号化された取引先メールアドレス：サーバーからは送信されないため、請求書はご自身のメールボックスまたはリンクで送ってください",
+          "取引先が暗号化された書類の PDF や ISDOC は、サーバーでは作成できません",
+          "リマインダーには書類番号、金額、リンクのみが含まれます",
+          "Peppol での送信：取引先が暗号化された書類は Peppol で送信できません（送信した XML は読み取れる形でサーバーに保管する必要があるため）"
+        ],
+        "how": [
+          "名前、番地、市区町村、郵便番号、担当者、電話番号、社内メモは、サーバーに送られる前にブラウザー内で暗号化されます。",
+          "各書類にコピーされた取引先とその担当者も同じように暗号化されます。",
+          "会社 ID、VAT 番号、国は、登録簿、VAT チェック、QR 決済のために読み取れる状態のままです。メールアドレスも、取引先で暗号化しない限り読み取れる状態のままです。",
+          "以前の取引先は、「既存の取引先を暗号化」で暗号化するまで読み取れる状態のままです。"
+        ]
+      },
+      "amounts": {
+        "title": "金額",
+        "description": "数量、単価、VAT 税率、割引、書類の合計。書類番号、可変シンボル、支払期日、通貨、ステータスは読み取れる状態のままです。",
+        "loses": [
+          "サーバーでの自動入金照合：保管庫のロックを解除すると、ブラウザーが照合候補を提示し、あなたが確定します",
+          "入金はブラウザー内でのみ集計されます。暗号化された書類について、サーバーが知るのは入金日とステータスだけで、金額や手数料は知りません",
+          "Peppol での送信と、金額を含む AI の提案。カード払いは許可した書類でのみ可能です – その場合、支払額は読み取れる形で Billanta と Stripe に渡ります。保管庫のロックを解除すると、ブラウザーが入金額を入金データ内で暗号化し、Billanta は金額と手数料を削除します",
+          "リマインダー、週次ダイジェスト、メール内の期限超過合計には金額が含まれません"
+        ],
+        "how": [
+          "各明細行は、数量、価格、VAT 税率、割引をひとまとめにしてブラウザー内で暗号化されます。書類の合計は別の封筒に入ります。すべて書類の鍵で暗号化されるため、取引先向けリンクでも開けます。",
+          "サーバーには数値の代わりにゼロが保存されるため、サーバー上のどの合計にも実際の金額は含まれません。",
+          "AI（Telegram、WhatsApp）から作成された書類は、エディターで保存するまで金額が読み取れる状態のままです。",
+          "以前の書類は、「既存の金額を暗号化」ボタンで暗号化するまで読み取れる状態のままです。"
+        ],
+        "changes": [
+          "PDF、ISDOC、UBL、QR 決済はブラウザーが作成し、取引先向けリンクでは取引先のブラウザーが作成します",
+          "会計士向けエクスポート（CSV、Pohoda、Money S3）、VAT 申告とレポート、確定申告の基礎資料、年間サマリー、所得税申告、チェコ社会保障局（ČSSZ）と健康保険の報告書は、保管庫のロックを解除するとブラウザーが作成します。開けない書類があると、ファイルは作成されません",
+          "ダッシュボードと期間レポートには、保管庫のロック解除中に封印された書類が加算されます",
+          "純所得と概算経費率による税額計算ツールの自動入力は、保管庫のロックを解除するとブラウザーが計算します",
+          "定期請求書は、暗号化された金額をそのままコピーします"
+        ]
+      },
+      "howTitle": "仕組み：",
+      "changesTitle": "動作が変わる機能："
+    },
+    "enable": {
+      "offTitle": "機密モードはオフです",
+      "ownerOnly": "オンにできるのは会社のオーナーだけです。",
+      "introTitle": "機密モード",
+      "intro": "選択したテキストは、お使いのブラウザー内で、あなたの会社だけが知る鍵により暗号化されます。サーバーやそのバックアップ、そして当社も読み取ることはできません。",
+      "notE2eeNote": "ロック解除には保管庫パスワード、パスキー、またはリカバリーコードを使います。サインインや二要素認証では鍵は開きません – もし開くなら、サーバーが鍵を知っていることになるからです。",
+      "chooseTitle": "暗号化する対象",
+      "chooseLead": "各オプションをオンにすると、テキストを読む必要がある機能がオフになります。それ以外のアプリの機能は引き続き使えます。",
+      "warningsTitle": "オンにする前に",
+      "warnings": {
+        "lost": "保管庫パスワードとリカバリーコードをすべて失うと、暗号化されたデータは復元できないことを理解しています。サポートも開くことはできません。",
+        "archive": "書類を 10 年間保存し、VAT 申告や報告書を自分たちで提出する必要があることを理解しています。書類アーカイブを定期的にダウンロードします。",
+        "features": "暗号化された書類でどの機能が使えなくなるかを理解しています。"
+      },
+      "next": "続ける",
+      "back": "戻る",
+      "passwordTitle": "保管庫パスワード",
+      "passwordLead": "サインイン用のパスワードとは別のもので、{n} 文字以上。サーバーに送信されることはありません。",
+      "password": "保管庫パスワード",
+      "passwordAgain": "パスワード（確認）",
+      "codeTitle": "リカバリーコード",
+      "codeLead": "表示されるのは今回だけです。印刷するか、パソコン以外の場所に保管してください。パスワードを忘れた場合にデータのロックを解除でき、アクセスを許可する同僚にも渡します。",
+      "copied": "コピーしました",
+      "copy": "コピー",
+      "download": "ファイルとしてダウンロード",
+      "codeFileHeader": "機密モードのリカバリーコード（{site}）。安全な場所に保管してください。",
+      "retype": "確認のためコードを再入力してください",
+      "retypeMismatch": "コードがまだ一致しません。",
+      "submit": "機密モードをオンにする",
+      "done": "機密モードがオンになりました。",
+      "errors": {
+        "acks": "すべての注意事項を確認してください。",
+        "passwordShort": "パスワードは {n} 文字以上にしてください。",
+        "passwordMismatch": "パスワードが一致しません。",
+        "failed": "オンにできませんでした。もう一度お試しください。",
+        "vault_already_enabled": "機密モードはすでにオンです。",
+        "owner_only": "オンにできるのは会社のオーナーだけです。",
+        "plan_required": "機密モードは Plus プランと Business プランに含まれています。"
+      }
+    },
+    "settings": {
+      "title": "機密モード",
+      "description": "書類、添付ファイル、取引先、金額をブラウザー内で暗号化します。",
+      "loadError": "設定を読み込めませんでした。",
+      "failed": "処理できませんでした。もう一度お試しください。",
+      "onTitle": "機密モードはオンです",
+      "unlockedHere": "このブラウザーでロック解除中です。サインアウトすると鍵は削除されます。",
+      "lockedHere": "このブラウザーではロックされています。",
+      "lock": "ロック",
+      "unlock": "ロック解除",
+      "archiveTitle": "アーカイブはご自身で管理してください",
+      "archiveBody": "書類は 10 年間保存する必要があり、VAT 申告や報告書の提出も引き続きご自身の義務です。書類アーカイブを定期的にダウンロードし、リカバリーコードはパソコン以外の場所に保管してください。",
+      "archiveLink": "エクスポートとアーカイブ",
+      "sealTitle": "既存の書類を暗号化",
+      "sealLead": "以前の書類は、編集するかここで暗号化するまで、暗号化されないままです。",
+      "sealNew": "新しい書類を自動で暗号化",
+      "sealNewHint": "エディターで「この書類を暗号化」オプションが最初からオンになります。",
+      "saved": "保存しました",
+      "methodsTitle": "自分のロック解除方法",
+      "passwordSet": "保管庫パスワードは設定済みです",
+      "passwordMissing": "保管庫パスワードがまだ設定されていません",
+      "changePassword": "変更",
+      "setPassword": "設定",
+      "passkeyUnnamed": "パスキー",
+      "passkeyRemoved": "パスキーを削除しました",
+      "removePasskey": "パスキーを削除",
+      "passkeyLead": "指紋や顔でロックを解除",
+      "addPasskey": "パスキーを追加",
+      "newPassword": "新しい保管庫パスワード（{n} 文字以上）",
+      "savePassword": "パスワードを保存",
+      "passwordShort": "パスワードは {n} 文字以上にしてください。",
+      "passwordSaved": "保管庫パスワードを保存しました",
+      "passkeyHint": "現在のパスワードまたはリカバリーコードで確認すると、ブラウザーからパスキーの作成を求められます。",
+      "passkeyLabel": "名前（例：ノートパソコン）",
+      "passkeyNoPrf": "このデバイスまたはブラウザーは、暗号化用のパスキーに対応していません。",
+      "passkeyAdded": "パスキーを追加しました",
+      "recoveryTitle": "リカバリーコード",
+      "recoveryLead": "新しいコードを作成すると、古いコードはすぐに無効になります。古いコードでロックを解除した同僚は、自分のパスワードをそのまま使えます。",
+      "recoveryShownOnce": "コードが表示されるのは今回だけです。安全な場所に保管してください。",
+      "recoveryWritten": "保存しました",
+      "recoveryNew": "新しいリカバリーコードを作成",
+      "recoveryReplaced": "新しいリカバリーコードが有効になりました",
+      "categoriesTitle": "暗号化する対象",
+      "categoriesLead": "カテゴリーは後から追加できます。オフにすると新しいデータの暗号化が止まるだけで、暗号化済みのものは暗号化されたままです。",
+      "categoriesMin": "少なくとも 1 つのカテゴリーをオンにしてください。",
+      "categoryOffConfirm": "このカテゴリーをオフにしますか？新しいファイルやテキストは暗号化されなくなります。暗号化済みのものは暗号化されたままです。",
+      "passkeyStepUp": "保管庫のロック解除と重要な変更の確認に使えます",
+      "passkeyUnlockOnly": "保管庫のロック解除にのみ使えます。重要な変更の確認にも使うには、もう一度追加してこのパスキーを削除してください。",
+      "categoryOffTitle": "このカテゴリーの暗号化を停止しますか？",
+      "categoryOff": "オフにする",
+      "categoryOffBack": "戻る"
+    },
+    "plan": {
+      "title": "機密モードは Plus プランと Business プランに含まれています",
+      "body": "アップグレード後、会社のオーナーがここでオンにします。後でダウングレードしても、暗号化済みの書類は引き続きロックを解除して読めます。",
+      "upgrade": "プランを見る",
+      "downgradedTitle": "さらに書類を暗号化するには Plus または Business プランが必要です",
+      "downgradedBody": "暗号化された書類のロック解除、閲覧、編集は引き続き可能です。新しい書類は暗号化されずに保存されます。"
+    },
+    "clientLink": {
+      "ready": "このリンクには暗号化されたテキストの鍵が含まれています（# 以降）。取引先はこのリンクで全文を見られます。サーバーが鍵を受け取ることはありません。",
+      "locked": "この書類は暗号化されています。保管庫のロックを解除すると、取引先が全文を読むために必要な鍵がリンクに追加されます。",
+      "prepare": "この書類は取引先用の鍵が導入される前に暗号化されました。書類専用の鍵を付与すると、リンクで送れるようになります。サーバーに送られるのは再暗号化されたテキストだけです。",
+      "failed": "取引先用の鍵を準備できませんでした。もう一度お試しください。",
+      "loading": "取引先用の鍵を準備しています…",
+      "unlock": "保管庫のロックを解除",
+      "prepareButton": "取引先向けリンクを準備",
+      "shareOnly": "取引先にのみ送ってください。完全なリンクを持つ人は誰でも、暗号化されたテキストを読めます。",
+      "serverEmail": "サーバーが送るメールのリンクには鍵が含まれていません。取引先は金額は見られますが、以前に同じブラウザーで鍵付きリンクを開いていない限り、暗号化されたテキストは見られません。テキストを読めるようにするには、上のリンクをご自身で送ってください。"
+    },
+    "search": {
+      "lockedHint": "{n, plural, other {# 件の書類に、サーバーで検索できない暗号化されたテキストがあります。}}ロックを解除すると、ブラウザーで検索されます。",
+      "unlock": "ロックを解除して検索",
+      "searching": "ブラウザー内で暗号化されたテキストを検索しています…",
+      "included": "結果には、ブラウザー内でのみ検索された暗号化テキストが含まれます。",
+      "failed": "暗号化されたテキストを検索できませんでした。結果は読み取り可能なテキストのみが対象です。",
+      "skippedLocked": "{n, plural, other {ロックされた書類 # 件は検索されませんでした。}}"
+    },
+    "export": {
+      "title": "復号したテキスト付きでエクスポート",
+      "lead": "選択した期間の書類を、明細の説明とメモも含めて出力します。ファイルはブラウザー内で作成され、そのままパソコンに保存されます。サーバーがファイルを見ることはありません。機密書類として扱ってください。",
+      "csv": "CSV をダウンロード",
+      "json": "JSON をダウンロード",
+      "working": "復号中…",
+      "done": "{n, plural, other {# 件の書類を保存しました。}}",
+      "failed": "エクスポートを準備できませんでした。もう一度お試しください。",
+      "needsUnlock": "最初に機密モードのロック解除を求められます。",
+      "skippedLocked": "{n, plural, other {ロックされた書類 # 件はエクスポートに含まれていません。}}",
+      "unreadable": "[復号できません]",
+      "unreadableCount": "{n, plural, other {# 件のテキストを復号できませんでした。}}",
+      "accountingNote": "金額や取引先を暗号化している場合、これらのエクスポートはロック解除後にブラウザーが作成し、データは完全な状態になります。それ以外の場合はサーバーが作成し、暗号化されたテキストの代わりに「[Důvěrný obsah]」と表示されます。",
+      "columns": {
+        "documentType": "書類の種類",
+        "invoiceNumber": "番号",
+        "status": "ステータス",
+        "issueDate": "発行日",
+        "taxableSupplyDate": "課税取引日",
+        "dueDate": "支払期日",
+        "paidAt": "支払日",
+        "contactName": "取引先",
+        "contactIco": "会社 ID",
+        "variableSymbol": "可変シンボル",
+        "currency": "通貨",
+        "totalWithoutVat": "税抜金額",
+        "totalVat": "VAT",
+        "total": "合計",
+        "noteAbove": "明細上のテキスト",
+        "noteBelow": "明細下のテキスト",
+        "internalNote": "社内メモ",
+        "itemDescription": "品目",
+        "itemCode": "品目コード",
+        "quantity": "数量",
+        "unit": "単位",
+        "unitPrice": "単価",
+        "vatRate": "VAT 税率 %",
+        "discountPercent": "割引 %"
+      }
+    },
+    "outbox": {
+      "badge": "{n, plural, other {# 件のメール}}が PDF 付きでの送信を待っています",
+      "open": "表示",
+      "title": "PDF を待っているメール",
+      "back": "閉じる",
+      "send": "送信（{n}）",
+      "unlockAndSend": "ロックを解除して送信（{n}）",
+      "lead": "サーバーは暗号化された書類を自力で PDF にできません。PDF はここで、機密モードのロックを解除したブラウザー内で作成されます。",
+      "passThroughPdf": "PDF はブラウザー内で作成されます。サーバーは受信者に一度だけ転送し、保存はしません。",
+      "unnumbered": "番号なし",
+      "kind": {
+        "invoice": "メール全体が待機中",
+        "invoice_pdf": "送信済みリンクの PDF"
+      },
+      "dismiss": "送信しない",
+      "settingsHint": "PDF をいつ、どのように送るかは次で選べます：",
+      "settingsLink": "機密モードの設定",
+      "sent": "{n, plural, other {# 件のメールを送信しました}}",
+      "failed": "{n, plural, other {# 件のメールを送信できませんでした}}"
+    },
+    "emailSettings": {
+      "title": "暗号化された書類のメール",
+      "lead": "暗号化された書類を送信したときの動作です。リンク、金額、支払期日、支払参照番号、QR 決済は常に送られます。",
+      "mode": {
+        "link_now": "リンクを今すぐ、PDF は後で",
+        "wait": "待ってからまとめて送信",
+        "link_only": "リンクのみ、PDF は送らない"
+      },
+      "modeHint": {
+        "link_now": "取引先にはすぐにリンク付きのメールが届きます。PDF は、チームメンバーが機密モードのロックを解除したブラウザーから送信した時点で、2 通目のメールで届きます。",
+        "wait": "メールは PDF と一緒にのみ、機密モードのロックを解除したチームメンバーのブラウザーから送信されます。それまで取引先には何も届きません。",
+        "link_only": "取引先にはリンクのみが届き、そこで書類を開きます。サーバーが書類のテキストを受け取ることはありません。"
+      },
+      "autoSend": "PDF を自動で送信",
+      "autoSendHint": "チームメンバーが機密モードのロックを解除してアプリを開くと、待機中の PDF がクリックなしで送信されます。",
+      "passThrough": "メールはサーバーから送信されるため、送られる PDF はすべてサーバーを一度だけ通過します。サーバーは保存もログ記録もしません。",
+      "saved": "保存しました",
+      "failed": "保存できませんでした"
+    },
+    "device": {
+      "title": "このデバイスでロック解除を記憶",
+      "hint": "ブラウザーを閉じても機密モードはロック解除されたままで、12 時間の制限もありません。そのため、アプリを開けばいつでも待機中の PDF を送信できます。鍵は読み取りもコピーもできない形でブラウザーに保存されます。ロック、この設定のオフ、またはサインアウトで削除されます。",
+      "risk": "他の人が使わないご自身のデバイスでのみオンにしてください。このブラウザーを開いた人は誰でも、暗号化されたテキストを見られます。",
+      "on": "このデバイスはロック解除を記憶します",
+      "off": "ロック解除は再び 12 時間で期限切れになります",
+      "failed": "処理できませんでした。先に機密モードのロックを解除してください。"
+    },
+    "serverView": {
+      "title": "サーバーに見えるもの",
+      "lead": "この書類のテキストは、サーバー上で次のように保存されています。復号できるのは、機密モードのロックを解除したブラウザーだけです。",
+      "server": "サーバー上のデータ：",
+      "you": "あなたに見える内容：",
+      "noteAbove": "明細上のテキスト",
+      "noteBelow": "明細下のテキスト",
+      "internalNote": "社内メモ",
+      "item": "品目 {n}",
+      "notSealed": "書類の採番、支払期日の管理、入金の照合のため、サーバーには書類番号、可変シンボル、支払期日、通貨、ステータスが常に見えます。取引先と金額が見えるのは、取引先と金額の暗号化をオンにしていない場合のみです。",
+      "more": "仕組みと確認方法"
+    },
+    "sealFiles": {
+      "button": "既存の添付ファイルを暗号化",
+      "title": "既存の添付ファイルを暗号化",
+      "what": "サーバーがまだ読み取れる書類の添付ファイルと経費の領収書をブラウザーがダウンロードし、暗号化してから元の場所にアップロードし直します。",
+      "loses": "暗号化された添付ファイルは取引先向けの共有リンクから消え、請求書メールには送信時に確認した場合のみ含まれます。",
+      "resumable": "ロックされた書類の添付ファイルはスキップされます。ウィンドウを閉じても、次回の実行時に中断したところから再開します。",
+      "cancel": "戻る",
+      "confirm": "暗号化",
+      "progress": "暗号化中… {n}",
+      "done": "{n, plural, other {# 件の添付ファイルを暗号化しました}}。",
+      "partial": "{n} 件を暗号化、{failed} 件が失敗しました。後でもう一度お試しください。",
+      "nothing": "暗号化する対象はありませんでした。",
+      "failed": "暗号化に失敗しました。すでに暗号化された添付ファイルは暗号化されたままです。"
+    },
+    "contactEditor": {
+      "locked": "この取引先は暗号化されています。編集するにはロックを解除してください。",
+      "otherKey": "この取引先は別の鍵で暗号化されているため、このデバイスでは開けません。",
+      "unlock": "ロック解除",
+      "sealedNote": "機密モード：名前、住所、担当者、電話番号、メモは暗号化して保存されます。会社 ID、VAT 番号、国は読み取れる状態のままです。",
+      "sealEmail": "メールアドレスも暗号化",
+      "sealEmailWarning": "その場合、サーバーはこの取引先に請求書もリマインダーも送信しません。ご自身のメールボックスから送るか、リンクをコピーしてください。",
+      "errors": {
+        "contact_plaintext": "取引先は保存されませんでした：一部の情報が暗号化されていません。もう一度お試しください。",
+        "contact_partly_sealed": "取引先は保存されませんでした：暗号化された情報がありますが、取引先の機密モードがオフになっています。",
+        "contact_sealed": "この取引先は暗号化されています。暗号化を維持するため、ロックを解除してからもう一度保存してください。",
+        "vault_category_off": "取引先の暗号化はオフです。機密モードの設定でオンにしてください。",
+        "plan_required": "取引先の暗号化は上位プランに含まれています。"
+      },
+      "documentsNote": "下書きには編集した情報が自動で反映されます。発行済みの書類は発行日時点の取引先情報を保持し、取引先を編集しても変わりません。書類上の取引先がまだ読み取れる状態の場合は、次の画面の「既存の取引先を暗号化」で暗号化してください：",
+      "documentsLink": "機密モードの設定"
+    },
+    "sealContacts": {
+      "button": "既存の取引先を暗号化",
+      "title": "既存の取引先を暗号化",
+      "what": "サーバーがまだ読み取れる取引先をブラウザーが読み込み、名前、住所、担当者、電話番号、メモを暗号化して保存し直します。続いて、書類にコピーされた取引先情報にも同じ処理を行います。",
+      "keeps": "会社 ID、VAT 番号、国、メールアドレスは読み取れる状態のままです。メールアドレスは取引先ごとに個別に暗号化できます。",
+      "loses": "その後、取引先の検索はブラウザー内でのみ行われ、サーバーはこれらの取引先の PDF や ISDOC を作成できなくなります。",
+      "resumable": "ロックされた書類はスキップされます。ウィンドウを閉じても、次回の実行時に中断したところから再開します。",
+      "cancel": "戻る",
+      "confirm": "暗号化",
+      "progress": "暗号化中… {n}",
+      "done": "{n, plural, other {# 件の取引先を暗号化しました}}。",
+      "nothing": "暗号化する対象はありませんでした。",
+      "failed": "暗号化に失敗しました。すでに暗号化された取引先は暗号化されたままです。"
+    },
+    "emailSealed": "取引先のメールアドレスが暗号化されているため、サーバーからは送信されません。ご自身のメールボックスから請求書を送るか、取引先向けリンクをコピーしてください。",
+    "sealAmounts": {
+      "button": "既存の金額を暗号化",
+      "title": "既存の金額を暗号化",
+      "what": "サーバー上で金額が読み取れる書類をブラウザーが読み込み、数量、価格、VAT 税率、割引、合計を暗号化して保存し直します。サーバーには代わりにゼロが残ります。",
+      "keeps": "書類番号、可変シンボル、支払期日、通貨、ステータスは読み取れる状態のままなので、可変シンボルで入金を探すことは引き続きできます。",
+      "loses": "その後、サーバーはこれらの書類の PDF、ISDOC、エクスポートを作成しなくなり、保管庫のロックを解除するとブラウザーが作成します。純所得からは除外されます。支払済みの書類は支払済みのままです。",
+      "resumable": "ロックされた書類はスキップされます。支払済みの額は、書類の 1 件の入金として暗号化されます。ウィンドウを閉じても、次回の実行時に中断したところから再開します。",
+      "cancel": "戻る",
+      "confirm": "暗号化",
+      "progress": "暗号化中… {n}",
+      "done": "{n, plural, other {# 件の書類の金額を暗号化しました}}。",
+      "nothing": "暗号化する対象はありません。",
+      "failed": "暗号化に失敗しました。すでに暗号化された書類は暗号化されたままです。"
+    },
+    "amounts": {
+      "paidSealed": "この書類の金額は暗号化されているため、全額の入金として記録されます。一部入金や手数料は、書類ページの「入金」で追加してください。",
+      "leftOut": "金額が暗号化された書類 {count, plural, other {# 件}}を除外しています – 保管庫のロックを解除してください",
+      "exportLocked": "金額が暗号化された書類は、保管庫のロックを解除しないとファイルに含められません。",
+      "exportUnreadable": "ファイルは作成されませんでした：{count, plural, other {# 件の書類}}をこの鍵で開けません。書類が欠けるとファイルの内容が誤ったものになります。",
+      "creditNoteLocked": "金額が暗号化された請求書の赤伝（クレジットノート）は、保管庫のロックを解除すると作成されます。",
+      "creditNoteUnreadable": "請求書の金額をこの鍵で開けないため、赤伝（クレジットノート）は作成されませんでした。",
+      "bulkSealed": "テンプレートの金額は暗号化されています。保管庫のロックを解除すると、各下書きはそれぞれの鍵で暗号化されます。",
+      "reportIncluded": "このブラウザーで開いた、金額が封印された書類 {count, plural, other {# 件}}を含みます。",
+      "reportOpening": "封印された金額を開いています…",
+      "reportUnreadable": "レポートなし：{count, plural, other {# 件の書類}}をこの鍵で開けません。それらがないと数値が実際より低くなってしまいます。",
+      "reportLocked": "この年の一部の書類は金額が封印されています。保管庫のロックを解除すると、ブラウザーが数値を計算します。",
+      "unlock": "保管庫のロックを解除",
+      "bulkSealedDrafts": "金額が暗号化されたテンプレートからは下書きのみが作成されます。その後、1 件ずつ発行してください。"
+    },
+    "payments": {
+      "title": "入金",
+      "locked": "入金額は暗号化されています。表示するには保管庫のロックを解除してください。",
+      "otherKey": "この鍵で開けない入金があるため、残額は表示されません。",
+      "unlock": "ロック解除",
+      "paid": "支払済み {amount}",
+      "remaining": "残り {amount} / {total}",
+      "feeShort": "手数料 {amount}",
+      "carried": "以前の入金から",
+      "fromBank": "銀行から",
+      "delete": "入金を削除",
+      "confirmDelete": "この入金を削除しますか？残りの入金に応じて、書類は未払いまたは一部入金の状態に戻ります。",
+      "amount": "金額",
+      "fee": "手数料",
+      "date": "入金日",
+      "add": "入金を追加",
+      "invalid": "正の金額と、0 以上の手数料を入力してください。",
+      "failed": "入金を保存できませんでした。もう一度お試しください。",
+      "added": "入金を保存しました。残額はまだ未払いです。",
+      "paidInFull": "この書類は全額支払済みです。",
+      "card": {
+        "label": "カード払いを許可",
+        "hint": "取引先はリンクから {amount} をカードで支払えるようになります。この金額だけは暗号化されずに保存され、Billanta と Stripe から見えます。",
+        "on": "{amount} のカード払いがオンです。この金額は暗号化されずに保存され、Billanta と Stripe から見えます。次の入金でオフになります。"
+      },
+      "cardWaiting": "カード払い、暗号化待ち",
+      "cardSealed": "{n, plural, other {# 件のカード払いを暗号化し、入金に追加しました。}}"
+    },
+    "bankMatch": {
+      "title": "暗号化された書類の照合候補",
+      "hint": "ブラウザーが未照合の入金と開いた金額を比較しました。サーバーは金額を知らないため、確定するまで何も照合されません。",
+      "locked": "一部の書類は金額が暗号化されています。保管庫のロックを解除すると、どの入金が該当するかを提案します。",
+      "unlock": "ロック解除",
+      "confirm": "照合",
+      "failed": "入金を照合できませんでした。もう一度お試しください。",
+      "matched": "入金を書類 {number} と照合しました。",
+      "ambiguous": "他の書類も該当します。ご確認ください",
+      "reason": {
+        "vs_amount": "可変シンボルと金額が一致",
+        "vs_partial": "可変シンボルが一致、一部入金",
+        "amount_date": "金額と日付が一致、可変シンボルなし"
+      }
+    }
+  },
+  "vaultPublic": {
+    "integrity": {
+      "title": "コードの検証",
+      "lead": "アプリをビルドするたびに、暗号化コードとそれを含むファイルの SHA-256 ハッシュが記録されます。",
+      "sourceHash": "ソースファイル {path}",
+      "repo": "公開ソースコード",
+      "chunks": "ブラウザーが読み込むファイル",
+      "check": "このブラウザーで検証",
+      "match": "一致",
+      "mismatch": "不一致",
+      "error": "ファイルをダウンロードできませんでした",
+      "loadedHere": "このページで読み込み済み",
+      "missing": "マニフェストはまだ利用できません。本番ビルドで作成されます。",
+      "honest": "マニフェストとファイルは同じサーバーから送られるため、一致してもマニフェストが配信中のファイルを正しく記述していることしか示せません。本当の検証は、公開されたソースからビルドしたもののハッシュと比較することです。",
+      "download": "ソースファイル（confidential.ts）をダウンロード"
+    },
+    "demo": {
+      "label": "好きな文を入力してください",
+      "placeholder": "例：会社売却に関する助言、12 時間",
+      "send": "暗号化して送信",
+      "keyNote": "鍵はこのページ専用に作成され、送信されることはありません。再読み込みすると消えます。",
+      "typed": "入力した内容",
+      "typedHint": "ブラウザー内にのみ残ります。",
+      "sent": "サーバーに送信された内容",
+      "sentHint": "POST {path} リクエストの本文そのものです。",
+      "received": "サーバーが受け取った内容（HTTP {status}）",
+      "receivedHint": "サーバーは受け取った内容をそのまま返します。何も保存しません。",
+      "open": "ここで復号",
+      "openedAs": "ブラウザーが復号した結果：",
+      "rateLimited": "試行回数が多すぎます。数分待ってからお試しください。",
+      "failed": "リクエストに失敗しました。もう一度お試しください。",
+      "devtoolsTitle": "ブラウザーの開発者ツールでご自身で確認",
+      "devtoolsSteps": [
+        "F12（Mac では Cmd+Option+I）を押し、「ネットワーク」タブを開きます。",
+        "もう一度「暗号化して送信」をクリックします。",
+        "一覧の「echo」リクエストをクリックし、「ペイロード」と「レスポンス」を開きます。",
+        "表示されるのは enc:v1:… という文字列だけで、入力した文は見えません。「ネットワーク」タブで Ctrl+F を押すとすべてのリクエストを検索できるので、入力した文の単語を探してみてください。"
+      ]
+    },
+    "csp": {
+      "liveTitle": "このページの Content-Security-Policy ヘッダー（今取得したもの）",
+      "liveMissing": "ヘッダーを読み取れませんでした。ブラウザーの開発者ツールで、このページのリクエストから確認できます。"
+    }
   },
   "securityPage": {
     "seoTitle": "機密モード：サーバーに見えるもの、見えないもの",
@@ -13692,6 +17369,162 @@
     },
     "usePasskey": "パスキーで確認"
   },
+  "paymentAudit": {
+    "title": "年間入金監査",
+    "intro": "その年のすべての請求書を、銀行、PayPal、Stripe、カードで実際に入金された額と突き合わせ、どの請求書にも対応しない入金も表示します。確定申告の前に確認しておくと安心です。",
+    "back": "レポートに戻る",
+    "prev": "前年",
+    "next": "翌年",
+    "yearLabel": "監査対象年",
+    "filterLabel": "ステータスで絞り込み",
+    "export": "CSV をエクスポート",
+    "noTenant": "まず会社を設定してください。",
+    "loadError": "入金監査を読み込めませんでした。ページを再読み込みしてください。",
+    "noAccess": {
+      "title": "オーナーと管理者のみ",
+      "body": "入金監査には会社のすべての入金が取引先とともに表示されるため、閲覧できるのはオーナーと管理者のみです。"
+    },
+    "cards": {
+      "invoices": "その年の請求書",
+      "problems": "要確認",
+      "underpaid": "未入金額（{home}）",
+      "withoutInvoice": "請求書のない入金"
+    },
+    "filter": {
+      "problems": "要確認",
+      "all": "すべて"
+    },
+    "status": {
+      "paid": "支払済み",
+      "paidFee": "支払済み、手数料 {fee}",
+      "paidFeeShort": "支払済み（手数料あり）",
+      "underpaid": "入金不足",
+      "overpaid": "過入金",
+      "unpaid": "未払い",
+      "manual": "手動で支払済みに設定、入金が見つかりません",
+      "sealed": "金額は暗号化済み",
+      "unverified": "確認できません（為替レートなし）"
+    },
+    "txStatus": {
+      "no_invoice": "請求書なし",
+      "not_issued": "下書きまたは取消済みの請求書のみ",
+      "ignored": "無視"
+    },
+    "cols": {
+      "number": "請求書",
+      "date": "日付",
+      "party": "取引先",
+      "payer": "支払人",
+      "currency": "通貨",
+      "total": "合計",
+      "received": "入金額",
+      "fee": "手数料",
+      "difference": "差額",
+      "differenceHome": "差額（{home}）",
+      "status": "ステータス",
+      "sources": "入金元",
+      "amount": "金額",
+      "source": "入金元"
+    },
+    "csv": {
+      "kind": "種類",
+      "invoice": "請求書",
+      "payment": "請求書のない入金"
+    },
+    "invoices": {
+      "heading": "請求書",
+      "empty": "このステータスの請求書はありません。",
+      "noProblems": "その年のすべての請求書が入金額と一致しています。",
+      "note": "支払済みの請求書は支払われた年に、未払いの請求書は発行された年に計上されます。記録された手数料で説明できる差額は「支払済み（手数料あり）」と表示されます。他の通貨での入金は、その日の公式為替レートで {percent} % の許容差をもって比較されます。"
+    },
+    "transactions": {
+      "heading": "請求書のない入金",
+      "intro": "その年の入金のうち、発行済みの請求書と照合されていないもの。ご自身の PayPal 振替や通貨両替は除外されます。",
+      "empty": "その年のすべての入金に請求書があります。",
+      "draft": "下書き",
+      "likelyTransfer": "PayPal からご自身への振替の可能性が高いです"
+    },
+    "sources": {
+      "heading": "入金元別",
+      "empty": "この年の入金はありません。",
+      "incoming": "入金額",
+      "paired": "照合済み",
+      "withoutInvoice": "請求書なし",
+      "ignored": "無視",
+      "ownMoves": "振替と両替",
+      "feesNote": "その年の請求書にかかった手数料の合計：{fees}。"
+    },
+    "sourceNames": {
+      "paypal": "PayPal",
+      "stripe": "Stripe",
+      "wise": "Wise",
+      "revolut": "Revolut",
+      "fio": "Fio",
+      "psd2": "PSD2",
+      "upload": "アップロードした明細",
+      "card": "カード払い"
+    },
+    "sealed": {
+      "locked": "金額が暗号化された請求書 {count, plural, other {# 件}}は、まだ監査されていません。保管庫のロックを解除すると、このブラウザーで反映されます。",
+      "unreadable": "{count, plural, other {# 件の請求書を開けず}}、「金額は暗号化済み」のステータスのままです。",
+      "failed": "暗号化された請求書（{count} 件）を読み込めませんでした。ページを再読み込みしてください。"
+    }
+  },
+  "recordLock": {
+    "label": "アクセスをロック",
+    "hint": "ロックされた記録は、他のメンバーの一覧、検索、通知、変更履歴に表示されません。後から変更できるのは、ロックを設定した人か会社のオーナーだけです。VAT 申告や税額の計算には引き続き含まれます。",
+    "holderOnly": "変更できるのは、ロックを設定した人か会社のオーナーだけです。",
+    "levels": {
+      "none": {
+        "invoice": "ロックなし – 請求書を閲覧できる全員",
+        "expense": "ロックなし – 経費を閲覧できる全員",
+        "contact": "ロックなし – 取引先を閲覧できる全員"
+      },
+      "private": "自分と会社のオーナーのみ",
+      "admin": "自分、会社のオーナー、管理者",
+      "accountant": "閲覧のみのメンバー以外の全員"
+    },
+    "badge": {
+      "private": "ロック中 – 非公開",
+      "admin": "ロック中 – 管理者のみ",
+      "accountant": "ロック中 – 閲覧のみのメンバーには非表示"
+    },
+    "locked": "アクセスをロックしました",
+    "opened": "ロックを解除しました",
+    "failed": "保存できませんでした",
+    "errors": {
+      "visibility_owner_only": "変更できるのは、ロックを設定した人か会社のオーナーだけです。",
+      "visibility_would_hide": "ご自身もこの記録を見られなくなってしまいます。",
+      "record_read_only": "この記録は閲覧のみ可能です。編集できるのはご自身の記録だけです。"
+    },
+    "filingNeedsFullView": "申告書は会社全体の書類から計算されますが、その一部はあなたには表示されていません（自分の書類しか見られないか、ロックされています）。会社のオーナーまたはフルアクセス権を持つメンバーが作成できます。"
+  },
+  "oauthConsent": {
+    "title": "アプリを連携",
+    "heading": "{app} を Billanta と連携",
+    "company": "会社",
+    "forCompany": "会社 {company} 用",
+    "willBeAble": "{app} では次のことができるようになります：",
+    "scopes": {
+      "read": "請求書、取引先、会社設定の閲覧",
+      "write": "請求書の下書きと取引先の作成・編集",
+      "issueOrders": "注文に対する請求書の発行（設定でオンにした場合のみ、上限の範囲内で）"
+    },
+    "never": "請求書の送信、取消、削除や、銀行口座情報の変更は一切できません。",
+    "revokeHint": "アプリの連携は「設定」→「連携アプリ」でいつでも解除できます。",
+    "allow": "許可",
+    "deny": "拒否",
+    "notManager": "アプリを連携できるのは会社のオーナーまたは管理者のみです。どなたかに依頼してください。",
+    "errors": {
+      "oauth_client_not_found": "このアプリは Billanta に登録されていないか、無効になっています。",
+      "invalid_redirect_uri": "アプリが登録されていない戻り先アドレスを送信しました。何も共有されていません。",
+      "invalid_scope": "アプリが要求を許可されていない権限を求めました。",
+      "unsupported_response_type": "アプリから不完全なリクエストが送信されました。アプリの開発者にお知らせください。",
+      "invalid_request": "アプリから不完全なリクエストが送信されました。アプリの開発者にお知らせください。",
+      "no_company": "Billanta にまだ会社がありません。先に会社を作成してから、もう一度アプリを連携してください。",
+      "unknown": "問題が発生しました。しばらくしてからもう一度お試しください。"
+    }
+  },
   "developers": {
     "seoTitle": "プラットフォーム向け Billanta：会社を接続して注文を請求書に",
     "title": "プラットフォーム向け Billanta",
@@ -13758,6 +17591,41 @@
       "curl": "curl で同じ処理："
     }
   },
+  "adminOAuthClients": {
+    "title": "プラットフォームアプリ",
+    "description": "「Billanta と連携」を提供できるアプリです。アプリは無効化されるだけで、削除されることはありません。",
+    "loadError": "アプリを読み込めませんでした。",
+    "new": "アプリを登録",
+    "newTitle": "新しいアプリ",
+    "editTitle": "アプリを編集",
+    "edit": "編集",
+    "rotate": "新しいシークレット",
+    "disable": "無効にする",
+    "enable": "有効にする",
+    "disabled": "（無効）",
+    "public": "公開アプリ、シークレットなし",
+    "empty": "登録されたアプリはまだありません。",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "saved": "保存しました。",
+    "created": "アプリを登録しました：{clientId}",
+    "saveFailed": "保存されませんでした：{error}",
+    "confirmDisable": "{name} を無効にしますか？すべてのトークンが直ちに使えなくなります。",
+    "confirmRotate": "{name} の新しいシークレットを作成しますか？現在のシークレットは直ちに使えなくなります。",
+    "secretTitle": "{clientId} のクライアントシークレット",
+    "secretWarning": "今すぐコピーして、安全な方法で開発者に送ってください。再表示はされません。",
+    "copy": "コピー",
+    "done": "完了",
+    "fields": {
+      "name": "ユーザーに表示する名前",
+      "homepage": "ウェブサイト",
+      "redirectUris": "リダイレクト URI",
+      "redirectUrisHint": "1 行に 1 つ。完全に一致する必要があります。https のみ（localhost では http も可）。",
+      "confidential": "クライアントシークレットを持つサーバーアプリ",
+      "confidentialHint": "シークレットを安全に保持できないモバイルアプリやブラウザーアプリの場合は、チェックを外したままにしてください。",
+      "scopes": "アプリが要求できるスコープ"
+    }
+  },
   "changelog": {
     "seoTitle": "Billanta 更新履歴 – 追加・修正した内容",
     "title": "更新履歴",
@@ -13778,6 +17646,205 @@
     "archiveTitle": "過去の更新",
     "fallbackSome": "一部の更新はまだお使いの言語に翻訳されていないため、原文のまま表示しています。",
     "entryLink": "この更新へのリンク"
+  },
+  "whatsNew": {
+    "button": "新着情報",
+    "buttonUnseen": "新着情報 – {count, plural, other {新しいアップデート # 件}}",
+    "title": "新着情報",
+    "empty": "アップデートはまだありません。",
+    "all": "すべてのアップデート",
+    "kind": {
+      "new": "新機能",
+      "improved": "改善",
+      "fixed": "修正"
+    }
+  },
+  "siteBanner": {
+    "maintenance": "{time} に定期メンテナンスを予定しています。Billanta を一時的にご利用いただけない場合があります。",
+    "maintenanceNoTime": "定期メンテナンスを実施中です。Billanta を一時的にご利用いただけない場合があります。",
+    "incident": "現在、技術的な問題が発生しており、復旧作業を進めています。",
+    "newFeature": "Billanta に新しい機能が加わりました。<link>変更内容を見る</link>",
+    "dismiss": "お知らせを閉じる"
+  },
+  "feedback": {
+    "seoTitle": "Billanta のアイデアとロードマップ",
+    "title": "アイデアとロードマップ",
+    "lead": "Billanta に欲しい機能を提案したり、他のアイデアに投票したりできます。取り組み中の内容や完了した内容も確認できます。",
+    "views": {
+      "board": "アイデア",
+      "roadmap": "ロードマップ"
+    },
+    "filterAll": "すべて",
+    "status": {
+      "open": "受付中",
+      "planned": "予定",
+      "done": "完了",
+      "declined": "見送り"
+    },
+    "sortLabel": "並べ替え",
+    "sort": {
+      "votes": "投票数順",
+      "new": "新しい順"
+    },
+    "empty": "まだ何もありません。最初の提案をしてみませんか。",
+    "roadmap": {
+      "planned": "予定",
+      "done": "完了",
+      "empty": "まだありません。"
+    },
+    "kind": {
+      "idea": "アイデア",
+      "bug": "不具合",
+      "other": "その他"
+    },
+    "vote": "投票（{count}）",
+    "voteHint": "このアイデアに投票",
+    "votes": "{count, plural, other {# 票}}",
+    "teamNote": "Billanta チーム：",
+    "signIn": "サインイン",
+    "signInToVote": "投票するにはサインインしてください。",
+    "signInToPost": "アイデアを投稿できるのはサインインしたユーザーです。閲覧とロードマップの確認はどなたでもできます。",
+    "mine": {
+      "title": "自分の投稿",
+      "private": "非公開",
+      "review": {
+        "pending": "審査待ち",
+        "approved": "公開済み",
+        "rejected": "非公開"
+      }
+    },
+    "emails": "自分のアイデアのステータスが変わったらメールで知らせる。",
+    "form": {
+      "title": "アイデアを提案",
+      "kind": "種類",
+      "bugPrivate": "不具合の報告は当社チームだけが確認します。公開ボードに表示されることはありません。",
+      "subject": "概要",
+      "body": "説明",
+      "review": "アイデアは当社チームが確認してから公開されます。",
+      "send": "送信",
+      "sent": "ありがとうございます。確認後にアイデアを公開します。",
+      "sentBug": "ご報告ありがとうございます。確認いたします。"
+    },
+    "errors": {
+      "generic": "問題が発生しました。もう一度お試しください。",
+      "rate_limited": "リクエストが集中しています。しばらくしてからお試しください。",
+      "voting_closed": "この項目への投票は締め切られました。",
+      "not_signed_in": "先にサインインしてください。"
+    }
+  },
+  "adminChangelog": {
+    "title": "変更履歴",
+    "description": "各変更は言語ごとに 1 行ずつあり、共通のシリーズキーを持ちます。Webhook が設定されていれば、最初の行を公開した時点で Discord に投稿されます。",
+    "new": "新しいエントリー",
+    "empty": "エントリーはまだありません。",
+    "announced": "Discord で告知済み",
+    "addTranslation": "翻訳を追加",
+    "published": "公開済み",
+    "draft": "下書き",
+    "editTitle": "エントリーを編集",
+    "fields": {
+      "locale": "言語",
+      "kind": "種類",
+      "publishedAt": "公開日",
+      "slug": "スラッグ（URL）",
+      "seriesKey": "シリーズキー",
+      "title": "タイトル",
+      "body": "本文（Markdown）"
+    },
+    "seriesHint": "同じ変更の翻訳は共通のシリーズキーを持ちます。空欄の場合はスラッグが使われます。",
+    "edit": "編集",
+    "preview": "プレビュー",
+    "bodyHint": "ブログと同じ Markdown です。最初の段落がアプリ内に抜粋として表示されます。",
+    "save": "保存",
+    "saved": "保存しました。",
+    "publish": "公開",
+    "publishedToast": "公開しました。",
+    "unpublish": "非公開にする",
+    "unpublished": "非公開にしました。",
+    "delete": "削除",
+    "deleteConfirm": "この行を削除しますか？元に戻すことはできません。",
+    "deleted": "削除しました。",
+    "announcedHint": "この変更はすでに Discord で告知されています。",
+    "notAnnouncedHint": "まだ Discord に投稿されていません（Webhook が未設定か、投稿に失敗しました）。",
+    "errors": {
+      "generic": "保存に失敗しました。",
+      "slug_taken": "このスラッグはこの言語ですでに使われています。",
+      "series_locale_taken": "このシリーズにはすでにこの言語の行があります。"
+    }
+  },
+  "adminFeedback": {
+    "title": "フィードバック",
+    "description": "公開ボード向けのアイデアを承認し、不具合の報告を確認し、ステータスを設定します。項目を「予定」「完了」「見送り」に移すと、投稿者がオフにしていない限り、投稿者に一度だけメールが送られます。",
+    "filter": "審査状況で絞り込み",
+    "filters": {
+      "pending": "審査待ち",
+      "approved": "承認済み",
+      "rejected": "却下",
+      "all": "すべて"
+    },
+    "empty": "何もありません。",
+    "reviewed": {
+      "pending": "審査待ちに戻しました。",
+      "approved": "承認しました。",
+      "rejected": "却下しました。"
+    },
+    "votes": "{n, plural, other {# 票}}",
+    "author": "投稿者",
+    "page": "ページ",
+    "mailed": "メール送信済みのステータス",
+    "approve": "公開",
+    "accept": "受理",
+    "reject": "却下",
+    "delete": "削除",
+    "deleteConfirm": "この項目と投票を削除しますか？",
+    "deleted": "削除しました。",
+    "bugPrivate": "不具合の報告は、受理した後も公開されることはありません。",
+    "status": "ステータス",
+    "note": "チームのメモ（公開）",
+    "saveStatus": "ステータスを保存",
+    "statusSaved": "ステータスを保存しました。",
+    "statusSavedMailed": "ステータスを保存し、投稿者にメールを送信しました。",
+    "mailHint": "投稿者に送られるメールは、ステータスごとに最大 1 通です。",
+    "errors": {
+      "generic": "操作に失敗しました。"
+    }
+  },
+  "adminSiteBanner": {
+    "title": "サイトバナー",
+    "description": "ウェブサイトとアプリの上部に表示するお知らせです。訪問者は閉じることができ、テキストまたは有効期限が変わると再び表示されます。",
+    "live": "バナーは現在表示されています。",
+    "hidden": "バナーは現在表示されていません。",
+    "fields": {
+      "enabled": "バナーを表示",
+      "preset": "定型文",
+      "severity": "色",
+      "at": "メンテナンス日時",
+      "customText": "カスタムテキスト",
+      "expiresAt": "非表示にする日時"
+    },
+    "presets": {
+      "none": "なし（カスタムテキストのみ）",
+      "maintenance": "定期メンテナンス",
+      "incident": "技術的な問題",
+      "new_feature": "新機能"
+    },
+    "severities": {
+      "info": "情報",
+      "warn": "警告",
+      "err": "障害"
+    },
+    "customTextHint": "すべての言語でそのまま表示されるため、チェコ語と英語で書くか、定型文のみを使ってください。",
+    "expiresHint": "空欄の場合、オフにするまで表示されます。",
+    "preview": "プレビュー",
+    "previewEmpty": "定型文を選ぶか、独自のテキストを入力してください。",
+    "save": "保存",
+    "savedLive": "保存しました。バナーは表示中です。",
+    "savedHidden": "保存しました。バナーは表示されていません。",
+    "errors": {
+      "generic": "保存に失敗しました。",
+      "empty_banner": "有効なバナーには定型文またはカスタムテキストが必要です。",
+      "maintenance_needs_time": "メンテナンス日時を入力してください。"
+    }
   },
   "nationalEInvoice": {
     "fatturapa": "FatturaPA（イタリア）",
@@ -13992,6 +18059,28 @@
       "invoice-requirements": "請求書の記載事項",
       "tax-calendar": "税務カレンダー"
     }
+  },
+  "returnSummary": {
+    "metaTitle": "VAT / GST 申告サマリー",
+    "title": "{form} サマリー",
+    "back": "← レポート",
+    "from": "開始",
+    "to": "終了",
+    "show": "表示",
+    "downloadCsv": "CSV をダウンロード",
+    "box": "欄",
+    "label": "申告書上の項目名",
+    "amount": "金額",
+    "byHand": "手入力",
+    "reverseChargeNote": "{count, plural, other {# 件の経費}}がリバースチャージです。その税額はどの欄にも含まれていないため、手入力で追加してください。",
+    "exemptNote": "Billanta は非課税売上とゼロ税率売上を区別しません。どちらもゼロ税率の欄に含まれます。",
+    "portal": "{title} で申告",
+    "source": "申告書について",
+    "disclaimer": "申告の参考となるサマリーであり、税務アドバイスではありません。金額は、発行済み書類は課税時点で、経費は日付で集計し、基準通貨で表示しています。申告書の欄は {checked} 時点で確認したものです。申告前にご確認ください。",
+    "notSupported": "このサマリーは、専用パックのある国（英国、オーストラリア、ニュージーランド、カナダ、アイルランド、シンガポール、米国）の会社向けです。チェコとスロバキアでは、「設定」›「エクスポート」の VAT エクスポートをご利用ください。",
+    "noTenant": "まず会社を作成してください。",
+    "loadError": "サマリーを読み込めませんでした。もう一度お試しください。",
+    "ratesUnavailable": "外貨建て書類の為替レートがありません。後でもう一度お試しください。"
   },
   "countryTools": {
     "badge": "国：{country}",
@@ -14341,6 +18430,294 @@
     "billantaNot": "Billanta は、どこにネクサスがあるかの判定、州への登録、売上税の申告や納付は行いません。これらはご自身または会計士が行う必要があります。",
     "dataNote": "基準額は、税務ソフトウェア会社が公開しているまとめを相互に照合したもので、各州の税務当局から直接取得したものではありません。最終確認日：{date}。ルールは変わるため、登録や徴収の停止の前に州に確認してください。"
   },
+  "recurring": {
+    "title": "定期請求書",
+    "lead": "スケジュールに沿って繰り返す請求書です。実行のたびに、確認用の下書きを作成するか、請求書を発行して取引先にメールで送るかを選べます。",
+    "new": "新しいスケジュール",
+    "newTitle": "新しい定期請求書",
+    "loadError": "定期請求書を読み込めませんでした。ページを再読み込みしてください。",
+    "unknownContact": "不明な取引先",
+    "sealedTotal": "暗号化済み",
+    "nextRun": "次回実行",
+    "runsOf": "{max} 件中 {done} 件の請求書を作成済み",
+    "runsDone": "作成済みの請求書：{done}",
+    "endsOn": "{date} に終了",
+    "fromInvoice": "請求書 {number} から入力しました。品目を確認し、繰り返しの頻度を選んでください。",
+    "fromDraft": "下書きから入力しました。品目を確認し、繰り返しの頻度を選んでください。",
+    "fromSealed": "この請求書には暗号化された金額またはテキストがあるため、ここにはコピーできません。品目を手入力してください。",
+    "lastSkipped": "{date} の実行分は下書きのままで、送信されませんでした。",
+    "empty": {
+      "title": "定期請求書はまだありません",
+      "hint": "家賃、サブスクリプション、月額顧問料などを一度設定すれば、請求書が自動で作成されます。"
+    },
+    "modeShort": {
+      "draft": "確認用の下書き",
+      "auto": "自動で発行してメール送信"
+    },
+    "status": {
+      "active": "有効",
+      "paused": "一時停止中",
+      "ended": "終了"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {毎週} other {# 週間ごと}}",
+      "monthly": "{n, plural, =1 {毎月} other {# か月ごと}}",
+      "quarterly": "{n, plural, =1 {四半期ごと} other {# 四半期ごと}}",
+      "yearly": "{n, plural, =1 {毎年} other {# 年ごと}}"
+    },
+    "skip": {
+      "plan_lapsed": "サブスクリプションが有効ではありません。",
+      "no_issuer": "自動発行をオンにした人が、請求書の発行・送信をできなくなっています。引き継ぐには、スケジュールをもう一度保存してください。",
+      "no_email": "取引先にメールアドレスがありません。",
+      "email_sealed": "取引先のメールアドレスが暗号化されているため、サーバーが読み取れません。",
+      "sealed": "請求書に、サーバーが印刷できない暗号化された情報が含まれています。",
+      "issue_failed": "発行に失敗しました。",
+      "send_failed": "請求書は発行されましたが、メールを送信できませんでした。"
+    },
+    "history": {
+      "title": "このスケジュールの請求書",
+      "empty": "まだありません。最初の請求書は開始日に作成されます。",
+      "attention": "要対応",
+      "sent": "送信済み"
+    },
+    "actions": {
+      "pause": "一時停止",
+      "resume": "再開",
+      "delete": "削除",
+      "deleteTitle": "このスケジュールを削除しますか？",
+      "deleteBody": "今後、請求書は作成されません。すでに作成された請求書はそのまま残ります。",
+      "back": "戻る",
+      "paused": "スケジュールを一時停止しました",
+      "resumed": "スケジュールを再開しました。一時停止中に過ぎた期間はスキップされます。",
+      "deleted": "スケジュールを削除しました"
+    },
+    "errors": {
+      "generic": "保存できませんでした。もう一度お試しください。",
+      "start_in_past": "開始日に過去の日付は指定できません。",
+      "end_before_start": "終了日は開始日より後にしてください。",
+      "contact_not_found": "この取引先はもう存在しません。",
+      "recurring_auto_sealed": "暗号化された情報を含む請求書は自動発行できません。確認用の下書きをご利用ください。",
+      "subscription_inactive": "自動発行には有効なサブスクリプションが必要です。",
+      "schedule_ended": "このスケジュールはすでに終了しています。先に終了条件を変更して保存してください。",
+      "recurring_not_found": "このスケジュールはもう存在しません。",
+      "plan_required": "現在のプランでは、これ以上定期請求書を追加できません。追加するにはアップグレードしてください。",
+      "permission_denied": "自動発行には、請求書を発行・送信する権限が必要です。"
+    },
+    "form": {
+      "contact": "取引先",
+      "contactPick": "取引先を選択",
+      "sealedContact": "暗号化された名前",
+      "noContacts": "取引先がまだありません。先に「取引先」で追加してください。",
+      "currency": "通貨",
+      "items": "品目",
+      "sealedItems": "品目は暗号化されており、請求書フォームでのみ開けます。ここではスケジュールを変更でき、品目はそのまま残ります。",
+      "item": {
+        "description": "説明",
+        "quantity": "数量",
+        "unit": "単位",
+        "unitPrice": "単価",
+        "vatRate": "VAT",
+        "discount": "割引 %",
+        "add": "品目を追加",
+        "remove": "品目を削除"
+      },
+      "total": "請求書 1 件あたりの合計：",
+      "schedule": "スケジュール",
+      "interval": "繰り返し",
+      "intervals": {
+        "monthly": "毎月",
+        "quarterly": "四半期ごと",
+        "yearly": "毎年",
+        "everyN": "数か月ごと",
+        "weekly": "毎週"
+      },
+      "everyN": "何か月ごと",
+      "startDate": "最初の請求書の日付",
+      "startHint": "以降の請求書も月の同じ日になります。31 日は、短い月では月末日になります。",
+      "dueInDays": "支払期限（日数）",
+      "dueHint": "空欄の場合は既定の {days} 日が使われます。",
+      "end": "終了",
+      "ends": {
+        "never": "終了しない",
+        "date": "指定日に終了",
+        "count": "指定件数の請求書の後に終了"
+      },
+      "mode": "実行時の処理",
+      "modes": {
+        "draft": {
+          "label": "確認用の下書きを作成",
+          "hint": "通知が届くので、下書きを確認してご自身で発行してください。"
+        },
+        "auto": {
+          "label": "自動で発行してメール送信",
+          "hint": "実行日に請求書に番号が振られ、取引先にメールで送られます。何か問題があれば下書きのまま残り、通知が届きます。"
+        }
+      },
+      "noEmail": "この取引先にはメールアドレスがありません。追加するまで、自動実行分は下書きのままになります。",
+      "sealedEmail": "この取引先のメールアドレスは暗号化されているため、サーバーから送信できません。自動実行分は下書きのままになります。",
+      "autoSealed": "暗号化された品目は自動発行できません。",
+      "create": "スケジュールを作成",
+      "save": "変更を保存",
+      "created": "スケジュールを作成しました",
+      "saved": "変更を保存しました",
+      "errors": {
+        "contact": "取引先を選択してください。",
+        "items": "説明付きの品目を 1 つ以上追加してください。",
+        "numbers": "数量、価格、割引を確認してください。",
+        "everyN": "2～36 の月数を入力してください。",
+        "endDate": "終了日を選択してください。",
+        "maxRuns": "1～1000 の請求書件数を入力してください。",
+        "dueInDays": "0～365 日の範囲で入力するか、空欄のままにしてください。"
+      }
+    }
+  },
+  "adminInsights": {
+    "title": "Billanta インサイト",
+    "description": "オーナー専用。合計値と会社一覧のみで、請求書の内容や取引先は含みません。",
+    "loadError": "インサイトを読み込めませんでした。",
+    "rateLimited": "読み込み回数が多すぎます。数分後にもう一度お試しください。",
+    "never": "なし",
+    "generatedAt": "{at} 時点",
+    "stepUp": {
+      "title": "本人確認",
+      "text": "このページにはすべての会社のデータが表示されるため、先にもう一度本人確認をお願いしています。",
+      "failed": "確認に失敗しました。",
+      "button": "確認して表示"
+    },
+    "stats": {
+      "users": "ユーザー",
+      "companies": "会社",
+      "demoCompanies": "デモ {n} 件は除外",
+      "paying": "有料",
+      "trials": "トライアル中",
+      "pastDue": "支払い遅延",
+      "mrr": "MRR（推定）",
+      "mrrNote": "定価ベース、通貨別、割引なし。",
+      "conversion": "有料の割合",
+      "conversionHint": "{companies} 社中 {paying} 社"
+    },
+    "paying": {
+      "title": "プラン別の有料会社",
+      "plan": "プラン",
+      "currency": "通貨",
+      "source": "支払い方法",
+      "companies": "会社",
+      "card": "カード",
+      "prepaid": "前払い",
+      "empty": "有料の会社はまだありません。"
+    },
+    "signups": {
+      "title": "週ごとの登録数",
+      "note": "直近 {weeks} 週間の新規会社（およびユーザー）。",
+      "row": "{companies} / {users}",
+      "range": "期間",
+      "weeks": "{n} 週間"
+    },
+    "invoices": {
+      "title": "月ごとの請求書発行数",
+      "note": "件数のみで、金額は含みません。デモ会社は除外しています。"
+    },
+    "countries": {
+      "title": "会社の国",
+      "empty": "会社はありません。",
+      "note": "国をクリックすると顧客一覧を絞り込めます。"
+    },
+    "customers": {
+      "title": "顧客",
+      "note": "列見出しをクリックすると並べ替え、行をクリックすると詳細を表示します。メールアドレスは一部伏せ字になっています。",
+      "company": "会社",
+      "plan": "プラン",
+      "created": "作成日",
+      "trialEnds": "トライアル終了",
+      "lastLogin": "最終ログイン",
+      "lastActivity": "最終操作",
+      "users": "ユーザー",
+      "invoices": "請求書",
+      "owner": "オーナー",
+      "verified": "確認済み",
+      "unverified": "未確認",
+      "source": "流入元",
+      "ownerLastLogin": "ログイン",
+      "ownerLastActivity": "操作",
+      "dormant": "休眠",
+      "dormantHint": "トライアル中で、7 日以上操作がありません。",
+      "empty": "顧客はいません。",
+      "prev": "← 前へ",
+      "next": "次へ →",
+      "page": "{page} ページ",
+      "pages": "顧客一覧のページ",
+      "search": "検索",
+      "searchPlaceholder": "会社、メールアドレス、国、流入元",
+      "searchLabel": "顧客を検索",
+      "clear": "絞り込みを解除",
+      "showing": "{total} 件中 {from}～{to} 件",
+      "filteredOf": "{n} 件から絞り込み",
+      "pageOf": "{pages} ページ中 {page} ページ",
+      "allPlans": "すべてのプラン",
+      "planLabel": "プラン",
+      "truncated": "一覧には最新の {n} 社のみが表示されています。"
+    },
+    "status": {
+      "paying": "有料",
+      "past_due": "支払い遅延",
+      "trial": "トライアル",
+      "free": "無料"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "nav": {
+      "title": "その他のツール",
+      "pending": "{n} 件待ち"
+    },
+    "cards": {
+      "title": "クイックフィルター",
+      "note": "カードをクリックすると、該当する会社のみを下に表示します。もう一度クリックすると絞り込みを解除します。",
+      "paying": "有料",
+      "past_due": "支払い遅延",
+      "trial": "トライアル中",
+      "free": "無料",
+      "dormant": "休眠中のトライアル",
+      "trial_ending": "7 日以内にトライアル終了",
+      "new30": "30 日以内の新規",
+      "active7": "7 日以内に操作あり",
+      "inactive30": "30 日間操作なし",
+      "no_invoices": "請求書の発行なし",
+      "unverified": "オーナーのメールアドレス未確認"
+    },
+    "mrrByPlan": {
+      "title": "プラン別 MRR",
+      "note": "上と同じ推定値をプラン別に分けたものです。",
+      "empty": "有料の会社はまだありません。"
+    },
+    "revenue": {
+      "title": "月ごとの入金額",
+      "note": "直近 12 か月、VAT 抜き、通貨別。Paddle 経由の支払いはまだ含まれていません。",
+      "month": "月",
+      "currency": "通貨",
+      "card": "カード（Stripe）",
+      "transfer": "銀行振込",
+      "payments": "支払い件数",
+      "amount": "金額",
+      "empty": "入金はまだありません。"
+    },
+    "sources": {
+      "title": "登録の流入元",
+      "note": "会社オーナーの流入元の上位 10 件。クリックすると検索できます。",
+      "unknown": "不明"
+    },
+    "detail": {
+      "show": "詳細を表示",
+      "ageLabel": "経過日数",
+      "trialLeftLabel": "トライアル残り",
+      "days": "{n, plural, other {# 日}}",
+      "invoicesPerUser": "ユーザーあたりの請求書数",
+      "notLoaded": "完全なメールアドレス、アドオン、操作履歴は意図的にここでは読み込みません。これらのデータは各会社内にとどまります。"
+    }
+  },
   "turnstile": {
     "loadFailed": "ボット判定を読み込めませんでした。このページでコンテンツブロックをオフにするか、別のネットワークをお試しください。",
     "missing": "ボットでないことの確認が実行されませんでした。ブラウザの拡張機能がブロックしている可能性があります。このページで拡張機能をオフにして、もう一度お試しください。",
@@ -14360,5 +18737,134 @@
     "rateLimited": "リンクの送信回数が多すぎます。1 時間後にもう一度お試しください。",
     "failed": "リンクを送信できませんでした。しばらくしてからもう一度お試しください。",
     "dismiss": "閉じる"
+  },
+  "accounting": {
+    "title": "複式簿記",
+    "intro": "請求書、経費、照合済みの入出金から作成する仕訳帳、総勘定元帳、試算表です。プレビュー版。",
+    "back": "レポートに戻る",
+    "noTenant": "まず会社を選択してください。",
+    "loadError": "会計データを読み込めませんでした。もう一度お試しください。",
+    "enable": {
+      "title": "会計機能をオンにする",
+      "body": "チェコの標準勘定科目表に基づいて勘定科目表を設定し、書類を仕訳帳に記帳できるようにします。請求書や経費は変更されません。",
+      "button": "オンにする",
+      "managersOnly": "オンにできるのは会社のオーナーまたは管理者です。"
+    },
+    "unavailable": {
+      "title": "まだご利用いただけません",
+      "body": "複式簿記は、CZK で帳簿をつけている一部のチェコの会社向けにプレビュー提供中です。"
+    },
+    "disable": {
+      "button": "会計機能をオフにする",
+      "confirm": "会計機能を非表示にしますか？記帳済みの仕訳は保持され、再びオンにすると戻ります。"
+    },
+    "sync": {
+      "button": "書類を記帳",
+      "running": "記帳中…",
+      "done": "記帳：{posted}、逆仕訳：{reversed}、変更なし：{unchanged}。",
+      "skipped": "{count, plural, other {# 件の書類はまだ記帳できません：}}",
+      "hint": "何度実行しても問題ありません。変更された書類には逆仕訳と新しい仕訳が作成され、既存の仕訳が編集されることはありません。"
+    },
+    "sources": {
+      "invoice": "請求書",
+      "expense": "経費",
+      "bank_transaction": "入出金",
+      "cash_payment": "現金"
+    },
+    "reasons": {
+      "amounts_sealed": "金額が暗号化されています",
+      "rate_unavailable": "チェコ国立銀行（ČNB）の為替レートがありません",
+      "needs_review": "確認待ち",
+      "currency_mismatch": "入出金の通貨が書類と異なります",
+      "unsupported_document": "この種類の書類は記帳されません",
+      "missing_date": "書類に日付がありません"
+    },
+    "lock": {
+      "label": "期間を締める日付",
+      "button": "締める",
+      "confirm": "{date} までの帳簿を締めますか？締めた日付を前に戻すことはできません。以降の修正は、最初の未締め日に記帳されます。",
+      "current": "{date} まで締め済み",
+      "none": "締めた期間はありません",
+      "hint": "締めた期間には何も追加されません。古い書類の修正は、最初の未締め日に記帳されます。"
+    },
+    "viewsLabel": "レポート",
+    "views": {
+      "journal": "仕訳帳",
+      "ledger": "総勘定元帳",
+      "trial": "試算表",
+      "accounts": "勘定科目表"
+    },
+    "range": {
+      "from": "開始",
+      "to": "終了",
+      "account": "勘定科目",
+      "show": "表示"
+    },
+    "empty": "この期間の仕訳はありません。",
+    "reversed": "逆仕訳済み",
+    "prev": "前へ",
+    "next": "次へ",
+    "pageOf": "{pages} ページ中 {page} ページ",
+    "opening": "期首残高",
+    "turnoverAndClosing": "取引高と期末残高",
+    "unbalanced": "借方と貸方の取引高が一致しません。お知らせください。",
+    "total": "合計",
+    "cols": {
+      "number": "番号",
+      "date": "日付",
+      "text": "摘要",
+      "debitAccount": "借方",
+      "creditAccount": "貸方",
+      "amount": "金額（CZK）",
+      "account": "勘定科目",
+      "debit": "借方",
+      "credit": "貸方",
+      "balance": "残高",
+      "name": "名称",
+      "opening": "期首",
+      "closing": "期末",
+      "kind": "種類"
+    },
+    "accounts": {
+      "code": "勘定科目番号",
+      "name": "名称",
+      "add": "勘定科目を追加",
+      "addTitle": "独自の補助科目",
+      "addHint": "総括勘定とサフィックスを入力してください（例：518.010）。現時点では、記帳には引き続き既定の勘定科目が使われます。",
+      "deactivate": "無効にする",
+      "activate": "有効にする"
+    },
+    "kinds": {
+      "A": "資産",
+      "P": "負債",
+      "N": "費用",
+      "V": "収益",
+      "Z": "決算",
+      "U": "オフバランス"
+    },
+    "errors": {
+      "accounting_disabled": "会計機能がオンになっていません。",
+      "accounting_unavailable": "この会社ではまだ会計機能をご利用いただけません。",
+      "period_lock_backwards": "締めた日付を前の日に戻すことはできません。",
+      "period_lock_future": "締められるのは、すでに終わった日のみです。",
+      "period_locked": "この期間は締め済みです。",
+      "invalid_account": "勘定科目番号と名称を確認してください。",
+      "invalid_date": "無効な日付です。",
+      "invalid_range": "期間または勘定科目番号が無効です。",
+      "unknown_synthetic_account": "勘定科目表にその総括勘定はありません。",
+      "account_code_taken": "この番号の勘定科目はすでに存在します。",
+      "account_not_found": "勘定科目が見つかりません。",
+      "generic": "問題が発生しました。もう一度お試しください。"
+    }
+  },
+  "paddleCheckout": {
+    "title": "安全なお支払い",
+    "opening": "お支払い画面を開いています…",
+    "reopen": "お支払い画面をもう一度開く",
+    "back": "サブスクリプションに戻る",
+    "loadFailed": "お支払い画面を読み込めませんでした。接続状況や広告ブロッカーを確認して、もう一度お試しください。",
+    "missingTransaction": "このお支払いリンクは無効です。サブスクリプションのページからやり直してください。",
+    "notConfigured": "現在、カード払いはご利用いただけません。",
+    "merchantNote": "お支払いは、当社の再販業者兼販売者（Merchant of Record）である Paddle.com が処理します。請求書の発行と VAT の処理は Paddle が行います。"
   }
 }
