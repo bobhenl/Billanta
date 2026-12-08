@@ -48,6 +48,10 @@ const nextConfig = {
   // on-demand municipality pages once filled the VPS disk (cache-handler.cjs).
   cacheHandler: fileURLToPath(new URL('./cache-handler.cjs', import.meta.url)),
   cacheMaxMemorySize: 0,
+  // By default the server loads every route at start, including all ~260
+  // client reference manifests (~65 MB of heap, mostly dashboard routes a
+  // crawler never hits). Load a route when it is first requested instead.
+  experimental: { preloadEntriesOnStart: false },
   // Standalone output traces the minimal server + node_modules needed to run
   // `node server.js` — lets apps/frontend/Dockerfile copy just that into a
   // slim runtime stage instead of the whole node_modules tree.
