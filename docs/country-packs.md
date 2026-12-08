@@ -151,7 +151,9 @@ CZ/SK and is only used by CZ/SK code paths.
   `minTotal` / simplified thresholds compared in the pack currency (an unknown
   total or another currency counts as above), Steuernummer-or-USt-IdNr. via
   `tenant.taxIds`, and the cross-border buyer VAT number as an error. Shown in
-  the invoice detail banner. The PDF prints the pack IDs.
+  the invoice detail banner, and since 2026-12-08 issuing refuses a
+  document that misses an item with a legal rule (see below). The PDF
+  prints the pack IDs.
 - **Swiss QR-bill** (`swiss-qr-bill.ts`, SIX Implementation Guidelines
   QR-bill v2.4): packs with `payments.qr: ['swiss_qr']` (CH, LI) print the
   receipt and payment part (210 × 105 mm) at the bottom of the last PDF page
@@ -165,6 +167,100 @@ CZ/SK and is only used by CZ/SK code paths.
   for the QR-bill a bank-assigned QRR prefix (BESR-ID), the slip on the
   public invoice page and in e-mails, a slip for sealed amounts and a blank
   amount box.
+
+## Mandatory invoice items, EU packs (checked 2026-12-08)
+
+Checked for a company registered in AT, CY, DE, DK, EE, FI, IE, LT, LU, LV,
+MT, NL and SE against VAT Directive art. 226 (with 220a / 226b simplified
+invoices, 230 currency, 238 and the art. 196 reverse-charge wording) and the
+national rule each pack cites. Tests: `invoice-requirements-eu-packs.test.ts`
+and `tax-currency.test.ts` (cz-compliance), `issue-requirements.spec.ts`
+and the issue tests in `invoices.service.spec.ts` (backend).
+
+**What changed**
+
+- **Issuing is blocked** (`issueRefusal` in
+  `apps/backend/src/invoices/issue-requirements.ts`) for a pack company when
+  `checkInvoiceRequirements` reports an error with a legal `rule`. The
+  check runs before the number is allocated, so a refused document takes no
+  number and no plan quota. Warnings (NL KvK number, EE/LT/LV domestic buyer
+  without a VAT number, AT buyer UID) still only show in the banner. This
+  applies to every pack, also outside the EU. CZ and SK keep the banner only.
+  The frontend shows the missing fields and rules (`lib/issue-refusal.ts`).
+- **Art. 230**: a VAT payer of a pack with `homeCurrencyTaxRequired` cannot
+  issue a foreign-currency invoice with VAT when no rate could be loaded
+  (`exchange_rate_unavailable`, message `doc.requirements.rateMissing`).
+  Sealed amounts count as VAT, since the server cannot see them.
+- **E-invoices** now carry the VAT in the home currency: UBL / Peppol and
+  XRechnung get BT-6 `TaxCurrencyCode` and a second `TaxTotal` (BT-111);
+  CII (ZUGFeRD / Factur-X) gets `TaxCurrencyCode` and a second
+  `TaxTotalAmount`. Only for a VAT payer, a rate above 0 and a currency
+  other than the home one (`vatAccountingCurrency`). This also changes the
+  UBL export of a CZ/SK company invoicing in EUR: § 29 (2)(i) ZDPH and
+  § 74 (1)(i) ZoDPH require the VAT in CZK / EUR, which the PDF already
+  printed and the XML lacked.
+- **DK**: the CVR number counts as the seller's identification
+  (Momsbekendtgørelsen § 58 stk. 1 nr. 3, which takes either), so a company
+  that typed only its CVR is no longer told its VAT number is missing.
+- **LU**: a simplified invoice (up to 100 EUR, art. 226b) need not name the
+  buyer; before, the pack asked for the buyer's name and address on every
+  invoice although it already had the threshold.
+- **Identified persons** (art. 226(3)–(4)): an identified person invoicing an
+  EU service must state its own VAT number and the buyer's. EE, LT and LV
+  asked for the buyer's only from a B2B buyer, and IE, LU, NL and SE asked
+  for the seller's only from a registered company, so these checks were
+  skipped. Now both are errors for an identified person in every pack.
+
+**Per country**
+
+| Pack | Result |
+|---|---|
+| AT | OK. Open: buyer UID above 10,000 EUR gross is a warning only |
+| CY | OK |
+| DE | OK (USt-IdNr. or Steuernummer). Open: § 34a UStDV wording |
+| DK | Fixed (CVR) |
+| EE | Fixed (identified person). Open: Estonian document language |
+| FI | OK. Open: Finnish document language |
+| IE | Fixed (identified person). Open: no small-business note |
+| LT | Fixed (identified person). Open: language, title, series |
+| LU | Fixed (simplified invoice, identified person) |
+| LV | Fixed (identified person). Open: Latvian document language |
+| MT | OK. Open: Maltese document language (English is official too) |
+| NL | Fixed (identified person) |
+| SE | Fixed (identified person). Open: Swedish document language |
+
+All 13: home-currency VAT added to the e-invoices, issuing blocked on a
+missing item.
+
+**Open items (need a legal answer or a feature)**
+
+- **Intra-EU supply of goods** (art. 138): the invoice has no goods/services
+  flag, so the PDF prints the reverse-charge wording (art. 196) for an
+  exempt goods supply too. It needs the art. 138 exemption note instead.
+- **Cash accounting** (art. 226(7a), "Kassenbuchung", "méthode de caisse"):
+  a company on cash accounting must say so on the invoice. There is no
+  setting for it.
+- **Document languages**: there are no sv, da, fi, et, lv, lt, el or mt
+  document languages. Estonian, Latvian and Lithuanian law asks for the state
+  language on invoices to local buyers (a second language is allowed). DK, FI
+  and SE accept English in practice.
+- **LT**: the title "PVM sąskaita faktūra" and a series code before the
+  number are expected by VMI practice; not modelled.
+- **DE Kleinunternehmer**: § 34a UStDV (simplified invoice wording for small
+  businesses since 2025) is covered only by the pack's note; check the exact
+  wording against the BMF letter.
+- **IE**: no small-business (below the registration threshold) note; Irish
+  law has none mandatory, but confirm.
+- **AT**: the buyer's UID above 10,000 EUR gross (§ 11 Abs. 1 Z 2 UStG) is a
+  warning, because we cannot tell a business buyer from a private one for
+  sure. Should it block?
+- **Packs written from memory**: DK, EE, FI, LV, LT and LU have rule
+  citations that were not checked against the official text. Check them.
+- **CZ/SK**: a foreign-currency invoice without a loaded rate still issues,
+  and its PDF then lacks the CZK / EUR VAT line. Should CZ/SK also block
+  issuing on a missing item, as packs now do?
+- The frontend message for a refused issue has no tests (the frontend has no
+  test runner); it was typechecked only.
 
 ## What stays CZ/SK-only (hidden or refused for packs)
 
