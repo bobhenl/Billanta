@@ -12506,6 +12506,324 @@
       "flatTax": "Opsat til lektionen: en enkeltmandsvirksomhed på paušální daň med eksempelbilag. Du starter på fakturalisten."
     }
   },
+  "classroom": {
+    "title": "Klasselokale",
+    "description": "Klasser, hvor elever øver fakturering i deres egen virksomhed.",
+    "loadError": "Klasselokalet kunne ikke indlæses. Prøv at genindlæse siden.",
+    "backToClasses": "Tilbage til klasser",
+    "rejected": {
+      "title": "Din ansøgning blev ikke godkendt",
+      "body": "Hvis det var en fejl, så send en ny ansøgning med et link til skolens websted, eller skriv til os."
+    },
+    "pending": {
+      "title": "Din ansøgning venter på godkendelse",
+      "body": "Vi tjekker {school}. Det tager normalt op til én arbejdsdag; du får svaret pr. e-mail."
+    },
+    "suspended": {
+      "title": "Skolens konto er suspenderet",
+      "body": "Elever kan ikke tilmelde sig klasser lige nu. Hvis du ikke ved hvorfor, så kontakt os."
+    },
+    "signedInAs": "{name} · {school}",
+    "classes": {
+      "title": "Dine klasser",
+      "empty": "Ingen klasser endnu. Opret den første nedenfor.",
+      "students": "{n, plural, one {# elev} other {# elever}}",
+      "coTeaching": "medunderviser",
+      "ended": "afsluttet, slettes {date}",
+      "until": "indtil {date}"
+    },
+    "tracks": {
+      "basic": {
+        "title": "Grundlæggende",
+        "body": "Den første faktura, kontakter og en enkeltmandsvirksomhed uden moms. Til grundskoler."
+      },
+      "standard": {
+        "title": "Standard",
+        "body": "Moms, proformafakturaer, kreditnotaer, bank, udgifter og tilbud. Til gymnasier og handelsskoler."
+      },
+      "advanced": {
+        "title": "Avanceret",
+        "body": "Tilføjer omvendt betalingspligt, udenlandske valutaer og momsrapporter. Til erhvervsakademier, universiteter og kurser."
+      }
+    },
+    "apply": {
+      "title": "Tilmelding for lærere",
+      "intro": "Klasselokalet er gratis for lærere. Når vi har verificeret skolen, kan du oprette klasser.",
+      "country": "Land",
+      "countryCZ": "Tjekkiet",
+      "countrySK": "Slovakiet",
+      "ico": "Skolens ID (IČO)",
+      "lookup": "Slå op",
+      "schoolName": "Skolens navn",
+      "address": "Adresse",
+      "level": "Skoletype",
+      "levels": {
+        "zs": "Grundskole",
+        "ss": "Ungdomsuddannelse",
+        "vos": "Højere faglig skole",
+        "vs": "Universitet",
+        "course": "Kursus eller anden uddannelse"
+      },
+      "webUrl": "Skolens websted",
+      "name": "Dit navn",
+      "subject": "Fag",
+      "expectedStudents": "Omtrent hvor mange elever",
+      "terms": "Ved at sende accepterer du <link>vilkårene for skoler</link>, inklusive databehandleraftalen. Intet skal underskrives.",
+      "emailHint": "En skole-e-mail gør godkendelsen hurtigere. Kolleger på samme domæne kommer så ind uden at vente.",
+      "submit": "Send ansøgning"
+    },
+    "create": {
+      "title": "Ny klasse",
+      "name": "Klassens navn",
+      "namePlaceholder": "f.eks. 3A – økonomi",
+      "track": "Niveau",
+      "suggested": "foreslået",
+      "kinds": "Virksomhedstyper for elever",
+      "kindsHint": "Hver elev vælger én ved tilmelding. Er der kun én, er der intet at vælge.",
+      "language": "Sprog",
+      "endsAt": "Undervisningen slutter",
+      "endsAtHint": "Derefter er klassen skrivebeskyttet i 30 dage og slettes så. Lad feltet stå tomt for skoleårets afslutning.",
+      "seeded": "Start med eksempeldata",
+      "seededHint": "Virksomheden får nogle kunder og fakturaer at øve sig på. Ellers starter den tom.",
+      "submit": "Opret klasse"
+    },
+    "invite": {
+      "title": "Invitér en kollega",
+      "body": "En kollega fra {school} bliver godkendt lærer, så snart vedkommende tilmelder sig.",
+      "placeholder": "kollega@skole.cz",
+      "submit": "Send invitation",
+      "sent": "Invitation sendt."
+    },
+    "detail": {
+      "copied": "Kopieret.",
+      "owner": "Oprettet af {name}",
+      "endedTitle": "Undervisningen er slut",
+      "endedBody": "Klassen er nu skrivebeskyttet. Den slettes {date}, medmindre du forlænger den.",
+      "join": {
+        "title": "Tilmeldingskode",
+        "body": "Eleverne åbner linket eller indtaster koden på /join. De behøver hverken e-mail eller adgangskode.",
+        "copy": "Kopiér link",
+        "rotate": "Ny kode",
+        "rotateConfirm": "Den gamle kode holder op med at virke. Elever, der allerede er i klassen, påvirkes ikke. Fortsæt?",
+        "open": "Tilmelding er åben ({n} af {max})"
+      },
+      "retention": {
+        "title": "Klassens levetid",
+        "endsAt": "Undervisningen slutter",
+        "deletesAt": "Slettes den",
+        "body": "Efter afslutningen kan elevernes virksomheder ses i 30 dage og slettes derefter. Vi sender dig en e-mail en måned og en uge før undervisningen slutter.",
+        "pickDate": "Ny slutdato (valgfri)",
+        "extend": "Forlæng med et skoleår",
+        "extendTo": "Forlæng til den valgte dato",
+        "extended": "Klassen er forlænget.",
+        "download": "Download fremskridt (CSV)"
+      },
+      "students": {
+        "title": "{n, plural, one {Elever (#)} other {Elever (#)}}",
+        "empty": "Ingen har tilmeldt sig endnu. Send dine elever linket eller koden.",
+        "nickname": "Kaldenavn",
+        "code": "Personlig kode",
+        "open": "Åbn virksomhed",
+        "newCode": "Ny kode",
+        "newCodeConfirm": "Opret en ny personlig kode til {name}? Den gamle holder op med at virke, og eleven logges ud.",
+        "newCodeTitle": "Ny personlig kode",
+        "newCodeBody": "Giv den til eleven. Eleven indtaster den på /join under „Jeg har en personlig kode“.",
+        "remove": "Fjern",
+        "removeConfirm": "Fjern {name} sammen med elevens virksomhed? Det kan ikke fortrydes.",
+        "kinds": "Virksomhedstyper: {kinds}"
+      },
+      "teachers": {
+        "title": "Lærere",
+        "ownerLabel": "ejer",
+        "remove": "Fjern",
+        "pick": "Vælg en kollega",
+        "add": "Tilføj medunderviser",
+        "none": "Ingen andre fra din skole er her endnu. Du kan invitere en kollega i klasseoversigten."
+      },
+      "delete": {
+        "title": "Slet klasse",
+        "body": "Sletter klassen og hver elevs virksomhed. Det kan ikke fortrydes.",
+        "confirm": "Vil du virkelig slette {name} og alle elevernes virksomheder?",
+        "submit": "Slet klasse"
+      }
+    },
+    "milestones": {
+      "contact_created": "Kontakt",
+      "invoice_issued": "Faktura",
+      "invoice_vat": "Momsfaktura",
+      "invoice_foreign_currency": "Udenlandsk valuta",
+      "invoice_reverse_charge": "Omvendt betalingspligt",
+      "proforma_converted": "Proformafaktura → faktura",
+      "quote_created": "Tilbud",
+      "credit_note_issued": "Kreditnota",
+      "invoice_paid": "Betaling",
+      "bank_matched": "Afstemt betaling",
+      "expense_recorded": "Udgift",
+      "recurring_created": "Gentagen faktura",
+      "time_logged": "Timeseddel"
+    },
+    "banner": {
+      "student": "{nickname} · klasse {className}",
+      "teacher": "{nickname}s virksomhed · klasse {className}",
+      "practice": "En øvelsesvirksomhed; intet sendes i virkeligheden. Slettes {date}.",
+      "ended": "Klassen er afsluttet. Du kan stadig se dig omkring og downloade PDF'er, men intet kan ændres. Slettes {date}.",
+      "showCode": "Vis personlig kode",
+      "leave": "Log ud",
+      "leaveConfirm": "Log ud? Du kan komme tilbage med din personlige kode.",
+      "backToClass": "Tilbage til klassen",
+      "team": "Team {team} · klasse {className}",
+      "teacherTeam": "Team {team}s virksomhed · klasse {className}",
+      "teamName": "team {team}",
+      "accountant": "Du fører regnskab for {who} · klasse {className}",
+      "modes": {
+        "review": "Du kontrollerer kun: du ser alt og ændrer intet.",
+        "bookkeeper": "Du registrerer omkostninger og betalinger og forbereder rapporter. Ejeren udsteder fakturaerne.",
+        "full": "Du står for alt virksomhedens papirarbejde, også fakturaer."
+      }
+    },
+    "errors": {
+      "generic": "Noget gik galt. Prøv igen.",
+      "classroom_already_teacher": "Denne konto er allerede registreret som lærer.",
+      "classroom_application_pending": "Din ansøgning venter allerede på godkendelse.",
+      "classroom_too_many_applications": "For mange ansøgninger fra denne konto. Prøv igen senere.",
+      "classroom_too_many_invites": "Du har inviteret for mange kolleger i dag. Prøv igen i morgen.",
+      "classroom_not_teacher": "Kun en godkendt lærer kan gøre dette.",
+      "classroom_class_limit": "Du har nået grænsen for aktive klasser. Slet en ældre, eller lad den udløbe.",
+      "classroom_invalid_end": "Slutdatoen skal ligge i fremtiden og højst 13 måneder frem.",
+      "classroom_owner_only": "Kun læreren, der oprettede klassen, kan gøre dette.",
+      "classroom_invalid_teacher": "Denne kollega kan ikke tilføjes. Vedkommende skal være godkendt lærer på samme skole.",
+      "classroom_school_suspended": "Skolens konto er suspenderet. Kontakt os.",
+      "classroom_not_found": "Klassen eller eleven findes ikke længere.",
+      "classroom_ended": "Klassen er afsluttet og nu skrivebeskyttet.",
+      "not_found": "Ikke fundet.",
+      "forbidden": "Du har ikke rettighed til det.",
+      "classroom_closed": "Klassen er afsluttet eller suspenderet; intet nyt kan oprettes i den.",
+      "classroom_invalid_kind": "Klassen bruger ikke denne virksomhedstype.",
+      "classroom_unavailable": "Virksomheden kunne ikke udfyldes lige nu. Prøv igen.",
+      "classroom_team_limit": "Klassen har allerede så mange teams, som den kan.",
+      "classroom_team_name_taken": "Klassen har allerede et team med dette navn.",
+      "classroom_team_taken": "Eleven er allerede i et andet team.",
+      "classroom_team_full": "Teamet er fuldt.",
+      "classroom_team_empty": "Teamet har ingen medlemmer endnu. Tilføj først nogen.",
+      "classroom_company_limit": "Der kan ikke oprettes flere virksomheder. En elev eller et team kan højst have tre.",
+      "classroom_company_owner": "Vælg en elev eller et team.",
+      "classroom_partner_same": "Vælg to forskellige virksomheder.",
+      "classroom_accountant_member": "Eleven er allerede i denne virksomhed som ejer eller teammedlem.",
+      "classroom_accountant_limit": "Eleven fører allerede regnskab for så mange virksomheder som tilladt.",
+      "classroom_invalid_mode": "Klassen tillader ikke denne tilstand."
+    },
+    "groups": {
+      "teamOwner": "Team {name}",
+      "teams": {
+        "title": "Teams",
+        "body": "Et teams medlemmer arbejder i én fælles virksomhed. Hver elev kan højst være i ét team.",
+        "empty": "Ingen teams endnu.",
+        "name": "Teamets navn",
+        "create": "Opret team",
+        "addMember": "Tilføj elev",
+        "removeMember": "Fjern {name} fra teamet",
+        "delete": "Slet team",
+        "deleteConfirm": "Slet team {name} og dets virksomheder? Eleverne beholder deres egne virksomheder."
+      },
+      "companies": {
+        "title": "Flere virksomheder",
+        "body": "En elev eller et team kan have en anden virksomhed, f.eks. en kunde til en leverandør. Den udfyldes som elevernes virksomheder og slettes sammen med klassen.",
+        "empty": "Ingen andre virksomheder endnu.",
+        "owner": "Til hvem",
+        "kind": "Virksomhedstype",
+        "label": "Virksomhedens navn (valgfrit)",
+        "create": "Opret virksomhed",
+        "created": "Virksomheden er oprettet.",
+        "open": "Åbn virksomhed",
+        "delete": "Slet virksomhed",
+        "deleteConfirm": "Slet virksomheden {name}? Det kan ikke fortrydes.",
+        "progress": "{n} af {max} færdige"
+      },
+      "partners": {
+        "title": "Handelspartnere",
+        "body": "To af klassens virksomheder tilføjer hinanden som kontakter, så de kan fakturere hinanden. Den anden virksomhed registrerer så partnerens faktura som en omkostning.",
+        "a": "Første virksomhed",
+        "b": "Anden virksomhed",
+        "submit": "Forbind",
+        "done": "{n, plural, =0 {Virksomhederne kender allerede hinanden.} one {Tilføjede # kontakt.} other {Tilføjede # kontakter.}}"
+      },
+      "accountants": {
+        "title": "Elever som revisorer",
+        "body": "En elev bliver revisor for en anden af klassens virksomheder og skifter til den som til sin egen. Tilstanden bestemmer, hvad eleven må gøre der.",
+        "empty": "Ingen fører endnu regnskab for en anden virksomhed.",
+        "student": "Elev",
+        "company": "Virksomhed",
+        "mode": "Tilstand",
+        "assign": "Tildel",
+        "remove": "Fjern",
+        "row": "{student} fører regnskab: {company}",
+        "modes": {
+          "review": {
+            "title": "Gennemsyn",
+            "hint": "Revisoren ser alt, men ændrer intet. Godt til at tjekke en klassekammerats dokumenter."
+          },
+          "bookkeeper": {
+            "title": "Bogholder",
+            "hint": "Revisoren registrerer omkostninger, bank og rapporter og læser kun fakturaer. Ejeren udsteder dem."
+          },
+          "full": {
+            "title": "Fuld adgang",
+            "hint": "Revisoren må alt, hvad ejeren kan, også udstede og annullere fakturaer."
+          }
+        }
+      }
+    }
+  },
+  "classroomJoin": {
+    "title": "Tilmeld dig en klasse",
+    "notFound": {
+      "title": "Vi kunne ikke finde den klasse",
+      "body": "Tjek koden, eller bed din lærer om et nyt link.",
+      "retry": "Indtast koden igen"
+    },
+    "signedIn": {
+      "title": "Du er logget ind på din konto",
+      "body": "Man tilmelder sig klasser uden konto. Log ud, eller åbn linket i et privat vindue."
+    },
+    "heading": "Klasse {className}",
+    "ended": "Undervisningen i denne klasse er slut. Du kan kun se din virksomhed.",
+    "closed": "Læreren har lukket for tilmelding. Er du allerede i klassen, så brug din personlige kode.",
+    "nickname": "Kaldenavn",
+    "nicknameHint": "Brug ikke dit fulde navn. Et kaldenavn, din lærer genkender, er nok.",
+    "kind": "Hvilken virksomhed vil du drive?",
+    "join": "Tilmeld dig klassen",
+    "joining": "Sætter din virksomhed op…",
+    "privacy": "Ingen e-mail eller adgangskode nødvendig. Virksomheden er til øvelse og slettes 30 dage efter klassens afslutning.",
+    "privacyLink": "<link>Hvad vi gemmer, og hvem der ser det</link>",
+    "haveCode": "Jeg er allerede i klassen og har en personlig kode",
+    "personalCode": "Personlig kode",
+    "personalCodeHint": "Du fik koden, da du tilmeldte dig første gang. Har du den ikke, så bed din lærer om en ny.",
+    "reenter": "Fortsæt med min virksomhed",
+    "newHere": "Jeg er ny her",
+    "done": {
+      "title": "Velkommen, {nickname}!",
+      "body": "Dette er din personlige kode. Skriv den ned: den bringer dig tilbage til din virksomhed på en anden enhed eller efter at du har logget ud.",
+      "copy": "Kopiér kode",
+      "copied": "Kode kopieret.",
+      "continue": "Jeg har skrevet den ned, fortsæt"
+    },
+    "errors": {
+      "classroom_not_found": "Vi kunne ikke finde en klasse med denne kode.",
+      "classroom_closed": "Tilmelding til denne klasse er lukket.",
+      "classroom_class_full": "Klassen er fuld. Sig det til din lærer.",
+      "classroom_school_full": "Skolen har nået sin elevgrænse. Sig det til din lærer.",
+      "classroom_nickname_taken": "En i klassen har allerede dette kaldenavn. Vælg et andet.",
+      "classroom_invalid_nickname": "Et kaldenavn skal have 2 til 30 tegn: bogstaver, cifre, mellemrum eller punktum.",
+      "classroom_invalid_kind": "Vælg en af de tilbudte virksomhedstyper.",
+      "classroom_reenter_invalid": "Vi kender ikke denne personlige kode. Tjek den, eller bed din lærer om en ny.",
+      "classroom_locked_out": "For mange forsøg. Prøv igen om et øjeblik.",
+      "classroom_signed_in": "Du er logget ind på din konto. Log ud, eller brug et privat vindue.",
+      "classroom_unavailable": "Tilmelding virker ikke lige nu. Prøv igen om et øjeblik.",
+      "rate_limited": "For mange forsøg fra dette netværk. Prøv igen om nogle minutter.",
+      "not_found": "Klasser er ikke slået til.",
+      "forbidden": "Anmodningen blev afvist. Genindlæs siden, og prøv igen."
+    }
+  },
   "offline": {
     "offline": "Offline",
     "offlineHint": "Ingen forbindelse. Udkast gemmes på denne enhed og sendes, når du er online igen.",
@@ -14194,6 +14512,209 @@
       ]
     }
   },
+  "taxReturn": {
+    "metaTitle": "Oversigt til selvangivelsen",
+    "title": "Oversigt til selvangivelsen {year}",
+    "titleSk": "Oversigt til selvangivelsen {year} (Slovakiet)",
+    "back": "Rapporter",
+    "notAdvice": "En oversigt over dine dokumenter, ikke skatterådgivning. Tjek tallene før indberetning, eventuelt med en revisor. Du er ansvarlig for det, du indberetter.",
+    "noTenant": "Udfyld først din virksomheds faktureringsoplysninger.",
+    "loadError": "Oversigten kunne ikke indlæses. Prøv igen om et øjeblik.",
+    "ratesUnavailable": "Nogle dokumenter i udenlandsk valuta har ingen valutakurs, og den kunne ikke slås op. Prøv igen om et øjeblik.",
+    "yearLabel": "År",
+    "downloadPdf": "Download PDF",
+    "downloadCsv": "Download CSV",
+    "runningYear": "{year} er stadig i gang: tallene ændrer sig, indtil året slutter, og selvangivelsen indberettes næste år.",
+    "income": "Indtægter fra betalte fakturaer",
+    "incomeAccrual": "Indtægter fra udstedte fakturaer",
+    "invoiceCount": "{count, plural, one {# dokument} other {# dokumenter}}, kreditnotaer fratrukket",
+    "actualExpenses": "Faktiske udgifter i alt",
+    "expenseCount": "{count, plural, one {# udgift} other {# udgifter}}",
+    "basisCash": "Kasseprincip: indtægter efter betalingsdag, udgifter efter dagen, de blev betalt.",
+    "basisAccrual": "Regnskab: indtægter efter leveringsdato.",
+    "vatPayerYes": "Du er momsregistreret, beløbene er uden moms.",
+    "vatPayerNo": "Du er ikke momsregistreret, beløbene er inkl. alt.",
+    "missingRates": "{count, plural, one {# dokument i udenlandsk valuta uden kurs er udeladt.} other {# dokumenter i udenlandsk valuta uden kurs er udeladt.}}",
+    "categoriesTitle": "Udgifter efter kategori",
+    "uncategorised": "Uden kategori",
+    "noExpenses": "Ingen udgifter i dette år.",
+    "legalEntity": "Et selskab indgiver selskabsskatteangivelsen (DPPO). Sjablonudgifter og paušální daň gælder ikke, og regnskabet afgør overskuddet – brug disse summer som kontrol.",
+    "legalEntitySk": "Et selskab indgiver selskabsskatteangivelsen (DPPO). Sjablonudgifter gælder ikke, og regnskabet afgør overskuddet – brug disse summer som kontrol.",
+    "flatTitle": "Sjablonudgifter mod faktiske udgifter",
+    "flatTitleSk": "Sjablonudgifter mod faktiske udgifter",
+    "flatLead": "Efter § 7, stk. 7, i den tjekkiske indkomstskattelov kan du fratrække en andel af indtægterne i stedet for faktiske udgifter. Satsen afhænger af aktiviteten, hver med et årligt loft.",
+    "flatLeadSk": "I Slovakiet er der én sjablonsats (§ 6, stk. 10, ZDP) med et årligt loft; betalte forsikringer fratrækkes oven i.",
+    "rateLabel": "Din aktivitet",
+    "rates": {
+      "30": "30 % – udlejning af erhvervsejendom.",
+      "40": "40 % – liberale erhverv og anden virksomhed efter særlove, ophavsretlige indtægter.",
+      "60": "60 % – øvrige næringer (de fleste frie, faglige og koncessionerede næringer).",
+      "80": "80 % – håndværk, landbrug, skovbrug og vandforvaltning."
+    },
+    "flatRow": "Sjablonsats {rate} % (maks. {cap})",
+    "capped": "loft",
+    "better": {
+      "flat": "Sjablonsatsen på {rate} % giver dig højere udgifter end dine faktiske udgifter.",
+      "actual": "Dine faktiske udgifter er højere end sjablonsatsen på {rate} %.",
+      "equal": "Sjablonsatsen på {rate} % og de faktiske udgifter giver det samme."
+    },
+    "estimateTitle": "Groft skøn over skat og forsikring",
+    "estimateLead": "Indkomstskat efter det grundlæggende skattenedslag for skatteyderen samt social- og sygesikring for året efter årets satser og minimumsbeløb.",
+    "estimateLeadSk": "Indkomstskat efter det grundlæggende personfradrag samt forsikring for året efter årets satser.",
+    "option": {
+      "flat_expenses": "Sjablonsats",
+      "actual_expenses": "Faktiske udgifter"
+    },
+    "expenses": "Udgifter",
+    "profit": "Overskud",
+    "tax": "Indkomstskat",
+    "social": "Socialforsikring",
+    "health": "Sygesikring",
+    "socialSk": "Betalt socialforsikring",
+    "healthSk": "Sygesikring for året",
+    "total": "I alt for året",
+    "skInsuranceNote": "Den betalte forsikring tages fra acontobetalingerne under Indstillinger → Faktureringsoplysninger og nedsætter skattegrundlaget i begge muligheder.",
+    "noParams": "Satser og grænser for {year} er endnu ikke offentliggjort, så der er intet skatteskøn. Summerne og fristerne gælder.",
+    "flatTaxTitle": "Fast skat (paušální daň)",
+    "flatTaxLead": "Én månedlig betaling, der dækker indkomstskat, social- og sygesikring (§ 2a ZDP). For ikke-momsbetalere med indtægter op til 2 mio. CZK; man tilmelder sig ved at give besked senest 10. januar.",
+    "flatTaxBand": "Med denne indtægt ville du være i bånd {band}: {total} for året.",
+    "flatTaxNo": {
+      "vat_payer": "En momsbetaler kan ikke bruge paušální daň.",
+      "over_limit": "Paušální daň er ikke mulig med denne indtægt (grænse 2 mio. CZK, lavere ved de lavere sjablonsatser).",
+      "no_data": "Beløbene for paušální daň for dette år mangler."
+    },
+    "best": {
+      "flat_tax": "Ifølge dette skøn er paušální daň billigst.",
+      "flat_expenses": "Ifølge dette skøn er den almindelige ordning med sjablonudgifter billigst.",
+      "actual_expenses": "Ifølge dette skøn er den almindelige ordning med faktiske udgifter billigst."
+    },
+    "inFlatTaxRegime": "Dine indstillinger siger, at du er i ordningen med paušální daň. Hvis du ikke forlod den i løbet af året eller overskred grænsen, indberetter du normalt hverken selvangivelse eller forsikringsopgørelser.",
+    "flatTaxCalculator": "Fuld sammenligning i beregneren for paušální daň",
+    "deadlinesTitle": "Frister for indberetning",
+    "deadline": {
+      "CZ": {
+        "paper": "På papir",
+        "electronic": "Elektronisk (datová schránka, Moje daně)",
+        "advisor": "Via en skatterådgiver (fuldmagt indgivet inden første frist)"
+      },
+      "SK": {
+        "paper": "Almindelig frist",
+        "extended": "Efter anmeldelse af forlængelse"
+      }
+    },
+    "diffTitle": "Tjekkiet mod Slovakiet – forskellene",
+    "diff": {
+      "cz": "Tjekkiet",
+      "sk": "Slovakiet",
+      "flatLabel": "Sjablonudgifter",
+      "flatCz": "Efter aktivitet: {caps}.",
+      "flatSk": "Én sjablonsats på {rate} %, højst {cap} om året.",
+      "deadlineLabel": "Frist for selvangivelse",
+      "deadlineCz": "{paper} på papir, {electronic} elektronisk, {advisor} via en skatterådgiver.",
+      "deadlineSk": "{paper}; efter besked til skattekontoret {extended} (op til 6 måneder med udenlandsk indkomst).",
+      "insuranceLabel": "Forsikring",
+      "insuranceCz": "En selvstændigs egne forsikringer er ikke en fradragsberettiget udgift (§ 25 ZDP).",
+      "insuranceSk": "Den betalte forsikring fratrækkes skattegrundlaget, også oven i sjablonsatsen.",
+      "flatTaxLabel": "Paušální daň",
+      "flatTaxCz": "Ja, for ikke-momsbetalere med indtægter op til 2 mio. CZK.",
+      "flatTaxSk": "Nej. En nedsat indkomstskattesats på 15 % gælder ved lavere indtægter.",
+      "formLabel": "Hvad du indberetter",
+      "formCz": "Selvangivelsen for personlig indkomstskat, derefter inden for en måned opgørelserne til ČSSZ og sygesikringen.",
+      "formSk": "Selvangivelse type B; Sociální poisťovňa henter indtægterne fra skattekontoret."
+    },
+    "notesTitle": "Noter",
+    "noteInsurance": "En selvstændigs aconto til social- og sygesikring er ikke en fradragsberettiget udgift (§ 25, stk. 1, litra h, ZDP), så de er ikke med blandt udgifterne.",
+    "noteInsuranceSk": "Betalt social- og sygesikring fratrækkes skattegrundlaget ved siden af både sjablonsatsen og de faktiske udgifter (§ 6, stk. 10 og 11, ZDP).",
+    "noteEstimate": "Skønnet bruger kun det grundlæggende skattenedslag for skatteyderen, uden andre nedslag, fradrag eller anden indkomst (løn, leje).",
+    "noteEstimateSk": "Skønnet bruger kun det grundlæggende personfradrag, uden andre fradrag, børnebonus eller anden indkomst.",
+    "noteData": "Tallene kommer kun fra dokumenterne i appen. Tilføj selv indtægter og udgifter, der ikke er her (kontanter uden bilag, andre aktiviteter).",
+    "nudge": {
+      "title": "Selvangivelse for {year}",
+      "body": "Dine indtægter for {year}, udgifter efter kategori, sjablonsatser og frister er klar ud fra dine dokumenter. PDF og CSV til din revisor, gratis.",
+      "cta": "Åbn oversigten",
+      "dismiss": "Skjul"
+    },
+    "landing": {
+      "seoTitle": "Gratis oversigt til selvangivelsen {year} for selvstændige i Tjekkiet og Slovakiet",
+      "eyebrow": "Indkomstskatteangivelse",
+      "title": "Oversigt til selvangivelsen {year}",
+      "lead": "Billanta lægger indtægterne fra betalte fakturaer og udgifterne efter kategori sammen, sammenligner dem med sjablonudgifterne og viser fristerne for indberetning. For Tjekkiet og Slovakiet, som PDF og CSV.",
+      "cta": "Opret en gratis konto",
+      "demo": "Prøv demoen",
+      "free": "Oversigten er med i alle planer, også den gratis.",
+      "featuresTitle": "Hvad oversigten indeholder",
+      "features": {
+        "income": {
+          "title": "Indtægter fra betalte fakturaer",
+          "body": "For hele året efter betalingsdag, kreditnotaer fratrukket, udenlandske valutaer omregnet med dokumentets kurs."
+        },
+        "categories": {
+          "title": "Udgifter efter kategori",
+          "body": "Materialer, tjenester, software, rejser og mere – også udgifter uden kategori."
+        },
+        "flat": {
+          "title": "Sjablonsats eller faktiske udgifter",
+          "body": "Hver sjablonsats med sit årlige loft ved siden af dine faktiske udgifter."
+        },
+        "flatTax": {
+          "title": "Paušální daň",
+          "body": "For tjekkiske selvstændige: en sammenligning med paušální daň og et groft skøn over skat og forsikring."
+        },
+        "deadlines": {
+          "title": "Frister for indberetning",
+          "body": "På papir, elektronisk og via rådgiver, flyttet forbi weekender og helligdage."
+        },
+        "export": {
+          "title": "PDF og CSV til din revisor",
+          "body": "Med ét klik, tydeligt markeret som grundlag for selvangivelsen, ikke skatterådgivning."
+        }
+      },
+      "country": {
+        "CZ": {
+          "title": "Tjekkiet – selvangivelse for {year}",
+          "deadline": {
+            "paper": "På papir",
+            "electronic": "Elektronisk",
+            "advisor": "Via en skatterådgiver"
+          },
+          "flat": "Sjablonudgifter: {caps}.",
+          "extra": "Paušální daň for ikke-momsbetalere med indtægter op til 2 mio. CZK; forsikringsopgørelser til ČSSZ og sygesikringen inden for en måned efter selvangivelsen."
+        },
+        "SK": {
+          "title": "Slovakiet – selvangivelse for {year}",
+          "deadline": {
+            "paper": "Almindelig frist",
+            "extended": "Efter anmeldelse af forlængelse"
+          },
+          "flat": "Sjablonudgifter på {rate} % af indtægterne, højst {cap} om året.",
+          "extra": "Betalt forsikring fratrækkes oven i sjablonsatsen; Slovakiet har ingen paušální daň."
+        }
+      },
+      "calculatorsTitle": "Skatteberegnere",
+      "calculatorsLead": "Uden tilmelding: skat og forsikring for tjekkiske og slovakiske selvstændige, sammenligning med paušální daň og minimumsacontobeløbene.",
+      "faqTitle": "Ofte stillede spørgsmål",
+      "faq": [
+        {
+          "q": "Er dette skatterådgivning?",
+          "a": "Nej. Den summerer dine egne dokumenter med en grov beregning efter de lovbestemte satser. Tjek tallene før indberetning, eventuelt med en revisor eller skatterådgiver."
+        },
+        {
+          "q": "Hvornår er sjablonudgifter bedre end faktiske udgifter?",
+          "a": "Når dine faktiske udgifter er lavere end den andel af indtægterne, din aktivitet tillader. Oversigten viser begge tal side om side med det årlige loft."
+        },
+        {
+          "q": "Er det gratis?",
+          "a": "Ja, i alle planer inklusive den gratis, for både tjekkiske og slovakiske selvstændige."
+        },
+        {
+          "q": "Hvad hvis jeg fakturerer i en anden valuta?",
+          "a": "Fakturaer i udenlandsk valuta omregnes med den kurs, der er gemt på dokumentet. Dokumenter uden kurs vises for sig, så intet går tabt."
+        }
+      ],
+      "disclaimer": "Satser, lofter og frister følger de tjekkiske og slovakiske indkomstskattelove og skatteprocesregler for det pågældende år. Oplysningerne er vejledende og erstatter ikke en skatterådgiver."
+    },
+    "notSupported": "Grundlaget for selvangivelsen følger indtil videre kun tjekkiske og slovakiske regler."
+  },
   "newsletter": {
     "signup": {
       "title": "Nyheder om ændringer i skat og fakturering",
@@ -15552,6 +16073,219 @@
     "privacyTitle": "Personoplysninger",
     "privacyBody": "Udbyderen nævnt ovenfor er dataansvarlig for dine personoplysninger. Privatlivspolitikken forklarer, hvad vi behandler, og hvordan du bruger dine rettigheder (indsigt, berigtigelse, sletning med mere).",
     "legalTitle": "Juridiske dokumenter"
+  },
+  "netIncome": {
+    "title": "Efter skat",
+    "intro": "Hvad der er tilbage af dine betalte fakturaer efter indkomstskat, social- og sygesikring og fælles udgifter. Også for flere partnere, der deler indtægterne.",
+    "back": "Rapporter",
+    "noTenant": "Opret først en virksomhed.",
+    "loadError": "Beregningen kunne ikke indlæses. Prøv igen.",
+    "notSupported": "Beregningen efter skat følger indtil videre kun tjekkiske regler (sjablonudgifter, ČSSZ, sygesikring).",
+    "periodKindLabel": "Periode",
+    "periodKind": {
+      "month": "Måned",
+      "quarter": "Kvartal",
+      "year": "År"
+    },
+    "prev": "Forrige periode",
+    "next": "Næste periode",
+    "quarterLabel": "{q}. kvt. {year}",
+    "missingRates": "{count, plural, one {# faktura har ingen valutakurs og er udeladt.} other {# fakturaer har ingen valutakurs og er udeladt.}}",
+    "cards": {
+      "income": "Samlede indtægter",
+      "taxes": "Skat og forsikring",
+      "afterTaxes": "Efter skat",
+      "net": "Nettoindkomst"
+    },
+    "creditsHint": {
+      "month": "En måned bruger 1/12 af de årlige skattenedslag og 1/12 af loftet for sjablonudgifter. Den reelle skat opgøres for hele året, så månederne giver ikke nødvendigvis året.",
+      "quarter": "Et kvartal bruger 1/4 af de årlige skattenedslag og 1/4 af loftet for sjablonudgifter. Den reelle skat opgøres for hele året.",
+      "year": "Et år bruger de fulde årlige skattenedslag og det fulde loft for sjablonudgifter, ligesom selvangivelsen."
+    },
+    "table": {
+      "title": "Beregning",
+      "titlePartners": "Beregning pr. partner",
+      "metric": "Post",
+      "share": "andel {percent} %",
+      "total": "I alt",
+      "income": "Indtægter",
+      "flatExpenses": "Sjablonudgifter",
+      "base": "Skattegrundlag",
+      "taxBeforeCredits": "Skat før nedslag",
+      "credits": "Skattenedslag",
+      "incomeTax": "Indkomstskat",
+      "social": "Socialforsikring",
+      "health": "Sygesikring",
+      "taxes": "Skat og forsikring i alt",
+      "fees": "Gebyrer og omregning",
+      "sharedExpenses": "Fælles udgifter",
+      "net": "Nettoindkomst",
+      "refund": "Efterbetalt / tilbagebetalt"
+    },
+    "formula": "Grundlag = indtægter − {flat} % sjablonudgifter. Skat {tax} % af grundlaget, social {socialRate} % af {socialBase} % af grundlaget, sygesikring {healthRate} % af {healthBase} % af grundlaget.",
+    "estimateNote": "Et groft skøn: uden minimumsaconto, uden 23 %-skattebåndet og uden afrunding af grundlaget. Det erstatter ikke selvangivelsen eller de årlige opgørelser.",
+    "partnerFallback": "Partner {n}",
+    "partnerMe": "Mig",
+    "months": {
+      "title": "Pr. måned",
+      "hint": "Hver måned beregnet for sig med 1/12 af skattenedslagene. Nyttigt til at sammenligne måneder.",
+      "month": "Måned",
+      "income": "Indtægter",
+      "taxes": "Skat og forsikring",
+      "net": "Nettoindkomst"
+    },
+    "list": {
+      "title": "Indtægter i perioden ({count})",
+      "hint": "Betalte fakturaer efter betalingsdag plus andre indtægter fra indstillingerne. En udenlandsk faktura beskattes af beløbet omregnet til valutakursen. Det, der reelt nåede kontoen mindre (et PayPal-gebyr, en dårligere kurs), vises i rækken „Gebyrer og omregning“ og trækkes kun fra nettoindkomsten.",
+      "hintVat": "Betalte fakturaer efter betalingsdag, uden moms, plus andre indtægter fra indstillingerne. En udenlandsk faktura beskattes af beløbet omregnet til valutakursen. Det, der reelt nåede kontoen mindre, vises i rækken „Gebyrer og omregning“ og trækkes kun fra nettoindkomsten.",
+      "empty": "Ingen betalte fakturaer i denne periode.",
+      "show": "Vis alle indtægter ({count})",
+      "paidOn": "betalt {date}",
+      "source": {
+        "czk": "i CZK",
+        "received": "faktisk modtaget",
+        "converted": "omregnet til kursen"
+      },
+      "extra": "anden indtægt",
+      "splitLabel": "Fordeling af faktura {number}",
+      "saved": "Fordeling gemt.",
+      "failed": "Fordelingen kunne ikke gemmes.",
+      "filter": "Filtrér efter mærke",
+      "filterAll": "Alle",
+      "fees": "gebyrer og omregning {amount}"
+    },
+    "shares": {
+      "custom": "Eget forhold…",
+      "apply": "Anvend forhold"
+    },
+    "config": {
+      "title": "Indstillinger for beregning",
+      "readOnly": "Kun virksomhedens ejer eller en administrator kan ændre indstillingerne.",
+      "rates": "Satser",
+      "fields": {
+        "flat_expense_percent": "Sjablonudgifter",
+        "flat_expense_cap": "Årligt sjablonloft pr. person",
+        "income_tax_percent": "Indkomstskat",
+        "social_rate_percent": "Socialforsikring",
+        "social_base_percent": "Beregningsgrundlag – social",
+        "health_rate_percent": "Sygesikring",
+        "health_base_percent": "Beregningsgrundlag – sygesikring"
+      },
+      "ratesHintLabel": "Hvorfor 55 % for social?",
+      "ratesHint": "Siden 2024 er grundlaget for den tjekkiske socialforsikring 55 % af overskuddet (før 50 %), grundlaget for sygesikringen forbliver 50 %. Loftet for 60 % sjablonudgifter er 1.200.000 CZK om året; lad feltet stå tomt for intet loft.",
+      "partners": "Partnere",
+      "partnersHint": "Hver partner beskattes særskilt af sin andel. En andel er et forhold: 1, 1, 1 giver en tredjedel hver, 1 og 2 giver en tredjedel og to tredjedele.",
+      "partnerName": "Navn",
+      "partnerShare": "Andel",
+      "partnerCredits": "Årlige skattenedslag",
+      "partnerFallback": "Partner {n}",
+      "addPartner": "Tilføj partner",
+      "remove": "Fjern",
+      "creditsHintLabel": "Hvad tæller som nedslag?",
+      "creditsHint": "Summen af årlige skattenedslag: 30.840 CZK pr. skatteyder plus ægtefælle, børn og andre, hvor de gælder. Nedslag reducerer højst skatten til nul.",
+      "sharedExpenses": "Fælles udgifter",
+      "sharedExpensesHint": "Erhvervsomkostninger (husleje, software…) trukket fra nettoindkomsten efter forhold. De ændrer ikke skattegrundlaget, som kommer fra sjablonudgifterne.",
+      "label": "Beskrivelse",
+      "amount": "Beløb",
+      "per": "Pr.",
+      "perMonth": "måned",
+      "perYear": "år",
+      "splitOf": "Fordeling: {label}",
+      "addExpense": "Tilføj udgift",
+      "extraIncome": "Andre indtægter",
+      "extraIncomeHint": "Indtægter, der ikke er fakturaer, f.eks. fra gebyrer og kursgevinster. Beskattes på samme måde som fakturaer.",
+      "date": "Dato",
+      "addExtra": "Tilføj indtægt",
+      "save": "Gem indstillinger",
+      "saved": "Indstillinger gemt.",
+      "resetRates": "Standardsatser",
+      "yearTitle": "Indstillinger for {year}",
+      "prevYear": "Forrige år",
+      "nextYear": "Næste år",
+      "yearInherited": "{year} har endnu ingen egne indstillinger, så værdierne fra {from} gælder.",
+      "yearDefault": "{year} har endnu ingen egne indstillinger, så de generelle værdier gælder.",
+      "copyFrom": "Kopiér fra {from}",
+      "createYear": "Opsæt {year}",
+      "yearHint": "Satser og nedslag ændrer sig fra år til år. En ændring gælder for det valgte år og senere år, indtil de har deres egne indstillinger.",
+      "taxScope": "Hvem beskattes",
+      "scopePerPartner": "Hver partner for sig",
+      "scopeOnePerson": "Én skatteyder, resultatet deles",
+      "scopeOnePersonHint": "Sjablonudgifterne, deres loft, nedslagene, skat og forsikring beregnes én gang af de samlede indtægter, som for én selvstændig. Resultatet fordeles så efter andelene. En ændring gælder for det valgte år og senere år uden egne indstillinger.",
+      "partnerCreditsIn": "Skattenedslag i {year}",
+      "perOnce": "engangs",
+      "from": "Fra",
+      "to": "Til",
+      "partnerMember": "Teammedlem",
+      "partnerMemberNone": "Ikke i teamet",
+      "partnerClaimOwn": "Fakturaer, vedkommende opretter, er vedkommendes",
+      "credits": {
+        "none": "Ingen skattenedslag",
+        "taxpayer": "Nedslag for skatteyder ({amount} CZK)",
+        "spouse": "Skatteyder + ægtefælle ({amount} CZK)",
+        "custom": "Andet beløb…",
+        "customAmount": "Samlede nedslag for året"
+      },
+      "secondaryActivityHint": "Under et årligt overskud på {amount} CZK skal der ikke betales socialforsikring. Sygesikring betales af det faktiske overskud uden minimum.",
+      "secondaryActivityUnknown": "Grænsen for {year} kendes endnu ikke, så socialforsikring medregnes altid.",
+      "secondaryActivityState": "Bibeskæftigelse:",
+      "secondaryWholeYear": "hele året",
+      "secondaryNone": "nej",
+      "secondaryActivityChange": "Ændr i virksomhedsindstillingerne",
+      "secondaryActivityPartial": "Grænsen falder med en tolvtedel for hver måned uden bibeskæftigelse. Måneder med hovedbeskæftigelse er altid forsikrede.",
+      "secondaryActivityLegacy": "Slået til tidligere i denne rapport. Det indstilles nu i virksomhedsindstillingerne.",
+      "secondaryActivityLegacyClear": "Slå fra",
+      "actual": {
+        "title": "Faktisk betalt for året",
+        "hint": "Når din selvangivelse og forsikringsopgørelser er indberettet, så indtast, hvad du reelt betalte. Det fordeles mellem partnerne efter deres fakturaer.",
+        "actual_tax": "Indkomstskat",
+        "actual_social": "Socialforsikring",
+        "actual_health": "Sygesikring",
+        "actual_refund": "Efterbetalt (+) / tilbagebetalt (−)",
+        "refundHint": "Indtast et senere betalt beløb som positivt og et tilbagebetalt overskud med minus. Et tomt felt bruger skønnet."
+      }
+    },
+    "errors": {
+      "duplicate_partner": "To partnere har samme id. Fjern den ene, og tilføj den igen.",
+      "shares_must_be_positive": "Mindst én andel skal være over nul.",
+      "generic": "Indstillingerne kunne ikke gemmes. Tjek tallene, og prøv igen.",
+      "expense_date_required": "En engangsudgift skal have en dato.",
+      "expense_range_invalid": "En udgift slutter, før den begynder.",
+      "duplicate_partner_user": "Et teammedlem kan kun knyttes til én partner.",
+      "partner_user_not_member": "Den person er ikke længere i teamet.",
+      "partner_limit": "Flere partnere kræver en højere plan. Free 1, Start 2, Plus 3, Business 10. På betalte planer kan du tilføje flere partnere under Plan og fakturering."
+    },
+    "noAccess": {
+      "title": "Kun for ejere, administratorer og partnere",
+      "body": "Rapporten Efter skat viser hver partners indtægter og skatter, så kun virksomhedens ejer, administratorer og teammedlemmer knyttet til en partner i rapportens indstillinger kan se den."
+    },
+    "split": "Fordeling",
+    "onePersonNote": "Skatten beregnes én gang af totalen og fordeles efter andelene.",
+    "tips": {
+      "title": "Tips",
+      "dismiss": "Skjul tip",
+      "open": "Rediger",
+      "openYear": "Tjek indstillingerne",
+      "yearMissing": "{year} har ingen egne indstillinger, så satser og nedslag fra {from} bruges. Hvis noget har ændret sig i år, så kopiér dem, og justér.",
+      "yearMissingDefault": "{year} har ingen egne indstillinger, så de generelle satser og nedslag bruges. Opsæt dem for dette år.",
+      "noCredits": "{name}: der er ikke angivet skattenedslag, ikke engang det grundlæggende nedslag for skatteyderen.",
+      "noCreditsOne": "Skatteyderen har ingen skattenedslag angivet, ikke engang det grundlæggende nedslag for skatteyderen.",
+      "capReached": "{name}: sjablonudgifterne ramte det årlige loft, så indtægter derover beskattes fuldt ud.",
+      "capReachedOne": "Sjablonudgifterne ramte det årlige loft, så indtægter derover beskattes fuldt ud.",
+      "highBand": "{name}: skattegrundlaget er over 23 %-båndet ({limit} om året, forholdsmæssigt for perioden). Skønnet bruger kun grundsatsen, så den reelle skat bliver højere.",
+      "highBandOne": "Skattegrundlaget er over 23 %-båndet ({limit} om året, forholdsmæssigt for perioden). Skønnet bruger kun grundsatsen, så den reelle skat bliver højere.",
+      "singleEarner": "Kun {name} har indtægter. Hvis kun én af jer betaler skatterne, så indstil dette år til én skatteyder."
+    },
+    "sealed": {
+      "locked": "Denne rapport omfatter endnu ikke {count, plural, one {# dokument} other {# dokumenter}} med forseglede beløb. Lås boksen op, så tilføjer denne browser dem.",
+      "unreadable": "{count, plural, one {# dokument kunne ikke åbnes} other {# dokumenter kunne ikke åbnes}}, så rapporten viser kun de ikke-forseglede dokumenter.",
+      "failed": "De forseglede dokumenter ({count}) kunne ikke indlæses. Rapporten viser kun de ikke-forseglede dokumenter. Prøv at genindlæse siden."
+    },
+    "actual": {
+      "badgeActual": "faktisk",
+      "badgeEstimate": "skøn",
+      "note": "Linjer markeret „faktisk“ er det, der reelt blev betalt for {year}, fordelt mellem partnerne efter deres indtægter.",
+      "noteProrated": "Linjer markeret „faktisk“ er denne periodes del af det, der blev betalt for {year}, efter dens andel af årets indtægter, fordelt mellem partnerne efter deres indtægter."
+    }
   },
   "amounts": {
     "hide": "Skjul beløb",
