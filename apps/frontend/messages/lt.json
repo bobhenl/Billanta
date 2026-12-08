@@ -1108,6 +1108,55 @@
       "contact_in_use": "Kontaktas naudojamas dokumentuose, todėl jo ištrinti negalima."
     }
   },
+  "municipalityPages": {
+    "regionLabel": "Kraštas",
+    "districtLabel": "Rajonas",
+    "countryCz": "Čekija",
+    "countrySk": "Slovakija",
+    "breadcrumbBrowse": "Miestai ir savivaldybės",
+    "heading": "Sąskaitų išrašymo programa – {name}",
+    "lead": "Išrašykite sąskaitas, sekite PVM ir eksportuokite į ISDOC – nesvarbu, ar verslą vykdote čia ({name}), ar bet kur kitur Čekijoje ir Slovakijoje.",
+    "body": "Billanta išrašo sąskaitas ISDOC formatu, užpildo kliento duomenis iš ARES ir prižiūri, kad numeracija ir PVM tarifai būtų teisingi. Sąskaitą galite padiktuoti ir per Telegram ar WhatsApp: ji tampa juodraščiu ir išrašoma tik jums patvirtinus.",
+    "localNote": "ISDOC, ARES ir PVM tarifai visoje Čekijoje ir Slovakijoje veikia vienodai, taip pat ir rajone {district}. Billanta nereikia jokių vietinių nustatymų ar atskiros paskyros.",
+    "cta": "Sukurti nemokamą paskyrą",
+    "browseCta": "Visi miestai ir savivaldybės – {region}",
+    "indexTitle": "Sąskaitų išrašymo programa pagal miestą ir savivaldybę",
+    "indexLead": "Pasirinkite kraštą ir raskite savo miesto ar savivaldybės puslapį. Billanta visur Čekijoje ir Slovakijoje veikia vienodai.",
+    "indexCoverageNote": "Šiuo metu: {count, plural, one {# savivaldybė} few {# savivaldybės} many {# savivaldybės} other {# savivaldybių}}.",
+    "otherCountry": "Slovakijos savivaldybės – slovakiškoje versijoje →",
+    "regionMunicipalityCount": "{count, plural, one {# miestas ar savivaldybė} few {# miestai ir savivaldybės} many {# miesto ir savivaldybės} other {# miestų ir savivaldybių}}",
+    "expandListLabel": "Rodyti sąrašą",
+    "backToIndex": "Atgal į miestų ir savivaldybių katalogą",
+    "districtTitle": "Daugiau savivaldybių rajone – {district}",
+    "districtCount": "Rajone {district} mūsų kataloge yra {count, plural, one {# savivaldybė} few {# savivaldybės} many {# savivaldybės} other {# savivaldybių}}.",
+    "metaDescription": "{name}, rajonas – {district}: sąskaitos su QR mokėjimu, ISDOC, PVM patikra ir paieška registruose. Individualią veiklą vykdantiems ir įmonėms, pradėti nemokamai.",
+    "whereTitle": "Kur yra {name}",
+    "seatPosition": "{km, number} km {dir, select, n {į šiaurę} ne {į šiaurės rytus} e {į rytus} se {į pietryčius} s {į pietus} sw {į pietvakarius} w {į vakarus} other {į šiaurės vakarus}} nuo rajono centro",
+    "regionPosition": "{km, number} km {dir, select, n {į šiaurę} ne {į šiaurės rytus} e {į rytus} se {į pietryčius} s {į pietus} sw {į pietvakarius} w {į vakarus} other {į šiaurės vakarus}} nuo krašto centro",
+    "isDistrictSeat": "Rajono centras (rajonas – {district}).",
+    "isRegionSeat": "Krašto centras ({region}).",
+    "mapLink": "Rodyti žemėlapyje (OpenStreetMap) ↗",
+    "taxTitle": "Įstaigos savarankiškai dirbantiems",
+    "taxNoteCz": "Individualią veiklą vykdantiems – pagal nuolatinę gyvenamąją vietą, įmonėms – pagal buveinę. Deklaracijos ir PVM teikiami internetu per portalą MOJE daně – Billanta paruošia skaičius.",
+    "taxNoteSk": "Individualią veiklą vykdantiems – pagal nuolatinę gyvenamąją vietą, įmonėms – pagal buveinę. Deklaracijos ir PVM teikiami internetu per Finansų administracijos portalą – Billanta paruošia skaičius.",
+    "nearbyTitle": "Artimiausios savivaldybės",
+    "km": "{km, number} km",
+    "countryLabel": "Šalis",
+    "socialNote": "Individualią veiklą vykdantys asmenys čia pagal nuolatinę gyvenamąją vietą moka socialinio draudimo avansus ir teikia metinę pajamų ir išlaidų suvestinę.",
+    "healthNoteCz": "Sveikatos draudimo įmokos mokamos jūsų pasirinktai sveikatos draudimo bendrovei. Gyvenamoji vieta nesvarbi.",
+    "healthNoteSk": "Sveikatos draudimo įmokos mokamos jūsų pasirinktai sveikatos draudimo bendrovei. Gyvenamoji vieta nesvarbi.",
+    "tradeNoteCz": "Verslo licenciją galite užregistruoti bet kurioje verslo licencijavimo įstaigoje arba internetu. Ta pati forma jus užregistruoja ir mokesčiams, socialiniam bei sveikatos draudimui.",
+    "tradeNoteSk": "Verslo licenciją galite užregistruoti bet kurioje rajono įstaigoje (verslo licencijavimo skyriuje) arba internetu per slovensko.sk.",
+    "nearbyMajorTitle": "Didesni miestai netoliese",
+    "majorTowns": "Didesni miestai",
+    "nearbyMajorItem": "{km, number} km {dir, select, n {į šiaurę} ne {į šiaurės rytus} e {į rytus} se {į pietryčius} s {į pietus} sw {į pietvakarius} w {į vakarus} other {į šiaurės vakarus}}",
+    "accountantsTitle": "Buhalteriai – {region}",
+    "accountantsNote": "Buhalteriai iš Billanta katalogo, kurie nurodo dirbantys su šio regiono klientais. Kiekvieną įrašą tvirtiname rankiniu būdu; pasirinkimas jūsų.",
+    "accountantsEmpty": "Čia dar nėra užsiregistravusio buhalterio. Jei jo ieškote, Billanta jam suteikia prieigą prie jūsų dokumentų be failų siuntinėjimo el. paštu.",
+    "accountantsJoin": "Esate buhalteris čia ar netoliese ({name})? Užsiregistruokite nemokamai →",
+    "populationCz": "{count, plural, one {# gyventojas} few {# gyventojai} many {# gyventojo} other {# gyventojų}} (Čekijos statistikos tarnyba, 2025-01-01).",
+    "populationSk": "{count, plural, one {# gyventojas} few {# gyventojai} many {# gyventojo} other {# gyventojų}} (Slovakijos statistikos tarnyba, 2025-06-30)."
+  },
   "mobile": {
     "more": "Daugiau",
     "explore": "Naršyti",
@@ -3111,6 +3160,33 @@
         "serviceId": "Iš naujo pasirinkite temą."
       }
     }
+  },
+  "siteSearch": {
+    "title": "Paieška svetainėje",
+    "label": "Ko ieškote",
+    "placeholder": "Pvz., kreditinė sąskaita, QR mokėjimas, Brno…",
+    "submit": "Ieškoti",
+    "count": "{count, plural, =0 {Pagal „{query}“ nieko nerasta.} one {# rezultatas pagal „{query}“} few {# rezultatai pagal „{query}“} many {# rezultato pagal „{query}“} other {# rezultatų pagal „{query}“}}",
+    "empty": "Pabandykite kitą žodį arba vieną iš šių:",
+    "suggestTitle": "Populiarios paieškos:",
+    "kind": {
+      "page": "Puslapis",
+      "feature": "Funkcija",
+      "faq": "DUK",
+      "city": "Savivaldybė",
+      "calculator": "Skaičiuoklės",
+      "guide": "Gidai",
+      "glossary": "Žodynėlis"
+    },
+    "suggest": {
+      "isdoc": "ISDOC",
+      "qr": "QR mokėjimas",
+      "dph": "PVM",
+      "ares": "ARES",
+      "banka": "bankas",
+      "dobropis": "kreditinė sąskaita"
+    },
+    "keyboardHint": "↑ ↓ pasirinkti · Enter atidaryti · Esc uždaryti"
   },
   "glossary": {
     "legendLabel": "Ką reiškia žymos ir spalvos",
@@ -6011,6 +6087,37 @@
     "aiReviewed": "Šis straipsnis parengtas padedant DI, o prieš paskelbiant jį peržiūrėjo žmogus. Jei pastebėjote klaidą, <contact>praneškite mums</contact>.",
     "toc": "Turinys"
   },
+  "unsubscribe": {
+    "title": "Atsisakyti prenumeratos",
+    "intro": "Nebegausite šių laiškų: {what} (įmonė – {company}). Kiti laiškai bus siunčiami toliau.",
+    "introNoCompany": "Nebegausite šių laiškų: {what}. Kiti laiškai bus siunčiami toliau.",
+    "confirm": "Atsisakyti",
+    "done": "Atlikta, prenumeratos atsisakėte. Šių laiškų daugiau nesiųsime.",
+    "already": "Šių laiškų jau esate atsisakę.",
+    "manage": "Norėdami keisti kitus laiškus, prisijunkite ir eikite į <link>Nustatymai → El. pašto pranešimai</link>.",
+    "types": {
+      "invoice_paid": "laiškai apie apmokėtas sąskaitas",
+      "invoice_viewed": "laiškai apie atidarytas sąskaitas",
+      "invoice_overdue": "laiškai apie vėluojančias sąskaitas",
+      "reminder_sent": "laiškai apie išsiųstus priminimus",
+      "invoice_sent": "laiškai apie išsiųstas sąskaitas",
+      "draft_ready": "laiškai apie naujus juodraščius peržiūrai",
+      "bank_import": "laiškai apie banko išrašų importą",
+      "member_joined": "laiškai apie naujus komandos narius",
+      "quote_response": "laiškai apie atsakymus į pasiūlymus",
+      "buyer_details": "laiškai apie klientų užpildytus duomenis",
+      "weekly_digest": "savaitės suvestinė",
+      "all": "visi neprivalomi el. pašto pranešimai",
+      "newsletter": "Billanta naujienos apie mokesčių ir sąskaitų pakeitimus",
+      "bank_consent": "laiškai apie baigiančią galioti prieigą prie banko sąskaitos",
+      "vat_filing_due": "laiškai apie PVM deklaravimo terminus",
+      "feedback_status": "laiškai apie jūsų idėjų ir pranešimų būseną"
+    },
+    "errors": {
+      "invalid": "Ši nuoroda negalioja arba yra neišsami. Pabandykite nukopijuoti visą nuorodą iš laiško.",
+      "unavailable": "Šiuo metu atsisakyti nepavyko. Bandykite dar kartą po akimirkos."
+    }
+  },
   "og": {
     "sections": {
       "compare": "Palyginimas",
@@ -6332,6 +6439,210 @@
     ],
     "otherCountries": "Demo taip pat turi įmonių iš šių šalių: {countries} – su jų valiuta, mokesčių tarifais ir įmonių numeriais. Pamokų užduotys ten irgi veikia, išskyrus susijusias su Čekijos ir Slovakijos taisyklėmis.",
     "otherCountriesLink": "Pasirinkite šalį demo režime"
+  },
+  "creators": {
+    "seoTitle": "Sąskaitos turinio kūrėjams ir influenceriams – prekės ženklai, agentūros, eurai",
+    "eyebrow": "Turinio kūrėjams",
+    "title": "Sąskaitos už bendradarbiavimą su prekės ženklais be galvos skausmo",
+    "lead": "Kampanija prekės ženklui, honoraras iš agentūros, išmoka iš užsienio platformos. Billanta išrašo sąskaitą jūsų valiuta ar eurais, pasirūpina atvirkštiniu apmokestinimu ir primena nesumokėjusiems klientams.",
+    "cta": "Sukurti nemokamą paskyrą",
+    "demo": "Išbandyti be registracijos",
+    "topicsTitle": "Su kuo kūrėjai susiduria dažniausiai",
+    "topics": {
+      "brands": {
+        "title": "Prekės ženklai ir agentūros",
+        "body": "Viena sąskaita už kampaniją ar už rezultatą. Eilutėse tiksliai nurodoma, ką pristatote: įrašų ar vaizdo įrašų skaičių, turinio naudojimo licenciją."
+      },
+      "eur": {
+        "title": "Sąskaitos eurais",
+        "body": "Išrašykite sąskaitas EUR ir kitomis valiutomis. Centrinio banko kursas įrašomas savaime, o sąskaitoje rodoma ir perskaičiuota suma."
+      },
+      "reverseCharge": {
+        "title": "Atvirkštinis apmokestinimas",
+        "body": "Kitos ES šalies verslas PVM paprastai apskaito pats. Tada sąskaitoje nurodomas kliento PVM mokėtojo kodas ir pastaba apie atvirkštinį apmokestinimą. Ne PVM mokėtojui dėl to dažnai tenka registruotis PVM tikslais."
+      },
+      "abroad": {
+        "title": "Klientai už ES ribų",
+        "body": "Sandoris su JAV prekės ženklu ar platforma: sąskaita anglų kalba, doleriais ar eurais, su tinkama formuluote apie paslaugų teikimo vietą."
+      },
+      "advance": {
+        "title": "Avansai ir pasiūlymai",
+        "body": "Nusiųskite pasiūlymą, gaukite avansą ir po kampanijos išrašykite galutinę sąskaitą. Viskas vienoje vietoje ir tarpusavyje susieta."
+      },
+      "recurring": {
+        "title": "Ilgalaikiai sandoriai",
+        "body": "Ambasadoriaus sutartis su mėnesiniu honoraru? Periodinė sąskaita gali būti kas mėnesį išrašoma ir išsiunčiama el. paštu savaime arba laukti jūsų kaip juodraštis."
+      }
+    },
+    "flatTax": {
+      "title": "Paušalinis mokestis ir fiksuotos išlaidos",
+      "body": "Čekijoje ir Slovakijoje dauguma kūrėjų dirba savarankiškai ir naudoja supaprastintą režimą. Billanta rodo, kiek šiemet išrašėte sąskaitų, todėl žinote, kur esate ribų atžvilgiu.",
+      "points": [
+        "Čekijoje – paušalinis mokestis: vienas mėnesinis mokėjimas už pajamų mokestį ir draudimą, jei nesate PVM mokėtojas ir neviršijate pajamų ribos.",
+        "Arba fiksuotos išlaidos kaip pajamų procentas, su mokesčio ir draudimo įverčiu programoje.",
+        "Slovakijoje – fiksuotos išlaidos ir savarankiškai dirbančiųjų mokesčio bei įmokų įvertis.",
+        "Savo situaciją visada pasitikrinkite su buhalteriu, kuris jūsų sąskaitų duomenis mato tiesiai Billanta."
+      ]
+    },
+    "linksTitle": "Skaitykite toliau",
+    "links": {
+      "currencies": "Sąskaitos užsienio valiuta",
+      "bilingual": "Dvikalbės sąskaitos",
+      "quotes": "Pasiūlymai ir išankstinės sąskaitos",
+      "taxEstimate": "Mokesčių ir draudimo įvertis"
+    },
+    "partner": {
+      "title": "Norite savo kodo auditorijai?",
+      "body": "Bendradarbiaujame su kūrėjais, kurie su sekėjais kalba apie verslą ir pinigus. Jūsų auditorija registruodamasi gauna privalumą, o jūs matote, kiek žmonių panaudojo jūsų kodą.",
+      "points": [
+        "Kodą išduodame po trumpo pokalbio.",
+        "Privalumą sekėjams ir sąlygas sutariame kartu.",
+        "Ir taip, už bendradarbiavimą sąskaitą mums galite išrašyti iš Billanta.",
+        "Apmokėtus ir partnerystės įrašus privalote aiškiai pažymėti kaip reklamą ar bendradarbiavimą."
+      ],
+      "cta": "Prašyti kodo",
+      "mailSubject": "Billanta – nuolaidos kodas kūrėjams"
+    },
+    "faqTitle": "Ko klausia kūrėjai",
+    "faq": [
+      {
+        "q": "Ar turiu būti PVM mokėtojas, kad išrašyčiau sąskaitas užsienio įmonėms?",
+        "a": "Nebūtinai. Tačiau ne PVM mokėtojas, teikiantis paslaugas kitos ES šalies verslui, paprastai turi registruotis PVM tikslais ir teikti Bendrijos vidaus tiekimo ataskaitas. Billanta sąskaitoje įrašo tinkamą pastabą, bet registracija ir deklaracijos – jūsų ir jūsų buhalterio ar mokesčių inspekcijos reikalas."
+      },
+      {
+        "q": "Ar galiu Čekijos agentūrai išrašyti sąskaitą eurais?",
+        "a": "Taip, jei dėl to susitariate. Billanta įrašo centrinio banko kursą ir mokesčiams reikalingą sumą kronomis."
+      },
+      {
+        "q": "O jei prekės ženklas man moka produktais, o ne pinigais?",
+        "a": "Mainų sandoris paprastai irgi yra apmokestinamosios pajamos. Kaip jį apskaityti, priklauso nuo sandorio, todėl pasiklauskite buhalterio. Tada dokumentą Billanta išrašote kaip bet kurią kitą sąskaitą."
+      },
+      {
+        "q": "Kaip gauti nuolaidos kodą sekėjams?",
+        "a": "Parašykite mums. Kodus išduodame patys, kai susitariame dėl sąlygų, o tada jums belieka juos dalytis, pvz., kaip QR kodą iš šio puslapio."
+      }
+    ]
+  },
+  "events": {
+    "seoTitle": "Billanta susitikimams, bendradarbystės erdvėms ir bendruomenėms",
+    "eyebrow": "Renginių organizatoriams",
+    "title": "Leiskite dalyviams išbandyti sąskaitų išrašymą vietoje",
+    "lead": "Susitikimui, kursams ar bendradarbystės erdvei paruošiame jūsų kodą ir QR kodą. Dalyviai Billanta išbando per 30 sekundžių, be registracijos.",
+    "demoCta": "Išbandyti demo",
+    "offerTitle": "Ką iš mūsų gaunate",
+    "offer": {
+      "code": {
+        "title": "Kodas dalyviams",
+        "body": "Privalumas registruojantis, pvz., keli mėnesiai nemokamai. Sąlygas sutariame kiekvienam renginiui."
+      },
+      "qr": {
+        "title": "QR kodas plakatams ir skaidrėms",
+        "body": "Atsisiųskite jį PNG ar SVG formatu ir spausdinkite bet kokio dydžio. Kodas jau įdėtas į nuorodą."
+      },
+      "demo": {
+        "title": "Demo per 30 sekundžių",
+        "body": "Dalyviai nuskenuoja QR kodą ir patenka į pavyzdinę įmonę su sąskaitomis, mokėjimais ir PVM. Be el. pašto, be slaptažodžio."
+      }
+    },
+    "stepsTitle": "Kaip tai veikia",
+    "steps": {
+      "write": {
+        "title": "Parašykite mums",
+        "body": "Kada ir kur vyksta renginys, kiek žmonių tikitės ir kas jie."
+      },
+      "print": {
+        "title": "Atsiunčiame kodą",
+        "body": "Gaunate kodą ir QR kodą. Tą patį QR kodą čia galite susikurti ir mygtuku „Dalintis“."
+      },
+      "scan": {
+        "title": "Dalyviai nuskenuoja",
+        "body": "Kiekvienas gali iškart išbandyti demo. Kas nori likti, užsiregistruoja su jūsų kodu."
+      }
+    },
+    "contact": {
+      "title": "Pasikalbėkime",
+      "body": "Organizatoriams tai nemokama. Užtenka kelių eilučių apie jūsų renginį, ir atsiųsime pasiūlymą.",
+      "cta": "Papasakokite apie savo renginį",
+      "mailSubject": "Billanta – kodas renginiui",
+      "schools": "Mokote? Billanta mokykloms"
+    },
+    "faqTitle": "Ko klausia organizatoriai",
+    "faq": [
+      {
+        "q": "Kiek tai kainuoja?",
+        "a": "Organizatoriams – nieko. Dalyvių kodą ir QR kodą paruošiame nemokamai."
+      },
+      {
+        "q": "Ar dalyviams reikia ką nors įdiegti?",
+        "a": "Ne. Demo veikia telefono ar kompiuterio naršyklėje ir nereikalauja registracijos."
+      },
+      {
+        "q": "Ką tiksliai dalyviai gauna su kodu?",
+        "a": "Privalumą registruojantis, dėl kurio susitariame, pvz., kelis mėnesius nemokamai. Kodą jie įveda registruodamiesi arba jis jau būna QR kodo nuorodoje."
+      }
+    ],
+    "coworking": {
+      "title": "Bendradarbystės erdvėms: vienas QR kodas visiems nariams",
+      "body": "Bendradarbystės erdvei nereikia renginio, užtenka nuolatinio kodo. Pakabinkite QR kodą registratūroje ar virtuvėje arba praneškite nariams slaptažodį.",
+      "points": [
+        "Vienas nuolatinis QR kodas ar slaptažodis visiems nariams.",
+        "Nuskenuoja ir jau viduje. Jums nereikia kurti paskyrų po vieną.",
+        "Už narius, kurie lieka su Billanta, bendradarbystės erdvė gali gauti rekomendacijų kreditų."
+      ]
+    }
+  },
+  "promo": {
+    "signupNote": "Nuolaidos kodas {code} bus pritaikytas, kai tik sukursite įmonę.",
+    "appliedToast": "Nuolaidos kodas {code} pritaikytas: {benefit}.",
+    "notAppliedToast": "Nuolaidos kodo pritaikyti nepavyko. {reason}",
+    "benefit": {
+      "trial_days": "{plan} planas išbandyti – {count, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}}",
+      "free_months": "{plan} planas nemokamai – {count, plural, one {# mėnuo} few {# mėnesiai} many {# mėnesio} other {# mėnesių}}"
+    },
+    "card": {
+      "title": "Turiu nuolaidos kodą",
+      "hint": "Kodas iš renginio, kūrėjo ar mokyklos. Kiekviena įmonė gali panaudoti vieną.",
+      "label": "Nuolaidos kodas",
+      "placeholder": "pvz., STARTUP-WEEK",
+      "submit": "Pritaikyti",
+      "applied": "Kodas {code} pritaikytas ({date})"
+    },
+    "errors": {
+      "generic": "Kažkas nepavyko. Bandykite dar kartą.",
+      "promo_invalid": "Šis kodas negalioja. Patikrinkite, ar įvestas teisingai.",
+      "promo_expired": "Šio kodo galiojimas baigėsi.",
+      "promo_used_up": "Šio kodo panaudojimų limitas pasiektas.",
+      "promo_already_applied": "Jūsų įmonė jau panaudojo nuolaidos kodą. Kodų jungti negalima.",
+      "promo_subscription_active": "Įmonė moka kortelės prenumerata, todėl nemokamų mėnesių pridėti negalima. Parašykite mums, ir viską sutvarkysime.",
+      "promo_plan_conflict": "Įmonė turi apmokėtą kitą planą. Kodą galima panaudoti, kai tas laikotarpis baigsis.",
+      "promo_rate_limited": "Per daug bandymų. Bandykite dar kartą po valandos.",
+      "forbidden": "Nuolaidos kodą gali panaudoti tik įmonės savininkas ar administratorius."
+    }
+  },
+  "join": {
+    "metaTitle": "Prisijunkite su kodu",
+    "from": "Kvietimas nuo {owner}",
+    "fromBillanta": "Kvietimas į Billanta",
+    "title": "Išrašykite sąskaitas su Billanta",
+    "benefit": "Su šiuo kodu gaunate: {benefit}.",
+    "preset": "Programą pritaikysime jūsų veiklos tipui: {preset}.",
+    "email": "Tęsti su el. paštu",
+    "or": "arba",
+    "try": "Tiesiog išbandyti",
+    "trying": "Ruošiamas demo…",
+    "tryHint": "Pavyzdinė įmonė, be registracijos. Kodas liks jums, kai kursite paskyrą.",
+    "remembered": "Kodą {code} įsiminsime 30 dienų.",
+    "haveAccount": "Jau turite paskyrą? Prisijunkite.",
+    "signedIn": "Esate prisijungę. Kodas taikomas atidarytai įmonei, jei galite valdyti jos prenumeratą.",
+    "toDashboard": "Tęsti į programą",
+    "invalid": "Šis kodas negalioja arba jo galiojimas baigėsi. Patikrinkite, ar įvestas teisingai.",
+    "form": {
+      "title": "Įveskite kodą",
+      "hint": "Kodas ar slaptažodis iš plakato, skaidrės ar kvietimo. Didžiosios ar mažosios raidės nesvarbu.",
+      "label": "Kodas",
+      "placeholder": "pvz., KAVARNA-BRNO",
+      "submit": "Tęsti"
+    }
   },
   "switchBanner": {
     "title": "Pereinate iš kitos programos? Perkelkite duomenis per kelias minutes",
