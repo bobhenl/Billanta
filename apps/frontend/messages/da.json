@@ -1,0 +1,922 @@
+{
+  "app": {
+    "name": "Billanta",
+    "tagline": "Online fakturering og regnskab for virksomheder og freelancere",
+    "readOnlyRole": "Din rolle er Kun læsning – du kan se dokumenter, men ikke ændre dem.",
+    "readOnly": {
+      "title": "Du kan kun se dette",
+      "body": "Din adgang i denne virksomhed giver ikke lov til at oprette eller ændre dokumenter. Spørg ejeren eller en administrator, hvis du har brug for det.",
+      "back": "Tilbage"
+    }
+  },
+  "nav": {
+    "dashboard": "Overblik",
+    "invoices": "Fakturaer",
+    "expenses": "Udgifter",
+    "bank": "Bank",
+    "contacts": "Kontakter",
+    "settings": "Indstillinger",
+    "billing": "Abonnement",
+    "primaryNavigation": "Hovednavigation",
+    "time": "Tid",
+    "reports": "Rapporter",
+    "activity": "Aktivitetslog"
+  },
+  "theme": {
+    "toggle": "Skift tema",
+    "light": "Lyst tema",
+    "dark": "Mørkt tema",
+    "short": {
+      "system": "System",
+      "light": "Lyst",
+      "dark": "Mørkt"
+    }
+  },
+  "language": {
+    "label": "Sprog",
+    "cs": "Čeština",
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch",
+    "pl": "Polski",
+    "uk": "Українська",
+    "hu": "Magyar",
+    "ro": "Română",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "nl": "Nederlands",
+    "pt": "Português"
+  },
+  "marketing": {
+    "nav": {
+      "features": "Funktioner",
+      "pricing": "Priser",
+      "login": "Log ind",
+      "signup": "Opret konto",
+      "label": "Hovedmenu",
+      "home": "Forside",
+      "start": "Kom i gang",
+      "cities": "Byer",
+      "about": "Om os",
+      "faq": "FAQ",
+      "guestInvoice": "Faktura uden tilmelding",
+      "createInvoice": "Opret faktura",
+      "createInvoiceShort": "Faktura",
+      "search": "Søg",
+      "app": "App",
+      "account": "Konto",
+      "accountants": "Til revisorer",
+      "partners": "Partnere",
+      "schools": "Til skoler",
+      "creators": "Til skabere",
+      "events": "Til events og fællesskaber",
+      "forPartners": "Til partnere",
+      "firstInvoice": "Første faktura",
+      "teamRoles": "Teamroller"
+    },
+    "hero": {
+      "title": "Online fakturering, der holder øje med betalingerne",
+      "subtitle": "Opret en faktura på et minut, også med stemmen. Bankbetalinger matches automatisk.",
+      "cta": "Opret en gratis konto",
+      "note": "Intet betalingskort nødvendigt. Eller spring tilmeldingen over: <write>udfyld en faktura</write> · <voice>diktér en</voice>"
+    },
+    "heroSlides": {
+      "voice": {
+        "step": "Diktér",
+        "reply": "Dit fakturaudkast er klar til gennemsyn"
+      },
+      "send": {
+        "step": "Send",
+        "sent": "Sendt med QR-betalingskode",
+        "sentLink": "Sendt med link til fakturaen"
+      },
+      "paid": {
+        "step": "Få betaling",
+        "title": "Indgående betaling",
+        "matched": "Matchet med faktura {number}"
+      }
+    },
+    "features": {
+      "title": "Alt til fakturering",
+      "isdoc": {
+        "title": "ISDOC-eksport",
+        "description": "Fakturaer i ISDOC-format, klar til din revisor og skattemyndighederne – ingen manuel indtastning."
+      },
+      "aiVoice": {
+        "title": "Faktura fra en talebesked",
+        "description": "Send en talebesked på Telegram eller WhatsApp, så laver AI et udkast, som du kan gennemse."
+      },
+      "compliance": {
+        "title": "Tjek af obligatoriske oplysninger",
+        "description": "Før du udsteder en faktura, tjekker vi, at den har alt, hvad tjekkisk eller slovakisk moms- og handelslovgivning kræver – virksomhedsnummer, momsnummer, adresser og varelinjer. Kundeoplysningerne hentes fra ARES."
+      },
+      "multilang": {
+        "title": "Tjekkisk, slovakisk og engelsk",
+        "description": "Hele appen og dine fakturaer fungerer på tre sprog fra første dag."
+      },
+      "qr": {
+        "title": "En QR-betalingskode på dine fakturaer",
+        "cz": "Hver faktura har en QR Platba-kode. Din kunde scanner den i sin bankapp og betaler.",
+        "sk": "Hver faktura har en PAY by square-kode. Din kunde scanner den i sin bankapp og betaler.",
+        "epc": "Fakturaer i euro har en EPC QR-kode til en SEPA-overførsel. Din kunde scanner den i sin bankapp og betaler.",
+        "swiss": "Hver faktura har betalingsdelen af en schweizisk QR-faktura, som din kundes bank kan læse."
+      },
+      "bankSync": {
+        "title": "Bank- og PayPal-betalinger matches automatisk",
+        "fio": "Forbind Fio, PayPal eller Stripe, eller upload et kontoudtog fra en hvilken som helst anden bank – betalte fakturaer markeres automatisk.",
+        "other": "Forbind PayPal eller Stripe, eller upload et kontoudtog fra din bank – betalte fakturaer markeres automatisk."
+      },
+      "reminders": {
+        "title": "Rykkere ved forfald",
+        "description": "Når en faktura er forfalden, får kunden en rykker med link til fakturaen og QR-betaling.",
+        "descriptionLink": "Når en faktura er forfalden, får kunden en rykker med link til fakturaen."
+      },
+      "vat": {
+        "title": "Momsangivelser fra dine fakturaer",
+        "cz": "Den tjekkiske momsangivelse, kontrolerklæring og EU-salgsliste som XML, klar til at uploade til EPO-portalen.",
+        "sk": "Den slovakiske momsangivelse, kontrolerklæring og EU-salgsliste som XML, klar til at uploade til eDane.",
+        "titlePack": "Tal til skatteangivelsen fra dine fakturaer",
+        "pack": "For hver periode ser du beløbet til hvert felt i din {form}-angivelse."
+      },
+      "expenses": {
+        "title": "Kvitteringer fra et foto",
+        "description": "Tag et billede af en kvittering eller upload en PDF, så udfylder AI leverandør, beløb, moms og forfaldsdato."
+      },
+      "recurring": {
+        "title": "Gentagne fakturaer og massefakturering",
+        "description": "Faste aftaler og husleje faktureres efter planen, som et udkast til tjek eller sendt automatisk. Fra en skabelon kan du fakturere mange kunder på én gang."
+      },
+      "templates": {
+        "title": "Skabeloner og egne variabler",
+        "description": "Gem et dokument som skabelon, redigér e-mailtekster og indsæt variabler som '{number}' eller '{due_date}'."
+      },
+      "time": {
+        "title": "Tidsregistrering",
+        "description": "Et stopur og manuelle registreringer pr. projekt. Gør ufaktureret arbejde til en faktura til projektets timepris med ét klik."
+      },
+      "taxEstimate": {
+        "title": "Hvad du beholder",
+        "description": "Hver faktura viser et omtrentligt beløb efter skat og bidrag efter tjekkiske regler for selvstændige; for året også dine næste forskud."
+      },
+      "currencies": {
+        "title": "Fakturaer i udenlandsk valuta",
+        "description": "EUR, USD og flere. ČNB-kursen for leveringsdatoen udfyldes automatisk og omregnes til CZK for momsen."
+      },
+      "clientPortal": {
+        "title": "Kundeportal",
+        "description": "Ét fast link pr. kunde: alle deres fakturaer og tilbud, hvad der mangler at blive betalt, og hvad der er forfaldent."
+      },
+      "migration": {
+        "title": "Skift fra en anden app",
+        "description": "Fra BitFaktura og Fakturoid direkte via API med de originale PDF-filer, fra iDoklad eller Excel via CSV. Du ser en forhåndsvisning, før du gemmer."
+      },
+      "api": {
+        "title": "API og webhooks",
+        "description": "Et REST API med dine egne nøgler, webhooks til Slack, Discord eller dit eget system og en kalender med forfaldsdatoer."
+      },
+      "team": {
+        "title": "Team, revisor, flere virksomheder",
+        "description": "Inviter kolleger og din revisor med deres egen rolle. Driv en enkeltmandsvirksomhed og et selskab fra én konto."
+      },
+      "auditLog": {
+        "title": "Ændringshistorik",
+        "description": "Hvem ændrede hvad og hvornår, også ændringer fra AI og via API. Et udstedt dokument kan kun rettes med en angivet begrundelse."
+      },
+      "reports": {
+        "title": "Rapporter pr. periode",
+        "description": "Omsætning, udgifter og topkunder for en måned, et kvartal eller et år sammenlignet med forrige periode."
+      },
+      "backups": {
+        "title": "Backup til dit eget lager",
+        "description": "Virksomhedens data gemmes jævnligt i Google Drive, på din server via SFTP eller via en webhook. Download det hele med ét klik."
+      }
+    },
+    "howItWorks": {
+      "title": "Sådan virker det",
+      "steps": {
+        "capture": {
+          "title": "Diktér eller skriv det",
+          "description": "En talebesked på Telegram eller WhatsApp, et foto af en kvittering eller en enkelt sætning. AI udfylder kunden fra ARES og varelinjerne.",
+          "highlight": "AI også på gratisplanen"
+        },
+        "draft": {
+          "title": "Tjek udkastet",
+          "description": "Billanta tjekker de påkrævede oplysninger, moms og nummerering. Intet udstedes, før du bekræfter det.",
+          "highlight": "Tjek af påkrævede oplysninger"
+        },
+        "issue": {
+          "title": "Udsted og send",
+          "description": "En PDF med QR-betalingskode, ISDOC og UBL til Slovakiet. Din kunde får en e-mail med link til fakturaen.",
+          "highlight": "10 dokumenter om måneden gratis"
+        },
+        "getPaid": {
+          "title": "Betalinger matches automatisk",
+          "description": "Fra Fio, PayPal, Stripe eller et uploadet kontoudtog. Hver faktura viser, hvad du beholder efter indkomstskat og bidrag.",
+          "highlight": "Du beholder: nettobeløbet"
+        }
+      }
+    },
+    "finalCta": {
+      "title": "Start med din første faktura",
+      "subtitle": "Gratis, intet betalingskort.",
+      "cta": "Opret en gratis konto"
+    },
+    "footer": {
+      "tagline": "Moderne fakturering for virksomheder og freelancere.",
+      "product": {
+        "title": "Produkt",
+        "features": "Funktioner",
+        "pricing": "Priser",
+        "faq": "FAQ",
+        "guestInvoice": "Faktura uden tilmelding",
+        "compare": "Sammenlign med andre",
+        "firstInvoice": "Din første faktura",
+        "beginners": "For begyndere",
+        "advanced": "For øvede",
+        "teamRoles": "Teamroller",
+        "developers": "For udviklere"
+      },
+      "company": {
+        "title": "Virksomhed",
+        "about": "Om os",
+        "accountants": "Til revisorer",
+        "partners": "Partnere",
+        "blog": "Blog",
+        "schools": "Til skoler",
+        "creators": "Til skabere",
+        "events": "Til events og fællesskaber",
+        "forPartners": "Til partnere",
+        "changelog": "Ændringslog",
+        "feedback": "Idéer og køreplan",
+        "community": "Discord-fællesskab",
+        "hosting": "Til hostingudbydere"
+      },
+      "legal": {
+        "title": "Juridisk",
+        "terms": "Servicevilkår",
+        "privacy": "Privatlivspolitik",
+        "cookies": "Cookiepolitik",
+        "cookieSettings": "Cookieindstillinger",
+        "dpa": "Databehandleraftale",
+        "refunds": "Refusionspolitik",
+        "contact": "Kontakt",
+        "confidential": "Fortrolig tilstand og sikkerhed"
+      },
+      "account": {
+        "title": "Konto",
+        "login": "Log ind",
+        "signup": "Opret konto",
+        "openApp": "Gå til appen"
+      },
+      "partners": {
+        "title": "Partnere",
+        "all": "Alle partnere"
+      },
+      "navLabel": "Links i sidefoden"
+    },
+    "seo": {
+      "title": "Billanta – gratis online fakturering til freelancere og små virksomheder",
+      "description": "Online fakturering til freelancere og små virksomheder. En faktura på et minut, også med stemmen. Betalte fakturaer matches automatisk, og rykkere sendes af sig selv. Start gratis."
+    },
+    "faq": {
+      "title": "Ofte stillede spørgsmål",
+      "items": {
+        "free": {
+          "q": "Hvad koster Billanta?",
+          "a": "Du kan starte gratis, uden kort, med 10 dokumenter om måneden. Betalte planer starter ved {price} om måneden ekskl. moms ved årlig betaling; se prissiden for detaljer."
+        },
+        "slovakia": {
+          "q": "Fungerer Billanta i Slovakiet?",
+          "a": "Ja. Appen findes på slovakisk, slår kunder op i det slovakiske RPO-register, sætter en PAY by square QR-kode på fakturaer, og planerne er prissat i euro. På Plus-planen udarbejder den den slovakiske momsangivelse, kontrolerklæring og EU-salgsliste til eDane. Den laver allerede UBL e-fakturafiler (Peppol BIS 3.0); afsendelse via Peppol-netværket til e-fakturakravet fra 2027 er på vej."
+        },
+        "countries": {
+          "q": "Kan jeg bruge Billanta uden for Tjekkiet og Slovakiet?",
+          "aNone": "Ikke endnu. Indtil videre kan du tilmelde dig med en virksomhed registreret i Tjekkiet eller Slovakiet. Du kan stadig fakturere kunder overalt, på deres sprog og i deres valuta.",
+          "aOpen": "Ja. Virksomheder fra {countries} kan også tilmelde sig. Fakturaerne bruger dit lands skatte-id'er, momssatser og sprog (eller engelsk), og du ser dit lands skattekalender. Gentagne fakturaer, rykkere, betalingsmatchning, kundeportalen og API'et fungerer ens overalt.",
+          "aXrechnung": "Tyske virksomheder kan downloade XRechnung-filer.",
+          "aReturns": "I {countries} ser du tallene til din angivelse.",
+          "aOnly": "ISDOC, de tjekkiske og slovakiske skatteskemaer og eksporten til Pohoda og Money S3 er kun for tjekkiske og slovakiske virksomheder."
+        },
+        "isdoc": {
+          "q": "Hvad er ISDOC, og hvorfor har jeg brug for det?",
+          "a": "ISDOC er den tjekkiske standard for elektroniske fakturaer. Regnskabsprogrammer kan importere det automatisk, så din revisor aldrig skal taste noget ind igen."
+        },
+        "ares": {
+          "q": "Hvordan virker ARES-opslaget?",
+          "a": "Indtast et virksomhedsnummer (IČO), så henter Billanta kundens navn, adresse og momsnummer direkte fra det offentlige ARES-register, så intet skal tastes igen, og der ikke sniger sig stavefejl ind."
+        },
+        "voice": {
+          "q": "Kan jeg diktere en faktura?",
+          "a": "Ja. Send en talebesked via Telegram eller WhatsApp, så laver AI et fakturaudkast ud fra den. Den bliver først endelig, når du selv har gennemset og bekræftet den."
+        },
+        "data": {
+          "q": "Hvad sker der med mine data?",
+          "a": "Hver virksomheds data er isoleret fra alle andre virksomheder i databasen. Du kan til enhver tid downloade en backup eller få den gemt automatisk på dit eget lager under indstillinger."
+        }
+      }
+    },
+    "compare": {
+      "title": "Sammenlignet med alternativerne",
+      "lead": "Mere gratis, en lavere pris og AI på alle planer.",
+      "more": "Fuld sammenligning med Fakturoid, iDoklad og andre"
+    },
+    "notFound": {
+      "title": "Denne side findes ikke",
+      "body": "Linket kan være forældet, eller adressen har en tastefejl. Prøv en af disse i stedet:"
+    },
+    "countryPicker": {
+      "label": "Dit land",
+      "hint": "Eksempler, funktioner og priser på dette websted følger det land, du fakturerer fra."
+    },
+    "countryScope": {
+      "compare": "Denne sammenligning dækker apps og priser for virksomheder i {market}.",
+      "compareLink": "Priser for {country}",
+      "templates": "Disse skabeloner følger {law} lovgivning. Fakturerer du fra {country}? Editoren indretter fakturaen efter landets regler.",
+      "templatesLink": "Opret en faktura fra {country}",
+      "only": "Denne funktion er for virksomheder i {countries}.",
+      "ubl": "Virksomheder fra andre lande eksporterer i stedet fakturaer som UBL.",
+      "qrNone": "Fakturaer fra {country} har endnu ingen QR-betalingskode. Din kunde betaler ud fra bankoplysningerne på fakturaen.",
+      "yourCountry": "Dit land: {country}."
+    }
+  },
+  "auth": {
+    "signup": {
+      "title": "Opret en konto",
+      "subtitle": "Din første faktura er få minutter væk.",
+      "companyNameLabel": "Dit navn eller virksomhedsnavn",
+      "companyNamePlaceholder": "Jens Hansen eller Acme ApS",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "dig@email.dk",
+      "passwordLabel": "Adgangskode",
+      "passwordPlaceholder": "Vælg en stærk adgangskode",
+      "tosLabel": "Jeg er mindst 18 år, handler som erhvervsdrivende og accepterer <tos>servicevilkårene</tos>, herunder ansvarsbegrænsningen, og <dpa>databehandleraftalen</dpa>.",
+      "submit": "Opret konto",
+      "emailTakenError": "Der findes allerede en konto med denne e-mail.",
+      "genericError": "Noget gik galt. Prøv igen.",
+      "rateLimitedError": "For mange forsøg. Prøv igen om lidt.",
+      "hasAccount": "Har du allerede en konto?",
+      "loginLink": "Log ind",
+      "companyNameHint": "Selvstændig? Dit eget navn er nok. Du tilføjer dit IČO og dine faktureringsoplysninger i næste trin.",
+      "aboutYouLegend": "Om dig (valgfrit)",
+      "managesClientsLabel": "Jeg fører regnskab for kunder",
+      "isTeacherLabel": "Jeg er lærer",
+      "trialNote": "{days, plural, one {# dag} other {# dage}} med {plan} gratis, intet kort. Perioden starter, når du indtaster dit virksomhedsnummer (IČO), og derefter fortsætter du på Gratis-planen."
+    },
+    "login": {
+      "title": "Log ind",
+      "subtitle": "Velkommen tilbage.",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "dig@email.dk",
+      "passwordLabel": "Adgangskode",
+      "passwordPlaceholder": "Din adgangskode",
+      "submit": "Log ind",
+      "orContinueWith": "eller fortsæt med",
+      "error": "Forkert e-mail eller adgangskode.",
+      "noAccount": "Har du ikke en konto?",
+      "signupLink": "Tilmeld dig",
+      "forgotPasswordLink": "Glemt adgangskode?",
+      "continueWith": "Fortsæt med {provider}"
+    },
+    "forgotPassword": {
+      "title": "Har du glemt din adgangskode?",
+      "subtitle": "Indtast din e-mail, så sender vi dig et link til at nulstille din adgangskode.",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "dig@email.dk",
+      "submit": "Send nulstillingslink",
+      "successMessage": "Hvis der findes en konto med denne e-mail, har vi sendt et link til at nulstille adgangskoden. Tjek din indbakke (og spammappen).",
+      "backToLogin": "Tilbage til login"
+    },
+    "resetPassword": {
+      "title": "Nulstil din adgangskode",
+      "subtitle": "Vælg en ny adgangskode til din konto.",
+      "passwordLabel": "Ny adgangskode",
+      "passwordPlaceholder": "Vælg en stærk adgangskode",
+      "confirmPasswordLabel": "Bekræft ny adgangskode",
+      "confirmPasswordPlaceholder": "Skriv den igen",
+      "submit": "Nulstil adgangskode",
+      "mismatchError": "Adgangskoderne er ikke ens.",
+      "invalidInputError": "Adgangskoden skal være på mindst 8 tegn.",
+      "invalidTokenError": "Dette nulstillingslink er ugyldigt eller udløbet.",
+      "genericError": "Noget gik galt. Prøv igen.",
+      "successMessage": "Din adgangskode er nulstillet. Du kan nu logge ind med din nye adgangskode.",
+      "goToLogin": "Gå til login",
+      "requestNewLink": "Anmod om et nyt nulstillingslink",
+      "rateLimitedError": "For mange forsøg. Prøv igen om lidt."
+    },
+    "twoFactor": {
+      "title": "Totrinsbekræftelse",
+      "subtitle": "Du logger ind som {email}. Indtast den sekscifrede kode fra din godkendelsesapp.",
+      "codeLabel": "Bekræftelseskode",
+      "recoveryHint": "Har du ikke telefonen ved hånden? Indtast en af dine gendannelseskoder.",
+      "submit": "Bekræft",
+      "cancel": "Annuller og log ud",
+      "errors": {
+        "invalid_code": "Koden passer ikke. Tjek uret på din telefon, og prøv igen.",
+        "rate_limited": "For mange forsøg. Prøv igen om nogle minutter.",
+        "not_signed_in": "Dit login er udløbet. Log ind igen."
+      }
+    },
+    "passwordStrength": {
+      "label": "Adgangskodens styrke: {level}",
+      "tooWeak": "for svag",
+      "weak": "svag",
+      "fair": "rimelig",
+      "good": "god",
+      "strong": "stærk"
+    }
+  },
+  "common": {
+    "comingSoonBody": "Denne sektion er under opbygning.",
+    "logOut": "Log ud",
+    "accountMenu": "Kontomenu",
+    "moreInfo": "Mere info",
+    "userMenu": {
+      "profile": "Min profil",
+      "company": "Virksomhedsoplysninger",
+      "team": "Team",
+      "exports": "Eksport til revisor",
+      "billing": "Abonnement",
+      "settings": "Indstillinger",
+      "companies": "Virksomheder",
+      "addCompany": "Tilføj en virksomhed",
+      "manageCompanies": "Administrer virksomheder",
+      "activity": "Aktivitetslog",
+      "referrals": "Inviter og optjen kreditter",
+      "website": "Billantas hjemmeside",
+      "classroom": "Klasselokale",
+      "admin": "Billanta-administration"
+    },
+    "installApp": {
+      "label": "Installer app",
+      "iosTitle": "Føj til hjemmeskærm (iPhone/iPad)",
+      "iosBody": "Tryk på Del-ikonet i Safari (firkanten med en pil), og vælg “Føj til hjemmeskærm”. Appen åbner derefter i fuld skærm som enhver anden app.",
+      "manualTitle": "Installer appen",
+      "manualBody": "Åbn browsermenuen (⋮ eller ⋯), og vælg “Installer app” eller “Føj til hjemmeskærm”. I Chrome og Edge på computeren er der også et installationsikon til højre i adresselinjen.",
+      "ok": "Forstået"
+    },
+    "close": "Luk",
+    "showPassword": "Vis adgangskode",
+    "hidePassword": "Skjul adgangskode",
+    "moreActions": "Flere handlinger",
+    "actionErrors": {
+      "forbidden": "Din rolle i denne virksomhed giver ikke lov til dette.",
+      "not_found": "Denne post findes ikke længere. Genindlæs siden.",
+      "server_error": "Noget gik galt på serveren. Prøv igen.",
+      "transaction_not_unmatched": "Denne betaling er allerede afstemt eller løst.",
+      "transaction_not_incoming": "Det virker kun for indgående betalinger.",
+      "transaction_not_outgoing": "Det virker kun for udgående betalinger.",
+      "invoice_already_linked": "Fakturaen er allerede afstemt med en anden betaling.",
+      "contact_not_found": "Denne kontakt findes ikke længere.",
+      "contact_in_use": "Kontakten bruges på dokumenter og kan ikke slettes."
+    }
+  },
+  "mobile": {
+    "more": "Mere",
+    "explore": "Udforsk",
+    "language": "Sprog",
+    "appearance": "Udseende",
+    "create": "Opret",
+    "groupWork": "Arbejde",
+    "groupAccount": "Konto",
+    "groupProduct": "Produkt",
+    "groupResources": "Ressourcer",
+    "groupPartners": "Revisorer og partnere",
+    "groupHelp": "Hjælp"
+  },
+  "pricing": {
+    "title": "Priser",
+    "lead": "Start gratis, intet kort nødvendigt. Skift til en større plan, når du har brug for det.",
+    "seoTitle": "Priser på fakturering – start gratis",
+    "metaDescription": "Billantas priser: Gratis med 10 dokumenter om måneden, Start fra {start}, Plus med AI fra {plus} og Business til teams. Intet kort nødvendigt, priser ekskl. moms.",
+    "yearly": "Årligt",
+    "monthly": "Månedligt",
+    "yearlySave": "2 måneder gratis",
+    "currency": "Valuta",
+    "period": "Betaling",
+    "perMonth": "/ måned",
+    "billedYearly": "betales årligt, {total}",
+    "billedMonthly": "betales månedligt",
+    "forever": "for altid",
+    "popular": "Mest populær",
+    "vatNote": "Priserne er ekskl. moms. Skift eller opsig din plan når som helst.",
+    "aiKeyNote": "Har du din egen AI-nøgle? Forbind den under indstillinger, og betal din udbyder direkte for AI-funktioner uden planens grænser.",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "tagline": "Til at prøve det af og til en enkelt faktura",
+        "cta": "Start gratis",
+        "features": {
+          "docs": "10 dokumenter om måneden inkluderet",
+          "users": "1 bruger + revisor",
+          "isdoc": "ISDOC, QR-betaling, registeropslag og VIES",
+          "ai": "5 AI-kreditter om måneden",
+          "czTax": "Overvågning af momsgrænsen og skattekalender",
+          "timeBackups": "Tidsregistrering og backup af data",
+          "csv": "CSV-eksport af fakturaer og udgifter"
+        }
+      },
+      "start": {
+        "name": "Start",
+        "tagline": "Til freelancere, der fakturerer jævnligt",
+        "cta": "Vælg Start",
+        "features": {
+          "unlimited": "Ubegrænset antal dokumenter",
+          "bankPaypal": "Matchning af bank- og PayPal-betalinger",
+          "reminders": "Automatiske rykkere",
+          "recurringPortal": "Gentagne fakturaer og kundeportal",
+          "incomeTax": "Tal til indkomstskatten",
+          "pohoda": "Eksport til Pohoda og Money S3",
+          "api1k": "API og webhooks (1.000 kald)",
+          "ai30": "30 AI-kreditter om måneden",
+          "accountantFree": "Gratis adgang for revisor",
+          "noFooter": "Fakturaer uden Billanta-sidefod"
+        }
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "AI klarer det meste af arbejdet",
+        "cta": "Vælg Plus",
+        "features": {
+          "allStart": "Alt i Start",
+          "ai150": "150 AI-kreditter om måneden",
+          "vatFilings": "Momsangivelse, kontrolerklæring og EU-salgsliste for CZ og SK",
+          "cards": "Kortbetaling på fakturaer",
+          "users3": "3 brugere + revisor",
+          "api10k": "API og webhooks (10.000 kald)",
+          "priority": "Prioriteret support"
+        }
+      },
+      "business": {
+        "name": "Business",
+        "tagline": "Til teams og flere virksomheder",
+        "cta": "Vælg Business",
+        "features": {
+          "allPlus": "Alt i Plus",
+          "netIncome": "Nettoindkomst fordelt mellem op til 10 partnere",
+          "users10": "10 brugere med roller",
+          "ai500": "500 AI-kreditter om måneden",
+          "api50k": "API og webhooks (50.000 kald)",
+          "priority": "Prioriteret support"
+        }
+      }
+    },
+    "limitsNote": "Gratis dækker 10 dokumenter om måneden; kreditnotaer tæller ikke med. Du kan prøve eksporten til Pohoda eller Money S3 én gang om måneden og momsfilerne én gang.",
+    "aiCreditNote": "Én AI-kredit = én faktura fra en tale- eller tekstbesked, eller én kvittering aflæst fra et foto.",
+    "compare": {
+      "title": "Sammenlign planer",
+      "feature": "Funktion",
+      "yes": "Ja",
+      "no": "Nej",
+      "groups": {
+        "invoicing": "Fakturering",
+        "payments": "Betalinger og bank",
+        "ai": "AI",
+        "tax": "Skat og revisor",
+        "team": "Team og data"
+      },
+      "rows": {
+        "docs": "Dokumenter pr. måned",
+        "types": "Fakturaer, proformafakturaer, kreditnotaer og tilbud",
+        "isdoc": "ISDOC, QR-betaling, registeropslag og VIES",
+        "currencies": "Udenlandske valutaer med nationalbankkurser",
+        "languages": "Dokumenter på {count} sprog",
+        "recurring": "Gentagne fakturaer",
+        "reminders": "Rykkere ved forfald",
+        "bank": "Matchning af bankbetalinger",
+        "paypal": "PayPal-synkronisering",
+        "portal": "Kundeportal",
+        "cards": "Kortbetaling på fakturaer",
+        "aiCredits": "AI-kreditter pr. måned",
+        "voice": "Fakturaer fra tale- og tekstbeskeder",
+        "receipts": "Kvitteringer fra et foto",
+        "ownKey": "Din egen AI-nøgle, ingen grænse",
+        "vatLimit": "Overvågning af momsgrænsen og skattekalender",
+        "annual": "Tal til indkomstskatten",
+        "vatFilings": "Momsangivelse, kontrolerklæring og EU-salgsliste (CZ)",
+        "accountantExport": "Eksport til din revisor",
+        "users": "Brugere",
+        "companies": "Virksomheder under én konto",
+        "api": "API (kald pr. måned)",
+        "time": "Tidsregistrering",
+        "backups": "Backup af data (Google Drive, SFTP, krypteret, download)",
+        "support": "Support",
+        "invoiceLock": "Fakturaer låst med adgangskode",
+        "brandFooter": "Ingen “Lavet med Billanta”-sidefod",
+        "stripe": "Stripe-synkronisering af betalinger",
+        "vatFilingsSk": "Momsangivelse, kontrolerklæring og EU-salgsliste (SK)",
+        "netIncome": "Nettoindkomst: partnere i fordelingen",
+        "webhooks": "Webhooks",
+        "packCalendar": "Skattekalender – {country}",
+        "returnSummary": "Oversigt over {form}-angivelsen",
+        "csvExport": "CSV-eksport af fakturaer og udgifter"
+      },
+      "cell": {
+        "docsFree": "10",
+        "unlimited": "Ubegrænset",
+        "twoTemplates": "2 aktive planer",
+        "manual": "Manuel",
+        "automatic": "Automatisk",
+        "csvPlus": "CSV, Pohoda, Money S3",
+        "threeAccountant": "3 + revisor",
+        "email": "E-mail",
+        "priority": "Prioriteret",
+        "onScreen": "På skærmen",
+        "oneDownload": "1 prøvedownload",
+        "csvTaste": "CSV, Pohoda og Money S3 én gang om måneden",
+        "oneAccountant": "1 + revisor",
+        "tenAccountant": "10 + revisor",
+        "ownPlan": "Op til 10, hver på sin egen plan"
+      },
+      "swipe": "Stryg tabellen til siden for at se alle planer.",
+      "addonHint": "Mere med et tilkøb"
+    },
+    "compareCompetitors": "Sådan klarer Billanta sig i forhold til Fakturoid, iDoklad og andre",
+    "trialNote": "{days, plural, one {# dag} other {# dage}} med {plan} gratis, én gang pr. virksomhedsnummer (IČO). Derefter skifter virksomheden selv til Gratis, og dataene bliver.",
+    "trialCard": "De første {days, plural, one {# dag} other {# dage}} gratis, intet kort",
+    "methods": {
+      "title": "Sådan betaler du",
+      "card": {
+        "title": "Med kort",
+        "body": "Priserne ovenfor gælder et abonnement med kort, Apple Pay eller Google Pay. Det fornyes af sig selv, og du kan opsige det når som helst."
+      },
+      "transfer": {
+        "title": "Med bankoverførsel",
+        "body": "For en måned eller et år mod en proformafaktura med QR-kode, {percent} % dyrere, fordi vi matcher betalingerne manuelt. Intet fornyes automatisk."
+      }
+    },
+    "transferPrice": "med overførsel {price} / måned",
+    "transferCzkOnly": "Bankoverførsel er kun i tjekkiske kroner.",
+    "faq": {
+      "title": "Spørgsmål om priser",
+      "items": [
+        {
+          "q": "Er Billanta gratis?",
+          "a": "Ja. Gratis-planen har ingen tidsgrænse og kræver intet kort. Den indeholder 10 dokumenter om måneden. Har du brug for flere, har Start ingen dokumentgrænse. ISDOC, QR-betalinger og virksomhedsopslag i ARES-registret er med i alle planer.",
+          "aOther": "Ja. Gratis-planen har ingen tidsgrænse og kræver intet kort. Den indeholder 10 dokumenter om måneden. Har du brug for flere, har Start ingen dokumentgrænse."
+        },
+        {
+          "q": "Er priserne inklusive moms?",
+          "a": "Nej, alle priser vises ekskl. moms."
+        },
+        {
+          "q": "Kan jeg skifte eller opsige min plan når som helst?",
+          "a": "Ja. Et kortabonnement kan opsiges når som helst, og planen løber til slutningen af den betalte periode. Du kan downloade en backup af dine data på alle planer."
+        },
+        {
+          "q": "Kan jeg betale med bankoverførsel?",
+          "a": "Ja, en måned eller et år forud mod en proformafaktura, {percent} % dyrere end med kort, fordi vi matcher de betalinger manuelt. Bankoverførsel er kun i tjekkiske kroner."
+        },
+        {
+          "q": "Hvad er en AI-kredit?",
+          "a": "Én faktura lavet ud fra en tale- eller tekstbesked, eller én aflæst kvittering. Med din egen AI-nøgle betaler du din AI-udbyder direkte, uden planens grænser."
+        },
+        {
+          "q": "Skal min revisor have sin egen plan?",
+          "a": "Nej. På alle planer, også Gratis, kan op til 2 revisorer få gratis adgang til din virksomhed."
+        },
+        {
+          "q": "Hvorfor står der “Lavet med Billanta” på fakturaerne?",
+          "a": "På gratisplanen har hvert dokument et lille link til Billanta i sidefoden på PDF'en, e-mailen og onlinefakturaen. Sådan betaler Gratis-planen sig selv. På en betalt plan og i prøveperioden kan du slå det fra under Indstillinger for fakturaer."
+        },
+        {
+          "q": "Hvad hvis jeg løber tør for dokumenter eller AI-kreditter?",
+          "a": "Køb en engangspakke: 10 dokumenter for {documentsPack} på Gratis-planen eller 50 AI-kreditter for {aiCreditsPack} på alle planer. En pakke udløber ikke og bruges først, når planens månedlige grænse er nået."
+        },
+        {
+          "q": "Kan jeg tilføje brugere eller virksomheder uden en større plan?",
+          "a": "Ja. På Plus og Business kan du tilføje en bruger for {extraUser} om måneden, på betalte planer en partner i fordelingen af nettoindkomst for {extraPartner}, og på alle planer 10 virksomheder mere for {companySlots} om måneden. Opsig et tilkøb når som helst.",
+          "aOther": "Ja. På Plus og Business kan du tilføje en bruger for {extraUser} om måneden, og på alle planer 10 virksomheder mere for {companySlots} om måneden. Opsig et tilkøb når som helst."
+        }
+      ]
+    },
+    "addons": {
+      "title": "Pakker og tilkøb",
+      "lead": "Mangler du bare lidt? Du behøver ikke skifte plan. Køb en engangspakke eller et månedligt tilkøb i appen under Plan og betaling.",
+      "packsTitle": "Engangspakker",
+      "recurringTitle": "Månedlige tilkøb",
+      "transferPrice": "med overførsel {price}",
+      "allPlans": "På alle planer",
+      "forPlans": "På {plans}",
+      "notes": {
+        "packs": "Pakker udløber ikke og bruges først, når planens månedlige grænse er nået.",
+        "recurring": "Månedlige tilkøb betales, mens du bruger dem, og du kan opsige dem når som helst.",
+        "payment": "Med kort betaler du én gang eller sammen med dit abonnement. Med bankoverførsel mod en proformafaktura i tjekkiske kroner, {percent} % dyrere.",
+        "business": "Betalte planer og tilkøb sælges til virksomheder med et IČO eller et EU-momsnummer. Priserne er ekskl. moms."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 dokumenter",
+          "body": "Ti ekstra dokumenter, når den månedlige grænse er brugt."
+        },
+        "ai_credits": {
+          "name": "50 AI-kreditter",
+          "body": "Til AI-funktioner, når de månedlige kreditter er brugt."
+        },
+        "api_requests": {
+          "name": "10.000 API-kald",
+          "body": "Til API-integrationer, når den månedlige grænse er brugt."
+        },
+        "vat_filings": {
+          "name": "Én download af momsangivelse",
+          "body": "Momsangivelsen, kontrolerklæringen og EU-salgslisten for én periode uden at skifte plan."
+        },
+        "accounting_export": {
+          "name": "Én eksport til revisor",
+          "body": "Én eksport til din revisor ud over den månedlige."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Ekstra bruger",
+          "body": "Ét teammedlem mere ud over de pladser, din plan indeholder."
+        },
+        "extra_partner": {
+          "name": "Ekstra partner",
+          "body": "Én partner mere i fordelingen af nettoindkomst."
+        },
+        "company_slots": {
+          "name": "10 virksomhedspladser",
+          "body": "Opret 10 virksomheder mere som ejer."
+        }
+      },
+      "currencyNote": "Pakker og tilkøb er kun prissat i euro og tjekkiske kroner, så de kan endnu ikke føjes til en plan, der betales i {currency}."
+    },
+    "standards": {
+      "ubl": "UBL e-faktura",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF-fil",
+      "epcQr": "EPC-betalings-QR-kode",
+      "vies": "VIES-tjek af momsnummer"
+    },
+    "packTax": {
+      "calendar": "Skattekalender – {country}",
+      "calendarReturn": "Skattekalender og oversigt over {form}-angivelsen – {country}",
+      "return": "Oversigt over {form}-angivelsen"
+    },
+    "limitsNotePack": "Gratis dækker 10 dokumenter om måneden; kreditnotaer tæller ikke med.",
+    "notOnSale": "Vi sælger endnu ikke betalte planer til virksomheder i dette land. Gratis virker overalt, uden tidsgrænse.",
+    "countryLabel": "Din virksomheds land"
+  },
+  "toasts": {
+    "invoiceCreated": "Fakturakladde gemt",
+    "saved": "Gemt",
+    "emailChanged": "Din e-mail er ændret. Log ind med den nye adresse næste gang.",
+    "emailChangeTaken": "Adressen er i mellemtiden blevet taget af en anden konto.",
+    "emailChangeInvalid": "Linket er ugyldigt eller udløbet. Anmod om ændringen igen.",
+    "emailVerified": "E-mail bekræftet. Tak!",
+    "emailVerifyInvalid": "Linket er ugyldigt eller udløbet. Send et nyt fra overblikket."
+  },
+  "notifications": {
+    "bell": "Notifikationer",
+    "bellUnread": "Notifikationer – {count} ulæste",
+    "title": "Notifikationer",
+    "readAll": "Marker alle som læst",
+    "settings": "Indstillinger for notifikationer",
+    "empty": "Intet nyt endnu. Vi giver besked, når der sker noget."
+  },
+  "qrScan": {
+    "title": "Scan fakturaens QR-kode",
+    "hint": "Ret kameraet mod QR-betalingskoden eller QR-fakturakoden på dokumentet. Billedet behandles kun på din enhed.",
+    "denied": "Ingen adgang til kameraet. Tillad det i din browser, eller upload et foto af dokumentet.",
+    "unsupported": "Denne browser understøtter ikke kameraet. Upload et foto eller en PDF i stedet.",
+    "close": "Luk"
+  },
+  "dictation": {
+    "start": "Diktér",
+    "stop": "Stop diktering",
+    "listening": "Lytter… (tryk for at stoppe)",
+    "denied": "Mikrofonen er ikke tilladt. Tillad den i din browser, eller skriv teksten.",
+    "failed": "Diktering kunne ikke startes."
+  },
+  "netEstimate": {
+    "label": "Du beholder",
+    "flatRate": "Faste udgiftsprocenter",
+    "rate": "fast {rate} %",
+    "noFlat": "ingen fast sats",
+    "lines": {
+      "withoutVat": "Uden moms",
+      "fee": "Betalingsgebyr",
+      "fxLoss": "Valutatab",
+      "fxGain": "Valutagevinst",
+      "tax": "Indkomstskat 15 %",
+      "insurance": "Social- og sygesikring",
+      "caveat": "Nedre grænse: indtil dit år har brugt skattefradraget og minimumsforskuddene, beholder du op til {full}."
+    }
+  },
+  "twoFactor": {
+    "notice": {
+      "title": "Totrinsbekræftelse er påkrævet",
+      "body": "Da dette giver adgang til penge og data, kan nye forbindelser kun tilføjes med totrinsbekræftelse. Eksisterende forbindelser fortsætter med at virke.",
+      "cta": "Slå 2FA til"
+    }
+  },
+  "og": {
+    "sections": {
+      "compare": "Sammenligning",
+      "forAccountants": "Til revisorer",
+      "partners": "Partnere",
+      "directory": "Revisorkatalog",
+      "profile": "Virksomhedsprofil"
+    },
+    "services": "{n, plural, one {# ydelse} other {# ydelser}}",
+    "privateTitle": "Delt dokument",
+    "privateSubtitle": "Åbn linket for at se dokumentet.",
+    "privateSection": "Privat link"
+  },
+  "switchBanner": {
+    "title": "Skifter du fra en anden app? Importér dine data på få minutter",
+    "text": "Tag kontakter, udstedte fakturaer og din nummerserie med fra en eksport fra Fakturoid, iDoklad, SuperFaktura eller en anden app.",
+    "cta": "Importér data",
+    "dismiss": "Skjul"
+  },
+  "amounts": {
+    "hide": "Skjul beløb",
+    "show": "Vis beløb"
+  },
+  "updateNotice": {
+    "text": "Der er en ny version af Billanta. Genindlæs siden, så alt virker.",
+    "reload": "Genindlæs"
+  },
+  "planLimits": {
+    "from": "Fra {plan}-planen",
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "documents": "{used} af {limit} dokumenter denne måned",
+    "aiCredits": "{remaining} af {limit} AI-kreditter tilbage denne måned",
+    "apiRequests": "{used} af {limit} API-kald denne måned",
+    "tasteLeft": "Gratis at prøve: {left}×",
+    "planRequired": "Dette følger med {plan}-planen.",
+    "documentsOut": "Du har udstedt alle {limit} dokumenter, som din plan indeholder denne måned. Udsted flere fra {plan}-planen, eller fra den 1. i næste måned.",
+    "buyPack": "Køb en pakke",
+    "packLeft": "{left} tilbage i pakker",
+    "documentsOutPack": "Eller køb en pakke med 10 dokumenter, som gælder, indtil du har brugt dem."
+  },
+  "stepUp": {
+    "title": "Bekræft, at det er dig",
+    "loading": "Indlæser…",
+    "intro": {
+      "totp": "Vi spørger igen før sikkerhedsændringer. Indtast koden fra din godkendelsesapp eller en gendannelseskode.",
+      "password": "Vi spørger igen før sikkerhedsændringer. Indtast adgangskoden til din konto.",
+      "sign_in": "Vi spørger igen før sikkerhedsændringer. Din konto har ingen adgangskode, så et nyligt login er nok. Er dit ældre, så log ind igen."
+    },
+    "code": "Kode fra appen eller gendannelseskode",
+    "password": "Adgangskode",
+    "twoFactorHint": "Med totrinsbekræftelse ville dette kræve en kode fra din telefon, og adgangskoden alene ville ikke være nok.",
+    "twoFactorLink": "Slå totrinsbekræftelse til",
+    "note": "Bekræftelsen gælder i 5 minutter i denne browser.",
+    "cancel": "Annuller",
+    "confirm": "Bekræft",
+    "errors": {
+      "invalid_code": "Koden passer ikke. Prøv igen.",
+      "wrong_current": "Adgangskoden passer ikke.",
+      "reauth_required": "Log ind igen, og gentag ændringen.",
+      "too_many_attempts": "For mange forsøg. Prøv igen om nogle minutter.",
+      "generic": "Bekræftelsen mislykkedes.",
+      "passkey_failed": "Adgangsnøglen kunne ikke bekræftes. Prøv igen, eller indtast din kode eller adgangskode."
+    },
+    "usePasskey": "Bekræft med en adgangsnøgle"
+  },
+  "whatsNew": {
+    "button": "Nyheder",
+    "buttonUnseen": "Nyheder – {count, plural, one {# ny opdatering} other {# nye opdateringer}}",
+    "title": "Nyheder",
+    "empty": "Ingen opdateringer endnu.",
+    "all": "Alle opdateringer",
+    "kind": {
+      "new": "Nyt",
+      "improved": "Forbedret",
+      "fixed": "Rettet"
+    }
+  },
+  "siteBanner": {
+    "maintenance": "Planlagt vedligeholdelse {time}. Billanta kan være utilgængelig i kort tid.",
+    "maintenanceNoTime": "Planlagt vedligeholdelse er i gang. Billanta kan være utilgængelig i kort tid.",
+    "incident": "Vi har tekniske problemer og arbejder på en løsning.",
+    "newFeature": "Der er noget nyt i Billanta. <link>Se, hvad der er ændret.</link>",
+    "dismiss": "Luk meddelelse"
+  },
+  "turnstile": {
+    "loadFailed": "Bot-tjekket kunne ikke indlæses. Slå indholdsblokering fra for denne side, eller prøv et andet netværk.",
+    "missing": "Tjekket af, at du ikke er en bot, blev ikke kørt. En browserudvidelse blokerer det måske – slå den fra for denne side, og prøv igen.",
+    "expired": "Tjekket er udløbet. Send formularen igen.",
+    "failed": "Tjekket af, at du ikke er en bot, blev ikke bestået. Prøv igen.",
+    "pending": "Tjekker stadig, at du ikke er en bot. Vent et øjeblik, og send igen.",
+    "required": "Efter flere mislykkede forsøg skal du bekræfte, at du ikke er en bot, og logge ind igen."
+  },
+  "emailVerify": {
+    "title": "Bekræft din e-mail",
+    "body": "Vi har sendt et link til {email}. Klik på det for at bekræfte, at adressen er din. Din konto fungerer normalt i mellemtiden.",
+    "resend": "Send linket igen",
+    "sending": "Sender…",
+    "resent": "Link sendt",
+    "sent": "Vi har sendt et nyt link til {email}.",
+    "alreadyVerified": "Din e-mail er allerede bekræftet.",
+    "rateLimited": "For mange links sendt. Prøv igen om en time.",
+    "failed": "Linket kunne ikke sendes. Prøv igen senere.",
+    "dismiss": "Luk"
+  }
+}
