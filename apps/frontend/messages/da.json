@@ -426,6 +426,17 @@
       "strong": "stærk"
     }
   },
+  "about": {
+    "title": "Om Billanta",
+    "lead": "Billanta er et onlineværktøj til fakturering for freelancere og små virksomheder. Det startede i Tjekkiet og Slovakiet, bygget på de åbne standarder, som lokal fakturering allerede kører på, og er nu åbent for virksomheder fra 20 andre lande.",
+    "whatTitle": "Hvad Billanta gør",
+    "whatBody": "Billanta udsteder fakturaer med dit lands momssatser og skattenumre, holder din nummerering konsekvent, matcher bankbetalinger og minder kunder, der ikke har betalt. Du kan også diktere en faktura via Telegram eller WhatsApp: talebeskeden bliver til et udkast, og den udstedes først, når du bekræfter den. Tjekkiske og slovakiske virksomheder får desuden ISDOC-eksport og firmaoplysninger fra registrene ARES og RPO.",
+    "whoTitle": "Hvem det er til",
+    "whoBody": "Vi bygger det til freelancere og små virksomheder, der selv står for faktureringen mellem kundemøderne, ikke til en økonomiafdeling med egen IT.",
+    "whyTitle": "Hvorfor vi byggede det",
+    "whyBody": "Fakturering tog altid længere tid, end den burde: at slå virksomhedsnumre op i ARES, holde styr på fakturanumre i hånden, åbne en bærbar for én varelinje. Vi ville have et værktøj, der gør det for os og kun overlader os én opgave: at tjekke, at fakturaen er rigtig.",
+    "seoTitle": "Om Billanta – fakturering på ISDOC, ARES og QR"
+  },
   "common": {
     "comingSoonBody": "Denne sektion er under opbygning.",
     "logOut": "Log ud",
@@ -757,6 +768,119 @@
     "limitsNotePack": "Gratis dækker 10 dokumenter om måneden; kreditnotaer tæller ikke med.",
     "notOnSale": "Vi sælger endnu ikke betalte planer til virksomheder i dette land. Gratis virker overalt, uden tidsgrænse.",
     "countryLabel": "Din virksomheds land"
+  },
+  "cookies": {
+    "banner": {
+      "title": "Cookies",
+      "body": "Vi har brug for nødvendige cookies, for at siden virker. Analyse (Microsoft Clarity, Google Analytics og en note om, hvor du kom fra) hjælper os med at forbedre den – vi slår dem kun til med dit samtykke.",
+      "more": "Sådan bruger vi cookies",
+      "accept": "Acceptér alle",
+      "reject": "Kun nødvendige",
+      "settings": "Indstillinger",
+      "save": "Gem valg",
+      "necessary": "Nødvendige",
+      "necessaryHint": "Login, sprog, dit cookievalg, koden fra et link, du har fulgt. Altid slået til.",
+      "analytics": "Analyse",
+      "analyticsHint": "Microsoft Clarity: anonyme heatmaps og sessionsoptagelser af de offentlige sider. Google Analytics: besøgsstatistik for de offentlige sider (hvilke sider der læses, og hvor besøgende kommer fra) uden annoncefunktioner. Plus hvor du først kom fra (kampagnekilde eller henvisende side), gemt med din konto, hvis du tilmelder dig.",
+      "saved": "Cookieindstillinger gemt",
+      "bodyDefault": "Vi har brug for nødvendige cookies, for at siden virker. Analyse (Microsoft Clarity, Google Analytics og en note om, hvor du kom fra) hjælper os med at forbedre den og er slået til som standard i din region – du kan slå dem fra her."
+    },
+    "page": {
+      "title": "Cookiepolitik",
+      "intro": "De cookies og lignende lagring, Billanta bruger, hvad hver enkelt bruges til, og hvor længe den varer.",
+      "columns": {
+        "name": "Navn",
+        "purpose": "Formål",
+        "category": "Kategori",
+        "duration": "Varighed"
+      },
+      "categories": {
+        "necessary": "Nødvendige",
+        "functional": "Funktionelle",
+        "analytics": "Analyse"
+      },
+      "rows": {
+        "session": {
+          "purpose": "Holder dig logget ind. Demoen og elever, der tilmelder sig en klasse, bruger den samme cookie.",
+          "duration": "30 dage; for en demo eller klasse, indtil den slutter"
+        },
+        "csrf": {
+          "purpose": "Beskytter loginformularen mod forfalskning og sender dig tilbage til den side, du kom fra.",
+          "duration": "Indtil browseren lukkes"
+        },
+        "oauth": {
+          "purpose": "Sikrer login med Google eller en anden udbyder. Kun mens du logger ind.",
+          "duration": "15 minutter"
+        },
+        "tenant": {
+          "purpose": "Husker, hvilken virksomhed du arbejder i inde i appen.",
+          "duration": "1 år; for en demo eller klasse, indtil den slutter"
+        },
+        "demoTransfer": {
+          "purpose": "Lader dig tage demodataene med over i en nyoprettet konto.",
+          "duration": "Indtil demoen slutter"
+        },
+        "locale": {
+          "purpose": "Husker dit sprog.",
+          "duration": "Indtil browseren lukkes"
+        },
+        "consent": {
+          "purpose": "Gemmer dit valg i denne cookiedialog.",
+          "duration": "6 måneder"
+        },
+        "region": {
+          "purpose": "Husker, om analyse kræver samtykke i din region, så det ikke skal slås op ved hvert besøg (i browseren, sendes aldrig til serveren).",
+          "duration": "7 dage"
+        },
+        "theme": {
+          "purpose": "Husker lyst eller mørkt tema (i browseren, sendes aldrig til serveren).",
+          "duration": "Indtil den slettes"
+        },
+        "referral": {
+          "purpose": "Henvisningskoden fra et link, en anden bruger har inviteret dig med, så vedkommendes belønning krediteres, når du tilmelder dig. Kun når du kommer via sådan et link.",
+          "duration": "30 dage eller indtil brug"
+        },
+        "promo": {
+          "purpose": "En kampagne- eller eventkode fra et link (?promo= eller /join/CODE), så den gælder for din nye virksomhed. Kun når du kommer via sådan et link.",
+          "duration": "30 dage eller indtil brug"
+        },
+        "switch": {
+          "purpose": "Den app, du skifter fra (et „Skift fra…“-link til tilmelding), så velkomstskærmen tilbyder import derfra. Kun når du tilmelder dig via sådan et link.",
+          "duration": "30 dage"
+        },
+        "invoiceFilters": {
+          "purpose": "Hurtigfiltre for fakturalisten i appen.",
+          "duration": "1 år"
+        },
+        "preferences": {
+          "purpose": "Små valg og ufærdige indtastninger i appen og værktøjerne: sammenklappede sektioner, diagramtype, afviste tips, leverandøroplysninger i fakturaformularen uden tilmelding. De bliver i browseren og sendes aldrig til serveren.",
+          "duration": "Indtil de slettes, eller fanen lukkes"
+        },
+        "attribution": {
+          "purpose": "Hvor du først kom fra: kampagnetags (utm_*), siden, der linkede hertil (kun domænet), og den første side. Gemmes med din konto, når du tilmelder dig, så vi ved, hvilke kanaler der virker. Kun med samtykke til analyse.",
+          "duration": "90 dage"
+        },
+        "clarity": {
+          "purpose": "Microsoft Clarity: trafikmåling, heatmaps og sessionsoptagelser. Kun med samtykke.",
+          "duration": "1 dag til 1 år"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: besøgsstatistik (skelner tilbagevendende besøgende og holder sessionen). Ingen annoncefunktioner, intet bruger-id. Kun med samtykke.",
+          "duration": "13 måneder"
+        },
+        "country": {
+          "purpose": "Det land, du valgte i sidehovedet, så eksempler, funktioner og priser passer til det. Kun når du vælger et.",
+          "duration": "1 år"
+        }
+      },
+      "functionalNote": "Funktionelle cookies oprettes kun, når du bruger et link, der kræver dem (en invitation, en kampagnekode, skift fra en anden app), eller et valg i appen, og tjener kun det, du mente med linket eller valget. Derfor beder vi ikke om samtykke til dem. Vi deler dem ikke med nogen.",
+      "analyticsNote": "Analysecookies bruges kun på de offentlige sider (forside, priser, informationssider). Der kører aldrig analyse inde i appen, hvor du arbejder med fakturaer og kundedata. I EU/EØS, Storbritannien, Schweiz, Brasilien, Canada og de amerikanske stater, hvor optagelse af et besøg kræver alle parters samtykke (f.eks. Californien, Pennsylvania, Florida, Washington), slår vi dem kun til med dit samtykke; hvis vi ikke kan afgøre, hvor du er, spørger vi også. Andre steder kører de som standard, og du kan altid slå dem fra. Din placering anslås kun ud fra det land og den stat, som netværket, der leverer siden, oplyser, og gemmes ikke. Clarity drives af Microsoft; data kan behandles uden for EU under EU-US Data Privacy Framework. Google Analytics leveres af Google Ireland Ltd. sammen med Google LLC; data kan også behandles i USA under EU-US Data Privacy Framework. Vi bruger det uden annoncefunktioner eller Google-signaler, og vi sender intet bruger-id, ingen e-mailadresse og ingen fakturadata. Hvis din browser sender et Global Privacy Control-signal (GPC), behandler vi det overalt som „Kun nødvendige“ og viser slet ikke cookiebanneret.",
+      "attributionNote": "Hvor du kom fra (billanta_src), gemmes ingen steder, før du giver samtykke: det holdes kun i den åbne sides hukommelse, og cookien skrives først, når du tillader analyse. Hvis du afviser eller trækker samtykket tilbage, sletter vi den.",
+      "schoolsNote": "På siderne for skoler (/for-schools), til at deltage i en klasse (/join) og i en elevs klasseadgang kører vi ingen analyse overhovedet, heller ikke med samtykke: børn bruger dem og kan ikke selv give gyldigt samtykke. Cookiebanneret åbner ikke af sig selv der.",
+      "withdraw": "Du kan altid ændre eller trække samtykket tilbage med knappen nedenfor eller linket „Cookieindstillinger“ i sidefoden.",
+      "change": "Skift cookieindstillinger",
+      "seoTitle": "Politik for cookies og lagring"
+    }
   },
   "toasts": {
     "invoiceCreated": "Fakturakladde gemt",
@@ -5057,6 +5181,1340 @@
     "privateSubtitle": "Åbn linket for at se dokumentet.",
     "privateSection": "Privat link"
   },
+  "demo": {
+    "cta": "Prøv demoen",
+    "ctaHint": "Ingen tilmelding, en eksempelvirksomhed i 24 timer",
+    "meta": {
+      "title": "Gratis demo af fakturering – prøv appen live, uden tilmelding",
+      "description": "Åbn en eksempelvirksomhed, og prøv fakturering live: fakturaer med QR-betaling, moms, rykkere, udgifter og revisorens visning. Ingen e-mail, ingen adgangskode, og du kan tage dit arbejde med over i din egen konto senere."
+    },
+    "page": {
+      "eyebrow": "Demo uden tilmelding",
+      "title": "Prøv {site} med en eksempelvirksomhed",
+      "lead": "Vælg en type virksomhed, så er du i appen på få sekunder. Fakturaer, kontakter og rapporter er allerede udfyldt, og du kan redigere, udstede eller slette hvad som helst.",
+      "points": {
+        "time": "Virksomheden findes i 24 timer og slettes derefter helt.",
+        "safe": "Alle oplysninger er opdigtede. Intet sendes med e-mail, og intet opkræves.",
+        "keep": "Kan du lide det? Opret en konto, og start med din egen virksomhed.",
+        "empty": "Vil du starte fra bunden? Vælg en tom virksomhed, og flyt dit arbejde over i din egen konto efter tilmelding."
+      },
+      "pick": "Vælg en type virksomhed",
+      "allFeatures": "Alle funktioner",
+      "faqTitle": "Ofte stillede spørgsmål om demoen",
+      "faq": [
+        {
+          "q": "Skal jeg tilmelde mig eller oplyse en e-mail for at bruge demoen?",
+          "a": "Nej. Vælg en type virksomhed, så er du i appen på få sekunder. Ingen e-mail, adgangskode eller kort."
+        },
+        {
+          "q": "Hvor længe varer demoen?",
+          "a": "Eksempelvirksomheden findes i 24 timer. Derefter slettes den sammen med alt, hvad du har oprettet i den."
+        },
+        {
+          "q": "Kan jeg prøve revisorens eller en kollegas visning?",
+          "a": "Ja. I demoens topbjælke skifter du mellem ejer, revisor og kollega med kun læseadgang. Hver rolle har de samme rettigheder som i en rigtig virksomhed."
+        },
+        {
+          "q": "Kan jeg starte med en tom virksomhed?",
+          "a": "Ja. Vælg en tom virksomhed, når du starter, eller brug „start med en tom virksomhed“ i demobjælken. Du får en virksomhed uden bilag og opretter selv det hele."
+        },
+        {
+          "q": "Flyttes fakturaer fra demoen over i min konto?",
+          "a": "Ja, hvis du opretter kontoen direkte fra demoen. Efter tilmelding tilbyder vi at flytte de fakturaer, kontakter og udgifter, du har oprettet. Fakturaerne kommer som udkast, så du udsteder dem med dine egne oplysninger og din egen nummerering."
+        },
+        {
+          "q": "Når noget fra demoen ud til rigtige mennesker?",
+          "a": "Nej. Demoen sender ingen e-mails, forbinder ingen bank og opkræver intet. Alle virksomheder og personer i den er opdigtede."
+        }
+      ]
+    },
+    "kinds": {
+      "cz_vat_sro": {
+        "title": "Tjekkisk s.r.o., momsbetaler",
+        "description": "Et tjekkisk anpartsselskab med moms, fakturaer i CZK og EUR, udenlandske kunder."
+      },
+      "cz_freelancer": {
+        "title": "Tjekkisk freelancer, uden moms",
+        "description": "En enkeltmandsvirksomhed uden moms, enkle fakturaer og et indtægtsoverblik."
+      },
+      "cz_pausal": {
+        "title": "Tjekkisk freelancer, paušální daň",
+        "description": "Den tjekkiske paušální daň, overvågning af indkomstgrænsen og månedlige acontobeløb."
+      },
+      "sk_vat_sro": {
+        "title": "Slovakisk s.r.o., momsbetaler",
+        "description": "En slovakisk virksomhed i euro med slovakiske momssatser og slovakiske kunder."
+      },
+      "sk_freelancer": {
+        "title": "Slovakisk freelancer, uden moms",
+        "description": "En oversætter uden moms, fakturaer i euro, også kunder i Storbritannien og USA."
+      },
+      "sk_vat_freelancer": {
+        "title": "Slovakisk freelancer, momsbetaler",
+        "description": "En elektriker med moms, omvendt betalingspligt på byggearbejde for virksomheder."
+      },
+      "intl_company": {
+        "title": "Virksomhed i {country}",
+        "description": "En lille virksomhed med lokale skattesatser, fakturaer i lokal valuta, kunder i ind- og udland."
+      },
+      "intl_freelancer": {
+        "title": "Freelancer i {country}",
+        "description": "En enkeltmandsvirksomhed under grænsen for momsregistrering, enkle fakturaer i lokal valuta."
+      }
+    },
+    "country": {
+      "CZ": "Tjekkiet",
+      "SK": "Slovakiet"
+    },
+    "start": "Åbn demoen",
+    "starting": "Opretter virksomheden…",
+    "banner": {
+      "label": "Demo",
+      "left": "Eksempelvirksomhed, slettes om {time}.",
+      "ai": "{n, plural, =0 {Ingen AI-forespørgsler tilbage} one {# AI-forespørgsel tilbage} other {# AI-forespørgsler tilbage}}",
+      "register": "Opret en konto, og behold mit arbejde",
+      "restart": "Start forfra",
+      "hours": "{h} t. {m} min.",
+      "minutes": "{m} min.",
+      "viewAs": "Vis som:",
+      "empty": "Start med en tom virksomhed",
+      "emptyConfirm": "Dette åbner en ny, tom eksempelvirksomhed uden bilag. Den nuværende demo findes kun, indtil den udløber. Fortsæt?"
+    },
+    "expired": {
+      "metaTitle": "Demoen er slut",
+      "title": "Eksempelvirksomheden findes ikke længere",
+      "lead": "En demo varer 24 timer og slettes derefter med alle sine data. Du kan åbne en ny eller oprette din egen konto.",
+      "again": "Åbn en ny demo",
+      "register": "Opret en gratis konto"
+    },
+    "publicNotice": "En eksempelfaktura fra {site}-demoen. Virksomheden og alle oplysninger er opdigtede – betal ikke noget.",
+    "watermark": "DEMO",
+    "errors": {
+      "demo_locked": "Virksomhedens identitet (navn, IČO, momsnummer, adresse) kan ikke ændres i demoen. I din egen konto kan den.",
+      "demo_limit": "Demovirksomheden har et begrænset antal poster. Opret din egen konto for at få flere.",
+      "demo_disabled": "Det kan ikke prøves i demoen. Det virker i din egen konto.",
+      "demo_no_email": "Demoen sender ingen e-mails. Du kan downloade fakturaen som PDF eller åbne dens link.",
+      "demo_ai_quota": "Denne demo har brugt sine AI-forespørgsler.",
+      "demo_expired": "Demoen er slut, og virksomheden er slettet.",
+      "demo_signed_in": "Du er logget ind på din egen konto. Log ud først for at åbne demoen.",
+      "demo_ip_limit": "Der er allerede åbnet mange demoer fra dit netværk i dag. Prøv i morgen, eller opret en konto.",
+      "demo_capacity": "Der kører for mange demoer lige nu. Prøv igen om lidt.",
+      "demo_unavailable": "Demoen kunne ikke oprettes lige nu. Prøv igen.",
+      "rate_limited": "For mange forsøg. Prøv igen om et par minutter.",
+      "invalid_role": "Denne rolle kan ikke prøves i demoen.",
+      "invalid_country": "Demoen er ikke tilgængelig for dette land lige nu."
+    },
+    "roles": {
+      "owner": {
+        "label": "Ejer",
+        "hint": "Ser og gør alt: fakturaer, udgifter, bank, rapporter og virksomhedsindstillinger."
+      },
+      "accountant": {
+        "label": "Revisor",
+        "hint": "Arbejder med bilag, moms, eksport og rapporter, men kan ikke røre virksomhedsindstillinger, teamet eller abonnementet."
+      },
+      "viewer": {
+        "label": "Kollega med kun læseadgang",
+        "hint": "Kan se fakturaer og rapporter, men kan ikke udstede eller slette noget."
+      }
+    },
+    "picker": {
+      "dataTitle": "Data",
+      "filled": "Med eksempelbilag",
+      "empty": "Tom virksomhed",
+      "filledHint": "Fakturaer, kontakter, udgifter og rapporter er allerede udfyldt.",
+      "emptyHint": "Kun virksomheden og dens indstillinger. Du opretter selv det hele, f.eks. for senere at flytte det over i din egen konto.",
+      "viewTitle": "Se det som",
+      "businessTitle": "Virksomhedstype",
+      "businessAuto": "Tilpas til virksomheden",
+      "businessAutoHint": "Hver eksempelvirksomhed har det slået til, som dens virksomhedstype typisk bruger. I demoen kan du også slå hvad som helst til eller fra under Indstillinger → Moduler.",
+      "countryTitle": "Land",
+      "countryHint": "Landet bestemmer valuta, momssatser, registre og hvordan bilag ser ud.",
+      "quickStart": "Start lektionsdemoen",
+      "customize": "Skift demoindstillingerne",
+      "packHint": "Virksomhederne i {country} er opdigtede. Valuta, skattesatser og id-numre følger landets regler."
+    },
+    "transfer": {
+      "title": "Vil du tage dit arbejde med fra demoen?",
+      "lead": "De fakturaer, kontakter og udgifter, du har oprettet i demoen, flyttes ind i denne virksomhed som udkast. Eksempeldataene bliver i demoen.",
+      "claim": "Tag det med",
+      "dismiss": "Nej tak",
+      "done": "Flyttede {invoices, plural, one {# faktura} other {# fakturaer}}, {contacts, plural, one {# kontakt} other {# kontakter}} og {expenses, plural, one {# udgift} other {# udgifter}}. Fakturaerne ligger blandt dine udkast.",
+      "signupNote": "Når du har tilmeldt dig, tilbyder vi at flytte de fakturaer, kontakter og udgifter, du har oprettet i demoen.",
+      "errors": {
+        "demo_transfer_invalid": "Overførslen er ikke længere tilgængelig: demoen er udløbet, eller den er allerede brugt.",
+        "forbidden": "Kun virksomhedens ejer eller en administrator kan hente demodata ind.",
+        "generic": "Overførslen virkede ikke lige nu. Prøv igen."
+      }
+    },
+    "ctaCard": {
+      "title": "Prøv det live i demoen",
+      "titleFeature": "Prøv {feature} live i demoen",
+      "lead": "En eksempelvirksomhed med udfyldte data på få sekunder. Ingen tilmelding.",
+      "leadView": "Demoen åbner direkte i visningen {role}, uden tilmelding.",
+      "button": "Åbn demoen",
+      "buttonView": "Demo som {role}"
+    },
+    "signOutAndStart": "Log ud, og åbn demoen",
+    "audiences": {
+      "courses": "Opsat til et kursus: en tom, ny virksomhed, klar til en første faktura.",
+      "coworkings": "Opsat til medlemmer af en coworking: en freelancer med eksempelbilag.",
+      "communities": "Opsat til medlemmer af et fællesskab: en freelancer på paušální daň.",
+      "expats": "Opsat til en freelancer, der arbejder på engelsk, med eksempelbilag.",
+      "banks": "Opsat til en virksomhed med revisor og banksynkronisering.",
+      "schools": "Opsat til en lektion: en tom virksomhed med kun fakturering.",
+      "creators": "Opsat til skabere: en freelancer på paušální daň.",
+      "events": "Opsat til deltagere: en freelancer med kun fakturering.",
+      "firstInvoice": "Opsat til en første faktura: en tom virksomhed uden moms, kun fakturering.",
+      "beginners": "Opsat til begyndere: en enkeltmandsvirksomhed med eksempelbilag.",
+      "advanced": "Opsat til øvede: en momsbetaler med revisor og banksynkronisering."
+    },
+    "scenarios": {
+      "firstInvoice": "Opsat til lektionen: en tom virksomhed uden bilag. Du starter i Kontakter.",
+      "invoices": "Opsat til lektionen: en virksomhed med eksempelfakturaer. Du starter på fakturalisten.",
+      "overdue": "Opsat til lektionen: en virksomhed med eksempelfakturaer. Du starter på de forfaldne fakturaer.",
+      "registries": "Opsat til lektionen: en virksomhed med eksempelbilag og kontakter. Du starter på fakturalisten.",
+      "vatInvoices": "Opsat til lektionen: en momsbetaler med eksempelbilag. Du starter på fakturalisten.",
+      "vatOverdue": "Opsat til lektionen: en momsbetaler med eksempelbilag. Du starter på de forfaldne fakturaer.",
+      "bank": "Opsat til lektionen: en momsbetaler med banktransaktioner, der skal matches. Du starter i Bank.",
+      "accountant": "Opsat til lektionen: en momsregistreret virksomhed set med revisorens øjne. Du starter i Bank.",
+      "flatTax": "Opsat til lektionen: en enkeltmandsvirksomhed på paušální daň med eksempelbilag. Du starter på fakturalisten."
+    }
+  },
+  "partnerSegments": {
+    "common": {
+      "contact": "Tal med os",
+      "hubCrumb": "Til partnere",
+      "faqTitle": "Spørgsmål, partnere stiller",
+      "allSegments": "Alle partnerprogrammer"
+    },
+    "how": {
+      "title": "Sådan fungerer det for partnere",
+      "lead": "Ingen navnelister, ingen konti oprettet én ad gangen. Dine folk tilmelder sig selv, med din fordel allerede anvendt.",
+      "steps": {
+        "code": {
+          "title": "Vi udsteder din kode",
+          "body": "Én gruppekode med den fordel, vi aftaler: en gratis periode, en rabat eller ekstra kredit."
+        },
+        "share": {
+          "title": "Du får en QR-kode, en plakat og et link",
+          "body": "Print plakaten, sæt QR-koden på et slide, eller indsæt linket i dit nyhedsbrev eller jeres gruppechat."
+        },
+        "scan": {
+          "title": "Medlemmerne scanner og er med",
+          "body": "Hver person åbner linket, opretter sin egen virksomhed og begynder at fakturere. De kan prøve demoen først, uden tilmelding."
+        },
+        "track": {
+          "title": "Du ser tilmeldinger og optjener kredit",
+          "body": "Du ser, hvor mange der er kommet med via din kode, og får kredit for hver, der begynder at betale (som standard op til {reward} kreditter ud fra den første betaling, 1 kredit = 1 CZK)."
+        }
+      }
+    },
+    "contact": {
+      "title": "Lad os sætte det op",
+      "body": "Skriv et par linjer om jeres gruppe, og hvor mange I er. Vi svarer inden for to hverdage med en kode og et forslag til fordel.",
+      "mail": "Send en e-mail",
+      "about": "Kontaktoplysninger"
+    },
+    "hub": {
+      "eyebrow": "Partnerprogrammer",
+      "title": "Bring Billanta til dine folk",
+      "seoTitle": "Partnerprogrammer – kurser, coworkings, fællesskaber, banker",
+      "lead": "Kurser, coworkings, fællesskaber, skoler, skabere, revisorer og banker: hver får én kode til hele gruppen, en fordel for medlemmerne og kredit for hver virksomhed, der begynder at betale.",
+      "more": "Se tilbuddet",
+      "mailSubject": "Partnerskab med Billanta",
+      "directory": "Partneroversigt",
+      "segments": {
+        "courses": {
+          "title": "Iværksætterkurser",
+          "body": "Omskolings- og iværksætterkurser, inkubatorer. Deltagerne fakturerer gratis, mens kurset varer."
+        },
+        "coworkings": {
+          "title": "Coworkings",
+          "body": "Én permanent QR-kode til alle medlemmer, en plakat til væggen og kredit til stedet."
+        },
+        "communities": {
+          "title": "Fællesskaber og foreninger",
+          "body": "Foreninger for selvstændige, fagforeninger, Facebook- og Discord-grupper. En medlemskode og et valgfrit oplæg."
+        },
+        "expats": {
+          "title": "Expats og digitale nomader",
+          "body": "Fakturaer på engelsk, EUR og CZK, omvendt betalingspligt. Til relocation-bureauer og expat-grupper."
+        },
+        "schools": {
+          "title": "Skoler",
+          "body": "Undervisning i fakturering og drift af virksomhed med en demo til klassen."
+        },
+        "creators": {
+          "title": "Skabere",
+          "body": "Din egen kode til dit publikum og kredit for hver virksomhed, der bliver."
+        },
+        "events": {
+          "title": "Events og messer",
+          "body": "En kode til deltagerne i en konference, messe eller et meetup."
+        },
+        "accountants": {
+          "title": "Revisorer",
+          "body": "En plads i revisoroversigten, adgang til dine klienters virksomheder og eksport."
+        },
+        "banks": {
+          "title": "Banker",
+          "body": "Et tilbud til kunder med erhvervskonto, banksynkronisering og co-brandede koder."
+        },
+        "hosting": {
+          "title": "Hostingudbydere",
+          "body": "Gameserver-, web- og VPS-hosts. En kode til kunder, der driver forretning på deres server, og kredit for hver, der begynder at betale."
+        },
+        "sellers": {
+          "title": "E-handelsplatforme",
+          "body": "Webshopplatforme, betalingsgateways og e-handelsbureauer. En kode til forhandlere og kredit for hver, der begynder at betale."
+        }
+      }
+    },
+    "courses": {
+      "eyebrow": "Til iværksætter- og omskolingskurser",
+      "title": "Dine deltagere starter virksomhed. Deres fakturering kan starte i undervisningen.",
+      "seoTitle": "Fakturering til iværksætterkurser og inkubatorer",
+      "lead": "Til omskolingskurser fra arbejdsformidlingen, iværksætterprogrammer som CzechInvests og inkubatorer. Deltagerne udsteder deres første faktura under kurset, gratis, med en kode, du deler ud ved første undervisningsgang.",
+      "demoButton": "Åbn den tomme demo",
+      "offerTitle": "Det tilbyder vi jeres kursus",
+      "offers": {
+        "free": {
+          "title": "Gratis, mens kurset varer",
+          "body": "Deltagerne bruger den betalte plan gratis i kursets længde og lidt længere, så de første rigtige fakturaer også er dækket."
+        },
+        "code": {
+          "title": "Én kode til hele holdet",
+          "body": "En enkelt QR-kode eller adgangsfrase til hvert hold. Ingen skal indsamle e-mails eller oprette konti."
+        },
+        "lessons": {
+          "title": "Færdige lektioner",
+          "body": "Korte lektioner om fakturering, moms og betalinger, som undervisere kan bruge, som de er, eller plukke dele fra."
+        },
+        "empty": {
+          "title": "En start som „netop stiftet“",
+          "body": "Demoen åbner som en tom, ny virksomhed: ingen eksempelbilag, kun de indstillinger, en begynder har brug for."
+        },
+        "noAccounts": {
+          "title": "Hver person opretter sin egen virksomhed",
+          "body": "Deltagerne indtaster deres eget virksomhedsnummer og bankkonto. Dataene tilhører dem, ikke kurset."
+        },
+        "lecturer": {
+          "title": "Hjælp til undervisere",
+          "body": "Vi viser gerne jeres undervisere rundt i appen før første hold, online, på cirka en halv time."
+        }
+      },
+      "lesson": {
+        "title": "En lektion, der slutter med en rigtig faktura",
+        "lead": "En enkel disposition, der passer til én undervisningsgang:",
+        "points": [
+          "Hvad en gyldig faktura skal indeholde, og hvorfor",
+          "Opsætning af den nye virksomhed: virksomhedsnummer, adresse, bankkonto",
+          "Udstedelse af en første faktura med QR-betalingskode",
+          "Registrering af en betaling og afsendelse af en høflig rykker",
+          "Hvad revisoren eller skattemyndigheden vil have ved årets udgang"
+        ],
+        "link": "Lektioner til skoler og kurser"
+      },
+      "faq": [
+        {
+          "q": "Hvem kan bruge kursustilbuddet?",
+          "a": "Alle kurser, der hjælper folk med at starte virksomhed: omskolingskurser, iværksætterprogrammer, inkubatorer og acceleratorer. Skriv til os, så sætter vi en kode op til jeres næste hold."
+        },
+        {
+          "q": "Hvad sker der, når den gratis periode slutter?",
+          "a": "Deltagerne kan blive på gratisplanen eller vælge en betalt. Intet trækkes automatisk, og ingen mister deres fakturaer."
+        },
+        {
+          "q": "Kan deltagerne øve sig uden at have en rigtig virksomhed endnu?",
+          "a": "Ja. Den tomme demo fungerer uden tilmelding, og en demovirksomhed kan senere flyttes til en rigtig konto."
+        },
+        {
+          "q": "Ser kurset deltagernes fakturaer?",
+          "a": "Nej. Kurset ser kun, hvor mange der er kommet med via koden. Hver virksomheds data forbliver private."
+        }
+      ],
+      "mailSubject": "Billanta til vores kursus",
+      "contactTitle": "Få en kode til jeres næste kursus",
+      "contactBody": "Fortæl os, hvornår kurset starter, og hvor mange deltagere der er. Vi sender koden, en plakat og lektionerne før første undervisningsgang."
+    },
+    "coworkings": {
+      "eyebrow": "Til coworkings",
+      "title": "Én QR-kode på væggen, en fordel for hvert medlem",
+      "seoTitle": "Faktureringsfordel for medlemmer af coworkings",
+      "lead": "De fleste medlemmer af en coworking er freelancere, der fakturerer hver måned. Giv dem en bedre start i Billanta som en del af medlemskabet med én permanent kode, der aldrig skal opdateres.",
+      "demoButton": "Prøv demoen",
+      "offerTitle": "Det tilbyder vi jeres coworking",
+      "offers": {
+        "permanent": {
+          "title": "En permanent kode",
+          "body": "Én QR-kode og adgangsfrase til alle medlemmer, nu og senere. Nye medlemmer bruger bare den samme."
+        },
+        "benefit": {
+          "title": "En medlemsfordel",
+          "body": "En gratis periode eller en rabat på den betalte plan, som I kan nævne blandt jeres medlemsfordele."
+        },
+        "credit": {
+          "title": "Kredit til coworkingen",
+          "body": "For hver medlemsvirksomhed, der begynder at betale, får coworkingen kredit (som standard op til {reward} kreditter ud fra den første betaling). Større aftaler laver vi individuelt."
+        },
+        "poster": {
+          "title": "En plakat til væggen",
+          "body": "En plakat i A4 eller A3 til print med jeres kode, til køkkenet, receptionen eller mødelokalet."
+        },
+        "qr": {
+          "title": "En QR-kode til skærme og chats",
+          "body": "Den samme kode virker på en skærm i lobbyen, i jeres nyhedsbrev eller i medlemmernes gruppechat."
+        },
+        "members": {
+          "title": "Intet administrativt arbejde for jer",
+          "body": "Medlemmerne tilmelder sig selv. I administrerer ikke konti, licenser eller udmeldelser."
+        }
+      },
+      "faq": [
+        {
+          "q": "Udløber koden nogensinde?",
+          "a": "Nej, en coworking-kode er permanent, medmindre I beder os om at ændre den. Plakater, I printer i dag, virker fortsat."
+        },
+        {
+          "q": "Skal vi selv bruge Billanta?",
+          "a": "Nej. Kreditten kan gå til jeres eget abonnement, hvis I bruger det, og for større fællesskaber aftaler vi en anden belønning."
+        },
+        {
+          "q": "Kan vi se, hvem der har tilmeldt sig?",
+          "a": "I ser antallet af tilmeldinger og betalende virksomheder, ikke deres navne eller fakturaer."
+        }
+      ],
+      "mailSubject": "Billanta til vores coworking",
+      "contactTitle": "Få en kode til jeres coworking",
+      "contactBody": "Fortæl os stedets navn og cirka, hvor mange medlemmer I har. Vi sender koden og en plakat til print."
+    },
+    "communities": {
+      "eyebrow": "Til fællesskaber og foreninger",
+      "title": "En medlemsfordel, som jeres fællesskab faktisk bruger",
+      "seoTitle": "Faktureringsfordel for foreninger og freelancerfællesskaber",
+      "lead": "Til foreninger for selvstændige, fagforeninger og faglige grupper og til Facebook- eller Discord-fællesskaber for freelancere. Én medlemskode, et valgfrit oplæg om fakturering og kredit til fællesskabet.",
+      "demoButton": "Prøv demoen",
+      "offerTitle": "Det tilbyder vi jeres fællesskab",
+      "offers": {
+        "code": {
+          "title": "En medlemskode",
+          "body": "Én kode til alle medlemmer, som I deler i jeres nyhedsbrev, medlemsområde eller et fastgjort opslag."
+        },
+        "benefit": {
+          "title": "En fordel for medlemmerne",
+          "body": "En gratis periode eller en rabat på den betalte plan, en konkret fordel, I kan nævne i jeres tilbud."
+        },
+        "talk": {
+          "title": "Et oplæg eller webinar (valgfrit)",
+          "body": "En kort, praktisk session om fakturering, momsfrister og at få betaling til tiden. Intet salgspitch."
+        },
+        "credit": {
+          "title": "Kredit til fællesskabet",
+          "body": "For hver medlemsvirksomhed, der begynder at betale, optjener fællesskabet kredit (som standard op til {reward} kreditter ud fra den første betaling)."
+        },
+        "online": {
+          "title": "Lavet til onlinegrupper",
+          "body": "Et link og en QR-kode, der virker i et opslag, en chat eller en stream. Medlemmerne kan prøve demoen først, uden tilmelding."
+        },
+        "members": {
+          "title": "Medlemmerne forbliver uafhængige",
+          "body": "Hvert medlem har sin egen virksomhed og sine egne data. Fællesskabet administrerer ikke nogens konto."
+        }
+      },
+      "faq": [
+        {
+          "q": "Er der en minimumsstørrelse for gruppen?",
+          "a": "Nej. En lokal forening med tredive medlemmer er lige så velkommen som en gruppe på tusinder."
+        },
+        {
+          "q": "Hvad handler oplægget om?",
+          "a": "Det, jeres medlemmer har brug for: en første faktura, grænser for momsregistrering, rykkere, samarbejde med en revisor. Cirka 30 til 45 minutter, online eller fysisk."
+        },
+        {
+          "q": "Kan vi se, hvad vores medlemmer fakturerer?",
+          "a": "Nej. I ser kun, hvor mange medlemmer der er kommet med, og hvor mange der betaler. Deres virksomheder forbliver private."
+        }
+      ],
+      "mailSubject": "Billanta til vores fællesskab",
+      "contactTitle": "Få en medlemskode",
+      "contactBody": "Fortæl os om jeres fællesskab, og om I gerne vil have et oplæg. Vi sender koden, en QR-kode og en kort tekst til jeres medlemmer."
+    },
+    "expats": {
+      "eyebrow": "Til expats og digitale nomader",
+      "title": "Fakturering i Tjekkiet og Slovakiet, på engelsk",
+      "seoTitle": "Fakturering for expats og freelancere i Tjekkiet og Slovakiet",
+      "lead": "Til udlændinge, der driver en enkeltmandsvirksomhed eller et selskab i Tjekkiet eller Slovakiet, og til de relocation-bureauer, expat-grupper og coworkings, der hjælper dem. Appen og fakturaerne taler engelsk; reglerne er de lokale.",
+      "demoButton": "Åbn demoen på engelsk",
+      "offerTitle": "Det får du",
+      "offers": {
+        "english": {
+          "title": "Appen og fakturaerne på engelsk",
+          "body": "Brug hele appen på engelsk, og udsted fakturaer på engelsk eller på to sprog side om side."
+        },
+        "currencies": {
+          "title": "EUR, CZK og andre valutaer",
+          "body": "Fakturér i euro eller en hvilken som helst anden valuta. Momsen i tjekkiske kroner tilføjes ud fra den tjekkiske nationalbanks kurs."
+        },
+        "reverseCharge": {
+          "title": "Omvendt betalingspligt for EU-kunder",
+          "body": "Fakturaer til momsbetalere i andre EU-lande får den rigtige bemærkning og overlader momsen til kunden."
+        },
+        "checks": {
+          "title": "Tjek, før du sender",
+          "body": "Appen advarer dig, når noget, loven kræver, mangler, så en tjekkisk revisor ikke sender fakturaen tilbage."
+        },
+        "recurring": {
+          "title": "Faste fakturaer",
+          "body": "Et fast månedligt honorar til en udenlandsk kunde kan sendes af sig selv, med en QR-kode til lokale kunder."
+        },
+        "remote": {
+          "title": "Virker hvor som helst",
+          "body": "I browseren og på din telefon, fra Prag, Bratislava eller hvor som helst."
+        }
+      },
+      "musts": {
+        "title": "Hvad en tjekkisk eller slovakisk faktura skal indeholde",
+        "lead": "Den korte version, for en freelancer eller en lille virksomhed:",
+        "points": [
+          "Dit navn eller firmanavn, adresse og virksomhedsnummer (IČO)",
+          "Kundens navn og adresse samt virksomheds- og momsnummer, hvis kunden har dem",
+          "Et entydigt fakturanummer, udstedelsesdatoen og forfaldsdatoen",
+          "Hvad du har leveret, antallet og prisen",
+          "Hvis du er momsbetaler: dit momsnummer, leveringsdatoen, satsen og momsbeløbet, i CZK i Tjekkiet og i EUR i Slovakiet",
+          "Hvis du ikke er momsbetaler, er det god skik at skrive det på fakturaen",
+          "For en momsregistreret EU-kunde: begge momsnumre og bemærkningen om omvendt betalingspligt"
+        ],
+        "note": "Et overblik, ikke skatterådgivning. Detaljerne afhænger af din situation; guiderne nedenfor går mere i dybden.",
+        "readMore": "Læs mere",
+        "links": {
+          "requiredFields": "Tjek af påkrævede felter",
+          "currencies": "Fakturaer i fremmed valuta",
+          "bilingual": "Tosprogede fakturaer",
+          "fx": "Den tjekkiske nationalbanks valutakurser",
+          "identified": "Identificeret person i moms",
+          "vatFiling": "Momsangivelse og kontrolerklæring"
+        }
+      },
+      "faq": [
+        {
+          "q": "Skal jeg kunne tjekkisk eller slovakisk for at bruge den?",
+          "a": "Nej. Appen, fakturaerne, e-mails til kunder og hjælpen findes på engelsk."
+        },
+        {
+          "q": "Kan jeg fakturere i euro fra Tjekkiet?",
+          "a": "Ja. Du kan fakturere i EUR eller en anden valuta. Er du tjekkisk momsbetaler, vises momsbeløbet også i CZK, som appen udfylder ud fra den tjekkiske nationalbanks kurs."
+        },
+        {
+          "q": "Min kunde er en virksomhed i Tyskland. Hvad ændrer sig?",
+          "a": "Hvis kunden er momsbetaler, sendes fakturaen som regel uden tjekkisk moms efter reglerne om omvendt betalingspligt, med begge momsnumre på. Du skal muligvis også indsende en EU-salgsliste."
+        },
+        {
+          "q": "Vi hjælper expats med at flytte. Kan vi tilbyde dette til vores kunder?",
+          "a": "Ja. Vi udsteder en kode til jeres kunder med en fordel, og I optjener kredit for hver virksomhed, der begynder at betale."
+        }
+      ],
+      "mailSubject": "Billanta til expats",
+      "contactTitle": "Hjælper du expats med at falde til?",
+      "contactBody": "Relocation-bureauer, expat-fællesskaber og coworkings får en kode til deres kunder eller medlemmer. Skriv til os på engelsk, tjekkisk eller slovakisk."
+    },
+    "banks": {
+      "eyebrow": "Til banker",
+      "title": "Fakturering til jeres kunder med erhvervskonto",
+      "seoTitle": "Partnerskab for banker – fakturering til erhvervskunder",
+      "lead": "Små virksomheder åbner en konto hos jer og leder derefter efter en måde at fakturere på. Tilbyd dem Billanta som en del af kontoen: fakturaer med jeres kontonummer og QR-betaling, automatisk matchede betalinger og en co-brandet kode.",
+      "demoButton": "Prøv demoen",
+      "offerTitle": "Hvad et partnerskab kan omfatte",
+      "offers": {
+        "clients": {
+          "title": "Et tilbud til nye erhvervskonti",
+          "body": "En gratis periode eller en rabat til kunder, der åbner en erhvervskonto, delt ud i jeres app, filial eller velkomstmail."
+        },
+        "sync": {
+          "title": "Banksynkronisering og matchning af betalinger",
+          "body": "Indgående betalinger matches automatisk med fakturaer, så jeres kunder ser, hvad der er betalt, uden at eksportere kontoudtog."
+        },
+        "cobranded": {
+          "title": "Co-brandede koder",
+          "body": "En kode og en landingsside med begge brands og den fordel, I vælger til jeres kunder."
+        },
+        "onboarding": {
+          "title": "En hurtig start for nye virksomheder",
+          "body": "Mange nye kontoindehavere er ved at starte virksomhed. De får en færdig faktura med jeres konto og QR-kode på få minutter."
+        },
+        "api": {
+          "title": "Integration",
+          "body": "Et API og webhooks til fakturaer og betalinger og en direkte forbindelse til kontoudtog, hvor jeres bank tilbyder det."
+        },
+        "security": {
+          "title": "Databeskyttelse indbygget fra starten",
+          "body": "Hver virksomheds data er isoleret på databaseniveau, med sikkerhedskopier og en revisionslog."
+        }
+      },
+      "models": {
+        "title": "Sådan kan vi arbejde sammen",
+        "lead": "Vi tilpasser omfanget til banken, fra en simpel kode til en dybere integration:",
+        "points": [
+          "En fordelskode til kunder med erhvervskonto, med rapportering af tilmeldinger",
+          "En co-brandet landingsside og materialer til filialer",
+          "En forbindelse til kontoudtog til automatisk matchning af betalinger",
+          "En pilot med en begrænset gruppe kunder før en bredere lancering"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Skal kunderne have en konto i jeres bank for at bruge Billanta?",
+          "a": "Nej. Billanta fungerer med alle banker. Et partnerskab giver jeres kunder en fordel og en glattere start med jeres konto."
+        },
+        {
+          "q": "Ser Billanta kundernes bankdata?",
+          "a": "Kun det, kunden selv forbinder, og kun for at matche betalinger med fakturaer. Hver virksomheds data forbliver private."
+        },
+        {
+          "q": "Hvor lang tid tager en pilot?",
+          "a": "En fordelskode kan køre inden for få dage. En integration af kontoudtog afhænger af bankens grænseflade; vi aftaler planen sammen."
+        }
+      ],
+      "mailSubject": "Billanta og vores bank",
+      "contactTitle": "Lad os tale om et partnerskab",
+      "contactBody": "Skriv til os med kontaktpersonen, og hvad I har i tankerne. Vi udarbejder et forslag tilpasset jeres bank."
+    },
+    "hosting": {
+      "eyebrow": "Til hostingudbydere",
+      "title": "Fakturering til kunder, der tjener penge på jeres servere",
+      "seoTitle": "Partnerprogram for gameserver- og webhosts",
+      "lead": "Til Minecraft- og andre gameserver-hosts, webhosts og VPS-udbydere. Mange af jeres kunder sælger ranks via Tebex, driver en webshop eller fakturerer kunder. Giv dem fakturering, der passer, med én kode fra os.",
+      "demoButton": "Prøv demoen",
+      "offerTitle": "Det tilbyder vi jer og jeres kunder",
+      "offers": {
+        "code": {
+          "title": "En kode til jeres kunder",
+          "body": "Én kode til jeres kundeområde, vidensbase, nyhedsbrev eller Discord. Kunderne tilmelder sig selv."
+        },
+        "benefit": {
+          "title": "En fordel, de vil bruge",
+          "body": "En gratis periode eller en rabat på en betalt plan, aftalt med jer. Noget konkret at nævne ved siden af jeres hostingplaner."
+        },
+        "credit": {
+          "title": "Kredit til jer",
+          "body": "For hver kundevirksomhed, der begynder at betale, får I kredit (som standard op til {reward} kreditter ud fra den første betaling)."
+        },
+        "guide": {
+          "title": "En guide til jeres kunder",
+          "body": "En kort artikel om indtægter fra Tebex eller en webshop: hvad der tæller som indtægt, fremmed valuta, momsgrænsen. Gratis at offentliggøre på jeres side."
+        },
+        "listing": {
+          "title": "En plads på vores partnerside",
+          "body": "Med jeres samtykke viser vi jer blandt Billantas partnere med et oplyst partnerlink."
+        },
+        "private": {
+          "title": "Kundernes data forbliver deres",
+          "body": "I ser, hvor mange kunder der kom, og hvor mange der betaler. I ser aldrig deres fakturaer."
+        }
+      },
+      "customers": {
+        "title": "Hvad jeres kunder står over for",
+        "lead": "Typiske spørgsmål fra folk, der tjener penge på en server eller et website:",
+        "points": [
+          "Udbetalinger fra Tebex kommer i euro, pund eller dollar og skal omregnes til kroner af skattehensyn.",
+          "En server eller webshop, der vokser hurtigt, kan overskride grænsen for momsregistrering uden at opdage det. Billanta viser, hvor de står.",
+          "Sponsorer, partnere og kunder vil have en ordentlig faktura med QR-betalingskode.",
+          "Indtægter fra platforme kommer uden faktura, men skal stadig registreres."
+        ],
+        "note": "Billanta læser udbetalinger fra Tebex, BuiltByBit, Paddle eller Gumroad fra deres eksport og udarbejder bilagene."
+      },
+      "faq": [
+        {
+          "q": "Arbejder I kun med Minecraft-hosts?",
+          "a": "Nej. Alle gameserver-, web- og VPS-hosts i Tjekkiet eller Slovakiet, hvis kunder driver forretning, er velkomne."
+        },
+        {
+          "q": "Kan vi sætte koden i vores kundeområde?",
+          "a": "Ja. I får et link og en QR-kode, der virker i et kundeområde, en e-mail eller en Discord-besked."
+        },
+        {
+          "q": "Har I brug for noget fra vores systemer?",
+          "a": "Nej. Der er intet at integrere. Kunderne tilmelder sig selv via linket."
+        }
+      ],
+      "mailSubject": "Billanta til vores hostingkunder",
+      "contactTitle": "Få en kode til jeres kunder",
+      "contactBody": "Fortæl os om jeres hosting og jeres kunder. Vi sender en kode, en QR-kode og en kort tekst, I kan bruge."
+    },
+    "sellers": {
+      "eyebrow": "Til e-handelsplatforme",
+      "title": "Fakturering til forhandlere, der sælger gennem jer",
+      "seoTitle": "Partnerprogram for webshopplatforme og betalingsgateways",
+      "lead": "Til webshopplatforme, markedspladser, betalingsgateways og e-handelsbureauer. Ud over ordrer håndterer jeres forhandlere fakturaer til virksomheder, udbetalinger af kortbetalinger og papirer til revisoren. Giv dem fakturering til det, med én kode fra os.",
+      "demoButton": "Prøv demoen",
+      "offerTitle": "Det tilbyder vi jer og jeres forhandlere",
+      "offers": {
+        "code": {
+          "title": "En kode til jeres forhandlere",
+          "body": "Én kode til jeres admin, hjælpecenter, nyhedsbrev eller onboarding af nye butikker. Forhandlerne tilmelder sig selv."
+        },
+        "benefit": {
+          "title": "En fordel, de vil bruge",
+          "body": "En gratis periode eller en rabat på en betalt plan, aftalt med jer. Noget konkret til jeres liste over tilføjelser."
+        },
+        "credit": {
+          "title": "Kredit til jer",
+          "body": "For hver forhandlervirksomhed, der begynder at betale, får I kredit (som standard op til {reward} kreditter ud fra den første betaling)."
+        },
+        "api": {
+          "title": "API og webhooks",
+          "body": "Dem, der vil have mere, kan forbinde Billanta via REST API'et og webhooks. Vi har endnu ingen færdig tilføjelse til jeres platform og taler gerne om en."
+        },
+        "guide": {
+          "title": "En guide til jeres forhandlere",
+          "body": "En kort artikel om fakturering fra en webshop: fakturaer til virksomheder, kortbetalinger, fremmed valuta og momsgrænsen. Gratis at offentliggøre på jeres side."
+        },
+        "private": {
+          "title": "Forhandlernes data forbliver deres",
+          "body": "I ser, hvor mange forhandlere der kom, og hvor mange der betaler. I ser aldrig deres fakturaer."
+        }
+      },
+      "customers": {
+        "title": "Hvad jeres forhandlere står over for",
+        "lead": "Typiske spørgsmål fra små webshops og sælgere:",
+        "points": [
+          "Udbetalinger fra Stripe, PayPal eller Revolut skal matches med fakturaer. Billanta kan læse dem ind.",
+          "Salg til udlandet betyder fakturaer i euro med centralbankens kurs og en omregning til kroner for momsen.",
+          "Erhvervskunder vil have en ordentlig faktura med virksomhedsnummer, momsnummer og QR-betalingskode, ikke kun en ordrebekræftelse.",
+          "Ved månedens udgang vil revisoren have papirerne samlet ét sted og i et format, der kan importeres."
+        ],
+        "note": "Billanta udsteder ikke selv bilag for ordrer. En forbindelse til en bestemt platform kan bygges via API'et."
+      },
+      "faq": [
+        {
+          "q": "Hvem er partnerskabet for?",
+          "a": "For webshopplatforme, markedspladser, betalingsgateways, e-handelsbureauer og alle andre, der arbejder med forhandlere i Tjekkiet eller Slovakiet."
+        },
+        {
+          "q": "Skal vi integrere noget?",
+          "a": "Nej. Det er nok at dele et link eller en kode. En API-integration er en mulighed, ikke et krav."
+        },
+        {
+          "q": "Hvor kan vi offentliggøre koden?",
+          "a": "Hvor som helst: i jeres admin, hjælpecenter, en e-mail eller et webinar. I får et link, en QR-kode og en kort tekst."
+        }
+      ],
+      "mailSubject": "Billanta til vores forhandlere",
+      "contactTitle": "Få en kode til jeres forhandlere",
+      "contactBody": "Fortæl os om jeres platform og jeres forhandlere. Vi sender en kode, en QR-kode og en kort tekst, I kan bruge."
+    }
+  },
+  "learnPages": {
+    "common": {
+      "toolsTitle": "Værktøjer og guider",
+      "toolsLead": "Gratis og uden tilmelding. Beregn, tjek og læs mere.",
+      "nextTitle": "Hvor nu",
+      "faqTitle": "Ofte stillede spørgsmål",
+      "signup": "Opret en gratis konto",
+      "demo": "Prøv demoen",
+      "more": "Mere",
+      "allRoles": "Alle roller",
+      "pages": {
+        "first": {
+          "title": "Din første faktura",
+          "body": "Hvad en faktura skal indeholde i Tjekkiet og Slovakiet, og hvordan du udsteder den trin for trin."
+        },
+        "beginners": {
+          "title": "Fakturering for begyndere",
+          "body": "Ikke momsbetaler, den første kunde, nummerering, betalinger og rykkere."
+        },
+        "advanced": {
+          "title": "Fakturering for øvede",
+          "body": "Momsbetalere, omvendt betalingspligt, udenlandske kunder, faste fakturaer og API'et."
+        },
+        "schools": {
+          "title": "Til skoler",
+          "body": "Lær fakturering i en rigtig app med en tom virksomhed til hver elev."
+        },
+        "roles": {
+          "title": "Roller i teamet",
+          "body": "Ejer, administrator, revisor og kun læseadgang: hvem ser hvad, og hvem må ændre det."
+        },
+        "accountants": {
+          "title": "Til revisorer",
+          "body": "Klientadgang, bogføringseksport og momsdata ét sted."
+        },
+        "owners": {
+          "title": "Til virksomhedsejere",
+          "body": "Det fulde overblik, dit team, abonnementet, sikkerhedskopier af data og flere virksomheder under ét login."
+        },
+        "assistants": {
+          "title": "Til assistenter og kontorchefer",
+          "body": "Administratorrollen eller en smallere adgang til kun fakturaer eller udgifter."
+        }
+      },
+      "basicsTitle": "Grundlæggende fakturering"
+    },
+    "firstInvoice": {
+      "seoTitle": "Din første faktura: hvad den skal indeholde, og hvordan du udsteder den",
+      "eyebrow": "En guide for nybegyndere",
+      "title": "Din første faktura",
+      "lead": "Hvad en faktura skal indeholde i Tjekkiet og Slovakiet, hvordan du udsteder den trin for trin, og hvilke fejl du skal undgå. Uden juridisk fagsprog.",
+      "guestCta": "Opret en faktura uden tilmelding",
+      "demoCta": "Prøv det på en tom virksomhed",
+      "contentTitle": "Hvad skal stå på fakturaen",
+      "contentLead": "En virksomhed, der ikke er momsbetaler, skal angive færre oplysninger end en momsbetaler. Billanta tjekker ud fra dine indstillinger, at intet mangler.",
+      "alwaysLabel": "Altid",
+      "vatLabel": "Desuden for momsbetalere",
+      "countries": {
+        "cz": {
+          "title": "Tjekkiet",
+          "always": [
+            "Dit navn eller firmanavn, hjemstedsadresse og virksomhedsnummer (IČO)",
+            "Din registrering (en enkeltmandsvirksomhed kan angive registreringen i næringsregistret)",
+            "Kunden: navn, adresse og for en virksomhed dens IČO",
+            "Et entydigt fakturanummer fra din nummerserie",
+            "Udstedelsesdatoen og forfaldsdatoen",
+            "Hvad du fakturerer, antallet og prisen",
+            "Det samlede beløb og betalingsmåden; ved overførsel kontonummer og variabelt symbol"
+          ],
+          "vat": [
+            "Dit momsnummer (DIČ) og kundens",
+            "Leveringsdatoen (DUZP)",
+            "Enhedsprisen uden moms og eventuel rabat",
+            "Momsgrundlaget, satsen (21 % eller 12 %) og momsbeløbet i CZK",
+            "Ved omvendt betalingspligt en sætning om, at kunden afregner momsen"
+          ],
+          "law": "Efter § 435 i civilloven og § 29 i momsloven."
+        },
+        "sk": {
+          "title": "Slovakiet",
+          "always": [
+            "Dit navn eller handelsnavn, hjemstedsadresse og IČO",
+            "Din registrering i handels- eller næringsregistret, inklusive registreringsnummer",
+            "Kunden: navn, adresse og for en virksomhed dens IČO",
+            "Et entydigt fortløbende fakturanummer",
+            "Udstedelsesdatoen og forfaldsdatoen",
+            "Hvad du fakturerer, antallet og prisen",
+            "Det samlede beløb og betalingsmåden; ved overførsel IBAN og variabelt symbol"
+          ],
+          "vat": [
+            "Dit momsnummer (IČ DPH) og kundens",
+            "Datoen for leveringen af varen eller tjenesteydelsen",
+            "Enhedsprisen uden moms og eventuel rabat",
+            "Momsgrundlaget, satsen (23 %, 19 % eller 5 %) og momsbeløbet i euro",
+            "Ved omvendt betalingspligt ordene „prenesenie daňovej povinnosti“"
+          ],
+          "law": "Efter § 3a i handelsloven og § 74 i momsloven."
+        }
+      },
+      "stepsTitle": "Trin for trin",
+      "steps": [
+        {
+          "title": "Udfyld dine oplysninger",
+          "body": "Indtast dit IČO, så hentes dine firmaoplysninger fra det tjekkiske eller slovakiske erhvervsregister. Tilføj din bankkonto."
+        },
+        {
+          "title": "Tilføj kunden",
+          "body": "Kundens IČO er også nok. For en privatperson indtaster du navn og adresse."
+        },
+        {
+          "title": "Beskriv, hvad du fakturerer",
+          "body": "Arbejdet eller varerne, antallet og prisen. Vær konkret: „Logodesign, 3 varianter“ frem for „tjenesteydelser“."
+        },
+        {
+          "title": "Tjek datoerne",
+          "body": "Udstedelsesdatoen er i dag, forfaldsdatoen som regel 14 dage senere. En momsbetaler tilføjer leveringsdatoen og udsteder inden for 15 dage efter den."
+        },
+        {
+          "title": "Udsted og send",
+          "body": "Fakturaen får det næste nummer i din serie og en QR-kode til betaling. Send den med e-mail, eller download PDF'en."
+        },
+        {
+          "title": "Hold øje med betalingen",
+          "body": "Markér den som betalt, når pengene kommer, eller lad bankbetalinger matche sig selv. Efter forfaldsdatoen sender du en rykker."
+        }
+      ],
+      "mistakesTitle": "Almindelige fejl",
+      "mistakes": {
+        "vatShown": {
+          "title": "Moms på en ikke-momsbetalers faktura",
+          "body": "Hvis du ikke er momsbetaler, så udelad momsen. Skriver du den på fakturaen, skylder du den til staten."
+        },
+        "numbering": {
+          "title": "Huller og dobbelte numre",
+          "body": "Numrene skal følge efter hinanden uden gentagelser. Billanta tildeler dem selv, når du udsteder."
+        },
+        "buyer": {
+          "title": "Forkerte kundeoplysninger",
+          "body": "En slåfejl i navnet eller IČO forsinker betalingen. Oplysninger hentet fra registret er præcise."
+        },
+        "dates": {
+          "title": "Sene eller forkerte datoer",
+          "body": "En momsbetaler skal have den rigtige leveringsdato og udstede inden for 15 dage efter leveringen."
+        },
+        "editing": {
+          "title": "Omskrivning af en udstedt faktura",
+          "body": "Overskriv ikke en udstedt faktura. Ret en fejl med en kreditnota og en ny faktura."
+        },
+        "copies": {
+          "title": "Mistede kopier",
+          "body": "Fakturaer skal opbevares i årevis. De bliver i appen, og du kan sætte sikkerhedskopiering op."
+        }
+      },
+      "ctaBox": {
+        "title": "Prøv det først",
+        "body": "Demoen giver dig en tom virksomhed, og din første faktura tager et par minutter. Intet bliver sendt nogen steder."
+      },
+      "faq": [
+        {
+          "q": "Skal jeg have en Billanta-konto til min første faktura?",
+          "a": "Nej. Du kan udstede en enkelt faktura uden tilmelding. En konto hjælper, når du vil have nummerserier, overblik over betalinger og alt samlet ét sted."
+        },
+        {
+          "q": "Skal en faktura have stempel eller underskrift?",
+          "a": "Nej, loven kræver ingen af delene. Det er de påkrævede oplysninger, der tæller."
+        },
+        {
+          "q": "Kan jeg fakturere uden IČO?",
+          "a": "Fakturaer udstedes af virksomheder, så du skal have et IČO. En privatperson uden næringsbevis håndterer lejlighedsvise indtægter på en anden måde."
+        },
+        {
+          "q": "Hvilken forfaldsdato skal jeg sætte?",
+          "a": "14 dage er almindeligt. Mellem virksomheder går loven ud fra en grænse (30 dage i Tjekkiet, 60 i Slovakiet), medmindre I udtrykkeligt aftaler andet."
+        },
+        {
+          "q": "Er en PDF på e-mail nok?",
+          "a": "Ja. En elektronisk faktura er lige så gyldig som en papirfaktura, hvis kunden accepterer det, hvilket er normalt i dag."
+        },
+        {
+          "q": "Hvad hvis jeg har lavet en fejl på fakturaen?",
+          "a": "Så længe den er et udkast, retter du den bare. En udstedt faktura rettes med en kreditnota efterfulgt af en ny faktura."
+        }
+      ]
+    },
+    "beginners": {
+      "seoTitle": "Fakturering for begyndere: ikke momsbetaler, første kunde",
+      "eyebrow": "Fakturering for begyndere",
+      "title": "Starter du virksomhed? Sådan fakturerer du",
+      "lead": "Det grundlæggende for enkeltmandsvirksomheder, der ikke er momsbetalere: den første kunde, nummerering, betalinger, rykkere og hvornår du bliver momsbetaler.",
+      "topicsTitle": "Det skal du vide",
+      "topics": {
+        "nonVat": {
+          "title": "Ikke momsbetaler",
+          "body": "Du fakturerer uden moms og udelader moms helt fra fakturaen. Tilføj blot en linje om, at du ikke er momsbetaler."
+        },
+        "firstCustomer": {
+          "title": "Den første kunde",
+          "body": "Aftal pris, omfang og forfaldsdato på forhånd. En e-mail, der gør aftalen klar, er nok."
+        },
+        "numbering": {
+          "title": "Nummerering",
+          "body": "Vælg en serie, f.eks. år og løbenummer (2026001). Billanta tildeler numrene selv og fortsætter ind i det nye år."
+        },
+        "payment": {
+          "title": "Få betaling",
+          "body": "Angiv dit kontonummer og variabelt symbol. Kunden scanner QR-koden i sin bankapp og skal ikke taste noget."
+        },
+        "reminders": {
+          "title": "Rykkere",
+          "body": "Når en betaling ikke kommer, sender Billanta kunden en høflig rykker efter forfaldsdatoen. Du vælger hvornår."
+        },
+        "tax": {
+          "title": "Skat og bidrag",
+          "body": "Fakturaerne er grundlaget for din selvangivelse. Beregn standardfradrag eller den tjekkiske paušální daň med lommeregnerne nedenfor."
+        }
+      },
+      "vatTitle": "Hvornår du bliver momsbetaler",
+      "vatLead": "Grænsen regnes ud fra din omsætning i et kalenderår. Billanta kan vise, hvor langt du er fra den.",
+      "vat": {
+        "cz": {
+          "title": "Tjekkiet",
+          "points": [
+            "Grænsen er 2.000.000 CZK i omsætning i et kalenderår",
+            "Overskrider du den, bliver du momsbetaler fra 1. januar året efter",
+            "Overstiger omsætningen 2.536.500 CZK, er du momsbetaler fra dagen efter",
+            "Du kan også registrere dig frivilligt, f.eks. hvis du mest sælger til momsbetalere"
+          ]
+        },
+        "sk": {
+          "title": "Slovakiet",
+          "points": [
+            "Grænsen er 50.000 EUR i omsætning i et kalenderår",
+            "Overskrider du den, skal du søge om registrering; du er momsbetaler fra dagen efter, at den er bevilget",
+            "Overstiger omsætningen 62.500 EUR, bliver du momsbetaler allerede med den levering, der fik den til at overstige grænsen",
+            "Du kan også registrere dig frivilligt"
+          ]
+        }
+      },
+      "monthTitle": "Din første måned med fakturering",
+      "month": [
+        {
+          "title": "Opsæt din virksomhed",
+          "body": "IČO, adresse, bankkonto og nummerserie. Med registret tager det et par minutter."
+        },
+        {
+          "title": "Udsted din første faktura",
+          "body": "Helst lige efter, at arbejdet er udført, så betalingen ikke bliver forsinket."
+        },
+        {
+          "title": "Registrer udgifter",
+          "body": "Fotografér eller upload kvitteringer. De indgår i dit overblik og din selvangivelse."
+        },
+        {
+          "title": "Tjek betalinger",
+          "body": "Forbind din bank, eller markér betalinger manuelt. Overblikket viser, hvem der skylder dig."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Skal jeg skrive, at jeg ikke er momsbetaler?",
+          "a": "Loven kræver det ikke strengt, men det er god skik og sparer spørgsmål. Billanta tilføjer det for dig."
+        },
+        {
+          "q": "Kan jeg lave fakturaer i Excel eller Word?",
+          "a": "Det kan du, men så skal du selv holde styr på nummerering, datoer og kopier. En app gør det for dig og glemmer intet."
+        },
+        {
+          "q": "Hvad er den tjekkiske paušální daň?",
+          "a": "Én månedlig betaling, der dækker indkomstskat samt social- og sygesikring for tjekkiske enkeltmandsvirksomheder under en vis indkomst. Den passer ikke til alle, så regn efter."
+        },
+        {
+          "q": "Har jeg brug for en revisor?",
+          "a": "Ofte ikke i starten, især med standardfradrag. Når virksomheden vokser, inviterer du din revisor til Billanta, så ser vedkommende bilagene selv."
+        },
+        {
+          "q": "Hvad koster Billanta?",
+          "a": "Grundlæggende fakturering er gratis. Højere planer tilføjer f.eks. bankmatchning eller flere brugere. Se priserne for detaljer."
+        }
+      ]
+    },
+    "advanced": {
+      "seoTitle": "Fakturering for øvede: moms, udenlandske kunder, faste fakturaer, API",
+      "eyebrow": "Fakturering for øvede",
+      "title": "Når fakturering er en del af hverdagen",
+      "lead": "For momsbetalere og voksende virksomheder: omvendt betalingspligt, udenlandske kunder, faste fakturaer, matchning af betalinger, API'et, flere virksomheder og roller i teamet.",
+      "topicsTitle": "Emner, du før eller siden støder på",
+      "topics": {
+        "vat": {
+          "title": "Momsbetalere",
+          "body": "Satser, leveringsdatoer og data til din momsangivelse. Tjekkiske momsangivelser, kontrolerklæringer og EU-salgslister downloades som XML til EPO."
+        },
+        "reverseCharge": {
+          "title": "Omvendt betalingspligt",
+          "body": "Ved visse leveringer og for momsbetalere i EU afregner kunden momsen. Billanta beder om kundens momsnummer og tilføjer den påkrævede formulering."
+        },
+        "foreign": {
+          "title": "Udenlandske kunder",
+          "body": "Fakturaer i euro eller dollar, kursen på leveringsdatoen og omregningen af momsen. Fakturaer kan også være tosprogede."
+        },
+        "recurring": {
+          "title": "Faste fakturaer",
+          "body": "Fakturér husleje eller et fast månedligt honorar fra én skabelon. Hver måned kommer en faktura med det næste nummer i serien."
+        },
+        "bank": {
+          "title": "Matchning af betalinger",
+          "body": "Bankbetalinger matches efter variabelt symbol og beløb. Betalte fakturaer markeres af sig selv."
+        },
+        "api": {
+          "title": "API og webhooks",
+          "body": "Forbind din webshop eller dit eget system. Webhooks giver besked, når en faktura er betalt, set eller forfalden."
+        },
+        "companies": {
+          "title": "Flere virksomheder",
+          "body": "Ét login, adskilt bogføring. Du kan have en anden rolle i hver virksomhed. Afhænger af din plan."
+        },
+        "roles": {
+          "title": "Roller i teamet",
+          "body": "En revisor, en assistent eller en kollega med kun læseadgang ser og ændrer kun det, de skal."
+        },
+        "isdoc": {
+          "title": "ISDOC og e-fakturaer",
+          "body": "Kundernes regnskabsprogrammer læser ISDOC-fakturaer af sig selv, uden genindtastning."
+        }
+      },
+      "switch": {
+        "title": "Skifter du fra en anden app?",
+        "body": "Flyt kontakter og udstedte fakturaer over fra CSV, Fakturoid eller BitFaktura. Nummereringen fortsætter, hvor du slap.",
+        "cta": "Sådan skifter du",
+        "compare": "Sammenlign med andre"
+      },
+      "faq": [
+        {
+          "q": "Ved Billanta, hvornår der skal bruges omvendt betalingspligt?",
+          "a": "For en kunde med momsnummer fra et andet EU-land foreslår den omvendt betalingspligt og tjekker nummeret i VIES. I indenlandske tilfælde, f.eks. byggearbejde, slår du det til på fakturaen."
+        },
+        {
+          "q": "Kan jeg fakturere i fremmed valuta?",
+          "a": "Ja. For tjekkiske virksomheder udfyldes ČNB-kursen for leveringsdatoen ved udstedelsen og kan justeres manuelt. Momsen omregnes til CZK."
+        },
+        {
+          "q": "Håndterer Billanta den tjekkiske kontrolerklæring?",
+          "a": "Ja. For tjekkiske momsbetalere udarbejder den kontrolerklæringen som XML med alle bilag samt momsangivelsen og EU-salgslisten."
+        },
+        {
+          "q": "Er API'et med i alle planer?",
+          "a": "API og webhooks er med i de betalte planer. Se priserne for detaljer."
+        },
+        {
+          "q": "Kan jeg administrere flere virksomheder?",
+          "a": "Ja, på den højeste plan. Hver virksomhed har sine egne data, nummerserier, bank og team."
+        }
+      ]
+    },
+    "roles": {
+      "seoTitle": "Roller i teamet: ejer, administrator, revisor og kun læseadgang",
+      "eyebrow": "Team og roller",
+      "title": "Roller i teamet",
+      "lead": "Invitér din revisor, en assistent eller en kollega. Alle ser kun det, de har brug for, og ændrer kun det, de må. Her er præcis hvad.",
+      "featureLink": "Funktionen Team og roller",
+      "cards": {
+        "owner": {
+          "who": "Den, der oprettede virksomheden i Billanta",
+          "body": "Ser og gør alt. Står til ansvar for virksomheden og er den eneste, der opsætter sikkerhedskopiering af data.",
+          "points": [
+            "Al fakturering, udgifter, bank og rapporter",
+            "Teamet, abonnementet, virksomhedsindstillinger og API-nøgler",
+            "Sikkerhedskopiering af data, og ingen andre",
+            "Ejerens rolle kan ikke ændres, og ejeren kan ikke fjernes"
+          ],
+          "link": "Mere for ejere"
+        },
+        "admin": {
+          "who": "Kontorchef, partner, højre hånd",
+          "body": "Driver virksomheden på ejerens vegne. Må næsten alt undtagen at opsætte sikkerhedskopiering af data.",
+          "points": [
+            "Al fakturering, udgifter, bank og rapporter",
+            "Inviterer kolleger og indstiller deres adgang",
+            "Virksomhedsindstillinger, abonnement, API-nøgler, import af historik",
+            "Forbinder bankkonti"
+          ],
+          "link": "Mere for assistenter"
+        },
+        "accountant": {
+          "who": "Ekstern revisor eller skatterådgiver",
+          "body": "Arbejder med bilag og eksport og holder sig ude af virksomhedens administration.",
+          "points": [
+            "Fakturaer, kontakter, udgifter og rapporter",
+            "Synkroniserer banken, men forbinder ikke nye konti",
+            "Bogføringseksport lige ved hånden",
+            "Ser ikke teamet, abonnementet eller API-nøglerne"
+          ],
+          "link": "Mere for revisorer"
+        },
+        "viewer": {
+          "who": "Partner, investor, kontrollant",
+          "body": "Kigger, ændrer intet. Passer til alle, der har brug for overblikket.",
+          "points": [
+            "Læser fakturaer, kontakter, udgifter, bank og rapporter",
+            "Kan ikke udstede, redigere eller slette noget",
+            "Ser ikke virksomhedsindstillingerne"
+          ]
+        }
+      },
+      "tableTitle": "Hvem må hvad",
+      "tableLead": "Hver rolles standardadgang. For revisor- og læseroller kan ejeren eller en administrator justere adgangen område for område.",
+      "table": {
+        "area": "Område",
+        "rows": {
+          "invoices": "Fakturaer",
+          "contacts": "Kontakter",
+          "expenses": "Udgifter",
+          "bank": "Bank og betalinger",
+          "reports": "Rapporter og eksport",
+          "settings": "Virksomhedsindstillinger",
+          "team": "Team og abonnement",
+          "import": "Import af historik",
+          "backups": "Sikkerhedskopiering af data"
+        },
+        "levels": {
+          "write": "Redigerer",
+          "read": "Læser",
+          "none": "Nej"
+        }
+      },
+      "tableNote": "Revisoren synkroniserer banken; nye konti forbindes af ejeren eller en administrator. Revisorer kan selv slå forfaldskalenderen til under integrationer. Alle kan forlade en virksomhed eller oprette deres egen.",
+      "presetsTitle": "Færdige profiler",
+      "presetsLead": "Vælg en profil, når du inviterer nogen, så indstilles adgangen for dig. Du kan altid justere den.",
+      "presets": {
+        "invoicer": {
+          "title": "Fakturerer",
+          "body": "Udsteder fakturaer og administrerer kontakter, læser banken. Ingen adgang til udgifter eller rapporter."
+        },
+        "expenses": {
+          "title": "Udgiftsassistent",
+          "body": "Registrerer udgifter og kvitteringer, læser fakturaer og kontakter."
+        },
+        "auditor": {
+          "title": "Skatterådgiver / revisor",
+          "body": "Læser alt, ændrer intet. Ideel til en gennemgang eller årsafslutningen."
+        },
+        "viewer": {
+          "title": "Kun læseadgang",
+          "body": "Ser fakturaer, kontakter og udgifter. Ikke banken eller rapporterne."
+        }
+      },
+      "demoTitle": "Se det med hver rolles øjne",
+      "demoLead": "Åbn demoen som ejer, revisor eller kollega med kun læseadgang. Overblikket, menuen og indstillingerne viser kun det, rollen kan.",
+      "faq": [
+        {
+          "q": "Hvor mange kan jeg invitere?",
+          "a": "Det afhænger af din plan, fra en enkelt bruger til et helt team. Se priserne for detaljer."
+        },
+        {
+          "q": "Betaler min revisor for en konto?",
+          "a": "Nej. Du inviterer vedkommende via e-mail, og revisoren logger ind med sin egen konto, som kan bruges til flere klienter."
+        },
+        {
+          "q": "Hvad ser et medlem på en side, de ikke kan bruge?",
+          "a": "Menuen og overblikket tilbyder kun det, de kan. Åbner de en skjult side fra et link, ser de en besked om, at de ikke har adgang til den."
+        },
+        {
+          "q": "Kan jeg se, hvem der har ændret hvad?",
+          "a": "Ja. Ændringshistorikken viser forfatteren, tidspunktet og den gamle og nye værdi for hver ændring."
+        },
+        {
+          "q": "Kan én person have forskellige roller i forskellige virksomheder?",
+          "a": "Ja. For eksempel ejer af sin egen virksomhed og revisor hos en klient."
+        }
+      ]
+    },
+    "owners": {
+      "seoTitle": "Billanta til virksomhedsejere: overblik, team og kontrol",
+      "eyebrow": "Til ejere",
+      "title": "Til virksomhedsejere",
+      "lead": "Du opretter virksomheden i Billanta og har det sidste ord. Du ser alt, inviterer dit team og bestemmer, hvem der må hvad.",
+      "cardsTitle": "Det får du som ejer",
+      "cards": {
+        "overview": {
+          "title": "Det fulde overblik",
+          "body": "Hvem skylder dig, hvad er forfaldent, omsætning og udgifter. Alt på én skærm, også på din telefon."
+        },
+        "team": {
+          "title": "Styr på dit team",
+          "body": "Under Indstillinger → Team inviterer du din revisor eller en assistent og justerer deres adgang område for område."
+        },
+        "audit": {
+          "title": "Ændringshistorik",
+          "body": "For hver faktura ser du, hvem der ændrede den, hvornår og hvorfor. Også når det var AI eller API'et."
+        },
+        "billing": {
+          "title": "Abonnement og indstillinger",
+          "body": "Du, eller en administrator, styrer planen, firmaoplysninger, nummerserier og API-nøgler."
+        },
+        "backups": {
+          "title": "Sikkerhedskopier kun gennem dig",
+          "body": "Kun ejeren bestemmer, hvor og hvor ofte virksomhedens data sikkerhedskopieres. Ingen andre kan omdirigere dem."
+        },
+        "companies": {
+          "title": "Flere virksomheder",
+          "body": "Tilføj endnu en virksomhed under samme login. Data og teams holdes adskilt. Afhænger af din plan."
+        }
+      },
+      "stepsTitle": "Sådan bygger du dit team",
+      "steps": [
+        {
+          "title": "Invitér din revisor",
+          "body": "Indtast e-mailen og rollen Revisor. Revisoren henter selv eksport og bilag, så du skal ikke sende noget."
+        },
+        {
+          "title": "Invitér en assistent",
+          "body": "Giv en kontorchef rollen Administrator. En, der kun fakturerer, får profilen Fakturerer."
+        },
+        {
+          "title": "Justér adgangen",
+          "body": "For revisor- og læseroller slår du enkelte områder til eller fra, f.eks. banken eller rapporterne."
+        },
+        {
+          "title": "Tjek historikken",
+          "body": "Aktivitet viser, hvem der ændrede hvad. En udstedt faktura kan kun rettes med en angivet årsag."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kan nogen i teamet fjerne mig?",
+          "a": "Nej. Ejeren kan ikke fjernes fra virksomheden, og ejerens rolle kan ikke ændres."
+        },
+        {
+          "q": "Hvorfor opsætter kun ejeren sikkerhedskopiering?",
+          "a": "En sikkerhedskopi indeholder alle virksomhedens data, så kun den, der står til ansvar for virksomheden, bestemmer, hvor den havner."
+        },
+        {
+          "q": "Hvad hvis min revisor stopper?",
+          "a": "Fjern vedkommende under Indstillinger → Team, så ophører adgangen med det samme. Dataene bliver i virksomheden."
+        },
+        {
+          "q": "Kan jeg se virksomheden, som min revisor ser den?",
+          "a": "I demoen, ja: åbn den i revisor- eller læsevisningen."
+        }
+      ]
+    },
+    "assistants": {
+      "seoTitle": "Billanta til assistenter og kontorchefer",
+      "eyebrow": "Til assistenter",
+      "title": "Til assistenter og kontorchefer",
+      "lead": "Håndterer du fakturaer og papirarbejde for en anden? Billanta giver dig den adgang, der passer: hele virksomheden eller kun fakturaer eller udgifter.",
+      "cardsTitle": "Den adgang, du kan få",
+      "cards": {
+        "admin": {
+          "title": "Administrator",
+          "body": "Du driver virksomheden for ejeren: fakturaer, udgifter, bank, team og indstillinger. Kun sikkerhedskopiering af data bliver hos ejeren."
+        },
+        "invoicer": {
+          "title": "Fakturerer",
+          "body": "Du udsteder fakturaer og holder styr på kontakter. Du ser bankbetalinger, men ikke udgifter eller rapporter."
+        },
+        "expenses": {
+          "title": "Udgiftsassistent",
+          "body": "Du registrerer udgifter og kvitteringer. Du ser fakturaer og kontakter, men ændrer dem ikke."
+        },
+        "contacts": {
+          "title": "Kontakter fra registret",
+          "body": "Tilføj en ny kunde via IČO, så hentes oplysningerne fra erhvervsregistret. Ingen genindtastning."
+        },
+        "tailored": {
+          "title": "En app, der passer til din rolle",
+          "body": "Overblikket, menuen, søgningen og mobilnavigationen viser kun de handlinger, du må udføre."
+        },
+        "limits": {
+          "title": "Klare grænser",
+          "body": "Indstillinger, du ikke kan bruge, viser en besked om, at administratorer styrer dem. Du kan ikke ødelægge noget."
+        }
+      },
+      "stepsTitle": "Kom i gang",
+      "steps": [
+        {
+          "title": "Acceptér invitationen",
+          "body": "Ejeren inviterer dig via e-mail. Log ind med din konto, eller opret en med det samme."
+        },
+        {
+          "title": "Kig rundt i overblikket",
+          "body": "Startskærmen viser kun det, du har adgang til: udkast, forfaldsdatoer eller udgifter."
+        },
+        {
+          "title": "Udsted eller registrer",
+          "body": "En fakturerer udsteder en faktura, en udgiftsassistent uploader en kvittering. Alt kommer med i ændringshistorikken."
+        },
+        {
+          "title": "Brug for mere?",
+          "body": "Bed ejeren eller en administrator om at udvide din adgang. Ændringen gælder med det samme."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hvad er forskellen på en administrator og ejeren?",
+          "a": "En administrator må næsten alt, hvad ejeren kan, men opsætter ikke sikkerhedskopiering af data og kan ikke fjerne ejeren eller ændre ejerens rolle."
+        },
+        {
+          "q": "Kan jeg arbejde for flere virksomheder?",
+          "a": "Ja. Ét login kan høre til flere virksomheder, med en anden rolle i hver."
+        },
+        {
+          "q": "Ser jeg som fakturerer udgifter eller overskud?",
+          "a": "Nej. Profilen Fakturerer har ingen adgang til udgifter eller rapporter."
+        },
+        {
+          "q": "Hvad hvis jeg forlader virksomheden?",
+          "a": "Du kan til enhver tid selv forlade en virksomhed. De fakturaer, du har udstedt, bliver i virksomheden."
+        }
+      ]
+    }
+  },
   "switchBanner": {
     "title": "Skifter du fra en anden app? Importér dine data på få minutter",
     "text": "Tag kontakter, udstedte fakturaer og din nummerserie med fra en eksport fra Fakturoid, iDoklad, SuperFaktura eller en anden app.",
@@ -5596,6 +7054,37 @@
       "text": "Fortæl os, hvem du er, og hvad du udsteder, så viser vi de påkrævede oplysninger for netop din situation."
     }
   },
+  "contact": {
+    "title": "Kontakt",
+    "lead": "Sådan når du os, hvem der driver Billanta, og hvor du finder hurtige svar.",
+    "emailTitle": "Skriv til os",
+    "emailBody": "Send spørgsmål om fakturering, din konto eller samarbejde med os på e-mail.",
+    "noEmailTitle": "Hvor du finder hjælp",
+    "noEmailBody": "Vi har endnu ingen offentlig e-mailadresse. Ofte stillede spørgsmål besvarer de mest almindelige spørgsmål, og du kan prøve appen uden konto i demoen.",
+    "helpTitle": "Hurtige svar",
+    "links": {
+      "faq": {
+        "title": "Ofte stillede spørgsmål",
+        "body": "Priser, moms, eksport til revisorer og andre almindelige spørgsmål."
+      },
+      "demo": {
+        "title": "Prøv demoen",
+        "body": "Appen med eksempeldata, uden tilmelding."
+      },
+      "accountants": {
+        "title": "Find en revisor",
+        "body": "Revisorer og firmaer, der arbejder med Billanta."
+      },
+      "partners": {
+        "title": "Til partnere",
+        "body": "Kurser, coworkings, fællesskaber og andre, der vil anbefale Billanta."
+      }
+    },
+    "operatorTitle": "Udbyder",
+    "privacyTitle": "Personoplysninger",
+    "privacyBody": "Udbyderen nævnt ovenfor er dataansvarlig for dine personoplysninger. Privatlivspolitikken forklarer, hvad vi behandler, og hvordan du bruger dine rettigheder (indsigt, berigtigelse, sletning med mere).",
+    "legalTitle": "Juridiske dokumenter"
+  },
   "amounts": {
     "hide": "Skjul beløb",
     "show": "Vis beløb"
@@ -5621,6 +7110,110 @@
     "packLeft": "{left} tilbage i pakker",
     "documentsOutPack": "Eller køb en pakke med 10 dokumenter, som gælder, indtil du har brugt dem."
   },
+  "securityPage": {
+    "seoTitle": "Fortrolig tilstand: hvad serveren ser, og hvad den ikke ser",
+    "eyebrow": "Sikkerhed",
+    "title": "Fortrolig tilstand: bilagsdata, som serveren ikke kan læse",
+    "lead": "Du kan kryptere bilagstekster, vedhæftede filer, kontakter og beløb direkte i din browser, hver del for sig. Serveren får kun krypterede data og har ingen nøgle til dem. Du kan prøve det og selv tjekke det her.",
+    "featuresLink": "Alle funktioner",
+    "demoTitle": "Prøv det",
+    "demoLead": "Ingen login nødvendig. Siden krypterer din sætning med samme kode som appen og sender den faktisk til serveren. Du ser side om side, hvad du skrev, hvad der blev sendt, og hvad serveren modtog. Appen krypterer kontakter og beløb på samme måde.",
+    "howTitle": "Sådan fungerer det",
+    "howSteps": [
+      {
+        "title": "Nøglen laves hos dig",
+        "body": "Når tilstanden slås til, opretter browseren en tilfældig AES-256-nøgle. Serveren får kun kopier af den låst med din adgangskode, passkey eller gendannelseskode."
+      },
+      {
+        "title": "Krypteret, før det sendes",
+        "body": "En tekst, en kontakt eller et beløb krypteres, før det forlader browseren. Hver vedhæftet fil får sin egen nøgle. Serveren gemmer kun en krypteret streng (enc:v1:…) og gør intet med den."
+      },
+      {
+        "title": "Dekrypteret kun hos dig",
+        "body": "Efter oplåsning holder browseren nøglen, så siden kan bruge den, men ikke læse dens indhold."
+      }
+    ],
+    "categoriesTitle": "Hvad du kan kryptere",
+    "categoriesLead": "Du slår de fire dele til hver for sig i indstillingerne, nu eller senere. Hver del slår kun de funktioner fra, der skulle læse netop de data på serveren. Indstillingerne viser den præcise liste, før du slår en del til.",
+    "categories": [
+      {
+        "title": "Tekster og noter",
+        "body": "Varebeskrivelser, teksten over og under varelinjerne og interne noter."
+      },
+      {
+        "title": "Vedhæftede filer og kvitteringer",
+        "body": "Filer på bilag og kvitteringer på udgifter. Hver fil har sin egen nøgle, og dens navn og type krypteres også. Serveren kender kun størrelsen og uploaddatoen."
+      },
+      {
+        "title": "Kontakter",
+        "body": "Navn, adresse, kontaktperson, telefon og note. E-mailen kun hvis du vil: Billanta sender så intet til den kunde, og du sender selv bilaget eller via link. Virksomhedsnummer, momsnummer og land forbliver læsbare. Erhvervsregistret får kun virksomhedsnummeret, og svaret gemmes ikke."
+      },
+      {
+        "title": "Beløb",
+        "body": "Priser, antal, momssatser, rabatter, totaler og betalinger. Serveren gemmer nuller i stedet, så ingen af dens summer indeholder et rigtigt beløb."
+      }
+    ],
+    "hiddenTitle": "Hvad serveren ikke ser (i de dele, du slår til)",
+    "hidden": [
+      "Varebeskrivelser og noter",
+      "Indhold, navne og typer af vedhæftede filer og kvitteringer",
+      "Navne, adresser, telefoner og noter for kontakter samt e-mails, hvis du vælger det",
+      "Priser, antal, moms, totaler og betalinger",
+      "Nøglen eller adgangskoden, der låser den op"
+    ],
+    "visibleTitle": "Hvad serveren altid ser, og hvorfor",
+    "visible": [
+      "Bilagsnummer og betalingsreference – til nummerering og matchning af betalinger",
+      "Udstedelses- og forfaldsdatoer – til rykkere",
+      "Valuta og bilagsstatus",
+      "Kontaktens virksomhedsnummer, momsnummer og land – til registre og momstjek",
+      "Kontaktens e-mail, medmindre du krypterer den – så bilaget kan sendes",
+      "Filstørrelser og uploaddatoer",
+      "Alt i de dele, du ikke har slået til"
+    ],
+    "browserTitle": "Hvad der bygges i din browser",
+    "browserLead": "Filer og beregninger, der kræver de krypterede data, samles kun af en browser med tilstanden låst op.",
+    "browser": [
+      "PDF, ISDOC, UBL og QR-betalingskoden",
+      "CSV-eksporten af bilag til din revisor",
+      "Momsangivelse, kontrolerklæring og EU-salgsliste",
+      "Søgning i krypterede tekster og kontakter",
+      "Kundelinket bærer nøglen efter #-tegnet. Browsere sender aldrig den del af adressen til serveren, så kun kundens browser åbner bilaget."
+    ],
+    "changesTitle": "Hvad der fungerer anderledes",
+    "changes": [
+      "Rykkere indeholder kun bilagsnummer, forfaldsdato og link, ingen krypterede data.",
+      "En betaling med matchende betalingsreference tilbydes til matchning, og du bekræfter den. Serveren kan ikke sammenligne beløb.",
+      "Hvis du krypterer en kontakts e-mail, sender Billanta intet til den kontakt. Du sender bilaget fra din egen mailboks eller via link."
+    ],
+    "cspTitle": "Browseren styrer, hvor siden må sende data hen",
+    "cspBody": "Appen, bilagslinks og denne side leveres med en Content-Security-Policy-header, der indeholder connect-src 'self'. Browseren afviser så selv enhver forespørgsel fra sådan en side til en anden server, selv hvis et script forsøgte. Dekrypteret tekst kan ikke slippe ud den vej.",
+    "cspHow": "Alle kan læse headeren: i dine browserværktøjer (F12, fanen Network) klikker du på den første forespørgsel, selve siden, og finder Content-Security-Policy i svarheaderne.",
+    "protectTitle": "At svække beskyttelsen kræver endnu et tjek",
+    "protect": [
+      "At slå kryptering fra for en del, fjerne en oplåsningsmetode eller udskifte boksens adgangskode eller gendannelseskode virker kun efter et nyt tjek: en tofaktorkode, din adgangskode eller en passkey.",
+      "Login eller tofaktorgodkendelse låser ikke boksen op. Kun boksens adgangskode, en passkey eller gendannelseskoden åbner nøglen.",
+      "På din egen enhed kan du få oplåsningen husket. Nøglen gemmes i browseren på en måde, så den ikke kan læses eller kopieres. Knappen Lås eller at logge ud fjerner den."
+    ],
+    "limitsTitle": "Hvor grænserne går",
+    "limitsLead": "Nogle ting virker ikke for krypterede bilag, fordi serveren skulle læse dataene. Andre grænser kommer af, hvordan nettet fungerer.",
+    "limits": [
+      "Afsendelse via Peppol: loven kræver, at den sendte XML forbliver arkiveret på serveren i læsbar form.",
+      "Kortbetalinger, delbetalinger og AI-forslag med beløb, for bilag med krypterede beløb.",
+      "Eksport, som serveren bygger uden din browser, f.eks. den automatiske sikkerhedskopi eller afsendelse af filer til din revisor via SFTP: krypterede data forbliver krypterede i dem. Pohoda, Money S3, CSV og indberetninger bygges af din browser, efter du har låst op.",
+      "AI får en krypteret tekst eller kvittering først, når du udtrykkeligt bekræfter det. Den passerer serveren én gang og gemmes ikke.",
+      "Vores server leverer appens kode. Hvis den blev kompromitteret, kunne den levere anden kode. At offentliggøre koden og hashværdierne gør sådan en ændring opdagelig, men forhindrer den ikke i sig selv.",
+      "Når du e-mailer et krypteret bilag med dets PDF, passerer filen serveren én gang, fordi det er derfra, e-mail sendes. Appen fortæller dig det først, og serveren hverken gemmer eller logger den. Sender du kun linket, får serveren aldrig de krypterede data.",
+      "Reglen connect-src gælder for en side, der indlæses direkte. Går du fra den offentlige side ind i appen uden genindlæsning, gælder reglen fra den side, du kom fra, indtil du genindlæser.",
+      "Alle med adgang til din oplåste browser kan se dataene. Tilstanden beskytter mod serveren, ikke mod nogen ved din computer.",
+      "Hvis du glemmer både adgangskoden og gendannelseskoden og ikke har nogen passkey, kan ingen gendanne de krypterede data, heller ikke vi."
+    ],
+    "verifyTitle": "Tjek af koden",
+    "verifyLead": "Hvert build skriver SHA-256-hashværdierne af krypteringskoden i en offentlig fil. Din browser kan beregne dem igen lige her.",
+    "planned": [
+      "Vi offentliggør også en kopi af krypteringskoden i sit eget GitHub-repository, så dens historik også er offentlig uden for vores server."
+    ]
+  },
   "stepUp": {
     "title": "Bekræft, at det er dig",
     "loading": "Indlæser…",
@@ -5645,6 +7238,72 @@
       "passkey_failed": "Adgangsnøglen kunne ikke bekræftes. Prøv igen, eller indtast din kode eller adgangskode."
     },
     "usePasskey": "Bekræft med en adgangsnøgle"
+  },
+  "developers": {
+    "seoTitle": "Billanta til platforme: forbind virksomheder, og fakturér ordrer",
+    "title": "Billanta til platforme",
+    "lead": "Lad virksomhederne på din platform forbinde deres Billanta-konto med få klik, send derefter hver betalt ordre, og få fakturaen tilbage. OAuth 2.0 med PKCE, ét endpoint til ordrer, sikkert at gentage.",
+    "cta": "Bed om en app",
+    "apiReference": "Fuld API-reference",
+    "register": {
+      "title": "1. Registrer din app",
+      "body": "Skriv til os med din apps navn, website og de præcise redirect-URI'er (https, eller http på localhost til udvikling). Vi registrerer appen og sender dig et client_id og, for serverapps, en client_secret. Hemmeligheden vises én gang; vi gemmer kun dens hash.",
+      "keys": "Bygger du til en enkelt virksomhed? En API-nøgle fra Indstillinger → API-nøgler virker med de samme endpoints og kræver ingen OAuth."
+    },
+    "oauth": {
+      "title": "2. Forbind en virksomhed (OAuth 2.0 + PKCE)",
+      "intro": "Forløbet er det almindelige authorization code-forløb. PKCE med S256 er påkrævet for alle apps.",
+      "step1": "Send brugeren til authorize-URL'en nedenfor med dit client_id, redirect_uri, scope, state og code_challenge.",
+      "step2": "Brugeren logger ind, vælger virksomheden og ser, hvad din app vil kunne. Kun en ejer eller administrator kan tillade det.",
+      "step3": "Vi omdirigerer tilbage til din redirect_uri med code og state (eller error=access_denied). Koden er gyldig i 5 minutter og virker én gang.",
+      "step4": "Din server bytter koden til tokens ved token-endpointet.",
+      "token": "Byt koden (klientgodkendelse via HTTP Basic eller client_id og client_secret i body; offentlige apps sender kun client_id):",
+      "refresh": "Access tokens varer en time. Refresh tokens varer 90 dage og roterer: hver fornyelse returnerer et nyt, og det gamle holder op med at virke. Bruges et gammelt refresh token igen, afbrydes appens forbindelse, fordi det betyder, at tokenet er lækket.",
+      "revoke": "For at afbryde forbindelsen fra din side sender du tokenet med POST til /api/v1/oauth/revoke. Virksomheden kan også altid afbryde din app under Indstillinger → Forbundne apps."
+    },
+    "scopes": {
+      "title": "Scopes",
+      "read": "læs fakturaer, kontakter og virksomhedsindstillinger.",
+      "write": "opret og redigér udkast og kontakter. Omfatter read.",
+      "issueOrders": "udsted fakturaer for ordrer via from-order. Omfatter write. Virker kun, når virksomheden har slået udstedelse af ordrer til i sine indstillinger."
+    },
+    "fromOrder": {
+      "title": "3. Send en ordre: POST /api/v1/invoices/from-order",
+      "body": "Ét kald pr. ordre med access tokenet som Bearer-token. Billanta finder eller opretter kunden og opretter fakturaen.",
+      "fieldOrder": "order.id er dit eget ordre-id (op til 100 tegn). order.paid (standard true) markerer fakturaen som betalt og forfalden samme dag.",
+      "fieldCustomer": "customer er køberen, som du kender vedkommende. Vi matcher en eksisterende kontakt efter virksomhedsnummer, derefter momsnummer, derefter e-mail. Du kan sende contact_id i stedet.",
+      "fieldIssue": "issue: true beder om en udstedt faktura. Uden det, eller når noget ikke tillader det, får du et udkast, som virksomheden kan gennemgå.",
+      "fieldRest": "Resten er den sædvanlige fakturabody: currency, line_items, datoer, variabelt symbol, noter osv. Se API-referencen.",
+      "response": "Svaret oplyser, om fakturaen blev udstedt, og hvis ikke, hvorfor:"
+    },
+    "idempotency": {
+      "title": "Gentagelser er sikre",
+      "body": "Hver app (eller API-nøgle) og ordre-id giver præcis én faktura. Sender du samme ordre igen, returneres den første faktura med replayed: true, selv hvis det første kald stadig kører. Har virksomheden siden slettet fakturaen, får du 409 order_invoice_deleted, og der oprettes ingen ny faktura."
+    },
+    "issuing": {
+      "title": "Hvornår en faktura udstedes",
+      "body": "Udstedelse kræver tilvalg på begge sider: dit token skal have scopet invoices:issue_orders, og virksomheden skal slå udstedelse af ordrer til under Indstillinger → Forbundne apps. Virksomheden sætter også et dagligt antal og et største beløb. En ordre over en grænse afvises aldrig; den bliver et udkast med en årsag, og virksomheden udsteder den med ét klik.",
+      "reasonsIntro": "Værdier for draft_reason:"
+    },
+    "reasons": {
+      "issue_not_requested": "du sendte issue: false.",
+      "scope_missing": "tokenet har ikke invoices:issue_orders.",
+      "order_issuing_off": "virksomheden har ikke slået udstedelse af ordrer til.",
+      "issuer_missing": "personen, der slog det til, er ikke længere ejer eller administrator.",
+      "daily_limit_reached": "den daglige grænse for udstedte ordrefakturaer er nået.",
+      "amount_over_limit": "fakturaen er større, end virksomheden tillader.",
+      "rate_unavailable": "valutakursen for valutaen var ikke tilgængelig.",
+      "issue_failed": "selve udstedelsen mislykkedes, f.eks. på grund af planens månedlige grænse."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "body": "En virksomhed kan tilføje webhooks under Indstillinger → Integrationer, f.eks. for invoice_paid, og vælge JSON som format. Hver forespørgsel er en POST med denne body. Når webhooken har en hemmelighed, indeholder headeren X-Billanta-Signature sha256= plus HMAC-SHA256 af den rå body, så du kan tjekke, at den kom fra os."
+    },
+    "examples": {
+      "title": "Eksempler",
+      "node": "Node.js (18 eller nyere) med den indbyggede fetch:",
+      "curl": "Det samme med curl:"
+    }
   },
   "whatsNew": {
     "button": "Nyheder",
