@@ -12094,6 +12094,107 @@
     "aiReviewed": "Den här artikeln skrevs med hjälp av AI och granskades av en person före publicering. Om du hittar ett fel, <contact>hör av dig</contact>.",
     "toc": "Innehåll"
   },
+  "adminBlog": {
+    "title": "Blogg",
+    "description": "Kön med AI-utkast och alla inlägg. Inget publiceras utan ett klick.",
+    "empty": "Inga inlägg än.",
+    "editTitle": "Redigera inlägg",
+    "warningCount": "{n, plural, one {# varning} other {# varningar}}",
+    "status": {
+      "draft": "Utkast",
+      "pending_review": "Att granska",
+      "published": "Publicerat",
+      "rejected": "Avvisat"
+    },
+    "kind": {
+      "manual": "Manuellt",
+      "tax_deadlines": "Skattefrister",
+      "brief": "AI från en brief",
+      "tool_howto": "Guide till verktyg",
+      "trade_invoicing": "Fakturering per bransch"
+    },
+    "drafts": {
+      "taxTitle": "Skattefrister för en månad",
+      "taxHint": "AI skriver inledningen och tipsen; listan över frister byggs av koden från skattekalendern.",
+      "year": "År",
+      "month": "Månad",
+      "generate": "Skapa utkast",
+      "briefTitle": "Inlägg från en brief",
+      "briefHint": "Ange ett ämne, kontrollerade fakta och källor. AI skriver ett utkast utifrån dem (högst 3 i veckan).",
+      "topic": "Ämne",
+      "nothingNew": "Den månaden har redan ett inlägg eller har inga frister.",
+      "created": "Utkast skapat."
+    },
+    "fields": {
+      "locale": "Språk",
+      "slug": "Slug",
+      "translationKey": "Översättningsnyckel",
+      "title": "Rubrik",
+      "description": "Sammanfattning",
+      "body": "Brödtext",
+      "bodyHint": "Skilj stycken åt med en tom rad. Tillåtet: ## rubrik, ### underrubrik, - punkter, **fetstil**, [länk](https://…).",
+      "sources": "Källor",
+      "sourcesPlaceholder": "Rubrik | https://…  (en per rad)",
+      "facts": "Fakta",
+      "factsHint": "Underlag för kontrollerna: varje tal i texten måste finnas här eller i en källrubrik. Tomt = tal kontrolleras inte."
+    },
+    "warningsTitle": "Kontrollerna hittade problem",
+    "warningsAfterSave": "Varningarna räknas om när du sparar.",
+    "edit": "Redigera",
+    "preview": "Förhandsvisning",
+    "save": "Spara",
+    "saved": "Sparat.",
+    "publishAnyway": "Jag har läst varningarna, publicera ändå",
+    "publish": "Publicera",
+    "published": "Inlägget är publicerat.",
+    "reject": "Avvisa",
+    "rejected": "Inlägget är avvisat.",
+    "unpublish": "Avpublicera",
+    "unpublished": "Inlägget är tillbaka bland utkasten.",
+    "delete": "Radera",
+    "deleteConfirm": "Radera det här inlägget? Det går inte att ångra.",
+    "deleted": "Raderat.",
+    "saveBeforePublish": "Det är den sparade versionen som publiceras. Spara dina ändringar först.",
+    "errors": {
+      "post_has_warnings": "Inlägget har varningar. Kryssa i rutan för att bekräfta att du har läst dem.",
+      "slug_taken": "Den sluggen finns redan på det här språket.",
+      "weekly_draft_limit": "Tre utkast från en brief har redan skapats den här veckan. Försök igen nästa vecka.",
+      "ai_platform_unavailable": "AI är inte konfigurerat (ingen API-nyckel).",
+      "ai_refused": "AI:n avböjde att skriva det här inlägget. Ändra briefen.",
+      "ai_unparseable": "AI-svaret kunde inte bearbetas. Försök igen.",
+      "generic": "Åtgärden misslyckades ({code})."
+    },
+    "warnings": {
+      "title_length": "Rubriken bör vara 10–140 tecken.",
+      "description_length": "Sammanfattningen bör vara 50–320 tecken.",
+      "body_too_short": "Brödtexten är för kort.",
+      "body_truncated": "Brödtexten slutar inte med en hel mening; den kan vara avklippt.",
+      "no_sources": "Inga källor.",
+      "banned_phrase": "Texten innehåller ett förbjudet löfte eller uttryck (t.ex. ”garanterat”).",
+      "raw_html": "Texten innehåller HTML.",
+      "bad_link": "Länkar får bara peka på https:// eller på en sida på den här webbplatsen (/…).",
+      "unknown_number": "Texten innehåller ett tal som inte finns i fakta eller källorna.",
+      "absolute_claim": "Texten säger ”alltid” eller ”aldrig” där fakta inte gör det.",
+      "em_dash": "Texten innehåller ett långt tankstreck (em dash). Använd det korta tankstrecket ”–”.",
+      "law_reference": "Texten hänvisar till en paragraf som inte finns i fakta, eller till en lag utan känd länk."
+    },
+    "autopublish": {
+      "title": "Automatiska inlägg",
+      "hint": "Utkast från våra egna data (verktyg, typer av verksamhet). En påslagen typ publiceras av sig själv bara när den klarar alla kontroller, inte handlar om en lagändring och högst {n} automatiska inlägg har gått ut på det språket de senaste 7 dagarna. Allt annat väntar på godkännande, inlägg om skattefrister gör det alltid.",
+      "kinds": {
+        "tool_howto": "En ny guide varje tisdag, på tjeckiska och slovakiska.",
+        "trade_invoicing": "En ny bransch varje tisdag, på tjeckiska och slovakiska."
+      },
+      "thisWeek": "Automatiskt publicerade de senaste 7 dagarna: cs {cs}/{n}, sk {sk}/{n}.",
+      "on": "Automatisk publicering är på.",
+      "off": "Automatisk publicering är av.",
+      "topic": "Typ av inlägg",
+      "draftNext": "Skriv nästa ämne",
+      "allWritten": "Varje ämne av den här typen har redan ett inlägg på det språket.",
+      "published": "Inlägget klarade alla kontroller och är publicerat.",
+      "badge": "auto"
+    }
+  },
   "unsubscribe": {
     "title": "Avsluta prenumeration",
     "intro": "Du slutar få {what} för {company}. Andra mejl fortsätter att komma.",
@@ -12285,6 +12386,53 @@
       "ADIS": "Från det tjeckiska registret över momsbetalare",
       "VIES": "Från EU:s VIES-system",
       "none": "Okänd källa"
+    }
+  },
+  "adminAccountants": {
+    "title": "Katalog över redovisningskonsulter – granskning",
+    "description": "Nya och redigerade profiler visas inte i katalogen förrän du godkänner dem.",
+    "loadError": "Det gick inte att läsa in profilerna.",
+    "statusLabel": "Profilens status",
+    "status": {
+      "pending": "Att granska",
+      "approved": "Godkänd",
+      "rejected": "Avvisad",
+      "withdrawn": "Återkallad"
+    },
+    "empty": "Inget här.",
+    "updated": "redigerad {date}",
+    "ico": "Organisationsnummer",
+    "fields": {
+      "places": "Område",
+      "services": "Tjänster",
+      "languages": "Språk",
+      "price": "Pris",
+      "contact": "Kontakt"
+    },
+    "note": "Anteckning till redovisningskonsulten",
+    "notePlaceholder": "Valfritt. Ange orsaken vid avvisning.",
+    "approve": "Godkänn",
+    "reject": "Avvisa",
+    "approved": "Profilen godkänd.",
+    "rejected": "Profilen avvisad.",
+    "changed": "Redovisningskonsulten har redigerat profilen under tiden. Den nya versionen är inläst, granska den igen.",
+    "failed": "Åtgärden misslyckades",
+    "withdrawnHint": "Redovisningskonsulten har återkallat profilen. Du kan granska den igen när de sparar den.",
+    "partner": {
+      "label": "Partnerprogram",
+      "status": {
+        "none": "Inte begärt",
+        "pending": "Väntar på godkännande",
+        "approved": "Godkänt",
+        "rejected": "Avvisat"
+      },
+      "withListing": "Godkänn också partnerprogrammet för redovisningskonsulter",
+      "approve": "Godkänn partnerprogram",
+      "reject": "Avvisa partnerprogram",
+      "revoke": "Återkalla partnerprogram",
+      "approvedToast": "Partnerprogrammet godkänt.",
+      "rejectedToast": "Partnerprogrammet avvisat.",
+      "notReviewable": "Partnerprogrammet kan bara godkännas tillsammans med en godkänd profil."
     }
   },
   "annualEstimate": {
@@ -12890,6 +13038,53 @@
       "not_found": "Klasser är inte påslagna.",
       "forbidden": "Begäran avvisades. Ladda om sidan och försök igen."
     }
+  },
+  "adminClassroom": {
+    "title": "Klassrum – ansökningar från lärare",
+    "description": "Kontrollera skolan och läraren. Ett godkännande verifierar också skolan och dess e-postdomän.",
+    "loadError": "Det gick inte att läsa in ansökningarna.",
+    "empty": "Inga ansökningar.",
+    "status": {
+      "pending": "Väntar",
+      "approved": "Godkänd",
+      "rejected": "Avvisad"
+    },
+    "emailVerified": "e-post verifierad",
+    "emailUnverified": "e-post inte verifierad",
+    "ico": "Org.nr",
+    "fields": {
+      "school": "Skola",
+      "address": "Adress",
+      "web": "Webbplats",
+      "schoolState": "Skolans status",
+      "subject": "Ämne",
+      "expectedStudents": "Elever",
+      "invited": "Inbjudan",
+      "note": "Anteckning"
+    },
+    "verification": {
+      "pending": "ej verifierad",
+      "verified": "verifierad",
+      "rejected": "avvisad"
+    },
+    "suspended": "avstängd",
+    "invitedYes": "inbjuden av en kollega från skolan",
+    "domain": "Skolans e-postdomän",
+    "domainHint": "Kollegor på den här domänen godkänns automatiskt. Fyll bara i den när du har kontrollerat att den tillhör skolan (inte gmail och liknande).",
+    "note": "Anteckning",
+    "noteHint": "Vid avvisning skickas den via e-post till läraren.",
+    "approve": "Godkänn",
+    "reject": "Avvisa",
+    "approved": "Läraren godkänd.",
+    "rejected": "Ansökan avvisad.",
+    "suspend": "Stäng av skolan",
+    "unsuspend": "Återställ skolan",
+    "suspendConfirm": "Stänga av {school}? Alla dess klasser stängs för nya elever och dess lärare förlorar åtkomst till elevernas företag.",
+    "suspendedDone": "Skolan avstängd.",
+    "unsuspended": "Skolan återställd.",
+    "failed": "Misslyckades",
+    "rejectConfirm": "Avvisa {name}? Deras klasser avslutas och förblir skrivskyddade i 30 dagar, och de tas bort från andra klasser.",
+    "manage": "Hantera"
   },
   "offline": {
     "offline": "Offline",
@@ -13734,6 +13929,61 @@
       "contactBody": "Berätta om er plattform och era handlare. Vi skickar en kod, en QR-kod och en kort text ni kan använda."
     }
   },
+  "adminPosters": {
+    "title": "Affischer och flygblad",
+    "description": "A4- och A5-affischer och A6-flygblad med QR-kod för skolor, kreatörer, evenemang och kommunala anslagstavlor. Klara att skriva ut, även i svartvitt.",
+    "fields": {
+      "template": "Målgrupp",
+      "lang": "Affischens språk",
+      "target": "Vart QR-koden leder",
+      "size": "Format",
+      "promo": "Kampanjkod (valfritt)",
+      "event": "Evenemangets namn (valfritt)",
+      "tabs": "Avrivningsremsor"
+    },
+    "templates": {
+      "school": "Skolor",
+      "courses": "Omskolnings- och starta eget-kurser",
+      "creators": "Kreatörer och frilansare",
+      "communities": "Gemenskaper för småföretag",
+      "event": "Evenemang (workshop, träff)",
+      "coworking": "Coworking (för medlemmar)",
+      "local": "Lokala hantverkare (anslagstavla)",
+      "expats": "Expats (engelska)",
+      "generic": "Allmän"
+    },
+    "langs": {
+      "cs": "Tjeckiska",
+      "sk": "Slovakiska",
+      "en": "Engelska"
+    },
+    "targets": {
+      "demo": "Demo",
+      "pricing": "Priser",
+      "signup": "Registrering",
+      "home": "Startsida",
+      "forSchools": "Sidan för skolor",
+      "forCreators": "Sidan för kreatörer",
+      "events": "Sidan för evenemang",
+      "forCourses": "För kurser (/for-courses)",
+      "forCommunities": "För gemenskaper (/for-communities)",
+      "forExpats": "För expats (/for-expats)"
+    },
+    "sizes": {
+      "a4": "A4-affisch",
+      "a3": "A3-affisch",
+      "a5": "A5-affisch",
+      "a6": "A6-flygblad",
+      "a6x4": "A6-flygblad, 4 på ett A4-ark"
+    },
+    "eventPlaceholder": "t.ex. Startup Weekend Brno",
+    "tabsHint": "Remsor med QR-kod och adress att riva av, för anslagstavlor.",
+    "apply": "Uppdatera förhandsvisning",
+    "print": "Skriv ut",
+    "printHint": "Ställ in skalan på 100 % i utskriftsdialogen och stäng av sidhuvud och sidfot. Välj Spara som PDF för en PDF.",
+    "qrTarget": "QR-koden leder till:",
+    "promoHint": "Med en kod leder QR-koden till /join/KOD och koden skrivs ut stort så att man kan skriva in den."
+  },
   "posters": {
     "scan": "Skanna eller besök",
     "codeLabel": "Din kod",
@@ -13941,6 +14191,68 @@
       "promo_plan_conflict": "Företaget har en annan plan betald. Koden kan lösas in när den perioden är slut.",
       "promo_rate_limited": "För många försök. Försök igen om en timme.",
       "forbidden": "Bara företagets ägare eller en administratör kan lösa in en kampanjkod."
+    }
+  },
+  "adminPromoCodes": {
+    "title": "Kampanjkoder",
+    "description": "Koder för evenemang, kreatörer och skolor. En kod stängs av, raderas aldrig – företag som har löst in den behåller den.",
+    "loadError": "Det gick inte att läsa in kampanjkoderna.",
+    "empty": "Inga kampanjkoder än.",
+    "failed": "Misslyckades",
+    "created": "Koden skapad.",
+    "activated": "Koden påslagen.",
+    "deactivated": "Koden avstängd.",
+    "activate": "Slå på",
+    "deactivate": "Stäng av",
+    "inactive": "av",
+    "validity": "giltig {from} – {until}",
+    "used": "{used} inlösta",
+    "usedOf": "{used} / {max} inlösta",
+    "paying": "{count, plural, one {# betalande} other {# betalande}}",
+    "kind": {
+      "event": "Evenemang",
+      "creator": "Kreatör",
+      "school": "Skola",
+      "other": "Annat"
+    },
+    "form": {
+      "title": "Ny kod",
+      "code": "Kod",
+      "kind": "Typ",
+      "benefitType": "Förmån",
+      "trialDays": "Provdagar",
+      "freeMonths": "Gratis månader",
+      "value": "Belopp",
+      "plan": "Plan",
+      "maxRedemptions": "Max. inlösningar",
+      "unlimited": "obegränsat",
+      "ownerLabel": "Tillhör",
+      "ownerPlaceholder": "t.ex. Startup Week Brno",
+      "validFrom": "Giltig från",
+      "validUntil": "Giltig till",
+      "note": "Anteckning",
+      "submit": "Skapa kod",
+      "referralCode": "Kreatörens värvningskod",
+      "referralPlaceholder": "valfritt, ger belöningen",
+      "businessPreset": "Typ av verksamhet",
+      "presetNone": "låt dem välja",
+      "defaultLocale": "Sidans språk",
+      "localeVisitor": "besökarens eget",
+      "moreDetails": "Fler inställningar"
+    },
+    "errors": {
+      "code_taken": "Den koden finns redan.",
+      "invalid_dates": "Slutdatumet är före startdatumet.",
+      "referral_unknown": "Det finns ingen sådan värvningskod."
+    },
+    "referrer": "värvare {code}",
+    "copyLink": "Kopiera länk",
+    "copied": "Länken kopierad.",
+    "downloadQr": "Ladda ner QR-kod",
+    "locale": {
+      "cs": "Tjeckiska",
+      "sk": "Slovakiska",
+      "en": "Engelska"
     }
   },
   "join": {
@@ -14842,6 +15154,52 @@
         "user_not_found": "Kontot hittades inte.",
         "failed": "Det gick inte att spara."
       }
+    }
+  },
+  "adminNewsletter": {
+    "title": "Nyhetsbrev",
+    "description": "Nyheter till prenumeranter med bekräftat samtycke. Ett utskick går ut i omgångar via e-postkön, alltid med en avregistreringslänk.",
+    "loadError": "Det gick inte att läsa in nyhetsbrevet.",
+    "stats": "Prenumeranter",
+    "statuses": {
+      "pending": "Väntar på bekräftelse",
+      "confirmed": "Bekräftade",
+      "unsubscribed": "Avregistrerade"
+    },
+    "topicCounts": "Per ämne (bekräftade)",
+    "newIssue": "Nytt utskick",
+    "draftFromBlog": "Utkast från blogg och frister",
+    "locale": "Språk",
+    "country": "Land",
+    "allCountries": "Tjeckien och Slovakien",
+    "topics": "Ämnen (vem som får det)",
+    "subject": "Ämne",
+    "body": "Brödtext (markdown: ## rubrik, - punkter, **fetstil**, [länk](https://…))",
+    "save": "Spara utkast",
+    "delete": "Radera",
+    "deleteConfirm": "Radera det här utkastet?",
+    "preview": "Förhandsvisning",
+    "send": "Skicka",
+    "sendConfirm": "Skicka det här utskicket till {count} prenumeranter? Det går inte att ångra.",
+    "audience": "Mottagare: {count}",
+    "queued": "I kö: {count}",
+    "issues": "Utskick",
+    "noIssues": "Inga utskick än.",
+    "issueStatuses": {
+      "draft": "Utkast",
+      "sending": "Skickas",
+      "sent": "Skickat"
+    },
+    "edit": "Redigera",
+    "close": "Stäng",
+    "saved": "Sparat",
+    "sendStarted": "Utskicket har startat",
+    "errors": {
+      "issue_not_editable": "Ett skickat utskick kan inte redigeras.",
+      "issue_already_sent": "Utskicket har redan skickats.",
+      "issue_not_found": "Utskicket hittades inte.",
+      "unsubscribe_unavailable": "Signeringsnyckeln för avregistreringslänkar saknas.",
+      "failed": "Åtgärden misslyckades."
     }
   },
   "embeds": {
@@ -17348,6 +17706,41 @@
       "curl": "Samma sak med curl:"
     }
   },
+  "adminOAuthClients": {
+    "title": "Plattformsappar",
+    "description": "Appar som kan erbjuda ”Anslut Billanta”. Appar stängs av, raderas aldrig.",
+    "loadError": "Apparna kunde inte läsas in.",
+    "new": "Registrera en app",
+    "newTitle": "Ny app",
+    "editTitle": "Redigera app",
+    "edit": "Redigera",
+    "rotate": "Ny hemlighet",
+    "disable": "Stäng av",
+    "enable": "Slå på",
+    "disabled": "(av)",
+    "public": "publik app, ingen hemlighet",
+    "empty": "Ingen app är registrerad än.",
+    "cancel": "Avbryt",
+    "save": "Spara",
+    "saved": "Sparat.",
+    "created": "Appen är registrerad: {clientId}",
+    "saveFailed": "Inte sparat: {error}",
+    "confirmDisable": "Stänga av {name}? Alla dess tokens slutar fungera direkt.",
+    "confirmRotate": "Skapa en ny hemlighet för {name}? Den nuvarande slutar fungera direkt.",
+    "secretTitle": "Client secret för {clientId}",
+    "secretWarning": "Kopiera den nu och skicka den säkert till utvecklaren. Den visas inte igen.",
+    "copy": "Kopiera",
+    "done": "Klart",
+    "fields": {
+      "name": "Namn som visas för användare",
+      "homepage": "Webbplats",
+      "redirectUris": "Omdirigerings-URI:er",
+      "redirectUrisHint": "En per rad. Måste stämma exakt. Bara https, eller http på localhost.",
+      "confidential": "Serverapp med client secret",
+      "confidentialHint": "Lämna omarkerat för en mobil- eller webbläsarapp som inte kan hålla en hemlighet.",
+      "scopes": "Behörigheter som appen får be om"
+    }
+  },
   "changelog": {
     "seoTitle": "Billantas ändringslogg – vad vi har lagt till och rättat",
     "title": "Ändringslogg",
@@ -17453,6 +17846,120 @@
       "rate_limited": "För många förfrågningar på en gång. Försök igen om en stund.",
       "voting_closed": "Röstningen på det här är stängd.",
       "not_signed_in": "Logga in först."
+    }
+  },
+  "adminChangelog": {
+    "title": "Ändringslogg",
+    "description": "Varje ändring har en rad per språk med gemensam serienyckel. När den första raden publiceras läggs den upp på Discord om webhooken är inställd.",
+    "new": "Ny post",
+    "empty": "Inga poster än.",
+    "announced": "annonserad på Discord",
+    "addTranslation": "Lägg till översättning",
+    "published": "Publicerad",
+    "draft": "Utkast",
+    "editTitle": "Redigera post",
+    "fields": {
+      "locale": "Språk",
+      "kind": "Typ",
+      "publishedAt": "Publiceringsdatum",
+      "slug": "Slug (URL)",
+      "seriesKey": "Serienyckel",
+      "title": "Rubrik",
+      "body": "Text (Markdown)"
+    },
+    "seriesHint": "Översättningar av samma ändring delar serienyckel. En tom nyckel blir sluggen.",
+    "edit": "Redigera",
+    "preview": "Förhandsvisning",
+    "bodyHint": "Markdown, som i bloggen. Första stycket är utdraget som visas i appen.",
+    "save": "Spara",
+    "saved": "Sparat.",
+    "publish": "Publicera",
+    "publishedToast": "Publicerad.",
+    "unpublish": "Avpublicera",
+    "unpublished": "Avpublicerad.",
+    "delete": "Radera",
+    "deleteConfirm": "Radera den här raden? Det går inte att ångra.",
+    "deleted": "Raderad.",
+    "announcedHint": "Den här ändringen har redan annonserats på Discord.",
+    "notAnnouncedHint": "Inte publicerad på Discord än (webhooken är inte inställd eller inlägget misslyckades).",
+    "errors": {
+      "generic": "Det gick inte att spara.",
+      "slug_taken": "Den här sluggen finns redan på det här språket.",
+      "series_locale_taken": "Den här serien har redan en rad på det här språket."
+    }
+  },
+  "adminFeedback": {
+    "title": "Feedback",
+    "description": "Godkänn idéer för den publika tavlan, läs felrapporter och sätt status. När en post flyttas till Planerad, Klar eller Avböjd får författaren ett mejl en gång, om de inte har stängt av det.",
+    "filter": "Filtrera efter granskning",
+    "filters": {
+      "pending": "Att granska",
+      "approved": "Godkända",
+      "rejected": "Avvisade",
+      "all": "Alla"
+    },
+    "empty": "Inget här.",
+    "reviewed": {
+      "pending": "Tillbaka i granskning.",
+      "approved": "Godkänd.",
+      "rejected": "Avvisad."
+    },
+    "votes": "{n, plural, one {# röst} other {# röster}}",
+    "author": "Författare",
+    "page": "Sida",
+    "mailed": "Mejl skickat för status",
+    "approve": "Publicera",
+    "accept": "Acceptera",
+    "reject": "Avvisa",
+    "delete": "Radera",
+    "deleteConfirm": "Radera den här posten och dess röster?",
+    "deleted": "Raderad.",
+    "bugPrivate": "Felrapporter visas aldrig publikt, inte ens när de har accepterats.",
+    "status": "Status",
+    "note": "Teamets anteckning (publik)",
+    "saveStatus": "Spara status",
+    "statusSaved": "Status sparad.",
+    "statusSavedMailed": "Status sparad och författaren har fått ett mejl.",
+    "mailHint": "Författaren får högst ett mejl per status.",
+    "errors": {
+      "generic": "Åtgärden misslyckades."
+    }
+  },
+  "adminSiteBanner": {
+    "title": "Webbplatsbanner",
+    "description": "Ett meddelande högst upp på webbplatsen och i appen. Besökare kan stänga det; det visas igen när texten eller utgångstiden ändras.",
+    "live": "Bannern visas nu.",
+    "hidden": "Bannern visas inte nu.",
+    "fields": {
+      "enabled": "Visa bannern",
+      "preset": "Förinställd text",
+      "severity": "Färg",
+      "at": "Tid för underhåll",
+      "customText": "Egen text",
+      "expiresAt": "Dölj efter"
+    },
+    "presets": {
+      "none": "Ingen (bara egen text)",
+      "maintenance": "Planerat underhåll",
+      "incident": "Tekniska problem",
+      "new_feature": "Ny funktion"
+    },
+    "severities": {
+      "info": "Info",
+      "warn": "Varning",
+      "err": "Driftstörning"
+    },
+    "customTextHint": "Visas som den är på alla språk, så skriv den på tjeckiska och engelska, eller använd bara en förinställning.",
+    "expiresHint": "Tomt betyder att den visas tills du stänger av den.",
+    "preview": "Förhandsvisning",
+    "previewEmpty": "Välj en förinställning eller skriv en egen text.",
+    "save": "Spara",
+    "savedLive": "Sparat. Bannern visas.",
+    "savedHidden": "Sparat. Bannern visas inte.",
+    "errors": {
+      "generic": "Det gick inte att spara.",
+      "empty_banner": "En påslagen banner behöver en förinställning eller egen text.",
+      "maintenance_needs_time": "Fyll i tiden för underhållet."
     }
   },
   "nationalEInvoice": {
@@ -18203,6 +18710,153 @@
         "maxRuns": "Ange ett antal fakturor mellan 1 och 1000.",
         "dueInDays": "Ange mellan 0 och 365 dagar, eller lämna fältet tomt."
       }
+    }
+  },
+  "adminInsights": {
+    "title": "Billanta-insikter",
+    "description": "Bara för ägaren. Summor och företagslistan, utan fakturainnehåll eller kontakter.",
+    "loadError": "Det gick inte att läsa in insikterna.",
+    "rateLimited": "För många inläsningar. Försök igen om några minuter.",
+    "never": "aldrig",
+    "generatedAt": "Per {at}",
+    "stepUp": {
+      "title": "Bekräfta att det är du",
+      "text": "Den här sidan visar data från alla företag, så vi ber dig först att verifiera din identitet igen.",
+      "failed": "Verifieringen misslyckades.",
+      "button": "Verifiera och visa"
+    },
+    "stats": {
+      "users": "Användare",
+      "companies": "Företag",
+      "demoCompanies": "{n} demo räknas inte",
+      "paying": "Betalande",
+      "trials": "På provperiod",
+      "pastDue": "Förfallna",
+      "mrr": "MRR (uppskattning)",
+      "mrrNote": "Listpriser, per valuta, utan rabatter.",
+      "conversion": "Andel betalande",
+      "conversionHint": "{paying} av {companies} företag"
+    },
+    "paying": {
+      "title": "Betalande företag per plan",
+      "plan": "Plan",
+      "currency": "Valuta",
+      "source": "Betalning",
+      "companies": "Företag",
+      "card": "Kort",
+      "prepaid": "Förbetalt",
+      "empty": "Inga betalande företag än."
+    },
+    "signups": {
+      "title": "Registreringar per vecka",
+      "note": "Senaste {weeks} veckorna, nya företag (och användare).",
+      "row": "{companies} / {users}",
+      "range": "Period",
+      "weeks": "{n} veckor"
+    },
+    "invoices": {
+      "title": "Utfärdade fakturor per månad",
+      "note": "Bara antal, inga belopp. Demoföretag ingår inte."
+    },
+    "countries": {
+      "title": "Företagens länder",
+      "empty": "Inga företag.",
+      "note": "Klicka på ett land för att filtrera kundlistan."
+    },
+    "customers": {
+      "title": "Kunder",
+      "note": "Klicka på en kolumnrubrik för att sortera och på en rad för att se detaljerna. E-postadresser är maskerade.",
+      "company": "Företag",
+      "plan": "Plan",
+      "created": "Skapat",
+      "trialEnds": "Provperioden slutar",
+      "lastLogin": "Senaste inloggning",
+      "lastActivity": "Senaste aktivitet",
+      "users": "Användare",
+      "invoices": "Fakturor",
+      "owner": "Ägare",
+      "verified": "verifierad",
+      "unverified": "ej verifierad",
+      "source": "Källa",
+      "ownerLastLogin": "inloggning",
+      "ownerLastActivity": "aktivitet",
+      "dormant": "Vilande",
+      "dormantHint": "På provperiod utan aktivitet i 7 dagar eller mer.",
+      "empty": "Inga kunder.",
+      "prev": "← Föregående",
+      "next": "Nästa →",
+      "page": "Sida {page}",
+      "pages": "Kundsidor",
+      "search": "Sök",
+      "searchPlaceholder": "Företag, e-post, land eller källa",
+      "searchLabel": "Sök kunder",
+      "clear": "Rensa filter",
+      "showing": "{from}–{to} av {total}",
+      "filteredOf": "filtrerat från {n}",
+      "pageOf": "Sida {page} av {pages}",
+      "allPlans": "Alla planer",
+      "planLabel": "Plan",
+      "truncated": "Bara de {n} nyaste företagen finns i listan."
+    },
+    "status": {
+      "paying": "Betalande",
+      "past_due": "Förfallen",
+      "trial": "Provperiod",
+      "free": "Gratis"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "nav": {
+      "title": "Andra verktyg",
+      "pending": "{n} väntar"
+    },
+    "cards": {
+      "title": "Snabbfilter",
+      "note": "Klicka på ett kort för att bara lista de företagen nedan. Klicka igen för att rensa filtret.",
+      "paying": "Betalande",
+      "past_due": "Förfallna",
+      "trial": "På provperiod",
+      "free": "Gratis",
+      "dormant": "Vilande provperioder",
+      "trial_ending": "Provperioden slutar inom 7 dagar",
+      "new30": "Nya inom 30 dagar",
+      "active7": "Aktiva inom 7 dagar",
+      "inactive30": "Ingen aktivitet på 30 dagar",
+      "no_invoices": "Ingen faktura utfärdad",
+      "unverified": "Ägarens e-post ej verifierad"
+    },
+    "mrrByPlan": {
+      "title": "MRR per plan",
+      "note": "Samma uppskattning som ovan, uppdelad per plan.",
+      "empty": "Inget betalande företag än."
+    },
+    "revenue": {
+      "title": "Mottagna betalningar per månad",
+      "note": "Senaste 12 månaderna, exklusive moms, varje valuta för sig. Betalningar via Paddle ingår inte än.",
+      "month": "Månad",
+      "currency": "Valuta",
+      "card": "Kort (Stripe)",
+      "transfer": "Banköverföring",
+      "payments": "Betalningar",
+      "amount": "Belopp",
+      "empty": "Inga mottagna betalningar än."
+    },
+    "sources": {
+      "title": "Registreringskällor",
+      "note": "Varifrån företagsägarna kom, topp 10. Klicka på en för att söka efter den.",
+      "unknown": "okänd"
+    },
+    "detail": {
+      "show": "Visa detaljer",
+      "ageLabel": "Ålder",
+      "trialLeftLabel": "Kvar av provperioden",
+      "days": "{n, plural, one {# dag} other {# dagar}}",
+      "invoicesPerUser": "Fakturor per användare",
+      "notLoaded": "Hela e-postadressen, tillägg och aktivitetshistorik läses medvetet inte in här. De uppgifterna stannar hos varje företag."
     }
   },
   "turnstile": {
