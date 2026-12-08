@@ -426,6 +426,503 @@
       "strong": "stærk"
     }
   },
+  "legal": {
+    "updated": "Gældende fra: 7. december 2026",
+    "operator": "Billanta, Příkop 843/4, 602 00 Brno, Tjekkiet, e-mail hello@billanta.com",
+    "toc": "Indhold",
+    "related": "Relaterede dokumenter",
+    "terms": {
+      "title": "Servicevilkår",
+      "intro": "Vilkår for brug af faktureringstjenesten Billanta. Tjenesten er kun for virksomheder (B2B). Udbyderens ansvar er begrænset, se afsnit 10.",
+      "sections": [
+        {
+          "title": "Udbyder og omfang",
+          "body": [
+            "Billanta drives af {operator} („udbyderen“).",
+            "Billanta er en webapplikation (SaaS) til udstedelse af fakturaer og tilknyttede dokumenter, registrering af kunder, betalinger og udgifter samt eksport af data. Disse vilkår regulerer forholdet mellem udbyderen og alle, der opretter en konto („brugeren“)."
+          ]
+        },
+        {
+          "title": "Kun for virksomheder (B2B)",
+          "body": [
+            "Tjenesten er udelukkende beregnet til erhvervsdrivende og juridiske personer, der bruger den som led i deres erhverv (§ 420 ff. i den tjekkiske civillov, lov nr. 89/2012 Sb.). Den er ikke beregnet til forbrugere.",
+            "Ved at oprette en konto erklærer brugeren at være mindst 18 år og at handle som erhvervsdrivende. Tjenesten er ikke beregnet til personer under 18 år, og udbyderen indsamler ikke bevidst deres personoplysninger, undtagen i klassetilstanden for skoler efter afsnit 17. Regler om forbrugerbeskyttelse, herunder fortrydelsesret ved fjernsalg, gælder derfor ikke. Konstaterer udbyderen, at en bruger er forbruger, kan udbyderen lukke kontoen."
+          ]
+        },
+        {
+          "title": "Konto og sikkerhed",
+          "body": [
+            "Brugeren er ansvarlig for, at kontooplysningerne er korrekte, og for at holde adgangen sikker: adgangskoder, API-nøgler, Telegram- eller WhatsApp-forbindelser og tokens til bankforbindelser. Brugeren er ansvarlig for alt, der gøres via brugerens konto eller nøgler.",
+            "Mistanke om misbrug af en konto skal straks meddeles udbyderen."
+          ]
+        },
+        {
+          "title": "Licens og forbudt brug",
+          "body": [
+            "I aftalens løbetid giver udbyderen brugeren en ikke-eksklusiv, ikke-overdragelig licens til at bruge tjenesten i brugerens virksomhed. Uden udbyderens samtykke må tjenesten ikke videresælges, udlejes eller stilles til rådighed for nogen uden for brugerens team, og den må ikke kopieres, dekompileres eller reverse engineeres.",
+            "Det er især forbudt at: udstede fiktive, falske eller svigagtige dokumenter; sende uanmodede kommercielle henvendelser via tjenesten; uploade indhold, der krænker tredjemands rettigheder eller loven; omgå planbegrænsninger eller tekniske begrænsninger; scrape indhold uden for API'et; belastningsteste eller undersøge tjenesten for sårbarheder uden udbyderens skriftlige samtykke; bruge tjenesten til hvidvask, omgåelse af sanktioner eller anden ulovlig aktivitet.",
+            "Overtrædes dette afsnit, kan udbyderen uden forudgående varsel begrænse eller blokere afsendelse af e-mails, API-nøgler eller hele kontoen."
+          ]
+        },
+        {
+          "title": "Tjenesten „som den er“ og tilgængelighed",
+          "body": [
+            "Tjenesten leveres, som den er og som tilgængelig. Udbyderen garanterer ikke uafbrudt eller fejlfri tilgængelighed, aftaler intet serviceniveau (SLA) og indestår ikke for, at tjenesten er egnet til et bestemt formål for brugeren.",
+            "Tjenesten kan blive afbrudt på grund af vedligeholdelse, opdateringer, nedbrud hos leverandører (hosting, banker, erhvervsregistre, AI-udbydere, e-mail) eller af andre grunde. Et nedbrud, en forsinkelse eller tab af en funktion giver ikke ret til nedslag eller erstatning, medmindre udbyderen udtrykkeligt oplyser andet.",
+            "Utilgængelighed forårsaget af force majeure, nedbrud på internet, strøm eller hos leverandører, angreb fra tredjemand eller planlagt vedligeholdelse er ikke misligholdelse af aftalen. Udbyderen udfører så vidt muligt vedligeholdelse uden for arbejdstid og varsler længere planlagte afbrydelser på forhånd i appen eller på e-mail.",
+            "Intet i dette afsnit udelukker rettigheder eller ansvar, som ikke kan udelukkes efter loven, se afsnit 10.",
+            "Brugeren bør jævnligt downloade eller sikkerhedskopiere sine dokumenter (PDF, ISDOC, eksport, sikkerhedskopier til eget lager). Billanta erstatter ikke den lovpligtige opbevaring af regnskabsmateriale, som er brugerens forpligtelse."
+          ]
+        },
+        {
+          "title": "Ingen skatte-, regnskabs- eller juridisk rådgivning",
+          "body": [
+            "Billanta er et værktøj til at udarbejde dokumenter. Tips, standardmomssatser, formuleringer om omvendt betalingspligt, forudfyldte skatteblanketter og alt andet indhold i appen er kun til orientering og er ikke skatte-, regnskabs- eller juridisk rådgivning.",
+            "Det samme gælder lommeregnere, guider og skønnede skatter og sikringsbidrag på websitet og i appen samt de filer, de laver. Resultaterne er grove skøn uden garanti, tager ikke højde for alle brugerens forhold og skal kontrolleres før brug. I det omfang loven tillader det, er udbyderen ikke ansvarlig for tab som følge af beslutninger truffet på grundlag af dem.",
+            "Billanta tilbyder indstillinger for flere lande (moms- eller salgsafgiftssatser, påkrævede fakturaoplysninger, formuleringer som bemærkninger om omvendt betalingspligt, formater og skattefrister). Udbyderen har udarbejdet disse regler, satser og formuleringer ud fra offentlige kilder. Ingen skatterådgiver eller revisor har gennemgået dem for noget land, heller ikke for Tjekkiet og Slovakiet. Brugeren skal selv eller med en fagperson kontrollere dem i forhold til reglerne i sit land, før brugeren forlader sig på dem. Skatteregler ændrer sig, og udbyderen kan ikke garantere, at indstillingerne for et land altid er opdaterede."
+          ]
+        },
+        {
+          "title": "Ansvar for dokumenternes indhold",
+          "body": [
+            "Brugeren alene er ansvarlig for, at hvert dokument, brugeren udsteder, sender eller eksporterer, er korrekt og fuldstændigt. Det omfatter beløb, momssatser og -behandling, kundeoplysninger, udstedelses-, leverings- og forfaldsdatoer, nummerserier og alle oplysninger, som moms- og regnskabslovgivningen kræver.",
+            "Det samme gælder eksport til regnskabsprogrammer (ISDOC, UBL, Pohoda, Money S3, CSV), tal til selvangivelser og kontrolerklæringer for moms samt e-mails og rykkere sendt fra tjenesten. Brugeren skal kontrollere dem før brug.",
+            "Billanta indsender ikke nogen selvangivelse, indberetning eller erklæring til nogen myndighed på brugerens vegne. Det gælder f.eks. momsangivelser, kontrolerklæringer og EU-salgslister, Making Tax Digital-indberetninger (MTD) i Storbritannien, BAS i Australien, GST-angivelser i Canada, New Zealand eller Singapore, amerikanske salgsafgiftsangivelser og indberetninger, som regler om e-fakturering kræver (f.eks. InvoiceNow i Singapore). Hvor tjenesten udarbejder en fil til en angivelse eller til et nationalt e-faktureringssystem (f.eks. en XML-fil til den tjekkiske eller slovakiske skatteportal, KSeF i Polen, FatturaPA i Italien eller e-Factura i Rumænien), kontrollerer og indsender brugeren den selv. Påmindelser om skattefrister og skattekalenderen i appen er kun til orientering. En manglende eller forsinket påmindelse ændrer ikke brugerens frist.",
+            "Den eneste undtagelse er et dokument, som brugeren selv sender via en funktion i tjenesten, f.eks. en e-faktura sendt via Peppol-netværket, også til en offentlig myndighed som kunde. Udbyderen leverer det efter brugerens instruks via sin Peppol-tjenesteudbyder til den modtager, brugeren har valgt. Hvis et lands regler kræver, at fakturadata indberettes til skattemyndigheden som led i en sådan afsendelse, forbliver brugeren ansvarlig for indholdet og for at overholde disse regler."
+          ]
+        },
+        {
+          "title": "AI-genererede udkast",
+          "body": [
+            "Fakturaer oprettet ud fra en talebesked, tekst eller et scannet dokument er altid kun udkast. AI kan tage fejl, f.eks. af beløbet, kunden eller momssatsen. Ved at klikke på „Udsted“ påtager brugeren sig det fulde ansvar for dokumentets indhold, uanset hvordan udkastet blev oprettet."
+          ]
+        },
+        {
+          "title": "Data fra registre, banker og andre tjenester",
+          "body": [
+            "Firmaoplysninger hentes fra offentlige registre, som de er registreret dér: i Tjekkiet og Slovakiet fra ARES og RPO, andre steder fra udenlandske erhvervsregistre (f.eks. Companies House i Storbritannien eller det schweiziske UID-register), GLEIF-databasen og EU's VIES-system. Valutakurser kommer fra officielle kilder som den tjekkiske nationalbank, Den Europæiske Centralbank og andre centralbanker og skattemyndigheder (f.eks. den schweiziske skatteforvaltning, ESTV). Kontotransaktioner hentes fra banken via en grænseflade, som brugeren har aktiveret (f.eks. Fio API). Udbyderen indestår ikke for, at disse kilder er korrekte, fuldstændige eller tilgængelige, eller for at en betaling matches med den rigtige faktura.",
+            "Billanta foretager aldrig betalinger fra brugerens konto. Bankforbindelser er skrivebeskyttede.",
+            "Når brugeren forbinder tjenesten med tredjepartsplatforme (Telegram, WhatsApp, en bank, Google Drive, en betalingsgateway, egne webhooks), gælder deres vilkår også. Udbyderen er ikke ansvarlig for ændringer, begrænsninger eller ophør af disse tjenester eller for, at en forbindelse holder op med at virke på grund af dem."
+          ]
+        },
+        {
+          "title": "Ansvarsbegrænsning",
+          "body": [
+            "I det omfang loven tillader det, er udbyderen ikke ansvarlig for indirekte tab eller følgeskader. Det omfatter tabt fortjeneste, tab af data eller forretning, bøder, sanktioner, morarenter og efteropkrævning af skat samt tab forårsaget af nedbrud eller utilgængelighed af tjenesten, af fejl hos leverandører eller af dokumenters indhold efter afsnit 7 til 9.",
+            "Udbyderens samlede ansvar for alle tab i forbindelse med tjenesten er begrænset til det beløb, brugeren faktisk har betalt udbyderen for tjenesten i de 3 måneder før den hændelse, der forårsagede tabet. Ved gratis brug er det begrænset til 500 CZK.",
+            "Begrænsningen gælder ikke for skade forvoldt forsætligt eller ved grov uagtsomhed eller for krænkelse af en persons naturlige rettigheder (§ 2898 i den tjekkiske civillov).",
+            "Intet i disse vilkår, herunder afsnit 2 og 5 og dette afsnit, udelukker, begrænser eller ændrer nogen rettighed, garanti eller ansvar, som ikke kan udelukkes, begrænses eller ændres efter den lov, der gælder for brugeren. Begrænsningerne i dette afsnit gælder kun, så vidt den lov tillader det.",
+            "Australien: tjenesten kan være omfattet af garantier efter Australian Consumer Law, som ikke kan udelukkes, heller ikke for virksomheder. Disse vilkår udelukker dem ikke. Hvor loven tillader det, er udbyderens ansvar for ikke at opfylde en sådan garanti efter udbyderens valg begrænset til at levere tjenesten igen eller betale omkostningerne ved at få den leveret igen.",
+            "New Zealand: brugeren erhverver tjenesten i erhvervsøjemed til brug i en virksomhed. Parterne er enige om, at Consumer Guarantees Act 1993 ikke gælder (section 43 i denne lov), og at denne aftale er rimelig.",
+            "Storbritannien: udelukkelserne og begrænsningerne i disse vilkår gælder kun, så vidt de er rimelige efter Unfair Contract Terms Act 1977. Intet i disse vilkår begrænser ansvaret for død eller personskade forårsaget af uagtsomhed eller for svig.",
+            "Brugeren skal holde udbyderen skadesløs for skader og rimelige omkostninger (herunder advokatsalærer) som følge af krav fra tredjemand vedrørende dokumenter, meddelelser eller data, som brugeren har uploadet til eller sendt fra tjenesten, eller vedrørende en overtrædelse af afsnit 4, medmindre skaden er forvoldt af udbyderen.",
+            "Erstatningskrav mod udbyderen forældes efter ét år (§ 630 i den tjekkiske civillov).",
+            "Brugeren erklærer at have læst og forstået dette afsnit og udtrykkeligt at acceptere det. Brugeren anser beløbsgrænsen for rimelig i forhold til tjenestens pris."
+          ]
+        },
+        {
+          "title": "API, webhooks og integrationer",
+          "body": [
+            "API'et er beregnet til at forbinde brugerens egne systemer. Udbyderen kan fastsætte grænser for antal forespørgsler pr. plan og midlertidigt begrænse eller tilbagekalde en API-nøgle, hvis brug bringer tjenestens stabilitet i fare eller overtræder disse vilkår.",
+            "Udbyderen kan udvide og ændre API'et. Udfasning af en API-version eller en ændring, der ikke er bagudkompatibel, varsles mindst 30 dage i forvejen, undtagen ændringer, der er nødvendige af sikkerhedshensyn.",
+            "Brugeren er ansvarlig for at sikre API-nøgler, for webhooks' måladresser og for behandlingen af data, der forlader tjenesten via API'et eller webhooks."
+          ]
+        },
+        {
+          "title": "Abonnement og betalinger",
+          "body": [
+            "Betalte planer betales forud for den valgte periode med kort via en betalingsudbyder (Paddle eller Stripe) eller, hvor det tilbydes, ved bankoverførsel. Abonnementer fornyes automatisk, medmindre de opsiges. Brugeren kan altid opsige i indstillingerne med virkning ved udgangen af den betalte periode. Ubrugte dele af en periode refunderes ikke, undtagen som beskrevet i refusionspolitikken (afsnit 20).",
+            "Udbyderen kan ændre prisen, især på grund af inflation eller ændringer i omkostninger eller i tjenestens omfang. En ændring varsles mindst 30 dage i forvejen og gælder fra den næste faktureringsperiode; prisen for en allerede betalt periode ændres ikke. En bruger, der ikke er enig, kan opsige abonnementet ved udgangen af den aktuelle periode.",
+            "Er en betaling mere end 7 dage forsinket, kan udbyderen sætte kontoen i skrivebeskyttet tilstand med kun eksport. Er den mere end 60 dage forsinket, kan udbyderen opsige aftalen. Data forbliver tilgængelige for eksport efter afsnit 13.",
+            "Udbyderen kan ændre gratisplanens omfang og begrænsninger. Gratis brug giver ikke ret til at beholde en bestemt funktion."
+          ]
+        },
+        {
+          "title": "Brugerens data og ophør",
+          "body": [
+            "Data, som brugeren lægger ind i tjenesten, tilhører brugeren, som til enhver tid kan eksportere dem. Udbyderen behandler personoplysninger om brugerens kunder som databehandler efter databehandleraftalen (DPA), der er en del af disse vilkår.",
+            "Brugeren kan til enhver tid lukke kontoen. Udbyderen kan suspendere eller lukke en konto ved overtrædelse af disse vilkår, misbrug af tjenesten eller forsinket betaling efter afsnit 12 og giver forudgående besked på e-mail, undtagen i hastetilfælde. Efter lukning forbliver data tilgængelige for eksport i 30 dage, hvorefter de slettes (fra sikkerhedskopier senest inden for 90 dage), medmindre loven kræver andet.",
+            "Før kontoen lukkes, skal brugeren eksportere de dokumenter, brugeren er forpligtet til at opbevare (skattedokumenter som regel i 10 år). Når eksportperioden er udløbet, kan udbyderen ikke gendanne dem. Gendannelse af data, som brugeren selv har slettet, er ikke garanteret.",
+            "Skift af udbyder (EU's dataforordning). Brugeren kan til enhver tid skifte til en anden udbyder eller flytte sine data til egne systemer (forordning (EU) 2023/2854). En e-mail til udbyderen er nok. Varslet er højst 2 måneder, og skiftet kan begynde tidligere, hvis brugeren ønsker det.",
+            "Efter varslet følger en overgangsperiode på 30 dage. I den fortsætter tjenesten med at virke, brugeren kan eksportere alle sine data, og udbyderen yder rimelig hjælp til flytningen. Derefter lukkes kontoen, og data forbliver tilgængelige for eksport i yderligere 30 dage som beskrevet ovenfor. Udbyderen opkræver ikke gebyr for skift eller for eksport af data.",
+            "Brugeren kan eksportere: dokumenter som PDF, ISDOC og UBL (og XRechnung eller ZUGFeRD, hvor tjenesten tilbyder dem), fakturaer og udgifter som CSV, filer til regnskabsprogrammerne Pohoda og Money S3 (på planer, der omfatter dem) og en fuld sikkerhedskopi af alle virksomhedens data som SQLite-database eller JSON-fil, tilgængelig på alle planer, som download eller til brugerens eget lager. Det omfatter alle data, som brugeren og brugerens team har lagt ind i eller oprettet i tjenesten, men ikke udbyderens interne data såsom sikkerhedslogs.",
+            "Udbyderen kan lukke en gratis konto, som ingen har logget ind på i mere end 12 måneder, efter en advarsel på e-mail mindst 30 dage i forvejen."
+          ]
+        },
+        {
+          "title": "Brugerindhold og anmeldelse af ulovligt indhold",
+          "body": [
+            "Det centrale kontaktpunkt for brugere og for EU-medlemsstaters myndigheder og Europa-Kommissionen efter forordning (EU) 2022/2065 (forordningen om digitale tjenester, DSA) er udbyderens e-mail angivet i afsnit 1. Du kan skrive på tjekkisk, slovakisk eller engelsk.",
+            "Brugere er ansvarlige for det indhold, de offentliggør via tjenesten (offentlig virksomhedsprofil, kundeportal med fakturaer, vedhæftede filer, logo). Alle kan anmelde indhold, de anser for ulovligt, på e-mail eller, for en offentlig faktura, via linket „Anmeld et mistænkeligt dokument“. En anmeldelse bør angive begrundelsen, den præcise adresse (URL) til indholdet, anmelderens navn og e-mail og en erklæring om, at den er indgivet i god tro.",
+            "Vi behandler anmeldelser uden unødig forsinkelse, bekræfter modtagelsen over for anmelderen og oplyser resultatet. Fjerner eller deaktiverer vi indhold, fortæller vi brugeren hvorfor, og hvordan afgørelsen kan anfægtes (ved at svare på vores e-mail). Gentaget eller åbenlyst ulovligt indhold kan føre til suspendering af kontoen efter afsnit 4."
+          ]
+        },
+        {
+          "title": "Ændringer af disse vilkår",
+          "body": [
+            "Udbyderen kan ændre disse vilkår. Enhver væsentlig ændring varsles på e-mail mindst 30 dage i forvejen. Brugeren kan opsige aftalen, før ændringen træder i kraft. Fortsat brug efter den dato betyder, at brugeren accepterer ændringen.",
+            "Meddelelser efter disse vilkår leveres til kontoens e-mail og anses for leveret den dag, de sendes. Brugeren er ansvarlig for at holde kontoens e-mail opdateret."
+          ]
+        },
+        {
+          "title": "Lovvalg og tvister",
+          "body": [
+            "Aftalen er underlagt tjekkisk ret med undtagelse af lovvalgsregler og FN-konventionen om aftaler om internationale køb. Tvister afgøres af de tjekkiske domstole, der har kompetence for udbyderens hjemsted.",
+            "Udbyderen kan overdrage aftalen til en efterfølger, der overtager driften af tjenesten; brugeren giver på forhånd samtykke hertil og vil blive underrettet.",
+            "Vilkårene udstedes på flere sprog. For brugere med hjemsted i Tjekkiet eller Slovakiet har den tjekkiske version forrang i tilfælde af uoverensstemmelse. For alle andre brugere er den engelske version bindende, og de øvrige sprogversioner er kun oversættelser til orientering.",
+            "Er en bestemmelse ugyldig, forbliver resten i kraft."
+          ]
+        },
+        {
+          "title": "Klassetilstand (skoler)",
+          "body": [
+            "Som undtagelse fra afsnit 2 tilbyder udbyderen skoler en særskilt klassetilstand til undervisning. En klasse oprettes af en lærer, som udbyderen har verificeret, og elever under 18 år kan deltage i den. Elever er ikke brugere efter disse vilkår og opretter ikke deres egen konto med e-mail og adgangskode.",
+            "Elever deltager i en klasse kun med klassekoden og et kaldenavn, uden e-mail. De arbejder i øvelsesvirksomheder med opdigtede data, AI-funktioner er slået fra i klasser, og dokumenterne bærer et vandmærke som øvelsesdokument. De er ikke skattedokumenter, og klassetilstanden må ikke bruges til rigtig forretning.",
+            "For elevers personoplysninger er skolen, repræsenteret ved læreren, dataansvarlig, og udbyderen er kun databehandler efter en særskilt databehandleraftale med skolen. Læreren bekræfter at måtte handle på skolens vegne og beder eleverne om ikke at indtaste rigtige personoplysninger.",
+            "En klasses øvelsesvirksomheder er skrivebeskyttede i 30 dage efter klassens afslutning og slettes derefter. En elev, som læreren fjerner fra klassen, slettes straks. Klassetilstanden er gratis."
+          ]
+        },
+        {
+          "title": "Linjen „Made with Billanta“",
+          "body": [
+            "Dokumenter udstedt i tjenesten har en kort linje i sidefoden, „Made with Billanta“ („Vystaveno v aplikaci Billanta“ på tjekkisk, „Vystavené v aplikácii Billanta“ på slovakisk), med link til Billantas website. Den vises i PDF'en, i e-mails med dokumenter og rykkere og på dokumentets onlineside.",
+            "Linket indeholder udstederens henvisningskode, så en virksomhed, der tilmelder sig via det, tæller med i henvisningsprogrammet efter afsnit 19. Det indeholder ingen data om kunden eller dokumentet.",
+            "På gratisplanen vises linjen altid. På en betalt plan og i en prøveperiode kan brugeren slå den fra under Indstillinger for fakturaer. Når den betalte plan ophører, vises linjen igen. Dokumenter lavet med offentlige værktøjer uden konto (f.eks. rykkergeneratoren) har den altid."
+          ]
+        },
+        {
+          "title": "Henvisnings- og partnerprogram",
+          "body": [
+            "Brugere kan invitere andre virksomheder med deres invitationslink. En ny virksomhed, der tilmelder sig via det, får velkomstkreditter. Den, der inviterer, får lige så mange kreditter, som den nye virksomhed betaler ekskl. moms for sin første betaling af en plan, op til det beløb, der vises i appen. De aktuelle belønninger vises altid på henvisningssiden i appen. 1 kredit svarer til 1 CZK.",
+            "Belønningen krediteres efter den nye virksomheds anden månedlige betaling eller 30 dage efter den første betaling for en års- eller forudbetalt plan. Hvis den nye virksomhed får betalingen refunderet eller annullerer den forinden, opstår der ingen belønning.",
+            "Partnerprogrammet for revisorer og revisionsfirmaer fungerer på samme måde. Det er kun for revisorer, hvis optagelse i revisoroversigten udbyderen har godkendt.",
+            "Selvhenvisning er ikke tilladt. Der opstår ingen belønning for en virksomhed, som den inviterende ejer, eller for en virksomhed, der deler en bruger med den inviterende. Hver virksomhed tæller højst én gang. Misbruges programmet, kan udbyderen tilbagekalde belønningen og afslutte brugerens deltagelse.",
+            "Kreditter kan kun bruges til betaling af Billanta-planer. De har ingen kontantværdi og kan ikke udbetales eller overføres til en anden virksomhed. Kreditter udløber ikke, så længe virksomhedens konto findes, og bortfalder, når kontoen lukkes.",
+            "Udbyderen kan ændre eller afslutte programmet. Ændringen varsles mindst 30 dage i forvejen i appen eller på e-mail. Kreditter tildelt indtil da kan stadig bruges efter dette afsnit."
+          ]
+        },
+        {
+          "title": "Paddle som forhandler og refusion",
+          "body": [
+            "Vores ordreproces håndteres af vores onlineforhandler Paddle.com. For ordrer betalt i Paddle-checkouten er Paddle.com Merchant of Record: Paddle sælger abonnementet til brugeren, modtager betalingen, udsteder fakturaen og håndterer spørgsmål om betaling og refusion. Paddles Buyer Terms gælder for den betaling. Selve brugen af tjenesten er stadig underlagt disse vilkår.",
+            "Betalinger, der ikke går gennem Paddle-checkouten (f.eks. en kortbetaling via Stripe eller en bankoverførsel), foretages direkte til udbyderen.",
+            "Refusion følger den refusionspolitik, der er offentliggjort på websitet, og som er en del af disse vilkår."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privatlivspolitik",
+      "intro": "Sådan behandler Billanta personoplysninger om kontobrugere, besøgende på websitet og kunder nævnt på fakturaer (GDPR).",
+      "sections": [
+        {
+          "title": "Dataansvarlig og databehandler",
+          "body": [
+            "Dataansvarlig for personoplysninger om kontobrugere og besøgende på websitet er {operator}.",
+            "For kundedata, som brugere lægger ind i tjenesten (kontakter, fakturaer), er brugeren dataansvarlig, og Billanta er kun databehandler efter databehandleraftalen (DPA).",
+            "For elever i klassetilstanden er skolen dataansvarlig, se afsnit 16."
+          ]
+        },
+        {
+          "title": "Hvad vi behandler",
+          "body": [
+            "Kontodata: navn, e-mail, hash af adgangskode eller Google-loginidentitet, rolle i teamet, indstillinger.",
+            "Virksomheds- og faktureringsdata: firmanavn, virksomhedsnummer, momsnummer, adresse, bankkonto, logo, udstedte dokumenter, betalinger, udgifter.",
+            "Kundedata i dokumenter: navne, virksomhedsnumre, momsnumre, adresser, kontaktpersoners e-mails og telefonnumre.",
+            "Tekniske data: IP-adresse, browsertype, loginregistreringer og sikkerhedslogs. Analyse kun med samtykke; se afsnit 7.",
+            "Når AI-funktioner bruges: de talebeskeder, tekster og fotos af dokumenter, som brugeren sender til behandling."
+          ]
+        },
+        {
+          "title": "Formål og retsgrundlag",
+          "body": [
+            "Levering af tjenesten i henhold til aftalen (art. 6, stk. 1, litra b, GDPR).",
+            "Retlige forpligtelser, især regnskabs- og skattemæssige. Optegnelser over abonnementsbetalinger opbevares i 10 år (art. 6, stk. 1, litra c).",
+            "Legitim interesse: tjenestens sikkerhed, forebyggelse af misbrug og håndhævelse af krav (art. 6, stk. 1, litra f).",
+            "Samtykke: analysecookies i de regioner, hvor det kræves (art. 6, stk. 1, litra a); samtykket kan til enhver tid trækkes tilbage. Andre steder vores legitime interesse i at forbedre siden (art. 6, stk. 1, litra f), som du til enhver tid kan gøre indsigelse mod ved at slå analyse fra under Cookieindstillinger.",
+            "Vi har brug for kontooplysningerne for at indgå og opfylde aftalen. Uden dem kan der ikke oprettes en konto. Der foregår ingen automatiske afgørelser eller profilering med retsvirkning for dig. Udbyderen har ikke udpeget en databeskyttelsesrådgiver, fordi GDPR ikke kræver det."
+          ]
+        },
+        {
+          "title": "Databehandlere og modtagere",
+          "body": [
+            "Hosting og database: OVHcloud (OVH Hosting Inc.), en virtuel server i et datacenter i Canada. Canada er omfattet af en afgørelse om tilstrækkeligt beskyttelsesniveau fra Europa-Kommissionen, se afsnit 5.",
+            "Resend: afsendelse af e-mails (fakturaer, rykkere, bekræftelse af konto).",
+            "Stripe og GoPay: abonnementsbetalinger. Kortoplysninger behandles kun af disse gateways; Billanta ser dem aldrig.",
+            "Anthropic: AI-udkast til fakturaer ud fra tekst og billeder. OpenAI: transskription af talebeskeder til tekst. Begge kun når brugeren bruger en AI-funktion.",
+            "Google: login med Google og sikkerhedskopier til brugerens egen Google Drive, kun hvis brugeren slår dem til.",
+            "Telegram og Meta (WhatsApp): kun hvis brugeren forbinder sin konto med en chatapp.",
+            "Microsoft (Clarity): analyse på offentlige sider (kun med samtykke, hvor det kræves).",
+            "Umami (på vores egen server): anonym besøgsstatistik for de offentlige sider, uden cookies.",
+            "Google (Google Ireland Ltd. og Google LLC, Google Analytics): besøgsstatistik for offentlige sider (kun med samtykke, hvor det kræves).",
+            "Derudover går data kun derhen, hvor brugeren sender dem: til brugerens bank eller PayPal via en forbindelse, brugeren har aktiveret (Fio, PSD2 via Enable Banking, PayPal), til brugerens egne webhooks og backuplager og i e-mails til brugerens kunder. Opslag i offentlige registre (ARES, RPO, VIES og udenlandske registre som Companies House eller det schweiziske UID-register) indeholder kun det virksomhedsnummer, momsnummer eller firmanavn, der søges efter.",
+            "Listen over databehandlere i dette afsnit er gældende pr. ikrafttrædelsesdatoen ovenfor. Vi varsler ændringer som beskrevet i databehandleraftalen."
+          ]
+        },
+        {
+          "title": "Overførsler uden for EU",
+          "body": [
+            "Serveren, der kører appen og databasen, står i Canada. Den overførsel bygger på Europa-Kommissionens afgørelse om tilstrækkeligt beskyttelsesniveau for Canada (2002/2/EF, art. 45 GDPR).",
+            "Nogle databehandlere (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) kan behandle data i USA. Overførsler bygger på EU-US Data Privacy Framework, hvor modtageren er certificeret, og ellers på Europa-Kommissionens standardkontraktbestemmelser (art. 46 GDPR)."
+          ]
+        },
+        {
+          "title": "Opbevaring",
+          "body": [
+            "Kontodata opbevares, så længe kontoen findes, og i 30 dage efter, at den er lukket. Derefter slettes de, undtagen data, vi skal opbevare efter loven (f.eks. optegnelser over abonnementsbetalinger i 10 år). De fjernes fra sikkerhedskopier senest inden for 90 dage. En gratis konto, som ingen har logget ind på i mere end 12 måneder, kan lukkes efter forudgående varsel.",
+            "Brugerens dokumenter forbliver på kontoen, indtil brugeren sletter dem eller lukker kontoen. Brugeren er ansvarlig for at opbevare dem i den lovpligtige periode.",
+            "Udbyderen arkiverer ikke talebeskeder og billeder sendt til AI-tjenesten efter behandlingen; kun det resulterende fakturaudkast gemmes. AI-udbydere kan opbevare dem kortvarigt efter deres egne vilkår (f.eks. til overvågning af misbrug) og bruger dem ikke til at træne modeller.",
+            "Sikkerhedslogs opbevares i højst 12 måneder."
+          ]
+        },
+        {
+          "title": "Cookies og analyse",
+          "body": [
+            "Nødvendige cookies (login, sprog, cookievalg) bruges altid. Analysecookies (Microsoft Clarity og Google Analytics) bruges kun på offentlige sider, aldrig inde i faktureringsappen, og kun med samtykke i EU/EØS og andre regioner, hvor loven kræver det. Sender browseren et Global Privacy Control-signal, behandler vi det som et fravalg af analyse. Se cookiepolitikken for detaljer. Vi måler også besøg på de offentlige sider med Umami på vores egen server. Det bruger ingen cookies og gemmer ingen IP-adresser, så det kører uden samtykke."
+          ]
+        },
+        {
+          "title": "Dine rettigheder",
+          "body": [
+            "Du har ret til indsigt, berigtigelse, sletning, begrænsning af behandling og dataportabilitet samt ret til at gøre indsigelse mod behandling baseret på legitim interesse. Du kan til enhver tid trække dit samtykke tilbage.",
+            "Send anmodninger til hello@billanta.com. Vi svarer inden for en måned. Du kan klage til det tjekkiske datatilsyn (www.uoou.cz) eller til tilsynsmyndigheden i dit land."
+          ]
+        },
+        {
+          "title": "Sikkerhed",
+          "body": [
+            "Data krypteres under overførsel (TLS). Hver virksomheds data er isoleret i databasen (row-level security). Følsomme nøgler (banktokens, AI-nøgler, backupkonfigurationer) gemmes krypteret. Adgang til produktionsdata er begrænset til de personer, der har brug for den."
+          ]
+        },
+        {
+          "title": "Sikkerhedskopier",
+          "body": [
+            "Vi sikkerhedskopierer hele tjenestens database hver nat. Sikkerhedskopien krypteres på serveren med værktøjet age ved hjælp af en offentlig nøgle. Den private nøgle, der åbner sikkerhedskopien, er ikke på serveren; udbyderen opbevarer den offline. De krypterede sikkerhedskopier gemmes på tjenestens server og sendes ingen andre steder hen. Vi sletter dem senest efter 90 dage (afsnit 6).",
+            "Derudover kan en virksomhed slå sikkerhedskopiering af sine egne data til: til sin egen Google Drive, til sin egen SFTP-server, via en webhook eller som download. Disse sikkerhedskopier går kun derhen, hvor brugeren angiver, og brugeren kan kryptere dem med sin egen age-nøgle eller en adgangsfrase. På Google Drive har Billanta kun adgang til de filer, den selv har oprettet. Brugeren er ansvarlig for det lager, brugeren vælger."
+          ]
+        },
+        {
+          "title": "Nyhedsbrev",
+          "body": [
+            "Vi sender kun nyhedsbrevet til personer, der tilmelder sig og bekræfter via et link i en e-mail (dobbelt opt-in). Ubekræftede tilmeldinger slettes inden for 30 dage.",
+            "Vi gemmer e-mailadressen, sprog, land, valgte emner, hvor du tilmeldte dig, samtykketeksten og tidspunkterne for tilmelding og bekræftelse. Retsgrundlaget er samtykke (art. 6, stk. 1, litra a, GDPR).",
+            "Du kan til enhver tid afmelde dig med ét klik i sidefoden af hvert nummer. Derefter sender vi intet mere og gemmer kun en registrering af samtykket og afmeldingen, så vi kan vise, at vi skrev til dig lovligt."
+          ]
+        },
+        {
+          "title": "Hvor nye brugere kommer fra",
+          "body": [
+            "Når du kommer til websitet fra et link med kampagneparametre (utm) eller fra et andet website, husker vi kilden til besøget i cookien billanta_src i 90 dage: utm-parametrene, kun domænet for den henvisende side (uden sti eller forespørgsel), den første side, du besøgte, og tidspunktet. Opretter du derefter en konto, gemmer vi dette med den, så vi ved, hvilke kanaler der giver os brugere.",
+            "Vi sætter kun denne cookie, hvis du har tilladt analysecookies. Retsgrundlaget er samtykke (art. 6, stk. 1, litra a, GDPR)."
+          ]
+        },
+        {
+          "title": "Henvisningsprogram",
+          "body": [
+            "Når du kommer via et invitationslink, gemmer vi den inviterendes kode i cookien billanta_ref i 30 dage, så invitationen tæller, når du tilmelder dig.",
+            "For virksomheden registrerer vi derefter, hvem der inviterede den, hvornår den tilmeldte sig, hvornår og hvor meget den betalte for en plan, belønningens status og bevægelser i kreditter. Formålet er at tildele belønninger og forhindre misbrug af programmet (aftale og legitim interesse, art. 6, stk. 1, litra b og f, GDPR).",
+            "Den inviterende ser ikke den inviterede virksomheds navn eller oplysninger, kun et løbenummer, om den betaler, og hvor mange kreditter den inviterende fik for den."
+          ]
+        },
+        {
+          "title": "Offentlige oversigter",
+          "body": [
+            "Virksomhedsoversigt: en virksomhed vises kun i den, hvis den slår sin offentlige profil til og dér optagelse i oversigten (som standard slået fra). Opslaget viser firmanavn, en kort beskrivelse, branche, by, land, logo og bydel kun, hvis virksomheden viser sin adresse på profilen. Oversigten viser aldrig virksomhedsnummer, e-mail eller telefon.",
+            "Revisoroversigt: revisoren eller revisionsfirmaet indsender selv opslaget, og det offentliggøres først, når udbyderen har godkendt det. Det viser navn, beskrivelse, regioner, om de arbejder på afstand, ydelser, sprog, en vejledende pris, en kontakt-e-mail eller et website og et link til den offentlige profil, hvis den er slået til.",
+            "Vi offentliggør begge typer opslag på virksomhedens anmodning, og virksomheden kan til enhver tid redigere, slå dem fra eller trække dem tilbage."
+          ]
+        },
+        {
+          "title": "Kontakt til forretningspartnere",
+          "body": [
+            "Vi kontakter mulige partnere (hostingudbydere, webshopplatforme, bureauer, serveroperatører og skabere, der driver virksomhed) én ad gangen, manuelt. Vi bruger kun en kontakt, som personen eller virksomheden har offentliggjort til forretning eller samarbejde, f.eks. på sit website eller sin profil på sociale medier. Vi køber ikke kontaktlister og indsamler ikke kontakter i stor stil.",
+            "Vi gemmer navnet, den offentliggjorte kontakt, hvor vi fandt den, datoen og forløbet af samtalen. Retsgrundlaget er vores legitime interesse i at indlede et forretningsforhold (art. 6, stk. 1, litra f, GDPR).",
+            "Svarer du, at du ikke er interesseret, eller gør du indsigelse mod behandlingen, kontakter vi dig ikke igen. Vi gemmer kun navnet med en note om „må ikke kontaktes“, så det ikke sker igen. Kontakter, der ikke førte til et partnerskab, slettes senest inden for 6 måneder."
+          ]
+        },
+        {
+          "title": "Klassetilstand",
+          "body": [
+            "I klassetilstanden er den dataansvarlige for elevers personoplysninger skolen, repræsenteret ved den lærer, der opretter klassen. Udbyderen er kun databehandler efter databehandleraftalen med skolen, som vi offentliggør på siden Skoleaftale.",
+            "Elever deltager i en klasse kun med klassekoden og et kaldenavn, uden e-mail eller adgangskode. Vi gemmer kaldenavnet, indholdet af øvelsesvirksomheden med opdigtede data, den personlige kode til at vende tilbage (krypteret og som hash) og tekniske data, der er nødvendige for at drive tjenesten og forhindre misbrug. AI-funktioner er slået fra, og elevernes sider har ingen analyse.",
+            "En klasses øvelsesvirksomheder slettes 30 dage efter klassens afslutning, og en elev, som læreren fjerner, straks. En forenklet privatlivserklæring for klassen er beregnet til elever og forældre. Anmodninger om elevers data håndteres af skolen.",
+            "Læreres data (navn, e-mail, skole, fag) behandles af udbyderen som dataansvarlig efter denne politik for at verificere lærere og drive deres konti."
+          ]
+        },
+        {
+          "title": "Brugere i Storbritannien, Schweiz og andre lande",
+          "body": [
+            "Denne politik gælder for brugere og besøgende fra alle lande. Hvor lovgivningen i dit land giver dig flere rettigheder, respekterer vi dem. Send alle anmodninger til hello@billanta.com.",
+            "Storbritannien: vi behandler også dine data efter UK GDPR og Data Protection Act 2018. Du har de rettigheder, der er nævnt i afsnit 8, og kan klage til Information Commissioner’s Office (ICO, ico.org.uk). Britisk lovgivning anerkender også, at Canada yder tilstrækkelig beskyttelse. Overførsler til USA bygger på UK Extension til EU-US Data Privacy Framework, hvor modtageren er certificeret, og ellers på standardkontraktbestemmelser med UK Addendum.",
+            "Schweiz: den schweiziske databeskyttelseslov (FADP) gælder også. Du kan klage til den føderale databeskyttelsesmyndighed (FDPIC, edoeb.admin.ch). Data går til Canada og USA (afsnit 4 og 5). Schweiz anerkender, at Canada yder tilstrækkelig beskyttelse. Overførsler til USA bygger på Swiss-US Data Privacy Framework, hvor modtageren er certificeret, og ellers på standardkontraktbestemmelser tilpasset schweizisk ret. I Liechtenstein gælder GDPR direkte, og tilsynsmyndigheden er Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "New Zealand: Privacy Act 2020 gælder også. Sker der et brud på persondatasikkerheden, som har forårsaget eller sandsynligvis vil forårsage alvorlig skade, underretter vi Privacy Commissioner og de berørte personer, så snart det er praktisk muligt. Du kan klage til Privacy Commissioner (privacy.org.nz).",
+            "Canada: vi håndterer dine personoplysninger i overensstemmelse med PIPEDA. Den ansvarlige for overholdelsen er udbyderen nævnt i afsnit 1, som kan kontaktes på hello@billanta.com. Vi indberetter brud, der skaber en reel risiko for betydelig skade, til Privacy Commissioner of Canada og underretter de berørte personer. Du kan klage til Office of the Privacy Commissioner of Canada (priv.gc.ca).",
+            "Singapore: vores kontakt for databeskyttelse efter Personal Data Protection Act 2012 (PDPA) er udbyderen nævnt i afsnit 1, som kan kontaktes på hello@billanta.com. Du kan også kontakte Personal Data Protection Commission (pdpc.gov.sg)."
+          ]
+        }
+      ]
+    },
+    "dpa": {
+      "title": "Databehandleraftale (DPA)",
+      "intro": "Aftale om behandling af personoplysninger efter art. 28 GDPR mellem brugeren (dataansvarlig) og udbyderen (databehandler), en del af servicevilkårene.",
+      "sections": [
+        {
+          "title": "Parter og genstand",
+          "body": [
+            "Den dataansvarlige er brugeren af Billanta. Databehandleren er {operator}.",
+            "Databehandleren behandler de personoplysninger, som den dataansvarlige lægger ind i tjenesten, kun i det omfang, det er nødvendigt for at levere tjenesten efter servicevilkårene, og så længe de er i kraft."
+          ]
+        },
+        {
+          "title": "Art, formål og omfang",
+          "body": [
+            "Formål: udstedelse og afsendelse af dokumenter, registrering af kontakter, betalinger og udgifter, eksport og sikkerhedskopiering af data samt AI-udkast til dokumenter, hvis den dataansvarlige bruger dem.",
+            "Registrerede: den dataansvarliges kunder og leverandører og deres kontaktpersoner samt medlemmer af den dataansvarliges team.",
+            "Kategorier af data: identifikations- og kontaktdata (navn, virksomhed, virksomhedsnummer, momsnummer, adresse, e-mail, telefon), betalings- og faktureringsdata, herunder bankkontonumre og kontotransaktioner, og, hvor den dataansvarlige bruger AI-funktioner, talebeskeder, tekster og fotos af dokumenter. Særlige kategorier af data (art. 9 GDPR) behandles ikke, og den dataansvarlige bør ikke uploade dem."
+          ]
+        },
+        {
+          "title": "Databehandlerens forpligtelser",
+          "body": [
+            "At behandle data kun efter den dataansvarliges dokumenterede instruks. Den dataansvarliges konfiguration og brug af tjenesten gælder som instruks.",
+            "At underrette den dataansvarlige straks, hvis en instruks efter databehandlerens opfattelse strider mod GDPR eller anden databeskyttelseslovgivning.",
+            "At overføre data til tredjelande kun i overensstemmelse med den dataansvarliges instruks og kapitel V i GDPR, som beskrevet i privatlivspolitikken (afsnit 5).",
+            "At sikre, at alle med adgang til dataene har tavshedspligt.",
+            "At træffe passende tekniske og organisatoriske foranstaltninger efter art. 32 GDPR: kryptering under overførsel, isolering af hver dataansvarligs data, krypteret opbevaring af nøgler, adgangskontrol og sikkerhedskopier.",
+            "At hjælpe den dataansvarlige med at håndtere anmodninger fra registrerede og opfylde sine forpligtelser efter art. 32–36 GDPR.",
+            "At underrette den dataansvarlige om et brud på persondatasikkerheden uden unødig forsinkelse og senest inden for 48 timer efter at være blevet bekendt med det."
+          ]
+        },
+        {
+          "title": "Underdatabehandlere",
+          "body": [
+            "Den dataansvarlige giver generel tilladelse til at anvende de underdatabehandlere, der er nævnt i privatlivspolitikken (afsnit 4).",
+            "Databehandleren giver den dataansvarlige besked om enhver påtænkt ændring på e-mail mindst 14 dage i forvejen. Den dataansvarlige kan gøre indsigelse af rimelige grunde eller opsige aftalen. Databehandleren pålægger sine underdatabehandlere de samme databeskyttelsesforpligtelser.",
+            "Ved en hasteændring af sikkerheds- eller driftsmæssige grunde kan databehandleren straks anvende en ny underdatabehandler og underretter den dataansvarlige uden unødig forsinkelse. Databehandleren forbliver fuldt ansvarlig over for den dataansvarlige for underdatabehandlernes opfyldelse af deres forpligtelser (art. 28, stk. 4, GDPR)."
+          ]
+        },
+        {
+          "title": "Ophør, sletning og revision",
+          "body": [
+            "Når aftalen ophører, lader databehandleren den dataansvarlige eksportere dataene i 30 dage. Derefter sletter databehandleren dem eller returnerer dem som eksport efter den dataansvarliges valg, medmindre loven kræver, at de opbevares. Data fjernes fra sikkerhedskopier senest inden for 90 dage.",
+            "Databehandleren giver den dataansvarlige de oplysninger, der er nødvendige for at påvise overholdelse af denne aftale. En revision på stedet er mulig efter forudgående aftale, for den dataansvarliges regning og højst én gang om året.",
+            "Ansvarsbegrænsningen i vilkårene (afsnit 10) gælder for parternes ansvar efter denne aftale. Den gælder ikke for registreredes krav efter art. 82 GDPR, i det omfang de ikke kan begrænses ved aftale."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Refusionspolitik",
+      "intro": "Hvornår og hvordan du kan få dine penge tilbage for en betalt Billanta-plan. Ordrer betalt i Paddle-checkouten håndteres af Paddle.com som forhandler og Merchant of Record.",
+      "sections": [
+        {
+          "title": "Hvem der sælger, og hvem der håndterer betalinger",
+          "body": [
+            "Billanta drives af {operator} („udbyderen“).",
+            "Vores ordreproces håndteres af vores onlineforhandler Paddle.com. Paddle.com er Merchant of Record for alle ordrer betalt i Paddle-checkouten: Paddle modtager betalingen, udsteder kvitteringen eller fakturaen og håndterer spørgsmål om betaling og refusion.",
+            "Betalinger, der ikke går gennem Paddle-checkouten (f.eks. en kortbetaling via Stripe eller en bankoverførsel på grundlag af vores proformafaktura), modtages direkte af udbyderen, og udbyderen håndterer selv refusion af dem."
+          ]
+        },
+        {
+          "title": "Hvad vi refunderer",
+          "body": [
+            "Første betaling: inden for 14 dage efter den første betaling for en betalt plan (måned eller år) kan du bede om fuld refusion. Du behøver ikke give en begrundelse. Det omfatter alt i den betaling, herunder tilføjelser bestilt sammen med planen.",
+            "Fornyelser af måneds- og årsplaner refunderes ikke. Du kan til enhver tid opsige abonnementet, og der trækkes ikke flere betalinger.",
+            "Engangspakker (f.eks. AI-kreditter eller ekstra dokumenter) refunderes inden for 14 dage efter købet, hvis du ikke har brugt noget af dem endnu.",
+            "Betalingsfejl refunderes altid fuldt ud, uanset dato: en dobbelt opkrævning, en opkrævning efter rettidig opsigelse eller en opkrævning af et forkert beløb.",
+            "Vi refunderer ikke betalinger ved svig eller tydeligt misbrug af denne politik, f.eks. gentagne køb efterfulgt af anmodning om refusion."
+          ]
+        },
+        {
+          "title": "Sådan beder du om refusion",
+          "body": [
+            "Hvis du betalte via Paddle: gå til paddle.net, find din ordre via den e-mail, du brugte, og vælg „Request refund“, eller brug linket i betalingsbekræftelsen fra Paddle.",
+            "Du kan også skrive til os på e-mailadressen i afsnit 1, uanset hvordan du betalte. Oplys dit firmanavn, din kontos e-mail og betalingsdatoen. For ordrer via Paddle starter vi derefter selv refusionen i Paddle.",
+            "Pengene går tilbage samme vej, som de kom: til det kort, du betalte med, eller til den bankkonto, overførslen kom fra. Hvor hurtigt de dukker op, afhænger af din bank eller kortudsteder."
+          ]
+        },
+        {
+          "title": "Hvad der sker efter en refusion",
+          "body": [
+            "En refusion afslutter den betalte plan, og kontoen går over til gratisplanen. Dine data bliver på kontoen, og du kan stadig eksportere dem; gratisplanens begrænsninger gælder.",
+            "Det korrigerende dokument for refusionen udstedes af den, der udstedte det oprindelige: Paddle for ordrer via Paddle, udbyderen for andre betalinger."
+          ]
+        },
+        {
+          "title": "Opsigelse af et abonnement",
+          "body": [
+            "Du kan til enhver tid opsige på faktureringssiden i indstillingerne. For ordrer via Paddle kan du også opsige i Paddles kundeportal. Opsigelsen får virkning ved udgangen af den betalte periode: indtil da fortsætter tjenesten med at virke, og der trækkes ikke flere betalinger.",
+            "Ubrugte dele af en periode refunderes ikke, undtagen i de tilfælde, der er nævnt i afsnit 2."
+          ]
+        },
+        {
+          "title": "Forhold til servicevilkårene og Paddles vilkår",
+          "body": [
+            "Denne politik er en del af servicevilkårene (afsnit 12 og 20). Vilkårenes regel om, at ubrugte dele af en periode ikke refunderes, gælder med de undtagelser, der er beskrevet her.",
+            "For ordrer via Paddle gælder Paddles Buyer Terms og Paddles refusionspolitik også for betalingen. Denne politik begrænser ikke de rettigheder, du har efter dem.",
+            "Billanta er kun for virksomheder, så forbrugeres lovbestemte fortrydelsesret ved fjernsalg gælder ikke (afsnit 2 i vilkårene). Refusionerne i denne politik er en frivillig forpligtelse fra udbyderen over for alle kunder.",
+            "Udbyderen kan ændre denne politik. En ændring gælder for betalinger foretaget efter, at den er offentliggjort."
+          ]
+        }
+      ]
+    },
+    "classroomPrivacy": {
+      "title": "Privatliv i klassen",
+      "intro": "En kort forklaring til elever, studerende og deres forældre: hvad Billanta gemmer, når du deltager i en klasse, og hvem der kan se det.",
+      "sections": [
+        {
+          "title": "Hvad vi gemmer",
+          "body": [
+            "Det kaldenavn, du vælger. Brug ikke dit fulde navn; et kaldenavn, din lærer kan genkende, er nok.",
+            "Din øvelsesvirksomhed og alt, hvad du opretter i den: fakturaer, kunder, udgifter og andre poster. Dataene er opdigtede, så indtast ikke rigtige oplysninger om dig selv eller andre.",
+            "Din personlige kode til at komme tilbage til din virksomhed. Vi gemmer den krypteret.",
+            "Nogle få tekniske oplysninger, som tjenesten har brug for for at køre og forhindre misbrug, f.eks. hvor mange forsøg på at komme ind der mislykkedes."
+          ]
+        },
+        {
+          "title": "Hvad vi ikke gemmer eller bruger",
+          "body": [
+            "Vi beder ikke om din e-mail, dit telefonnummer eller en adgangskode.",
+            "Der er ingen kunstig intelligens (AI), analyse eller reklame i klassen. Vi sender dig ikke noget og bruger ikke dine data til markedsføring."
+          ]
+        },
+        {
+          "title": "Hvem der kan se dine data",
+          "body": [
+            "Din lærer og eventuelle andre lærere i samme klasse kan se din virksomhed. De kan kun kigge; de ændrer intet i den. Dine klassekammerater kan ikke se din virksomhed.",
+            "Folk hos Billanta har kun adgang til dataene, når det er nødvendigt af hensyn til support eller sikkerhed."
+          ]
+        },
+        {
+          "title": "Hvornår dine data slettes",
+          "body": [
+            "Efter klassens afslutning kan du stadig se din virksomhed i 30 dage. Derefter slettes den sammen med dit kaldenavn og din personlige kode. Den forsvinder fra krypterede sikkerhedskopier senest inden for 90 dage.",
+            "Hvis din lærer fjerner dig fra klassen, slettes din virksomhed med det samme."
+          ]
+        },
+        {
+          "title": "Hvem du kan kontakte",
+          "body": [
+            "Din skole bestemmer over dine data i klassen. Billanta behandler dem kun for skolen efter en aftale med skolen. Har du et spørgsmål eller en anmodning om at slette dine data, så tal med din lærer eller skolen.",
+            "Forældre kan bede skolen om detaljer eller skrive til udbyderen af Billanta: {operator}."
+          ]
+        }
+      ]
+    },
+    "schoolContract": {
+      "title": "Databehandleraftale med skoler",
+      "intro": "Vilkårene for skoler og aftalen om behandling af elevers personoplysninger i klassetilstanden.",
+      "sections": [
+        {
+          "title": "Kommer snart",
+          "body": [
+            "Databehandleraftalen med skoler offentliggøres på denne side, før klassetilstanden lanceres.",
+            "Indtil da opsummerer privatlivserklæringen for klassen og afsnit 17 i vilkårene, hvordan vi håndterer elevers data. Har du spørgsmål, så kontakt {operator}."
+          ]
+        }
+      ]
+    }
+  },
   "about": {
     "title": "Om Billanta",
     "lead": "Billanta er et onlineværktøj til fakturering for freelancere og små virksomheder. Det startede i Tjekkiet og Slovakiet, bygget på de åbne standarder, som lokal fakturering allerede kører på, og er nu åbent for virksomheder fra 20 andre lande.",
@@ -481,6 +978,55 @@
       "contact_not_found": "Denne kontakt findes ikke længere.",
       "contact_in_use": "Kontakten bruges på dokumenter og kan ikke slettes."
     }
+  },
+  "municipalityPages": {
+    "regionLabel": "Region",
+    "districtLabel": "Distrikt",
+    "countryCz": "Tjekkiet",
+    "countrySk": "Slovakiet",
+    "breadcrumbBrowse": "Byer og kommuner",
+    "heading": "Faktureringsprogram til {name}",
+    "lead": "Udsted fakturaer, hold styr på momsen, og eksportér til ISDOC – uanset om du driver virksomhed i {name} eller et andet sted i Tjekkiet og Slovakiet.",
+    "body": "Billanta udsteder fakturaer i ISDOC, udfylder kunden fra ARES og holder din nummerering og dine momssatser korrekte. Du kan også diktere en faktura via Telegram eller WhatsApp: den bliver til et udkast og udstedes først, når du bekræfter den.",
+    "localNote": "ISDOC, ARES og momssatser fungerer ens i hele Tjekkiet og Slovakiet – også i {district}. Billanta kræver ingen lokal opsætning eller særskilt konto.",
+    "cta": "Opret en gratis konto",
+    "browseCta": "Se alle byer og kommuner i {region}",
+    "indexTitle": "Faktureringsprogram efter by og kommune",
+    "indexLead": "Vælg en region for at finde siden for din by eller kommune. Billanta fungerer ens overalt i Tjekkiet og Slovakiet.",
+    "indexCoverageNote": "I øjeblikket {count, plural, one {# kommune} other {# kommuner}}.",
+    "otherCountry": "Slovakiske kommuner findes i den slovakiske version →",
+    "regionMunicipalityCount": "{count, plural, one {# by eller kommune} other {# byer og kommuner}}",
+    "expandListLabel": "Vis liste",
+    "backToIndex": "Tilbage til oversigten over byer og kommuner",
+    "districtTitle": "Flere kommuner i distriktet {district}",
+    "districtCount": "Distriktet {district} har {count, plural, one {# kommune} other {# kommuner}} i vores oversigt.",
+    "metaDescription": "{name}, distriktet {district}: fakturaer med QR-betaling, ISDOC, momstjek og opslag i registre. Til enkeltmandsvirksomheder og selskaber, gratis at komme i gang.",
+    "whereTitle": "Hvor {name} ligger",
+    "seatPosition": "{km, number} km {dir, select, n {nord} ne {nordøst} e {øst} se {sydøst} s {syd} sw {sydvest} w {vest} other {nordvest}} for distriktsbyen",
+    "regionPosition": "{km, number} km {dir, select, n {nord} ne {nordøst} e {øst} se {sydøst} s {syd} sw {sydvest} w {vest} other {nordvest}} for regionshovedstaden",
+    "isDistrictSeat": "Distriktsby i distriktet {district}.",
+    "isRegionSeat": "Regionshovedstad ({region}).",
+    "mapLink": "Vis på kort (OpenStreetMap) ↗",
+    "taxTitle": "Myndigheder for selvstændige",
+    "taxNoteCz": "For enkeltmandsvirksomheder efter fast bopæl, for selskaber efter hjemsted. Selvangivelser og moms indsendes online via portalen MOJE daně – Billanta forbereder tallene.",
+    "taxNoteSk": "For enkeltmandsvirksomheder efter fast bopæl, for selskaber efter hjemsted. Selvangivelser og moms indsendes online via Finansforvaltningens portal – Billanta forbereder tallene.",
+    "nearbyTitle": "Nærmeste kommuner",
+    "km": "{km, number} km",
+    "countryLabel": "Land",
+    "socialNote": "Enkeltmandsvirksomheder sender acontobeløb til socialsikring og en årlig opgørelse over indtægter og udgifter hertil ud fra fast bopæl.",
+    "healthNoteCz": "Sygesikring går til den sygeforsikring, du selv vælger. Hvor du bor, er uden betydning.",
+    "healthNoteSk": "Sygesikring går til den sygeforsikring, du selv vælger. Hvor du bor, er uden betydning.",
+    "tradeNoteCz": "Du kan registrere en næring på et hvilket som helst næringskontor eller online. Den samme blanket registrerer dig også til skat, socialsikring og sygesikring.",
+    "tradeNoteSk": "Du kan registrere en næring på et hvilket som helst distriktskontor (næringsafdelingen) eller online via slovensko.sk.",
+    "nearbyMajorTitle": "Større byer i nærheden",
+    "majorTowns": "Større byer",
+    "nearbyMajorItem": "{km, number} km mod {dir, select, n {nord} ne {nordøst} e {øst} se {sydøst} s {syd} sw {sydvest} w {vest} other {nordvest}}",
+    "accountantsTitle": "Revisorer – {region}",
+    "accountantsNote": "Revisorer fra Billantas oversigt, som oplyser, at de arbejder for kunder i denne region. Vi godkender hvert opslag manuelt; valget er dit.",
+    "accountantsEmpty": "Ingen revisor har oprettet sig her endnu. Hvis du leder efter en, giver Billanta revisoren adgang til dine bilag uden at sende filer frem og tilbage på e-mail.",
+    "accountantsJoin": "Er du revisor i eller nær {name}? Opret dig gratis →",
+    "populationCz": "{count, plural, one {# indbygger} other {# indbyggere}} (Tjekkiets statistiske kontor, 1. jan. 2025).",
+    "populationSk": "{count, plural, one {# indbygger} other {# indbyggere}} (Slovakiets statistiske kontor, 30. jun. 2025)."
   },
   "mobile": {
     "more": "Mere",
@@ -2445,6 +2991,27 @@
       "localAccount": "Kontonummer",
       "localAccountHint": "Sådan som dine kunder kender det, f.eks. sort code og kontonummer eller routing- og kontonummer."
     }
+  },
+  "glossary": {
+    "legendLabel": "Hvad mærkerne og farverne betyder",
+    "statusTitle": "Bilagsstatus",
+    "typeTitle": "Bilagstype",
+    "status": {
+      "draft": "Et bilag under arbejde uden nummer. Redigér eller slet det frit; din kunde kan ikke se det endnu.",
+      "pending_review": "Et udkast, som AI har forberedt ud fra en tale- eller tekstbesked. Tjek oplysningerne, før du udsteder.",
+      "issued": "Et udstedt, nummereret bilag, der endnu ikke er betalt. Det rettes med en kreditnota; en lille rettelse som en slåfejl kan laves direkte med en begrundelse, der gemmes i historikken.",
+      "paid": "Betalt fuldt ud – markeret manuelt, matchet med banken eller betalt med kort.",
+      "cancelled": "Annulleret. Nummeret forbliver brugt; bilaget udelades af rapporter og moms.",
+      "overdue": "Udstedt, ubetalt og forfaldent. Du kan sende en rykker."
+    },
+    "type": {
+      "invoice": "Et skattedokument for leverede varer eller tjenesteydelser.",
+      "proforma": "En anmodning om forudbetaling. Ikke et skattedokument; når den er betalt, udsteder du fakturaen ud fra den.",
+      "credit_note": "Et korrigerende skattedokument, der nedsætter eller annullerer beløbet på den oprindelige faktura.",
+      "quote": "Et tilbud til din kunde. Når det er aftalt, omdanner du det til en faktura eller proformafaktura."
+    },
+    "contactColor": "Kontaktens farvemærke ({color}). Du bestemmer, hvad det betyder, i kontaktens detaljer – f.eks. VIP eller langsom betaler.",
+    "contactColorPlain": "Kontaktens farvemærke. Du bestemmer, hvad det betyder, i kontaktens detaljer."
   },
   "comparePage": {
     "title": "Billanta mod alternativerne",
@@ -5161,12 +5728,143 @@
       }
     }
   },
+  "accountants": {
+    "eyebrow": "Partnerprogram",
+    "title": "Billanta til revisorer, revisionsfirmaer og skatterådgivere",
+    "seoTitle": "Billanta til revisorer og skatterådgivere – alle klienter ét sted, kreditter",
+    "lead": "Invitér klienter til Billanta, hold deres bilag samlet ét sted, og optjen kreditter til din egen plan for hver klient, der begynder at betale. For både revisionsfirmaer og skatterådgivere.",
+    "cta": "Registrer dit firma",
+    "partnersLink": "Vores partnere",
+    "benefits": {
+      "access": {
+        "title": "Revisorrolle hos klienter",
+        "body": "Din klient inviterer dig til sit team. Du ser fakturaer, udgifter og banken, ikke virksomhedens administration."
+      },
+      "exports": {
+        "title": "Eksport til bogføring",
+        "body": "Momsangivelser og kontrolerklæringer, ISDOC og CSV, uden at taste noget om."
+      },
+      "included": {
+        "title": "Med i klientens plan",
+        "body": "Fra Start-planen og op er revisoradgang en del af klientens plan. Du betaler intet for den."
+      },
+      "credits": {
+        "title": "Kreditter for klienter",
+        "body": "Din klient får {welcome} kreditter, du får op til {reward} for hver, der begynder at betale. Det samme som en almindelig henvisning."
+      },
+      "clients": {
+        "title": "Alle klienter bag ét login",
+        "body": "Skift mellem de virksomheder, der har inviteret dig, fra kontomenuen. Ingen delte adgangskoder."
+      },
+      "directory": {
+        "title": "Lokale virksomheder finder dig",
+        "body": "Når vi har godkendt dit opslag under Revisorprofil, vises dit firma i revisoroversigten og på faktureringssiderne for din region."
+      },
+      "shape": {
+        "title": "Funktioner formet efter din praksis",
+        "body": "Mangler du en eksport eller en rapport, du bruger hver dag? Fortæl os om det."
+      }
+    },
+    "stepsTitle": "Sådan fungerer det",
+    "steps": {
+      "signup": {
+        "title": "Opret dit firmas konto",
+        "body": "Det er gratis at tilmelde sig. Udfyld dit firmas virksomhedsnummer i virksomhedsindstillingerne."
+      },
+      "program": {
+        "title": "Ansøg om partnerprogrammet",
+        "body": "Under Indstillinger → Revisorprofil udfylder du dit opslag i oversigten. Vi gennemgår hvert opslag manuelt, og derefter finder virksomheder dig i revisoroversigten og på deres bysider."
+      },
+      "share": {
+        "title": "Send linket til klienter",
+        "body": "Den, der tilmelder sig med dit link og begynder at betale, giver dig kreditter."
+      }
+    },
+    "fine": {
+      "title": "Regler",
+      "points": [
+        "1 kredit = 1 CZK. Kreditter betaler for Start-, Plus- eller Business-planen for en måned eller et år.",
+        "Belønningen er engangs: lige så mange kreditter, som den inviterede virksomhed betaler i CZK for sin første betaling af en plan, op til programmets grænse.",
+        "Vi tilføjer kreditterne efter den anden betaling på en månedsplan eller 30 dage efter en årsbetaling. Får virksomheden refusion eller opsiger forinden, er der ingen belønning.",
+        "En invitation tæller for virksomheder oprettet med dit link inden for de seneste 30 dage.",
+        "Du kan ikke invitere din egen virksomhed eller en, du allerede er medlem af.",
+        "Vi slår partnerprogrammet for revisorer til, når vi har godkendt dit opslag i revisoroversigten."
+      ]
+    },
+    "clients": {
+      "title": "Sådan arbejder du med klienter",
+      "lead": "Klienterne fakturerer selv i Billanta, og deres bilag er ved hånden for dig uden e-mails og regneark.",
+      "points": [
+        "Klienten inviterer dig via e-mail med revisorrollen og kan justere rettighederne.",
+        "Du ser udstedte fakturaer, udgifter, banktransaktioner og skatterapporter.",
+        "Virksomhedsindstillinger, planen og teamet forbliver i klientens hænder.",
+        "Fra Start-planen og op er revisoradgang inkluderet i klientens plan.",
+        "Du kan selv bringe en ny klient: send dit link, så får klienten velkomstkreditter."
+      ]
+    },
+    "directoryCta": {
+      "title": "Bliv vist på din bys side",
+      "body": "Billanta har en faktureringsside for hver by og kommune i Tjekkiet og Slovakiet. Revisorer med et godkendt opslag i oversigten vises dér for virksomheder i samme region. Opslaget er valgfrit, og du kan trække det tilbage med ét klik.",
+      "example": "Se bysiderne",
+      "settings": "Udfyld din revisorprofil"
+    },
+    "shapeCta": {
+      "title": "Vi bygger Billanta sammen med revisorer",
+      "body": "Vi er et lille team og bygger funktioner ud fra, hvad revisorer har brug for i arbejdet med klienter. Fortæl os, hvilken eksport eller hvilket overblik der ville spare dig tid.",
+      "mail": "Skriv til os",
+      "mailSubject": "Billanta til revisorer – en idé",
+      "signup": "Tilmeld dit firma, og fortæl os det"
+    },
+    "faqTitle": "Ofte stillede spørgsmål",
+    "faq": [
+      {
+        "q": "Hvad koster Billanta for et revisionsfirma?",
+        "a": "Tilmelding og deltagelse i programmet er gratis. Fra Start-planen og op er adgang til en klients virksomhed inkluderet i klientens plan. Kreditter for betalende klienter kan betale for dit eget firmas plan."
+      },
+      {
+        "q": "Er Billanta også til skatterådgivere?",
+        "a": "Ja. En skatterådgiver tilslutter sig en klients virksomhed på samme måde som en revisor, med revisorrollen, og får samme eksport og rapporter, herunder opgørelsen til indkomstskat. Partnerprogrammet og opslaget på bysiderne fungerer på samme måde."
+      },
+      {
+        "q": "Hvordan får jeg adgang til en klients bilag?",
+        "a": "Klienten inviterer din e-mail med revisorrollen under Indstillinger → Team. Når du accepterer, vises klientens virksomhed i virksomhedsvælgeren på din konto."
+      },
+      {
+        "q": "Hvilke eksportformater understøtter Billanta?",
+        "a": "Tjekkisk momsangivelse, kontrolerklæring og EU-salgsliste til portalen EPO, slovakisk momsangivelse, kontrolerklæring og EU-salgsliste til eDane, ISDOC-fakturaer, eksport til Pohoda og Money S3 samt CSV."
+      },
+      {
+        "q": "Hvordan kommer jeg med på bysiderne?",
+        "a": "Under Indstillinger → Revisorprofil udfylder du dit opslag med den region, du arbejder i, og sender det. Vi gennemgår hvert opslag manuelt. Når det er godkendt, vises dit firma i revisoroversigten og på bysiderne i din region, som regel inden for en time."
+      },
+      {
+        "q": "Hvor mange kreditter får jeg?",
+        "a": "Det samme som ved en almindelig henvisning, uanset partnerprogrammet: klienten får {welcome} kreditter ved tilmelding via dit link. Du får lige så mange kreditter, som klienten betaler i CZK for den første betaling af en plan, op til {reward}. På en månedsplan tilføjer vi dem efter den anden betaling, på en årsplan 30 dage efter betalingen. Får klienten refusion eller opsiger forinden, er der ingen belønning. 1 kredit = 1 CZK."
+      }
+    ]
+  },
   "twoFactor": {
     "notice": {
       "title": "Totrinsbekræftelse er påkrævet",
       "body": "Da dette giver adgang til penge og data, kan nye forbindelser kun tilføjes med totrinsbekræftelse. Eksisterende forbindelser fortsætter med at virke.",
       "cta": "Slå 2FA til"
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "seoTitle": "Blog om fakturering, skat og e-fakturering",
+    "lead": "Skattefrister, lovændringer og praktiske vejledninger for freelancere og små virksomheder i Tjekkiet og Slovakiet.",
+    "empty": "Intet her endnu. De første artikler er ved at blive skrevet.",
+    "read": "Læs artiklen",
+    "updated": "opdateret {date}",
+    "sources": "Kilder",
+    "disclaimer": "Denne artikel er et overblik, ikke skatte- eller juridisk rådgivning. Tjek kilderne, eller spørg en skatterådgiver, før du handler ud fra den.",
+    "ctaTitle": "Fakturering uden besvær",
+    "ctaBody": "Billanta holder styr på forfaldsdatoer, QR-betalinger og eksport til din revisor. Kom gratis i gang.",
+    "ctaButton": "Opret en gratis konto",
+    "aiAuto": "Denne artikel er skrevet af AI ud fra vores egne data og kun tjekket automatisk før offentliggørelsen. Ser du en fejl, så <contact>giv os besked</contact>.",
+    "aiReviewed": "Denne artikel er skrevet med hjælp fra AI og gennemgået af et menneske før offentliggørelsen. Ser du en fejl, så <contact>giv os besked</contact>.",
+    "toc": "Indhold"
   },
   "og": {
     "sections": {
@@ -5379,6 +6077,266 @@
       "bank": "Opsat til lektionen: en momsbetaler med banktransaktioner, der skal matches. Du starter i Bank.",
       "accountant": "Opsat til lektionen: en momsregistreret virksomhed set med revisorens øjne. Du starter i Bank.",
       "flatTax": "Opsat til lektionen: en enkeltmandsvirksomhed på paušální daň med eksempelbilag. Du starter på fakturalisten."
+    }
+  },
+  "schools": {
+    "seoTitle": "Billanta til skoler – gratis fakturering til undervisning",
+    "eyebrow": "Til skoler og lærere",
+    "title": "Fakturering, som dine elever faktisk får lov at prøve",
+    "lead": "Billanta er gratis til undervisning. I øvelsesvirksomheder gennemgår eleverne en fakturas hele livsforløb: udstedelse, rettelse, rykning og fakturering af en udenlandsk kunde, efter både tjekkiske og slovakiske regler.",
+    "freeBadge": "Gratis til undervisning",
+    "lessonsLink": "Lektioner og opgaveark",
+    "practiceTitle": "Hvad eleverne øver",
+    "practiceLead": "De samme trin, som enhver freelancer og bogholder tager, uden risiko for at ødelægge noget rigtigt.",
+    "practice": {
+      "vatInvoice": {
+        "title": "Momsfaktura",
+        "body": "Påkrævede felter, momssatser, leveringsdatoen og hvorfor de betyder noget. Tjekket af påkrævede felter viser straks, hvad der mangler."
+      },
+      "creditNote": {
+        "title": "Kreditnota",
+        "body": "En rabat efter udstedelse, returnerede varer eller en forkert pris. Eleverne ser, hvordan den oprindelige faktura rettes, og hvad det ændrer for momsen."
+      },
+      "reminder": {
+        "title": "Rykker og betaling",
+        "body": "En forfalden faktura, en rykker, en delbetaling og matchning af den. Øvelse, som skolen sjældent når til."
+      },
+      "foreign": {
+        "title": "Udenlandsk kunde",
+        "body": "En faktura i euro, centralbankens kurs, omvendt betalingspligt og et tosproget bilag til en kunde fra et andet EU-land."
+      },
+      "czsk": {
+        "title": "Tjekkiske vs. slovakiske regler",
+        "body": "Den samme faktura efter tjekkiske og slovakiske regler: forskellige momssatser og forskellige skattenumre."
+      },
+      "roles": {
+        "title": "Ejer og lærer",
+        "body": "Hvem må se og ændre hvad. Hver elev driver sin virksomhed som ejer, og læreren kan kigge med kun læseadgang. En øvelse med revisoradgang er undervejs."
+      }
+    },
+    "access": {
+      "title": "Sådan får du Billanta til din klasse",
+      "lead": "Vi er ved at gøre en klassetilstand færdig. Lærere, der kontakter os nu, bliver blandt de første, der får den.",
+      "steps": {
+        "request": {
+          "title": "Skriv til os",
+          "body": "Skolen, faget, årgangen og cirka hvor mange elever. Vi kan verificere dig hurtigere fra en skole-e-mail."
+        },
+        "setup": {
+          "title": "Vi opretter klassen",
+          "body": "Du får læreradgang og øvelsesvirksomheder, som eleverne kan arbejde i. Snart opretter du dem selv."
+        },
+        "teach": {
+          "title": "Du underviser",
+          "body": "Eleverne udsteder bilag i deres øvelsesvirksomheder, og du ser deres arbejde og kan gennemgå det med dem."
+        }
+      },
+      "soon": "Indtil da kan du vise dine elever demoen uden tilmelding på projektoren.",
+      "cta": "Anmod om adgang for din skole",
+      "signup": "Opret en lærerkonto",
+      "mailSubject": "Billanta til skoler – anmodning om adgang"
+    },
+    "safeguardsTitle": "Et øvelsesmiljø, ikke en rigtig virksomhed",
+    "safeguards": {
+      "practice": {
+        "title": "Øvelsesvirksomheder",
+        "body": "Eleverne arbejder med opdigtede virksomheder og kunder. De behøver ikke at indtaste rigtige personoplysninger."
+      },
+      "watermark": {
+        "title": "Bilag med vandmærke",
+        "body": "Bilag fra klassetilstanden får et synligt øvelsesmærke, så ingen forveksler dem med en rigtig faktura."
+      },
+      "notReal": {
+        "title": "Kun til undervisning",
+        "body": "Undervisningsadgang er ikke beregnet til en rigtig virksomhed. Den, der begynder at fakturere for alvor, opretter en almindelig konto."
+      }
+    },
+    "privacyLink": "En kort <link>privatlivserklæring for elever og forældre</link> forklarer, hvad der gemmes om elever, og hvem der kan se det.",
+    "resourcesTitle": "Undervisningsmaterialer",
+    "resourcesLead": "Lektioner og opgaveark, guider til lovgivningen og sider, der forklarer hvert emne i detaljer.",
+    "resources": {
+      "firstInvoice": "Din første faktura: hvad den skal indeholde",
+      "beginners": "Fakturering for begyndere",
+      "requiredFields": "Påkrævede oplysninger på en faktura",
+      "currencies": "Fakturaer i fremmed valuta",
+      "reminders": "Rykkere og forsinkede betalinger",
+      "vatCalculator": "Momsberegner"
+    },
+    "faqTitle": "Spørgsmål, lærere stiller",
+    "faq": [
+      {
+        "q": "Er Billanta til skoler virkelig gratis?",
+        "a": "Ja. Skolen, læreren og eleverne betaler intet for undervisning. Kun en almindelig konto til en rigtig virksomhed er betalt."
+      },
+      {
+        "q": "Hvilke skoler er undervisningsadgangen til?",
+        "a": "Grundskoler og ungdomsuddannelser, især handelsskoler og skoler med økonomiske fag, videregående uddannelser og universiteter samt omskolingskurser. Underviser du i fakturering et andet sted, så skriv også til os."
+      },
+      {
+        "q": "Hvornår er klassetilstanden klar?",
+        "a": "Snart. Lærere, der anmoder om adgang nu, får den blandt de første og kan fortælle os, hvad de har brug for i klassen."
+      },
+      {
+        "q": "Kan elever bruge Billanta til deres egen virksomhed?",
+        "a": "Ikke med undervisningsadgang, som kun er til øvelse. Til rigtig fakturering opretter en elev en almindelig konto, der fungerer uafhængigt af skolen."
+      },
+      {
+        "q": "Hvad med elevernes personoplysninger?",
+        "a": "Øvelse kræver ingen. Elever deltager i en klasse kun med klassekoden og et kaldenavn, uden e-mail eller adgangskode. Virksomhederne og kunderne er opdigtede, og øvelsesvirksomheder slettes 30 dage efter klassens afslutning."
+      }
+    ],
+    "otherCountries": "Demoen har også virksomheder fra {countries} med deres valuta, skattesatser og virksomhedsnumre. Lektionsopgaverne virker også dér, undtagen dem om tjekkiske og slovakiske regler.",
+    "otherCountriesLink": "Vælg et land i demoen"
+  },
+  "creators": {
+    "seoTitle": "Fakturering for skabere og influencere – brands, bureauer, euro",
+    "eyebrow": "Til indholdsskabere",
+    "title": "Fakturér brandsamarbejder uden hovedpine",
+    "lead": "En kampagne for et brand, et honorar fra et bureau, en udbetaling fra en platform i udlandet. Billanta udsteder fakturaen i din valuta eller i euro, håndterer omvendt betalingspligt og minder kunder, der ikke har betalt.",
+    "cta": "Opret en gratis konto",
+    "demo": "Prøv det uden tilmelding",
+    "topicsTitle": "Det, skabere oftest står over for",
+    "topics": {
+      "brands": {
+        "title": "Brands og bureauer",
+        "body": "Én faktura pr. kampagne eller pr. leverance. Varelinjerne siger præcis, hvad du leverer: antallet af opslag eller videoer, en licens til at bruge indholdet."
+      },
+      "eur": {
+        "title": "Fakturaer i euro",
+        "body": "Fakturér i EUR og andre valutaer. Centralbankens kurs udfyldes af sig selv, og fakturaen viser også det omregnede beløb."
+      },
+      "reverseCharge": {
+        "title": "Omvendt betalingspligt",
+        "body": "En virksomhed i et andet EU-land afregner som regel selv momsen. Fakturaen har så kundens momsnummer og en bemærkning om omvendt betalingspligt. En ikke-momsbetaler skal ofte registreres som identificeret person på grund af det."
+      },
+      "abroad": {
+        "title": "Kunder uden for EU",
+        "body": "En aftale med et amerikansk brand eller en platform: en faktura på engelsk, i dollar eller euro, med den rigtige formulering om leveringsstedet."
+      },
+      "advance": {
+        "title": "Forudbetalinger og tilbud",
+        "body": "Send et tilbud, få en forudbetaling, og udsted den endelige faktura efter kampagnen. Alt samlet ét sted og forbundet."
+      },
+      "recurring": {
+        "title": "Løbende aftaler",
+        "body": "En ambassadøraftale med et månedligt honorar? En fast faktura kan udstedes og sendes på e-mail af sig selv hver måned eller vente på dig som udkast."
+      }
+    },
+    "flatTax": {
+      "title": "Paušální daň og standardfradrag",
+      "body": "I Tjekkiet og Slovakiet er de fleste skabere selvstændige og bruger en standardordning. Billanta viser, hvor meget du har faktureret i år, så du ved, hvor du står i forhold til grænserne.",
+      "points": [
+        "I Tjekkiet paušální daň: én månedlig betaling for indkomstskat og sikringsbidrag, hvis du ikke er momsbetaler og holder dig under indkomstgrænsen.",
+        "Eller standardfradrag som en procentdel af indtægten med et skøn over skat og sikringsbidrag i appen.",
+        "I Slovakiet standardfradrag og et skøn over skat og bidrag for selvstændige.",
+        "Tjek altid din egen situation med en revisor, som kan se dine faktureringsdata direkte fra Billanta."
+      ]
+    },
+    "linksTitle": "Læs videre",
+    "links": {
+      "currencies": "Fakturaer i fremmed valuta",
+      "bilingual": "Tosprogede fakturaer",
+      "quotes": "Tilbud og proformafakturaer",
+      "taxEstimate": "Skøn over skat og sikringsbidrag"
+    },
+    "partner": {
+      "title": "Vil du have din egen kode til dit publikum?",
+      "body": "Vi arbejder med skabere, der taler med deres følgere om forretning og penge. Dit publikum får en fordel ved tilmelding, og du ser, hvor mange der har brugt din kode.",
+      "points": [
+        "Vi udsteder koden efter en kort snak.",
+        "Vi aftaler fordelen for dine følgere og vilkårene sammen.",
+        "Og ja, du kan fakturere os for samarbejdet fra Billanta.",
+        "Du skal tydeligt markere betalte opslag og partneropslag som reklame eller samarbejde."
+      ],
+      "cta": "Bed om en kode",
+      "mailSubject": "Billanta – kampagnekode til skabere"
+    },
+    "faqTitle": "Spørgsmål, skabere stiller",
+    "faq": [
+      {
+        "q": "Skal jeg være momsbetaler for at fakturere udenlandske virksomheder?",
+        "a": "Ikke nødvendigvis. En ikke-momsbetaler, der leverer tjenesteydelser til en virksomhed i et andet EU-land, skal dog som regel registreres som identificeret person og indsende EU-salgslister. Billanta sætter den rigtige bemærkning på fakturaen, men registreringen og indberetningerne er din og din revisors eller skattemyndighedens sag."
+      },
+      {
+        "q": "Kan jeg fakturere et tjekkisk bureau i euro?",
+        "a": "Ja, hvis I aftaler det. Billanta udfylder centralbankens kurs og beløbet i kroner, som skal bruges til skat."
+      },
+      {
+        "q": "Hvad hvis et brand betaler mig i produkter i stedet for penge?",
+        "a": "En byttehandel er som regel også skattepligtig indkomst. Hvordan den skal bogføres, afhænger af aftalen, så spørg din revisor. Du udsteder derefter bilaget i Billanta som enhver anden faktura."
+      },
+      {
+        "q": "Hvordan får jeg en kampagnekode til mine følgere?",
+        "a": "Skriv til os. Vi udsteder selv koderne, når vi er enige om vilkårene, og så deler du dem bare, f.eks. som QR-kode fra denne side."
+      }
+    ]
+  },
+  "events": {
+    "seoTitle": "Billanta til meetups, coworkings og fællesskaber",
+    "eyebrow": "Til arrangører af events",
+    "title": "Lad dine deltagere prøve fakturering på stedet",
+    "lead": "Til et meetup, et kursus eller en coworking opretter vi jeres egen kode og QR-kode. Deltagerne prøver Billanta på 30 sekunder, uden tilmelding.",
+    "demoCta": "Prøv demoen",
+    "offerTitle": "Det får I fra os",
+    "offer": {
+      "code": {
+        "title": "En kode til deltagerne",
+        "body": "En fordel, når de tilmelder sig, f.eks. et par måneder gratis. Vi aftaler vilkårene for hvert event."
+      },
+      "qr": {
+        "title": "En QR-kode til plakater og slides",
+        "body": "Download den som PNG eller SVG, og print den i enhver størrelse. Koden er allerede i linket."
+      },
+      "demo": {
+        "title": "En demo på 30 sekunder",
+        "body": "Deltagerne scanner QR-koden og lander i en eksempelvirksomhed med fakturaer, betalinger og moms. Ingen e-mail, ingen adgangskode."
+      }
+    },
+    "stepsTitle": "Sådan fungerer det",
+    "steps": {
+      "write": {
+        "title": "Skriv til os",
+        "body": "Hvornår og hvor eventet er, hvor mange I forventer, og hvem de er."
+      },
+      "print": {
+        "title": "Vi sender koden",
+        "body": "I får koden og en QR-kode. I kan også tegne den samme QR-kode her med knappen Del."
+      },
+      "scan": {
+        "title": "Deltagerne scanner",
+        "body": "Alle kan prøve demoen på stedet. De, der vil blive, tilmelder sig med jeres kode."
+      }
+    },
+    "contact": {
+      "title": "Lad os tale sammen",
+      "body": "Det er gratis for arrangører. Et par linjer om jeres event er nok, så vender vi tilbage med et forslag.",
+      "cta": "Fortæl os om jeres event",
+      "mailSubject": "Billanta – kode til et event",
+      "schools": "Underviser du? Billanta til skoler"
+    },
+    "faqTitle": "Spørgsmål, arrangører stiller",
+    "faq": [
+      {
+        "q": "Hvad koster det?",
+        "a": "Intet for arrangører. Vi laver deltagerkoden og QR-koden gratis."
+      },
+      {
+        "q": "Skal deltagerne installere noget?",
+        "a": "Nej. Demoen kører i browseren på en telefon eller computer og kræver ingen tilmelding."
+      },
+      {
+        "q": "Hvad får deltagerne præcis med koden?",
+        "a": "En fordel ved tilmelding, som vi aftaler, f.eks. et par måneder gratis. De indtaster koden ved tilmelding, eller den er allerede i linket fra QR-koden."
+      }
+    ],
+    "coworking": {
+      "title": "Til coworkings: én QR-kode til alle medlemmer",
+      "body": "En coworking behøver ikke et event, en fast kode er nok. Sæt QR-koden op i receptionen eller køkkenet, eller fortæl medlemmerne adgangsfrasen.",
+      "points": [
+        "Én permanent QR-kode eller adgangsfrase til alle medlemmer.",
+        "De scanner den og er med. Du opretter aldrig konti én ad gangen.",
+        "For medlemmer, der bliver hos Billanta, kan coworkingen optjene henvisningskreditter."
+      ]
     }
   },
   "partnerSegments": {
@@ -6521,6 +7479,177 @@
     "cta": "Importér data",
     "dismiss": "Skjul"
   },
+  "switchPage": {
+    "seoTitle": "Skift til Billanta fra en anden faktureringsapp",
+    "navTitle": "Skift til Billanta",
+    "title": "Skift til Billanta, og tag dine data med",
+    "lead": "Flyt kontakter, udstedte fakturaer og din nummerserie over fra din nuværende apps eksport. Du ser en forhåndsvisning, før noget gemmes.",
+    "pickTitle": "Hvor kommer du fra?",
+    "cardCta": "Guide til skift",
+    "otherTitle": "En anden app eller Excel",
+    "otherText": "Importen læser også dit eget regneark. Kolonner, den ikke genkender, matcher du i forhåndsvisningen.",
+    "howTitle": "Sådan fungerer skiftet",
+    "how": [
+      "Download en eksport af fakturaer og kontakter fra din gamle app som CSV eller Excel.",
+      "Upload filen til Billanta. Vi genkender, hvilken app den kommer fra, og matcher kolonnerne.",
+      "Tjek fakturaer, kunder og nummerering i forhåndsvisningen. Intet gemmes, før du bekræfter."
+    ],
+    "exportTitle": "Sådan får du dine data ud",
+    "transfersTitle": "Hvad der kommer med over",
+    "transfers": [
+      "Kunder med virksomhedsnummer, skattenummer og adresse. Dem, du allerede har i Billanta, matches i stedet for at blive dubleret.",
+      "Udstedte fakturaer med datoer, beløb, valuta og betalingsstatus. Intet sendes igen, og der udsendes ingen rykkere.",
+      "Din nummerserie: den næste faktura følger efter den sidst importerede, og hvis du vil, overtager vi også nummerformatet.",
+      "Fakturalinjer, når eksporten indeholder dem; ellers én linje for hele beløbet."
+    ],
+    "note": "Vi beskriver trinene i generelle vendinger; knappernes navne kan variere mellem versioner af appen.",
+    "ctaTitle": "Opret en gratis konto, og upload din eksport",
+    "ctaLead": "Efter tilmelding fører vi dig direkte til importen. Intet ændres i din gamle app.",
+    "ctaButton": "Opret konto, og importér",
+    "haveAccount": "Har du allerede en konto? Åbn importen",
+    "compareLink": "Billanta sammenlignet med {brand}",
+    "othersTitle": "Skift fra andre apps",
+    "faqTitle": "Ofte stillede spørgsmål",
+    "faq": [
+      {
+        "q": "Mister jeg noget i min gamle app?",
+        "a": "Nej. Importen læser kun den fil, du downloader. Intet ændres i den gamle app, og du kan blive ved med at bruge den, indtil du er sikker."
+      },
+      {
+        "q": "Hvad hvis importen ikke genkender nogle kolonner?",
+        "a": "I forhåndsvisningen vælger du, hvad hver kolonne indeholder, og tjekker filen igen. Intet gemmes uden din bekræftelse."
+      },
+      {
+        "q": "Fortsætter fakturanummereringen?",
+        "a": "Ja. Den næste faktura får nummeret efter det højeste importerede. Brugte din gamle app et andet nummerformat, tilbyder forhåndsvisningen at overtage det."
+      },
+      {
+        "q": "Skal jeg konvertere en Excel-fil til CSV?",
+        "a": "Nej, upload .xlsx-filen direkte. Kun det gamle .xls-format skal gemmes igen som .xlsx i Excel."
+      }
+    ],
+    "brands": {
+      "fakturoid": {
+        "title": "Skift fra Fakturoid til Billanta",
+        "lead": "Der er to måder at forlade Fakturoid på: en direkte API-forbindelse eller en CSV-eksport. Begge ender i en forhåndsvisning, hvor du tjekker det hele.",
+        "steps": [
+          "Indstillingerne for din brugerkonto i Fakturoid giver dig adgang til API v3 (Client ID og Client secret).",
+          "Indtast dem i Billantas import, så henter vi fakturaer, proformafakturaer, kreditnotaer og adressebogen på én gang.",
+          "Uden API'et eksporterer du listerne over fakturaer og kontakter til CSV; upload kontakterne først."
+        ],
+        "extra": "Med API-forbindelsen flytter vi også proformafakturaer, kreditnotaer, betalinger og de originale PDF'er over.",
+        "seoTitle": "Skift fra Fakturoid til Billanta – guide til eksport og import"
+      },
+      "idoklad": {
+        "title": "Skift fra iDoklad til Billanta",
+        "lead": "Fra iDoklad eksporterer du listen over udstedte fakturaer og dine kontakter. Du uploader Excel-filen direkte, uden konvertering.",
+        "steps": [
+          "Vælg de bilag, der skal flyttes, i listen over udstedte fakturaer.",
+          "Brug eksporten til Excel eller CSV.",
+          "Eksportér kontakter på samme måde, og upload dem til Billanta først."
+        ],
+        "extra": "Vi udleder momssatsen af beløbene, selv når eksporten ikke har en særskilt kolonne til den.",
+        "seoTitle": "Skift fra iDoklad til Billanta – guide til eksport og import"
+      },
+      "superfaktura": {
+        "title": "Skift fra SuperFaktura til Billanta",
+        "lead": "Fra SuperFaktura downloader du fakturaoversigten og kundekartoteket. Importen læser både tjekkiske og slovakiske eksporter, også fakturaer i euro.",
+        "steps": [
+          "Filtrér den periode, du vil flytte, i fakturaoversigten.",
+          "Download listen som Excel eller CSV.",
+          "Eksportér kunder på samme måde, og upload dem til Billanta først."
+        ],
+        "extra": "Et slovakisk momsnummer (IČ DPH) bliver hos kunden, adskilt fra skattenummeret (DIČ).",
+        "seoTitle": "Skift fra SuperFaktura til Billanta – guide til eksport og import"
+      },
+      "vyfakturuj": {
+        "title": "Skift fra Vyfakturuj til Billanta",
+        "lead": "Fra Vyfakturuj flytter du udstedte fakturaer over inklusive deres linjer. En eksport af bilag og kontakter er alt, der skal til.",
+        "steps": [
+          "Filtrér udstedte fakturaer for den periode, du vil flytte, i bilagslisten.",
+          "Download dem som CSV eller Excel, helst med linjer.",
+          "Eksportér kontakter separat, og upload dem til Billanta først."
+        ],
+        "extra": "En eksport med linjer kommer over linje for linje med antal, pris og momssats.",
+        "seoTitle": "Skift fra Vyfakturuj til Billanta – guide til eksport og import"
+      },
+      "kros": {
+        "title": "Skift fra KROS Fakturácia til Billanta",
+        "lead": "Fra KROS Fakturácia eksporterer du udstedte fakturaer og partnere til Excel. Importen læser slovakiske kolonnenavne og fakturaer i euro.",
+        "steps": [
+          "Vælg de bilag, der skal flyttes, i listen over udstedte fakturaer.",
+          "Eksportér listen til Excel eller CSV.",
+          "Eksportér partnere på samme måde, og upload dem til Billanta først."
+        ],
+        "extra": "Det slovakiske momsnummer (IČ DPH) holdes adskilt fra skattenummeret (DIČ), og vi udleder momssatsen af beløbene.",
+        "seoTitle": "Skift fra KROS Fakturácia til Billanta – guide til eksport og import"
+      },
+      "billdu": {
+        "title": "Skift fra Billdu til Billanta",
+        "lead": "Fra Billdu downloader du bilagseksporten i webappen. Importen forstår også engelske kolonnenavne.",
+        "steps": [
+          "Åbn fakturalisten i Billdus webapp, og find bilagseksporten.",
+          "Vælg CSV eller Excel og den periode, du vil flytte.",
+          "Eksportér kunder separat, og upload dem til Billanta først."
+        ],
+        "extra": "Betalingsstatus og datoer i formatet ÅÅÅÅ-MM-DD konverteres for dig.",
+        "seoTitle": "Skift fra Billdu til Billanta – guide til eksport og import"
+      },
+      "bitfaktura": {
+        "title": "Skift fra BitFaktura til Billanta",
+        "lead": "Du kan forlade BitFaktura med en API-kode eller en CSV-eksport af fakturaer. En nummerserie som 1/09/2025 fortsætter.",
+        "steps": [
+          "Integrationerne i indstillingerne for din BitFaktura-konto viser en API-autorisationskode.",
+          "Indtast den i Billantas import sammen med dit kontonavn, så henter vi fakturaer og hele adressebogen.",
+          "Uden koden eksporterer du fakturaer til CSV og uploader filen i importen."
+        ],
+        "extra": "Med API-koden henter vi også kontakter, du endnu ikke har faktureret, valutakurser og betalingsmåder.",
+        "seoTitle": "Skift fra BitFaktura til Billanta – guide til eksport og import"
+      }
+    }
+  },
+  "glossaryPages": {
+    "breadcrumb": "Ordliste",
+    "indexTitle": "Ordliste: fakturering og moms i Tjekkiet og Slovakiet",
+    "indexLead": "Korte forklaringer af de begreber, du møder ved fakturering og moms i Tjekkiet og Slovakiet. Hvert begreb har en definition, et eksempel og et link til loven.",
+    "indexDescription": "Hvad DUZP, omvendt betalingspligt, kontrolerklæringen eller en proformafaktura betyder i Tjekkiet og Slovakiet. Kort, med et eksempel og et link til loven.",
+    "groupBoth": "Begge lande",
+    "groupCz": "Tjekkiske begreber",
+    "groupSk": "Slovakiske begreber",
+    "metaTitle": "{term} – betydning",
+    "definition": "Definition",
+    "explanation": "Forklaring",
+    "example": "Eksempel",
+    "law": "Lov",
+    "related": "Relaterede begreber",
+    "allTerms": "Alle begreber",
+    "disclaimer": "En kort forklaring, ikke skatterådgivning. Det er ordlyden af den linkede lov, der gælder.",
+    "lawRef": "§ {p}",
+    "lawRefOdst": "§ {p}, stk. {o}",
+    "laws": {
+      "ZDPH": "Den tjekkiske momslov (lov nr. 235/2004 Sb.)",
+      "OZ": "Den tjekkiske civillov (lov nr. 89/2012 Sb.)",
+      "ZDP": "Den tjekkiske lov om indkomstskat (lov nr. 586/1992 Sb.)",
+      "DR": "Den tjekkiske skatteforvaltningslov (lov nr. 280/2009 Sb.)",
+      "ZoDPH": "Den slovakiske momslov (lov nr. 222/2004 Z. z.)",
+      "ZoDP": "Den slovakiske lov om indkomstskat (lov nr. 595/2003 Z. z.)",
+      "ObZ": "Den slovakiske handelslov (lov nr. 513/1991 Zb.)"
+    },
+    "otherTitle": "Dette begreb hører til det andet land",
+    "otherText": "Siden „{term}“ forklarer reglerne i ét land.",
+    "otherOriginal": "Læs originalen",
+    "otherEnglish": "Læs på engelsk",
+    "otherCounterpart": "Det tilsvarende begreb er {term}",
+    "marketCz": "Tjekkiet",
+    "marketSk": "Slovakiet",
+    "onlyCz": "Et begreb fra tjekkisk ret. Hovedversionen af denne side er på tjekkisk.",
+    "onlySk": "Et begreb fra slovakisk ret. Hovedversionen af denne side er på slovakisk.",
+    "readOriginal": "Læs originalen",
+    "tools": {
+      "heading": "Værktøjer og guider",
+      "createInvoice": "Opret en faktura uden tilmelding"
+    }
+  },
   "invoiceTemplates": {
     "menu": "Fakturaskabeloner",
     "indexTitle": "Tjekkiske fakturaskabeloner – for momsbetalere og ikke-momsbetalere",
@@ -7324,6 +8453,242 @@
     "newFeature": "Der er noget nyt i Billanta. <link>Se, hvad der er ændret.</link>",
     "dismiss": "Luk meddelelse"
   },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Italien)",
+    "fatturapaHint": "XML til det italienske SdI. Du uploader den selv i portalen Fatture e Corrispettivi.",
+    "roEfactura": "e-Factura (Rumænien)",
+    "roEfacturaHint": "XML til det rumænske system RO e-Factura. Du uploader den selv i SPV (ANAF).",
+    "supplyQuestion": "Fakturerer du tjenesteydelser eller varer?",
+    "supplyHint": "En faktura til udlandet uden italiensk moms kræver en Natura-kode, som er forskellig for tjenesteydelser og varer.",
+    "services": "Tjenesteydelser",
+    "goods": "Varer",
+    "contactSection": "E-fakturaer (Italien)",
+    "contactHint": "SDI-koden eller PEC fortæller SdI, hvor fakturaen skal leveres. Uden dem finder kunden den i sin egen portal. En privatperson skal have en codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "SDI-kode",
+    "party": {
+      "supplier": "Leverandør",
+      "customer": "Kunde"
+    },
+    "errors": {
+      "generic": "Filen kunne ikke oprettes.",
+      "country_not_supported": "Denne fil er kun for virksomheder fra det land.",
+      "no_lines": "Bilaget har ingen linjer.",
+      "number_without_digit": "Bilagsnummeret skal indeholde mindst ét ciffer.",
+      "number_too_long": "Bilagsnummeret er for langt.",
+      "currency_invalid": "Bilagets valuta er ikke en gyldig ISO-kode.",
+      "exchange_rate_missing": "Bilaget i fremmed valuta har ingen valutakurs til din hjemmevaluta.",
+      "preceding_missing": "Kreditnotaen henviser ikke til den faktura, den retter.",
+      "public_administration": "En SDI-kode på seks tegn tilhører en offentlig myndighed. Vi opretter endnu ikke fakturaer til dem (FPA12).",
+      "sdi_code_invalid": "Kundens SDI-kode skal have 7 bogstaver eller cifre.",
+      "domestic_reverse_charge": "Indenlandsk omvendt betalingspligt (N6-koder) understøttes endnu ikke.",
+      "zero_rate_natura": "En linje med 0 % moms til en italiensk kunde kræver en fritagelsesgrund (Natura-kode), som vi endnu ikke spørger om.",
+      "note_too_long": "Bemærkningen på bilaget er længere end 300 tegn.",
+      "party_street_missing": "{party}: gaden mangler i adressen.",
+      "party_city_missing": "{party}: byen mangler i adressen.",
+      "party_country_missing": "{party}: landet mangler i adressen.",
+      "party_cap_invalid": "{party}: et italiensk postnummer (CAP) har 5 cifre.",
+      "party_codice_fiscale_invalid": "{party}: codice fiscale er ikke gyldig.",
+      "party_street_too_long": "{party}: gaden er længere end 150 tegn.",
+      "party_city_too_long": "{party}: byen er længere end 50 tegn.",
+      "party_postal_code_too_long": "{party}: postnummeret er længere end 20 tegn.",
+      "party_county_unknown": "{party}: amtet kan ikke udledes af det rumænske postnummer. Indtast det sekscifrede postnummer.",
+      "party_name_missing": "{party}: navnet mangler.",
+      "party_name_too_long": "{party}: navnet er længere end 200 tegn.",
+      "party_id_missing": "{party}: intet moms- eller virksomhedsnummer. Markér en privatperson som sådan i kontakten; i Italien tilføjer du codice fiscale.",
+      "party_is_supplier": "{party} har samme momsnummer som leverandøren.",
+      "party_vat_missing": "{party}: momsnummeret mangler (i Italien det 11-cifrede Partita IVA).",
+      "party_tax_id_missing": "{party}: hverken et momsnummer eller et virksomhedsnummer (CUI)."
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Det id, som en tysk offentlig myndighed modtager e-fakturaer under (XRechnung, ZUGFeRD). Det står på deres ordre. Lad det være tomt for virksomheder.",
+    "leitwegInvalid": "Dette Leitweg-ID har forkert format eller forkerte kontrolcifre (f.eks. 04011000-1234512345-06)."
+  },
+  "countrySample": {
+    "title": "Eksempel på faktura for andre lande",
+    "lead": "Vælg et land for at se, hvordan en faktura ser ud dér: valuta, skattesatser, id-numre og hvad fakturaen skal vise. Oplysningerne er opdigtede.",
+    "country": "Land",
+    "docTitle": "Faktura",
+    "number": "Nummer",
+    "supplier": "Leverandør",
+    "customer": "Kunde",
+    "issueDate": "Udstedelsesdato",
+    "dueDate": "Forfaldsdato",
+    "description": "Beskrivelse",
+    "quantity": "Antal",
+    "unitPrice": "Enhedspris",
+    "amount": "Beløb",
+    "subtotal": "I alt ekskl. {tax}",
+    "taxAmount": "{tax} {rate}%",
+    "total": "I alt at betale",
+    "taxFallback": "skat",
+    "noRate": "{country} har ingen fælles national sats, så eksemplet viser ingen skat. Satsen afhænger af staten eller regionen.",
+    "payTo": "Betales til",
+    "lines": {
+      "design": "Design af website",
+      "development": "Udviklingsarbejde",
+      "hosting": "Hosting, 12 måneder"
+    },
+    "requiredTitle": "Hvad en faktura i {country} skal vise",
+    "fields": {
+      "invoice_number": "Et entydigt fakturanummer",
+      "issue_date": "Udstedelsesdato",
+      "supply_date": "Leveringsdato",
+      "due_date": "Forfaldsdato",
+      "supplier_name": "Leverandørens navn",
+      "supplier_address": "Leverandørens adresse",
+      "supplier_company_id": "Leverandørens virksomhedsnummer",
+      "supplier_vat_id": "Leverandørens {tax}-nummer",
+      "supplier_tax_id": "Leverandørens skattenummer",
+      "customer_name": "Kundens navn",
+      "customer_address": "Kundens adresse",
+      "customer_vat_id": "Kundens {tax}-nummer",
+      "line_description": "Beskrivelse af varerne eller tjenesteydelserne",
+      "line_quantity": "Antal",
+      "line_unit_price": "Enhedspris",
+      "tax_rate_per_line": "{tax}-sats på hver linje",
+      "tax_amount_per_rate": "{tax}-beløb for hver sats",
+      "total_with_tax": "I alt inklusive {tax}",
+      "tax_in_local_currency": "{tax} i lokal valuta",
+      "document_title": "Dokumentets titel (f.eks. „Tax invoice“)"
+    },
+    "when": {
+      "tax_registered": "hvis registreret for {tax}",
+      "b2b": "for erhvervskunder",
+      "cross_border": "for grænseoverskridende leverancer",
+      "above_simplified_threshold": "over grænsen for forenklede fakturaer"
+    },
+    "gapless": "Fakturanumre skal være fortløbende uden huller.",
+    "unique": "Hver faktura skal have et entydigt nummer. Serien må have huller.",
+    "retention": "Opbevar fakturaer i {years, plural, one {# år} other {# år}}.",
+    "simplified": "Under {amount} er en forenklet faktura nok.",
+    "smallBusiness": "Med en omsætning under {amount} om året skal du ikke registreres for {tax}.",
+    "homeCurrency": "På en faktura i en anden valuta skal {tax} også vises i {currency}.",
+    "cta": "Opret en faktura til {country}",
+    "disclaimer": "Reglerne er et overblik, tjekket den {date}. De er ikke skatterådgivning.",
+    "more": "Mere om fakturering i {country}"
+  },
+  "countryLanding": {
+    "metaTitle": "Fakturering i {country}: {tax}, valuta og regler for fakturaer",
+    "metaDescription": "Hvad en faktura i {country} skal vise, {tax}-satserne, virksomhedsnumre og en eksempelfaktura i {currency}.",
+    "title": "Fakturering i {country}",
+    "lead": "Et overblik over fakturareglerne i {country}: valutaen, {tax}-satserne, de numre, en virksomhed bruger, og hvad hver faktura skal vise. Nedenfor er en eksempelfaktura med opdigtede oplysninger.",
+    "glanceTitle": "Kort fortalt",
+    "currency": "Valuta",
+    "taxRates": "{tax}-satser",
+    "noNationalRate": "Ingen landsdækkende sats, staten eller regionen fastsætter den",
+    "noTax": "Ingen moms eller salgsafgift",
+    "ids": "Virksomheds- og skattenumre",
+    "registration": "Grænse for {tax}-registrering",
+    "dateFormat": "Datoformat",
+    "einvoicingTitle": "E-fakturering",
+    "einvoicingFrom": "{scope}: {model}, fra {from}",
+    "einvoicingInForce": "{scope}: {model}, allerede i kraft",
+    "scope": {
+      "b2g": "Fakturaer til offentlige myndigheder",
+      "b2b": "Fakturaer mellem virksomheder",
+      "b2c": "Fakturaer til forbrugere"
+    },
+    "model": {
+      "post_audit": "en struktureret e-faktura, som skattemyndigheden kan kontrollere senere",
+      "clearance": "skattemyndigheden skal godkende hver faktura først",
+      "real_time_reporting": "fakturadata indberettes løbende til skattemyndigheden",
+      "peppol_exchange": "e-fakturaer sendes via Peppol-netværket"
+    },
+    "sampleTitle": "Eksempelfaktura",
+    "doesTitle": "Hvad Billanta gør i {country}",
+    "does": "Du opretter fakturaer i {currency} med {country}s {tax}-satser, dine virksomhedsnumre og betalingsoplysninger og downloader dem som PDF.",
+    "notTitle": "Hvad Billanta ikke gør i {country}",
+    "notFiling": "Den indsender ikke {tax}-angivelser, selvangivelser eller andre blanketter til skattemyndigheden i {country}.",
+    "notSubmit": "Den sender ikke fakturaer til en offentlig e-faktureringsplatform og indberetter dem ikke til skattemyndigheden.",
+    "notAdvice": "Den erstatter ikke en revisor. Reglerne på denne side er et overblik, ikke skatterådgivning.",
+    "ctaDemo": "Prøv demoen som virksomhed i {country}",
+    "docTitle": "Påkrævet dokumenttitel",
+    "language": "Fakturasprog",
+    "paymentTerms": "Sædvanlige betalingsbetingelser",
+    "paymentTermsDays": "{days, plural, one {# dag} other {# dage}}",
+    "taxYear": "Indkomstskatteåret starter",
+    "cashRounding": "Kontantbetalinger",
+    "cashRoundingValue": "Kontantbeløb afrundes til {step}",
+    "einvoicingNone": "{country} har endnu ikke annonceret noget krav om e-fakturering. En PDF-faktura er fin.",
+    "idsTitle": "Virksomheds- og skattenumre i {country}",
+    "idsLead": "De numre, en virksomhed i {country} kan have, hvordan de ser ud, og om en faktura skal vise dem. Eksemplerne viser kun formatet.",
+    "idCol": "Nummer",
+    "kindCol": "Hvad det er",
+    "exampleCol": "Format",
+    "invoiceCol": "På fakturaen",
+    "idKind": {
+      "company": "Nummer i erhvervsregistret",
+      "vat": "{tax}-nummer",
+      "tax": "Skattenummer",
+      "other": "Andet nummer"
+    },
+    "onInvoice": "Skal vises",
+    "notOnInvoice": "Ikke påkrævet",
+    "registry": "Virksomheder er registreret i",
+    "lookup": "Slå en kunde op med virksomhedsopslaget",
+    "payTitle": "Få betaling i {country}",
+    "payIban": "Bankoverførsler bruger et IBAN.",
+    "payDomestic": "Indenlandske bankoverførsler bruger lokale kontooplysninger, ikke et IBAN.",
+    "payMethods": "Almindelige betalingsmåder i {country}: {methods}.",
+    "refRf": "En betaling kan have en struktureret RF-kreditorreference, så den er nem at matche med fakturaen.",
+    "refNumber": "Fakturaer har som regel et referencenummer, som betaleren kopierer ind i overførslen, så betalingen kan matches.",
+    "refFree": "Der er intet nationalt format for betalingsreferencen. Bed betaleren om at angive fakturanummeret.",
+    "qrEpc": "På fakturaer i euro printer Billanta en EPC-QR-kode, som en bankapp gør til en SEPA-overførsel.",
+    "qrSwiss": "Billanta kan tilføje den schweiziske QR-faktura, betalingsdelen med en QR-kode, som banker i {country} arbejder med.",
+    "qrOther": "{scheme}-QR-koder er almindelige i {country}. Billanta printer dem ikke endnu.",
+    "customMethods": "Enhver anden betalingsmåde kan tilføjes som din egen betalingsmåde. Dens navn og instruktioner printes på fakturaen.",
+    "customMethodsLink": "Egne betalingsmåder",
+    "method": {
+      "eps": "eps",
+      "paypal": "PayPal",
+      "jcc": "JCC",
+      "wero": "Wero",
+      "mobilepay": "MobilePay",
+      "ideal": "iDEAL",
+      "payconiq": "Payconiq",
+      "bankgiro": "Bankgiro",
+      "plusgiro": "Plusgiro",
+      "swish": "Swish",
+      "bacs": "Bacs",
+      "payid": "PayID",
+      "bpay": "BPAY",
+      "zelle": "Zelle",
+      "interac": "Interac e-Transfer",
+      "paynow": "PayNow",
+      "twint": "TWINT",
+      "ebill": "eBill",
+      "faster_payments": "Faster Payments",
+      "sepa": "SEPA-bankoverførsel",
+      "sepa_direct_debit": "SEPA-direkte debitering",
+      "card": "kort",
+      "fik": "FI-indbetalingskort (FIK)",
+      "betalingsservice": "Betalingsservice",
+      "e-invoice": "e-faktura i netbanken",
+      "e-lasku": "e-faktura i netbanken (e-lasku)",
+      "autogiro": "Autogiro",
+      "direct_debit": "Direct Debit",
+      "bank_transfer": "bankoverførsel",
+      "fps": "FPS",
+      "cheque": "check",
+      "ach": "ACH-overførsel",
+      "check": "check",
+      "wire": "bankoverførsel (wire)",
+      "eft": "EFT-bankoverførsel",
+      "fast": "FAST-overførsel",
+      "giro": "GIRO-direkte debitering",
+      "lsv": "LSV+-direkte debitering"
+    },
+    "deadlinesTitle": "Næste skattefrister i {country}",
+    "deadlinesLink": "Fuld skattekalender for {country}",
+    "sourcesTitle": "Kilder (tjekket den {date})",
+    "more": {
+      "title": "Mere om {country}",
+      "vat": "Skattesatser og beregner",
+      "invoice-requirements": "Hvad en faktura skal indeholde",
+      "tax-calendar": "Skattekalender"
+    }
+  },
   "countryTools": {
     "badge": "Land: {country}",
     "euroArea": "Euroområdet",
@@ -7649,6 +9014,31 @@
     },
     "line": "{rates} · {currency}",
     "breadcrumb": "Brødkrummesti"
+  },
+  "usSalesTax": {
+    "title": "Salgsafgift i USA: hvornår du skal registreres",
+    "intro": "USA har ingen føderal moms. Hver stat fastsætter sin egen salgsafgift, og byer og counties lægger ofte deres egen sats oveni. Du opkræver den kun i stater, hvor du har nexus, dvs. en tilstrækkeligt stærk tilknytning til staten.",
+    "nexus": "Siden højesteretsdommen i South Dakota v. Wayfair (2018) kan en sælger uden kontor eller ansatte i en stat stadig have nexus dér, når salget til staten overstiger en grænse. Det kaldes economic nexus.",
+    "wayfairLink": "Læs dommen",
+    "period": "Hvad der tæller som salg, varierer fra stat til stat (brutto-, detail- eller afgiftspligtigt salg), og det samme gør perioden, grænsen måles over (det foregående eller indeværende kalenderår eller de seneste 12 måneder). Tabellen viser ikke perioden, så tjek den hos staten. Se en grænse som et tegn på, at det er tid til at undersøge sagen, ikke som et endeligt svar.",
+    "tableTitle": "Grænser for economic nexus efter stat",
+    "stateCol": "Stat",
+    "salesCol": "Salg",
+    "countCol": "Transaktioner",
+    "notesCol": "Bemærkninger",
+    "count": "{n} transaktioner",
+    "noCount": "Ingen test af antal",
+    "bothNeeded": "Begge test skal være opfyldt.",
+    "countDropped": "Ingen transaktionstest fra {date}.",
+    "localOnly": "Ingen statslig salgsafgift, kun lokal afgift.",
+    "measures": "Tæller:",
+    "noTaxTitle": "Stater uden statslig salgsafgift",
+    "noTax": "{states} har ingen statslig salgsafgift. Alaska har dog lokal salgsafgift, og derfor står den i tabellen ovenfor.",
+    "billantaTitle": "Hvad Billanta gør med amerikansk salgsafgift",
+    "billantaRate": "Du indtaster selv salgsafgiftssatsen på fakturaen, og fakturaen viser afgiften på sin egen linje.",
+    "billantaSummary": "Rapporter har en oversigt over salgsafgift efter sats, som du har indtastet den, til hjælp med din angivelse. Den opdeler ikke afgiften efter stat, fordi Billanta ikke gemmer en stat for hver fakturalinje.",
+    "billantaNot": "Billanta fortæller dig ikke, hvor du har nexus, registrerer dig ikke i nogen stat og hverken indberetter eller betaler salgsafgift for dig. Det er op til dig eller din revisor.",
+    "dataNote": "Grænserne stammer fra oversigter fra udgivere af skattesoftware, sammenholdt med hinanden, ikke fra hver stats skattemyndighed. Sidst tjekket den {date}. Reglerne ændrer sig, så bekræft med staten, før du registrerer dig eller holder op med at opkræve."
   },
   "turnstile": {
     "loadFailed": "Bot-tjekket kunne ikke indlæses. Slå indholdsblokering fra for denne side, eller prøv et andet netværk.",
