@@ -3462,9 +3462,1578 @@
               "payroll": "Lønskat for ansatte",
               "road_tax": "Vægtafgift",
               "property_tax": "Ejendomsskat"
+            },
+            "SK": {
+              "vat_monthly": "Momsangivelse og kontrolerklæring",
+              "vat_quarterly": "Momsangivelse og kontrolerklæring (kvartalsvis)",
+              "control_statement": "Kontrolerklæring (månedlig)",
+              "vat_other": "Moms: OSS og andre indberetninger",
+              "vat_identified": "Momsangivelse (registreret person)",
+              "ec_sales_list": "EU-salgsliste",
+              "health": "Acontobeløb til sygesikring",
+              "social": "Socialsikring for selvstændige",
+              "income_tax": "Selvangivelse og betaling af indkomstskat",
+              "flat_tax": "Fast skat (kun Tjekkiet)",
+              "overviews": "Årsopgørelser (kun Tjekkiet)",
+              "payroll": "Lønskat for ansatte",
+              "road_tax": "Afgift på motorkøretøjer",
+              "property_tax": "Ejendomsskat"
+            }
+          },
+          "kindHints": {
+            "CZ": {
+              "vat_monthly": "En månedlig momsbetaler indsender momsangivelsen og kontrolerklæringen (kontrolní hlášení) senest den 25. dag efter månedens udløb og betaler skatten samme dag (§ 101 og § 101e i den tjekkiske momslov).",
+              "vat_quarterly": "En momsbetaler med en omsætning sidste år på op til 15 mio. CZK, som ikke er upålidelig momsbetaler, kan angive kvartalsvis (§ 99a i momsloven). Angivelse og betaling senest den 25. dag efter kvartalets udløb. Kun fysiske personer indsender kontrolerklæringen kvartalsvis; selskaber indsender den hver måned.",
+              "control_statement": "Et selskab med kvartalsvis moms indsender også kontrolerklæringen for månederne i kvartalet, senest den 25. i den følgende måned (§ 101e i momsloven).",
+              "vat_other": "Indberetninger under særordninger (OSS, CESOP) følger den tjekkiske skatteforvaltnings officielle kalender.",
+              "vat_identified": "En identificeret person indsender kun en angivelse for en måned, hvor vedkommende selv skulle afregne moms, typisk efter køb af en tjenesteydelse fra udlandet (annoncer, software), senest 25 dage efter månedens udløb (§ 101 i momsloven).",
+              "ec_sales_list": "EU-salgslisten indsendes af alle, der har leveret varer eller tjenesteydelser til en virksomhed i et andet EU-land i måneden, senest 25 dage efter månedens udløb (§ 102 i momsloven).",
+              "health": "En selvstændigs månedlige acontobeløb til sygesikring forfalder senest den 8. i den følgende måned (§ 7 i lov nr. 592/1992 Sb.).",
+              "social": "En selvstændigs månedlige acontobeløb til socialsikring forfalder senest den 20. i den følgende måned (§ 14a i lov nr. 589/1992 Sb.).",
+              "income_tax": "En elektronisk selvangivelse indsendes, og skatten betales senest den 1. maj; da det er en helligdag, i praksis den næste arbejdsdag. Papirselvangivelser senest den 1. april, med skatterådgiver senest den 1. juli (§ 136 i skatteprocedureloven). Gælder enkeltmandsvirksomheder og selskaber.",
+              "flat_tax": "I ordningen med fast skat (paušální režim) erstatter én månedlig betaling acontobeløbene til forsikring og selvangivelsen og forfalder senest den 20. i den måned, den dækker (§ 2a og § 38lc i indkomstskatteloven).",
+              "overviews": "Selvstændige indsender årsopgørelser (přehledy) til den tjekkiske socialsikringsforvaltning og deres sygeforsikring senest en måned efter fristen for selvangivelsen, dvs. i starten af juni ved elektronisk selvangivelse.",
+              "payroll": "En arbejdsgiver betaler tilbageholdt indkomstskat for den foregående måned senest den 20. (§ 38h i indkomstskatteloven). De ansattes forsikringsbidrag forfalder samme dag.",
+              "road_tax": "Vægtafgift for det foregående år angives og betales senest den 31. januar (lov nr. 16/1993 Sb.).",
+              "property_tax": "Ejendomsskat forfalder senest den 31. maj; over 5.000 CZK kan den betales i to rater (senest den 31. maj og den 30. november). En angivelse indsendes kun senest den 31. januar, når noget er ændret (lov nr. 338/1992 Sb.)."
+            },
+            "SK": {
+              "vat_monthly": "En månedlig momsbetaler indsender momsangivelsen og kontrolerklæringen (kontrolný výkaz) senest 25 dage efter månedens udløb og betaler skatten samme dag (§ 78 og § 78a i lov nr. 222/2004 Z. z.).",
+              "vat_quarterly": "En momsbetaler med lavere omsætning kan have en kvartalsvis afgiftsperiode (§ 77 i momsloven). Angivelse og kontrolerklæring senest 25 dage efter kvartalets udløb.",
+              "control_statement": "En slovakisk momsbetaler indsender kontrolerklæringen for sin egen afgiftsperiode, så der er ingen ekstra månedlige rækker (§ 78a i momsloven).",
+              "vat_other": "Indberetninger under særordninger (OSS) følger den slovakiske skatteforvaltnings kalender.",
+              "vat_identified": "En person, der er registreret efter § 7 eller § 7a, indsender kun en angivelse for en måned, hvor vedkommende skyldte moms, f.eks. efter køb af en tjenesteydelse fra udlandet, senest 25 dage efter månedens udløb.",
+              "ec_sales_list": "EU-salgslisten (súhrnný výkaz) indsendes af alle, der har leveret varer eller tjenesteydelser til en virksomhed i et andet EU-land i måneden, senest 25 dage efter månedens udløb (§ 80 i momsloven).",
+              "health": "En selvstændigs acontobeløb til sygesikring forfalder senest den 8. i den følgende måned (§ 24 i lov nr. 580/2004 Z. z.).",
+              "social": "En tvangsforsikret selvstændig betaler socialsikring senest den 8. i måneden efter den måned, den dækker (§ 139 i lov nr. 461/2003 Z. z.).",
+              "income_tax": "Selvangivelsen for fysiske personer og selskaber indsendes, og skatten betales senest den 31. marts. En meddelelse forlænger fristen med 3 måneder eller med 6 måneder ved udenlandsk indkomst (§ 49 i lov nr. 595/2003 Z. z.).",
+              "flat_tax": "Ordningen med fast skat er tjekkisk; Slovakiet har ikke noget tilsvarende.",
+              "overviews": "Årsopgørelserne er tjekkiske; i Slovakiet arbejder socialforsikringsstyrelsen og sygeforsikringerne ud fra selvangivelsen.",
+              "payroll": "En arbejdsgiver betaler tilbageholdt skat senest 5 dage efter lønudbetalingen, så der er ingen fast dag i måneden.",
+              "road_tax": "Angivelsen af afgift på motorkøretøjer for det foregående år indsendes, og afgiften betales senest den 31. januar (lov nr. 361/2014 Z. z.).",
+              "property_tax": "I Slovakiet betales ejendomsskat efter kommunens afgørelse, så der er ingen fælles fast dato."
+            }
+          },
+          "subscribe": {
+            "title": "Tilføj til kalender",
+            "text": "Abonner på fristerne i din kalender (iPhone, Android, Outlook, Google). Uden tilmelding, med dine valg; den ruller selv over i det nye år.",
+            "webcal": "Abonner i kalender",
+            "google": "Google Kalender",
+            "download": "Download .ics",
+            "urlLabel": "Kalenderadresse til manuel tilføjelse"
+          },
+          "ics": {
+            "name": "Skattekalender – {country}",
+            "footer": "Vejledende frister ud fra loven, flyttet til arbejdsdage. Vi holder ikke styr på, hvad du allerede har indberettet.",
+            "category": "Skatter"
+          }
+        },
+        "vatReliability": {
+          "name": "Tjek af upålidelig momsbetaler",
+          "title": "Tjek af upålidelig momsbetaler: tjekkisk momsnummer og offentliggjort bankkonto",
+          "description": "Tjek gratis, om en tjekkisk leverandør er upålidelig momsbetaler, og om dens bankkonto er offentliggjort i registret over momsbetalere. Efter momsnummer eller virksomhedsnummer, direkte fra den tjekkiske skatteforvaltnings register.",
+          "lead": "Indtast leverandørens tjekkiske momsnummer (DIČ) eller virksomhedsnummer (IČO) og eventuelt den konto, du bliver bedt om at betale til. Vi tjekker det i det tjekkiske register over momsbetalere.",
+          "keywords": "upålidelig momsbetaler tjekkiet tjek dic register over momsbetalere tjekkiet offentliggjort bankkonto momshæftelse leverandørtjek",
+          "how": [
+            "Vi spørger direkte i den tjekkiske skatteforvaltnings register over momsbetalere. Resultatet gælder på tidspunktet for tjekket.",
+            "Hvis du er tjekkisk momsbetaler, og leverandøren er opført som upålidelig på leveringsdatoen eller den dag, du betaler, hæfter du for den moms, den ikke betaler (§ 109 i den tjekkiske momslov). Det undgår du ved at betale momsen direkte til dens skattekontor (§ 109a i momsloven).",
+            "Du hæfter også, når du betaler for en levering til en konto, som momsbetaleren ikke har offentliggjort, uanset beløbet (§ 109, stk. 2, litra c, i momsloven).",
+            "Vi sammenligner den konto, du indtaster, med de offentliggjorte, uanset om du skriver den som nummer med bankkode eller som IBAN. Vi viser ikke listen over offentliggjorte konti, kun hvor mange der er."
+          ],
+          "howTitle": "Sådan virker det",
+          "ctaTitle": "Billanta tjekker momsbetalere for dig",
+          "ctaText": "Når du henter en kunde eller leverandør i Billanta efter virksomheds- eller momsnummer, tjekker den deres status i registret over momsbetalere og advarer dig om en upålidelig momsbetaler. Ingen manuelle tjek nødvendige.",
+          "fields": {
+            "id": "Momsnummer eller virksomhedsnummer",
+            "idHint": "Tjekkisk momsnummer (CZ12345678) eller virksomhedsnummer (IČO).",
+            "account": "Bankkonto (valgfrit)",
+            "accountHint": "Den konto, du bliver bedt om at betale til, som 123456789/0800 eller som IBAN.",
+            "check": "Tjek",
+            "checking": "Tjekker registret…"
+          },
+          "result": {
+            "state": {
+              "payer": "Pålidelig momsbetaler",
+              "unreliable": "Upålidelig momsbetaler",
+              "not_registered": "Ikke momsbetaler",
+              "valid": "Gyldigt momsnummer",
+              "invalid": "Ugyldigt momsnummer",
+              "unknown": "Kunne ikke tjekkes"
+            },
+            "stateNote": {
+              "payer": "Skatteforvaltningen fører ikke denne virksomhed som upålidelig momsbetaler.",
+              "unreliable": "Hvis du er tjekkisk momsbetaler, hæfter du for momsen af dens leveringer til dig, som den ikke betaler (§ 109 i momsloven). Det er nok, at den er opført på leveringsdatoen eller den dag, du betaler. Du kan i stedet betale momsen direkte til dens skattekontor (§ 109a i momsloven).",
+              "not_registered": "Dette momsnummer findes ikke i registret over momsbetalere. Virksomheden bør ikke opkræve moms af dig.",
+              "valid": "Momsnummeret er gyldigt.",
+              "invalid": "Momsnummeret findes ikke i registret eller er ikke længere aktivt.",
+              "unknown": "Registret svarede ikke lige nu."
+            },
+            "name": "Navn",
+            "vatId": "Momsnummer",
+            "published": "Offentliggjorte konti",
+            "publishedCount": "{n, plural, =0 {ingen} one {# konto} other {# konti}}",
+            "accountYes": "Konto {account} er blandt de offentliggjorte konti.",
+            "accountNo": "Konto {account} er ikke blandt de offentliggjorte konti.",
+            "accountNoNote": "Hvis du betaler for en levering til en konto, som momsbetaleren ikke har offentliggjort, hæfter du for momsen af den betaling, uanset beløbet (§ 109, stk. 2, litra c, i momsloven).",
+            "accountInvalid": "„{account}“ ligner ikke et kontonummer eller et IBAN.",
+            "source": "Kilde: Register over momsbetalere, den tjekkiske skatteforvaltning. Resultatet gælder på tidspunktet for tjekket.",
+            "empty": "Indtast et momsnummer eller virksomhedsnummer, så vises resultatet her."
+          },
+          "errors": {
+            "invalid": "Indtast et tjekkisk momsnummer (CZ og 8 til 10 cifre) eller et virksomhedsnummer.",
+            "busy": "For mange tjek på kort tid. Prøv igen om et øjeblik.",
+            "unavailable": "Registret over momsbetalere svarer ikke lige nu. Prøv igen om et øjeblik, eller tjek virksomheden på skatteforvaltningens hjemmeside."
+          }
+        },
+        "invoiceRequirements": {
+          "name": "Krav til fakturaer",
+          "title": "Krav til fakturaer i Tjekkiet og Slovakiet 2026",
+          "description": "Find ud af, hvad din faktura skal indeholde: momsbetaler eller ej, kreditnota, proforma, omvendt betalingspligt, kunde i EU. For Tjekkiet og Slovakiet, med henvisninger til loven.",
+          "lead": "Fortæl os, hvem du er, og hvad du udsteder. Vi viser de obligatoriske oplysninger for netop din situation, og du kan sætte flueben ved det, din faktura allerede har.",
+          "keywords": "krav til fakturaer tjekkisk faktura obligatoriske oplysninger slovakisk faktura momsbetaler skattedokument kreditnota proforma omvendt betalingspligt",
+          "scenarioTitle": "Hvem du er, og hvad du udsteder",
+          "progressTitle": "Din faktura",
+          "progress": "{done} af {total} påkrævede",
+          "allDone": "Du har alle de påkrævede oplysninger.",
+          "missingTitle": "{n, plural, one {# påkrævet oplysning mangler:} other {# påkrævede oplysninger mangler:}}",
+          "tickHint": "Sæt flueben ved det, din faktura har. Fluebenene bliver, når du ændrer situationen.",
+          "reset": "Ryd flueben",
+          "howTitle": "Sådan virker det",
+          "how": [
+            "En momsbetaler udsteder et skattedokument med oplysningerne i § 29 i den tjekkiske momslov (§ 74 i Slovakiet). En ikke-momsbetaler og en proforma følger kun erhvervsretten (§ 435 i den tjekkiske civillov, § 3a i den slovakiske handelslov) og god skik.",
+            "Betingede oplysninger kræves kun i det nævnte tilfælde; anbefalede kræves ikke af loven, men fakturaer uden dem bliver betalt langsommere.",
+            "Hver oplysning henviser til den paragraf i loven, den kommer fra. Du kan tjekke en færdig ISDOC-faktura i vores ISDOC-fremviser."
+          ],
+          "ctaTitle": "Udsted en faktura, hvor intet mangler",
+          "ctaText": "Billantas fakturaformular har allerede de påkrævede felter på plads, så intet bliver glemt. Download PDF'en gratis, uden konto."
+        },
+        "isdocViewer": {
+          "name": "ISDOC-fremviser",
+          "title": "ISDOC-fakturafremviser og -tjek online",
+          "description": "Åbn en ISDOC- eller ISDOCX-faktura, og tjek den: virksomhedsnummer, momsnummer, bankkonto, momstotaler og obligatoriske oplysninger. Filen forlader aldrig din browser.",
+          "lead": "Upload en .isdoc- eller .isdocx-fil. Vi viser den som en læsbar faktura og tjekker med det samme, at intet mangler, og at tallene stemmer.",
+          "keywords": "ISDOC-fremviser åbn ISDOC-fil isdocx vis faktura tjek faktura tjekkisk e-faktura momsnummer",
+          "dropTitle": "Slip en ISDOC-faktura her",
+          "dropHint": "En .isdoc-, .isdocx- eller .xml-fil. Vi læser den kun i din browser og sender den ingen steder hen.",
+          "choose": "Vælg en fil",
+          "reading": "Læser…",
+          "sample": "Prøv en eksempelfaktura",
+          "sampleName": "eksempel.isdoc",
+          "privacy": "Filen bliver ikke uploadet nogen steder.",
+          "errors": {
+            "not_xml": "Filen kan ikke læses som XML. Er det virkelig ISDOC?",
+            "not_isdoc": "Filen er XML, men ikke en ISDOC-faktura.",
+            "too_big": "Filen er større end 25 MB, og det er en faktura aldrig.",
+            "read": "Filen kunne ikke læses. Prøv at downloade den igen."
+          },
+          "another": "Åbn en anden fil",
+          "verdictOk": "Fakturaen ser fin ud.",
+          "verdictIssues": "{missing, plural, =0 {Ingen påkrævet oplysning mangler} one {# påkrævet oplysning mangler} other {# påkrævede oplysninger mangler}}{problems, plural, =0 {.} one {, og vi fandt # problem.} other {, og vi fandt # problemer.}}",
+          "verdictHint": "Se nedenfor, hvad der præcis mangler. Nogle oplysninger (registreringen, henvisningen til fritagelsen) kan stå i en bemærkning, vi ikke kan genkende.",
+          "findings": {
+            "supplierIcoInvalid": "Leverandørens virksomhedsnummer {value} har et ugyldigt kontrolciffer.",
+            "customerIcoInvalid": "Kundens virksomhedsnummer {value} har et ugyldigt kontrolciffer.",
+            "supplierDicInvalid": "Leverandørens momsnummer {value} har et ugyldigt format eller kontrolciffer.",
+            "customerDicInvalid": "Kundens momsnummer {value} har et ugyldigt format eller kontrolciffer.",
+            "bankAccountInvalid": "Kontonummeret {value} består ikke den tjekkiske nationalbanks kontrol.",
+            "ibanInvalid": "IBAN'et {value} har en ugyldig kontrolsum.",
+            "noLines": "Fakturaen har ingen linjer.",
+            "lineAmountMismatch": "Linje {value}: antal × pris giver {expected}, fakturaen siger {actual}.",
+            "linesTotalMismatch": "Linjerne giver i alt {expected}, men totalen uden moms er {actual}.",
+            "subtotalVatMismatch": "Momsen ved {value} % burde være {expected}, fakturaen siger {actual}.",
+            "vatTotalMismatch": "Momsen pr. sats giver i alt {expected}, men momstotalen er {actual}.",
+            "inclusiveMismatch": "Grundlag plus moms giver {expected}, men totalen inklusive moms er {actual}.",
+            "payableMismatch": "Beløbet at betale burde være {expected}, fakturaen siger {actual}.",
+            "invalidDate": "Datoen „{value}“ er ikke gyldig.",
+            "dueBeforeIssue": "Forfaldsdatoen {value} ligger før udstedelsesdatoen.",
+            "vatOnNonPayer": "En ikke-momsbetaler må ikke opkræve moms, men fakturaen indeholder moms.",
+            "simplifiedOverLimit": "Et forenklet dokument er kun tilladt op til {expected}; dette er på {actual}."
+          },
+          "scenarioTitle": "Leverandørens situation",
+          "scenarioHint": "Vi har gættet den ud fra filen. Hvis den er forkert, så ret den, og tjekket opdateres.",
+          "status": {
+            "ok": "OK",
+            "missing": "Mangler",
+            "invalid": "Ugyldig værdi",
+            "unknown": "Kan ikke kontrolleres"
+          },
+          "kinds": {
+            "invoice": "Faktura",
+            "credit_note": "Kreditnota",
+            "debit_note": "Debetnota",
+            "proforma": "Proformafaktura",
+            "advance_tax": "Skattedokument for modtaget betaling",
+            "advance_credit": "Rettelse af modtaget betaling",
+            "simplified": "Forenklet skattedokument",
+            "unknown": "Dokument"
+          },
+          "supplier": "Leverandør",
+          "customer": "Kunde",
+          "noCustomer": "Ingen kunde angivet.",
+          "ico": "Nr.",
+          "dic": "Momsnummer",
+          "issueDate": "Udstedt",
+          "taxPointDate": "Leveringsdato",
+          "dueDate": "Forfald",
+          "currency": "Valuta",
+          "corrects": "Retter",
+          "order": "Ordre",
+          "lines": "Linjer",
+          "noLines": "Ingen linjer.",
+          "lineNoText": "Linje uden beskrivelse",
+          "vatRate": "Moms {rate} %",
+          "reverseCharge": "omvendt betalingspligt",
+          "vatRecap": "Momsoversigt",
+          "recapRow": "grundlag {base}, moms {vat}",
+          "taxExclusive": "Total uden moms",
+          "vatTotal": "Moms i alt",
+          "rounding": "Afrunding",
+          "alreadyClaimed": "Fratrukne acontobeløb",
+          "paidDeposits": "Betalt forud",
+          "payable": "At betale",
+          "payment": "Betaling",
+          "noPayment": "Filen har ingen betalingsoplysninger.",
+          "account": "Kontonummer",
+          "variableSymbol": "Variabelt symbol",
+          "constantSymbol": "Konstant symbol",
+          "specificSymbol": "Specifikt symbol",
+          "method": "Betalingsmetode",
+          "methods": {
+            "10": "Kontant",
+            "20": "Check",
+            "31": "Kreditoverførsel",
+            "42": "Bankoverførsel",
+            "48": "Kort",
+            "49": "Direkte debitering",
+            "50": "Efterkrav",
+            "97": "Modregning"
+          },
+          "howTitle": "Sådan virker det",
+          "how": [
+            "ISDOC er det tjekkiske e-fakturaformat. En .isdocx-fil er en zip med fakturaen plus en PDF og bilag – vi pakker den ud for dig.",
+            "Vi læser kun filen i din browser. Intet uploades til en server, og intet bliver tilbage, når du lukker siden.",
+            "Vi tjekker kontrolcifrene i virksomhedsnummer, momsnummer, bankkonto og IBAN, linje- og momstotalerne og de obligatoriske oplysninger for den, der har udstedt fakturaen. Vi slår ikke momsregistrering eller virksomheden op i offentlige registre."
+          ]
+        }
+      }
+    },
+    "guides": {
+      "indexTitle": "Vejledninger om moms og e-fakturering",
+      "indexDescription": "Enkle vejledninger for tjekkiske momsbetalere og identificerede personer (momsangivelse, kontrolerklæring, EU-salgsliste, omvendt betalingspligt) og om obligatorisk e-fakturering i Slovakiet fra 2027.",
+      "indexLead": "Hvad der skal indberettes, og hvad der ændrer sig, trin for trin. De fleste vejledninger handler om tjekkisk moms, én om slovakisk e-fakturering.",
+      "items": {
+        "vatFiling": {
+          "name": "Momsangivelse, kontrolerklæring og EU-salgsliste",
+          "title": "Sådan indsender du den tjekkiske momsangivelse, kontrolerklæring og EU-salgsliste",
+          "description": "Hvem der indsender den tjekkiske momsangivelse, kontrolerklæring (kontrolní hlášení) og EU-salgsliste (souhrnné hlášení), fristerne, og hvordan de indsendes online via EPO.",
+          "lead": "En tjekkisk momsbetaler indsender jævnligt op til tre indberetninger til skattekontoret. Her kan du se, hvem der indsender dem, hvornår og hvordan.",
+          "keywords": "momsangivelse kontrolerklæring eu-salgsliste dphdp3 dphkh1 dphshv epo frist den 25. tjekkiet",
+          "deadlinesTitle": "Næste frister",
+          "monthly": "Månedlige angivere: for {period}",
+          "quarterly": "Kvartalsvise angivere: for {quarter}. kvartal {year}",
+          "inDays": "{days, plural, =0 {i dag} one {om # dag} other {om # dage}}",
+          "deadlinesNote": "Hvis den 25. falder på en weekend eller helligdag, flyttes fristen til næste arbejdsdag.",
+          "sections": [
+            {
+              "title": "Momsangivelse (DPHDP3)",
+              "body": "Alle momsbetalere indsender den for hver afgiftsperiode, også uden fakturaer. Afgiftsperioden er en måned eller et kvartal, hvis din omsætning i det foregående år ikke oversteg 15 mio. CZK, du ikke er upålidelig momsbetaler eller del af en momsgruppe, og du vælger kvartalsvis angivelse. Angivelsen indsendes, og skatten betales senest den 25. dag efter periodens udløb."
+            },
+            {
+              "title": "Kontrolerklæring (DPHKH1)",
+              "body": "Indsendes af momsbetalere, der har foretaget eller modtaget indenlandske leveringer i perioden. Juridiske personer (f.eks. et s.r.o.) indsender den altid månedligt senest den 25. i den følgende måned; fysiske personer indsender den med samme frist som deres angivelse, så kvartalsvise angivere indsender kvartalsvis. Bilag over 10.000 CZK inklusive moms angives enkeltvis (afsnit A.4 og B.2), mindre bilag som totaler. Den kan kun indsendes elektronisk, og for sen indsendelse giver faste bøder fra 1.000 CZK."
+            },
+            {
+              "title": "EU-salgsliste (DPHSHV)",
+              "body": "Indsendes for hver måned, hvor du har leveret varer eller tjenesteydelser med omvendt betalingspligt til en virksomhed i et andet EU-land. Fristen er 25 dage efter månedens udløb. Hvis du kun leverer tjenesteydelser, kan du indsende den kvartalsvis. Identificerede personer, der har leveret en tjenesteydelse til EU, indsender den også."
+            },
+            {
+              "title": "Indsendelse online",
+              "body": "Angivelsen og erklæringerne indsendes elektronisk som XML. De fleste uploader filen til portalen Moje daně (EPO-applikationen), tjekker den og sender den via deres datová schránka eller med en kvalificeret elektronisk signatur. Betal skatten til dit skattekontors konto med dit skattenummer uden præfikset CZ som variabelt symbol."
+            }
+          ],
+          "stepsTitle": "Trin for trin",
+          "steps": [
+            "Sørg for, at du har alle udstedte og modtagne fakturaer for perioden, og at leveringsdatoerne er rigtige.",
+            "Lav XML-filerne. I Billanta finder du dem under Indstillinger → Eksport → Moms.",
+            "Åbn EPO på portalen Moje daně, vælg at indlæse en fil, og upload XML'en.",
+            "Udfyld skattekontoret og eventuelle oplysninger, som eksporten lader stå tomme, og kør derefter tjekket.",
+            "Send indberetningen via din datová schránka eller med en elektronisk signatur, og gem kvitteringen.",
+            "Betal skatten senest den 25. dag efter periodens udløb."
+          ],
+          "beforeTitle": "Før du indsender",
+          "before": [
+            "Omregn fakturaer i fremmed valuta efter ČNB-kursen den dag, momsen forfaldt.",
+            "For modtagne fakturaer i kontrolerklæringen skal du bruge leverandørens momsnummer og fakturanummeret.",
+            "Korrigerende skattedokumenter (kreditnotaer) hører til den periode, hvor du har udstedt eller modtaget dem.",
+            "Tjenesteydelser købt fra udlandet med omvendt betalingspligt angives som udgående moms, og som momsbetaler kan du fradrage dem som indgående moms."
+          ],
+          "formsLine": "Beskrevne blanketter: DPHDP3 version {dp3}, DPHKH1 version {kh1}, DPHSHV version {shv}."
+        },
+        "identified": {
+          "name": "Identificeret person i tjekkisk moms",
+          "title": "Identificeret person i tjekkisk moms: hvornår du bliver det, og hvad du skal indsende",
+          "description": "En tjekkisk virksomhed, der ikke er momsbetaler, bliver identificeret person, når den køber annoncer eller tjenesteydelser fra udlandet eller sælger tjenesteydelser til EU. Hvad det betyder, og hvad der skal indsendes.",
+          "lead": "Selv hvis du ikke er momsbetaler, kan du blive identificeret person (identifikovaná osoba). Det er som regel nok at betale for annoncer på Facebook eller Google. Du skal så angive og betale tjekkisk moms af det køb.",
+          "keywords": "identificeret person moms omvendt betalingspligt facebook google annoncer tjenesteydelser fra udlandet registrering 15 dage tjekkiet",
+          "sections": [
+            {
+              "title": "Hvem er en identificeret person",
+              "body": "En virksomhed, der ikke er momsbetaler, men som skal momsregistreres på grund af grænseoverskridende handler. Du bliver det primært, når du:"
+            },
+            {
+              "title": "Køb af annoncer og tjenesteydelser fra udlandet",
+              "body": "Google Ads, annoncer på Facebook og Instagram, softwareabonnementer eller andre tjenesteydelser fra en udenlandsk leverandør: Leveringsstedet er Tjekkiet, fordi du er en virksomhed. Leverandøren fakturerer dig uden moms, og du angiver og betaler selv skatten (normalt 21 %). Det kaldes omvendt betalingspligt. Som identificeret person kan du ikke fradrage denne moms, så den er en reel omkostning for dig."
+            },
+            {
+              "title": "Hvad der skal indsendes, og hvornår",
+              "body": "Du indsender kun en momsangivelse for de måneder, hvor der er opstået momspligt, senest den 25. i den følgende måned, og betaler skatten samme dag. Hvis du har leveret en tjenesteydelse til en virksomhed i et andet EU-land, indsender du også en EU-salgsliste for den måned. Identificerede personer indsender ikke kontrolerklæringen. Alt indsendes elektronisk."
+            },
+            {
+              "title": "Hvornår du bliver momsbetaler",
+              "body": "En identificeret person er stadig ikke momsbetaler. Du bliver det, når din omsætning i et kalenderår overstiger 2.000.000 CZK, fra den 1. januar året efter. Hvis den overstiger 2.536.500 CZK i løbet af året, bliver du momsbetaler allerede dagen efter."
+            }
+          ],
+          "who": [
+            "modtager en tjenesteydelse fra en udenlandsk leverandør (f.eks. annoncer fra Google eller Meta),",
+            "leverer en tjenesteydelse til en virksomhed i et andet EU-land,",
+            "køber varer fra et andet EU-land for mere end 326.000 CZK i et kalenderår."
+          ],
+          "registrationTitle": "Registrering",
+          "registration": "Indsend registreringen til dit skattekontor senest 15 dage efter, at du er blevet identificeret person. Du får et momsnummer (DIČ), som du derefter oplyser til udenlandske leverandører, så de fakturerer dig uden moms.",
+          "exampleTitle": "Eksempel",
+          "example": "I marts betaler du 10.000 CZK for annoncer på Facebook. Meta fakturerer dig uden moms. Senest den 25. april indsender du en momsangivelse for marts med en skat på 2.100 CZK og betaler samme beløb til skattekontoret. I måneder uden sådanne køb indsender du intet."
+        },
+        "skEinvoicing": {
+          "name": "E-fakturering i Slovakiet 2027",
+          "title": "E-fakturering i Slovakiet fra 2027: hvem der skal overholde det, hvornår og hvordan du forbereder dig",
+          "description": "Fra den 1. januar 2027 skal slovakiske momsbetalere sende indenlandske B2B-fakturaer som e-fakturaer via Peppol, og alle slovakiske virksomheder skal kunne modtage dem. Datoer, undtagelser, sanktioner og en tjekliste.",
+          "lead": "Fra den 1. januar 2027 er en PDF-faktura sendt på e-mail ikke længere nok i Slovakiet. Momsbetalere skal sende strukturerede e-fakturaer til virksomheder via en certificeret udbyder, og alle virksomheder skal kunne modtage dem, uanset om de er momsregistrerede. En opsummering baseret på den slovakiske momslov og den slovakiske skatteforvaltnings vejledning.",
+          "keywords": "slovakiet e-fakturering 2027 obligatorisk e-fakturering slovakiet peppol lov 385/2025 § 85o certificeret udbyder 0245 dic slovakisk moms e-faktura",
+          "whenTitle": "Hvad der ændrer sig, og hvornår",
+          "timeline": [
+            {
+              "date": "2026",
+              "text": "Frivillig fase. Du kan allerede nu sende e-fakturaer via en certificeret udbyder, hvis køberen også har en. Intet er obligatorisk endnu."
+            },
+            {
+              "date": "1. jan. 2027",
+              "text": "Obligatorisk indenlandsk fase. Slovakiske momsbetalere skal udstede e-fakturaer inden for 15 dage for leveringer fra denne dag, og alle virksomheder og juridiske personer i Slovakiet skal kunne modtage dem."
+            },
+            {
+              "date": "1. jul. 2030",
+              "text": "Anden fase under EU's ViDA-direktiv: e-fakturaer også for leveringer inden for EU, fristen falder til 10 dage, og den slovakiske kontrolerklæring og EU-salgsliste afskaffes."
+            }
+          ],
+          "whoTitle": "Hvem berøres",
+          "issueLabel": "Skal udstede en e-faktura:",
+          "issuers": [
+            "en slovakisk momsbetaler (registreret efter § 4, 4b eller 4c i den slovakiske momslov),",
+            "for en levering af varer eller tjenesteydelser med leveringssted i Slovakiet,",
+            "til en anden afgiftspligtig person (et selskab eller en enkeltmandsvirksomhed, momsregistreret eller ej) eller en juridisk person som en kommune eller en forening.",
+            "Det omfatter fakturaer, kreditnotaer, debetnotaer og fakturaer for modtagne forudbetalinger."
+          ],
+          "receiveLabel": "Skal kunne modtage e-fakturaer:",
+          "receivers": "alle virksomheder og alle juridiske personer i Slovakiet, også selvom de ikke er momsregistrerede. I praksis betyder det en aftale med en certificeret udbyder fra den 1. januar 2027. Køberens samtykke er ikke nødvendigt, når e-fakturaen er obligatorisk.",
+          "outsideLabel": "Uden for kravet:",
+          "outside": [
+            "salg til privatpersoner (B2C),",
+            "leveringer fritaget efter § 28 til 43 og § 47 (f.eks. finansielle ydelser og forsikringsydelser),",
+            "salg dokumenteret med en eKasa-kassebon op til 400 € eller en forenklet faktura op til 100 €,",
+            "leveringer inden for en momsgruppe og klassificerede leveringer,",
+            "grænseoverskridende leveringer (indtil den 30. juni 2030),",
+            "en proformafaktura, som ikke er et skattedokument."
+          ],
+          "czNote": "Et tjekkisk selskab, der ikke er momsregistreret i Slovakiet, skal ikke udstede slovakiske e-fakturaer før den 30. juni 2030. Hvis du er momsregistreret i Slovakiet, så spørg en skatterådgiver, om kravet gælder for dig.",
+          "howTitle": "Sådan virker det",
+          "howBody": "En e-faktura er ikke en PDF eller en scanning. Det er en XML-fil i formatet Peppol BIS Billing 3.0 (europæisk standard EN 16931). Den sendes ikke på e-mail eller uploades til en offentlig portal, men leveres via Peppol-netværket:",
+          "howSteps": [
+            "Du tilmelder dig hos en certificeret leveringsudbyder. Den slovakiske skatteforvaltning listede 80 af dem den 16. oktober 2026 og anslår en simpel plan til 5–12 € om måneden.",
+            "Din adresse på netværket er 0245:DIČ, dit slovakiske skattenummer med præfikset 0245.",
+            "Dit faktureringsprogram laver XML'en og giver den til din udbyder, som leverer den til køberens udbyder.",
+            "Udbyderne indberetter fakturadata til skattemyndigheden automatisk: leverandørens ved udstedelse, køberens senest 5 dage efter modtagelse.",
+            "E-fakturaer opbevares i 10 år."
+          ],
+          "correctionsTitle": "Rettelser og forudbetalinger",
+          "corrections": "Du retter en faktura med en kreditnota (e-fakturatype 381), der henviser til den oprindelige faktura, plus en ny faktura om nødvendigt. Type 384 (korrigeret faktura) bruges endnu ikke i Slovakiet. En faktura for en modtaget forudbetaling er et skattedokument og sendes som e-faktura med kode 388. En proformafaktura er ikke et skattedokument.",
+          "penaltiesTitle": "Sanktioner",
+          "penalties": "For manglende, for sen eller forkert indberetning af data kan skattekontoret give en bøde på op til 10.000 €, eller op til 100.000 € ved gentagne overtrædelser. En åbenlys fejl, der rettes hurtigt, eller et dokumenteret nedbrud hos udbyderen giver ikke bøde.",
+          "pendingTitle": "Foreslået, endnu ikke lov",
+          "pending": "Et lovforslag i det slovakiske parlament vil indføre en periode uden bøder fra den 1. januar til den 30. juni 2027 og droppe køberens indberetning af modtagne fakturaer. Indtil parlamentet vedtager det, gælder reglerne ovenfor.",
+          "checklistTitle": "Tjekliste for parathed",
+          "checklist": [
+            "Find ud af, om du er slovakisk momsbetaler, og hvem du fakturerer. Tjekket nedenfor hjælper.",
+            "Vælg en certificeret udbyder fra skatteforvaltningens liste, og sammenlign priserne.",
+            "Sørg for, at dit faktureringsprogram kan lave Peppol BIS 3.0-XML og give den videre til udbyderen.",
+            "Tilføj IČO og DIČ til dine kunder. Uden DIČ kan e-fakturaen ikke leveres.",
+            "Aftal med din revisor, hvordan indgående e-fakturaer skal modtages og bogføres.",
+            "Opdater, hvordan du håndterer rettelser (kreditnota 381) og fakturaer for forudbetalinger (388).",
+            "Prøv at sende i 2026, mens fasen stadig er frivillig.",
+            "Sæt 10 års arkivering af XML-filerne op."
+          ],
+          "checkTitle": "Gælder det dig? Hurtigt tjek",
+          "checkLead": "Besvar nogle få spørgsmål. Resultatet gælder for en almindelig faktura fra den 1. januar 2027.",
+          "check": {
+            "country": "Hvor har din virksomhed hjemsted?",
+            "countrySk": "Slovakiet",
+            "countryCz": "Tjekkiet",
+            "payer": "Er du momsbetaler i Slovakiet?",
+            "b2b": "Fakturerer du slovakiske selskaber, enkeltmandsvirksomheder eller offentlige myndigheder?",
+            "exempt": "Er dine leveringer momsfritagne (f.eks. finansielle ydelser)?",
+            "yes": "Ja",
+            "no": "Nej",
+            "issueTitle": "Udstedelse",
+            "receiveTitle": "Modtagelse",
+            "result": {
+              "mandatory": "Fra den 1. januar 2027 skal du sende disse kunder e-fakturaer via Peppol senest 15 dage efter leveringen.",
+              "nonPayer": "Som ikke-momsbetaler behøver du ikke at udstede e-fakturaer. Du kan, hvis du vil.",
+              "exempt": "Kravet omfatter ikke fritagne leveringer. Hvis du også foretager momspligtige leveringer, gælder det for dem.",
+              "noB2b": "Du behøver ikke at sende e-fakturaer til privatpersoner. Hvis du også fakturerer virksomheder, er de fakturaer omfattet.",
+              "cz": "Et tjekkisk selskab uden slovakisk momsregistrering skal ikke udstede slovakiske e-fakturaer før den 30. juni 2030."
+            },
+            "receiveSk": "Fra den 1. januar 2027 skal du kunne modtage e-fakturaer, også som ikke-momsbetaler. Det kræver en certificeret udbyder.",
+            "receiveCz": "Pligten til at modtage gælder for virksomheder og juridiske personer i Slovakiet, ikke for dig."
+          },
+          "billantaTitle": "Sådan hjælper Billanta",
+          "billanta": [
+            {
+              "text": "Eksport af fakturaer og kreditnotaer som UBL / Peppol BIS Billing 3.0-XML med den slovakiske adresse 0245:DIČ og en henvisning til den oprindelige faktura på kreditnotaer.",
+              "soon": {}
+            },
+            {
+              "text": "Et tjek før udstedelse markerer manglende DIČ, momsnummer, adresse eller henvisning til den oprindelige faktura.",
+              "soon": {}
+            },
+            {
+              "text": "Opslag af slovakiske virksomheder efter IČO og PAY by square-QR-betalinger på fakturaen.",
+              "soon": {}
+            },
+            {
+              "text": "Afsendelse af e-fakturaer via en certificeret udbyder direkte fra Billanta.",
+              "soon": {}
+            },
+            {
+              "text": "Modtagelse af indgående e-fakturaer som udgiftsudkast, du kan gennemgå.",
+              "soon": {}
+            },
+            {
+              "text": "Status for levering og indberetning på hver faktura.",
+              "soon": {}
+            }
+          ],
+          "soon": "kommer snart",
+          "faqTitle": "Ofte stillede spørgsmål",
+          "faq": [
+            {
+              "q": "Kan jeg stadig sende en PDF-faktura på e-mail fra 2027?",
+              "a": "Ikke for en faktura, som kravet omfatter. En PDF eller en scanning er ikke en e-faktura. Skattedokumentet er Peppol BIS 3.0-XML'en, der leveres via en certificeret udbyder. Du kan også sende en PDF som en læsbar kopi."
+            },
+            {
+              "q": "Jeg er ikke momsregistreret. Skal jeg gøre noget?",
+              "a": "Hvis du driver virksomhed i Slovakiet, ja, men kun modtage. Fra den 1. januar 2027 skal alle virksomheder og juridiske personer i Slovakiet kunne modtage e-fakturaer, så du skal have en certificeret udbyder. Du behøver ikke at udstede dem."
+            },
+            {
+              "q": "Skal jeg have køberens samtykke?",
+              "a": "Nej. Når e-fakturaen er obligatorisk, kræves køberens samtykke ikke."
+            },
+            {
+              "q": "Sendes e-fakturaen til en portal hos skattemyndigheden?",
+              "a": "Nej. Den går fra din udbyder til køberens udbyder via Peppol-netværket. Udbyderne sender udvalgte fakturadata til skattemyndigheden automatisk."
+            },
+            {
+              "q": "Gælder det tjekkiske selskaber, der fakturerer slovakiske kunder?",
+              "a": "Grænseoverskridende fakturaer er uden for kravet indtil den 30. juni 2030, så et tjekkisk selskab uden slovakisk momsregistrering behøver ikke at udstede dem. Fra den 1. juli 2030 udvides e-faktureringen til handel inden for EU."
+            },
+            {
+              "q": "Er starten blevet udskudt?",
+              "a": "Nej. Datoen 1. januar 2027 står fast. Et lovforslag i det slovakiske parlament (tryk 1454) foreslår kun en periode på seks måneder uden bøder, og det var ikke vedtaget pr. 19. oktober 2026."
+            }
+          ],
+          "linksTitle": "Kilder",
+          "links": {
+            "faq": "Den slovakiske skatteforvaltning: ofte stillede spørgsmål om e-fakturaer (PDF, slovakisk)",
+            "providers": "Liste over certificerede udbydere",
+            "law": "Den slovakiske momslov, som den gælder fra den 1. januar 2027 (Slov-Lex)",
+            "bill": "Lovforslag, tryk 1454 (det slovakiske parlament)"
+          },
+          "officialSource": "Bindende oplysninger findes på den slovakiske skatteforvaltnings hjemmeside",
+          "disclaimer": "Denne vejledning opsummerer de grundlæggende regler i den slovakiske momslov og den slovakiske skatteforvaltnings vejledning. Den erstatter ikke en revisor eller skatterådgiver. Reglerne kan stadig ændre sig, så tjek detaljerne på skatteforvaltningens hjemmeside.",
+          "callout": {
+            "title": "Slovakisk e-fakturering fra den 1. januar 2027",
+            "body": "Slovakiske momsbetalere skal sende e-fakturaer til virksomheder via Peppol, og alle slovakiske virksomheder skal kunne modtage dem. Se, hvad der ændrer sig, og hvem det gælder.",
+            "partnerBody": "Fra 2027 skal alle slovakiske virksomheder kunne modtage e-fakturaer. Del vores vejledning med dine kunder eller medlemmer, med et hurtigt tjek af, om kravet gælder dem.",
+            "cta": "Læs vejledningen"
+          }
+        },
+        "cryptoTax": {
+          "name": "Skat af krypto",
+          "title": "Sådan beskattes kryptovaluta: generelle regler og landesider",
+          "description": "Sådan beskattes salg, bytte og optjening af krypto som regel: gevinster som formue eller anden indkomst, ejertidsfrister, bytte, mining og staking, moms i EU og betaling i krypto. Med en side pr. land og officielle kilder.",
+          "lead": "De fleste lande beskatter krypto, når du sælger, bytter eller bruger det, og nogle også, når du optjener det. Detaljerne er meget forskellige: Ét land fritager mønter, der er holdt længe nok, et andet beskatter hvert bytte. Her er de fælles regler og en side for hvert land, vi har tjekket op mod dets lovgivning.",
+          "keywords": "skat af krypto, skat af bitcoin, beskatning af kryptovaluta, kryptogevinster, ejertid, skat af staking, skat af mining, betalt i krypto, Hedqvist, moms på bitcoin",
+          "principlesTitle": "Krypto beskattes som regel som formue",
+          "principles": [
+            "Skattemyndigheder behandler generelt ikke krypto som penge. USA kalder digitale aktiver ejendom, Tjekkiet et immaterielt løsøre, og Storbritannien beskatter dem under Capital Gains Tax. Det, du betaler skat af, er gevinsten, når du afhænder mønterne.",
+            "Gevinsten er den pris, du fik, minus det, du betalte for mønterne, og gebyrerne. Nogle lande beskatter den som en kapitalgevinst med egen sats, f.eks. Østrig med 27,5 % eller USA med lavere satser for langsigtede gevinster. Andre lægger den til din øvrige indkomst og bruger de normale progressive satser, som Tjekkiet, Slovakiet og Tyskland gør.",
+            "Tab behandles meget forskelligt. I Tjekkiet og Slovakiet ses der simpelthen bort fra et tab på krypto. Tyskland lader dig kun modregne det i andre private salg, og USA begrænser fradraget i anden indkomst til 3.000 $ om året.",
+            "Uanset land skal du føre register over hvert køb, salg og bytte: datoen, beløbet og værdien i din egen valuta på det tidspunkt. En børs giver dig ikke altid en rapport, du kan bruge som den er."
+          ],
+          "holdingTitle": "Ejertid og små beløb",
+          "holding": [
+            "Nogle lande fritager gevinsten, hvis du har holdt mønterne længe nok. I Tyskland er et privat salg mere end et år efter købet skattefrit. I Tjekkiet er perioden mere end tre år. Østrig havde også en etårsperiode, men krypto købt efter den 28. februar 2021 beskattes, uanset hvor længe du holder det.",
+            "Andre lande har slet ingen fritagelse. USA har lavere satser for mønter, der er holdt i mere end et år, men ingen fritagelse. Slovakiet og Storbritannien har ingen ejertidsfrist for krypto.",
+            "Reglerne for små beløb er også forskellige. Tjekkiet fritager alle kryptoindtægter i et år, hvis de i alt ikke overstiger 100 000 Kč. Tyskland beskatter ikke private salg, hvis samlede gevinst i et år er under 1 000 €. Storbritannien har et årligt bundfradrag på 3.000 £ for alle kapitalgevinster samlet."
+          ],
+          "swapsTitle": "Bytte og betaling med krypto",
+          "swaps": [
+            "I de fleste lande tæller det som et salg at bytte én mønt til en anden. Tjekkiet, Slovakiet, Tyskland, Storbritannien og USA beskatter alle et bytte, som om du solgte den første mønt for penge og købte den anden. At betale for varer eller tjenesteydelser med krypto er også et salg.",
+            "Østrig er undtagelsen blandt de lande, vi dækker: Et bytte mellem kryptovalutaer købt efter februar 2021 beskattes ikke. Skatten forfalder, når du veksler dem til penge, varer eller tjenesteydelser.",
+            "Et bytte kan også nulstille uret. I Tyskland starter etårsperioden for de mønter, du modtager, på dagen for byttet."
+          ],
+          "incomeTitle": "Mining, staking og andre belønninger",
+          "income": [
+            "Mønter, du modtager som belønning, beskattes ofte anderledes end mønter, du køber. USA og Storbritannien beskatter belønninger fra staking og mining som indkomst til markedsværdien den dag, du modtager dem. Tyskland gør det samme for staking, udlån og lejlighedsvis mining, med en årlig grænse på 256 € for denne slags indkomst.",
+            "Tjekkiet og Slovakiet beskatter først minede mønter, når du sælger eller bytter dem. Østrig beskatter indkomst fra mining med det samme, men belønninger fra staking først, når du sælger dem.",
+            "Mining, der drives som en vedvarende aktivitet, kan være erhvervsvirksomhed. Så kan omkostninger som hardware og strøm fradrages efter erhvervsreglerne."
+          ],
+          "vatTitle": "Moms på krypto i EU",
+          "vat": [
+            "At veksle bitcoin til almindelige penge og tilbage er momsfritaget i EU. EU-Domstolen afgjorde det i 2015 i Hedqvist-sagen (C-264/14): Bitcoin fungerer som betalingsmiddel, så veksling falder ind under momsfritagelsen for valuta.",
+            "Den tjekkiske skatteforvaltning anvender samme fritagelse på bytte mellem kryptovalutaer og siger, at mining alene ikke gør nogen til momsbetaler.",
+            "Fritagelsen handler om selve mønterne. Hvis du sælger varer eller tjenesteydelser og tager imod krypto som betaling, fungerer momsen på dit salg som normalt. En tjekkisk momsbetaler bruger den sædvanlige pris for det leverede som momsgrundlag."
+          ],
+          "freelancerTitle": "Betaling i krypto som freelancer",
+          "freelancer": [
+            "Hvis en kunde betaler dig i krypto, er det stadig en betaling for dit arbejde. Du udsteder fakturaen som normalt, og indtægten er erhvervsindkomst. IRS siger det direkte: En selvstændig, der får betaling i krypto, har en indkomst svarende til markedsværdien i dollar den dag, den kommer ind, og self-employment tax gælder.",
+            "Fra den dag ejer du mønter. Hvis deres pris derefter ændrer sig, og du senere sælger eller bytter dem, er det en separat transaktion, der beskattes efter reglerne på din landeside.",
+            "Det hjælper at sætte prisen på fakturaen i en almindelig valuta og notere, at kunden betalte i krypto. Dit regnskab viser så indtægten med det aftalte beløb."
+          ],
+          "countriesTitle": "Regler efter land",
+          "countriesLead": "Hver landeside opsummerer reglerne fra loven og skattemyndighedens egen vejledning med links til dem og datoen, vi tjekkede dem.",
+          "colCountry": "Land",
+          "colRule": "Sådan beskattes gevinster",
+          "colHolding": "Ejertid",
+          "billantaTitle": "Sådan hjælper Billanta",
+          "billanta": [
+            "Fakturaer i fremmed valuta, omregnet efter centralbankens kurs for leveringsdatoen (den tjekkiske nationalbank for tjekkiske virksomheder, ECB for slovakiske).",
+            "Markering af en faktura som betalt med den faktiske betalingsdato, også delbetalinger.",
+            "En bemærkning på fakturaen, f.eks. at kunden betalte i krypto, og en intern note, som kun du kan se.",
+            "Udgifter og kvitteringer ét sted og bankbetalinger matchet med fakturaer."
+          ],
+          "billantaNot": "Billanta holder ikke styr på kryptowallets og beregner ikke kryptogevinster. Til det skal du bruge din børs' rapporter eller et skatteværktøj til krypto og en revisor.",
+          "sourcesTitle": "Kilder",
+          "sourceHedqvist": "EU-Domstolen: sag C-264/14 Hedqvist (2015)",
+          "sourceGfr": "Den tjekkiske skatteforvaltning: information om beskatning af transaktioner med kryptovaluta (2022, på tjekkisk)",
+          "sourcesCountries": "Kilderne for hvert land står på landets egen side.",
+          "officialSource": "EU-Domstolens Hedqvist-dom",
+          "disclaimer": "Denne vejledning opsummerer generelle regler og er ikke skatterådgivning. Skattereglerne for krypto ændrer sig ofte og afhænger af din situation, så tjek de officielle kilder, eller spørg en skatterådgiver, før du indberetter.",
+          "country": {
+            "title": "Skat af krypto i {country}",
+            "regimeTitle": "Sådan beskattes krypto",
+            "holdingTitle": "Ejertid",
+            "smallTitle": "Fritagelser og bundfradrag",
+            "swapsTitle": "Bytte og betaling med krypto",
+            "miningTitle": "Mining, staking og belønninger",
+            "reportingTitle": "Indberetning",
+            "sourcesTitle": "Officielle kilder",
+            "hubLink": "Generelle regler og andre lande",
+            "otherCountries": "Skat af krypto i andre lande",
+            "disclaimer": "Denne side opsummerer reglerne fra de officielle kilder ovenfor og er ikke skatterådgivning. Tjek dem, eller spørg en skatterådgiver, før du indberetter."
+          },
+          "countries": {
+            "CZ": {
+              "summary": "Anden indkomst med 15 % eller 23 %; der ses bort fra tab",
+              "holdingShort": "Fritaget efter mere end 3 år",
+              "description": "Sådan beskattes krypto i Tjekkiet: anden indkomst med 15 % eller 23 %, fritagelse efter mere end tre år eller for årlige indtægter op til 100 000 Kč, bytte, mining og indberetning.",
+              "lead": "I Tjekkiet betaler en privatperson indkomstskat af kryptosalg som anden indkomst. Siden den 15. februar 2025 har loven to fritagelser: én efter mere end tre års ejertid og én for små årlige indtægter.",
+              "regime": [
+                "Indtægter fra salg af krypto er anden indkomst efter § 10 i indkomstskatteloven (586/1992 Sb.). De lægges til din øvrige skattepligtige indkomst og beskattes med 15 % eller med 23 % af den del af skattegrundlaget, der overstiger 36 gange gennemsnitslønnen.",
+                "Du kan fradrage den dokumenterede købspris for de solgte mønter og omkostningerne ved salget. Hvis dine udgifter er højere end indtægten, ses der bort fra forskellen, så et tab på krypto nedsætter ikke din øvrige skat.",
+                "Hvis du handler med krypto som erhverv, er indtægten i stedet erhvervsindkomst efter § 7."
+              ],
+              "holding": [
+                "Indtægter fra overdragelse af krypto er fritaget, hvis der er gået mere end tre år mellem køb og salg (§ 4 odst. 1 písm. zk). Sammenlægning af tokens, eller at udstederen bytter dem til nye, afbryder ikke perioden. Hvis du arver mønter fra en slægtning i lige linje eller en ægtefælle, tæller deres ejertid også med.",
+                "Den tid, du har holdt mønterne før den 15. februar 2025, hvor reglen trådte i kraft, tæller med i de tre år.",
+                "Hvis indtægter fritaget på denne måde overstiger 40 000 000 Kč i et år, beskattes en forholdsmæssig del af dem alligevel."
+              ],
+              "small": [
+                "Alle indtægter fra overdragelse af krypto mod betaling i et år er fritaget, hvis de i alt ikke overstiger 100 000 Kč (§ 4 odst. 1 písm. zj). Grænsen gælder det, du har modtaget, ikke din fortjeneste, og det er alt eller intet: Over 100 000 Kč er hele beløbet skattepligtigt.",
+                "For 2025 tæller kun indtægter fra den 15. februar 2025 med i grænsen ifølge skatteforvaltningen.",
+                "Fritagelsen gælder ikke for krypto, der var en del af dine erhvervsaktiver, før tre år efter at virksomheden er ophørt. Den generelle fritagelse på 50 000 Kč for lejlighedsvis indkomst gælder ikke for krypto."
+              ],
+              "swaps": [
+                "At bytte én kryptovaluta til en anden eller betale for varer og tjenesteydelser med krypto beskattes som et salg ifølge skatteforvaltningen. Værdien fastsættes i tjekkiske kroner på tidspunktet for transaktionen; hvis der ikke findes en direkte kurs, omregnes den via en anden valuta som amerikanske dollar.",
+                "Loven angiver ingen metode som FIFO eller gennemsnitspris. Før register over hvert køb, så du kan dokumentere, hvad du har betalt for de mønter, du har solgt."
+              ],
+              "mining": [
+                "Ifølge skatteforvaltningen skaber mining ikke indkomst, når mønterne mines. Indkomsten opstår, når du sælger eller bytter dem: erhvervsindkomst, hvis mining er dit erhverv, ellers anden indkomst.",
+                "Den officielle vejledning dækker ikke staking, så denne side beskriver det ikke."
+              ],
+              "reporting": [
+                "Skattepligtige kryptoindtægter skal med i årets selvangivelse.",
+                "En fritaget indtægt over 5 000 000 Kč skal meddeles skattekontoret inden fristen for selvangivelsen med beløbet, og hvordan og hvornår du fik den (§ 38v). Hvis du ikke meddeler den, kan det koste en bøde på op til 15 % af den ikke-meddelte indtægt.",
+                "En virksomhed, der er momsbetaler og får betaling i krypto, bruger den sædvanlige pris for det leverede som momsgrundlag."
+              ]
+            },
+            "SK": {
+              "summary": "Anden indkomst med 19 % til 35 % plus sygesikring; der ses bort fra tab",
+              "holdingShort": "Ingen",
+              "description": "Sådan beskattes krypto i Slovakiet: anden indkomst med de progressive satser på 19 % til 35 %, sygesikring oveni, ingen ejertidsfrist, bytte og mining.",
+              "lead": "I Slovakiet er et salg af krypto anden indkomst, der beskattes med de normale progressive satser. Der er ingen ejertidsfrist og ingen fritagelse for små beløb, og der skal betales sygesikring oveni.",
+              "regime": [
+                "Indtægter fra salg af krypto er anden indkomst efter § 8 ods. 1 písm. t) i indkomstskatteloven (595/2003 Z. z.). De beskattes med de progressive satser i § 15, dvs. 19 %, 25 %, 30 % eller 35 % afhængigt af størrelsen på dit skattegrundlag.",
+                "Du kan fradrage købsprisen. Hvis udgifterne er højere end indtægten, ses der bort fra tabet.",
+                "Der skal betales sygesikring på 15 % af skattegrundlaget fra denne indkomst (7,5 % for personer med handicap), som afregnes ved den årlige opgørelse af sygesikringen. Ifølge skatteforvaltningen kan betalt syge- og socialsikring fradrages som udgift."
+              ],
+              "holding": [
+                "Slovakiet har ingen ejertidsfrist for krypto. Et salg er skattepligtigt, uanset hvor længe du har holdt mønterne."
+              ],
+              "small": [
+                "Der er ingen fritagelse for små kryptoindtægter. Den årlige fritagelse på 500 € for visse andre typer indkomst gælder ikke for krypto."
+              ],
+              "swaps": [
+                "Loven regner bytte af krypto til anden ejendom, et andet kryptoaktiv eller en tjenesteydelse som et salg (§ 2 písm. ai). Skatteforvaltningen nævner betaling for en bil med krypto som eksempel på et skattepligtigt bytte.",
+                "Ved et bytte værdiansættes indtægten til dagsværdi (§ 17 ods. 43). For mønter, du har fået ved et tidligere bytte, er deres dagsværdi på det tidspunkt din købspris.",
+                "For arvede eller modtagne gavemønter kan du kun fradrage omkostninger som notargebyrer."
+              ],
+              "mining": [
+                "Minet krypto beskattes først, når du sælger det (§ 8 ods. 17). Omkostningerne ved mining, f.eks. strøm, er en udgift ifølge skatteforvaltningen.",
+                "Loven og skatteforvaltningens vejledning beskriver ikke staking separat, og det gør denne side heller ikke."
+              ],
+              "reporting": [
+                "Angiv indtægten i årets selvangivelse. Sygesikringen afregnes derefter ved den årlige opgørelse med din sygeforsikring."
+              ]
+            },
+            "DE": {
+              "summary": "Privat salg med din indkomstskattesats (op til 45 %)",
+              "holdingShort": "Skattefrit efter 1 år",
+              "description": "Sådan beskattes krypto i Tyskland: private salg inden for ét år med din indkomstskattesats, grænsen på 1 000 €, bytte, staking og mining efter finansministeriets skrivelse af 6. marts 2025.",
+              "lead": "I Tyskland beskattes privat ejet krypto kun, når du sælger det inden for et år efter købet. Efter et år er gevinsten skattefri. Belønninger fra staking og udlån beskattes, når du modtager dem.",
+              "regime": [
+                "Salg af krypto inden for ét år efter købet er et privat salg (privates Veräußerungsgeschäft, § 23 EStG). Gevinsten lægges til din øvrige indkomst og beskattes med din personlige sats, som går op til 45 % (§ 32a EStG).",
+                "Tab på private salg kan kun modregnes i gevinster på private salg: i samme år, året før eller senere år.",
+                "Ifølge det tyske finansministerium kan hyppig handel tælle som erhvervsvirksomhed, som har sine egne regler."
+              ],
+              "holding": [
+                "Hvis der går mere end et år mellem køb og salg, er gevinsten skattefri. For valuta- og betalingstokens forlænges perioden ikke, selvom du optjener belønninger med dem.",
+                "Du kan følge hver enhed for at vise, hvilke mønter du har solgt. Hvis du ikke kan det, regnes de først købte mønter som solgt først i forhold til ejertiden. Til gevinsten kan du bruge gennemsnitsprisen eller, som en forenkling, først ind, først ud-metoden. Reglerne gælder for hver wallet for sig."
+              ],
+              "small": [
+                "Gevinster fra alle private salg i et år er skattefri, hvis de samlet er under 1 000 €. Det er en grænse, ikke et bundfradrag: Ved 1 000 € eller mere beskattes hele gevinsten.",
+                "Indkomst fra staking, udlån og lejlighedsvis mining har sin egen årlige grænse på 256 € sammen med anden indkomst af denne type (§ 22 Nr. 3 EStG). Den fungerer på samme måde."
+              ],
+              "swaps": [
+                "At bytte én mønt til en anden er et salg af den første mønt. Provenuet er markedsværdien af de mønter, du modtager, og den værdi plus gebyrer er anskaffelsesprisen for de nye mønter. Deres etårsperiode starter på dagen for byttet.",
+                "At betale for varer eller tjenesteydelser med krypto er også et salg. Provenuet er den aftalte pris i euro eller markedsværdien af mønterne."
+              ],
+              "mining": [
+                "Belønninger fra staking og udlån er indkomst efter § 22 Nr. 3 EStG til markedsværdien, når du modtager dem. Du kan i stedet bruge det tidspunkt, hvorfra du kan kræve dem.",
+                "Mining og forging, der drives vedvarende, er erhvervsindkomst, hvor hardware og strøm kan fradrages. Lejlighedsvis mining falder ind under § 22 Nr. 3.",
+                "Mønter fra mining, staking og udlån regnes som købt den dag, du modtager dem, så deres etårsperiode starter da."
+              ],
+              "reporting": [
+                "Angiv private salg og anden indkomst i din årlige selvangivelse. Ministeriet forventer, at du fører register over hver transaktion, f.eks. eksport fra børser og walletdata."
+              ]
+            },
+            "AT": {
+              "summary": "Særlig sats på 27,5 %",
+              "holdingShort": "Ingen for mønter købt efter 28. feb. 2021",
+              "description": "Sådan beskattes krypto i Østrig: 27,5 % af gevinster og løbende indkomst fra krypto købt efter februar 2021, skattefrit bytte mellem mønter, mining, staking og skat tilbageholdt af østrigske udbydere.",
+              "lead": "Siden marts 2022 har Østrig beskattet krypto som anden kapitalindkomst: 27,5 % af gevinster og løbende indkomst, uanset hvor længe du har holdt mønterne. Bytte mellem kryptovalutaer beskattes ikke.",
+              "regime": [
+                "Indkomst fra krypto er kapitalindkomst efter § 27b EStG: løbende indkomst, f.eks. fra udlån eller mining, og gevinster ved salg. Den beskattes med den særlige sats på 27,5 % (§ 27a).",
+                "Tab kan modregnes i anden kapitalindkomst ifølge det østrigske finansministerium.",
+                "Disse regler gælder for krypto købt efter den 28. februar 2021. Ældre mønter følger de gamle regler for spekulative salg (§ 31): Et salg inden for ét år efter købet beskattes med de normale satser, et senere salg er skattefrit."
+              ],
+              "holding": [
+                "Krypto købt efter den 28. februar 2021 har ingen ejertidsfrist. En gevinst beskattes, når du sælger.",
+                "For mønter købt tidligere er et salg mere end et år efter købet skattefrit."
+              ],
+              "small": [
+                "Ministeriet nævner ingen fritagelse for små beløb under de nuværende regler.",
+                "Efter de gamle regler for mønter købt før marts 2021 er spekulative gevinster skattefri, hvis de i alt ikke overstiger 440 € om året, og tab på dem kan ikke modregnes."
+              ],
+              "swaps": [
+                "At bytte én kryptovaluta til en anden beskattes ikke. Der ses bort fra omkostninger i forbindelse med byttet.",
+                "At veksle krypto til penge, varer eller tjenesteydelser beskattes."
+              ],
+              "mining": [
+                "Mining er løbende indkomst, der beskattes med 27,5 %, når du modtager mønterne. Gebyrer for udlån af krypto er også løbende indkomst.",
+                "Belønninger fra staking, airdrops, bounties og mønter fra en hard fork beskattes ikke, når du får dem, kun når du sælger dem. Hvis et såkaldt stakingprodukt i virkeligheden er et udlån af dine mønter, beskattes belønningerne, når du modtager dem, ifølge ministeriet."
+              ],
+              "reporting": [
+                "Østrigske kryptoudbydere tilbageholder kapitalindkomstskatten (KESt) af gevinster efter den 31. december 2023. Den tilbageholdte skat afgør sagen, så du behøver ikke at angive den indkomst.",
+                "Indkomst via udenlandske udbydere, eller hvor der ikke er tilbageholdt skat, skal med i din selvangivelse."
+              ]
+            },
+            "GB": {
+              "summary": "Capital Gains Tax med 18 % eller 24 %",
+              "holdingShort": "Ingen",
+              "description": "Sådan beskattes krypto i Storbritannien: Capital Gains Tax med 18 % eller 24 %, bundfradraget på 3.000 £, puljer, bytte og Income Tax af mining og staking.",
+              "lead": "I Storbritannien betaler du Capital Gains Tax, når du afhænder krypto, hvilket omfatter bytte og forbrug. Tokens fra mining, staking og udlån beskattes som indkomst, når du modtager dem.",
+              "regime": [
+                "En gevinst ved afhændelse af kryptoaktiver er underlagt Capital Gains Tax. GOV.UK angiver en sats på 18 % af den del, der falder inden for dit basic rate band, og 24 % derover.",
+                "Tokens af samme type samles i en pulje, og deres anskaffelsespris er gennemsnittet. Tokens købt samme dag som et salg eller i de 30 dage efter det matches først med salget.",
+                "Du kan fradrage gebyrer, omkostninger til annoncering, udarbejdelse af kontrakter og værdiansættelse samt puljens andel af anskaffelsesprisen. Du kan ikke fradrage miningudstyr eller strøm eller omkostninger, der allerede er fratrukket i Income Tax."
+              ],
+              "holding": [
+                "Der er ingen ejertidsfrist. Hver afhændelse tæller, uanset hvor længe du har holdt dine tokens."
+              ],
+              "small": [
+                "Hver person har et bundfradrag i Capital Gains Tax på 3.000 £ om året for alle gevinster samlet. Kun gevinster derover beskattes.",
+                "For at bruge et tab skal du først indberette det til HMRC."
+              ],
+              "swaps": [
+                "En afhændelse er ikke kun et salg for penge. At bytte ét kryptoaktiv til et andet, betale for varer eller tjenesteydelser med det og give det væk er også afhændelser. Gaver til en ægtefælle, registreret partner eller velgørende organisation er en undtagelse."
+              ],
+              "mining": [
+                "Tokens fra mining, staking eller udlån, også DeFi, er indkomst til deres værdi i pund, når du modtager dem. Hvis det ikke er handel, er det anden skattepligtig indkomst. Gem den værdi, du har brugt.",
+                "Når du senere afhænder disse tokens, gælder Capital Gains Tax for værdistigningen siden modtagelsen.",
+                "Tokens fra din arbejdsgiver regnes som pengeværdi og er underlagt Income Tax og National Insurance."
+              ],
+              "reporting": [
+                "Indberet gevinster over bundfradraget via Self Assessment eller tjenesten til realtidsindberetning af Capital Gains Tax. Det britiske skatteår løber fra 6. april til 5. april."
+              ]
+            },
+            "US": {
+              "summary": "Kapitalgevinster: indkomstsatser eller 0, 15 eller 20 % efter et år",
+              "holdingShort": "Lavere satser efter mere end 1 år",
+              "description": "Sådan beskattes krypto i USA: digitale aktiver er ejendom, kortsigtede og langsigtede kapitalgevinster, bytte, staking efter Revenue Ruling 2023-14, betaling i krypto og Form 1099-DA.",
+              "lead": "IRS behandler digitale aktiver som ejendom. Salg, bytte eller forbrug af dem er skattepligtigt, og mønter, du modtager for arbejde eller som stakingbelønninger, er indkomst til markedsværdien.",
+              "regime": [
+                "Gevinster ved salg af digitale aktiver er kapitalgevinster. Kortsigtede gevinster på aktiver, der er holdt i et år eller mindre, beskattes som almindelig indkomst. Langsigtede gevinster beskattes med 0 %, 15 % eller 20 % afhængigt af din indkomst.",
+                "Hvis dine kapitaltab er større end dine gevinster, kan du fradrage op til 3.000 $ om året i anden indkomst (1.500 $ ved særskilt indberetning som gift) og fremføre resten.",
+                "Din anskaffelsessum omfatter de gebyrer, du betalte ved købet. Du kan angive, hvilke enheder du sælger; hvis du ikke gør det, regnes de først købte enheder som solgt først.",
+                "Denne side dækker kun føderal skat. Delstater kan også beskatte krypto."
+              ],
+              "holding": [
+                "Der er ingen fritagelse, men aktiver, der er holdt i mere end et år, får de lavere langsigtede satser."
+              ],
+              "small": [
+                "IRS' vejledning nævner ingen fritagelse for små beløb. Fradraget for kapitaltab i anden indkomst er begrænset til 3.000 $ om året."
+              ],
+              "swaps": [
+                "At bytte ét digitalt aktiv til et andet er skattepligtigt. Det samme er betaling for varer eller tjenesteydelser med krypto: Du har en gevinst eller et tab på de mønter, du har brugt."
+              ],
+              "mining": [
+                "Stakingbelønninger er indkomst til markedsværdien, når du får rådighed over dem (Revenue Ruling 2023-14). Minede mønter er også indkomst.",
+                "Hvis du får betaling i krypto som selvstændig, er markedsværdien i dollar, når du modtager den, indkomst, og self-employment tax gælder."
+              ],
+              "reporting": [
+                "Afhændelser angives på Form 8949. Indkomst fra mining, staking og forks angives på Schedule 1, betaling som selvstændig på Schedule C. Form 1040 spørger alle, om de har modtaget eller afhændet digitale aktiver.",
+                "Mæglere indberetter bruttoprovenu på Form 1099-DA for salg fra den 1. januar 2025 og anskaffelsessummen for visse salg fra den 1. januar 2026."
+              ]
+            },
+            "CA": {
+              "summary": "Halvdelen af en kapitalgevinst beskattes som indkomst",
+              "holdingShort": "Ingen",
+              "description": "Sådan beskattes krypto i Canada: kapitalgevinst eller erhvervsindkomst, medregningsprocenten på 50 %, reglen om superficial loss, bytte, mining og staking og Schedule 3.",
+              "lead": "I Canada er en gevinst på krypto enten en kapitalgevinst, hvoraf halvdelen beskattes, eller erhvervsindkomst, som beskattes fuldt ud. Bytte eller forbrug af krypto regnes som afhændelse, og alle værdier skal i selvangivelsen i canadiske dollar.",
+              "regime": [
+                "CRA afgør fra sag til sag, om din kryptoaktivitet er erhverv eller investering. Tegn på erhverv er hyppige køb og salg, kort ejertid, særlig viden om markedet og køb for lånte penge. Erhvervsoverskud er fuldt skattepligtig indkomst.",
+                "Hvis det er en investering, giver en afhændelse en kapitalgevinst eller et kapitaltab. Halvdelen af en kapitalgevinst lægges til din indkomst og beskattes med dine normale satser.",
+                "Halvdelen af et kapitaltab er et fradragsberettiget kapitaltab. Det kan kun nedsætte skattepligtige kapitalgevinster, ikke din øvrige indkomst. Et ubrugt nettokapitaltab kan føres 3 år tilbage eller fremføres uden tidsbegrænsning.",
+                "Efter reglen om superficial loss kan du ikke fradrage et tab, hvis du eller en person med tilknytning til dig køber samme aktiv i de 30 dage før eller efter salget og stadig ejer det 30 dage efter salget."
+              ],
+              "holding": [
+                "Der er ingen ejertidsfrist, der gør krypto skattefrit. Hvor længe du holder det, har kun betydning som et af tegnene på, om du driver erhverv."
+              ],
+              "small": [
+                "CRA's kryptovejledning nævner ikke noget skattefrit beløb for kryptogevinster. Lempelsen er, at kun halvdelen af en kapitalgevinst beskattes."
+              ],
+              "swaps": [
+                "At sælge krypto for penge, bytte det til et andet kryptoaktiv og betale for varer eller tjenesteydelser med det er alle afhændelser. Værdiansæt det, du modtager, i canadiske dollar på tidspunktet for transaktionen.",
+                "Hvis du får betaling i krypto for varer eller tjenesteydelser, er det en byttehandel, og værdien indgår i din indkomst."
+              ],
+              "mining": [
+                "Mining er som regel erhverv, og værdien af det minede krypto medregnes i indkomsten, når du optjener det. Stakingbelønninger er generelt også indkomst.",
+                "Vi har ikke fundet en specifik CRA-regel for airdrops."
+              ],
+              "reporting": [
+                "Angiv kapitalgevinster på Schedule 3: samlet provenu i linje 15200 og gevinsten i linje 15301. Gem dine optegnelser, f.eks. datoer, beløb i canadiske dollar, walletadresser og kontoudtog fra børser, i 6 år.",
+                "Canada planlægger at indføre de internationale indberetningsregler for kryptoplatforme (CARF). Da vi tjekkede, var de stadig et forslag."
+              ]
+            },
+            "AU": {
+              "summary": "Kapitalgevinstskat, 50 % nedslag efter 12 måneder",
+              "holdingShort": "12 måneder (50 % nedslag)",
+              "description": "Sådan beskattes krypto i Australien: kapitalgevinstskat, nedslaget på 50 % efter 12 måneder og dets planlagte afløser, fritagelsen for personal use assets, bytte, staking, airdrops og myTax.",
+              "lead": "I Australien er krypto et CGT-aktiv, ikke penge. Salg, bytte eller forbrug er en afhændelse i forhold til kapitalgevinstskat, og stakingbelønninger er almindelig indkomst, når du modtager dem.",
+              "regime": [
+                "ATO behandler krypto som et aktiv i forhold til kapitalgevinstskat (CGT). En nettokapitalgevinst lægges til din skattepligtige indkomst og beskattes med dine normale satser.",
+                "Et nettokapitaltab kan ikke fradrages i din øvrige indkomst. Det kan kun nedsætte kapitalgevinster i samme eller et senere år.",
+                "Hvis du handler med eller miner krypto som erhverv, er mønterne varelager, og overskuddet er almindelig erhvervsindkomst."
+              ],
+              "holding": [
+                "Hvis du er bosat i Australien og har holdt kryptoen i mindst 12 måneder, kan du nedsætte kapitalgevinsten med 50 % (CGT-nedslaget).",
+                "Det er ved at ændre sig. For gevinster, der opbygges efter den 1. juli 2027, erstattes nedslaget af indeksering af anskaffelsessummen og en minimumsskat på 30 %. Tjek ATO's side om reformen, før du planlægger ud fra den."
+              ],
+              "small": [
+                "Krypto kan være et personal use asset, hvis du har fået det for under 10.000 $ og primært har det for at købe ting til personligt brug. Der ses så bort fra en kapitalgevinst på det, og også fra et tab.",
+                "Det er ikke et personal use asset, hvis du holder det som investering, som led i en plan om at tjene penge eller i en virksomhed. Ifølge ATO betyder det som regel, at fritagelsen ikke gælder, hvis du går via fiatpenge, anden krypto eller en betalingsgateway."
+              ],
+              "swaps": [
+                "At sælge krypto for penge, bytte det til anden krypto og betale for varer eller tjenesteydelser med det er afhændelser. Dit provenu er markedsværdien af det, du modtager."
+              ],
+              "mining": [
+                "Stakingbelønninger er almindelig indkomst til deres værdi i australske dollar, når du modtager dem. Når du senere afhænder dine tokens, gælder CGT for værdiændringen.",
+                "En airdrop er almindelig indkomst, hvis du får den til gengæld for varer eller tjenesteydelser. Ellers er den ikke indkomst, når du modtager den, og CGT gælder, når du afhænder den. ATO har offentliggjort et udkast til en afgørelse om dette (TR 2026/D1).",
+                "Krypto, du får som betaling for arbejde, er almindelig indkomst. Hvis du miner som erhverv, er de minede mønter varelager."
+              ],
+              "reporting": [
+                "Angiv kapitalgevinster i myTax under Capital gains or losses eller i punkt 18 i papirselvangivelsen. Stakingbelønninger angives under anden indkomst.",
+                "ATO får data fra kryptobørser (designated service providers) og matcher dem med selvangivelser. Gem optegnelser over hver transaktion i 5 år."
+              ]
+            },
+            "NL": {
+              "summary": "Box 3-skat af værdien pr. 1. januar",
+              "holdingShort": "Ikke relevant",
+              "description": "Sådan beskattes krypto i Nederlandene: box 3 af værdien pr. 1. januar, det fiktive afkast og bundfradraget for 2026, muligheden for at angive dit faktiske afkast, mining og selvangivelsen.",
+              "lead": "I Nederlandene betaler du ikke skat ved hvert salg eller bytte. Krypto hører til i box 3: Du beskattes af et fiktivt afkast af værdien pr. 1. januar eller af dit faktiske afkast, hvis det er lavere.",
+              "regime": [
+                "For private ejere er krypto et box 3-aktiv (opsparing og investeringer). Du værdiansætter det til markedsværdien pr. 1. januar efter kursen på den platform, hvor du har det.",
+                "For 2026 bruger Belastingdienst et fiktivt afkast på 6,00 % for investeringer som krypto. Bundfradraget er 59.357 € pr. person, og satsen er 36 %. Nogle af tallene for 2026 er stadig foreløbige. For 2025 var tallene 5,88 %, 57.684 € og 36 %.",
+                "Hvis du køber krypto som et normalt led i din virksomhed, er det et erhvervsaktiv, og resultatet indgår i dit erhvervsoverskud, ikke i box 3."
+              ],
+              "holding": [
+                "Ejertiden er uden betydning. Box 3 ser på, hvad du ejede den 1. januar, ikke på, hvornår du købte eller solgte."
+              ],
+              "small": [
+                "Bundfradraget på 59.357 € pr. person (2026) dækker alle dine box 3-aktiver samlet. Gæld tæller kun over en grænse på 3.800 €.",
+                "Hvis dit faktiske afkast var lavere end det fiktive afkast, kan du angive det (tegenbewijsregeling), og så beskattes det faktiske afkast. Et negativt afkast kan ikke fremføres til senere år, og omkostninger kan ikke fradrages. Et nyt box 3-system baseret på faktiske afkast ventes fra den 1. januar 2028."
+              ],
+              "swaps": [
+                "Belastingdiensts vejledning behandler ikke bytte eller betaling med krypto som særskilte hændelser. Box 3 ser kun på, hvad du ejer den 1. januar, så det er værdien den dag, der tæller."
+              ],
+              "mining": [
+                "Hvis du miner krypto, beskatter Belastingdienst resultatet som indkomst fra andet arbejde eller, hvis du driver virksomhed, som erhvervsoverskud.",
+                "Mønter fra en fork falder ind under box 3 som anden krypto (Kennisgroep KG:202:2023:12).",
+                "Den officielle vejledning, vi har tjekket, dækker ikke staking eller airdrops."
+              ],
+              "reporting": [
+                "I selvangivelsen markerer du, at du ejer krypto (Cryptobezittingen), og angiver værdien pr. 1. januar i box 3."
+              ]
+            },
+            "IE": {
+              "summary": "Capital Gains Tax med 31 %",
+              "holdingShort": "Ingen",
+              "description": "Sådan beskattes krypto i Irland: Capital Gains Tax ved hver afhændelse, den årlige fritagelse på 1.270 €, satsændringen i oktober 2026, betalingsfrister og Form 11.",
+              "lead": "I Irland er afhændelse af krypto, også forbrug af det, som regel en skattepligtig gevinst i forhold til Capital Gains Tax. Hvis din aktivitet svarer til handel, beskattes overskuddet i stedet som indkomst.",
+              "regime": [
+                "Revenue anser en afhændelse af krypto for at være underlagt Capital Gains Tax (CGT), medmindre du driver handel. Om du driver handel, afgøres konkret i hvert tilfælde.",
+                "Du beregner gevinsten for hver afhændelse for sig. Tab nedsætter gevinster og kan fremføres til senere år.",
+                "Revenues CGT-side angiver en sats på 31 % for afhændelser fra den 7. oktober 2026 og 33 % før den dato (eBrief 142/26). Tjek den aktuelle sats, når du indberetter."
+              ],
+              "holding": [
+                "Der er ingen ejertidsfrist, der gør en gevinst skattefri."
+              ],
+              "small": [
+                "Hver person har en årlig CGT-fritagelse på 1.270 €. Kun gevinster derover beskattes."
+              ],
+              "swaps": [
+                "Forbrug af krypto er en afhændelse. Revenues eget eksempel er at betale for en kop kaffe med krypto. Vejledningen giver ikke et særskilt eksempel på bytte af én krypto til en anden."
+              ],
+              "mining": [
+                "Revenues vejledning dækker kun mining i forhold til moms. Vi har ikke fundet officiel vejledning om indkomstskat af mining, staking eller airdrops, så tjek med Revenue eller en skatterådgiver."
+              ],
+              "reporting": [
+                "Betal CGT af gevinster fra 1. januar til 30. november senest den 15. december. Skat af gevinster i december forfalder senest den 31. januar året efter.",
+                "Angiv gevinsterne i din selvangivelse senest den 31. oktober året efter, på Form 11 via ROS eller på Form CG1. Du kan ikke angive CGT på eForm 12. Gem optegnelser i 6 år."
+              ]
+            },
+            "SE": {
+              "summary": "Kapitalgevinster beskattes med 30 %",
+              "holdingShort": "Ingen",
+              "description": "Sådan beskattes krypto i Sverige: 30 % skat af kapitalgevinster, 70 % af tab kan fradrages, gennemsnitsmetoden, bytte, mining, staking og blanket K4.",
+              "lead": "I Sverige regnes salg, bytte eller forbrug af krypto som et salg. Gevinsten er kapitalindkomst, der beskattes med 30 %, og du angiver den på blanket K4.",
+              "regime": [
+                "En gevinst ved salg af krypto er kapitalindkomst, der beskattes med 30 %. 70 % af et tab kan fradrages.",
+                "Du skal bruge gennemsnitsmetoden (genomsnittsmetoden): Anskaffelsesprisen for hver mønt er gennemsnitsprisen for alle dine mønter af samme slags. Den forenklede 20 %-metode (schablonmetoden) er ikke tilladt for krypto."
+              ],
+              "holding": [
+                "Skatteverket nævner ingen ejertidsfrist. Hvert salg beskattes, uanset hvor længe du har holdt kryptoen."
+              ],
+              "small": [
+                "Skatteverkets side nævner ikke noget skattefrit beløb for krypto."
+              ],
+              "swaps": [
+                "At bytte én krypto til en anden regnes som salg af den første og køb af den anden. Betaling for varer eller tjenesteydelser med krypto er også et salg, og det samme er udlån."
+              ],
+              "mining": [
+                "Mining er normalt en hobby og beskattes som indkomst fra beskæftigelse (inkomst av tjänst). Kun i særlige tilfælde er det erhverv.",
+                "Stakingbelønninger er kapitalindkomst til markedsværdien, når mønterne bliver tilgængelige for dig. Du angiver dem i punkt 7.2.",
+                "Vi har ikke fundet officiel vejledning om airdrops."
+              ],
+              "reporting": [
+                "Angiv salg på blanket K4, afsnit D, sammen med din selvangivelse. Gevinster og tab angives særskilt. Skatteverkets hjælpeblanket SKV 2198 hjælper dig med at beregne gennemsnitsprisen."
+              ]
+            },
+            "DK": {
+              "summary": "Gevinster beskattes som personlig indkomst",
+              "holdingShort": "Ingen",
+              "description": "Sådan beskattes krypto i Danmark: gevinster som personlig indkomst, tab som fradrag, FIFO på tværs af alle wallets, bytte, staking og mining og felterne i årsopgørelsen.",
+              "lead": "I Danmark anses krypto som regel for købt med spekulationshensigt. En gevinst beskattes som personlig indkomst, ligesom løn, og et tab giver et mindre fradrag.",
+              "regime": [
+                "Skattestyrelsen anser som udgangspunkt krypto for købt med spekulationshensigt (statsskatteloven § 5, stk. 1, litra a). En gevinst er personlig indkomst, der beskattes som løn, men uden arbejdsmarkedsbidrag (AM-bidrag).",
+                "Et tab er et ligningsmæssigt fradrag, som er mindre værd end skatten af en gevinst. I Skattestyrelsens eksempel sparer et tab på 1.000 kr. omkring 260 kr.",
+                "Du bruger FIFO (først ind, først ud) på tværs af alle dine børser og wallets samlet.",
+                "Det er kun næring, hvis du handler professionelt og systematisk."
+              ],
+              "holding": [
+                "Der er ingen ejertidsfrist. En gevinst er skattepligtig, uanset hvor længe du har holdt kryptoen."
+              ],
+              "small": [
+                "Skattestyrelsens vejledning nævner ikke noget skattefrit beløb for kryptogevinster."
+              ],
+              "swaps": [
+                "At bytte én krypto til en anden er en afståelse af den første og en anskaffelse af den anden, så det kan give en gevinst eller et tab."
+              ],
+              "mining": [
+                "Stakingbelønninger beskattes, når de tildeles dig (SKM2023.5.SR).",
+                "I en højesteretssag (SKM2023.188.HR) blev salg af minet krypto regnet som omsætning i en hobbyvirksomhed.",
+                "Vi har ikke fundet officiel vejledning om airdrops."
+              ],
+              "reporting": [
+                "I Skattestyrelsens eksempel skal gevinsten i felt 20 i årsopgørelsen og tabet i felt 58.",
+                "Beskatning af krypto efter den årlige værdiændring (lagerbeskatning) har været drøftet i Skattelovrådet. Vi har ikke fundet en vedtaget lov om det."
+              ]
+            },
+            "FI": {
+              "summary": "Kapitalindkomstskat med 30 % eller 34 %",
+              "holdingShort": "Ingen (10 år: højere fiktiv anskaffelsessum)",
+              "description": "Sådan beskattes krypto i Finland: kapitalindkomstskat med 30 % eller 34 %, 1.000 €-reglen, den fiktive anskaffelsessum, bytte, mining, staking, airdrops og MyTax.",
+              "lead": "I Finland er en gevinst ved salg, bytte eller forbrug af krypto kapitalindkomst, der beskattes med 30 % eller 34 %. Mining er arbejdsindkomst, og stakingbelønninger er kapitalindkomst.",
+              "regime": [
+                "En gevinst på krypto er kapitalindkomst. Satsen er 30 % af kapitalindkomst op til 30.000 € om året og 34 % derover.",
+                "Et tab kan fradrages i kapitalgevinster i samme år og de næste fem år. Et tab fra svindel eller en mistet walletnøgle kan ikke fradrages.",
+                "Brug FIFO (først ind, først ud), medmindre du kan vise, hvilke enheder du har solgt (KHO 2024:123).",
+                "I stedet for den faktiske anskaffelsessum kan du bruge den fiktive anskaffelsessum: 20 % af salgsprisen eller 40 %, hvis du har holdt kryptoen i mindst 10 år."
+              ],
+              "holding": [
+                "Ingen ejertidsfrist gør en gevinst skattefri. Efter 10 år stiger den fiktive anskaffelsessum fra 20 % til 40 % af salgsprisen."
+              ],
+              "small": [
+                "En gevinst er skattefri, hvis de samlede salgspriser for alle de aktiver, du har afhændet i året, er 1.000 € eller mindre. Det er salgspriserne, der tæller, ikke gevinsterne, og dine andre aktiver indgår også."
+              ],
+              "swaps": [
+                "At bytte én krypto til en anden er en skattepligtig afhændelse, og det samme er betaling for varer eller tjenesteydelser med krypto. Udlån af krypto regnes også som afhændelse."
+              ],
+              "mining": [
+                "Proof-of-work-mining er arbejdsindkomst. Stakingbelønninger er kapitalindkomst, når du får rådighed over dem.",
+                "Airdrops beskattes til dagsværdi: som arbejdsindkomst, hvis du har fået dem for en tjenesteydelse, som kapitalindkomst, hvis de er baseret på mønter, du allerede ejede. Mønter fra en fork har en anskaffelsessum på 0 €."
+              ],
+              "reporting": [
+                "Angiv krypto i MyTax (OmaVero) eller på papirblanket 9. Mining angives på blanket 50A. Gem optegnelser i 6 år.",
+                "Fra skatteåret 2026 indberetter kryptoudbydere deres kunders transaktioner til den finske skatteforvaltning."
+              ]
+            },
+            "CY": {
+              "summary": "8 % ved hver afhændelse fra 2026",
+              "holdingShort": "Ingen",
+              "description": "Sådan beskattes krypto på Cypern: satsen på 8 % ved afhændelser fra den 1. januar 2026, tab, FIFO, bytte og betalinger, mining og staking og foreløbig skat.",
+              "lead": "Siden den 1. januar 2026 har Cypern beskattet gevinster ved afhændelse af krypto med en fast sats på 8 %. Bytte, betalinger, gaver og arv regnes som afhændelser, og satsen er den samme for privatpersoner og selskaber.",
+              "regime": [
+                "En gevinst ved afhændelse af kryptoaktiver beskattes med 8 % (artikel 20E i indkomstskatteloven). Den gælder for afhændelser fra den 1. januar 2026, uanset hvornår du købte kryptoen.",
+                "Satsen er obligatorisk og den samme for privatpersoner og selskaber. Den omfatter alle afhændelser, også dem, der sker som led i en virksomhed.",
+                "Et tab kan kun modregnes i kryptogevinster i samme skatteår. Det kan ikke fremføres, og ingen andre udgifter kan fradrages.",
+                "Urealiserede gevinster beskattes ikke. Anskaffelsessummen beregnes efter FIFO (først ind, først ud). NFT'er er generelt uden for disse regler."
+              ],
+              "holding": [
+                "Der er ingen ejertidsfrist. Hver afhændelse fra 2026 beskattes med 8 %."
+              ],
+              "small": [
+                "Skattemyndighedens ofte stillede spørgsmål nævner ikke noget skattefrit beløb for kryptogevinster."
+              ],
+              "swaps": [
+                "Afhændelse omfatter bytte af én krypto til en anden, betaling med krypto og at give det væk eller videregive det ved arv."
+              ],
+              "mining": [
+                "Mining er en erhvervsaktivitet. Resultatet beskattes med de normale satser, når du afhænder det minede krypto, ikke med 8 %.",
+                "Staking er også en erhvervsaktivitet, der beskattes med de normale satser, efterhånden som belønningerne optjenes. Når du senere afhænder belønningerne, gælder satsen på 8 %.",
+                "De ofte stillede spørgsmål dækker ikke airdrops."
+              ],
+              "reporting": [
+                "Kryptogevinster angives i et særligt afsnit af selvangivelsen fra skatteåret 2026. Skatten betales som foreløbig skat i to rater, senest den 31. juli og den 31. december."
+              ]
+            },
+            "EE": {
+              "summary": "Indkomstskat på 22 % af gevinster",
+              "holdingShort": "Ikke nævnt",
+              "description": "Sådan beskattes krypto i Estland: 22 % indkomstskat af gevinster, tab kun på MiCA-licenserede platforme, bytte og betalinger, mining og tabellerne i selvangivelsen.",
+              "lead": "I Estland beskattes en gevinst ved afhændelse af krypto, også ved bytte, som indkomst med 22 %. Et tab tæller kun, hvis platformen havde en MiCA-licens.",
+              "regime": [
+                "Gevinster ved afhændelse af kryptoaktiver, også ved bytte, beskattes som indkomst. Satsen er 22 % i 2025 og 2026.",
+                "Et tab kan kun fradrages i gevinster i samme periode, hvis transaktionerne er foretaget på en platform med MiCA-licens. Tab på andre platforme tæller ikke.",
+                "Krypto købt via en MiCA-licenseret udbyder kan holdes på en investeringskonto (investeerimiskonto), som udskyder skatten."
+              ],
+              "holding": [
+                "Skatte- og toldstyrelsens sider om krypto nævner ingen ejertidsfrist."
+              ],
+              "small": [
+                "Der er intet skattefrit beløb specifikt for krypto. Det generelle personfradrag i 2026 er 700 € om måneden eller 8.400 € om året, uanset din indkomst."
+              ],
+              "swaps": [
+                "At bytte én krypto til en anden er en skattepligtig afhændelse. Betaling for varer eller tjenesteydelser med krypto giver også indkomst.",
+                "At give krypto som gave og at modtage det som gave giver ikke indkomst."
+              ],
+              "mining": [
+                "Indkomst fra mining er en fysisk persons erhvervsindkomst. Stakingbelønninger og airdrops er opført som indkomst, men vi kunne ikke bekræfte, hvilken tabel i selvangivelsen de skal i."
+              ],
+              "reporting": [
+                "Angiv gevinster fra platforme uden MiCA-licens i tabel 6.3 eller 8.3 i selvangivelsen og gevinster fra MiCA-licenserede platforme i tabel 6.1 eller 8.2. Fristen er den 30. april året efter."
+              ]
+            },
+            "LV": {
+              "summary": "Kapitalgevinstskat med 25,5 %",
+              "holdingShort": "Ingen",
+              "description": "Sådan beskattes krypto i Letland: 25,5 % af kapitalgevinster, tab, FIFO eller gennemsnitspris, bytte beskattes først ved veksling til penge, DK-selvangivelsen og engangsamnestien i 2027.",
+              "lead": "I Letland er en gevinst ved salg af krypto kapitalindkomst, der beskattes med 25,5 %. Et bytte til anden krypto beskattes ikke endnu: Indkomsten opstår, når du gør kryptoen til penge, varer eller tjenesteydelser.",
+              "regime": [
+                "Gevinster på kryptoaktiver, der falder ind under EU's MiCA-forordning, er kapitalgevinster, der beskattes med 25,5 % fra 2025.",
+                "Et kryptotab kan kun modregnes i gevinster på samme type aktiv og kan ikke fremføres til senere år. Tab på andre aktiver kan nedsætte kryptogevinster.",
+                "Et tillæg på 3 % gælder for samlet indkomst over 200.000 €.",
+                "Beregn anskaffelsessummen efter FIFO eller vægtet gennemsnit, og behold den valgte metode i mindst 10 år."
+              ],
+              "holding": [
+                "Der er ingen ejertidsfrist, der gør en gevinst skattefri."
+              ],
+              "small": [
+                "Der er intet skattefrit beløb for små gevinster. Grænsen på 1.000 € afgør kun, hvor ofte du indberetter (se Indberetning).",
+                "En engangsamnesti giver dig mulighed for at angive krypto ejet den 31. december 2026 og betale 10 % af værdien. Angivelsen indsendes fra 1. april til 31. maj 2027, og skatten forfalder senest den 23. juli 2027.",
+                "Personer, der ikke er bosat i landet, er fritaget for børsnoteret krypto fra 2025 til 2027."
+              ],
+              "swaps": [
+                "At bytte én krypto til en anden beskattes ikke på tidspunktet for byttet. Indkomsten opstår den dag, du afhænder den krypto, du fik i byttet, for penge, varer eller tjenesteydelser."
+              ],
+              "mining": [
+                "Hvis du sælger krypto, du selv har frembragt, f.eks. ved mining, er indkomsten erhvervsindkomst, og virksomheden skal registreres, før den starter.",
+                "Vi har ikke kunnet bekræfte officiel vejledning om staking eller airdrops."
+              ],
+              "reporting": [
+                "Brug DK-blanketten med indkomsttype K. Hvis din kapitalindkomst i et kvartal overstiger 1.000 €, indberetter du senest den 15. i den følgende måned; ellers senest den 15. januar året efter. Skatten forfalder senest den 23.",
+                "For at modregne tab fra andre kvartaler skal du indsende GD-blanketten senest den 1. februar året efter."
+              ]
+            },
+            "LU": {
+              "summary": "Spekulationsgevinst ved salg inden for 6 måneder, 500 € om året fritaget",
+              "holdingShort": "6 måneder (spekulationsperiode)",
+              "description": "Sådan beskattes krypto i Luxembourg: spekulationsgevinster inden for 6 måneder, den årlige grænse på 500 €, vægtet gennemsnitspris, bytte og betalinger og mining, ud fra skattecirkulæret fra 2018.",
+              "lead": "Luxembourgs skattemyndighed fastlagde sine regler for private kryptoejere i et cirkulære af 26. juli 2018. En gevinst på krypto, der sælges inden for seks måneder efter købet, er en spekulationsgevinst, og den beskattes ikke, hvis din samlede gevinst for året er under 500 €.",
+              "regime": [
+                "Cirkulæret behandler virtuelle valutaer som bitcoin som immaterielle aktiver. For en privatperson er et resultat enten erhvervsoverskud (art. 14 L.I.R.) eller diverse nettoindkomst.",
+                "Tegn på en erhvervsaktivitet er lokaler eller en organisation oprettet til formålet, brug af lånte penge, hyppig omsætning og handel for andre.",
+                "Hvis de enkelte mønter ikke kan identificeres, bruges den vægtede gennemsnitspris. FIFO og LIFO er ikke tilladt.",
+                "Cirkulæret angiver ikke skattesatser eller regler for modregning af tab."
+              ],
+              "holding": [
+                "En gevinst er en spekulationsgevinst (art. 99bis L.I.R.), når der ikke går mere end seks måneder mellem køb og salg. Du skal selv bevise ejertiden.",
+                "Cirkulæret siger ikke, hvordan gevinster efter seks måneder behandles, og vi har ikke bekræftet det fra en anden officiel kilde."
+              ],
+              "small": [
+                "Spekulationsgevinster beskattes ikke, hvis din samlede gevinst i kalenderåret er under 500 €."
+              ],
+              "swaps": [
+                "At bytte virtuel valuta til en anden virtuel valuta, til euro eller en anden valuta eller bruge den til at betale for varer eller tjenesteydelser regnes som et salg mod vederlag.",
+                "Betaling i virtuel valuta ændrer ikke indkomstens skattemæssige karakter."
+              ],
+              "mining": [
+                "Mining opfylder som regel betingelserne for en erhvervsaktivitet, og strøm er en driftsudgift. Mining, der ikke er erhverv, kan være diverse indkomst (art. 99, nr. 3 L.I.R.).",
+                "Cirkulæret dækker ikke staking eller airdrops."
+              ],
+              "reporting": [
+                "Gem dokumentation for hvert køb og salg. Du har bevisbyrden for, hvornår du købte og solgte."
+              ]
+            },
+            "NZ": {
+              "summary": "Indkomstskat, hvis det er købt for at blive solgt",
+              "holdingShort": "Ikke relevant",
+              "description": "Sådan beskattes krypto i New Zealand: indkomstskat, når krypto er købt for at blive solgt, tab, bytte og betalinger, mining, staking, airdrops og IR3-selvangivelsen.",
+              "lead": "I New Zealand er krypto ejendom. Hvis du primært har anskaffet det for at sælge eller bytte det, eller du handler med det, er fortjenesten skattepligtig indkomst, uanset hvor længe du har holdt det.",
+              "regime": [
+                "Inland Revenue behandler krypto som ejendom. En fortjeneste er skattepligtig indkomst, hvis du har anskaffet kryptoen med henblik på at afhænde den, hvis du handler med den, eller hvis den indgår i en plan om at tjene penge.",
+                "Det afgørende er dit hovedformål, da du anskaffede kryptoen. Et tab kan kun fradrages, hvis en fortjeneste på samme krypto ville have været skattepligtig."
+              ],
+              "holding": [
+                "Ejertiden afgør ikke noget. Det gør det formål, du havde, da du fik kryptoen."
+              ],
+              "small": [
+                "Inland Revenues sider om krypto nævner ikke noget skattefrit beløb."
+              ],
+              "swaps": [
+                "At sælge krypto, bytte det til anden krypto og betale for varer eller tjenesteydelser med det er afhændelser.",
+                "Krypto modtaget for varer eller tjenesteydelser i en virksomhed er erhvervsindkomst, værdiansat i newzealandske dollar. Arbejdsgivere, der betaler ansatte i krypto, afregner PAYE eller FBT."
+              ],
+              "mining": [
+                "Mining er som regel skattepligtig. Hvis det er erhverv, beskattes det minede krypto, når du modtager det. Hobbymining beskattes ikke ved modtagelsen, men et senere salg er skattepligtigt, hvis du minede kryptoen for at sælge den.",
+                "Belønninger fra staking og udlån er skattepligtige, når du modtager dem.",
+                "En airdrop er kun skattepligtig ved modtagelsen, hvis du driver kryptovirksomhed, den indgår i en plan om at tjene penge, eller du har fået den for tjenesteydelser."
+              ],
+              "reporting": [
+                "Angiv kryptoindkomst i feltet for anden indkomst i IR3-selvangivelsen. Gem optegnelser i 7 år.",
+                "Fra den 1. april 2026 indsamler newzealandske kryptoudbydere oplysninger om deres brugere til de internationale indberetningsregler (CARF)."
+              ]
+            },
+            "HK": {
+              "summary": "Ingen skat af langsigtet investering, handelsoverskud beskattes",
+              "holdingShort": "Ingen fast",
+              "description": "Sådan beskattes krypto i Hongkong: ingen profits tax af langsigtet investering, badges of trade, satser for profits tax for en virksomhed, betaling i krypto, mining og airdrops.",
+              "lead": "I Hongkong beskattes en gevinst på krypto, der er holdt som langsigtet investering, ikke. Hvis du handler eller miner som erhverv, er overskud med kilde i Hongkong underlagt profits tax.",
+              "regime": [
+                "Inland Revenue Department betragter krypto som en virtuel råvare. Overskud ved salg af anlægsaktiver er undtaget fra profits tax.",
+                "Om krypto er en langsigtet investering, afhænger af din hensigt, da du anskaffede det, vurderet ud fra badges of trade, f.eks. hvor ofte du handler, og hvor organiseret det er.",
+                "For en virksomhed uden selskabsform er profits tax 7,5 % af skattepligtigt overskud op til 2.000.000 HK$ og 15 % af resten. Tab fremføres til modregning i fremtidigt overskud."
+              ],
+              "holding": [
+                "Der er ingen fast ejertidsfrist. Det afgørende er din hensigt, da du anskaffede kryptoen."
+              ],
+              "small": [
+                "Vi har ikke fundet noget skattefrit beløb i den officielle vejledning."
+              ],
+              "swaps": [
+                "Krypto modtaget som betaling i en virksomhed værdiansættes til markedsværdien på transaktionsdagen. Løn udbetalt i krypto værdiansættes, når den optjenes.",
+                "Vejledningen siger ikke, hvordan bytte mellem kryptovalutaer behandles for private investorer."
+              ],
+              "mining": [
+                "Handel, drift af en børs og mining er erhvervsaktiviteter, og deres overskud med kilde i Hongkong er skattepligtigt. Airdrops og forkmønter modtaget i en virksomhed er erhvervsindtægter.",
+                "Vejledningen dækker ikke staking."
+              ],
+              "reporting": [
+                "En virksomhed skal føre optegnelser efter section 51C i Inland Revenue Ordinance."
+              ]
+            },
+            "SG": {
+              "summary": "Beskattes kun, hvis du handler",
+              "holdingShort": "Ingen fast",
+              "description": "Sådan beskattes krypto i Singapore: ingen skat ved køb eller af urealiserede gevinster, badges of trade, FIFO eller gennemsnitspris, betalinger og bytte, mining, airdrops og hard forks.",
+              "lead": "I Singapore er køb af krypto ikke en skattepligtig hændelse, og urealiserede gevinster beskattes ikke. En gevinst ved salg beskattes kun, hvis den stammer fra handel, hvilket IRAS vurderer ud fra badges of trade.",
+              "regime": [
+                "IRAS behandler en betalingstoken som immateriel ejendom. Køb af den er ikke en skattepligtig hændelse, og urealiserede gevinster er ikke skattepligtige.",
+                "Når du sælger, bruger IRAS badges of trade til at afgøre, om gevinsten er skattepligtig handelsindkomst eller en kapitalgevinst, som ikke beskattes.",
+                "Beregn anskaffelsessummen efter FIFO eller vægtet gennemsnit. LIFO accepteres ikke. Den valutakurs, du bruger, skal være rimelig og kunne efterprøves."
+              ],
+              "holding": [
+                "Der er ingen fast ejertidsfrist. IRAS ser i stedet på badges of trade."
+              ],
+              "small": [
+                "e-Tax Guide nævner ikke noget skattefrit beløb."
+              ],
+              "swaps": [
+                "Betaling for varer eller tjenesteydelser med en token behandles som byttehandel. Om bytte af én token til en anden er skattepligtigt, afhænger af, om du holder tokenen som anlægs- eller omsætningsaktiv."
+              ],
+              "mining": [
+                "For en privatperson er mining umiddelbart en hobby, og gevinster ved salg af minede tokens er kapitalgevinster, som ikke beskattes. Det bliver skattepligtigt, når der er en vedvarende og systematisk indsats for at tjene penge. Gebyrer for miningtjenester er skattepligtige.",
+                "En airdrop, du ikke har fået til gengæld for varer eller tjenesteydelser, er ikke skattepligtig. Tokens fra en hard fork er ikke skattepligtige, når du modtager dem.",
+                "Vejledningen dækker ikke staking."
+              ],
+              "reporting": [
+                "Før optegnelser over dine transaktioner. e-Tax Guide angiver, hvilke optegnelser IRAS forventer."
+              ]
+            },
+            "CH": {
+              "summary": "Private gevinster skattefri, formueskat af beholdninger",
+              "holdingShort": "Ingen",
+              "description": "Sådan beskattes krypto i Schweiz: skattefri private kapitalgevinster, kantonal formueskat, ESTV's kursliste, professionelle handlende, mining, staking og airdrops.",
+              "lead": "I Schweiz er en privat investors gevinst på krypto en skattefri kapitalgevinst, og et tab kan ikke fradrages. Dine beholdninger tæller med i den kantonale formueskat, og indkomst fra mining, staking eller airdrops beskattes.",
+              "regime": [
+                "For privatpersoner er gevinster på krypto skattefri kapitalgevinster, og tab kan ikke fradrages (art. 16 stk. 3 DBG). Den føderale skatteforvaltning (ESTV) behandler kryptovalutaer som valutaer.",
+                "Beholdninger er underlagt den kantonale formueskat. Angiv dem til markedsværdien ved udgangen af skatteperioden. ESTV offentliggør skatteværdier for de mest almindelige kryptovalutaer i sin kursliste.",
+                "Afhængigt af type, omfang og finansiering af din aktivitet kan handel regnes som selvstændig erhvervsvirksomhed. Så er gevinster skattepligtig indkomst, og tab kan fradrages, hvis de er bogført. ESTV anvender sit cirkulære KS 36 om professionel værdipapirhandel analogt."
+              ],
+              "holding": [
+                "ESTV's arbejdspapir fastsætter ingen ejertidsfrist for private investorer. Om du regnes som professionel handlende, vurderes efter kriterierne i cirkulære KS 36."
+              ],
+              "small": [
+                "Arbejdspapiret nævner ikke noget skattefrit beløb. Private gevinster er alligevel skattefri, men dine beholdninger tæller stadig med i formueskatten."
+              ],
+              "swaps": [
+                "Arbejdspapiret har ingen særskilt regel for bytte af én kryptovaluta til en anden eller for betaling med krypto."
+              ],
+              "mining": [
+                "Mining er skattepligtig indkomst. Staking via en pulje er indkomst fra løsøre (art. 20 stk. 1 DBG).",
+                "Airdrops er skattepligtige, når de tildeles dig, til markedsværdien.",
+                "Arbejdspapiret dækker ikke hard forks."
+              ],
+              "reporting": [
+                "Angiv din krypto til markedsværdien ved udgangen af skatteperioden i din kantonale selvangivelse sammen med indkomst fra mining, staking og airdrops. Skattesatser og formueskat afhænger af din kanton."
+              ]
+            },
+            "MT": {
+              "summary": "Mønter uden for kapitalgevinstskat; handelsoverskud beskattes som indkomst",
+              "holdingShort": "Ingen fastsat",
+              "description": "Sådan beskattes krypto på Malta: mønter uden for kapitalgevinstskat, overskud fra handel og mining beskattes som indkomst, finansielle tokens, markedsværdier og selvangivelsen.",
+              "lead": "På Malta behandles en kryptovaluta, der bruges som penge (en „coin“), som en udenlandsk valuta og ligger uden for kapitalgevinstskatten. Overskud fra handel med krypto, fra mining og fra finansielle tokens beskattes som indkomst.",
+              "regime": [
+                "Skatteforvaltningen (MTCA) inddeler kryptoaktiver i coins, finansielle tokens og utility tokens. Coins er krypto designet som betalingsmiddel eller værdiopbevaring, f.eks. bitcoin.",
+                "Coins beskattes som fiatvaluta og falder uden for skatten på kapitalgevinster. Overskud fra en virksomhed, der veksler coins, og coins, der holdes som varelager, er almindelig indkomst.",
+                "Overskud ved salg af tokens købt for at blive videresolgt med fortjeneste er handelsoverskud. Om et salg er handel, afgøres efter de sædvanlige „badges of trade“-test og omstændighederne i hver sag.",
+                "Et salg af finansielle tokens, der ikke er handel, falder kun ind under kapitalgevinstskat, hvis tokenerne regnes som værdipapirer efter artikel 5 i indkomstskatteloven. Utility tokens og andre tokens ligger uden for kapitalgevinstskatten.",
+                "Alle værdier i skattemæssig henseende er markedsværdier på transaktionsdagen: den kurs, den maltesiske myndighed har fastsat, hvis der er en, ellers gennemsnitsprisen på anerkendte børser."
+              ],
+              "holding": [
+                "Retningslinjerne fastsætter ingen ejertidsfrist. Det afgørende er, om en transaktion er handel, ikke hvor længe du har holdt aktivet."
+              ],
+              "small": [
+                "Vi har ikke kunnet finde et skattefrit beløb for små kryptogevinster i de officielle retningslinjer."
+              ],
+              "swaps": [
+                "Retningslinjerne har ingen særskilt regel for bytte af én krypto til en anden. Enhver værdi, der har skattemæssig betydning, er markedsværdien på dagen for byttet."
+              ],
+              "mining": [
+                "Gevinster fra mining af kryptovaluta i driften er indkomst.",
+                "Afkast af finansielle tokens, f.eks. betalinger som udbytte eller renter, er indkomst, uanset om de betales i krypto, i en anden valuta eller in natura.",
+                "En løn udbetalt i krypto beskattes som enhver anden løn.",
+                "Vi har ikke kunnet bekræfte officiel vejledning om staking eller airdrops."
+              ],
+              "reporting": [
+                "Skattepligtig kryptoindkomst skal med i den årlige selvangivelse. Selvangivelsen og skatten forfalder senest den 30. juni; en selvangivelse indsendt online via myTax forfalder senest den 31. juli.",
+                "De sædvanlige regler for opbevaring af regnskabsmateriale gælder. Værdier i krypto skal omregnes til den valuta, dit regnskab føres i."
+              ]
             }
           }
         }
+      }
+    },
+    "invoiceChecklist": {
+      "scenario": {
+        "country": "Efter lovgivningen i",
+        "vatStatus": "Du er",
+        "document": "Dokument",
+        "customer": "Kunde",
+        "reverseCharge": "Indenlandsk omvendt betalingspligt",
+        "reverseYes": "Ja",
+        "reverseNo": "Nej",
+        "euSupply": "Hvad du leverer til EU",
+        "euService": "En tjenesteydelse",
+        "euGoods": "Varer",
+        "countries": {
+          "CZ": "Tjekkiet",
+          "SK": "Slovakiet"
+        },
+        "vatStatuses": {
+          "payer": "Momsbetaler",
+          "identified": "Identificeret person",
+          "non_payer": "Ikke momsbetaler"
+        },
+        "documents": {
+          "invoice": "Faktura",
+          "proforma": "Proforma",
+          "credit_note": "Kreditnota",
+          "simplified": "Forenklet faktura"
+        },
+        "customers": {
+          "business": "Indenlandsk virksomhed",
+          "consumer": "Forbruger",
+          "eu_business": "Virksomhed i EU",
+          "non_eu": "Uden for EU"
+        }
+      },
+      "taxDocument": "Dette er et skattedokument efter momsloven.",
+      "notTaxDocument": "Dette er ikke et skattedokument – erhvervsretlige oplysninger og god skik er nok.",
+      "notices": {
+        "simplifiedNotForNonPayer": "Kun en momsbetaler udsteder et forenklet skattedokument. Viser i stedet en almindelig faktura.",
+        "simplifiedLimitCz": "Et forenklet skattedokument er kun tilladt op til 10.000 CZK inklusive moms (§ 30 i den tjekkiske momslov).",
+        "simplifiedLimitSk": "I Slovakiet er en forenklet faktura kun tilladt op til 100 € inklusive moms (§ 74, stk. 3, litra a, i den slovakiske momslov).",
+        "simplifiedNotCrossBorder": "Leveringer til et andet EU-land og eksport kan ikke bruge et forenklet dokument. Viser i stedet en almindelig faktura.",
+        "proformaTaxDocument": "En proforma er ikke et skattedokument. Når betalingen kommer, skal du udstede et skattedokument for den inden for 15 dage.",
+        "identifiedNoTaxDocument": "En identificeret person opkræver ikke indenlandsk moms og fakturerer som en ikke-momsbetaler.",
+        "identifiedEuService": "For en tjenesteydelse til en virksomhed i et andet EU-land udsteder en identificeret person også et skattedokument – uden moms og med bemærkningen om omvendt betalingspligt.",
+        "reverseChargeDomesticOnly": "Den indenlandske omvendte betalingspligt gælder kun for de opregnede leveringer (byggearbejde, skrot, guld, mobiltelefoner over en grænse …).",
+        "consumerNoTaxDocumentDuty": "Du behøver ikke at udstede et skattedokument til en forbruger, medmindre vedkommende beder om det. Hvis du gør, skal det indeholde alt nedenfor.",
+        "nonPayerNoVat": "En ikke-momsbetaler viser ingen moms på fakturaen og må ikke opkræve den."
+      },
+      "groups": {
+        "supplier": "Leverandør",
+        "customer": "Kunde",
+        "document": "Dokument",
+        "amounts": "Beløb og moms",
+        "payment": "Betaling"
+      },
+      "items": {
+        "supplierName": {
+          "label": "Leverandørens navn eller firmanavn",
+          "hint": "Præcis som i erhvervs- eller næringsregistret."
+        },
+        "supplierAddress": {
+          "label": "Leverandørens hjemstedsadresse",
+          "hint": "Det registrerede hjemsted, ikke bare en postadresse."
+        },
+        "supplierIco": {
+          "label": "Leverandørens virksomhedsnummer (IČO)",
+          "hint": "Otte cifre; vi tjekker kontrolcifferet."
+        },
+        "supplierRegistry": {
+          "label": "Registrering",
+          "hint": "F.eks. „Registreret i handelsregistret ved byretten i Prag, afdeling C, sag 123“. En enkeltmandsvirksomhed, der kun er i næringsregistret, kan udelade det i Tjekkiet."
+        },
+        "supplierDic": {
+          "label": "Leverandørens momsnummer",
+          "hint": "Med landepræfiks, f.eks. CZ eller SK."
+        },
+        "customerName": {
+          "label": "Kundens navn eller firmanavn",
+          "hint": "For en forbruger er navnet nok."
+        },
+        "customerAddress": {
+          "label": "Kundens adresse",
+          "hint": "Hjemsted eller bopælsadresse."
+        },
+        "customerIco": {
+          "label": "Kundens virksomhedsnummer",
+          "hint": "Loven kræver det ikke, men virksomheder vil have det til deres bogføring."
+        },
+        "customerDic": {
+          "label": "Kundens momsnummer",
+          "hint": "Med landepræfiks, f.eks. CZ12345678 eller DE123456789."
+        },
+        "documentLabel": {
+          "label": "Dokumentets titel",
+          "hint": "Så det er tydeligt, hvilken slags dokument det er."
+        },
+        "number": {
+          "label": "Dokumentnummer",
+          "hint": "Entydigt inden for din nummerserie; det må aldrig gentages."
+        },
+        "originalNumber": {
+          "label": "Nummer på den korrigerede faktura",
+          "hint": "Nummeret på den oprindelige faktura, som kreditnotaen retter."
+        },
+        "issueDate": {
+          "label": "Udstedelsesdato",
+          "hint": "Den dag, du udstedte dokumentet."
+        },
+        "taxPointDate": {
+          "label": "Leveringsdato (momspligtens indtræden)",
+          "hint": "Hvornår du leverede varerne eller ydede tjenesteydelsen."
+        },
+        "subject": {
+          "label": "Hvad og hvor meget der er leveret",
+          "hint": "Konkret – ikke bare „tjenesteydelser“."
+        },
+        "unitPrice": {
+          "label": "Enhedspris uden moms",
+          "hint": "Pris pr. stk., time eller anden enhed plus eventuel rabat, der ikke allerede er i prisen."
+        },
+        "taxBase": {
+          "label": "Momsgrundlag",
+          "hint": "Totalen uden moms."
+        },
+        "vatRate": {
+          "label": "Momssats",
+          "hint": "Den gældende sats eller 0 % for en fritaget levering."
+        },
+        "vatAmount": {
+          "label": "Momsbeløb",
+          "hint": "Den opkrævede moms, afrundet."
+        },
+        "total": {
+          "label": "I alt at betale",
+          "hint": "Hvor meget kunden skal betale."
+        },
+        "correctionReason": {
+          "label": "Årsag til rettelsen",
+          "hint": "F.eks. returnerede varer, en rabat, en forkert pris."
+        },
+        "correctionDifference": {
+          "label": "Ændring i momsgrundlag og moms",
+          "hint": "Hvor meget grundlaget og momsen ændres i forhold til den oprindelige faktura (med minus)."
+        },
+        "reverseChargeNote": {
+          "label": "Bemærkning om omvendt betalingspligt",
+          "hint": "„Daň odvede zákazník“ (CZ) eller „prenesenie daňovej povinnosti“ (SK) eller „Reverse charge“ for en kunde i EU. Kunden afregner momsen."
+        },
+        "exemptionNote": {
+          "label": "Henvisning til momsfritagelsen",
+          "hint": "F.eks. „Fritaget efter § 64 i momsloven“ eller en henvisning til momsdirektivet."
+        },
+        "nonPayerNote": {
+          "label": "Bemærkningen „Ikke momsbetaler“",
+          "hint": "Ikke lovpligtig, men kunden ved straks, hvorfor der ikke er moms."
+        },
+        "dueDate": {
+          "label": "Forfaldsdato",
+          "hint": "Uden den gælder den lovbestemte frist, og en rykker er sværere at begrunde."
+        },
+        "paymentDetails": {
+          "label": "Bankkonto og betalingsreference",
+          "hint": "Helst med en QR-betalingskode, så kunden betaler uden at skrive af."
+        }
+      },
+      "notes": {
+        "ifAssigned": "Hvis der er tildelt et.",
+        "ifRegistered": "Kun hvis du er registreret i handelsregistret eller et andet offentligt register.",
+        "ifBuyerHasDic": "Hvis kunden har et.",
+        "ifDifferent": "Kun hvis den afviger fra udstedelsesdatoen.",
+        "buyerVatId": "Momsnummeret fra et andet EU-land (tjek det i VIES).",
+        "perRate": "Særskilt for hver momssats.",
+        "inHomeCurrency": "I den nationale valuta (CZK eller EUR), selvom du fakturerer i en anden valuta.",
+        "noVatAmountReverse": "Kun til orientering – du beregner ikke momsen, det gør kunden.",
+        "totalOrBase": "Totalen inklusive moms eller grundlaget og momsen hver for sig.",
+        "proformaLabel": "F.eks. „Proformafaktura – ikke et skattedokument“.",
+        "creditLabel": "F.eks. „Kreditnota“ eller „Korrigerende skattedokument“.",
+        "simplifiedLabel": "F.eks. „Forenklet skattedokument“.",
+        "exemptEuGoods": "Levering af varer til EU er momsfritaget.",
+        "exportOrAbroad": "For eksporterede varer eller en tjenesteydelse leveret uden for EU."
+      },
+      "levels": {
+        "required": "Påkrævet",
+        "conditional": "Betinget",
+        "recommended": "Anbefalet"
+      }
+    },
+    "countryTools": {
+      "picker": "Hvor har din virksomhed hjemsted?",
+      "otherCountries": "{tool} for andre lande",
+      "suggestion": "Virksomhed i {country}? Åbn siden med reglerne for {country}.",
+      "checked": "Data tjekket den {date}.",
+      "disclaimer": "Et overblik til at finde vej, ikke skatterådgivning. Reglerne ændrer sig, så tjek de officielle kilder nedenfor, før du stoler på et tal.",
+      "publicHoliday": "Helligdag",
+      "scope": {
+        "appliesTo": "Gælder for: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Andre lande: {tool}"
+      },
+      "lookup": {
+        "title": "Hvilket register der søges i",
+        "lead": "Opslaget bruger hvert lands eget erhvervsregister, hvor vi har forbindelse til det. Andre steder i EU tjekker det momsnummeret i VIES, og uden for EU søger det i det globale LEI-register.",
+        "country": "Land",
+        "source": "Register",
+        "vies": "EU's momsregister (VIES), efter momsnummer",
+        "lei": "Globalt LEI-register, kun større virksomheder"
+      },
+      "hub": {
+        "title": "Beregnere for andre lande",
+        "lead": "Moms, krav til fakturaer og skattefrister efter hvert lands regler, på deres egne sider.",
+        "vat": "Moms",
+        "invoice-requirements": "Krav til fakturaer",
+        "tax-calendar": "Skattekalender",
+        "landing": "Overblik over fakturering"
+      },
+      "vat": {
+        "title": "{tax}-beregner for {country}",
+        "titleNone": "Moms i {country}",
+        "description": "Beregn {tax} i {country} ud fra netto- eller bruttoprisen. Aktuelle satser: {rates}.",
+        "descriptionRegions": "{tax} i {country} varierer efter region, fra {min} % til {max} %. Vælg regionen, og beregn skatten ud fra netto- eller bruttoprisen.",
+        "descriptionNone": "{country} har ingen landsdækkende moms. Hvad det betyder for dine fakturaer.",
+        "lead": "Vælg satsen, og indtast et beløb. Beregneren lægger skatten til en nettopris eller trækker den ud af en bruttopris.",
+        "leadRegions": "Satsen afhænger af, hvor du sælger. Vælg regionen, derefter satsen, og indtast et beløb.",
+        "none": "{country} har ingen landsdækkende moms eller lignende salgsafgift.",
+        "noneDetail": "En faktura fra en virksomhed i {country} har derfor ingen momslinje. Lokale skatter eller afgifter på bestemte varer kan stadig gælde, så tjek den officielle kilde nedenfor.",
+        "ratesTitle": "{tax}-satser i {country}",
+        "rateCol": "Sats",
+        "kindCol": "Type",
+        "appliesCol": "Gælder for",
+        "kinds": {
+          "standard": "standard",
+          "reduced": "nedsat",
+          "super_reduced": "særligt nedsat",
+          "parking": "overgangssats",
+          "zero": "nul"
+        },
+        "since": "Gældende siden {date}.",
+        "upcoming": "Fra {date} ændres satserne til {rates}.",
+        "regionsTitle": "Satser efter region",
+        "regionsNote": "Lokale tillæg fra byer eller amter kan komme oveni disse satser.",
+        "regionCol": "Region",
+        "registrationTitle": "Hvornår du skal registreres",
+        "threshold": "Du skal registreres for {tax}, når din omsætning overstiger {amount}.",
+        "smallBusiness": "Under {amount} kan en lille virksomhed stå uden for {tax}, og dens fakturaer har så denne bemærkning:",
+        "reverseTitle": "Omvendt betalingspligt",
+        "reverseCrossBorder": "Ved en levering til en virksomhed i et andet land betaler kunden skatten, og der står på fakturaen:",
+        "reverseDomestic": "Ved visse indenlandske leveringer betaler kunden skatten, og der står på fakturaen:",
+        "fields": {
+          "region": "Region",
+          "nationwide": "Landsdækkende sats",
+          "rate": "Sats",
+          "mode": "Beløbet er",
+          "fromNet": "uden {tax}",
+          "fromGross": "med {tax}",
+          "amount": "Beløb"
+        },
+        "result": {
+          "net": "Uden {tax}",
+          "gross": "Med {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Hvad en faktura i {country} skal indeholde",
+        "titlePractice": "Fakturaer i {country}: hvad de som regel indeholder",
+        "description": "De {count} oplysninger, en faktura i {country} skal indeholde, regler for nummerering, hvor længe fakturaer skal gemmes, og krav om e-fakturering.",
+        "descriptionPractice": "Hvad en faktura i {country} som regel indeholder, hvordan den nummereres, og hvor længe den skal gemmes.",
+        "lead": "Besvar nogle få spørgsmål, og se, hvilke oplysninger din faktura skal indeholde.",
+        "practice": "Loven i {country} fastsætter ikke en fuld liste over fakturaoplysninger. Listen nedenfor er almindelig praksis, som kunder og skatterevisorer forventer.",
+        "documentTitle": "Dokumentets titel",
+        "docTitle": "En faktura har titlen „{title}“.",
+        "docTitleSimplified": "En forenklet faktura har titlen „{title}“.",
+        "simplified": "Op til {amount} er en forenklet faktura med færre oplysninger nok.",
+        "numberingTitle": "Nummerering og opbevaring af fakturaer",
+        "gapless": "Fakturanumrene skal danne én ubrudt serie.",
+        "notGapless": "Numrene skal være entydige, men huller i serien er tilladt.",
+        "multipleSeries": "Du kan have flere nummerserier, f.eks. én pr. afdeling.",
+        "seriesRegistration": "En nummerserie skal registreres hos skattekontoret, før du bruger den.",
+        "homeCurrency": "Skatten skal også vises i {currency}, når du fakturerer i en anden valuta.",
+        "retention": "{years, plural, one {Gem fakturaer i # år.} other {Gem fakturaer i # år.}}",
+        "einvoicingTitle": "E-fakturering",
+        "einvoicingNone": "{country} har endnu ikke annonceret krav om e-fakturering. En PDF-faktura er fin.",
+        "scope": {
+          "b2g": "Fakturaer til offentlige myndigheder",
+          "b2b": "Fakturaer mellem virksomheder",
+          "b2c": "Fakturaer til forbrugere"
+        },
+        "inForce": "gældende",
+        "from": "fra {date}",
+        "model": {
+          "post_audit": "fakturaer udveksles frit og kontrolleres bagefter",
+          "clearance": "hver faktura godkendes af skattemyndigheden, før den når kunden",
+          "real_time_reporting": "fakturadata indberettes til skattemyndigheden i realtid",
+          "peppol_exchange": "fakturaer udveksles via Peppol-netværket"
+        },
+        "formats": "Formater: {formats}",
+        "yes": "Ja",
+        "no": "Nej",
+        "count": "{count, plural, one {# påkrævet oplysning} other {# påkrævede oplysninger}}",
+        "ask": {
+          "taxRegistered": "Er du registreret for {tax}?",
+          "b2b": "Er kunden en virksomhed?",
+          "crossBorder": "Er kunden i et andet land?",
+          "aboveSimplified": "Er fakturaen på mere end {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Fakturanummer",
+          "issue_date": "Udstedelsesdato",
+          "supply_date": "Leveringsdato",
+          "due_date": "Forfaldsdato",
+          "supplier_name": "Leverandørens navn",
+          "supplier_address": "Leverandørens adresse",
+          "supplier_company_id": "Leverandørens registreringsnummer",
+          "supplier_vat_id": "Leverandørens momsnummer",
+          "supplier_tax_id": "Leverandørens skattenummer",
+          "customer_name": "Kundens navn",
+          "customer_address": "Kundens adresse",
+          "customer_vat_id": "Kundens momsnummer",
+          "line_description": "Beskrivelse af varer eller tjenesteydelser",
+          "line_quantity": "Antal",
+          "line_unit_price": "Enhedspris",
+          "tax_rate_per_line": "Skattesats for hver linje",
+          "tax_amount_per_rate": "Skattebeløb for hver sats",
+          "total_with_tax": "Total inklusive skat",
+          "tax_in_local_currency": "Skat i lokal valuta",
+          "document_title": "Dokumentets titel"
+        },
+        "when": {
+          "tax_registered": "hvis du er registreret for skatten",
+          "b2b": "for en erhvervskunde",
+          "cross_border": "for en kunde i udlandet",
+          "above_simplified_threshold": "over grænsen for forenklede fakturaer"
+        }
+      },
+      "calendar": {
+        "title": "Skattekalender {year}: {country}",
+        "description": "{count, plural, one {# skattefrist} other {# skattefrister}} for virksomheder i {country} i {year}, måned for måned.",
+        "lead": "Frister for angivelser og betalinger, som virksomheder i {country} som regel har. Dine egne datoer kan være anderledes, f.eks. ved et andet skatteår eller en anden indberetningshyppighed.",
+        "few": "Vi har indtil videre kun nogle få frister for {country}. Tjek den officielle kilde nedenfor for den fulde liste.",
+        "englishTitles": "Fristernes navne er på engelsk.",
+        "year": "År",
+        "empty": "Ingen frister i dette år.",
+        "next": "næste"
       }
     }
   },
@@ -3493,6 +5062,539 @@
     "text": "Tag kontakter, udstedte fakturaer og din nummerserie med fra en eksport fra Fakturoid, iDoklad, SuperFaktura eller en anden app.",
     "cta": "Importér data",
     "dismiss": "Skjul"
+  },
+  "invoiceTemplates": {
+    "menu": "Fakturaskabeloner",
+    "indexTitle": "Tjekkiske fakturaskabeloner – for momsbetalere og ikke-momsbetalere",
+    "indexName": "Fakturaskabeloner",
+    "indexDescription": "Fakturaskabeloner efter tjekkisk lov: fakturaer for ikke-momsbetalere og momsbetalere, proforma, kreditnota, indenlandsk omvendt betalingspligt og identificeret person. Hver med de påkrævede oplysninger og en gratis onlineeditor.",
+    "indexLead": "Vælg din situation for at se et udfyldt eksempel, de påkrævede oplysninger med henvisninger til loven og en knap, der åbner editoren indstillet til netop det dokument. PDF'en er gratis, uden tilmelding.",
+    "howTitle": "Sådan bruger du en skabelon",
+    "how": [
+      "Se eksemplet for at se, hvad der skal stå på fakturaen, og hvor.",
+      "Åbn editoren med dokumenttypen allerede valgt, og tilføj dine egne oplysninger.",
+      "Download den færdige PDF med QR-betalingskode. Intet bliver gemt, ingen konto nødvendig."
+    ],
+    "common": {
+      "sample": "Eksempel",
+      "fictional": "Opdigtede oplysninger, kun til illustration.",
+      "whenTitle": "Hvornår du skal bruge dette dokument",
+      "fieldsTitle": "Påkrævede oplysninger",
+      "fieldsLead": "Hvert punkt henviser til den paragraf i tjekkisk lov, der kræver det (på tjekkisk).",
+      "pitfallsTitle": "Pas på",
+      "useButton": "Udfyld denne skabelon online",
+      "useNote": "Editoren åbner med dokumenttypen valgt. PDF'en er gratis, uden tilmelding.",
+      "otherTitle": "Andre skabeloner",
+      "allTemplates": "Alle fakturaskabeloner",
+      "lawRef": "§ {p}, stk. {o}, {law}",
+      "lawRefShort": "§ {p} {law}",
+      "rulesNote": "Disse skabeloner følger tjekkisk lov. Ved særlige tilfælde (udenlandske kunder, fritagne leveringer) skal du tjekke detaljerne i loven eller hos en skatterådgiver."
+    },
+    "laws": {
+      "ZDPH": "i momsloven",
+      "OZ": "i civilloven",
+      "ZU": "i regnskabsloven",
+      "ZoDPH": "i den slovakiske momslov",
+      "ObZ": "i den slovakiske handelslov",
+      "ZoU": "i den slovakiske regnskabslov",
+      "OSR": "i loven om civil retspleje",
+      "NVU": "i regeringsforordning nr. 351/2013 Sb.",
+      "NVUO": "i slovakisk regeringsforordning nr. 21/2013 Z. z."
+    },
+    "doc": {
+      "supplier": "Leverandør",
+      "customer": "Kunde",
+      "number": "Dokument nr.",
+      "issueDate": "Udstedelsesdato",
+      "duzp": "Leveringsdato",
+      "dueDate": "Forfaldsdato",
+      "payment": "Betaling",
+      "bankTransfer": "Bankoverførsel",
+      "vs": "Variabelt symbol",
+      "description": "Beskrivelse",
+      "quantity": "Antal",
+      "unitPrice": "Enhedspris",
+      "rate": "Moms",
+      "amount": "Beløb",
+      "base": "Grundlag",
+      "vat": "Moms",
+      "recap": "Momsoversigt",
+      "totalDue": "I alt at betale",
+      "related": "Retter faktura",
+      "reason": "Årsag til rettelsen",
+      "reverseBase": "Momsgrundlag (omvendt betalingspligt)"
+    },
+    "currency": "CZK",
+    "bank": {
+      "account": "1920014539/0800",
+      "iban": "CZ65 0800 0000 0019 2001 4539"
+    },
+    "parties": {
+      "nonPayer": {
+        "name": "Jana Nováková",
+        "lines": [
+          "Vinohradská 12",
+          "120 00 Praha 2"
+        ],
+        "ids": [
+          "Virksomhedsnummer (IČO): 12345678",
+          "Ikke momsbetaler."
+        ]
+      },
+      "payer": {
+        "name": "Jana Nováková",
+        "lines": [
+          "Vinohradská 12",
+          "120 00 Praha 2"
+        ],
+        "ids": [
+          "Virksomhedsnummer (IČO): 12345678",
+          "Momsnummer (DIČ): CZ7356120123"
+        ]
+      },
+      "identified": {
+        "name": "Jana Nováková",
+        "lines": [
+          "Vinohradská 12",
+          "120 00 Praha 2"
+        ],
+        "ids": [
+          "Virksomhedsnummer (IČO): 12345678",
+          "Momsnummer (DIČ): CZ7356120123",
+          "Identificeret person i moms"
+        ]
+      },
+      "contractor": {
+        "name": "Stavby Kučera s.r.o.",
+        "lines": [
+          "Lidická 45",
+          "602 00 Brno"
+        ],
+        "ids": [
+          "Virksomhedsnummer (IČO): 24681357",
+          "Momsnummer (DIČ): CZ24681357",
+          "Sag C 98765, Regionalretten i Brno"
+        ]
+      },
+      "domestic": {
+        "name": "Pekárna U Mlýna s.r.o.",
+        "lines": [
+          "Mlýnská 8",
+          "602 00 Brno"
+        ],
+        "ids": [
+          "Virksomhedsnummer (IČO): 87654321",
+          "Momsnummer (DIČ): CZ87654321"
+        ]
+      },
+      "developer": {
+        "name": "Rezidence Hájek s.r.o.",
+        "lines": [
+          "Na Pankráci 30",
+          "140 00 Praha 4"
+        ],
+        "ids": [
+          "Virksomhedsnummer (IČO): 13579246",
+          "Momsnummer (DIČ): CZ13579246"
+        ]
+      },
+      "eu": {
+        "name": "Hafenstadt Media GmbH",
+        "lines": [
+          "Speicherstraße 4",
+          "20457 Hamburg",
+          "Tyskland"
+        ],
+        "ids": [
+          "USt-IdNr.: DE123456789"
+        ]
+      }
+    },
+    "items": {
+      "nonPayer": {
+        "name": "Ikke-momsbetaler",
+        "title": "Fakturaskabelon for ikke-momsbetalere (Tjekkiet)",
+        "description": "Tjekkisk fakturaskabelon for ikke-momsbetalere: et udfyldt eksempel, de oplysninger, som civilloven og regnskabsloven kræver, og en gratis onlineeditor med PDF.",
+        "lead": "Den mest almindelige faktura fra en tjekkisk freelancer. En ikke-momsbetaler viser ingen moms og ingen leveringsdato, men skal angive, hvem der har udstedt fakturaen, til hvem og for hvad.",
+        "docTitle": "Faktura",
+        "number": "2026-0018",
+        "notes": [
+          "Ikke momsbetaler.",
+          "Enkeltmandsvirksomhed registreret i næringsregistret."
+        ],
+        "lines": [
+          {
+            "d": "Produktfotografering til en webshop (40 billeder)",
+            "q": {},
+            "u": "stk.",
+            "p": {},
+            "r": {}
+          },
+          {
+            "d": "Retouchering af billeder",
+            "q": {},
+            "u": "t.",
+            "p": {},
+            "r": {}
+          }
+        ],
+        "when": [
+          "Du er ikke momsregistreret (omsætning op til 2.000.000 CZK i et kalenderår) og fakturerer en kunde i Tjekkiet.",
+          "Det gælder enkeltmandsvirksomheder og selskaber, der ikke er momsbetalere. Ved tjenesteydelser til virksomheder i et andet EU-land bliver du som regel identificeret person – se den separate skabelon."
+        ],
+        "fields": [
+          {
+            "name": "Leverandørens navn, hjemstedsadresse og virksomhedsnummer (IČO)",
+            "text": "En virksomhed angiver dem på alle forretningsdokumenter, også fakturaer.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Registrering i et offentligt register",
+            "text": "Kun hvis du er registreret i et: Et selskab angiver retten og sagsnummeret. En enkeltmandsvirksomhed, der kun er i næringsregistret, behøver ikke.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Kunde",
+            "text": "Navn og adresse plus virksomhedsnummer for en virksomhed, så det er klart, hvem parterne er.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Dokumentnummer",
+            "text": "Et entydigt nummer for fakturaen, helst fra en stigende serie.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Hvad der er leveret, og beløbet",
+            "text": "Hvad du har leveret, hvor meget og til hvilken pris. Det samlede beløb at betale.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Udstedelsesdato",
+            "text": "Hvornår dokumentet er udarbejdet.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "En bemærkning om, at du ikke er momsbetaler",
+            "text": "Ikke strengt påkrævet, men det sparer spørgsmål om, hvorfor der ikke er moms."
+          }
+        ],
+        "pitfalls": [
+          "Vis ikke et momsnummer „CZ…“, hvis du hverken er momsbetaler eller identificeret person – kunden kunne forvente et skattedokument.",
+          "En forfaldsdato og bankkonto er ikke lovpligtige, men uden dem får du betaling senere."
+        ]
+      },
+      "vatPayer": {
+        "name": "Momsbetaler",
+        "title": "Fakturaskabelon for momsbetalere (tjekkisk skattedokument)",
+        "description": "Tjekkisk momsfakturaskabelon: et skattedokument med momsnumre, leveringsdato og momsoversigt. Påkrævede oplysninger efter § 29 i momsloven og en gratis onlineeditor.",
+        "lead": "En momsbetalers faktura er et skattedokument. Ud over de sædvanlige oplysninger skal den vise begge momsnumre, leveringsdatoen, momsgrundlaget, satsen og momsbeløbet.",
+        "docTitle": "Momsfaktura",
+        "number": "2026-0042",
+        "notes": [
+          "Enkeltmandsvirksomhed registreret i næringsregistret."
+        ],
+        "lines": [
+          {
+            "d": "Design af logo og visuel identitet",
+            "q": {},
+            "u": "stk.",
+            "p": {},
+            "r": {}
+          },
+          {
+            "d": "Rådgivning om emballagetryk",
+            "q": {},
+            "u": "t.",
+            "p": {},
+            "r": {}
+          }
+        ],
+        "when": [
+          "Du er tjekkisk momsbetaler og leverer varer eller tjenesteydelser i Tjekkiet, hvor du afregner momsen.",
+          "Udsted skattedokumentet inden for 15 dage efter leveringen eller modtagelsen af betalingen."
+        ],
+        "fields": [
+          {
+            "name": "Leverandøren og dens momsnummer",
+            "text": "Navn, hjemstedsadresse og skatteidentifikationsnummer (DIČ).",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Kunden og dens momsnummer",
+            "text": "Hvis kunden er momsbetaler, vises kundens momsnummer også.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Dokumentnummer",
+            "text": "Entydigt inden for én eller flere serier.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Leverancens omfang og genstand",
+            "text": "Hvad og hvor meget du har leveret.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Udstedelsesdato og leveringsdato",
+            "text": "Leveringsdatoen er påkrævet, når den afviger fra udstedelsesdatoen – i praksis bør du altid vise den.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Enhedspris uden moms og rabat",
+            "text": "Enhedspris uden moms og eventuel rabat, der ikke allerede er indregnet.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Momsgrundlag, sats og momsbeløb",
+            "text": "Pr. sats; momsbeløbet i CZK, også på en faktura i fremmed valuta.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Oplysninger efter civilloven",
+            "text": "Hjemstedsadresse, virksomhedsnummer og eventuel registrering i et offentligt register.",
+            "rule": "§435/1 OZ"
+          }
+        ],
+        "pitfalls": [
+          "På en faktura i EUR skal momsen også vises i CZK sammen med den anvendte kurs.",
+          "Forfaldsdatoen er ikke en påkrævet oplysning i et skattedokument, men uden den er en gæld svær at inddrive."
+        ]
+      },
+      "proforma": {
+        "name": "Proformafaktura",
+        "title": "Skabelon til proformafaktura (tjekkisk zálohová faktura)",
+        "description": "Tjekkisk skabelon til proformafaktura: hvad der skal stå på den, hvorfor den ikke er et skattedokument, og hvilket dokument der skal udstedes efter betaling. Gratis onlineeditor og PDF.",
+        "lead": "En proformafaktura beder om forudbetaling. Den er ikke et skattedokument, så kunden kan ikke fradrage moms ud fra den. Efter betaling udsteder en momsbetaler et skattedokument.",
+        "docTitle": "Proformafaktura",
+        "number": "ZF-2026-0007",
+        "notes": [
+          "Denne proformafaktura er ikke et skattedokument.",
+          "Vi sender et skattedokument for betalingen, når den er indgået på vores konto."
+        ],
+        "lines": [
+          {
+            "d": "50 % forudbetaling for udvikling af hjemmeside",
+            "q": {},
+            "u": "stk.",
+            "p": {},
+            "r": {}
+          }
+        ],
+        "when": [
+          "Du vil have betaling på forhånd, før du starter arbejdet eller sender varer.",
+          "Efter betaling udsteder en momsbetaler som regel et skattedokument for betalingen og fratrækker forudbetalingen på den endelige faktura. En ikke-momsbetaler fratrækker den blot på den endelige faktura."
+        ],
+        "fields": [
+          {
+            "name": "Leverandør og kunde",
+            "text": "Navn, hjemstedsadresse og virksomhedsnummer; det er et forretningsdokument.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Proformanummer",
+            "text": "Brug en separat serie, så den ikke blandes sammen med skattedokumenter."
+          },
+          {
+            "name": "Forudbetalingens beløb og forfaldsdato",
+            "text": "Hvor meget og hvornår, og bankkontoen."
+          },
+          {
+            "name": "En bemærkning om, at det ikke er et skattedokument",
+            "text": "Anbefalet: Det fortæller kunden, at der ikke kan fradrages moms ud fra den."
+          },
+          {
+            "name": "Skattedokument efter betaling",
+            "text": "Modtagelse af en forudbetaling udløser som regel momspligt; momsbetaleren udsteder et skattedokument for den.",
+            "rule": "§28/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Vis ikke en leveringsdato på en proforma – den opstår først, når betalingen modtages.",
+          "Husk at fratrække forudbetalingen på den endelige faktura, ellers betaler kunden to gange."
+        ]
+      },
+      "creditNote": {
+        "name": "Kreditnota",
+        "title": "Skabelon til kreditnota (tjekkisk korrigerende skattedokument)",
+        "description": "Tjekkisk skabelon til kreditnota: en henvisning til den oprindelige faktura, årsagen til rettelsen og forskellen i grundlag og moms. Påkrævede oplysninger efter § 46 i momsloven.",
+        "lead": "Når du sætter prisen ned efter faktureringen (rabat, reklamation, returnerede varer) eller hæver den, udsteder du et korrigerende skattedokument. Det retter den oprindelige faktura, det erstatter den ikke.",
+        "docTitle": "Kreditnota",
+        "number": "OD-2026-0003",
+        "related": "2026-0042",
+        "reason": "Prisnedslag efter en reklamation over logodesignet",
+        "lines": [
+          {
+            "d": "Rabat – logodesign",
+            "q": {},
+            "u": "stk.",
+            "p": {},
+            "r": {}
+          }
+        ],
+        "when": [
+          "En rabat givet efter faktureringen, en godkendt reklamation, returnerede varer eller en annulleret del af leverancen.",
+          "Den oprindelige faktura er stadig gyldig; kreditnotaen registrerer kun forskellen."
+        ],
+        "fields": [
+          {
+            "name": "Begge parter og deres momsnumre",
+            "text": "Som på et almindeligt skattedokument.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Kreditnotanummer",
+            "text": "Sit eget nummer fra din serie.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Den oprindelige fakturas nummer",
+            "text": "Den faktura, du retter.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Årsag til rettelsen",
+            "text": "Kort og konkret, f.eks. en rabat efter en reklamation.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Forskel i grundlag og moms",
+            "text": "Forskellen mellem det korrigerede og det oprindelige grundlag og moms, negativ ved en nedsættelse.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Regulering af momsgrundlaget",
+            "text": "Hvornår og på hvilke betingelser rettelsen foretages.",
+            "rule": "§42/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "En ikke-momsbetaler udsteder ikke et korrigerende skattedokument – en almindelig kreditnota som regnskabsbilag med henvisning til den oprindelige faktura er nok.",
+          "Annuller eller overskriv ikke den oprindelige faktura; den bliver i dit regnskab."
+        ]
+      },
+      "reverseCharge": {
+        "name": "Omvendt betalingspligt",
+        "title": "Fakturaskabelon med indenlandsk omvendt betalingspligt (Tjekkiet)",
+        "description": "Tjekkisk fakturaskabelon med indenlandsk omvendt betalingspligt (§ 92a i momsloven), f.eks. til byggearbejde: bemærkningen „daň odvede zákazník“, kundens momsnummer og beløbet uden moms.",
+        "lead": "Ved bygge- og montagearbejde, affald, metaller og andre leveringer efter § 92a i den tjekkiske momslov afregner kunden momsen. Leverandøren fakturerer uden moms og tilføjer „daň odvede zákazník“ (kunden betaler skatten).",
+        "docTitle": "Momsfaktura",
+        "number": "2026-0115",
+        "notes": [
+          "Daň odvede zákazník (omvendt betalingspligt).",
+          "Omvendt betalingspligt efter § 92e i momsloven (bygge- og montagearbejde)."
+        ],
+        "lines": [
+          {
+            "d": "Murerarbejde – renovering af badeværelse, lejlighed 2.04",
+            "q": {},
+            "u": "stk.",
+            "p": {},
+            "r": {}
+          },
+          {
+            "d": "Fliser på vægge og gulv inklusive materialer",
+            "q": {},
+            "u": "m²",
+            "p": {},
+            "r": {}
+          }
+        ],
+        "when": [
+          "I er begge tjekkiske momsbetalere, og leverancen er omfattet af ordningen (§ 92b til 92e og regeringsdekretet).",
+          "Oftest bygge- og montagearbejde (CZ-CPA 41 til 43), levering af affald og skrot eller emissionskvoter."
+        ],
+        "fields": [
+          {
+            "name": "Bemærkningen „daň odvede zákazník“",
+            "text": "En påkrævet angivelse på skattedokumentet, når kunden afregner momsen.",
+            "rule": "§29/2 ZDPH"
+          },
+          {
+            "name": "Leverandørens og kundens momsnumre",
+            "text": "Ordningen gælder kun mellem momsbetalere, så kundens momsnummer er afgørende.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Momsgrundlag uden moms",
+            "text": "Du viser ikke momsbeløbet; kunden beregner og angiver det. Det hjælper kunden, hvis du viser satsen.",
+            "rule": "§92a/1 ZDPH"
+          },
+          {
+            "name": "Øvrige oplysninger på skattedokumentet",
+            "text": "Nummer, datoer, leverancens genstand og omfang, enhedspris.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Kontrolerklæring",
+            "text": "Leverandøren angiver leverancen i afsnit A.1 i kontrolerklæringen, kunden i afsnit B.1."
+          }
+        ],
+        "pitfalls": [
+          "Hvis kunden ikke er momsbetaler (f.eks. en privatperson), gælder ordningen ikke, og du opkræver moms.",
+          "Tjek før afsendelse i registret over momsbetalere, at kunden virkelig er momsbetaler."
+        ]
+      },
+      "identified": {
+        "name": "Identificeret person",
+        "title": "Fakturaskabelon for en identificeret person (tjenesteydelser til EU)",
+        "description": "Tjekkisk fakturaskabelon for en identificeret person, der fakturerer en virksomhed i et andet EU-land: begge momsnumre, ingen moms, bemærkningen „daň odvede zákazník“. Påkrævede oplysninger og en gratis onlineeditor.",
+        "lead": "En tjekkisk ikke-momsbetaler, der leverer en tjenesteydelse til en virksomhed i et andet EU-land, bliver identificeret person. Vedkommende fakturerer uden tjekkisk moms, viser sit eget og kundens momsnummer og angiver, at kunden afregner skatten.",
+        "docTitle": "Momsfaktura",
+        "number": "2026-0021",
+        "notes": [
+          "Daň odvede zákazník (omvendt betalingspligt).",
+          "Omvendt betalingspligt – artikel 196 i Rådets direktiv 2006/112/EF."
+        ],
+        "lines": [
+          {
+            "d": "Webdesign – opdatering af webshoptema, oktober 2026",
+            "q": {},
+            "u": "stk.",
+            "p": {},
+            "r": {}
+          }
+        ],
+        "when": [
+          "Du er ikke momsbetaler og leverer en tjenesteydelse (programmering, design, marketing) til en virksomhed, der er momsregistreret i et andet EU-land.",
+          "Registrer dig som identificeret person inden for 15 dage efter leverancen; du bliver ikke momsbetaler."
+        ],
+        "fields": [
+          {
+            "name": "Leverandørens momsnummer",
+            "text": "En identificeret person får et CZ…-momsnummer og viser det på fakturaen.",
+            "rule": "§6i/1 ZDPH"
+          },
+          {
+            "name": "Kundens momsnummer fra et andet land",
+            "text": "Tjek det i VIES; uden et gyldigt momsnummer er der ingen omvendt betalingspligt.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Bemærkningen „daň odvede zákazník“",
+            "text": "Kunden angiver momsen i sit land; fakturaen viser beløbet uden moms.",
+            "rule": "§29/2 ZDPH"
+          },
+          {
+            "name": "Leveringsdato",
+            "text": "Den dag, tjenesteydelsen blev leveret; den afgør, hvornår du indberetter den.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "EU-salgsliste",
+            "text": "Indsend EU-salgslisten (souhrnné hlášení) for den måned, hvor du leverede tjenesteydelsen.",
+            "rule": "§102/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Hvis du fakturerer en privatperson i EU, bliver du ikke identificeret person; det er en almindelig faktura fra en ikke-momsbetaler.",
+          "For tjenesteydelser, du køber fra udenlandske virksomheder (annoncer på Facebook eller Google), afregner du selv tjekkisk moms – den anden side af samme forpligtelse."
+        ]
+      }
+    },
+    "requirementsLink": {
+      "title": "Hvad skal en faktura indeholde?",
+      "text": "Fortæl os, hvem du er, og hvad du udsteder, så viser vi de påkrævede oplysninger for netop din situation."
+    }
   },
   "amounts": {
     "hide": "Skjul beløb",
