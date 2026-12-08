@@ -1034,6 +1034,308 @@
     "bulkDeleteBody": "De valda utgifterna tas bort permanent.",
     "needsReview": "Att granska"
   },
+  "bank": {
+    "title": "Bank",
+    "import": {
+      "label": "Importera kontoutdrag",
+      "selectFile": "Välj fil med kontoutdrag",
+      "noFileSelected": "Ingen fil vald",
+      "submit": "Ladda upp och matcha",
+      "importing": "Laddar upp och matchar…",
+      "formatHint": "Ett kontoutdrag från internetbanken som camt.053 (XML), GPC/ABO, MT940, OFX eller CSV.",
+      "success": "Importerade {total} transaktion(er), {matched} matchades automatiskt.",
+      "invalidFile": "Välj ett kontoutdrag i formatet .xml (camt.053), .gpc, .abo, .sta (MT940), .ofx eller .csv.",
+      "parseError": "Det gick inte att bearbeta filen: {message}",
+      "formatHelpLabel": "Vilken fil ska jag ladda upp?",
+      "formatHelp": "camt.053 (XML) eller GPC/ABO fungerar bäst; du hittar dem under kontoutdrag i internetbanken. CSV-exporter från de vanliga bankerna fungerar också. Betalningar som redan finns i Billanta läggs inte till två gånger. Från utländska banker läser vi MT940 (.sta), OFX och CSV-exporten från N26, bunq, ING, Deutsche Bank, Sparkasse, Commerzbank, George, mBank, Monzo, Starling, Chase, Bank of America.",
+      "sample": "Ladda ner ett exempel på CSV",
+      "successWithDuplicates": "Importerade {total} transaktion(er), {matched} matchades automatiskt. {duplicates, plural, one {# betalning fanns} other {# betalningar fanns}} redan i Billanta och hoppades över.",
+      "errors": {
+        "bank_statement_unknown_format": "Vi känner inte till det här formatet. Ladda upp kontoutdraget som camt.053 (XML), GPC/ABO, MT940, OFX eller CSV.",
+        "bank_statement_invalid": "Kontoutdraget är skadat eller ofullständigt.",
+        "bank_statement_nothing_matches_filter": "Ingen transaktion i kontoutdraget innehåller orden du angav."
+      },
+      "filterToggle": "Ladda bara upp vissa transaktioner",
+      "filterLabel": "Spara bara transaktioner som innehåller",
+      "filterPlaceholder": "t.ex. Google, Facebook",
+      "filterHint": "Separera orden med kommatecken. Övriga transaktioner i kontoutdraget sparas inte alls i Billanta, vilket passar ett privat konto.",
+      "filteredOut": "{n, plural, one {Filtret uteslöt ytterligare # transaktion.} other {Filtret uteslöt ytterligare # transaktioner.}}"
+    },
+    "empty": "Inga banktransaktioner än. Ladda upp ett kontoutdrag med knappen uppe till höger.",
+    "filterLabel": "Visa",
+    "filterAll": "Alla",
+    "columns": {
+      "date": "Datum",
+      "amount": "Belopp",
+      "variableSymbol": "Variabelsymbol",
+      "counterparty": "Motpart",
+      "status": "Status",
+      "actions": "Åtgärder"
+    },
+    "status": {
+      "unmatched": "Omatchad",
+      "matched": "Matchad",
+      "ignored": "Ignorerad"
+    },
+    "matchedWithInvoice": "Faktura {invoiceId}",
+    "matchAction": "Matcha",
+    "ignoreAction": "Ignorera",
+    "matchForm": {
+      "invoiceIdPlaceholder": "Faktura-ID",
+      "confirm": "Bekräfta",
+      "cancel": "Avbryt",
+      "required": "Ange ett faktura-ID."
+    },
+    "noTenant": "Slutför först inställningen av företaget.",
+    "loadError": "Det gick inte att läsa in banktransaktionerna.",
+    "emptyFiltered": "Ingen transaktion matchar filtret.",
+    "searchPlaceholder": "Sök motpart, VS, konto…",
+    "unknownCounterparty": "Okänd motpart",
+    "selected": "{count, plural, one {# transaktion vald} other {# transaktioner valda}}",
+    "selectAll": "Välj alla",
+    "clearSelection": "Rensa urval",
+    "bulkDone": "Klart: {ok} av {total}.",
+    "kpi": {
+      "toReview": "Att matcha",
+      "matched": "Matchade",
+      "incoming": "Inkommande ({currency})",
+      "outgoing": "Utgående ({currency})",
+      "toReviewIn": "{n} in {amount}",
+      "toReviewOut": "{n} ut {amount}",
+      "ignoredLeftOut": "exklusive {n, plural, one {# ignorerad betalning} other {# ignorerade betalningar}}"
+    },
+    "detail": {
+      "title": "Banktransaktion",
+      "backToList": "Tillbaka till banken",
+      "account": "Motpartens konto",
+      "importFile": "Fil med kontoutdrag",
+      "importedAt": "Importerad",
+      "facts": "Detaljer",
+      "matchedTo": "Matchad mot dokument",
+      "draft": "Utkast",
+      "invoiceGone": "Den matchade fakturan finns inte längre.",
+      "suggestions": "Förslag på matchning",
+      "suggestionsHint": "Utfärdade fakturor i samma valuta och betalda fakturor som ingen betalning är kopplad till än, bästa matchning först. Matchning mot en utfärdad faktura markerar den som betald, en betald faktura kopplas bara och förblir som den är.",
+      "noCandidates": "Ingen lämplig faktura i den här valutan.",
+      "due": "förfaller",
+      "reason": {
+        "vs": "VS stämmer",
+        "amount": "Beloppet stämmer",
+        "name": "Namnet stämmer",
+        "email": "Samma e-post",
+        "date": "Närliggande datum"
+      },
+      "outgoingHint": "Utgående betalning. Om det är en kostnad, skapa en utgift från den. Om inte (en överföring, en skatt), ignorera den.",
+      "ignoredHint": "Den här transaktionen ignoreras och är utesluten från matchning.",
+      "match": "Matcha",
+      "ignore": "Ignorera",
+      "restore": "Tillbaka till matchning",
+      "matchedDone": "Matchad; fakturan är betald.",
+      "ignoredDone": "Transaktionen ignorerad.",
+      "restoredDone": "Transaktionen återförd till matchning.",
+      "actionFailed": "Åtgärden misslyckades",
+      "message": "Meddelande till mottagaren",
+      "paidOn": "betald",
+      "paidHint": "Redan betald. Betalningen kopplas bara, fakturan ändras inte.",
+      "linkedDone": "Betalningen kopplad till fakturan. Fakturan ändrades inte.",
+      "alreadyLinked": "En annan betalning är redan kopplad till den här fakturan.",
+      "createDraft": "Skapa faktura från betalningen",
+      "createDraftHint": "Ingen faktura för den här betalningen? Vi gör om den till ett fakturautkast för granskning. Du utfärdar det själv.",
+      "draftDone": "Fakturautkast skapat och kopplat till betalningen. Granska det och utfärda det.",
+      "ruleApplied": "Regeln ”{rule}” hanterade den här betalningen. Du kan ändra regler under Bank › Regler.",
+      "expenseGone": "Utgiften från den här betalningen finns inte längre, eller så får du inte se den.",
+      "expenseNeedsReview": "Utgift som väntar på granskning",
+      "transactionId": "Transaktions-ID",
+      "noFitTitle": "Ingen faktura passar den här betalningen",
+      "weakSuggestions": "Möjligen relaterade",
+      "createExpense": "Skapa utgift",
+      "expenseDone": "Utgift skapad och kopplad till betalningen. Kontrollera den.",
+      "expenseFromTemplateDone": "Utgift skapad från den senaste från samma leverantör och kopplad till betalningen. Kontrollera den."
+    },
+    "connections": {
+      "title": "Bankanslutning",
+      "hint": "Varje timme hämtar Billanta inkommande betalningar från din bank eller PayPal och matchar dem mot fakturor via variabelsymbol och belopp. Utgående betalningar hämtas inte.",
+      "empty": "Inget konto än. Anslut Fio eller PayPal, eller ladda upp ett kontoutdrag från en annan bank.",
+      "token": "Fio API-token",
+      "tokenHint": "Fio internetbank → Inställningar → API: lägg till en token med behörigheten ”endast visa konto”. En sådan token kan inte betala något. Vi sparar den krypterad.",
+      "tokenPlaceholder": "64 tecken",
+      "label": "Namn (valfritt)",
+      "labelPlaceholder": "Fio – lönekonto",
+      "connect": "Anslut",
+      "cancel": "Avbryt",
+      "connected": "Kontot anslutet. Klicka på Synkronisera nu eller vänta på den timvisa hämtningen.",
+      "sync": "Synkronisera nu",
+      "synced": "Hämtade {total} betalningar, {matched} matchades automatiskt.",
+      "syncedNothing": "Inga nya betalningar.",
+      "lastSynced": "Senast hämtat {when}",
+      "neverSynced": "Inte hämtat än",
+      "paused": "Pausad",
+      "pause": "Pausa",
+      "resume": "Återuppta",
+      "disconnect": "Koppla från kontot",
+      "disconnectConfirm": "Koppla från kontot och radera den sparade token? Redan hämtade betalningar finns kvar.",
+      "otherBanks": "Andra banker använder uppladdning av kontoutdrag tills vidare.",
+      "errors": {
+        "fio_token_format": "Token måste vara exakt 64 bokstäver och siffror.",
+        "fio_token_invalid": "Fio avvisade token. Kontrollera att den är giltig och inte återkallad.",
+        "invalid_token": "Fio avvisade token. Kontrollera att den är giltig och inte återkallad.",
+        "bank_sync_too_soon": "Kontot synkroniserades för en stund sedan. Fio tillåter en hämtning per 30 s, PayPal per minut och PSD2-banker per 15 minuter.",
+        "rate_limited": "Fio tillåter en hämtning per 30 sekunder. Försök igen strax.",
+        "bank_unavailable": "Banken svarar inte. Vi försöker igen vid nästa hämtning.",
+        "unavailable": "Banken svarade inte vid den senaste hämtningen.",
+        "forbidden": "Din roll kan inte hantera bankanslutningar.",
+        "encryption_not_configured": "Servern har ingen krypteringsnyckel, så token kan inte sparas säkert.",
+        "generic": "Något gick fel ({code}).",
+        "consent_expired": "Samtycket till kontoåtkomst har gått ut eller återkallats. Förnya det.",
+        "psd2_not_configured": "PSD2-bankanslutningar är inte inställda på den här servern.",
+        "psd2_rejected": "Banken eller leverantören avvisade begäran.",
+        "psd2_bank_unknown": "Leverantören känner inte till den här banken. Välj en från listan.",
+        "psd2_country": "Det här landet stöds inte än.",
+        "psd2_pending": "Anslutningen är inte klar än.",
+        "psd2_auth_failed": "Banken bekräftade inte inloggningen. Försök ansluta igen.",
+        "psd2_no_accounts": "Inget konto valdes i samtycket.",
+        "psd2_state_invalid": "Länken från banken är ogiltig eller redan använd. Börja anslutningen igen.",
+        "paypal_credentials_invalid": "PayPal avvisade Client ID eller Secret. Kontrollera dem, och om de hör till sandlådan.",
+        "paypal_reporting_disabled": "PayPal-appen har inte Transaction search påslaget. Slå på det i appens inställningar (det kan ta några timmar innan det gäller).",
+        "two_factor_required": "Slå först på tvåfaktorsautentisering under Inställningar → Säkerhet.",
+        "plan_required": "Den här funktionen ingår i en betald plan. Välj en under Plan och betalning.",
+        "history_locked": "Fio lämnar ut transaktioner äldre än 90 dagar först efter en stark autentisering i internetbanken. Nästa gång börjar vi från de senaste 89 dagarna.",
+        "backfill_range": "Välj en dag i det förflutna.",
+        "backfill_unsupported": "Äldre betalningar kan bara hämtas från PayPal och Stripe tills vidare.",
+        "stripe_key_format": "Klistra in en begränsad nyckel som börjar med rk_live_ eller rk_test_. En fullständig hemlig nyckel (sk_) accepteras inte.",
+        "stripe_key_invalid": "Stripe avvisade nyckeln. Kontrollera att du kopierade hela och att den inte har raderats.",
+        "stripe_permissions_missing": "Nyckeln saknar behörigheter. Ge den i Stripe läsbehörighet (Read) till Balance transactions, Charges och Customers.",
+        "psd2_history_refused": "Banken lämnade inte ut så gammal historik. Prova en kortare period, eller förnya banksamtycket och hämta historiken direkt efteråt."
+      },
+      "psd2": {
+        "hint": "Billanta hämtar inkommande betalningar från din bank eller PayPal och matchar dem mot fakturor via variabelsymbol och belopp. Med PSD2 ger du banken ett samtycke med endast läsbehörighet (90–180 dagar) och konton synkroniseras ungefär var 6:e timme. Ingenting kan betalas via anslutningen.",
+        "empty": "Inget konto än. Anslut din bank eller PayPal så matchas betalningarna av sig själva.",
+        "country": "Land",
+        "bank": "Bank",
+        "bankHint": "Banker i hela EES via vår leverantör Enable Banking. Revolut finns under Litauen, Wise under Belgien.",
+        "pickBank": "Välj en bank",
+        "loadingBanks": "Läser in banker…",
+        "labelPlaceholder": "Lönekonto",
+        "accountType": "Kontotyp",
+        "business": "Företag",
+        "personal": "Privat (egenföretagare)",
+        "continue": "Fortsätt till banken",
+        "note": "Du loggar in direkt hos din bank; vi ser aldrig dina inloggningsuppgifter. Koppla från kontot för att återkalla samtycket.",
+        "expired": "Samtycket har gått ut",
+        "consentUntil": "samtycke till {date}",
+        "renew": "Förnya samtycket",
+        "disconnectConfirm": "Koppla från kontot och återkalla banksamtycket? Redan hämtade betalningar finns kvar.",
+        "callbackTitle": "Bankanslutning",
+        "finishing": "Slutför bankanslutningen…",
+        "connected": "Banken ansluten. Betalningar från de senaste 30 dagarna kommer med nästa synkronisering.",
+        "cancelled": "Anslutningen avbröts eller avvisades hos banken. Du kan försöka igen.",
+        "failedTitle": "Banken kunde inte anslutas",
+        "back": "Tillbaka till banken",
+        "bankFallback": "Bank",
+        "backfillHint": "Via PSD2 ger {provider} oftast 90 dagars historik. Längre historik finns oftast bara direkt efter att du loggat in hos banken igen (Förnya samtycket). Äldre betalningar matchas bara mot fakturor, och importreglerna gäller för dem. Det som redan finns i Billanta hämtas inte igen."
+      },
+      "paypal": {
+        "connect": "Anslut PayPal",
+        "clientId": "Client ID",
+        "secret": "Secret",
+        "credentialsHint": "developer.paypal.com → Apps & Credentials: skapa en REST-app, slå på Transaction search och kopiera Client ID och Secret. Vi läser bara mottagna betalningar och sparar nycklarna krypterade.",
+        "sandbox": "Testkonto (sandbox)",
+        "sandboxHint": "Kryssa bara i för PayPal-sandlådans nycklar. Dess betalningar är inte riktiga.",
+        "note": "Betalningar matchas via fakturanumret eller variabelsymbolen i meddelandet, och via beloppet. PayPal-avgiften bokförs på fakturan. PayPal visar betalningar med upp till 3 timmars fördröjning.",
+        "connected": "PayPal anslutet. Betalningar från de senaste 30 dagarna kommer med nästa synkronisering.",
+        "moreOptions": "Fler alternativ",
+        "backfill": "Synkronisera från ett datum…",
+        "backfillFrom": "Från",
+        "backfillHint": "{provider} lämnar ut betalningar upp till 3 år bakåt. Äldre betalningar matchas bara mot fakturor; de blir aldrig fakturautkast. Det som redan finns i Billanta hämtas inte igen.",
+        "backfillRun": "Synkronisera",
+        "backfillDone": "Hämtade {total, plural, one {# äldre betalning} other {# äldre betalningar}}, {matched} matchade.",
+        "backfillNothing": "Inga nya äldre betalningar. Allt som {provider} har för perioden finns redan i Billanta.",
+        "backfillNets": "Fyllde i beloppet efter valutaväxling för {count, plural, one {# betalning} other {# betalningar}}."
+      },
+      "connectBank": "Anslut en bank",
+      "chooseProvider": "Vad vill du ansluta?",
+      "providers": {
+        "psd2": {
+          "title": "Bank via PSD2",
+          "text": "ČSOB, KB, Tatra banka, Revolut och andra banker i EES."
+        },
+        "fio": {
+          "title": "Fio banka",
+          "text": "API-token med endast läsbehörighet, synkroniseras varje timme."
+        },
+        "paypal": {
+          "title": "PayPal",
+          "text": "Client ID och Secret; avgiften bokförs på fakturan."
+        },
+        "stripe": {
+          "title": "Stripe",
+          "text": "Begränsad nyckel med endast läsbehörighet; avgiften bokförs på fakturan."
+        }
+      },
+      "syncPending": "Fio är redo. Betalningarna kommer med nästa synkronisering, försök igen om 30 sekunder.",
+      "stripe": {
+        "key": "Begränsad nyckel (rk_…)",
+        "keyHint": "I Stripe Dashboard (Developers → API keys → Create restricted key) skapar du en begränsad nyckel med läsbehörighet (Read) bara till Balance transactions, Charges och Customers. Lämna allt annat på None. Billanta läser bara mottagna betalningar med den och skickar eller återbetalar aldrig något. Nyckeln sparas krypterad och visas aldrig igen.",
+        "note": "Mottagna betalningar matchas mot fakturor via fakturanumret eller variabelsymbolen i betalningens beskrivning eller metadata, och via beloppet. Avgiften som Stripe behöll bokförs på fakturan. Kortbetalningar gjorda via en fakturalänk från Billanta är redan registrerade och visas inte här igen.",
+        "connected": "Stripe anslutet. Betalningar från de senaste 30 dagarna kommer med nästa synkronisering."
+      },
+      "uploadStatement": "Ladda upp ett kontoutdrag",
+      "edit": {
+        "open": "Redigera",
+        "filterOn": "bara {words}",
+        "save": "Spara",
+        "filterMoved": "Vad det här kontot hämtar ställs nu in i bankreglerna.",
+        "filterRule": "Skapa en regel ”Hämta bara”"
+      }
+    },
+    "fee": "avgift {amount}",
+    "netReceived": "krediterat {amount}",
+    "rematch": {
+      "label": "Matcha igen",
+      "done": "Matchade {matched, plural, one {# betalning} other {# betalningar}} mot utfärdade fakturor, kopplade {linked, plural, one {# betalning} other {# betalningar}} till redan betalda fakturor.",
+      "nothing": "Kontrollerade {checked, plural, one {# omatchad betalning} other {# omatchade betalningar}}, ingen ny matchning.",
+      "failed": "Matchningen misslyckades ({code})."
+    },
+    "filters": {
+      "source": "Konto",
+      "allSources": "Alla konton",
+      "upload": "Uppladdade kontoutdrag",
+      "psd2": "Bank (PSD2)",
+      "period": "Period",
+      "custom": "Eget intervall",
+      "direction": "Riktning",
+      "allDirections": "Inkommande och utgående",
+      "incoming": "Inkommande",
+      "outgoing": "Utgående"
+    },
+    "bulkDraft": "{count, plural, one {Skapa ett fakturautkast} other {Skapa # fakturautkast}}",
+    "bulkDraftHint": "Skapar ett fakturautkast för granskning från varje vald inkommande betalning. Inget utfärdas.",
+    "bulkDraftDone": "Utkast skapade: {ok} av {total}. Du hittar dem i Fakturor, där de väntar på granskning.",
+    "rowMenu": {
+      "label": "Betalningsåtgärder",
+      "open": "Öppna",
+      "openNewTab": "Öppna i nytt fönster",
+      "openInvoice": "Öppna fakturan",
+      "findMatch": "Matcha mot en faktura…",
+      "createRule": "Skapa en regel från den här betalningen",
+      "openExpense": "Öppna utgiften"
+    },
+    "rulesLink": "Regler",
+    "rule": {
+      "ignoredBy": "Ignorerad av regeln {rule}",
+      "expenseBy": "Utgift från regeln {rule}",
+      "draftBy": "Fakturautkast från regeln {rule}",
+      "expense": "Matchad mot en utgift"
+    },
+    "transfer": {
+      "transfer": "Överföring från PayPal",
+      "withdrawal": "PayPal-uttag till banken",
+      "conversion": "PayPal-valutaväxling",
+      "warnTitle": "Oparade PayPal-överföringar",
+      "unpairedCredits": "{n, plural, one {# betalning från PayPal i banken har} other {# betalningar från PayPal i banken har}} inget matchande uttag. Läs in PayPal-historiken så paras de ihop.",
+      "lostWithdrawals": "{n, plural, one {# PayPal-uttag har} other {# PayPal-uttag har}} inte dykt upp i banken inom en vecka."
+    }
+  },
   "contacts": {
     "title": "Kontakter",
     "hint": "Kunder sparas här när du väljer dem på en faktura. Stjärnmärk dina stamkunder så väljer du dem med ett tryck på en ny faktura.",
@@ -1259,6 +1561,239 @@
       "pink": "Rosa",
       "slate": "Grå"
     }
+  },
+  "billing": {
+    "title": "Plan och betalning",
+    "description": "Vilken plan företaget har, hur mycket av provperioden som återstår och hur du betalar.",
+    "loadError": "Det gick inte att läsa in din plan. Försök ladda om sidan.",
+    "checkoutSuccess": "Tack, betalningen gick igenom. Din plan aktiveras om några sekunder.",
+    "checkoutCanceled": "Du slutförde inte betalningen. Inget debiterades.",
+    "planNames": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "trialBanner": {
+      "active": "Du provar planen {plan} gratis, {days, plural, one {# dag} other {# dagar}} kvar.",
+      "ended": "Din provperiod för {plan} har tagit slut. Alla dina data finns kvar; betalda funktioner är skrivskyddade.",
+      "choose": "Välj en plan",
+      "upgrade": "Uppgradera"
+    },
+    "current": {
+      "label": "Nuvarande plan",
+      "trial": "Gratis provperiod, {days, plural, one {# dag} other {# dagar}} kvar (till {date}). Inget kort, inget debiteras automatiskt.",
+      "trialEnded": "Din provperiod för {plan} har tagit slut. Företaget har nu planen Free. Inget har raderats; funktioner utöver den är skrivskyddade.",
+      "prepaid": "Betald till {date}.",
+      "subscriptionMonth": "Abonnemang, debiteras månadsvis.",
+      "subscriptionYear": "Abonnemang, debiteras årsvis.",
+      "free": "Gratisplan. Uppgradera när du behöver mer.",
+      "pastDue": "Den senaste betalningen misslyckades. Stripe försöker igen; under tiden kan du byta betalningssätt i portalen."
+    },
+    "portal": "Hantera abonnemang",
+    "choose": {
+      "title": "Välj en plan",
+      "yearly": "Årsvis",
+      "monthly": "Månadsvis",
+      "perMonth": "/ månad",
+      "billedYearly": "{total} per år",
+      "billedMonthly": "debiteras varje månad",
+      "payCard": "Betala med kort",
+      "renewCard": "Förnya med kort",
+      "cardUnavailable": "Kortbetalningar är inte påslagna än.",
+      "cardTitle": "Kortabonnemang – förnyas automatiskt, billigare",
+      "cardBody": "Kort, Apple Pay eller Google Pay. Förnyas av sig självt, och du kan säga upp det här med ett klick.",
+      "transferTitle": "Banköverföring – ingen automatisk förnyelse",
+      "transferBody": "En proformafaktura med QR-kod för en månad eller ett år framåt, {percent} % dyrare. Vi skickar en påminnelse innan perioden tar slut.",
+      "transferPrice": "Med överföring {price} / månad ({total})",
+      "currency": "Valuta",
+      "countryPrices": "Pris och valuta följer landet där ditt företag är registrerat."
+    },
+    "terms": {
+      "renewYearly": "Abonnemanget förnyas automatiskt varje år till samma pris tills du säger upp det.",
+      "renewMonthly": "Abonnemanget förnyas automatiskt varje månad till samma pris tills du säger upp det.",
+      "cancel": "Du kan säga upp det när som helst i ett steg direkt på den här sidan. Planen gäller då till slutet av den betalda perioden.",
+      "methods": "Betala med kort, Apple Pay, Google Pay eller något annat betalningssätt som kassan erbjuder.",
+      "transfer": "Med banköverföring betalar du ett år i förväg, {percent} % mer än med kort. Inget förnyas av sig självt: 14 och 3 dagar före slutet mejlar vi dig en ny proformafaktura med QR-kod. Planen startar så snart betalningen når vårt konto.",
+      "transferMonthly": "Med banköverföring betalar du en månad i förväg, {percent} % mer än med kort. Inget förnyas av sig självt: 14 och 3 dagar före slutet mejlar vi dig en ny proformafaktura med QR-kod.",
+      "transferCzkOnly": "Banköverföring är bara tillgänglig i CZK.",
+      "vat": "Priserna är exklusive moms."
+    },
+    "transfer": {
+      "title": "Betalningar via banköverföring",
+      "button": "Betala med banköverföring",
+      "created": "Din proformafaktura är klar. Betalningsuppgifterna finns nedan.",
+      "months": "{n, plural, one {# månad} other {# månader}}",
+      "status": {
+        "pending": "Väntar på betalning",
+        "paid": "Betald",
+        "canceled": "Annullerad"
+      },
+      "qrAlt": "QR-kod för betalningen",
+      "amount": "Belopp",
+      "vat": "inkl. moms {rate} %",
+      "vs": "Variabelsymbol",
+      "account": "Kontonummer",
+      "due": "Förfaller",
+      "payee": "Betalningsmottagare",
+      "ico": "Organisationsnummer",
+      "dic": "Momsnummer",
+      "note": "Skanna QR-koden i din bankapp eller ange konto och variabelsymbol för hand. Vi aktiverar planen när vi har matchat betalningen, oftast inom en arbetsdag.",
+      "paidOn": "Betalningen mottogs den {date}."
+    },
+    "errors": {
+      "generic": "Något gick fel. Försök igen.",
+      "billing_not_configured": "Kortbetalningar är inte påslagna än.",
+      "already_subscribed": "Företaget har redan ett abonnemang. Du hanterar det högst upp på den här sidan.",
+      "no_stripe_customer": "Företaget har inget Stripe-abonnemang än.",
+      "bank_transfer_not_configured": "Banköverföring är inte påslagen än.",
+      "too_many_pending_proformas": "Du har redan tre obetalda proformafakturor. Betala en av dem eller vänta tills vi har matchat den.",
+      "forbidden": "Bara företagets ägare eller en administratör kan betala.",
+      "no_subscription": "Företaget har inget pågående kortabonnemang.",
+      "same_interval": "Du betalar redan på det sättet.",
+      "subscription_past_due": "Den senaste betalningen gick inte igenom. Byt först kort i abonnemangsportalen.",
+      "subscription_not_changeable": "Det här abonnemanget kan inte ändras här. Skriv till oss så löser vi det.",
+      "trial_card_disabled": "Förlängning av provperioden med kort är inte påslagen just nu.",
+      "trial_card_not_available": "Det här företaget kan inte förlänga sin provperiod med kort.",
+      "no_ico": "Fyll först i företagets IČO i företagsinställningarna.",
+      "business_ico_required": "Betalda planer och tillägg säljs bara till företag. Fyll först i ett giltigt IČO i företagsinställningarna.",
+      "business_vat_id_required": "Fyll först i företagets EU-momsnummer i företagsinställningarna.",
+      "business_country_unsupported": "Vi säljer inte betalda planer och tillägg till företag i det här landet än.",
+      "business_vat_id_invalid": "EU:s VIES-register känner inte till det här momsnumret. Kontrollera det i företagsinställningarna.",
+      "business_vat_check_unavailable": "Vi kan inte kontrollera momsnumret i VIES just nu. Försök igen om en stund.",
+      "pack_not_on_plan": "Din plan erbjuder inte det här paketet.",
+      "addon_not_on_plan": "Din plan erbjuder inte det här tillägget.",
+      "addon_unchanged": "Abonnemanget har redan den här mängden.",
+      "addon_needs_active_subscription": "Fler enheter av tillägget kan läggas till när provperioden är över och abonnemanget betalas.",
+      "addon_payment_failed": "Kortbetalningen gick inte igenom, så tillägget lades inte till. Kontrollera ditt kort i abonnemangsportalen.",
+      "business_tax_id_required": "Fyll först i ett giltigt organisationsnummer eller moms- / GST-nummer från ditt land i företagsinställningarna.",
+      "business_region_unsupported": "Vi säljer inte betalda planer och tillägg till företag i Québec än. Våra villkor behöver först en fransk version.",
+      "billing_provider_unavailable": "Betalningsleverantören svarar inte just nu. Försök igen om en stund.",
+      "price_not_configured": "Det här kan inte köpas med kort än. Försök igen senare eller betala med banköverföring.",
+      "invalid_quantity": "Välj en mängd från 1 till 20."
+    },
+    "portalHint": "I Stripe-portalen kan du byta kort eller faktureringsuppgifter och ladda ner fakturor.",
+    "sub": {
+      "renewsOn": "Nästa betalning och förnyelse den {date}.",
+      "endsOn": "Abonnemanget är uppsagt och upphör den {date}. Planen gäller fram till dess.",
+      "cancel": "Säg upp abonnemanget",
+      "cancelConfirm": "Abonnemanget förnyas inte. Planen gäller till {date}, sedan flyttas företaget till planen Free. Dina data finns kvar.",
+      "cancelConfirmNoDate": "Abonnemanget förnyas inte. Planen gäller till slutet av den betalda perioden, sedan flyttas företaget till planen Free. Dina data finns kvar.",
+      "cancelYes": "Ja, säg upp",
+      "keep": "Behåll abonnemanget",
+      "canceled": "Abonnemanget förnyas inte. Planen gäller till slutet av den betalda perioden.",
+      "resume": "Behåll mitt abonnemang",
+      "resumed": "Abonnemanget förnyas igen.",
+      "switchToYear": "Byt till årsvis debitering ({price} / månad)",
+      "switchToMonth": "Byt till månadsvis debitering ({price} / månad)",
+      "switchNote": "Den nya perioden börjar direkt. Den outnyttjade delen av den nuvarande dras av från den första betalningen.",
+      "switched": "Klart, du betalar nu {interval, select, year {årsvis} other {månadsvis}}."
+    },
+    "trialCard": {
+      "title": "Prova Billanta i {days} dagar",
+      "body": "Lägg till ett kort så förlängs din provperiod till totalt {days} dagar. Inget debiteras, och innan den tar slut frågar vi om du vill fortsätta.",
+      "bodyWithheld": "Vi kunde inte ge det här företaget provperioden utan kort. Med ett kort får du {days} dagar. Inget debiteras, och innan den tar slut frågar vi om du vill fortsätta.",
+      "button": "Lägg till ett kort",
+      "hint": "Stripe kontrollerar kortet. Varje kort förlänger en provperiod bara en gång.",
+      "extended": "Klart – din provperiod gäller nu i {days} dagar. Kortet är sparat och inget debiterades.",
+      "errors": {
+        "generic": "Vi kunde inte förlänga provperioden. Försök igen.",
+        "trial_card_card_used": "Det här kortet har redan förlängt en provperiod.",
+        "trial_card_user_had_trial": "Ditt konto har redan haft en provperiod med ett annat företag.",
+        "trial_card_trial_over": "Provperioden har redan tagit slut och kan inte längre förlängas.",
+        "trial_card_no_ico": "Fyll först i företagets IČO i företagsinställningarna.",
+        "trial_card_invalid_ico": "Företagets IČO är inte giltigt. Rätta det i företagsinställningarna.",
+        "trial_card_not_in_registry": "Vi hittade inte företagets IČO i handelsregistret. Rätta det i företagsinställningarna.",
+        "trial_card_registry_down": "Handelsregistret svarar inte. Försök igen om en stund.",
+        "trial_card_not_available": "Det här företaget kan inte förlänga sin provperiod med kort.",
+        "trial_card_invalid_session": "Det sparade kortet hör inte till det här företaget.",
+        "trial_card_incomplete": "Kortet sparades inte färdigt. Försök igen.",
+        "trial_card_disabled": "Förlängning av provperioden med kort är inte påslagen just nu."
+      }
+    },
+    "buyer": {
+      "business_ico_required": "Betalda planer och tillägg säljs till företag. Fyll först i ett giltigt IČO i företagsinställningarna.",
+      "business_vat_id_required": "Betalda planer och tillägg säljs till företag. Fyll först i företagets EU-momsnummer i företagsinställningarna.",
+      "business_country_unsupported": "Vi säljer inte betalda planer och tillägg till företag i det här landet än.",
+      "link": "Öppna företagsinställningarna",
+      "business_tax_id_required": "Betalda planer och tillägg säljs till företag. Fyll först i ett giltigt organisationsnummer eller moms- / GST-nummer från ditt land i företagsinställningarna.",
+      "business_region_unsupported": "Vi säljer inte betalda planer och tillägg till företag i Québec förrän våra villkor finns på franska. Du kan fortsätta använda planen Free."
+    },
+    "addons": {
+      "title": "Paket och tillägg",
+      "description": "Behöver du lite mer än din plan ger? Köp ett paket eller ett tillägg och behåll din plan.",
+      "packsTitle": "Engångspaket",
+      "packs": {
+        "documents": {
+          "name": "10 dokument",
+          "body": "Tio extra dokument när månadsgränsen är förbrukad."
+        },
+        "ai_credits": {
+          "name": "50 AI-krediter",
+          "body": "För AI-funktioner när månadens krediter tar slut."
+        },
+        "api_requests": {
+          "name": "10 000 API-anrop",
+          "body": "För API-integrationer när månadsgränsen tar slut."
+        },
+        "vat_filings": {
+          "name": "En nedladdning av momsdeklarationen",
+          "body": "Momsdeklarationen, kontrollrapporten och den periodiska sammanställningen för en period, utan att byta plan."
+        },
+        "accounting_export": {
+          "name": "En export till redovisningskonsulten",
+          "body": "En export till din redovisningskonsult utöver den månatliga."
+        }
+      },
+      "left": "{left} kvar",
+      "quantity": "Antal",
+      "less": "Färre",
+      "more": "Fler",
+      "payCard": "Betala {total} med kort",
+      "payTransfer": "Betala {total} med överföring",
+      "transferCreated": "Proformafakturan är klar. Du hittar den under banköverföringar ovan; vi krediterar den när betalningen kommer in.",
+      "recurringTitle": "Månatliga tillägg",
+      "transferMonths": "{n, plural, one {# månad} other {# månader}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Extra användare",
+          "body": "Ytterligare en teammedlem utöver de platser din plan innehåller."
+        },
+        "extra_partner": {
+          "name": "Extra delägare",
+          "body": "Ytterligare en delägare i fördelningen av nettoinkomsten."
+        },
+        "company_slots": {
+          "name": "10 företagsplatser",
+          "body": "Skapa 10 företag till som ägare."
+        }
+      },
+      "perMonth": "/ månad",
+      "activeCard": "{n}× på kortabonnemanget",
+      "activeTransfer": "{n}× betalt till {date}",
+      "paused": "Din nuvarande plan använder inte det här tillägget. Det gäller igen när du byter till en plan som gör det.",
+      "removed": "Tillägget borttaget.",
+      "updated": "Tillägget uppdaterat.",
+      "removeCard": "Ta bort från abonnemanget",
+      "setCardMonthly": "Ställ in {n}× för {total} / månad",
+      "setCardYearly": "Ställ in {n}× för {total} / år",
+      "payTransferAddon": "{n}× i {months, plural, one {# månad} other {# månader}} med överföring, {total}",
+      "terms": {
+        "packs": "Paketen går inte ut. De används först när planens månadsgräns är slut, äldsta först.",
+        "cardAddons": "Korttillägg debiteras med ditt abonnemang. När du lägger till ett debiteras resten av perioden direkt; när du tar bort ett krediteras det vid nästa betalning.",
+        "cardNeedsSubscription": "Månatliga tillägg med kort läggs på ett pågående kortabonnemang.",
+        "cardUnavailable": "Kortbetalningar är inte påslagna än.",
+        "transfer": "Vid överföring utfärdar vi en proformafaktura, {percent} % dyrare än med kort. Paket krediteras när betalningen kommer in.",
+        "transferCzkOnly": "Banköverföring är bara tillgänglig i CZK.",
+        "business": "Paket och tillägg säljs till företag med IČO eller EU-momsnummer.",
+        "vat": "Priserna är exklusive moms."
+      },
+      "heldTitle": "Dina paket",
+      "heldLeft": "{left} av {units} kvar, köpt {date}",
+      "packSuccess": "Betalningen mottagen. Paketet krediteras om en stund.",
+      "packCanceled": "Betalningen för paketet avbröts. Inget debiterades."
+    },
+    "portalHintPaddle": "I Paddle-portalen kan du byta kort eller faktureringsuppgifter och ladda ner fakturor."
   },
   "auth": {
     "signup": {
@@ -10719,6 +11254,364 @@
     "privacyBody": "Operatören som anges ovan är personuppgiftsansvarig för dina personuppgifter. Integritetspolicyn förklarar vad vi behandlar och hur du använder dina rättigheter (tillgång, rättelse, radering med mera).",
     "legalTitle": "Juridiska dokument"
   },
+  "netIncome": {
+    "title": "Efter skatt",
+    "intro": "Vad som blir kvar av dina betalda fakturor efter inkomstskatt, social- och sjukförsäkring och gemensamma utgifter. Även för flera delägare som delar på inkomsten.",
+    "back": "Rapporter",
+    "noTenant": "Skapa först ett företag.",
+    "loadError": "Det gick inte att läsa in beräkningen. Försök igen.",
+    "notSupported": "Beräkningen efter skatt följer än så länge bara tjeckiska regler (schablonavdrag, ČSSZ, sjukförsäkringskassa).",
+    "periodKindLabel": "Period",
+    "periodKind": {
+      "month": "Månad",
+      "quarter": "Kvartal",
+      "year": "År"
+    },
+    "prev": "Föregående period",
+    "next": "Nästa period",
+    "quarterLabel": "K{q} {year}",
+    "missingRates": "{count, plural, one {# faktura saknar växelkurs och har utelämnats.} other {# fakturor saknar växelkurs och har utelämnats.}}",
+    "cards": {
+      "income": "Total inkomst",
+      "taxes": "Skatt och försäkring",
+      "afterTaxes": "Efter skatt",
+      "net": "Nettoinkomst"
+    },
+    "creditsHint": {
+      "month": "En månad använder 1/12 av de årliga skattereduktionerna och 1/12 av taket för schablonavdraget. Den faktiska skatten fastställs för hela året, så månaderna behöver inte summera till året.",
+      "quarter": "Ett kvartal använder 1/4 av de årliga skattereduktionerna och 1/4 av taket för schablonavdraget. Den faktiska skatten fastställs för hela året.",
+      "year": "Ett år använder hela de årliga skattereduktionerna och hela taket för schablonavdraget, som i skattedeklarationen."
+    },
+    "table": {
+      "title": "Beräkning",
+      "titlePartners": "Beräkning per delägare",
+      "metric": "Post",
+      "share": "andel {percent} %",
+      "total": "Totalt",
+      "income": "Inkomst",
+      "flatExpenses": "Schablonavdrag",
+      "base": "Skatteunderlag",
+      "taxBeforeCredits": "Skatt före reduktioner",
+      "credits": "Skattereduktioner",
+      "incomeTax": "Inkomstskatt",
+      "social": "Socialförsäkring",
+      "health": "Sjukförsäkring",
+      "taxes": "Skatt och försäkring totalt",
+      "fees": "Avgifter och växling",
+      "sharedExpenses": "Gemensamma utgifter",
+      "net": "Nettoinkomst",
+      "refund": "Tillskott / återbetalt"
+    },
+    "formula": "Underlag = inkomst − {flat} % schablonavdrag. Skatt {tax} % av underlaget, socialförsäkring {socialRate} % av {socialBase} % av underlaget, sjukförsäkring {healthRate} % av {healthBase} % av underlaget.",
+    "estimateNote": "En grov uppskattning: inga minimiförskott, ingen skattesats på 23 % och ingen avrundning av underlaget. Den ersätter inte skattedeklarationen eller årsbeskeden.",
+    "partnerFallback": "Delägare {n}",
+    "partnerMe": "Jag",
+    "months": {
+      "title": "Per månad",
+      "hint": "Varje månad beräknad för sig, med 1/12 av skattereduktionerna. Bra för att jämföra månader.",
+      "month": "Månad",
+      "income": "Inkomst",
+      "taxes": "Skatt och försäkring",
+      "net": "Nettoinkomst"
+    },
+    "list": {
+      "title": "Inkomster under perioden ({count})",
+      "hint": "Betalda fakturor enligt betalningsdag, plus övriga inkomster från inställningarna. En utländsk faktura beskattas med sitt belopp omräknat till växelkursen. Det som faktiskt kom in mindre på kontot (en PayPal-avgift, en sämre kurs) visas på raden ”Avgifter och växling” och dras bara från nettoinkomsten.",
+      "hintVat": "Betalda fakturor enligt betalningsdag, utan moms, plus övriga inkomster från inställningarna. En utländsk faktura beskattas med sitt belopp omräknat till växelkursen. Det som faktiskt kom in mindre på kontot visas på raden ”Avgifter och växling” och dras bara från nettoinkomsten.",
+      "empty": "Inga betalda fakturor under den här perioden.",
+      "show": "Visa alla inkomster ({count})",
+      "paidOn": "betald {date}",
+      "source": {
+        "czk": "i CZK",
+        "received": "faktiskt mottaget",
+        "converted": "omräknat till kursen"
+      },
+      "extra": "övrig inkomst",
+      "splitLabel": "Fördelning av faktura {number}",
+      "saved": "Fördelningen sparad.",
+      "failed": "Det gick inte att spara fördelningen.",
+      "filter": "Filtrera på etikett",
+      "filterAll": "Alla",
+      "fees": "avgifter och växling {amount}"
+    },
+    "shares": {
+      "custom": "Eget förhållande…",
+      "apply": "Tillämpa förhållandet"
+    },
+    "config": {
+      "title": "Inställningar för beräkningen",
+      "readOnly": "Bara företagets ägare eller en administratör kan ändra inställningarna.",
+      "rates": "Satser",
+      "fields": {
+        "flat_expense_percent": "Schablonavdrag",
+        "flat_expense_cap": "Årligt tak för schablonavdrag per person",
+        "income_tax_percent": "Inkomstskatt",
+        "social_rate_percent": "Socialförsäkring",
+        "social_base_percent": "Avgiftsunderlag – social",
+        "health_rate_percent": "Sjukförsäkring",
+        "health_base_percent": "Avgiftsunderlag – sjuk"
+      },
+      "ratesHintLabel": "Varför 55 % för socialförsäkringen?",
+      "ratesHint": "Sedan 2024 är underlaget för den tjeckiska socialförsäkringen 55 % av vinsten (tidigare 50 %), underlaget för sjukförsäkringen är kvar på 50 %. Taket för schablonavdrag på 60 % är 1 200 000 CZK per år; lämna fältet tomt för inget tak.",
+      "partners": "Delägare",
+      "partnersHint": "Varje delägare beskattas separat på sin andel. En andel är ett förhållande: 1, 1, 1 ger en tredjedel var, 1 och 2 ger en tredjedel och två tredjedelar.",
+      "partnerName": "Namn",
+      "partnerShare": "Andel",
+      "partnerCredits": "Årliga skattereduktioner",
+      "partnerFallback": "Delägare {n}",
+      "addPartner": "Lägg till delägare",
+      "remove": "Ta bort",
+      "creditsHintLabel": "Vad räknas som reduktioner?",
+      "creditsHint": "Summan av de årliga skattereduktionerna: 30 840 CZK per skattebetalare, plus make/maka, barn och annat där det gäller. Reduktionerna sänker skatten som mest till noll.",
+      "sharedExpenses": "Gemensamma utgifter",
+      "sharedExpensesHint": "Verksamhetskostnader (hyra, programvara…) som dras från nettoinkomsten enligt förhållandet. De ändrar inte skatteunderlaget, som kommer från schablonavdraget.",
+      "label": "Beskrivning",
+      "amount": "Belopp",
+      "per": "Per",
+      "perMonth": "månad",
+      "perYear": "år",
+      "splitOf": "Fördelning: {label}",
+      "addExpense": "Lägg till utgift",
+      "extraIncome": "Övriga inkomster",
+      "extraIncomeHint": "Inkomster som inte är en faktura, t.ex. från avgifter och valutavinster. Beskattas på samma sätt som fakturor.",
+      "date": "Datum",
+      "addExtra": "Lägg till inkomst",
+      "save": "Spara inställningar",
+      "saved": "Inställningarna sparade.",
+      "resetRates": "Standardsatser",
+      "yearTitle": "Inställningar för {year}",
+      "prevYear": "Föregående år",
+      "nextYear": "Nästa år",
+      "yearInherited": "{year} har inga egna inställningar än, så värdena från {from} gäller.",
+      "yearDefault": "{year} har inga egna inställningar än, så de allmänna värdena gäller.",
+      "copyFrom": "Kopiera från {from}",
+      "createYear": "Ställ in {year}",
+      "yearHint": "Satser och reduktioner ändras från år till år. En ändring gäller det valda året och senare år tills de har egna inställningar.",
+      "taxScope": "Vem beskattas",
+      "scopePerPartner": "Varje delägare separat",
+      "scopeOnePerson": "En skattebetalare, resultatet delas",
+      "scopeOnePersonHint": "Schablonavdraget, dess tak, reduktionerna, skatten och försäkringarna räknas ut en gång på hela inkomsten, som för en enskild näringsidkare. Resultatet delas sedan enligt andelarna. En ändring gäller det valda året och senare år utan egna inställningar.",
+      "partnerCreditsIn": "Skattereduktioner {year}",
+      "perOnce": "engångs",
+      "from": "Från",
+      "to": "Till",
+      "partnerMember": "Teammedlem",
+      "partnerMemberNone": "Inte med i teamet",
+      "partnerClaimOwn": "Fakturor som personen skapar är personens",
+      "credits": {
+        "none": "Inga skattereduktioner",
+        "taxpayer": "Reduktion för skattebetalaren ({amount} CZK)",
+        "spouse": "Skattebetalare + make/maka ({amount} CZK)",
+        "custom": "Annat belopp…",
+        "customAmount": "Totala reduktioner för året"
+      },
+      "secondaryActivityHint": "Under en årlig vinst på {amount} CZK betalas ingen socialförsäkring. Sjukförsäkring betalas på den faktiska vinsten, utan minimum.",
+      "secondaryActivityUnknown": "Gränsen för {year} är inte känd än, så socialförsäkringen räknas alltid med.",
+      "secondaryActivityState": "Bisyssla:",
+      "secondaryWholeYear": "hela året",
+      "secondaryNone": "nej",
+      "secondaryActivityChange": "Ändra i företagsinställningarna",
+      "secondaryActivityPartial": "Gränsen sänks med en tolftedel för varje månad utan bisyssla. Månader med huvudsyssla är alltid försäkrade.",
+      "secondaryActivityLegacy": "Påslaget tidigare i den här rapporten. Det ställs nu in i företagsinställningarna.",
+      "secondaryActivityLegacyClear": "Slå av",
+      "actual": {
+        "title": "Faktiskt betalt för året",
+        "hint": "När skattedeklarationen och försäkringsbeskeden är inlämnade anger du vad du verkligen betalade. Det fördelas mellan delägarna enligt deras fakturor.",
+        "actual_tax": "Inkomstskatt",
+        "actual_social": "Socialförsäkring",
+        "actual_health": "Sjukförsäkring",
+        "actual_refund": "Tillskott (+) / återbetalt (−)",
+        "refundHint": "Ange ett belopp som betalats i efterhand som positivt och en återbetald överbetalning med minustecken. Ett tomt fält använder uppskattningen."
+      }
+    },
+    "errors": {
+      "duplicate_partner": "Två delägare har samma id. Ta bort en och lägg till den igen.",
+      "shares_must_be_positive": "Minst en andel måste vara större än noll.",
+      "generic": "Det gick inte att spara inställningarna. Kontrollera siffrorna och försök igen.",
+      "expense_date_required": "En engångsutgift behöver ett datum.",
+      "expense_range_invalid": "En utgift slutar innan den börjar.",
+      "duplicate_partner_user": "En teammedlem kan bara kopplas till en delägare.",
+      "partner_user_not_member": "Den personen är inte längre med i teamet.",
+      "partner_limit": "Fler delägare kräver en högre plan. Free 1, Start 2, Plus 3, Business 10. På betalda planer kan du lägga till fler delägare under Plan och betalning."
+    },
+    "noAccess": {
+      "title": "Bara för ägare, administratörer och delägare",
+      "body": "Rapporten efter skatt visar varje delägares inkomst och skatter, så bara företagets ägare, administratörer och teammedlemmar som är kopplade till en delägare i rapportinställningarna kan se den."
+    },
+    "split": "Fördelning",
+    "onePersonNote": "Skatten räknas ut en gång på totalen och delas enligt andelarna.",
+    "tips": {
+      "title": "Tips",
+      "dismiss": "Dölj tipset",
+      "open": "Redigera",
+      "openYear": "Kontrollera inställningarna",
+      "yearMissing": "{year} har inga egna inställningar, så satserna och reduktionerna från {from} används. Om något ändrats i år, kopiera dem och justera.",
+      "yearMissingDefault": "{year} har inga egna inställningar, så de allmänna satserna och reduktionerna används. Ställ in dem för det här året.",
+      "noCredits": "{name}: inga skattereduktioner är inställda, inte ens grundreduktionen för skattebetalaren.",
+      "noCreditsOne": "Skattebetalaren har inga skattereduktioner inställda, inte ens grundreduktionen för skattebetalaren.",
+      "capReached": "{name}: schablonavdraget nådde årstaket, så inkomst över det beskattas fullt ut.",
+      "capReachedOne": "Schablonavdraget nådde årstaket, så inkomst över det beskattas fullt ut.",
+      "highBand": "{name}: skatteunderlaget ligger över gränsen för 23 % ({limit} per år, proportionerat till perioden). Uppskattningen använder bara grundsatsen, så den verkliga skatten blir högre.",
+      "highBandOne": "Skatteunderlaget ligger över gränsen för 23 % ({limit} per år, proportionerat till perioden). Uppskattningen använder bara grundsatsen, så den verkliga skatten blir högre.",
+      "singleEarner": "Bara {name} har inkomster. Om bara en av er betalar skatterna, ställ in det här året på en skattebetalare."
+    },
+    "sealed": {
+      "locked": "Den här rapporten innehåller ännu inte {count, plural, one {# dokument} other {# dokument}} med förseglade belopp. Lås upp valvet så lägger den här webbläsaren till dem.",
+      "unreadable": "{count, plural, one {# dokument kunde inte öppnas} other {# dokument kunde inte öppnas}}, så rapporten visar bara de oförseglade dokumenten.",
+      "failed": "De förseglade dokumenten ({count}) kunde inte läsas in. Rapporten visar bara de oförseglade dokumenten. Försök ladda om sidan."
+    },
+    "actual": {
+      "badgeActual": "faktiskt",
+      "badgeEstimate": "uppskattning",
+      "note": "Rader märkta ”faktiskt” är vad som verkligen betalades för {year}, fördelat mellan delägarna enligt deras inkomster.",
+      "noteProrated": "Rader märkta ”faktiskt” är den här periodens del av det som betalades för {year}, enligt dess andel av årets inkomster, fördelat mellan delägarna enligt deras inkomster."
+    }
+  },
+  "bankRules": {
+    "title": "Betalningsregler",
+    "intro": "Vad som ska hända med en betalning som inte matchade en faktura. Reglerna körs efter varje import och synkronisering, bara på nya omatchade betalningar. Matchning mot en faktura kommer alltid först.",
+    "backToBank": "Tillbaka till banken",
+    "noTenant": "Välj eller skapa först ett företag.",
+    "loadError": "Det gick inte att läsa in reglerna.",
+    "newRule": "Ny regel",
+    "empty": "Inga regler än",
+    "emptyHint": "Till exempel: bokför betalningar till din teleoperatör som utgifter, ignorera bankavgifter. Du kan också skapa en regel från en betalnings meny.",
+    "list": {
+      "order": "Reglerna prövas uppifrån och ned, och den första som passar en betalning används.",
+      "enabled": "Regeln på",
+      "off": "Av",
+      "moveUp": "Flytta upp",
+      "moveDown": "Flytta ned",
+      "edit": "Redigera",
+      "delete": "Radera",
+      "enabledDone": "Regeln påslagen.",
+      "disabledDone": "Regeln avslagen."
+    },
+    "field": {
+      "counterparty_name": "Motpart",
+      "counterparty_account": "Betalarens konto eller e-post",
+      "message": "Meddelande till mottagaren",
+      "variable_symbol": "Variabelsymbol",
+      "any": "Valfritt fält"
+    },
+    "operator": {
+      "contains": "innehåller",
+      "equals": "är exakt",
+      "regex": "matchar regex"
+    },
+    "direction": {
+      "any": "Inkommande och utgående",
+      "in": "Inkommande",
+      "out": "Utgående"
+    },
+    "summary": {
+      "between": "belopp {min}–{max}",
+      "atLeast": "belopp från {min}",
+      "atMost": "belopp upp till {max}",
+      "and": " och ",
+      "or": " eller "
+    },
+    "action": {
+      "ignore": "Ignorera",
+      "draft_expense": "Skapa en utgift för granskning",
+      "draft_invoice": "Skapa ett fakturautkast",
+      "import_only": "Hämta bara transaktioner som innehåller"
+    },
+    "actionHint": {
+      "ignore": "Betalningen markeras som ignorerad. Du kan när som helst återföra den till matchning.",
+      "draft_expense": "Bara utgående betalningar. Skapar en utgift märkt Att granska, kopplad till betalningen.",
+      "draft_invoice": "Bara inkommande betalningar. Skapar ett fakturautkast för granskning. Att utfärda det är alltid ditt beslut.",
+      "import_only": "För ett privat konto anslutet via PSD2: bara transaktioner vars motpart eller meddelande innehåller något av orden sparas, inkommande och utgående. Inget annat når Billanta. Ett konto utan en sådan regel hämtar bara inkommande betalningar."
+    },
+    "form": {
+      "titleNew": "Ny regel",
+      "titleEdit": "Redigera regel",
+      "name": "Namn",
+      "namePlaceholder": "T.ex. Vodafone – telefon",
+      "conditions": "Villkor",
+      "conditionsHint": "Versaler och accenter spelar ingen roll för ”innehåller” och ”är exakt”. Riktning, valuta och belopp måste alltid stämma.",
+      "field": "Fält",
+      "operator": "Jämförelse",
+      "value": "Värde",
+      "valuePlaceholder": "T.ex. Vodafone",
+      "addCondition": "Lägg till villkor",
+      "removeCondition": "Ta bort villkor",
+      "advanced": "Avancerat: reguljära uttryck",
+      "regexHint": "Ett reguljärt uttryck (JavaScript, skiftlägesokänsligt), högst 200 tecken. T.ex. ^VODAFONE eller faktura \\d+/2026. Mönster som kan köras extremt länge (nästlade upprepningar som (a+)+, bakåtreferenser, lookaheads) kan inte sparas.",
+      "direction": "Riktning",
+      "currency": "Valuta",
+      "currencyAny": "Valfri",
+      "minAmount": "Belopp från",
+      "maxAmount": "Belopp upp till",
+      "amountHint": "Beloppen jämförs utan tecken, så en utgående betalning på 500 räknas som 500.",
+      "action": "Vad ska göras",
+      "category": "Utgiftskategori",
+      "categoryNone": "Ingen kategori",
+      "contact": "Kund",
+      "contactNone": "Enligt betalarens e-post",
+      "enabled": "Regeln är på",
+      "cancel": "Avbryt",
+      "save": "Spara",
+      "saveAndApply": "Spara och tillämpa på befintliga",
+      "saved": "Regeln sparad.",
+      "created": "Regeln skapad.",
+      "textMatch": "Hur villkoren kombineras",
+      "textMatchAll": "Alla villkor måste gälla (OCH)",
+      "textMatchAny": "Ett villkor räcker (ELLER)"
+    },
+    "preview": {
+      "title": "Förhandsvisning",
+      "count": "{count, plural, one {# omatchad betalning passar} other {# omatchade betalningar passar}} den här regeln.",
+      "loading": "Räknar…",
+      "incomplete": "Lägg till minst ett villkor för att se vilka betalningar regeln skulle beröra.",
+      "more": "och {count} till",
+      "onlyUnmatched": "Förhandsvisningen visar bara betalningar som är omatchade just nu. Inget ändras än."
+    },
+    "apply": {
+      "button": "Tillämpa på befintliga",
+      "confirmTitle": "Tillämpa regeln ”{name}” på befintliga betalningar?",
+      "what": {
+        "ignore": "De markeras som ignorerade.",
+        "draft_expense": "Var och en blir en utgift för granskning.",
+        "draft_invoice": "Var och en blir ett fakturautkast för granskning."
+      },
+      "rematchFirst": "Vi försöker först matcha betalningarna mot fakturor en gång till.",
+      "done": "Regeln tillämpad på {applied, plural, one {# betalning} other {# betalningar}}.",
+      "doneMore": "Regeln tillämpad på {applied, plural, one {# betalning} other {# betalningar}}. {remaining} kvar, kör den igen.",
+      "nothing": "Ingen omatchad betalning passar den här regeln just nu."
+    },
+    "delete": {
+      "title": "Radera regeln?",
+      "body": "Regeln ”{name}” raderas. Betalningar den redan har hanterat förblir som de är.",
+      "confirm": "Radera",
+      "done": "Regeln raderad."
+    },
+    "errors": {
+      "generic": "Det fungerade inte",
+      "rule_needs_condition": "Lägg till minst ett text- eller beloppsvillkor. Enbart en riktning skulle omfatta varje betalning.",
+      "invalid_amount_range": "Belopp från måste vara mindre än eller lika med belopp upp till.",
+      "invalid_regex": "Det reguljära uttrycket är ogiltigt eller längre än 200 tecken.",
+      "unsafe_regex": "Det här reguljära uttrycket kan köras för länge. Förenkla det (inga nästlade upprepningar, bakåtreferenser eller lookaheads, högst två * eller +).",
+      "action_needs_outgoing": "Utgifter kan bara skapas från utgående betalningar. Ställ in riktningen på Utgående.",
+      "action_needs_incoming": "Fakturautkast kan bara skapas från inkommande betalningar. Ställ in riktningen på Inkommande.",
+      "contact_not_found": "Den valda kunden finns inte längre.",
+      "bank_rule_not_found": "Regeln finns inte längre.",
+      "forbidden": "Du har inte behörighet att ändra regler.",
+      "import_rule_needs_words": "Ange minst ett ord.",
+      "import_rule_needs_psd2": "Bara konton anslutna via PSD2 kan filtreras vid hämtning.",
+      "import_rule_not_applicable": "Den här regeln avgör bara vad nästa synkronisering hämtar. Den kan inte tillämpas på sparade betalningar.",
+      "bank_connection_not_found": "Det valda kontot finns inte längre."
+    },
+    "importOnly": {
+      "account": "Konto",
+      "allAccounts": "Alla konton anslutna via PSD2",
+      "removedAccount": "Borttaget konto",
+      "keywords": "Ord (separerade med kommatecken)",
+      "keywordsPlaceholder": "t.ex. Google, Meta",
+      "hint": "Versaler spelar ingen roll, accenter gör det. Ett ord kan stå var som helst i motpartens namn, kontonumret eller meddelandet. Det gäller från nästa synkronisering och aldrig för redan sparade betalningar. Med flera sådana regler behålls en transaktion om den passar någon av dem.",
+      "summary": "{account}: bara transaktioner som innehåller {words}"
+    }
+  },
   "vaultPublic": {
     "integrity": {
       "title": "Kodkontroll",
@@ -11482,6 +12375,147 @@
     "billantaSummary": "Under Rapporter finns en sammanställning av sales tax per sats, så som du angav den, som hjälp med din deklaration. Den delar inte upp skatten per delstat, eftersom Billanta inte sparar någon delstat för varje fakturarad.",
     "billantaNot": "Billanta talar inte om var du har nexus, registrerar dig inte i någon delstat och deklarerar eller betalar inte sales tax åt dig. Det ansvarar du eller din redovisningskonsult för.",
     "dataNote": "Gränserna kommer från sammanställningar av utgivare av skatteprogram, kontrollerade mot varandra, inte från varje delstats skattemyndighet. Senast kontrollerade {date}. Reglerna ändras, så bekräfta med delstaten innan du registrerar dig eller slutar ta ut skatten."
+  },
+  "recurring": {
+    "title": "Återkommande fakturor",
+    "lead": "Fakturor som upprepas enligt ett schema. Varje körning skapar ett utkast som du granskar, eller utfärdar fakturan och mejlar den till kunden – du väljer själv.",
+    "new": "Nytt schema",
+    "newTitle": "Ny återkommande faktura",
+    "loadError": "Det gick inte att läsa in de återkommande fakturorna. Försök ladda om sidan.",
+    "unknownContact": "Okänd kund",
+    "sealedTotal": "Krypterat",
+    "nextRun": "Nästa körning",
+    "runsOf": "{done} av {max} fakturor skapade",
+    "runsDone": "Skapade fakturor: {done}",
+    "endsOn": "upphör {date}",
+    "fromInvoice": "Ifyllt från faktura {number}. Kontrollera raderna och välj hur ofta den ska upprepas.",
+    "fromDraft": "Ifyllt från ett utkast. Kontrollera raderna och välj hur ofta den ska upprepas.",
+    "fromSealed": "Den här fakturan har krypterade belopp eller texter, så den kan inte kopieras hit. Fyll i raderna för hand.",
+    "lastSkipped": "Körningen den {date} blev kvar som utkast och skickades inte.",
+    "empty": {
+      "title": "Inga återkommande fakturor än",
+      "hint": "Ställ in hyra, ett abonnemang eller ett månatligt arvode en gång, så kommer fakturorna av sig själva."
+    },
+    "modeShort": {
+      "draft": "Utkast för granskning",
+      "auto": "Utfärda och mejla automatiskt"
+    },
+    "status": {
+      "active": "Aktiv",
+      "paused": "Pausad",
+      "ended": "Avslutad"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Varje vecka} other {Var #:e vecka}}",
+      "monthly": "{n, plural, =1 {Varje månad} other {Var #:e månad}}",
+      "quarterly": "{n, plural, =1 {Varje kvartal} other {Vart #:e kvartal}}",
+      "yearly": "{n, plural, =1 {Varje år} other {Vart #:e år}}"
+    },
+    "skip": {
+      "plan_lapsed": "Abonnemanget är inte aktivt.",
+      "no_issuer": "Personen som slog på automatiskt utfärdande kan inte längre utfärda och skicka fakturor. Spara schemat igen för att ta över det.",
+      "no_email": "Kunden har ingen e-postadress.",
+      "email_sealed": "Kundens e-post är krypterad, så servern kan inte läsa den.",
+      "sealed": "Fakturan innehåller krypterade uppgifter som servern inte kan skriva ut.",
+      "issue_failed": "Utfärdandet misslyckades.",
+      "send_failed": "Fakturan utfärdades, men e-postmeddelandet kunde inte skickas."
+    },
+    "history": {
+      "title": "Fakturor från det här schemat",
+      "empty": "Inget än. Den första fakturan skapas på startdatumet.",
+      "attention": "Behöver åtgärd",
+      "sent": "Skickad"
+    },
+    "actions": {
+      "pause": "Pausa",
+      "resume": "Återuppta",
+      "delete": "Radera",
+      "deleteTitle": "Radera det här schemat?",
+      "deleteBody": "Inga fler fakturor skapas. Fakturor som redan har skapats förblir som de är.",
+      "back": "Tillbaka",
+      "paused": "Schemat pausat",
+      "resumed": "Schemat återupptaget. Perioder som missades under pausen hoppas över.",
+      "deleted": "Schemat raderat"
+    },
+    "errors": {
+      "generic": "Det gick inte att spara. Försök igen.",
+      "start_in_past": "Startdatumet kan inte ligga i det förflutna.",
+      "end_before_start": "Slutdatumet måste ligga efter startdatumet.",
+      "contact_not_found": "Den här kunden finns inte längre.",
+      "recurring_auto_sealed": "Fakturor med krypterade uppgifter kan inte utfärdas automatiskt. Använd utkast för granskning.",
+      "subscription_inactive": "Automatiskt utfärdande kräver ett aktivt abonnemang.",
+      "schedule_ended": "Det här schemat har redan avslutats. Ändra först slutet och spara.",
+      "recurring_not_found": "Det här schemat finns inte längre.",
+      "plan_required": "Din plan tillåter inte fler återkommande fakturor. Uppgradera för att lägga till fler.",
+      "permission_denied": "Automatiskt utfärdande kräver behörighet att utfärda och skicka fakturor."
+    },
+    "form": {
+      "contact": "Kund",
+      "contactPick": "Välj en kund",
+      "sealedContact": "Krypterat namn",
+      "noContacts": "Du har inga kunder än. Lägg först till en under Kontakter.",
+      "currency": "Valuta",
+      "items": "Rader",
+      "sealedItems": "Raderna är krypterade och öppnas bara i fakturaformuläret. Här kan du ändra schemat; raderna förblir som de är.",
+      "item": {
+        "description": "Beskrivning",
+        "quantity": "Antal",
+        "unit": "Enhet",
+        "unitPrice": "À-pris",
+        "vatRate": "Moms",
+        "discount": "Rabatt %",
+        "add": "Lägg till rad",
+        "remove": "Ta bort rad"
+      },
+      "total": "Totalt per faktura:",
+      "schedule": "Schema",
+      "interval": "Upprepas",
+      "intervals": {
+        "monthly": "Varje månad",
+        "quarterly": "Varje kvartal",
+        "yearly": "Varje år",
+        "everyN": "Med några månaders mellanrum",
+        "weekly": "Varje vecka"
+      },
+      "everyN": "Med hur många månaders mellanrum",
+      "startDate": "Första fakturan den",
+      "startHint": "Senare fakturor behåller den här dagen i månaden. Den 31:a blir sista dagen i kortare månader.",
+      "dueInDays": "Förfaller om (dagar)",
+      "dueHint": "Tomt använder din standard på {days} dagar.",
+      "end": "Upphör",
+      "ends": {
+        "never": "Aldrig",
+        "date": "Ett visst datum",
+        "count": "Efter ett antal fakturor"
+      },
+      "mode": "Vad händer vid varje körning",
+      "modes": {
+        "draft": {
+          "label": "Skapa ett utkast för granskning",
+          "hint": "Du får en avisering, kontrollerar utkastet och utfärdar det själv."
+        },
+        "auto": {
+          "label": "Utfärda och mejla automatiskt",
+          "hint": "Fakturan får sitt nummer och mejlas till kunden på körningsdatumet. Om något hindrar det blir den kvar som utkast och du får en avisering."
+        }
+      },
+      "noEmail": "Den här kunden har ingen e-postadress. Automatiska körningar blir kvar som utkast tills du lägger till en.",
+      "sealedEmail": "Den här kundens e-post är krypterad, så servern kan inte skicka till den. Automatiska körningar blir kvar som utkast.",
+      "autoSealed": "Krypterade rader kan inte utfärdas automatiskt.",
+      "create": "Skapa schema",
+      "save": "Spara ändringar",
+      "created": "Schemat skapat",
+      "saved": "Ändringarna sparade",
+      "errors": {
+        "contact": "Välj en kund.",
+        "items": "Lägg till minst en rad med beskrivning.",
+        "numbers": "Kontrollera antal, priser och rabatter.",
+        "everyN": "Ange ett antal månader mellan 2 och 36.",
+        "endDate": "Välj slutdatum.",
+        "maxRuns": "Ange ett antal fakturor mellan 1 och 1000.",
+        "dueInDays": "Ange mellan 0 och 365 dagar, eller lämna fältet tomt."
+      }
+    }
   },
   "turnstile": {
     "loadFailed": "Robotkontrollen kunde inte läsas in. Stäng av innehållsblockering för den här sidan eller prova ett annat nätverk.",
