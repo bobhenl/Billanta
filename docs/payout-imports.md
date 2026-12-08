@@ -202,6 +202,30 @@ Stripe Connect payout rows are skipped as withdrawals; "Payout Fee" and
 taken as zero. Sales from before 2025 (creator as the seller) get a note to
 check them separately.
 
+### Polar, FastSpring, Google Play, App Store
+
+All four are merchants of record. Parsers and fixtures are in
+`apps/backend/src/payout-imports/payout-layouts.ts`; the research behind
+them is in [imports/import-sources-research.md](imports/import-sources-research.md).
+
+- **Polar** (Polar Software, Inc., US): Finance → Income export. Polar
+  issues a reverse invoice for each payout, so the draft is self-billed.
+  Tax and fees come negative; fees are read as absolute values because
+  their sign is not documented.
+- **FastSpring** (Bright Market, LLC, US): Line Item Detail report, Income
+  as gross and Amount as net. The date format and delimiter are not
+  documented; the fixture uses ISO dates. Confirm with a real export.
+- **Google Play** (Google Commerce Limited, IE): monthly Earnings CSV. One
+  order is several rows (charge, Google fee, tax), added up per order.
+- **App Store** (Apple Distribution International Ltd, IE): financial
+  report, tab-separated `.txt`. Extended Partner Share is the net; total
+  rows are skipped.
+
+The creator invoices Google, Apple and FastSpring. Outside the EU (and to
+Polar and FastSpring in the US) the draft says the customer accounts for
+the tax; to the Irish entities it carries the EU reverse-charge and EC
+Sales List note.
+
 ### Researched, not imported
 
 - **PayNow** (paynow.gg): PayNow Services, Inc., a Pennsylvania corporation
@@ -227,6 +251,9 @@ check them separately.
   shutting down on 2027-03-31. The orders export lists price, discount, tax
   and total, but no fees, net or refund status, so the income can't be
   worked out from it. <https://docs.lemonsqueezy.com/help/orders/exporting-orders>
+- **Creem** (Armitage Labs OÜ, Estonia): merchant of record with a reverse
+  invoice per payout, but no CSV export is documented. Needs a sample
+  export.
 - **Ko-fi, Patreon**: not researched yet. Ko-fi pays into the creator's own
   PayPal or Stripe, so its sales are probably already in Banka.
 
