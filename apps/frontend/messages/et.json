@@ -6806,5 +6806,632 @@
         }
       ]
     }
+  },
+  "securityPage": {
+    "seoTitle": "Konfidentsiaalne režiim: mida server näeb ja mida mitte",
+    "eyebrow": "Turvalisus",
+    "title": "Konfidentsiaalne režiim: dokumentide andmed, mida server lugeda ei saa",
+    "lead": "Saad dokumentide tekstid, manused, kontaktid ja summad krüpteerida otse oma brauseris, iga osa eraldi. Server saab ainult krüpteeritud andmed ja tal pole nende jaoks võtit. Siin saad seda proovida ja ise kontrollida.",
+    "featuresLink": "Kõik funktsioonid",
+    "demoTitle": "Proovi järele",
+    "demoLead": "Sisselogimist pole vaja. Leht krüpteerib sinu lause sama koodiga nagu rakendus ja saadab selle päriselt serverisse. Näed kõrvuti, mida sa sisestasid, mis saadeti ja mille server sai. Rakendus krüpteerib kontaktid ja summad samamoodi.",
+    "howTitle": "Kuidas see töötab",
+    "howSteps": [
+      {
+        "title": "Võti luuakse sinu poolel",
+        "body": "Kui režiim sisse lülitatakse, loob brauser juhusliku AES-256 võtme. Server saab sellest ainult koopiad, mis on lukustatud sinu parooli, pääsuvõtme või taastekoodiga."
+      },
+      {
+        "title": "Krüpteeritakse enne saatmist",
+        "body": "Tekst, kontakt või summa krüpteeritakse enne, kui see brauserist lahkub. Iga manus saab oma võtme. Server salvestab ainult krüpteeritud stringi (enc:v1:…) ega tee sellega midagi."
+      },
+      {
+        "title": "Dekrüpteeritakse ainult sinu poolel",
+        "body": "Pärast avamist hoiab brauser võtit nii, et leht saab seda kasutada, kuid ei saa selle sisu lugeda."
+      }
+    ],
+    "categoriesTitle": "Mida saad krüpteerida",
+    "categoriesLead": "Neli osa lülitad seadetes sisse eraldi, kas kohe või hiljem. Iga osa lülitab välja ainult need funktsioonid, mis peaksid neid andmeid serveris lugema. Seaded näitavad täpset loetelu enne, kui osa sisse lülitad.",
+    "categories": [
+      {
+        "title": "Tekstid ja märkmed",
+        "body": "Ridade kirjeldused, tekst ridade kohal ja all ning sisemärkmed."
+      },
+      {
+        "title": "Manused ja tšekid",
+        "body": "Dokumentide failid ja kulude tšekid. Igal failil on oma võti ja ka selle nimi ja tüüp on krüpteeritud. Server teab ainult suurust ja üleslaadimise kuupäeva."
+      },
+      {
+        "title": "Kontaktid",
+        "body": "Nimi, aadress, kontaktisik, telefon ja märkus. E-post ainult siis, kui soovid: siis ei saada Billanta sellele kliendile midagi ja sina saadad dokumendi ise või lingiga. Ettevõtte kood, KMKR number ja riik jäävad loetavaks. Äriregister saab ainult ettevõtte koodi ja vastust ei salvestata."
+      },
+      {
+        "title": "Summad",
+        "body": "Hinnad, kogused, käibemaksumäärad, allahindlused, kogusummad ja maksed. Server salvestab nende asemel nullid, nii et ükski tema summa ei sisalda päris summat."
+      }
+    ],
+    "hiddenTitle": "Mida server ei näe (sisse lülitatud osades)",
+    "hidden": [
+      "Ridade kirjeldusi ja märkmeid",
+      "Manuste ja tšekkide sisu, nimesid ja tüüpe",
+      "Kontaktide nimesid, aadresse, telefone ja märkmeid ning soovi korral e-posti aadresse",
+      "Hindu, koguseid, käibemaksu, kogusummasid ja makseid",
+      "Võtit ega parooli, millega see avatakse"
+    ],
+    "visibleTitle": "Mida server näeb alati ja miks",
+    "visible": [
+      "Dokumendi number ja viitenumber – nummerdamiseks ja maksete sidumiseks",
+      "Väljastamise kuupäev ja maksetähtaeg – meeldetuletuste jaoks",
+      "Valuuta ja dokumendi olek",
+      "Kontakti ettevõtte kood, KMKR number ja riik – registrite ja käibemaksu kontrollide jaoks",
+      "Kontakti e-post, kui sa seda ei krüpteeri – et dokumenti saaks saata",
+      "Failide suurused ja üleslaadimise kuupäevad",
+      "Kõik osades, mida sa pole sisse lülitanud"
+    ],
+    "browserTitle": "Mida koostatakse sinu brauseris",
+    "browserLead": "Failid ja arvutused, mis vajavad krüpteeritud andmeid, paneb kokku ainult brauser, kus režiim on avatud.",
+    "browser": [
+      "PDF, ISDOC, UBL ja makse QR-kood",
+      "Dokumentide CSV-eksport raamatupidajale",
+      "Käibedeklaratsioon, kontrollaruanne ja ühendusesisese käibe aruanne",
+      "Otsing krüpteeritud tekstidest ja kontaktidest",
+      "Kliendi link kannab võtit pärast märki #. Brauserid ei saada seda aadressi osa kunagi serverisse, nii et dokumendi avab ainult kliendi brauser."
+    ],
+    "changesTitle": "Mis töötab teisiti",
+    "changes": [
+      "Meeldetuletused sisaldavad ainult dokumendi numbrit, maksetähtaega ja linki, mitte krüpteeritud andmeid.",
+      "Sobiva viitenumbriga makse pakutakse sidumiseks ja sina kinnitad selle. Server ei saa summasid võrrelda.",
+      "Kui krüpteerid kontakti e-posti, ei saada Billanta sellele kontaktile midagi. Saadad dokumendi oma postkastist või lingiga."
+    ],
+    "cspTitle": "Brauser kontrollib, kuhu leht tohib andmeid saata",
+    "cspBody": "Rakendust, dokumentide linke ja seda lehte serveeritakse Content-Security-Policy päisega, mis sisaldab reeglit connect-src 'self'. Brauser ise keeldub siis igast sellise lehe päringust teise serverisse, isegi kui skript seda prooviks. Dekrüpteeritud tekst ei saa sel teel lahkuda.",
+    "cspHow": "Päist saab lugeda igaüks: klõpsa brauseri tööriistades (F12, vahekaart Network) esimesel päringul, lehel endal, ja leia vastuse päistest Content-Security-Policy.",
+    "protectTitle": "Kaitse nõrgendamine nõuab uut kontrolli",
+    "protect": [
+      "Osa krüpteerimise väljalülitamine, avamisviisi eemaldamine või hoidla parooli või taastekoodi asendamine toimib ainult pärast uut kontrolli: kaheastmelise kinnituse koodi, sinu parooli või pääsuvõtmega.",
+      "Sisselogimine või kaheastmeline autentimine hoidlat ei ava. Võtme avab ainult hoidla parool, pääsuvõti või taastekood.",
+      "Oma seadmes saad lasta avamise meelde jätta. Võti salvestatakse brauserisse viisil, mida ei saa lugeda ega kopeerida. Nupp Lukusta või väljalogimine eemaldab selle."
+    ],
+    "limitsTitle": "Kus on piirid",
+    "limitsLead": "Mõned asjad krüpteeritud dokumentidega ei tööta, sest server peaks andmeid lugema. Teised piirangud tulenevad sellest, kuidas veeb töötab.",
+    "limits": [
+      "Saatmine Peppoli kaudu: seadus nõuab, et saadetud XML jääks serverisse loetaval kujul arhiveerituks.",
+      "Kaardimaksed, osamaksed ja summadega AI-soovitused krüpteeritud summadega dokumentide puhul.",
+      "Ekspordid, mida server koostab ilma sinu brauserita, näiteks automaatne varukoopia või failide saatmine raamatupidajale SFTP kaudu: krüpteeritud andmed jäävad neis krüpteerituks. Pohoda, Money S3, CSV ja deklaratsioonid koostab sinu brauser pärast avamist.",
+      "AI saab krüpteeritud teksti või tšeki alles pärast sinu selgesõnalist kinnitust. See läbib serverit üks kord ja seda ei salvestata.",
+      "Rakenduse koodi edastab meie server. Kui see oleks ohustatud, võiks see edastada teistsugust koodi. Koodi ja räside avaldamine teeb sellise muudatuse tuvastatavaks, kuid ei takista seda iseenesest.",
+      "Kui saadad krüpteeritud dokumendi koos PDF-iga e-postiga, läbib fail serverit üks kord, sest sealt e-kirjad saadetakse. Rakendus annab sulle sellest enne teada ja server seda ei salvesta ega logi. Kui saadad ainult lingi, ei saa server krüpteeritud andmeid kunagi.",
+      "Reegel connect-src kehtib otse laaditud lehele. Kui liigud avalikult veebilehelt rakendusse ilma uuesti laadimata, kehtib lehe reegel, kust tulid, kuni lehe uuesti laadid.",
+      "Igaüks, kellel on juurdepääs sinu avatud brauserile, näeb andmeid. Režiim kaitseb serveri eest, mitte kellegi eest sinu arvuti taga.",
+      "Kui unustad nii parooli kui ka taastekoodi ja sul pole pääsuvõtit, ei saa keegi krüpteeritud andmeid taastada, ka mitte meie."
+    ],
+    "verifyTitle": "Koodi kontroll",
+    "verifyLead": "Iga ehitus kirjutab krüpteerimiskoodi SHA-256 räsid avalikku faili. Sinu brauser saab need siinsamas uuesti välja arvutada.",
+    "planned": [
+      "Avaldame krüpteerimiskoodi koopia ka eraldi GitHubi repositooriumis, nii et selle ajalugu on avalik ka väljaspool meie serverit."
+    ]
+  },
+  "partnerSegments": {
+    "common": {
+      "contact": "Räägi meiega",
+      "hubCrumb": "Partneritele",
+      "faqTitle": "Partnerite küsimused",
+      "allSegments": "Kõik partnerprogrammid"
+    },
+    "how": {
+      "title": "Kuidas see partnerite jaoks töötab",
+      "lead": "Pole nimekirju ega ükshaaval loodud kontosid. Sinu inimesed registreeruvad ise ja sinu soodustus on juba rakendatud.",
+      "steps": {
+        "code": {
+          "title": "Anname sulle koodi",
+          "body": "Üks grupikood kokkulepitud soodustusega: tasuta periood, allahindlus või lisakrediit."
+        },
+        "share": {
+          "title": "Saad QR-koodi, plakati ja lingi",
+          "body": "Prindi plakat, pane QR-kood slaidile või kleebi link oma uudiskirja või grupivestlusesse."
+        },
+        "scan": {
+          "title": "Liikmed skannivad ja ongi sees",
+          "body": "Iga inimene avab lingi, seadistab oma ettevõtte ja hakkab arveid väljastama. Enne võivad nad proovida demo ilma registreerumata."
+        },
+        "track": {
+          "title": "Näed registreerumisi ja teenid krediiti",
+          "body": "Näed, mitu inimest sinu koodi kaudu liitus, ja saad krediiti iga eest, kes hakkab maksma (vaikimisi kuni {reward} krediiti esimese makse põhjal, 1 krediit = 1 CZK)."
+        }
+      }
+    },
+    "contact": {
+      "title": "Seadistame selle",
+      "body": "Kirjuta paar rida oma grupist ja sellest, kui palju inimesi selles on. Vastame kahe tööpäeva jooksul koodi ja soovitatud soodustusega.",
+      "mail": "Saada e-kiri",
+      "about": "Kontaktandmed"
+    },
+    "hub": {
+      "eyebrow": "Partnerprogrammid",
+      "title": "Too Billanta oma inimesteni",
+      "seoTitle": "Partnerprogrammid – kursused, kaastöötamiskeskused, kogukonnad, pangad",
+      "lead": "Kursused, kaastöötamiskeskused, kogukonnad, koolid, sisuloojad, raamatupidajad ja pangad: igaüks saab kogu grupile ühe koodi, liikmetele soodustuse ja krediiti iga ettevõtte eest, mis hakkab maksma.",
+      "more": "Vaata pakkumist",
+      "mailSubject": "Partnerlus Billantaga",
+      "directory": "Partnerite kataloog",
+      "segments": {
+        "courses": {
+          "title": "Ettevõtluse alustamise kursused",
+          "body": "Ümberõppe- ja alustamiskursused, inkubaatorid. Osalejad väljastavad arveid kursuse ajal tasuta."
+        },
+        "coworkings": {
+          "title": "Kaastöötamiskeskused",
+          "body": "Üks püsiv QR-kood kõigile liikmetele, plakat seinale ja krediit keskusele."
+        },
+        "communities": {
+          "title": "Kogukonnad ja ühingud",
+          "body": "FIE-de ühingud, ametiliidud, Facebooki ja Discordi grupid. Liikmekood ja soovi korral ettekanne."
+        },
+        "expats": {
+          "title": "Välismaalased ja digitaalsed nomaadid",
+          "body": "Arved inglise keeles, EUR ja CZK, pöördmaksustamine. Kolimisagentuuridele ja välismaalaste gruppidele."
+        },
+        "schools": {
+          "title": "Koolid",
+          "body": "Tunnid arveldamisest ja ettevõtte pidamisest, klassi demoga."
+        },
+        "creators": {
+          "title": "Sisuloojad",
+          "body": "Oma kood sinu jälgijatele ja krediit iga ettevõtte eest, mis jääb."
+        },
+        "events": {
+          "title": "Üritused ja messid",
+          "body": "Kood konverentsi, messi või kohtumise osalejatele."
+        },
+        "accountants": {
+          "title": "Raamatupidajad",
+          "body": "Kirje raamatupidajate kataloogis, juurdepääs klientide ettevõtetele ja eksportidele."
+        },
+        "banks": {
+          "title": "Pangad",
+          "body": "Pakkumine ärikonto klientidele, pangasünkroonimine ja ühisbrändiga koodid."
+        },
+        "hosting": {
+          "title": "Majutusteenuse pakkujad",
+          "body": "Mänguserverite, veebi- ja VPS-majutuse pakkujad. Kood klientidele, kes ajavad oma serveris äri, ja krediit iga eest, kes hakkab maksma."
+        },
+        "sellers": {
+          "title": "E-kaubanduse platvormid",
+          "body": "E-poe platvormid, makselahendused ja e-kaubanduse agentuurid. Kood kaupmeestele ja krediit iga eest, kes hakkab maksma."
+        }
+      }
+    },
+    "courses": {
+      "eyebrow": "Alustamis- ja ümberõppekursustele",
+      "title": "Sinu osalejad alustavad ettevõtlusega. Nende arveldus võib alata juba tunnis.",
+      "seoTitle": "Arveldus ettevõtluse alustamise kursustele ja inkubaatoritele",
+      "lead": "Töötukassa ümberõppekursustele, alustamisprogrammidele nagu CzechInvesti omad ja inkubaatoritele. Osalejad väljastavad oma esimese arve kursuse ajal tasuta koodiga, mille jagad esimeses tunnis.",
+      "demoButton": "Ava tühi demo",
+      "offerTitle": "Mida pakume sinu kursusele",
+      "offers": {
+        "free": {
+          "title": "Tasuta kursuse ajal",
+          "body": "Osalejad kasutavad tasulist paketti tasuta kogu kursuse vältel ja veidi kauemgi, nii et ka esimesed päris arved on kaetud."
+        },
+        "code": {
+          "title": "Üks kood kogu grupile",
+          "body": "Üks QR-kood või salasõna iga kursuse jaoks. Kellelgi pole vaja e-posti aadresse koguda ega kontosid luua."
+        },
+        "lessons": {
+          "title": "Valmis tunnid",
+          "body": "Lühikesed tunnid arveldamisest, käibemaksust ja maksetest, mida lektorid saavad kasutada sellisena, nagu need on, või valida neist osi."
+        },
+        "empty": {
+          "title": "Start „just asutatud“",
+          "body": "Demo avaneb tühja uue ettevõttena: näidisdokumente pole, ainult seaded, mida algaja vajab."
+        },
+        "noAccounts": {
+          "title": "Igaüks seadistab oma ettevõtte",
+          "body": "Osalejad sisestavad oma registrikoodi ja pangakonto. Andmed kuuluvad neile, mitte kursusele."
+        },
+        "lecturer": {
+          "title": "Abi lektoritele",
+          "body": "Tutvustame lektoritele rakendust hea meelega enne esimest kursust, veebis, umbes pooletunnise ajaga."
+        }
+      },
+      "lesson": {
+        "title": "Tund, mis lõpeb päris arvega",
+        "lead": "Lihtne kava, mis mahub ühte tundi:",
+        "points": [
+          "Mida peab kehtiv arve sisaldama ja miks",
+          "Uue ettevõtte seadistamine: registrikood, aadress, pangakonto",
+          "Esimese arve väljastamine QR-maksekoodiga",
+          "Makse sisestamine ja viisaka meeldetuletuse saatmine",
+          "Mida raamatupidaja või maksuamet aasta lõpus tahab"
+        ],
+        "link": "Tunnid koolidele ja kursustele"
+      },
+      "faq": [
+        {
+          "q": "Kes saab kursuste pakkumist kasutada?",
+          "a": "Iga kursus, mis aitab inimestel ettevõtlusega alustada: ümberõppekursused, alustamisprogrammid, inkubaatorid ja kiirendid. Kirjuta meile ja seadistame koodi sinu järgmisele kursusele."
+        },
+        {
+          "q": "Mis juhtub, kui tasuta periood lõpeb?",
+          "a": "Osalejad võivad jääda tasuta paketti või valida tasulise. Midagi ei võeta automaatselt ja keegi ei kaota oma arveid."
+        },
+        {
+          "q": "Kas osalejad saavad harjutada ka ilma päris ettevõtteta?",
+          "a": "Jah. Tühi demo töötab ilma registreerumata ja demoettevõtte saab hiljem päris kontole üle viia."
+        },
+        {
+          "q": "Kas kursus näeb osalejate arveid?",
+          "a": "Ei. Kursus näeb ainult seda, mitu inimest tema koodi kaudu liitus. Iga ettevõtte andmed jäävad privaatseks."
+        }
+      ],
+      "mailSubject": "Billanta meie kursusele",
+      "contactTitle": "Hangi kood oma järgmisele kursusele",
+      "contactBody": "Kirjuta, millal kursus algab ja kui palju on osalejaid. Saadame koodi, plakati ja tunnid enne esimest tundi."
+    },
+    "coworkings": {
+      "eyebrow": "Kaastöötamiskeskustele",
+      "title": "Üks QR-kood seinal, soodustus igale liikmele",
+      "seoTitle": "Arvelduse soodustus kaastöötamiskeskuse liikmetele",
+      "lead": "Enamik kaastöötamiskeskuse liikmeid on vabakutselised, kes väljastavad arveid igal kuul. Anna neile liikmesuse osana parem start Billantas ühe püsiva koodiga, mida pole kunagi vaja uuendada.",
+      "demoButton": "Proovi demot",
+      "offerTitle": "Mida pakume sinu kaastöötamiskeskusele",
+      "offers": {
+        "permanent": {
+          "title": "Püsiv kood",
+          "body": "Üks QR-kood ja salasõna kõigile liikmetele, nüüd ja hiljem. Uued liikmed kasutavad lihtsalt sama koodi."
+        },
+        "benefit": {
+          "title": "Liikmesoodustus",
+          "body": "Tasuta periood või allahindlus tasulisele paketile, mille saad lisada liikmesuse hüvede hulka."
+        },
+        "credit": {
+          "title": "Krediit keskusele",
+          "body": "Iga liikmeettevõtte eest, mis hakkab maksma, saab keskus krediiti (vaikimisi kuni {reward} krediiti esimese makse põhjal). Suuremad kokkulepped sõlmime eraldi."
+        },
+        "poster": {
+          "title": "Plakat seinale",
+          "body": "Prinditav A4- või A3-plakat sinu koodiga kööki, vastuvõttu või koosolekuruumi."
+        },
+        "qr": {
+          "title": "QR-kood ekraanidele ja vestlustesse",
+          "body": "Sama kood töötab fuajee ekraanil, sinu uudiskirjas või liikmete grupivestluses."
+        },
+        "members": {
+          "title": "Sinu jaoks pole halduslikku tööd",
+          "body": "Liikmed registreeruvad ise. Sa ei halda kontosid, litsentse ega lahkumisi."
+        }
+      },
+      "faq": [
+        {
+          "q": "Kas kood aegub kunagi?",
+          "a": "Ei, kaastöötamiskeskuse kood on püsiv, kui sa ei palu meil seda muuta. Täna prinditud plakatid töötavad edasi."
+        },
+        {
+          "q": "Kas peame ise Billantat kasutama?",
+          "a": "Ei. Krediiti saab kasutada teie enda tellimuse eest, kui seda kasutate, ja suurematele kogukondadele lepime kokku teistsuguse preemia."
+        },
+        {
+          "q": "Kas näeme, kes registreerus?",
+          "a": "Näed registreerumiste ja maksvate ettevõtete arvu, mitte nende nimesid ega arveid."
+        }
+      ],
+      "mailSubject": "Billanta meie kaastöötamiskeskusele",
+      "contactTitle": "Hangi kood oma kaastöötamiskeskusele",
+      "contactBody": "Kirjuta meile ruumi nimi ja ligikaudne liikmete arv. Saadame koodi ja prinditava plakati."
+    },
+    "communities": {
+      "demoButton": "Proovi demot",
+      "eyebrow": "Kogukondadele ja ühingutele",
+      "title": "Liikmesoodustus, mida sinu kogukond päriselt kasutab",
+      "seoTitle": "Arvelduse soodustus ühingutele ja vabakutseliste kogukondadele",
+      "lead": "FIE-de ühingutele, ametiliitudele ja kutseühendustele ning vabakutseliste Facebooki või Discordi kogukondadele. Üks liikmekood, soovi korral ettekanne arveldamisest ja krediit kogukonnale.",
+      "offerTitle": "Mida pakume sinu kogukonnale",
+      "offers": {
+        "code": {
+          "title": "Liikmekood",
+          "body": "Üks kood kõigile liikmetele, mida jagad uudiskirjas, liikmealas või kinnitatud postituses."
+        },
+        "benefit": {
+          "title": "Soodustus liikmetele",
+          "body": "Tasuta periood või allahindlus tasulisele paketile – konkreetne hüve, mida saad oma pakkumises nimetada."
+        },
+        "talk": {
+          "title": "Ettekanne või veebiseminar (valikuline)",
+          "body": "Lühike praktiline sessioon arveldamisest, käibemaksu tähtaegadest ja õigel ajal raha kättesaamisest. Ilma müügijututa."
+        },
+        "credit": {
+          "title": "Krediit kogukonnale",
+          "body": "Iga liikmeettevõtte eest, mis hakkab maksma, teenib kogukond krediiti (vaikimisi kuni {reward} krediiti esimese makse põhjal)."
+        },
+        "online": {
+          "title": "Loodud veebigruppidele",
+          "body": "Link ja QR-kood, mis töötavad postituses, vestluses või otseülekandes. Liikmed võivad enne proovida demot ilma registreerumata."
+        },
+        "members": {
+          "title": "Liikmed jäävad iseseisvaks",
+          "body": "Igal liikmel on oma ettevõte ja andmed. Kogukond ei halda kellegi kontot."
+        }
+      },
+      "faq": [
+        {
+          "q": "Kas grupil on minimaalne suurus?",
+          "a": "Ei. Kolmekümne liikmega kohalik ühing on sama oodatud kui tuhandetega grupp."
+        },
+        {
+          "q": "Millest ettekanne räägib?",
+          "a": "Sellest, mida sinu liikmed vajavad: esimene arve, käibemaksukohustuslaseks registreerimise piirmäärad, meeldetuletused, koostöö raamatupidajaga. Umbes 30–45 minutit, veebis või kohapeal."
+        },
+        {
+          "q": "Kas näeme, mida meie liikmed arveldavad?",
+          "a": "Ei. Näed ainult, mitu liiget liitus ja mitu maksab. Nende ettevõtted jäävad privaatseks."
+        }
+      ],
+      "mailSubject": "Billanta meie kogukonnale",
+      "contactTitle": "Hangi liikmekood",
+      "contactBody": "Räägi meile oma kogukonnast ja sellest, kas soovid ettekannet. Saadame koodi, QR-koodi ja lühikese teksti sinu liikmetele."
+    },
+    "banks": {
+      "demoButton": "Proovi demot",
+      "eyebrow": "Pankadele",
+      "title": "Arveldus sinu ärikonto klientidele",
+      "seoTitle": "Partnerlus pankadele – arveldus äriklientidele",
+      "lead": "Väikeettevõtted avavad sinu juures konto ja otsivad siis võimalust arveid väljastada. Paku neile Billantat konto osana: arved sinu kontonumbri ja QR-maksega, automaatselt seotud maksed ja ühisbrändiga kood.",
+      "offerTitle": "Mida partnerlus võib sisaldada",
+      "offers": {
+        "clients": {
+          "title": "Pakkumine uutele ärikontodele",
+          "body": "Tasuta periood või allahindlus klientidele, kes avavad ärikonto, jagatuna sinu rakenduses, kontoris või tervitus-e-kirjas."
+        },
+        "sync": {
+          "title": "Pangasünkroonimine ja maksete sidumine",
+          "body": "Laekuvad maksed seotakse arvetega automaatselt, nii et sinu kliendid näevad, mis on makstud, ilma väljavõtteid eksportimata."
+        },
+        "cobranded": {
+          "title": "Ühisbrändiga koodid",
+          "body": "Kood ja maandumisleht mõlema brändiga ning soodustusega, mille sa oma klientidele valid."
+        },
+        "onboarding": {
+          "title": "Kiire start uutele ettevõtetele",
+          "body": "Paljud uued kontoomanikud asutavad ettevõtet. Nad saavad minutitega valmis arve sinu konto ja QR-koodiga."
+        },
+        "api": {
+          "title": "Integratsioon",
+          "body": "API ja veebikonksud arvete ja maksete jaoks ning otsene väljavõtteühendus, kui sinu pank seda pakub."
+        },
+        "security": {
+          "title": "Andmekaitse sisse ehitatud",
+          "body": "Iga ettevõtte andmed on andmebaasi tasemel isoleeritud, koos varukoopiate ja auditilogiga."
+        }
+      },
+      "models": {
+        "title": "Kuidas saame koostööd teha",
+        "lead": "Kohandame ulatuse pangale, lihtsast koodist sügavama integratsioonini:",
+        "points": [
+          "Soodustuskood ärikonto klientidele koos registreerumiste aruandlusega",
+          "Ühisbrändiga maandumisleht ja materjalid kontoritele",
+          "Väljavõtteühendus maksete automaatseks sidumiseks",
+          "Piloot piiratud kliendigrupiga enne laiemat käivitamist"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Kas kliendid vajavad Billanta kasutamiseks kontot sinu pangas?",
+          "a": "Ei. Billanta töötab iga pangaga. Partnerlus annab sinu klientidele soodustuse ja sujuvama alguse sinu kontoga."
+        },
+        {
+          "q": "Kas Billanta näeb klientide pangaandmeid?",
+          "a": "Ainult seda, mille klient ise ühendab, ja ainult maksete sidumiseks arvetega. Iga ettevõtte andmed jäävad privaatseks."
+        },
+        {
+          "q": "Kui kaua piloot kestab?",
+          "a": "Soodustuskood võib käivituda päevadega. Väljavõtte integratsioon sõltub panga liidesest; plaani lepime kokku koos."
+        }
+      ],
+      "mailSubject": "Billanta ja meie pank",
+      "contactTitle": "Räägime partnerlusest",
+      "contactBody": "Kirjuta meile kontaktisiku nimi ja see, mida sa silmas pead. Valmistame ette sinu pangale kohandatud ettepaneku."
+    },
+    "hosting": {
+      "demoButton": "Proovi demot",
+      "eyebrow": "Majutusteenuse pakkujatele",
+      "title": "Arveldus klientidele, kes teenivad sinu serverites",
+      "seoTitle": "Partnerprogramm mänguserverite ja veebimajutuse pakkujatele",
+      "lead": "Minecrafti ja teiste mänguserverite, veebimajutuse ja VPS-i pakkujatele. Paljud sinu kliendid müüvad Tebexi kaudu rankisid, peavad e-poodi või väljastavad klientidele arveid. Anna neile sobiv arveldus ühe meie koodiga.",
+      "offerTitle": "Mida pakume sulle ja sinu klientidele",
+      "offers": {
+        "code": {
+          "title": "Kood sinu klientidele",
+          "body": "Üks kood sinu kliendialale, teadmusbaasi, uudiskirja või Discordi. Kliendid registreeruvad ise."
+        },
+        "benefit": {
+          "title": "Hüve, mida nad kasutavad",
+          "body": "Tasuta periood või allahindlus tasulisele paketile, sinuga kokku lepitud. Midagi konkreetset, mida oma majutuspakettide kõrval välja tuua."
+        },
+        "credit": {
+          "title": "Krediit sulle",
+          "body": "Iga kliendiettevõtte eest, mis hakkab maksma, saad krediiti (vaikimisi kuni {reward} krediiti esimese makse põhjal)."
+        },
+        "guide": {
+          "title": "Juhend sinu klientidele",
+          "body": "Lühike artikkel Tebexi või e-poe tulust: mis loetakse tuluks, välisvaluuta, käibemaksu piirmäär. Tasuta avaldamiseks sinu veebilehel."
+        },
+        "listing": {
+          "title": "Koht meie partnerite lehel",
+          "body": "Sinu nõusolekul lisame sind Billanta partnerite hulka avalikustatud partnerlingiga."
+        },
+        "private": {
+          "title": "Klientide andmed jäävad nende omaks",
+          "body": "Näed, mitu klienti tuli ja mitu maksab. Nende arveid sa kunagi ei näe."
+        }
+      },
+      "customers": {
+        "title": "Millega sinu kliendid tegelevad",
+        "lead": "Tüüpilised küsimused inimestelt, kes teenivad serveri või veebilehega:",
+        "points": [
+          "Tebexi väljamaksed tulevad eurodes, naelades või dollarites ja need tuleb maksude jaoks kroonidesse ümber arvestada.",
+          "Kiiresti kasvav server või pood võib käibemaksukohustuslaseks registreerimise piirmäära märkamatult ületada. Billanta näitab, kus nad on.",
+          "Sponsorid, partnerid ja kliendid tahavad korralikku arvet QR-maksekoodiga.",
+          "Platvormidelt tulev tulu saabub ilma arveta, kuid see tuleb ikkagi kirja panna."
+        ],
+        "note": "Billanta loeb Tebexi, BuiltByBiti, Paddle'i või Gumroadi väljamaksed nende ekspordist ja valmistab ette dokumendid."
+      },
+      "faq": [
+        {
+          "q": "Kas töötate ainult Minecrafti majutajatega?",
+          "a": "Ei. Oodatud on iga Tšehhi või Slovakkia mänguserverite, veebi- või VPS-majutuse pakkuja, kelle kliendid ajavad äri."
+        },
+        {
+          "q": "Kas saame koodi oma kliendialale panna?",
+          "a": "Jah. Saad lingi ja QR-koodi, mis töötavad kliendialas, e-kirjas või Discordi sõnumis."
+        },
+        {
+          "q": "Kas vajate midagi meie süsteemidest?",
+          "a": "Ei. Midagi pole vaja integreerida. Kliendid registreeruvad lingi kaudu ise."
+        }
+      ],
+      "mailSubject": "Billanta meie majutuse klientidele",
+      "contactTitle": "Hangi kood oma klientidele",
+      "contactBody": "Räägi meile oma majutusteenusest ja klientidest. Saadame koodi, QR-koodi ja lühikese teksti, mida saad kasutada."
+    },
+    "sellers": {
+      "demoButton": "Proovi demot",
+      "eyebrow": "E-kaubanduse platvormidele",
+      "title": "Arveldus kaupmeestele, kes müüvad sinu kaudu",
+      "seoTitle": "Partnerprogramm e-poe platvormidele ja makselahendustele",
+      "lead": "E-poe platvormidele, turuplatsidele, makselahendustele ja e-kaubanduse agentuuridele. Lisaks tellimustele tegelevad sinu kaupmehed ettevõtetele väljastatavate arvete, kaardimaksete väljamaksete ja raamatupidaja paberitega. Anna neile selleks arveldus ühe meie koodiga.",
+      "offerTitle": "Mida pakume sulle ja sinu kaupmeestele",
+      "offers": {
+        "code": {
+          "title": "Kood sinu kaupmeestele",
+          "body": "Üks kood sinu halduskeskkonda, abikeskusesse, uudiskirja või uute poodide sisseelamisse. Kaupmehed registreeruvad ise."
+        },
+        "benefit": {
+          "title": "Hüve, mida nad kasutavad",
+          "body": "Tasuta periood või allahindlus tasulisele paketile, sinuga kokku lepitud. Midagi konkreetset sinu lisateenuste nimekirja."
+        },
+        "credit": {
+          "title": "Krediit sulle",
+          "body": "Iga kaupmehe ettevõtte eest, mis hakkab maksma, saad krediiti (vaikimisi kuni {reward} krediiti esimese makse põhjal)."
+        },
+        "api": {
+          "title": "API ja veebikonksud",
+          "body": "Kes tahab rohkem, saab Billanta ühendada REST API ja veebikonksude kaudu. Sinu platvormi jaoks meil valmis lisamoodulit veel pole ja räägime sellest hea meelega."
+        },
+        "guide": {
+          "title": "Juhend sinu kaupmeestele",
+          "body": "Lühike artikkel e-poe arveldusest: arved ettevõtetele, kaardimaksed, välisvaluuta ja käibemaksu piirmäär. Tasuta avaldamiseks sinu veebilehel."
+        },
+        "private": {
+          "title": "Kaupmeeste andmed jäävad nende omaks",
+          "body": "Näed, mitu kaupmeest tuli ja mitu maksab. Nende arveid sa kunagi ei näe."
+        }
+      },
+      "customers": {
+        "title": "Millega sinu kaupmehed tegelevad",
+        "lead": "Tüüpilised küsimused väikestelt e-poodidelt ja müüjatelt:",
+        "points": [
+          "Stripe'i, PayPali või Revoluti väljamaksed tuleb arvetega siduda. Billanta oskab neid sisse lugeda.",
+          "Välismaale müümine tähendab arveid eurodes keskpanga kursiga ja käibemaksu jaoks ümberarvestust kroonidesse.",
+          "Äriklientid tahavad korralikku arvet ettevõtte koodi, KMKR numbri ja QR-maksekoodiga, mitte ainult tellimuse kinnitust.",
+          "Kuu lõpus tahab raamatupidaja pabereid ühes kohas ja vormingus, mida ta saab importida."
+        ],
+        "note": "Billanta ei väljasta tellimuste kohta dokumente iseseisvalt. Ühenduse konkreetse platvormiga saab ehitada API kaudu."
+      },
+      "faq": [
+        {
+          "q": "Kellele partnerlus on mõeldud?",
+          "a": "E-poe platvormidele, turuplatsidele, makselahendustele, e-kaubanduse agentuuridele ja kõigile teistele, kes töötavad kaupmeestega Tšehhis või Slovakkias."
+        },
+        {
+          "q": "Kas peame midagi integreerima?",
+          "a": "Ei. Piisab lingi või koodi jagamisest. API-integratsioon on võimalus, mitte nõue."
+        },
+        {
+          "q": "Kus saame koodi avaldada?",
+          "a": "Kõikjal: oma halduskeskkonnas, abikeskuses, e-kirjas või veebiseminaril. Saad lingi, QR-koodi ja lühikese teksti."
+        }
+      ],
+      "mailSubject": "Billanta meie kaupmeestele",
+      "contactTitle": "Hangi kood oma kaupmeestele",
+      "contactBody": "Räägi meile oma platvormist ja kaupmeestest. Saadame koodi, QR-koodi ja lühikese teksti, mida saad kasutada."
+    },
+    "expats": {
+      "eyebrow": "Välismaalastele ja digitaalsetele nomaadidele",
+      "title": "Arveldus Tšehhis ja Slovakkias inglise keeles",
+      "seoTitle": "Arveldus välismaalastele ja vabakutselistele Tšehhis ja Slovakkias",
+      "lead": "Välismaalastele, kellel on Tšehhis või Slovakkias ettevõtjaluba või ettevõte, ning kolimisagentuuridele, välismaalaste gruppidele ja kaastöötamiskeskustele, kes neid aitavad. Rakendus ja arved räägivad inglise keelt, reeglid on kohalikud.",
+      "demoButton": "Ava demo inglise keeles",
+      "offerTitle": "Mida saad",
+      "offers": {
+        "english": {
+          "title": "Rakendus ja arved inglise keeles",
+          "body": "Kasuta kogu rakendust inglise keeles ja väljasta arveid inglise keeles või kahes keeles kõrvuti."
+        },
+        "currencies": {
+          "title": "EUR, CZK ja muud valuutad",
+          "body": "Väljasta arveid eurodes või mis tahes muus valuutas. Käibemaks Tšehhi kroonides lisatakse Tšehhi Rahvuspanga kursi järgi."
+        },
+        "reverseCharge": {
+          "title": "Pöördmaksustamine ELi klientidele",
+          "body": "Arvetel teiste ELi riikide käibemaksukohustuslastele on õige märkus ja käibemaksu tasub klient."
+        },
+        "checks": {
+          "title": "Kontroll enne saatmist",
+          "body": "Rakendus hoiatab, kui midagi seadusega nõutud puudub, nii et Tšehhi raamatupidaja ei saada arvet tagasi."
+        },
+        "recurring": {
+          "title": "Korduvad arved",
+          "body": "Igakuine tasu välismaisele kliendile võib minna välja iseenesest, kohalikele klientidele koos QR-koodiga."
+        },
+        "remote": {
+          "title": "Töötab kõikjal",
+          "body": "Brauseris ja telefonis, Prahast, Bratislavast või kust tahes mujalt."
+        }
+      },
+      "musts": {
+        "title": "Mida peab Tšehhi või Slovakkia arve sisaldama",
+        "lead": "Lühiversioon vabakutselisele või väikeettevõttele:",
+        "points": [
+          "Sinu nimi või ärinimi, aadress ja ettevõtte kood (IČO)",
+          "Kliendi nimi ja aadress ning tema kood ja KMKR number, kui need on olemas",
+          "Unikaalne arve number, väljastamise kuupäev ja maksetähtaeg",
+          "Mida tarnisid, kogus ja hind",
+          "Kui oled käibemaksukohustuslane: sinu KMKR number, maksustatava tehingu kuupäev, määr ja käibemaksu summa, Tšehhis CZK-des ja Slovakkias EUR-ides",
+          "Kui sa pole käibemaksukohustuslane, on hea tava see arvel välja öelda",
+          "Käibemaksukohustuslasest ELi kliendi puhul: mõlemad KMKR numbrid ja pöördmaksustamise märkus"
+        ],
+        "note": "Kokkuvõte, mitte maksunõuanne. Üksikasjad sõltuvad sinu olukorrast; allolevad juhendid lähevad sügavamale.",
+        "readMore": "Loe edasi",
+        "links": {
+          "requiredFields": "Kohustuslike andmete kontroll",
+          "currencies": "Arved välisvaluutas",
+          "bilingual": "Kakskeelsed arved",
+          "fx": "Tšehhi Rahvuspanga valuutakursid",
+          "identified": "Identifitseeritud isik käibemaksu mõttes",
+          "vatFiling": "Käibedeklaratsioon ja kontrollaruanne"
+        }
+      },
+      "faq": [
+        {
+          "q": "Kas pean selle kasutamiseks oskama tšehhi või slovaki keelt?",
+          "a": "Ei. Rakendus, arved, e-kirjad klientidele ja abi on saadaval inglise keeles."
+        },
+        {
+          "q": "Kas saan Tšehhist arveldada eurodes?",
+          "a": "Jah. Saad arveldada EUR-ides või muus valuutas. Kui oled Tšehhi käibemaksukohustuslane, näidatakse käibemaksu summat ka CZK-des, mille rakendus täidab Tšehhi Rahvuspanga kursi järgi."
+        },
+        {
+          "q": "Minu klient on Saksamaa ettevõte. Mis muutub?",
+          "a": "Kui ta on käibemaksukohustuslane, läheb arve tavaliselt ilma Tšehhi käibemaksuta pöördmaksustamisega ja mõlema KMKR numbriga. Võib-olla pead esitama ka ühendusesisese käibe aruande."
+        },
+        {
+          "q": "Aitame välismaalastel kolida. Kas saame seda oma klientidele pakkuda?",
+          "a": "Jah. Anname sinu klientidele soodustusega koodi ja sa teenid krediiti iga ettevõtte eest, mis hakkab maksma."
+        }
+      ],
+      "mailSubject": "Billanta välismaalastele",
+      "contactTitle": "Aitad välismaalastel sisse elada?",
+      "contactBody": "Kolimisagentuurid, välismaalaste kogukonnad ja kaastöötamiskeskused saavad koodi oma klientidele või liikmetele. Kirjuta meile inglise, tšehhi või slovaki keeles."
+    }
   }
 }
