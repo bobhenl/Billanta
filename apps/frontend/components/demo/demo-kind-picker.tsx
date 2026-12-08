@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { signOut } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
@@ -12,6 +12,7 @@ import { DEMO_KINDS, DEMO_VIEW_ROLES, PACK_DEMO_KINDS, type AnyDemoKind, type De
 import { DEMO_SCENARIOS, scenarioFits, scenarioKind, type DemoScenarioKey } from '@/lib/demo-scenarios';
 import { clearOfflineData } from '@/lib/offline-outbox';
 import { cn } from '@/lib/utils';
+import { useMarketingCountry } from '@/components/marketing-country';
 
 type Country = 'CZ' | 'SK';
 const COUNTRY: Record<DemoKind, Country> = {
@@ -79,6 +80,14 @@ export function DemoKindPicker({
   const [country, setCountry] = useState<string>(
     preselectedKind ? COUNTRY[preselectedKind] : initialCountry && packCountries.includes(initialCountry) ? initialCountry : defaultCountryFor(locale, countries)
   );
+  // The site's country (the header pick, else the CDN guess) once the browser knows it, unless a link
+  // or the visitor chose here. A pick here moves the header too, like /pricing and the guest form.
+  const site = useMarketingCountry(country);
+  const chose = useRef(!!preselectedKind || (!!initialCountry && packCountries.includes(initialCountry)));
+  useEffect(() => {
+    if (!chose.current && site.chosen && countries.includes(site.chosen)) setCountry(site.chosen);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [site.chosen]);
   const [busy, setBusy] = useState<AnyDemoKind | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [empty, setEmpty] = useState<boolean>(preselected?.empty ?? false);
@@ -145,7 +154,17 @@ export function DemoKindPicker({
           <div className="flex flex-wrap gap-2">
             {countries.map((c) => (
               <label key={c} className={chip(country === c)}>
-                <input type="radio" name="demo-country" className="sr-only" checked={country === c} onChange={() => setCountry(c)} />
+                <input
+                  type="radio"
+                  name="demo-country"
+                  className="sr-only"
+                  checked={country === c}
+                  onChange={() => {
+                    chose.current = true;
+                    setCountry(c);
+                    site.pick(c);
+                  }}
+                />
                 {c === 'CZ' || c === 'SK' ? t(`country.${c}`) : regionName(c)}
               </label>
             ))}

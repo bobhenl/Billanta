@@ -4,6 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { GuideSection } from '@/components/public-tools/guide-page';
+import { TemplatesCountryNote } from '@/components/marketing-country-scope';
+import { templateLawCountry } from '@/lib/marketing-copy';
+import { pricingCountries } from '@/lib/pricing-caps';
 import { InvoiceTemplateSample, LawLink, TemplateTabs, templateMetadata } from '@/components/public-tools/invoice-template';
 import { RelatedTools, ToolHeader } from '@/components/public-tools/parts';
 import { RemindersLink } from '@/components/public-tools/payment-reminder';
@@ -65,6 +68,7 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
       />
       <TemplateTabs current={slug} />
       <ToolHeader hubHref="/invoice-templates" hubLabel={t('indexName')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={t(`${k}.lead`)} icon={tpl.icon} />
+      <TemplatesCountryNote defaultCountry={pricingCountries(locale).defaultCountry} law={templateLawCountry(locale)} className="mt-6 max-w-3xl" />
 
       <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start">
         <div className="min-w-0 lg:sticky lg:top-24 lg:order-2">

@@ -20,7 +20,7 @@
     "primaryNavigation": "Navigation principale",
     "time": "Temps",
     "reports": "Rapports",
-    "activity": "Historique des modifications"
+    "activity": "Journal d’activité"
   },
   "theme": {
     "toggle": "Changer de thème",
@@ -124,8 +124,7 @@
       },
       "bankSync": {
         "title": "Paiements bancaires et PayPal rapprochés automatiquement",
-        "fio": "Connectez Fio, une autre banque via PSD2 ou PayPal : les factures payées sont marquées toutes seules.",
-        "psd2": "Connectez votre banque via PSD2, PayPal ou Stripe : les factures payées sont marquées toutes seules.",
+        "fio": "Connectez Fio, PayPal ou Stripe, ou importez un relevé de toute autre banque : les factures payées sont marquées toutes seules.",
         "other": "Connectez PayPal ou Stripe, ou importez un relevé de votre banque : les factures payées sont marquées toutes seules."
       },
       "reminders": {
@@ -213,7 +212,7 @@
         },
         "getPaid": {
           "title": "Des paiements rapprochés automatiquement",
-          "description": "Depuis Fio, une autre banque via PSD2 ou PayPal. Chaque facture indique ce qui vous reste après impôt sur le revenu et cotisations.",
+          "description": "Depuis Fio, PayPal, Stripe ou un relevé bancaire importé. Chaque facture indique ce qui vous reste après impôt sur le revenu et cotisations.",
           "highlight": "Il vous reste : le montant net"
         }
       }
@@ -292,7 +291,11 @@
         },
         "countries": {
           "q": "Puis-je utiliser Billanta en dehors de la Tchéquie et de la Slovaquie ?",
-          "a": "Oui. Les entreprises d’Autriche, de Chypre, du Danemark, d’Estonie, de Finlande, d’Allemagne, d’Irlande, de Lettonie, de Lituanie, du Luxembourg, de Malte, des Pays-Bas, de Suède, du Royaume-Uni, des États-Unis, du Canada, d’Australie, de Nouvelle-Zélande, de Singapour et de Hong Kong peuvent aussi s’inscrire. Les factures portent les identifiants fiscaux, les taux de TVA et la langue de votre pays (ou l’anglais), et vous voyez le calendrier fiscal de votre pays. Factures récurrentes, relances, rapprochement des paiements bancaires, portail client et API fonctionnent partout de la même façon. Les entreprises allemandes peuvent télécharger des fichiers XRechnung ; au Royaume-Uni, en Irlande, en Australie, en Nouvelle-Zélande, au Canada et à Singapour, vous voyez les montants de votre déclaration. ISDOC, les formulaires fiscaux tchèques et slovaques et les exports pour Pohoda et Money S3 sont réservés aux entreprises tchèques et slovaques."
+          "aNone": "Pas encore. Pour l’instant, l’inscription est ouverte aux entreprises de Tchéquie et de Slovaquie. Vous pouvez quand même facturer des clients partout, dans leur langue et leur devise.",
+          "aOpen": "Oui. Les entreprises de ces pays peuvent aussi s’inscrire : {countries}. Les factures portent les identifiants fiscaux, les taux de TVA et la langue de votre pays (ou l’anglais), et vous voyez le calendrier fiscal de votre pays. Factures récurrentes, relances, rapprochement des paiements, portail client et API fonctionnent partout de la même façon.",
+          "aXrechnung": "Les entreprises allemandes peuvent télécharger des fichiers XRechnung.",
+          "aReturns": "Vous voyez les montants de votre déclaration dans ces pays : {countries}.",
+          "aOnly": "ISDOC, les formulaires fiscaux tchèques et slovaques et les exports pour Pohoda et Money S3 sont réservés aux entreprises tchèques et slovaques."
         },
         "isdoc": {
           "q": "Qu’est-ce que l’ISDOC et pourquoi en ai-je besoin ?",
@@ -324,6 +327,16 @@
     "countryPicker": {
       "label": "Votre pays",
       "hint": "Les exemples, fonctions et prix du site suivent le pays depuis lequel vous facturez."
+    },
+    "countryScope": {
+      "compare": "Ce comparatif porte sur les applications et les prix pour les entreprises de ce pays : {market}.",
+      "compareLink": "Tarifs pour ce pays : {country}",
+      "templates": "Ces modèles suivent le droit de ce pays : {law}. Vous facturez depuis un autre pays ({country}) ? L’éditeur prépare la facture selon les règles de ce pays.",
+      "templatesLink": "Créer une facture depuis ce pays : {country}",
+      "only": "Cette fonction est réservée aux entreprises de ces pays : {countries}.",
+      "ubl": "Les entreprises des autres pays exportent leurs factures en UBL.",
+      "qrNone": "Les factures émises depuis ce pays ({country}) n’ont pas encore de QR code de paiement. Votre client paie avec les coordonnées bancaires de la facture.",
+      "yourCountry": "Votre pays : {country}."
     }
   },
   "dashboard": {
@@ -1927,7 +1940,7 @@
           "description": "Plusieurs entreprises avec un seul identifiant, et un passage rapide de l’une à l’autre."
         },
         "activity": {
-          "title": "Historique des modifications",
+          "title": "Journal d’activité",
           "description": "Qui a modifié quoi et quand : documents, contacts, entreprise, équipe et clés."
         },
         "numbering": {
@@ -5051,7 +5064,7 @@
       "companies": "Entreprises",
       "addCompany": "Ajouter une entreprise",
       "manageCompanies": "Gérer les entreprises",
-      "activity": "Historique des modifications",
+      "activity": "Journal d’activité",
       "referrals": "Parrainez et gagnez des crédits",
       "website": "Site web Billanta",
       "classroom": "Classe",
@@ -6924,24 +6937,24 @@
       "bankMatching": {
         "name": "Rapprochement bancaire des paiements",
         "title": "Rapprochement automatique des paiements avec les factures",
-        "description": "Les paiements reçus sont rapprochés des factures par symbole variable et montant. Fio, les autres banques via DSP2 et PayPal se synchronisent tout seuls ; pour toute autre banque, importez un relevé CSV.",
+        "description": "Les paiements reçus sont rapprochés des factures par symbole variable et montant. Fio, PayPal et Stripe se synchronisent tout seuls ; pour toute autre banque, importez un relevé CSV.",
         "lead": "Au lieu de pointer les factures payées à la main, l’application affecte elle-même les paiements et marque la facture comme payée.",
         "points": [
-          "Fio banka : paiements reçus téléchargés toutes les heures via l’API officielle",
+          "Fio, PayPal et Stripe : les paiements se téléchargent tout seuls",
           "Autres banques : import de relevés dans un format CSV simple",
           "Rapprochement par symbole variable, montant et devise",
           "Les paiements partiels sont enregistrés sur la facture comme acomptes",
           "Les paiements non rapprochés restent disponibles pour une affectation manuelle"
         ],
         "steps": [
-          "Dans Banque, connectez un compte (Fio avec un jeton en lecture seule, les autres banques via DSP2, ou PayPal), ou importez un relevé CSV de votre banque.",
+          "Dans Banque, connectez Fio, PayPal ou Stripe, ou importez un relevé CSV.",
           "L’application télécharge les paiements et les rapproche des factures.",
           "Vérifiez les paiements restants non rapprochés et affectez-les à la main."
         ],
         "faq": [
           {
             "q": "Quelles banques sont prises en charge ?",
-            "a": "Fio directement via son API gratuite, les autres banques tchèques, slovaques et de l’EEE (y compris Revolut et Wise) via DSP2 (prestataire agréé Enable Banking). N’importe quelle banque également via un relevé CSV : nous reconnaissons les exports bancaires tchèques et slovaques courants, et la date, le montant et la devise suffisent."
+            "a": "Fio directement via son API gratuite. Toute autre banque via un relevé CSV : nous reconnaissons les exports habituels des banques tchèques et slovaques, sinon la date, le montant et la devise suffisent."
           },
           {
             "q": "Billanta peut-il effectuer des paiements depuis mon compte ?",
@@ -7432,7 +7445,7 @@
       "bankSync": {
         "name": "Synchronisation bancaire et PayPal",
         "title": "Téléchargement automatique des paiements depuis votre banque et PayPal",
-        "description": "Connectez Fio, une autre banque via DSP2 ou PayPal, et les paiements reçus se téléchargent et se rapprochent des factures tout seuls. Plus d’export ni d’import de relevés.",
+        "description": "Connectez Fio, PayPal ou Stripe : les paiements reçus se téléchargent et se rapprochent des factures tout seuls. Sans export ni import de relevés.",
         "lead": "Fio propose à ses clients une API gratuite. Créez un jeton en lecture seule et collez-le dans Billanta.",
         "points": [
           "Paiements reçus téléchargés toutes les heures, ou immédiatement avec Synchroniser maintenant",
@@ -7440,7 +7453,6 @@
           "Les factures rapprochées sont marquées payées et vous recevez une notification",
           "Chaque paiement n’est téléchargé qu’une seule fois, même si les périodes se chevauchent",
           "Mettez en pause ou déconnectez le compte à tout moment",
-          "Autres banques (ČSOB, KB, Česká spořitelna, Tatra banka, Revolut, Wise et autres banques de l’EEE) via DSP2, avec un consentement donné directement auprès de la banque",
           "PayPal via l’API Transaction Search, y compris les frais prélevés, comptabilisés sur la facture"
         ],
         "steps": [
@@ -7459,7 +7471,7 @@
           },
           {
             "q": "Et les autres banques ?",
-            "a": "Via DSP2 : dans Banque, cliquez sur Connecter une banque, choisissez Banque via DSP2, sélectionnez votre banque et accordez un accès en lecture seule dans sa banque en ligne. La connexion passe par le prestataire agréé Enable Banking ; le consentement dure de 90 à 180 jours selon la banque et nous vous prévenons avant son expiration. En raison des limites de la DSP2, ces comptes se synchronisent environ toutes les 6 heures."
+            "a": "Importez un relevé CSV dans Banque. Nous reconnaissons les exports habituels des banques tchèques et slovaques ; pour les autres banques, la date, le montant et la devise suffisent."
           },
           {
             "q": "Et les paiements PayPal ?",
@@ -8668,7 +8680,7 @@
     "contactColorPlain": "L’étiquette de couleur du contact. Vous décidez de sa signification dans le détail du contact."
   },
   "audit": {
-    "title": "Historique des modifications",
+    "title": "Journal d’activité",
     "description": "Chaque action importante dans l’entreprise : qui a créé, modifié, envoyé ou supprimé quoi et quand, avec l’ancienne et la nouvelle valeur de chaque modification.",
     "filterLabel": "Filtrer par type",
     "empty": "Rien pour l’instant. Dès que vous ou vos collègues modifiez quelque chose, cela apparaît ici.",

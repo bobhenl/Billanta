@@ -7,7 +7,9 @@ import { apiFetch, NotSignedInError } from '@/lib/api-client';
 import { clientIp } from '@/lib/client-ip';
 import { PROMO_CODE, PROMO_COOKIE } from '@/lib/promo';
 import { lookupJoinCode } from '@/lib/promo-join';
-import { onboardingCountries, parseCountryList } from '@faktur/cz-compliance';
+import { defaultCountryFor, onboardingCountries, parseCountryList } from '@faktur/cz-compliance';
+import { regionHeaders } from '@/lib/consent-region';
+import { COUNTRY_COOKIE, resolveMarketingCountry } from '@/lib/marketing-country';
 import { canManage, fetchMyAccess, fetchTenant, taxCountryOf } from '@/lib/tenant';
 import { BUSINESS_PRESETS, TOGGLEABLE_MODULES, type ModuleSet } from '@/lib/business-presets';
 import { isSwitchBrand, SWITCH_COOKIE, switchBrandsFor } from '@/lib/switch';
@@ -49,6 +51,20 @@ export default async function WelcomePage() {
     const from = jar.get(SWITCH_COOKIE)?.value;
     if (!canManage(access.role)) redirect({ href: '/dashboard', locale });
     // Only preselected: nothing is saved until the visitor finishes the screen.
+    const countries = switchCountries();
+    // A company that never set its tax country starts on the one the public site
+    // showed (saved pick, then the geo guess), not on CZ. Only preselected: the
+    // visitor still confirms it, and a set or locked country is left alone.
+    const active = countries.filter((c) => c.active).map((c) => c.code);
+    const suggestedCountry =
+      !tenant?.country && !tenant?.countryLocked
+        ? resolveMarketingCountry({
+            cookie: jar.get(COUNTRY_COOKIE)?.value,
+            header: regionHeaders(await headers()).country,
+            localeDefault: defaultCountryFor(locale, active),
+            supported: active
+          }).country
+        : null;
     const modules =
       BUSINESS_PRESETS.find((p) => p.key === preset)?.modules ??
       (Object.fromEntries(TOGGLEABLE_MODULES.map((m) => [m, access.modules[m]])) as ModuleSet);
@@ -56,7 +72,8 @@ export default async function WelcomePage() {
       <WelcomeSetup
         initialModules={modules}
         company={{ ico: tenant?.ico ?? '', vatPayer: tenant?.dicVatPayer ?? false, country: taxCountryOf(tenant), countryLocked: tenant?.countryLocked ?? false }}
-        countries={switchCountries()}
+        countries={countries}
+        suggestedCountry={suggestedCountry}
         importApps={switchBrandsFor(locale)}
         initialImportFrom={isSwitchBrand(from) ? from : null}
         managesClients={session?.managesClients ?? false}

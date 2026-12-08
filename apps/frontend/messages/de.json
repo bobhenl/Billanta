@@ -20,7 +20,7 @@
     "primaryNavigation": "Hauptnavigation",
     "time": "Zeiterfassung",
     "reports": "Berichte",
-    "activity": "Änderungsverlauf"
+    "activity": "Aktivitätsprotokoll"
   },
   "theme": {
     "toggle": "Design wechseln",
@@ -124,8 +124,7 @@
       },
       "bankSync": {
         "title": "Bank- und PayPal-Zahlungen werden automatisch zugeordnet",
-        "fio": "Verbinden Sie Fio, eine andere Bank über PSD2 oder PayPal – bezahlte Rechnungen werden automatisch markiert.",
-        "psd2": "Verbinden Sie Ihre Bank über PSD2, PayPal oder Stripe – bezahlte Rechnungen werden automatisch markiert.",
+        "fio": "Verbinden Sie Fio, PayPal oder Stripe oder laden Sie einen Kontoauszug einer anderen Bank hoch – bezahlte Rechnungen werden automatisch markiert.",
         "other": "Verbinden Sie PayPal oder Stripe oder laden Sie einen Kontoauszug Ihrer Bank hoch – bezahlte Rechnungen werden automatisch markiert."
       },
       "reminders": {
@@ -213,7 +212,7 @@
         },
         "getPaid": {
           "title": "Zahlungen werden automatisch zugeordnet",
-          "description": "Von Fio, einer anderen Bank über PSD2 oder PayPal. Jede Rechnung zeigt, was Ihnen nach Einkommensteuer und Abgaben bleibt.",
+          "description": "Von Fio, PayPal, Stripe oder aus einem hochgeladenen Kontoauszug. Jede Rechnung zeigt, was Ihnen nach Einkommensteuer und Abgaben bleibt.",
           "highlight": "Ihnen bleibt: der Nettobetrag"
         }
       }
@@ -292,7 +291,11 @@
         },
         "countries": {
           "q": "Kann ich Billanta auch außerhalb Tschechiens und der Slowakei nutzen?",
-          "a": "Ja. Auch Firmen aus Österreich, Zypern, Dänemark, Estland, Finnland, Deutschland, Irland, Lettland, Litauen, Luxemburg, Malta, den Niederlanden, Schweden, dem Vereinigten Königreich, den USA, Kanada, Australien, Neuseeland, Singapur und Hongkong können sich registrieren. Rechnungen tragen die Steuernummern, Steuersätze und die Sprache Ihres Landes (oder Englisch), und Sie sehen den Steuerkalender Ihres Landes. Wiederkehrende Rechnungen, Zahlungserinnerungen, der Abgleich von Bankzahlungen, das Kundenportal und die API funktionieren überall gleich. Deutsche Firmen können XRechnung-Dateien herunterladen, im Vereinigten Königreich, in Irland, Australien, Neuseeland, Kanada und Singapur sehen Sie die Beträge für Ihre Erklärung. ISDOC, die tschechischen und slowakischen Steuerformulare und die Exporte für Pohoda und Money S3 gibt es nur für tschechische und slowakische Firmen."
+          "aNone": "Noch nicht. Registrieren können Sie sich derzeit mit einem Unternehmen aus Tschechien oder der Slowakei. Rechnungen an Kunden überall, in deren Sprache und Währung, sind trotzdem möglich.",
+          "aOpen": "Ja. Auch Unternehmen aus diesen Ländern können sich registrieren: {countries}. Rechnungen tragen die Steuernummern, Steuersätze und die Sprache Ihres Landes (oder Englisch), und Sie sehen den Steuerkalender Ihres Landes. Wiederkehrende Rechnungen, Zahlungserinnerungen, der Zahlungsabgleich, das Kundenportal und die API funktionieren überall gleich.",
+          "aXrechnung": "Deutsche Unternehmen können XRechnung-Dateien herunterladen.",
+          "aReturns": "Die Beträge für Ihre Erklärung sehen Sie in diesen Ländern: {countries}.",
+          "aOnly": "ISDOC, die tschechischen und slowakischen Steuerformulare und die Exporte für Pohoda und Money S3 gibt es nur für tschechische und slowakische Firmen."
         },
         "isdoc": {
           "q": "Was ist ISDOC und wozu brauche ich es?",
@@ -324,6 +327,16 @@
     "countryPicker": {
       "label": "Ihr Land",
       "hint": "Beispiele, Funktionen und Preise auf dieser Website richten sich nach dem Land, aus dem Sie Rechnungen stellen."
+    },
+    "countryScope": {
+      "compare": "Dieser Vergleich betrifft Apps und Preise für Unternehmen in diesem Land: {market}.",
+      "compareLink": "Preise für {country}",
+      "templates": "Diese Vorlagen folgen dem Recht dieses Landes: {law}. Sie stellen Rechnungen aus {country} aus? Der Editor richtet die Rechnung nach den Regeln dieses Landes ein.",
+      "templatesLink": "Rechnung aus {country} erstellen",
+      "only": "Diese Funktion gibt es nur für Unternehmen aus diesen Ländern: {countries}.",
+      "ubl": "Unternehmen aus anderen Ländern exportieren Rechnungen stattdessen als UBL.",
+      "qrNone": "Rechnungen aus {country} haben noch keinen Zahlungs-QR-Code. Ihr Kunde zahlt mit den Bankdaten auf der Rechnung.",
+      "yourCountry": "Ihr Land: {country}."
     }
   },
   "dashboard": {
@@ -1927,7 +1940,7 @@
           "description": "Mehrere Unternehmen unter einer Anmeldung, mit schnellem Wechsel."
         },
         "activity": {
-          "title": "Änderungsverlauf",
+          "title": "Aktivitätsprotokoll",
           "description": "Wer was wann geändert hat: Belege, Kontakte, Unternehmen, Team und Schlüssel."
         },
         "numbering": {
@@ -5051,7 +5064,7 @@
       "companies": "Unternehmen",
       "addCompany": "Unternehmen hinzufügen",
       "manageCompanies": "Unternehmen verwalten",
-      "activity": "Änderungsverlauf",
+      "activity": "Aktivitätsprotokoll",
       "referrals": "Einladen und Guthaben erhalten",
       "website": "Billanta-Website",
       "classroom": "Klassenzimmer",
@@ -6924,24 +6937,24 @@
       "bankMatching": {
         "name": "Zahlungsabgleich mit der Bank",
         "title": "Automatische Zuordnung von Zahlungen zu Rechnungen",
-        "description": "Eingehende Zahlungen werden anhand von Variablem Symbol und Betrag den Rechnungen zugeordnet. Fio, andere Banken über PSD2 und PayPal synchronisieren sich selbst; bei jeder anderen Bank laden Sie einen CSV-Kontoauszug hoch.",
+        "description": "Eingehende Zahlungen werden anhand von Variablem Symbol und Betrag den Rechnungen zugeordnet. Fio, PayPal und Stripe synchronisieren sich selbst; bei jeder anderen Bank laden Sie einen CSV-Kontoauszug hoch.",
         "lead": "Statt bezahlte Rechnungen von Hand abzuhaken, ordnet die App die Zahlungen selbst zu und markiert die Rechnung als bezahlt.",
         "points": [
-          "Fio banka: eingehende Zahlungen werden stündlich über die offizielle API abgerufen",
+          "Fio, PayPal und Stripe: Zahlungen werden automatisch geladen",
           "Andere Banken: Import von Kontoauszügen in einem einfachen CSV-Format",
           "Zuordnung nach Variablem Symbol, Betrag und Währung",
           "Teilzahlungen werden auf der Rechnung als Teilbeträge erfasst",
           "Nicht zugeordnete Zahlungen bleiben zur manuellen Zuordnung übrig"
         ],
         "steps": [
-          "Verbinden Sie unter Bank ein Konto (Fio mit einem Nur-Lese-Token, andere Banken über PSD2 oder PayPal) oder laden Sie einen CSV-Auszug Ihrer Bank hoch.",
+          "Verbinden Sie unter Bank Fio, PayPal oder Stripe oder laden Sie einen CSV-Kontoauszug hoch.",
           "Die App ruft die Zahlungen ab und ordnet sie den Rechnungen zu.",
           "Prüfen Sie die übrigen nicht zugeordneten Zahlungen und ordnen Sie sie von Hand zu."
         ],
         "faq": [
           {
             "q": "Welche Banken werden unterstützt?",
-            "a": "Fio direkt über die kostenlose API, andere tschechische, slowakische und EWR-Banken (auch Revolut und Wise) über PSD2 (lizenzierter Anbieter Enable Banking). Jede Bank zudem über einen CSV-Auszug: Wir erkennen die üblichen Exporte tschechischer und slowakischer Banken, und Datum, Betrag und Währung genügen."
+            "a": "Fio direkt über die kostenlose API der Bank. Jede andere Bank über einen CSV-Kontoauszug: Die üblichen Exporte tschechischer und slowakischer Banken erkennen wir, sonst reichen Datum, Betrag und Währung."
           },
           {
             "q": "Kann Billanta Zahlungen von meinem Konto ausführen?",
@@ -7432,7 +7445,7 @@
       "bankSync": {
         "name": "Bank- und PayPal-Synchronisierung",
         "title": "Automatischer Abruf von Zahlungen aus Bank und PayPal",
-        "description": "Verbinden Sie Fio, eine andere Bank über PSD2 oder PayPal, und eingehende Zahlungen werden von selbst abgerufen und Rechnungen zugeordnet. Kein Export oder Upload von Kontoauszügen.",
+        "description": "Verbinden Sie Fio, PayPal oder Stripe, und eingehende Zahlungen werden automatisch geladen und den Rechnungen zugeordnet. Ohne Export oder Upload von Kontoauszügen.",
         "lead": "Fio bietet seinen Kunden eine kostenlose API. Erstellen Sie ein Token mit Lesezugriff und fügen Sie es in Billanta ein.",
         "points": [
           "Eingehende Zahlungen werden stündlich abgerufen oder sofort mit Jetzt synchronisieren",
@@ -7440,7 +7453,6 @@
           "Zugeordnete Rechnungen werden als bezahlt markiert, und Sie erhalten eine Benachrichtigung",
           "Jede Zahlung wird nur einmal abgerufen, auch wenn sich Zeiträume überschneiden",
           "Konto jederzeit pausieren oder trennen",
-          "Andere Banken (ČSOB, KB, Česká spořitelna, Tatra banka, Revolut, Wise und weitere Banken im EWR) über PSD2, mit Zustimmung direkt bei der Bank",
           "PayPal über die Transaction Search API, einschließlich der einbehaltenen Gebühr, auf der Rechnung verbucht"
         ],
         "steps": [
@@ -7459,7 +7471,7 @@
           },
           {
             "q": "Und andere Banken?",
-            "a": "Über PSD2: Klicken Sie unter Bank auf Bank verbinden, wählen Sie Bank über PSD2, suchen Sie Ihre Bank aus und erteilen Sie im Onlinebanking Lesezugriff. Die Verbindung läuft über den lizenzierten Anbieter Enable Banking; die Zustimmung gilt je nach Bank 90 bis 180 Tage, und wir erinnern Sie vor dem Ablauf. Wegen der PSD2-Grenzen werden diese Konten etwa alle 6 Stunden synchronisiert."
+            "a": "Laden Sie unter Bank einen CSV-Kontoauszug hoch. Die üblichen Exporte tschechischer und slowakischer Banken erkennen wir, bei anderen Banken reichen Datum, Betrag und Währung."
           },
           {
             "q": "Und PayPal-Zahlungen?",
@@ -8668,7 +8680,7 @@
     "contactColorPlain": "Die Farbmarkierung des Kontakts. Was sie bedeutet, legen Sie im Kontaktdetail fest."
   },
   "audit": {
-    "title": "Änderungsverlauf",
+    "title": "Aktivitätsprotokoll",
     "description": "Jede wichtige Aktion im Unternehmen: wer was wann erstellt, bearbeitet, gesendet oder gelöscht hat – mit altem und neuem Wert jeder Änderung.",
     "filterLabel": "Nach Typ filtern",
     "empty": "Hier ist noch nichts. Sobald Sie oder Ihre Kollegen etwas ändern, erscheint es hier.",

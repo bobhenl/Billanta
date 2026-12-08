@@ -20,7 +20,7 @@
     "primaryNavigation": "Główna nawigacja",
     "time": "Czas pracy",
     "reports": "Raporty",
-    "activity": "Historia zmian"
+    "activity": "Dziennik aktywności"
   },
   "theme": {
     "toggle": "Przełącz motyw",
@@ -124,8 +124,7 @@
       },
       "bankSync": {
         "title": "Płatności z banku i PayPala parują się same",
-        "fio": "Połącz Fio, inny bank przez PSD2 lub PayPal – opłacone faktury oznaczą się same.",
-        "psd2": "Połącz swój bank przez PSD2, PayPal lub Stripe – opłacone faktury oznaczą się same.",
+        "fio": "Połącz Fio, PayPal lub Stripe albo wgraj wyciąg z innego banku – opłacone faktury oznaczą się same.",
         "other": "Połącz PayPal lub Stripe albo wgraj wyciąg ze swojego banku – opłacone faktury oznaczą się same."
       },
       "reminders": {
@@ -213,7 +212,7 @@
         },
         "getPaid": {
           "title": "Płatności parują się same",
-          "description": "Z Fio, innego banku przez PSD2 lub z PayPala. Każda faktura pokazuje, ile Ci zostanie po podatku dochodowym i składkach.",
+          "description": "Z Fio, PayPala, Stripe albo z wgranego wyciągu. Każda faktura pokazuje, ile Ci zostanie po podatku dochodowym i składkach.",
           "highlight": "Zostaje Ci: kwota netto"
         }
       }
@@ -292,7 +291,11 @@
         },
         "countries": {
           "q": "Czy mogę korzystać z Billanty poza Czechami i Słowacją?",
-          "a": "Tak. Zarejestrować się mogą też firmy z Austrii, Cypru, Danii, Estonii, Finlandii, Niemiec, Irlandii, Łotwy, Litwy, Luksemburga, Malty, Holandii, Szwecji, Wielkiej Brytanii, USA, Kanady, Australii, Nowej Zelandii, Singapuru i Hongkongu. Faktury mają numery podatkowe, stawki VAT i język Twojego kraju (albo angielski), a w aplikacji widzisz kalendarz podatkowy swojego kraju. Faktury cykliczne, przypomnienia, parowanie płatności bankowych, portal klienta i API działają wszędzie tak samo. Niemieckie firmy mogą pobrać pliki XRechnung, a w Wielkiej Brytanii, Irlandii, Australii, Nowej Zelandii, Kanadzie i Singapurze widzisz kwoty do swojej deklaracji. ISDOC, czeskie i słowackie formularze podatkowe oraz eksporty do Pohody i Money S3 są tylko dla firm czeskich i słowackich."
+          "aNone": "Jeszcze nie. Na razie zarejestrujesz się firmą z Czech lub Słowacji. Fakturować możesz jednak klientów z dowolnego miejsca, w ich języku i walucie.",
+          "aOpen": "Tak. Zarejestrować się mogą też firmy z tych krajów: {countries}. Faktury mają numery podatkowe, stawki VAT i język Twojego kraju (albo angielski), a w aplikacji widzisz kalendarz podatkowy swojego kraju. Faktury cykliczne, przypomnienia, parowanie płatności, portal klienta i API działają wszędzie tak samo.",
+          "aXrechnung": "Niemieckie firmy mogą pobrać pliki XRechnung.",
+          "aReturns": "Kwoty do swojej deklaracji zobaczysz w tych krajach: {countries}.",
+          "aOnly": "ISDOC, czeskie i słowackie formularze podatkowe oraz eksporty do Pohody i Money S3 są tylko dla firm czeskich i słowackich."
         },
         "isdoc": {
           "q": "Czym jest ISDOC i do czego go potrzebuję?",
@@ -324,6 +327,16 @@
     "countryPicker": {
       "label": "Twój kraj",
       "hint": "Przykłady, funkcje i ceny na stronie dopasowują się do kraju, z którego wystawiasz faktury."
+    },
+    "countryScope": {
+      "compare": "To porównanie dotyczy aplikacji i cen dla firm z tego kraju: {market}.",
+      "compareLink": "Ceny dla kraju: {country}",
+      "templates": "Te szablony opierają się na prawie tego kraju: {law}. Wystawiasz faktury z innego kraju ({country})? Edytor ustawi fakturę według zasad tego kraju.",
+      "templatesLink": "Wystaw fakturę z kraju: {country}",
+      "only": "Ta funkcja jest tylko dla firm z tych krajów: {countries}.",
+      "ubl": "Firmy z innych krajów eksportują faktury w formacie UBL.",
+      "qrNone": "Faktury z tego kraju ({country}) nie mają jeszcze kodu QR do płatności. Klient zapłaci według danych bankowych z faktury.",
+      "yourCountry": "Twój kraj: {country}."
     }
   },
   "dashboard": {
@@ -1927,7 +1940,7 @@
           "description": "Kilka firm pod jednym logowaniem, z szybkim przełączaniem."
         },
         "activity": {
-          "title": "Historia zmian",
+          "title": "Dziennik aktywności",
           "description": "Kto, co i kiedy zmienił: dokumenty, kontakty, firma, zespół i klucze."
         },
         "numbering": {
@@ -5051,7 +5064,7 @@
       "companies": "Firmy",
       "addCompany": "Dodaj firmę",
       "manageCompanies": "Zarządzaj firmami",
-      "activity": "Historia zmian",
+      "activity": "Dziennik aktywności",
       "referrals": "Zaproś i zdobywaj kredyty",
       "website": "Strona Billanta",
       "classroom": "Klasa",
@@ -6924,24 +6937,24 @@
       "bankMatching": {
         "name": "Parowanie płatności bankowych",
         "title": "Automatyczne parowanie płatności z fakturami",
-        "description": "Płatności przychodzące są parowane z fakturami po symbolu zmiennym i kwocie. Fio, inne banki przez PSD2 i PayPal synchronizują się same; dla każdego innego banku wgraj wyciąg CSV.",
+        "description": "Płatności przychodzące są parowane z fakturami po symbolu zmiennym i kwocie. Fio, PayPal i Stripe synchronizują się same; dla każdego innego banku wgraj wyciąg CSV.",
         "lead": "Zamiast ręcznie odhaczać opłacone faktury, aplikacja sama przypisuje płatności i oznacza fakturę jako opłaconą.",
         "points": [
-          "Fio banka: płatności przychodzące pobierane co godzinę przez oficjalne API",
+          "Fio, PayPal i Stripe: płatności pobierają się same",
           "Inne banki: import wyciągu w prostym formacie CSV",
           "Parowanie po symbolu zmiennym, kwocie i walucie",
           "Płatności częściowe zapisują się na fakturze jako wpłaty częściowe",
           "Niesparowane płatności czekają na ręczne przypisanie"
         ],
         "steps": [
-          "W sekcji Bank połącz konto (Fio z tokenem tylko do odczytu, inne banki przez PSD2 lub PayPal) albo wgraj wyciąg CSV ze swojego banku.",
+          "W sekcji Bank połącz Fio, PayPal lub Stripe albo wgraj wyciąg CSV.",
           "Aplikacja pobierze płatności i sparuje je z fakturami.",
           "Przejrzyj pozostałe niesparowane płatności i przypisz je ręcznie."
         ],
         "faq": [
           {
             "q": "Które banki są obsługiwane?",
-            "a": "Fio bezpośrednio przez jego bezpłatne API, inne czeskie, słowackie i europejskie banki z EOG (w tym Revolut i Wise) przez PSD2 (licencjonowany dostawca Enable Banking). Każdy bank także przez wyciąg CSV: rozpoznajemy typowe eksporty czeskich i słowackich banków, a wystarczą data, kwota i waluta."
+            "a": "Fio bezpośrednio przez swoje bezpłatne API. Każdy inny bank przez wyciąg CSV: rozpoznajemy typowe eksporty czeskich i słowackich banków, a poza tym wystarczą data, kwota i waluta."
           },
           {
             "q": "Czy Billanta może wykonywać płatności z mojego konta?",
@@ -7432,7 +7445,7 @@
       "bankSync": {
         "name": "Synchronizacja z bankiem i PayPal",
         "title": "Automatyczne pobieranie płatności z banku i PayPal",
-        "description": "Połącz Fio, inny bank przez PSD2 lub PayPal, a płatności przychodzące same się pobiorą i sparują z fakturami. Bez eksportowania i wgrywania wyciągów.",
+        "description": "Połącz Fio, PayPal lub Stripe, a płatności przychodzące same się pobiorą i sparują z fakturami. Bez eksportowania i wgrywania wyciągów.",
         "lead": "Fio oferuje swoim klientom bezpłatne API. Utwórz token tylko do odczytu i wklej go do Billanta.",
         "points": [
           "Płatności przychodzące pobierane co godzinę lub od razu przyciskiem Synchronizuj teraz",
@@ -7440,7 +7453,6 @@
           "Sparowane faktury są oznaczane jako opłacone, a Ty dostajesz powiadomienie",
           "Każda płatność jest pobierana tylko raz, nawet gdy okresy się nakładają",
           "Wstrzymaj lub odłącz konto w dowolnym momencie",
-          "Inne banki (ČSOB, KB, Česká spořitelna, Tatra banka, Revolut, Wise i inne banki z EOG) przez PSD2, ze zgodą udzieloną bezpośrednio w banku",
           "PayPal przez Transaction Search API, łącznie z potrąconą prowizją zaksięgowaną na fakturze"
         ],
         "steps": [
@@ -7459,7 +7471,7 @@
           },
           {
             "q": "A co z innymi bankami?",
-            "a": "Przez PSD2: w sekcji Bank kliknij Połącz bank, wybierz Bank przez PSD2, wskaż swój bank i udziel dostępu tylko do odczytu w jego bankowości internetowej. Połączenie działa przez licencjonowanego dostawcę Enable Banking; zgoda obowiązuje od 90 do 180 dni w zależności od banku, a przed jej wygaśnięciem Ci przypomnimy. Ze względu na ograniczenia PSD2 te konta synchronizują się mniej więcej co 6 godzin."
+            "a": "W sekcji Bank wgraj wyciąg CSV. Rozpoznajemy typowe eksporty czeskich i słowackich banków, a w innych bankach wystarczą data, kwota i waluta."
           },
           {
             "q": "A płatności PayPal?",
@@ -8668,7 +8680,7 @@
     "contactColorPlain": "Kolorowa etykieta kontaktu. O tym, co oznacza, decydujesz w szczegółach kontaktu."
   },
   "audit": {
-    "title": "Historia zmian",
+    "title": "Dziennik aktywności",
     "description": "Każda ważna czynność w firmie: kto i kiedy co utworzył, edytował, wysłał lub usunął, ze starą i nową wartością każdej zmiany.",
     "filterLabel": "Filtruj według typu",
     "empty": "Na razie nic tu nie ma. Gdy tylko Ty lub Twoi współpracownicy coś zmienicie, pojawi się to tutaj.",

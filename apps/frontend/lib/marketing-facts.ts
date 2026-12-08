@@ -1,5 +1,4 @@
 import {
-  PSD2_COUNTRIES,
   countryPack,
   defaultNumberPattern,
   homeCurrencyForCountry,
@@ -8,7 +7,9 @@ import {
   sampleNames,
   samplePrice
 } from '@faktur/cz-compliance';
-import { bankVariant, qrVariant, vatVariant, type BankVariant, type QrVariant, type VatVariant } from './marketing-copy';
+import { intlLocale } from '@/i18n/locales';
+import { bankVariant, countriesAnswer, qrVariant, vatVariant, type BankVariant, type QrVariant, type VatVariant } from './marketing-copy';
+import { countryName, sortCountries } from './tool-countries';
 import { formatPlanPrice } from './plans';
 import { fromPrice } from './pricing-country';
 import { marketingFromPrice, pricingCaps, pricingCountries } from './pricing-caps';
@@ -67,7 +68,7 @@ export function marketingCountryFacts(locale: string): {
     const price = fromPrice(caps);
     facts[code] = {
       qr: qrVariant(code, countryPack(code)?.payments.qr),
-      bank: bankVariant(code, PSD2_COUNTRIES),
+      bank: bankVariant(code),
       vat: vatVariant(code, caps.returnForm),
       netIncome: homeCurrencyForCountry(code) === 'CZK',
       ...sample(code),
@@ -78,4 +79,43 @@ export function marketingCountryFacts(locale: string): {
     };
   }
   return { countries, defaultCountry, facts };
+}
+
+/** `marketing.faq.items.countries`: the question and the sentences its answer is put together from. */
+export type CountriesAnswerText = { q: string; aNone: string; aOpen: string; aXrechnung: string; aReturns: string; aOnly: string };
+
+/**
+ * Server-only. The homepage's "outside Czechia and Slovakia?" answer for the
+ * countries open at run time, the one text the accordion, the FAQPage markup,
+ * llms.txt and the site search all quote. The list used to be typed into the
+ * messages and named twenty countries whether EXTRA_COUNTRIES opened them or not.
+ */
+export function homeCountriesAnswer(locale: string, text: CountriesAnswerText): string {
+  const packs = pricingCountries(locale).countries.filter((c) => c !== 'CZ' && c !== 'SK');
+  const answer = countriesAnswer(
+    packs.map((code) => {
+      const caps = pricingCaps(code);
+      return { code, xrechnung: caps.xrechnung, returnForm: caps.returnForm };
+    })
+  );
+  if (answer.kind === 'none') return text.aNone;
+  const intl = intlLocale(locale);
+  const list = (codes: string[]) =>
+    new Intl.ListFormat(intl, { type: 'conjunction' }).format(sortCountries(codes, intl).map((c) => countryName(c, intl)));
+  return [
+    text.aOpen.replace('{countries}', list(answer.countries)),
+    answer.xrechnung ? text.aXrechnung : null,
+    answer.returns.length ? text.aReturns.replace('{countries}', list(answer.returns)) : null,
+    text.aOnly
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+/** The homepage FAQ as plain question / answer pairs (llms.txt, the site search), with the countries answer put together. */
+export function homeFaqTexts(locale: string, items: Record<string, { q: string; a?: string }>): { q: string; a: string }[] {
+  return Object.entries(items).map(([key, item]) => ({
+    q: item.q,
+    a: key === 'countries' ? homeCountriesAnswer(locale, item as CountriesAnswerText) : (item.a ?? '')
+  }));
 }
