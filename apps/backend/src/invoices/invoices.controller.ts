@@ -35,7 +35,7 @@ import { parseIdempotencyKey } from "../common/idempotency";
 import { MAX_VOICE_NOTE_BYTES, VOICE_LANGUAGES, voiceLanguage, voiceNoteType } from "../ai/voice-transcription";
 import { assertMayDo } from "../tenancy/permissions";
 import { seesSplit, withoutSplit } from "./split-access";
-import { ApiKeySecretsInterceptor, refuseApiKey } from "./api-key-limits";
+import { ApiKeyRefused, ApiKeySecretsInterceptor, refuseApiKey } from "./api-key-limits";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import {
   ConvertInvoiceDto,
@@ -250,7 +250,8 @@ export class InvoicesController {
   @ApiOperation({
     summary: "Create a draft document (invoice, proforma, credit note or quote; status=draft, no number yet)",
     description:
-      "Accepts either a dashboard JWT or a public-API key. Issue it with POST /:id/issue. " +
+      "Accepts either a dashboard JWT or a public-API key. A member issues the draft in the dashboard " +
+      "(POST /:id/issue is not open to API keys). " +
       "With an Idempotency-Key header a retry returns the draft the first request created.",
   })
   create(@Req() req: TenantScopedRequest, @Body() dto: CreateInvoiceDto, @Headers("idempotency-key") idempotencyKey?: string) {
@@ -336,6 +337,7 @@ export class InvoicesController {
 
   @Delete(":id")
   @UseGuards(CombinedAuthGuard)
+  @ApiKeyRefused()
   @ApiOperation({ summary: "Delete an unissued draft" })
   remove(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string) {
     refuseApiKey(req.user);
@@ -558,6 +560,7 @@ export class InvoicesController {
 
   @Post(":id/public-link/rotate")
   @UseGuards(CombinedAuthGuard)
+  @ApiKeyRefused()
   @ApiOperation({ summary: "Issue a new secret client link for the document (the old link stops working)" })
   rotatePublicLink(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string) {
     refuseApiKey(req.user);
@@ -567,6 +570,7 @@ export class InvoicesController {
 
   @Patch(":id/public-link")
   @UseGuards(CombinedAuthGuard)
+  @ApiKeyRefused()
   @ApiOperation({ summary: "Set or clear the custom readable name in front of the client link's key (cosmetic; the key stays the secret)" })
   setPublicSlug(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() dto: PublicSlugDto) {
     refuseApiKey(req.user);
@@ -620,6 +624,7 @@ export class InvoicesController {
 
   @Post(":id/cancel")
   @UseGuards(CombinedAuthGuard)
+  @ApiKeyRefused()
   @ApiOperation({ summary: "Cancel (storno) an issued document; its number stays used" })
   cancel(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string) {
     refuseApiKey(req.user);
@@ -629,6 +634,7 @@ export class InvoicesController {
 
   @Post(":id/refresh-parties")
   @UseGuards(CombinedAuthGuard)
+  @ApiKeyRefused()
   @ApiOperation({
     summary: "Replace an issued document's supplier/buyer snapshot with the current details",
     description:
@@ -672,11 +678,10 @@ export class InvoicesController {
   @UseGuards(CombinedAuthGuard)
   @RequireActiveSubscription()
   @ApiOperation({
-    summary: "Create an invoice draft from AI voice-to-invoice extraction",
+    summary: "Create an invoice draft that waits for review (status pending_review)",
     description:
-      "Called by the FastAPI AI microservice after transcription + GPT-4o structured " +
-      "extraction + ARES enrichment. Always creates status=pending_review; never " +
-      "allocates an invoice number and never auto-finalizes (blueprint §6, §9).",
+      "The simpler draft body the voice-to-invoice service uses; tenant_id must be the key's own company. " +
+      "Always creates status=pending_review, never allocates an invoice number and never issues.",
   })
   createDraft(@Req() req: TenantScopedRequest, @Body() dto: CreateInvoiceDraftDto) {
     // tenantId comes from the same body field the tenant-context layer used

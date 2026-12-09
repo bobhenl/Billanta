@@ -305,10 +305,10 @@ export function IntegrationsSettings({ initial, siteUrl, webhooksLock = null }: 
           <Link href="/settings/api-keys" className={buttonClass.secondary}>
             {t('api.keys')}
           </Link>
-          <a href={`${siteUrl}/api/docs`} target="_blank" rel="noreferrer" className={buttonClass.ghost}>
+          <Link href="/developers/api" target="_blank" className={buttonClass.ghost}>
             <ExternalLink className="h-4 w-4" />
             {t('api.docs')}
-          </a>
+          </Link>
         </div>
       </section>
     </>

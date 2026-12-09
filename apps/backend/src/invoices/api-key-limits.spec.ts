@@ -1,7 +1,8 @@
 import { ForbiddenException } from "@nestjs/common";
 import { lastValueFrom, of } from "rxjs";
 import { describe, expect, it, vi } from "vitest";
-import { ApiKeySecretsInterceptor, refuseApiKey, withoutSecrets } from "./api-key-limits";
+import { API_KEY_REFUSED, ApiKeySecretsInterceptor, refuseApiKey, withoutSecrets } from "./api-key-limits";
+import { InvoiceTemplatesController } from "../invoice-templates/invoice-templates.controller";
 import { InvoicesController } from "./invoices.controller";
 
 const KEY = { id: "key-1", email: "", tenantId: "t-1", role: "service", apiKey: true };
@@ -61,6 +62,17 @@ describe("invoice routes on an API key", () => {
     await c.update(req(OWNER), ID, { edit_reason: "typo" } as never);
     expect(svc.update).toHaveBeenCalledTimes(2);
   });
+
+  it("bulk invoicing from a template makes drafts only: issue=true is refused", async () => {
+    const bulk = vi.fn(async () => ({ ok: true }));
+    const c = new InvoiceTemplatesController({ bulk } as never);
+    const req = (user: object) => ({ user, tenantDb: {} }) as never;
+    await refused(() => c.bulk(req(KEY), ID, { contact_ids: [ID], issue: true } as never));
+    expect(bulk).not.toHaveBeenCalled();
+    await c.bulk(req(KEY), ID, { contact_ids: [ID] } as never);
+    await c.bulk(req(OWNER), ID, { contact_ids: [ID], issue: true } as never);
+    expect(bulk).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("ApiKeySecretsInterceptor", () => {
@@ -95,5 +107,18 @@ describe("ApiKeySecretsInterceptor", () => {
   it("withoutSecrets keeps primitives as they are", () => {
     expect(withoutSecrets(null)).toBeNull();
     expect(withoutSecrets("x")).toBe("x");
+  });
+});
+
+describe("@ApiKeyRefused", () => {
+  it("marks exactly the handlers that always refuse a key", () => {
+    const proto = InvoicesController.prototype as unknown as Record<string, () => unknown>;
+    const methods = Object.getOwnPropertyNames(proto).filter((name) => name !== "constructor");
+    // A refusal as its own statement, not inside an `if`. The test runner
+    // rewrites the import, so the call may read `(0, __vi_import_1__.refuseApiKey)(req.user)`.
+    const refusesAlways = methods.filter((name) => /^\s*(?:\(0,\s*)?(?:[\w$]+\.)?refuseApiKey\)?\(req\.user\);/m.test(String(proto[name])));
+    const marked = methods.filter((name) => Reflect.getMetadata(API_KEY_REFUSED, proto[name]));
+    expect(refusesAlways).toHaveLength(5);
+    expect(marked.sort()).toEqual(refusesAlways.sort());
   });
 });

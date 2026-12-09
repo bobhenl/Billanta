@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
-import { ExternalLink } from 'lucide-react';
+import { BookOpen, Download, ExternalLink } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
+import { NOTIFICATION_EVENTS } from '@/lib/notifications';
+import { defaultCurrency, PACKS, PLAN_LIMITS, PLANS } from '@/lib/plans';
 import { publicApiBase } from '@/lib/public-api';
 import { publicPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { buttonClass } from '@/lib/ui-classes';
-import { cn } from '@/lib/utils';
 
 const PATH = '/developers';
 
@@ -15,6 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'developers' });
   return publicPageMetadata({ locale, path: PATH, title: t('seoTitle'), description: t('lead') });
 }
+
+const SPEC_PATH = '/api/v1/openapi.json';
+const ERROR_CODES = ['unauthorized', 'readOnly', 'notViaKey', 'quota', 'validation'] as const;
+const KEY_LIMITS = ['issue', 'delete', 'contacts'] as const;
 
 const DRAFT_REASONS = ['issue_not_requested', 'scope_missing', 'order_issuing_off', 'issuer_missing', 'daily_limit_reached', 'amount_over_limit', 'rate_unavailable', 'issue_failed'] as const;
 
@@ -32,17 +38,50 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 /**
- * "Billanta for platforms": how a shop, marketplace or booking system
- * connects companies over OAuth and sends paid orders as invoices. No
- * JSON-LD: the only honest breadcrumb would be two rungs (site > page),
- * which is worth nothing, and it is not an article or FAQ.
+ * The developer hub: an API key for one company first (quick start, scopes,
+ * limits, errors, MCP), then "Billanta for platforms", how a shop or
+ * booking system connects companies over OAuth and sends paid orders as
+ * invoices. The endpoint list itself is /developers/api. No JSON-LD: the
+ * only honest breadcrumb would be two rungs (site > page), which is worth
+ * nothing, and it is not an article or FAQ.
  */
 export default async function DevelopersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('developers');
+  const tPlan = await getTranslations('billing.planNames');
   const api = publicApiBase();
   const authorizeUrl = `${SITE_URL}/${locale}/oauth/authorize`;
+  const currency = defaultCurrency(locale);
+  const money = (n: number) => new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency, maximumFractionDigits: 0 }).format(n);
+  const number = (n: number) => new Intl.NumberFormat(intlLocale(locale)).format(n);
+  const pack = PACKS.api_requests;
+
+  const firstCurl = `curl ${api}/api/v1/invoices \\
+  -H "Authorization: Bearer sk_live_…"`;
+
+  const draftCurl = `curl -X POST ${api}/api/v1/invoices \\
+  -H "Authorization: Bearer sk_live_…" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: 3f1c…" \\
+  -d '{
+    "contact_id": "…",
+    "currency": "CZK",
+    "line_items": [
+      { "description": "Consulting", "quantity": 2, "unit": "h", "unit_price": 1500, "vat_rate": 21 }
+    ]
+  }'`;
+
+  const quotaBody = `{
+  "error": "api_quota_exceeded",
+  "message": "…",
+  "limit": 1000,
+  "used": 1000,
+  "plan": "plus",
+  "pack": "api_requests"
+}`;
+
+  const mcpCommand = `claude mcp add --transport http billanta ${api}/api/v1/mcp --header "Authorization: Bearer sk_live_..."`;
 
   const authorizeExample = `${authorizeUrl}
   ?response_type=code
@@ -137,14 +176,154 @@ const { issued, draft_reason, invoice } = await res.json();`;
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
       <p className="mt-3 text-lg text-muted-foreground">{t('lead')}</p>
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link href="/contact" className={buttonClass.primary}>
-          {t('cta')}
-        </Link>
-        <a href={`${api}/api/docs`} target="_blank" rel="noreferrer" className={cn(buttonClass.secondary)}>
-          <ExternalLink className="h-4 w-4" />
+        <Link href="/developers/api" className={buttonClass.primary}>
+          <BookOpen className="h-4 w-4" />
           {t('apiReference')}
+        </Link>
+        <a href={`${api}${SPEC_PATH}`} download="billanta-openapi.json" className={buttonClass.secondary}>
+          <Download className="h-4 w-4" />
+          {t('openapi.download')}
         </a>
       </div>
+
+      <nav aria-label={t('toc.label')} className="mt-8 rounded-xl border border-border bg-card p-4 text-sm">
+        <p className="font-bold">{t('toc.label')}</p>
+        <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+          {(['quickstart', 'auth', 'scopes', 'limits', 'errors', 'mcp', 'webhooks', 'openapi', 'platforms', 'versioning'] as const).map((id) => (
+            <li key={id}>
+              <a href={`#${id}`} className="text-muted-foreground hover:text-primary">
+                {t(`toc.${id}`)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <Section id="quickstart" title={t('quickstart.title')}>
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>{t('quickstart.step1')}</li>
+          <li>{t('quickstart.step2')}</li>
+          <li>{t('quickstart.step3')}</li>
+        </ol>
+        <Code>{firstCurl}</Code>
+        <p>{t('quickstart.draft')}</p>
+        <Code>{draftCurl}</Code>
+        <p>{t('quickstart.review')}</p>
+      </Section>
+
+      <Section id="auth" title={t('auth.title')}>
+        <p>{t('auth.body')}</p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>{t('auth.key')}</li>
+          <li>{t('auth.oauth')}</li>
+        </ul>
+        <p>{t('auth.cannot')}</p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          {KEY_LIMITS.map((key) => (
+            <li key={key}>{t(`auth.limits.${key}`)}</li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="scopes" title={t('scopes.title')}>
+        <ul className="space-y-2">
+          <li>
+            <code className="font-mono text-xs text-foreground">read</code> – {t('scopes.read')}
+          </li>
+          <li>
+            <code className="font-mono text-xs text-foreground">write</code> – {t('scopes.write')}
+          </li>
+          <li>
+            <code className="font-mono text-xs text-foreground">invoices:issue_orders</code> – {t('scopes.issueOrders')}
+          </li>
+        </ul>
+        <p>{t('scopes.keys')}</p>
+      </Section>
+
+      <Section id="limits" title={t('limits.title')}>
+        <p>{t('limits.body')}</p>
+        <div className="overflow-x-auto rounded-lg border border-border">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-muted/50 text-foreground">
+              <tr>
+                <th className="px-3 py-2 font-semibold">{t('limits.plan')}</th>
+                <th className="px-3 py-2 font-semibold">{t('limits.perMonth')}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {PLANS.map((plan) => (
+                <tr key={plan.key}>
+                  <td className="px-3 py-2 text-foreground">{tPlan(plan.key)}</td>
+                  <td className="px-3 py-2">{PLAN_LIMITS.api_requests[plan.key] ? number(PLAN_LIMITS.api_requests[plan.key]) : t('limits.none')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>{t('limits.pack', { units: number(pack.units), price: money(pack.price[currency]) })}</p>
+        <p>{t('limits.over')}</p>
+        <Code>{quotaBody}</Code>
+        <p>
+          {t('limits.pricing')}{' '}
+          <Link href="/pricing" className="font-semibold text-primary hover:underline">
+            {t('limits.pricingLink')}
+          </Link>
+        </p>
+      </Section>
+
+      <Section id="errors" title={t('errors.title')}>
+        <p>{t('errors.body')}</p>
+        <ul className="space-y-1.5">
+          {ERROR_CODES.map((code) => (
+            <li key={code}>{t(`errors.${code}`)}</li>
+          ))}
+        </ul>
+        <p>{t('errors.lists')}</p>
+      </Section>
+
+      <Section id="mcp" title={t('mcp.title')}>
+        <p>{t('mcp.body')}</p>
+        <Code>{mcpCommand}</Code>
+        <p>{t('mcp.more')}</p>
+      </Section>
+
+      <Section id="webhooks" title={t('webhooks.title')}>
+        <p>{t('webhooks.body')}</p>
+        <Code>{webhookBody}</Code>
+        <p>{t('webhooks.delivery')}</p>
+        <p>{t('webhooks.events')}</p>
+        <ul className="flex flex-wrap gap-1.5">
+          {NOTIFICATION_EVENTS.map((event) => (
+            <li key={event}>
+              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">{event}</code>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="openapi" title={t('openapi.title')}>
+        <p>{t('openapi.body')}</p>
+        <p className="break-all">
+          <code className="font-mono text-xs text-foreground">{`${api}${SPEC_PATH}`}</code>
+        </p>
+        <p>{t('openapi.sdk')}</p>
+        <p>
+          <a href={`${api}/api/docs`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+            <ExternalLink className="h-4 w-4" />
+            {t('openapi.console')}
+          </a>
+        </p>
+      </Section>
+
+      <section id="platforms" className="mt-14 scroll-mt-20 border-t border-border pt-10">
+        <h2 className="text-2xl font-extrabold tracking-tight">{t('platforms.title')}</h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('platforms.lead')}</p>
+        <div className="mt-4">
+          <Link href="/contact" className={buttonClass.secondary}>
+            {t('cta')}
+          </Link>
+        </div>
+      </section>
 
       <Section id="register" title={t('register.title')}>
         <p>{t('register.body')}</p>
@@ -166,20 +345,6 @@ const { issued, draft_reason, invoice } = await res.json();`;
         <p>{t('oauth.refresh')}</p>
         <Code>{refreshCurl}</Code>
         <p>{t('oauth.revoke')}</p>
-      </Section>
-
-      <Section id="scopes" title={t('scopes.title')}>
-        <ul className="space-y-2">
-          <li>
-            <code className="font-mono text-xs text-foreground">read</code> – {t('scopes.read')}
-          </li>
-          <li>
-            <code className="font-mono text-xs text-foreground">write</code> – {t('scopes.write')}
-          </li>
-          <li>
-            <code className="font-mono text-xs text-foreground">invoices:issue_orders</code> – {t('scopes.issueOrders')}
-          </li>
-        </ul>
       </Section>
 
       <Section id="from-order" title={t('fromOrder.title')}>
@@ -211,16 +376,24 @@ const { issued, draft_reason, invoice } = await res.json();`;
         </ul>
       </Section>
 
-      <Section id="webhooks" title={t('webhooks.title')}>
-        <p>{t('webhooks.body')}</p>
-        <Code>{webhookBody}</Code>
-      </Section>
-
       <Section id="examples" title={t('examples.title')}>
         <p>{t('examples.node')}</p>
         <Code>{nodeExample}</Code>
         <p>{t('examples.curl')}</p>
         <Code>{orderCurl}</Code>
+      </Section>
+
+      <Section id="versioning" title={t('versioning.title')}>
+        <p>{t('versioning.body')}</p>
+        <p>
+          <Link href="/changelog" className="font-semibold text-primary hover:underline">
+            {t('versioning.changelog')}
+          </Link>
+          {' · '}
+          <Link href="/contact" className="font-semibold text-primary hover:underline">
+            {t('versioning.support')}
+          </Link>
+        </p>
       </Section>
     </article>
   );

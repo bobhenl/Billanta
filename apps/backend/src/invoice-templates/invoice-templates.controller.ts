@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Req, 
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { CombinedAuthGuard } from "../auth/combined-auth.guard";
 import { RequireActiveSubscription } from "../billing/require-active-subscription.guard";
+import { refuseApiKey } from "../invoices/api-key-limits";
 import { assertMayDo } from "../tenancy/permissions";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import {
@@ -63,11 +64,17 @@ export class InvoiceTemplatesController {
   @RequireActiveSubscription()
   @ApiOperation({
     summary: "Bulk invoicing: one document per customer from this template",
-    description: "Body { contact_ids[], issue_date?, issue? } – issue=true issues every draft right away.",
+    description:
+      "Body { contact_ids[], issue_date? } creates one draft per customer. issue=true (issue every draft right away) " +
+      "is dashboard-only: an API key or connected app gets 403 not_available_via_api_key.",
   })
   bulk(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() dto: BulkInvoiceDto) {
     assertMayDo(req.user, "invoices.create");
-    if (dto.issue) assertMayDo(req.user, "invoices.issue");
+    if (dto.issue) {
+      // A key creates drafts only; issuing stays a human click.
+      refuseApiKey(req.user);
+      assertMayDo(req.user, "invoices.issue");
+    }
     return this.templatesService.bulk(req.tenantDb!, req.user!.tenantId, req.user!.id, id, dto);
   }
 }

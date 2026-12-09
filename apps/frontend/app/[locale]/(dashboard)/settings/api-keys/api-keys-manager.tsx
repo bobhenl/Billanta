@@ -10,6 +10,7 @@ import { toast } from '@/components/toaster';
 import { cn } from '@/lib/utils';
 import { type ApiKeyAccess, createApiKey, revokeApiKey } from './actions';
 import { copyText, downloadText } from '@/lib/clipboard';
+import { Link } from '@/i18n/navigation';
 
 export interface ApiKeyListItem {
   id: string;
@@ -255,10 +256,10 @@ export function ApiKeysManager({ initialKeys, apiBase, readOnly }: { initialKeys
             {copied === 'curl' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           </button>
         </div>
-        <a href={`${apiBase}/api/docs`} target="_blank" rel="noreferrer" className={cn(buttonClass.ghost, 'mt-2 -ml-3')}>
+        <Link href="/developers/api" target="_blank" className={cn(buttonClass.ghost, 'mt-2 -ml-3')}>
           <ExternalLink className="h-4 w-4" />
           {t('usage.docs')}
-        </a>
+        </Link>
       </section>
     </div>
   );

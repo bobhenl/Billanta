@@ -1688,7 +1688,7 @@
         "done": "Hotovo",
         "download": "Stiahnuť"
       },
-      "docsHint": "Použite ho ako bearer token: Authorization: Bearer <kľúč>. Všetky endpointy opisuje stránka pre vývojárov (/developers) a referenčná dokumentácia Swagger (/api/docs).",
+      "docsHint": "Použite ho ako bearer token: Authorization: Bearer <kľúč>. Všetky endpointy aj s oprávneniami a príkladmi nájdete v API referencii (/developers/api).",
       "loadError": "API kľúče sa nepodarilo načítať.",
       "readOnly": "Kľúče môže vytvárať a rušiť len vlastník alebo správca.",
       "listTitle": "Vaše kľúče",
@@ -1701,7 +1701,7 @@
         "title": "Ako kľúč použiť",
         "hint": "Kľúč posielajte len zo servera, nikdy z prehliadača alebo mobilnej aplikácie, kde by ho ktokoľvek prečítal.",
         "description": "Kľúč pošlite v hlavičke Authorization ako bearer token. Príklad výpisu faktúr:",
-        "docs": "Dokumentácia API (Swagger)"
+        "docs": "API referencia"
       },
       "readOnlyBadge": "Len čítanie",
       "twoFactorRequired": "API kľúč sa dá vytvoriť iba s dvojfázovým overením.",
@@ -18244,11 +18244,11 @@
     }
   },
   "developers": {
-    "seoTitle": "Billanta pre platformy: prepojenie firiem a faktúry k objednávkam",
-    "title": "Billanta pre platformy",
-    "lead": "Firmy na vašej platforme si prepoja účet v Billante na pár kliknutí. Vy potom pošlete každú zaplatenú objednávku a dostanete späť hotovú faktúru. OAuth 2.0 s PKCE, jeden endpoint pre objednávky a bezpečné opakovanie.",
+    "seoTitle": "Billanta API pre vývojárov: kľúče, OAuth, limity, webhooky",
+    "title": "Billanta API",
+    "lead": "Čítajte a zakladajte koncepty faktúr, šablóny a záznamy času z vlastného kódu, pripojte AI asistenta cez MCP alebo nechajte firmy na svojej platforme prepojiť účet Billanta a fakturovať objednávky.",
     "cta": "Požiadať o aplikáciu",
-    "apiReference": "Kompletná API referencia",
+    "apiReference": "API referencia",
     "register": {
       "title": "1. Registrácia aplikácie",
       "body": "Napíšte nám názov aplikácie, web a presné redirect URI (https, pre vývoj http na localhoste). Aplikáciu zaregistrujeme a pošleme vám client_id a pri serverových aplikáciách aj client_secret. Secret uvidíte len raz, my si držíme len jeho hash.",
@@ -18267,9 +18267,10 @@
     },
     "scopes": {
       "title": "Oprávnenia (scopes)",
-      "read": "čítanie faktúr, kontaktov a nastavení firmy.",
-      "write": "vytváranie a úpravy konceptov a kontaktov. Zahŕňa read.",
-      "issueOrders": "vystavovanie faktúr k objednávkam cez from-order. Zahŕňa write. Funguje, až keď firma vystavovanie k objednávkam zapne v nastaveniach."
+      "read": "všetky GET endpointy: faktúry, kurz meny, šablóny faktúr, projekty a záznamy času.",
+      "write": "zakladanie a úpravy konceptov, označenie faktúry ako zaplatenej či nezaplatenej, šablóny, projekty, záznamy času a AI endpointy. Zahŕňa read.",
+      "issueOrders": "vystavovanie faktúr k objednávkam cez from-order. Zahŕňa write. Funguje, až keď firma vystavovanie k objednávkam zapne v nastaveniach.",
+      "keys": "API kľúč má buď iba čítanie, alebo čítanie aj zápis, podľa toho, čo zvolíte pri vytvorení. OAuth aplikácia o oprávnenia žiada, keď ju firma pripája. Pri každom endpointe v API referencii je uvedené, aké oprávnenie potrebuje."
     },
     "fromOrder": {
       "title": "3. Odoslanie objednávky: POST /api/v1/invoices/from-order",
@@ -18301,12 +18302,90 @@
     },
     "webhooks": {
       "title": "Webhooky",
-      "body": "Firma si môže v Nastavenia → Integrácie pridať webhooky, napríklad na invoice_paid, a zvoliť formát JSON. Každá požiadavka je POST s týmto telom. Ak má webhook secret, hlavička X-Billanta-Signature nesie sha256= a HMAC-SHA256 surového tela, takže si overíte, že prišla od nás."
+      "body": "Firma si webhooky pridá v Nastaveniach → Integrácie (tarif Start a vyšší, najviac 10) a zvolí Discord, Slack alebo JSON. Webhook vo formáte JSON dostane POST s týmto telom. Hlavička X-Billanta-Event nesie názov udalosti, a ak má webhook secret, hlavička X-Billanta-Signature nesie sha256= a HMAC-SHA256 surového tela, takže si overíte, že prišiel od nás.",
+      "delivery": "Každá udalosť sa posiela raz, s časovým limitom 5 sekúnd a bez opakovania. Berte webhook ako upozornenie a aktuálny stav si načítajte z API.",
+      "events": "Udalosti:"
     },
     "examples": {
       "title": "Príklady",
       "node": "Node.js (18 alebo novší) so vstavaným fetch:",
       "curl": "To isté cez curl:"
+    },
+    "toc": {
+      "label": "Na tejto stránke",
+      "quickstart": "Rýchly štart",
+      "auth": "Prihlásenie",
+      "scopes": "Oprávnenia (scopes)",
+      "limits": "Limity a balík API",
+      "errors": "Chyby a zoznamy",
+      "mcp": "MCP pre AI asistentov",
+      "webhooks": "Webhooky",
+      "openapi": "OpenAPI, Postman a SDK",
+      "platforms": "Billanta pre platformy (OAuth)",
+      "versioning": "Verzie, zmeny a podpora"
+    },
+    "quickstart": {
+      "title": "Rýchly štart",
+      "step1": "API kľúče sú v tarife Start a vyššom. Najprv si zapnite dvojfázové prihlásenie, bez neho Billanta kľúč nevytvorí.",
+      "step2": "V Nastaveniach → API kľúče vytvorte kľúč a zvoľte prístup: iba čítanie, alebo čítanie aj zápis. Kľúč (sk_live_…) uvidíte iba raz, uložte si ho hneď.",
+      "step3": "Posielajte ho ako Bearer token. Toto volanie vypíše vaše faktúry:",
+      "draft": "S kľúčom na čítanie aj zápis založíte koncept. Pošlite hlavičku Idempotency-Key a opakovaná požiadavka vráti ten istý koncept, namiesto toho aby vznikol druhý:",
+      "review": "Koncept čaká v aplikácii. Vystaviť a odoslať faktúru musí vždy niekto z vašej firmy kliknutím, nie volaním API. Jedinou výnimkou sú faktúry k objednávkam na platformách (nižšie), ktoré si firma musí sama zapnúť."
+    },
+    "auth": {
+      "title": "Prihlásenie",
+      "body": "Každá požiadavka nesie hlavičku Authorization: Bearer a za ňou token. Tokeny sú dvojakého druhu:",
+      "key": "API kľúč (sk_live_…) patrí jednej firme. Vytvoríte ho v Nastaveniach → API kľúče. Kto má kľúč, koná za firmu, preto ho držte iba na serveri. Platí, kým ho nezrušíte.",
+      "oauth": "OAuth access token (bat_…) je pre platformy, ktoré prepájajú viac firiem. Pozrite Billanta pre platformy nižšie.",
+      "cannot": "Čo kľúč cez REST nedokáže:",
+      "limits": {
+        "issue": "vystaviť, odoslať ani stornovať faktúru (okrem faktúr k objednávkam na platforme, ktorú firma povolila);",
+        "delete": "mazať faktúry, upravovať vystavenú faktúru ani zakladať a meniť odkazy pre klientov;",
+        "contacts": "pracovať s kontaktmi a výdavkami. Tie majú AI asistenti cez MCP (nižšie), ako REST endpointy zatiaľ nie sú."
+      }
+    },
+    "limits": {
+      "title": "Limity a balík API",
+      "body": "Každá požiadavka na API sa započíta do mesačného limitu firmy. Požiadavky odmietnuté ešte pred spracovaním, pre zlý kľúč alebo kľúč iba na čítanie, sa nepočítajú.",
+      "plan": "Tarif",
+      "perMonth": "Požiadaviek mesačne",
+      "none": "Bez prístupu k API",
+      "pack": "Potrebujete v mesiaci viac? Balík API pridá {units} požiadaviek za {price} bez DPH. Neprepadá, kým ho nevyčerpáte, a čerpá sa až po vyčerpaní limitu tarifu.",
+      "over": "Po prekročení limitu API odpovie 429 s týmto telom. plan je najlacnejší tarif s vyšším limitom a pack hovorí, že sa dá dokúpiť balík:",
+      "pricing": "Tarify a balíky porovnáva",
+      "pricingLink": "stránka s cenníkom"
+    },
+    "errors": {
+      "title": "Chyby a zoznamy",
+      "body": "Chyby sú JSON so stavovým kódom HTTP v statusCode, s message a error. Kde má API stály kód, nájdete ho v message alebo error. Riaďte sa kódom, nie textom.",
+      "unauthorized": "401: token chýba, je zlý, zrušený alebo vypršal.",
+      "readOnly": "403 „This API key is read-only“: kľúč iba na čítanie skúsil niečo zmeniť.",
+      "notViaKey": "403 not_available_via_api_key: akcia je iba pre aplikáciu.",
+      "quota": "429 api_quota_exceeded: mesačný limit je vyčerpaný (pozrite vyššie).",
+      "validation": "400: telo neprešlo kontrolou; errors vypíše každé pole a čo je na ňom zlé.",
+      "lists": "Zoznamy zatiaľ nie sú stránkované: GET /api/v1/invoices vráti všetky faktúry od najnovšej a záznamov času vráti najviac 1 000. Filtrujte u seba a nevolajte API častejšie, než potrebujete."
+    },
+    "mcp": {
+      "title": "MCP pre AI asistentov",
+      "body": "Billanta má vzdialený MCP server na /api/v1/mcp. Pripojte k nemu Claude alebo iného asistenta, ktorý vie MCP cez HTTP, a s API kľúčom potom vie hľadať a zakladať kontakty a výdavky, čítať faktúry a pripravovať koncepty faktúr. Nič nevystaví, neodošle ani nezmaže. Pre Claude Code:",
+      "more": "Návod pre ďalších asistentov vrátane konfigurácie pre aplikácie, ktoré spúšťajú iba lokálne MCP servery, nájdete v Nastaveniach → API kľúče → MCP."
+    },
+    "openapi": {
+      "title": "OpenAPI, Postman a SDK",
+      "body": "API je opísané v OpenAPI 3. Dokument obsahuje iba to, čo kľúč smie volať. Naimportujte ho do Postmana, Insomnie alebo generátora klienta:",
+      "download": "Stiahnuť OpenAPI",
+      "sdk": "Oficiálne SDK zatiaľ nemáme. API je obyčajný JSON cez HTTPS, takže stačí fetch, curl alebo klient vygenerovaný z dokumentu OpenAPI.",
+      "console": "Vyskúšať požiadavky v interaktívnej konzole (Swagger UI)"
+    },
+    "platforms": {
+      "title": "Billanta pre platformy",
+      "lead": "Firmy na vašej platforme si prepoja účet v Billante na pár kliknutí. Vy potom pošlete každú zaplatenú objednávku a dostanete späť hotovú faktúru. OAuth 2.0 s PKCE, jeden endpoint pre objednávky a bezpečné opakovanie."
+    },
+    "versioning": {
+      "title": "Verzie, zmeny a podpora",
+      "body": "Všetky endpointy sú pod /api/v1. Nové endpointy a nové polia v odpovediach pridávame do v1 priebežne, preto polia, ktoré nepoznáte, ignorujte. Dôležité zmeny píšeme do noviniek. Chýba vám endpoint alebo máte otázku? Napíšte nám.",
+      "changelog": "Novinky",
+      "support": "Napísať podpore"
     }
   },
   "adminOAuthClients": {
@@ -20619,5 +20698,27 @@
         "income_tax_return": "daňovníci s kalendárnym rokom vrátane podnikateľov a LLC s jedným členom"
       }
     }
+  },
+  "developersApi": {
+    "seoTitle": "Billanta API: referencia endpointov",
+    "title": "API referencia",
+    "lead": "Všetky endpointy, ktoré môžete volať s API kľúčom alebo OAuth tokenom Billanty: parametre, telá požiadaviek, oprávnenia, chyby a príklady.",
+    "back": "Pre vývojárov",
+    "download": "Stiahnuť OpenAPI (JSON)",
+    "console": "Interaktívna konzola",
+    "specUrl": "Dokument OpenAPI:",
+    "english": "Popisy endpointov sú v angličtine.",
+    "unavailable": "Referenciu sa teraz nepodarilo načítať. Stiahnite si dokument OpenAPI vyššie alebo to o chvíľu skúste znova.",
+    "endpoints": "Endpointy",
+    "overview": "Prehľad",
+    "webhooks": "Webhooky",
+    "scope": "Oprávnenie",
+    "parameters": "Parametre",
+    "body": "Telo požiadavky",
+    "bodyFree": "Telo bez pevnej štruktúry.",
+    "responses": "Odpovede",
+    "example": "Príklad",
+    "required": "povinné",
+    "optional": "nepovinné"
   }
 }

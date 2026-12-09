@@ -10,7 +10,10 @@ pnpm --filter @faktur/backend typecheck
 pnpm --filter @faktur/backend test          # vitest, specs next to the code (*.spec.ts)
 ```
 
-Swagger UI: `/api/docs`. All routes are under `/api/v1/...`.
+Swagger UI: `/api/docs` shows the public reference (only what an API key can
+call, `src/openapi/`; the raw document is `/api/v1/openapi.json`). Outside
+production `/api/internal-docs` shows every route. All routes are under
+`/api/v1/...`.
 
 ## Tenant isolation (the most important part)
 
@@ -54,8 +57,10 @@ Swagger UI: `/api/docs`. All routes are under `/api/v1/...`.
   the REST route it stands in for, so the role check matches.
 - REST on an `sk_live_` key (`req.user.apiKey`) may create and edit drafts
   only: `refuseApiKey` in `src/invoices/api-key-limits.ts` blocks delete,
-  cancel, edits with `edit_reason`, refresh-parties and the client-link
-  routes, and `ApiKeySecretsInterceptor` strips client links from responses.
+  cancel, edits with `edit_reason`, template bulk with `issue`, refresh-parties and the client-link
+  routes (mark such a handler `@ApiKeyRefused()` too, so the public API
+  reference leaves it out), and `ApiKeySecretsInterceptor` strips client
+  links from responses.
   The AI service JWT (role service, no `apiKey`) is not affected.
 - `PlatformAdminGuard` (`src/partners/`) is for Billanta staff: an email in
   `PLATFORM_ADMIN_EMAILS` **and** a verified email (or a Google account).

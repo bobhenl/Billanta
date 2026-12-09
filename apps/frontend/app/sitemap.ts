@@ -93,6 +93,7 @@ const STATIC_ENTRIES: UrlEntry[] = [
   { path: '/for-owners', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/for-assistants', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/developers', changeFrequency: 'monthly', priority: 0.4 },
+  { path: '/developers/api', changeFrequency: 'monthly', priority: 0.4 },
   // No /feedback: the board is noindex (see feedback/page.tsx), and a noindex URL in a sitemap is a contradiction.
 
   // Seasonal (January to June), the year in the title changes on its own.
