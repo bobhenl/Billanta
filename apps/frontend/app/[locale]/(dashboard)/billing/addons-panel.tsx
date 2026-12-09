@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { Building2, CreditCard, Loader2, Minus, PackageOpen, Plus } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { isLegacyCountry } from '@faktur/cz-compliance';
 import { buttonClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { BANK_TRANSFER_SURCHARGE_PERCENT, PACK_KEYS, RECURRING_ADDON_KEYS, type PackKey, type PlanKey, type RecurringAddonKey } from '@/lib/plans';
+import { addonCardState, paymentCopyKeys } from '@/lib/billing-offer';
 import { cn } from '@/lib/utils';
 import { requestAddonTransfer, requestPackTransfer, setCardAddon, startPackCheckout } from './actions';
 
@@ -17,6 +19,8 @@ type AddonPrice = { units: number; plans: PlanKey[]; card: Partial<Record<Curren
 /** `GET /api/v1/billing/addons` (AddonsService.status in the backend). Prices in minor units. */
 export interface AddonsStatus {
   plan: PlanKey;
+  /** The company's registered country; missing on an older backend. */
+  country?: string | null;
   prices: { packs: Record<PackKey, AddonPrice>; recurring: Record<RecurringAddonKey, AddonPrice> };
   balances: Partial<Record<PackKey, number>>;
   packs: { id: string; pack: PackKey; units: number; used: number; left: number; source: string; createdAt: string }[];
@@ -27,7 +31,8 @@ export interface AddonsStatus {
   currencyLocked?: boolean;
   card: {
     enabled: boolean;
-    subscription: { currency: Currency | null; interval: 'month' | 'year' | null } | null;
+    /** `status`: a trialing subscription takes more units only once it is paid. */
+    subscription: { currency: Currency | null; interval: 'month' | 'year' | null; status?: string | null } | null;
     /** Configured Paddle prices (`pack.<k>.<CUR>`, `addon.<k>.<interval>.<CUR>`); null prices everything. */
     priceKeys?: string[] | null;
   };
@@ -47,6 +52,7 @@ type Result = { ok: true; data: { url?: string } } | { ok: false; error: string 
 export function AddonsPanel({ status, locale, readOnly, focus }: { status: AddonsStatus; locale: string; readOnly: boolean; focus: string | null }) {
   const t = useTranslations('billing.addons');
   const tErr = useTranslations('billing.errors');
+  const tBilling = useTranslations('billing');
   const format = useFormatter();
   const currencies = status.currencies?.length ? status.currencies : ['CZK', 'EUR'];
   const [currency, setCurrency] = useState<Currency>(() => {
@@ -74,6 +80,8 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
   const transfer = status.bankTransfer.enabled ? status.bankTransfer : null;
   // Proformas are in CZK only, as for plans.
   const transferOk = Boolean(transfer) && currency === 'CZK';
+  // The buyer terms name the IČO only to Czech and Slovak companies (an older backend sends no country).
+  const copyKeys = paymentCopyKeys(status.country == null || isLegacyCountry(status.country));
 
   const act = (id: string, fn: () => Promise<Result>, done?: string) => {
     setBusy(id);
@@ -221,6 +229,18 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
               const subUnit = price.card[subCurrency];
               const shownUnit = price.card[currency];
               const cardPriced = subUnit !== undefined && has(`addon.${k}.${yearly ? 'year' : 'month'}.${subCurrency}`);
+              const cardState = addonCardState({ cardEnabled: status.card.enabled, subscription, priced: cardPriced });
+              // A trialing subscription may drop units, but takes more only once it is paid.
+              const cardGo = (cardState === 'ready' || (cardState === 'trial' && qty < onCard)) && (counts || onCard > 0) && qty !== onCard;
+              // Card is the way to pay for an add-on; when it cannot be used yet, say why instead of hiding it.
+              const cardWhy =
+                counts && qty > 0 && !cardGo && cardState !== 'ready' && cardState !== 'off'
+                  ? cardState === 'trial'
+                    ? t('cardTrial')
+                    : cardState === 'not_priced'
+                      ? t('cardNotPriced', { currency: subCurrency })
+                      : t('cardNeedsPlan')
+                  : null;
               return (
                 <li
                   key={k}
@@ -248,7 +268,7 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
                       {(counts || onCard > 0) && (
                         <Stepper value={qty} min={0} max={50} onChange={(n) => setAddonQty({ ...addonQty, [k]: n })} label={t('quantity')} less={t('less')} more={t('more')} />
                       )}
-                      {status.card.enabled && subscription && cardPriced && (counts || onCard > 0) && qty !== onCard && (
+                      {cardGo && (
                         <button
                           type="button"
                           disabled={pending}
@@ -263,6 +283,22 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
                                 total: money((subUnit ?? 0) * qty * (yearly ? 12 : 1), subCurrency)
                               })}
                         </button>
+                      )}
+                      {cardWhy && (
+                        <p className="flex items-start gap-1.5 rounded-lg bg-muted/50 px-2.5 py-2 text-xs text-muted-foreground">
+                          <CreditCard className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>
+                            {cardWhy}
+                            {cardState === 'needs_subscription' && (
+                              <>
+                                {' '}
+                                <a href="#plans" className="font-semibold text-primary hover:underline">
+                                  {t('cardPickPlan')}
+                                </a>
+                              </>
+                            )}
+                          </span>
+                        </p>
                       )}
                       {counts && transferOk && transfer && qty > 0 && (
                         <button
@@ -292,8 +328,8 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
         <li>{t('terms.packs')}</li>
         <li>{subscription ? t('terms.cardAddons') : status.card.enabled ? t('terms.cardNeedsSubscription') : t('terms.cardUnavailable')}</li>
         {transfer && <li>{currency === 'CZK' ? t('terms.transfer', { percent: BANK_TRANSFER_SURCHARGE_PERCENT }) : t('terms.transferCzkOnly')}</li>}
-        <li>{t('terms.business')}</li>
-        <li>{t('terms.vat')}</li>
+        <li>{tBilling(copyKeys.addonsBusiness)}</li>
+        <li>{tBilling(copyKeys.addonsVat)}</li>
       </ul>
 
       {status.packs.length > 0 && (

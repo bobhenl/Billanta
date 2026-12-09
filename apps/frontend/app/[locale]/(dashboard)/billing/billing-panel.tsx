@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, type ReactNode } from 'react';
 import { CreditCard, ExternalLink, Loader2, Repeat, RotateCcw } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
@@ -47,6 +47,8 @@ interface Proforma {
 
 export interface BillingStatus {
   plan: PlanSummary;
+  /** The company's registered country. Missing from an older backend. */
+  country?: string | null;
   subscriptionInterval: Interval | null;
   /** Set while a card subscription is the company's plan. */
   subscription: SubscriptionInfo | null;
@@ -93,7 +95,19 @@ export interface BillingStatus {
 }
 
 /** Current plan, the plan picker (plan-chooser.tsx) and the proformas. Paying is for owners and admins. */
-export function BillingPanel({ status, locale, readOnly, highlights }: { status: BillingStatus; locale: string; readOnly: boolean; highlights: Record<PaidPlanKey, string[]> }) {
+export function BillingPanel({
+  status,
+  locale,
+  readOnly,
+  highlights,
+  comparison
+}: {
+  status: BillingStatus;
+  locale: string;
+  readOnly: boolean;
+  highlights: Record<PaidPlanKey, string[]>;
+  comparison?: ReactNode;
+}) {
   const t = useTranslations('billing');
   const format = useFormatter();
   const [pending, startTransition] = useTransition();
@@ -267,7 +281,7 @@ export function BillingPanel({ status, locale, readOnly, highlights }: { status:
         </section>
       )}
 
-      {!subscribed && <PlanChooser status={status} locale={locale} readOnly={readOnly} pending={pending} busy={busy} act={act} highlights={highlights} />}
+      {!subscribed && <PlanChooser status={status} locale={locale} readOnly={readOnly} pending={pending} busy={busy} act={act} highlights={highlights} comparison={comparison} />}
 
       {status.proformas.length > 0 && (
         <section className="rounded-xl border border-border bg-card p-4 sm:p-5">

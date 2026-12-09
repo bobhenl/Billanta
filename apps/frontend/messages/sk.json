@@ -4508,7 +4508,12 @@
         "transfer": "Vystaviť zálohovú faktúru na {plan}"
       },
       "compare": "Porovnať tarify",
-      "priceMissing": "Tento tarif v tejto mene a období zatiaľ neponúkame. Skúste iné obdobie alebo menu."
+      "priceMissing": "Tento tarif v tejto mene a období zatiaľ neponúkame. Skúste iné obdobie alebo menu.",
+      "yearlySave": "−{percent} %",
+      "yearlySaveUpTo": "až −{percent} %",
+      "savePerYear": "Ušetríte {amount} ročne",
+      "insteadOf": "namiesto {price}",
+      "compareHide": "Skryť porovnanie"
     },
     "terms": {
       "renewYearly": "Predplatné sa obnovuje automaticky každý rok za rovnakú cenu, kým ho nezrušíte.",
@@ -4519,7 +4524,8 @@
       "transferMonthly": "Prevodom platíte mesiac dopredu, o {percent} % drahšie ako kartou. Nič sa samo neobnovuje: 14 a 3 dni pred koncom vám pošleme e-mail s novou zálohovou faktúrou a QR kódom.",
       "transferCzkOnly": "Prevodom sa dá platiť len v korunách.",
       "vat": "Ceny sú bez DPH.",
-      "once": "Jednorazová platba sa sama neobnovuje. Pred koncom obdobia vám pošleme pripomienku a potom môžete zaplatiť znova."
+      "once": "Jednorazová platba sa sama neobnovuje. Pred koncom obdobia vám pošleme pripomienku a potom môžete zaplatiť znova.",
+      "vatPack": "Ceny sú bez dane."
     },
     "transfer": {
       "title": "Platby prevodom",
@@ -4574,7 +4580,8 @@
       "price_not_configured": "Túto položku zatiaľ nie je možné kúpiť kartou. Skúste to neskôr alebo zvoľte platbu prevodom.",
       "invalid_quantity": "Zvoľte počet od 1 do 20.",
       "once_not_offered": "Jednorazovú platbu kartou zatiaľ neponúkame.",
-      "currency_not_offered": "V tejto mene túto položku zatiaľ neponúkame."
+      "currency_not_offered": "V tejto mene túto položku zatiaľ neponúkame.",
+      "bank_transfer_not_offered": "Platbu prevodom pre firmy z vašej krajiny neponúkame. Zaplaťte, prosím, kartou."
     },
     "portalHint": "V platobnom portáli zmeníte kartu alebo fakturačné údaje a stiahnete faktúry.",
     "sub": {
@@ -4690,13 +4697,19 @@
         "transfer": "Pri prevode vystavíme zálohovú faktúru, o {percent} % drahšie ako kartou. Balíky pripíšeme, keď platba príde.",
         "transferCzkOnly": "Prevodom sa dá platiť len v korunách.",
         "business": "Balíky a doplnky predávame firmám a podnikateľom s IČO alebo európskym IČ DPH.",
-        "vat": "Ceny sú bez DPH."
+        "vat": "Ceny sú bez DPH.",
+        "businessPack": "Balíky a doplnky predávame len firmám a podnikateľom: v EÚ s platným identifikačným číslom pre VAT, inde s registračným alebo daňovým číslom firmy.",
+        "vatPack": "Ceny sú bez dane."
       },
       "heldTitle": "Vaše balíky",
       "heldLeft": "zostáva {left} z {units}, kúpené {date}",
       "packSuccess": "Platba prešla. Balík pripíšeme o chvíľu.",
       "packCanceled": "Platba balíka bola zrušená. Nič sme nestrhli.",
-      "currency": "Mena"
+      "currency": "Mena",
+      "cardTrial": "Ďalšie kusy kartou pridáte, keď skončí skúšobné obdobie a predplatné sa prvýkrát zaplatí.",
+      "cardNotPriced": "Kartou tento doplnok v {currency} zatiaľ neponúkame.",
+      "cardNeedsPlan": "Kartou sa doplnok platí spolu s predplatným tarifu, takže najprv potrebujete tarif predplatený kartou.",
+      "cardPickPlan": "Vybrať tarif"
     },
     "portalHintPaddle": "V portáli Paddle si zmeníte kartu alebo fakturačné údaje a stiahnete faktúry."
   },
@@ -5415,7 +5428,6 @@
     "metaDescription": "Cenník Billanty: Zadarmo s 10 dokladmi mesačne, Start od {start}, Plus s AI od {plus} a Firma pre tímy. Bez platobnej karty, ceny bez DPH.",
     "yearly": "Ročne",
     "monthly": "Mesačne",
-    "yearlySave": "2 mesiace zadarmo",
     "currency": "Mena",
     "period": "Platba",
     "perMonth": "/ mesiac",
@@ -5443,6 +5455,7 @@
       "start": {
         "name": "Start",
         "tagline": "Pre živnostníkov, ktorí fakturujú pravidelne",
+        "taglinePack": "Pre podnikateľov, ktorí fakturujú pravidelne",
         "cta": "Vybrať Start",
         "features": {
           "unlimited": "Neobmedzene dokladov",
@@ -5581,7 +5594,9 @@
         },
         {
           "q": "Sú ceny vrátane DPH?",
-          "a": "Nie, všetky ceny sú uvedené bez DPH."
+          "qOther": "Sú ceny vrátane dane?",
+          "a": "Nie, všetky ceny sú uvedené bez DPH.",
+          "aOther": "Nie, všetky ceny sú uvedené bez dane."
         },
         {
           "q": "Môžem tarif kedykoľvek zmeniť alebo zrušiť?",
@@ -5626,7 +5641,9 @@
         "packs": "Balíky nepropadajú a čerpajú sa až po minutí mesačného limitu tarifu.",
         "recurring": "Mesačné doplnky platíte, kým ich používate, a kedykoľvek ich zrušíte.",
         "payment": "Kartou ich platíte jednorazovo alebo spolu s predplatným. Prevodom na zálohovú faktúru v českých korunách, o {percent} % drahšie.",
-        "business": "Platené tarify a doplnky predávame firmám a podnikateľom s IČO alebo európskym IČ DPH. Ceny sú bez DPH."
+        "business": "Platené tarify a doplnky predávame firmám a podnikateľom s IČO alebo európskym IČ DPH. Ceny sú bez DPH.",
+        "paymentCard": "Kartou ich platíte jednorazovo alebo spolu s predplatným.",
+        "businessPack": "Platené tarify a doplnky predávame len firmám a podnikateľom: v EÚ s platným identifikačným číslom pre VAT, inde s registračným alebo daňovým číslom firmy. Ceny sú bez dane."
       },
       "packs": {
         "documents": {
@@ -5685,7 +5702,13 @@
       "documents": "Potom {price} za každých ďalších 10",
       "ai_credits": "Ďalších 50 za {price}",
       "api_requests": "Ďalších 10 000 za {price}"
-    }
+    },
+    "yearlySavePercent": "−{percent} %",
+    "yearlySaveUpTo": "až −{percent} %",
+    "savePerYear": "Ušetríte {amount} ročne",
+    "insteadOf": "namiesto {price}",
+    "trialNotePack": "{days, plural, one {# deň} few {# dni} other {# dní}} tarifu {plan} zadarmo, raz pre každú firmu. Potom firma sama prejde na Zadarmo a dáta zostanú.",
+    "vatNotePack": "Ceny sú bez dane. Tarif môžete kedykoľvek zmeniť alebo zrušiť."
   },
   "cookies": {
     "banner": {

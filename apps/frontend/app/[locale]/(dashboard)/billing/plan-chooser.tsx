@@ -1,11 +1,12 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, CreditCard, Loader2, Wallet } from 'lucide-react';
+import { Building2, Check, ChevronDown, CreditCard, Loader2, Wallet } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { isLegacyCountry } from '@faktur/cz-compliance';
 import { buttonClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
-import { Link } from '@/i18n/navigation';
+import { paymentCopyKeys, yearlySaving, yearlySavingAmount } from '@/lib/billing-offer';
 import type { PaidPlanKey } from '@/lib/plan';
 import { cn } from '@/lib/utils';
 import { requestBankTransfer, startCheckout } from './actions';
@@ -31,11 +32,14 @@ export function PlanChooser({
   pending,
   busy,
   act,
-  highlights
+  highlights,
+  comparison
 }: {
   status: BillingStatus;
   /** A few lines per plan, translated on the server (the pricing namespace stays server-only). */
   highlights: Record<PaidPlanKey, string[]>;
+  /** The plan comparison of /pricing for the company's country, opened in place under the plans. */
+  comparison?: ReactNode;
   locale: string;
   readOnly: boolean;
   pending: boolean;
@@ -58,6 +62,7 @@ export function PlanChooser({
   const ownPlan = status.plan.paidPlan && status.plan.paidPlan !== 'free' ? status.plan.paidPlan : null;
   const [picked, setPicked] = useState<PaidPlanKey>(ownPlan ?? 'plus');
   const [wantedMethod, setMethod] = useState<Method>('card');
+  const [comparing, setComparing] = useState(false);
 
   // Null (Stripe, or an older backend) prices everything; Paddle sells only what has a price id.
   const keys = status.card.priceKeys ?? null;
@@ -77,11 +82,18 @@ export function PlanChooser({
   const method: Method = methodOk(wantedMethod) ? wantedMethod : (shown.find(methodOk) ?? wantedMethod);
   const canBuy = planOk(method, picked);
 
+  const listOf = (plan: PaidPlanKey) => (method === 'transfer' ? status.transferPrices[plan][currency] : status.prices[plan][currency]) ?? { monthly: 0, yearly: 0 };
   const priceOf = (plan: PaidPlanKey) => {
-    const list = method === 'transfer' ? status.transferPrices[plan][currency] : status.prices[plan][currency];
-    const p = list ?? { monthly: 0, yearly: 0 };
-    return { perMonth: interval === 'year' ? p.yearly : p.monthly, total: interval === 'year' ? p.yearly * 12 : p.monthly };
+    const p = listOf(plan);
+    return {
+      perMonth: interval === 'year' ? p.yearly : p.monthly,
+      total: interval === 'year' ? p.yearly * 12 : p.monthly,
+      monthly: p.monthly,
+      saved: interval === 'year' ? yearlySavingAmount(p) : 0
+    };
   };
+  // From the prices in this currency and method, so the badge never claims more than the cards show.
+  const saving = yearlySaving(PAID.map(listOf));
 
   const methodNote = (m: Method): string | null => {
     if (methodOk(m)) return null;
@@ -102,12 +114,13 @@ export function PlanChooser({
   if (method === 'once') terms.push(t('terms.once'));
   if (method !== 'transfer') terms.push(t('terms.methods'));
   if (method === 'transfer') terms.push(t(interval === 'year' ? 'terms.transfer' : 'terms.transferMonthly', { percent: status.transferSurchargePercent }));
-  terms.push(t('terms.vat'));
+  // "Excluding DPH" is a Czech and Slovak term; elsewhere the price is just before tax (an older backend sends no country).
+  terms.push(t(paymentCopyKeys(status.country == null || isLegacyCountry(status.country)).billingVat));
 
   const CtaIcon = method === 'transfer' ? Building2 : method === 'once' ? Wallet : CreditCard;
 
   return (
-    <section className="rounded-xl border border-border bg-card p-4 sm:p-5">
+    <section id="plans" className="scroll-mt-20 rounded-xl border border-border bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-bold">{t('choose.title')}</h2>
         <div className="flex flex-wrap gap-2 text-sm">
@@ -116,7 +129,7 @@ export function PlanChooser({
             value={interval}
             onChange={setInterval}
             options={[
-              ['year', t('choose.yearly')],
+              ['year', t('choose.yearly'), saving ? t(saving.upTo ? 'choose.yearlySaveUpTo' : 'choose.yearlySave', { percent: saving.percent }) : undefined],
               ['month', t('choose.monthly')]
             ]}
           />
@@ -170,7 +183,7 @@ export function PlanChooser({
         value={picked}
         onChange={setPicked}
         render={(key, selected) => {
-          const { perMonth, total } = priceOf(key);
+          const { perMonth, total, monthly, saved } = priceOf(key);
           return (
             <span className="flex h-full flex-col">
               <span className="flex items-center justify-between gap-2">
@@ -181,9 +194,15 @@ export function PlanChooser({
                   <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">{t('choose.popular')}</span>
                 ) : null}
               </span>
-              <span className="mt-1 block text-lg font-extrabold">
+              <span className="mt-1 flex flex-wrap items-baseline gap-x-1.5 text-lg font-extrabold">
                 {money(perMonth, currency)}
-                <span className="text-sm font-normal text-muted-foreground"> {t('choose.perMonth')}</span>
+                {saved > 0 && (
+                  <s className="text-sm font-semibold text-muted-foreground">
+                    <span className="sr-only">{t('choose.insteadOf', { price: money(monthly, currency) })}</span>
+                    <span aria-hidden="true">{money(monthly, currency)}</span>
+                  </s>
+                )}
+                <span className="text-sm font-normal text-muted-foreground">{t('choose.perMonth')}</span>
               </span>
               <span className="block text-xs text-muted-foreground">
                 {method === 'card'
@@ -192,6 +211,7 @@ export function PlanChooser({
                     : t('choose.billedMonthly')
                   : t(interval === 'year' ? 'choose.paidOnceYear' : 'choose.paidOnceMonth', { total: money(total, currency) })}
               </span>
+              {saved > 0 && <span className="block text-xs font-semibold text-success">{t('choose.savePerYear', { amount: money(saved, currency) })}</span>}
               <span className="mt-3 flex flex-col gap-1 border-t border-border pt-3 text-xs">
                 {highlights[key].map((line) => (
                   <span key={line} className="flex items-start gap-1.5">
@@ -210,11 +230,25 @@ export function PlanChooser({
           {busy === `card-${picked}` || busy === `bank-${picked}` ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <CtaIcon className="h-4 w-4" aria-hidden="true" />}
           {t(`choose.cta.${method}`, { plan: planName(picked) })}
         </button>
-        <Link href="/pricing#compare" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-          {t('choose.compare')}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        {comparison && (
+          <button
+            type="button"
+            aria-expanded={comparing}
+            aria-controls="billing-compare"
+            onClick={() => setComparing((open) => !open)}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          >
+            {t(comparing ? 'choose.compareHide' : 'choose.compare')}
+            <ChevronDown className={cn('h-4 w-4 transition-transform', comparing && 'rotate-180')} aria-hidden="true" />
+          </button>
+        )}
       </div>
+      {/* In place, not a link to /pricing: the company stays on its own plan picker with what it chose. */}
+      {comparison && (
+        <div id="billing-compare" hidden={!comparing}>
+          {comparison}
+        </div>
+      )}
       {!canBuy && methodOk(method) && <p className="mt-2 text-sm text-muted-foreground">{t('choose.priceMissing')}</p>}
 
       <ul className="mt-4 list-disc space-y-1 pl-4 text-xs text-muted-foreground marker:text-border">
@@ -304,19 +338,22 @@ function RadioCards<V extends string>({
   );
 }
 
-function Toggle<V extends string>({ value, onChange, options, label }: { value: V; onChange: (v: V) => void; options: [V, string][]; label: string }) {
+function Toggle<V extends string>({ value, onChange, options, label }: { value: V; onChange: (v: V) => void; options: [V, string, string?][]; label: string }) {
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex rounded-full border border-border p-0.5">
-      {options.map(([v, text]) => (
+      {options.map(([v, text, badge]) => (
         <button
           key={v}
           type="button"
           role="radio"
           aria-checked={value === v}
           onClick={() => onChange(v)}
-          className={cn('rounded-full px-3 py-1 font-semibold', value === v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
+          className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold', value === v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
         >
           {text}
+          {badge && (
+            <span className={cn('rounded-full px-1.5 py-px text-[11px] font-bold', value === v ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-success/15 text-success')}>{badge}</span>
+          )}
         </button>
       ))}
     </div>
