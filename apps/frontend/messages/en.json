@@ -2032,6 +2032,10 @@
         "marketplaces": {
           "title": "Marketplaces",
           "description": "Allegro, Kaufland and eMAG orders as invoices"
+        },
+        "country": {
+          "title": "Country and documents",
+          "description": "Payment QR, e-invoice, VAT line, apps by country"
         }
       },
       "managedByAdmins": "Company details, the team, the subscription and other company settings are managed by the owner or an admin."
@@ -2247,7 +2251,8 @@
         "deleteTitle": "Delete bank account?",
         "deleteBody": "“{label}” will be removed. Invoices that used it switch to the automatic choice.",
         "cancel": "Cancel",
-        "save": "Save"
+        "save": "Save",
+        "needIban": "Fill in an IBAN."
       },
       "logo": {
         "title": "Logo",
@@ -2300,7 +2305,8 @@
       "holidayRegion": "Regional holidays",
       "holidayRegionNational": "National holidays only",
       "holidayRegionHint": "The federal state or canton with its own holidays. Due dates and tax deadlines move to the next working day around them.",
-      "registryLoaded": "Loaded from the register – check and save."
+      "registryLoaded": "Loaded from the register – check and save.",
+      "ibanHintPack": "Your invoices show this IBAN for bank transfers. Add the SWIFT / BIC for payments from outside SEPA."
     },
     "team": {
       "title": "Team",
@@ -3159,7 +3165,8 @@
       "previewReplyTo": "Reply to",
       "previewNote": "Sample data. The real email may look slightly different in a mail client.",
       "moreVars": "More variables →",
-      "bccHintNoEmail": "The copy goes to the company email – it isn't filled in under Business details yet."
+      "bccHintNoEmail": "The copy goes to the company email – it isn't filled in under Business details yet.",
+      "attachEinvoice": "Attach the e-invoice ({format})"
     },
     "variables": {
       "title": "Variables",
@@ -4368,6 +4375,50 @@
         "rate_limited": "The marketplace is limiting us for now; we will try again next time.",
         "sync_failed": "Fetching failed.",
         "api_error": "The marketplace returned an error."
+      }
+    },
+    "country": {
+      "title": "Country and documents",
+      "description": "Features that depend on your country. Your country sets the default, you can change it here.",
+      "intro": "Defaults follow your tax country ({country}). Change only what does not fit your business.",
+      "readOnly": "Only the owner or an admin can change these settings.",
+      "loadError": "Could not load the settings.",
+      "countryDefault": "Country default ({value})",
+      "on": "On",
+      "off": "Off",
+      "save": "Save",
+      "saved": "Settings saved",
+      "saveFailed": "Could not save",
+      "newDocumentsOnly": "Changes apply to new documents. Issued invoices keep what they were issued with.",
+      "paymentQr": {
+        "title": "Payment QR code",
+        "hint": {
+          "spayd": "A QR Platba code on invoices paid by bank transfer, so the customer pays by scanning it in their bank app.",
+          "payBySquare": "A PAY by square code on invoices paid by bank transfer, so the customer pays by scanning it in their bank app.",
+          "epc": "An EPC (SEPA) code on euro invoices paid by bank transfer to an IBAN. Banks in the euro area read it.",
+          "swiss": "The Swiss QR-bill (payment part and receipt) on invoices paid by bank transfer."
+        },
+        "qrMode": "Whether a QR code is printed at all, and which kind, is set in <link>Settings → Invoices</link>."
+      },
+      "taxStatusNote": {
+        "title": "VAT status line",
+        "hint": "The line saying you are not registered for VAT, next to your details. You can leave it out if you do not need it. A note the law asks for (such as a small business exemption) always stays."
+      },
+      "einvoice": {
+        "title": "E-invoice in e-mails",
+        "hint": "The machine-readable file sent along with the PDF when \"Attach the e-invoice\" is on in <link>Settings → E-mails</link>.",
+        "none": "None"
+      },
+      "czSkApps": {
+        "title": "Czech and Slovak apps",
+        "hint": "Fakturoid, iDoklad, SuperFaktura and others in the import, and Herohero and Forendors in payout imports. Useful if you moved your business from Czechia or Slovakia.",
+        "show": "Show",
+        "hide": "Hide"
+      },
+      "registry": {
+        "title": "Customer search",
+        "hint": "The company register searched first when you add a customer. It applies to everyone in the company, in place of what each browser remembers.",
+        "auto": "Automatic (by your country)"
       }
     }
   },

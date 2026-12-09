@@ -18,7 +18,18 @@ type Draft = { label: string; accountNumber: string; bankCode: string; iban: str
 const EMPTY: Draft = { label: '', accountNumber: '', bankCode: '', iban: '', swift: '', currency: '' };
 
 /** Extra accounts besides the primary one – e.g. an EUR account used automatically on EUR invoices. */
-export function BankAccounts({ accounts, readOnly, homeCurrency }: { accounts: BankAccount[]; readOnly: boolean; homeCurrency: string }) {
+export function BankAccounts({
+  accounts,
+  readOnly,
+  homeCurrency,
+  domestic = true
+}: {
+  accounts: BankAccount[];
+  readOnly: boolean;
+  homeCurrency: string;
+  /** Czech / Slovak account number + bank code; a pack country pays by IBAN only (as the company form). */
+  domestic?: boolean;
+}) {
   const t = useTranslations('settings.company.accounts');
   const locale = useLocale();
   // The same list as the invoice form, so every invoice currency can get its own account; a code saved earlier stays pickable.
@@ -57,7 +68,7 @@ export function BankAccounts({ accounts, readOnly, homeCurrency }: { accounts: B
     if (!editing) return;
     const d = editing.draft;
     if (!d.iban.trim() && !(d.accountNumber.trim() && d.bankCode.trim())) {
-      toast({ text: t('needAccount'), tone: 'err' });
+      toast({ text: t(domestic ? 'needAccount' : 'needIban'), tone: 'err' });
       return;
     }
     start(async () => {
@@ -170,9 +181,14 @@ export function BankAccounts({ accounts, readOnly, homeCurrency }: { accounts: B
       >
         <div className="grid gap-3 sm:grid-cols-4">
           {field('label', t('label'), { placeholder: t('labelPlaceholder'), maxLength: 100, autoFocus: true }, 'sm:col-span-4')}
-          {field('accountNumber', t('accountNumber'), { placeholder: '123456789', maxLength: 17 }, 'sm:col-span-3')}
-          {field('bankCode', t('bankCode'), { placeholder: '0100', maxLength: 4, inputMode: 'numeric', list: 'extra-bank-codes' }, 'sm:col-span-1')}
-          <BankCodeOptions id="extra-bank-codes" />
+          {/* An account saved with a domestic number stays editable after a move abroad. */}
+          {(domestic || editing?.draft.accountNumber) && (
+            <>
+              {field('accountNumber', t('accountNumber'), { placeholder: '123456789', maxLength: 17 }, 'sm:col-span-3')}
+              {field('bankCode', t('bankCode'), { placeholder: '0100', maxLength: 4, inputMode: 'numeric', list: 'extra-bank-codes' }, 'sm:col-span-1')}
+              <BankCodeOptions id="extra-bank-codes" />
+            </>
+          )}
           {field('iban', 'IBAN', { maxLength: 42 }, 'sm:col-span-3')}
           {field('swift', 'SWIFT / BIC', { maxLength: 11 }, 'sm:col-span-1')}
           <div className="block text-sm sm:col-span-4">

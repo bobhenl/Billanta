@@ -21,7 +21,11 @@ import {
   localized,
   packInvoiceTitle,
   paymentQrScheme,
-  paymentQrSchemeFor,
+  countryPrefsOf,
+  paymentQrOn,
+  paymentQrSchemeWith,
+  swissQrBillOn,
+  taxStatusNoteOn,
   reverseChargeWording,
   unregisteredSellerNote,
   hasNoReverseCharge,
@@ -537,6 +541,7 @@ export class InvoicePdfService {
     const linkQr =
       qrMode === "auto_link" && invoice.documentType !== "quote" && !tenant.isDemo && !draft ? await this.buildLinkQr(invoice, tenant, lang) : null;
     // A draft gets no code anyone could pay, but its preview keeps the code's place.
+    const payQr = paymentQrOn(tenantTaxCountry(tenant), countryPrefsOf(tenant.countryPrefs));
     const qrPending =
       draft &&
       payable &&
@@ -545,8 +550,11 @@ export class InvoicePdfService {
       qrMode !== "off" &&
       invoice.paymentMethod === "bank_transfer" &&
       // A pack country gets a code only for a euro invoice (EPC), so its draft keeps no place for one otherwise.
-      // CH and LI print the QR-bill slip instead, from the issued document only.
-      (isLegacyCountry(tenantTaxCountry(tenant)) || (invoice.currency === "EUR" && !hasSwissQrBill(tenantTaxCountry(tenant))));
+      // CH and LI print the QR-bill slip instead, from the issued document only. With payment codes
+      // switched off a CZ / SK draft still keeps the place of its QR Faktura.
+      (isLegacyCountry(tenantTaxCountry(tenant))
+        ? payQr || qrMode !== "payment_only"
+        : payQr && invoice.currency === "EUR" && !hasSwissQrBill(tenantTaxCountry(tenant)));
     // The Swiss QR-bill replaces the payment code for CH and LI. It needs the amount, so not with sealed amounts.
     const swissQrBill = wantsQr && qrMode !== "link" && !sealedAmounts ? this.swissQrBill(invoice, contact, tenant, totals, payable) : null;
 
@@ -583,8 +591,8 @@ export class InvoicePdfService {
     const qrSlot = qr
       ? { label: qrLabel, png: pngDataUrl(qr.png) }
       : qrPending
-        ? paidDraft
-          ? { label: t.qrInvoice.toUpperCase(), pending: t.qrInvoiceAfterIssue }
+        ? paidDraft || !payQr
+          ?{ label: t.qrInvoice.toUpperCase(), pending: t.qrInvoiceAfterIssue }
           : { label: t.qr.toUpperCase(), pending: t.qrAfterIssue }
         : null;
 
@@ -714,6 +722,7 @@ export class InvoicePdfService {
   private sealedQrPlan(t: Labels, invoice: InvoiceRow, contact: ContactRow, tenant: TenantRow): SealedPdfQrPlan | null {
     // The browser draws only SPAYD and PAY by square; a pack country's sealed document goes without a code.
     if (!isLegacyCountry(tenantTaxCountry(tenant))) return null;
+    if (!paymentQrOn(tenantTaxCountry(tenant), countryPrefsOf(tenant.countryPrefs))) return null;
     const iban = this.iban(tenant);
     if (!iban || invoice.paymentMethod !== "bank_transfer" || invoice.status === "cancelled") return null;
     const dueDate = pdfQrDueDateOf(tenant.invoiceFormPrefs) && invoice.dueDate ? invoice.dueDate.toISOString().slice(0, 10) : undefined;
@@ -840,7 +849,9 @@ export class InvoicePdfService {
     // gets no payment code at all (it used to ask for the full amount again).
     const amount =
       invoice.status === "paid" ? 0 : Math.max(0, Math.round((totals.totalWithVat - Number(invoice.amountPaid ?? 0)) * 100) / 100);
-    if (payable && amount > 0 && iban && invoice.paymentMethod === "bank_transfer") {
+    // Payment codes switched off (Settings → Country and documents): the QR Faktura below still follows pdfQr.
+    const payQr = paymentQrOn(tenantTaxCountry(tenant), countryPrefsOf(tenant.countryPrefs));
+    if (payQr && payable && amount > 0 && iban && invoice.paymentMethod === "bank_transfer") {
       const scheme = paymentQrScheme({ payeeIban: iban, currency: invoice.currency, buyerCountry: contact.addressCountry });
       const bysquare = scheme === "pay_by_square" ? this.payBySquare(invoice, tenant, iban, amount, dueDate) : null;
       if (bysquare) {
@@ -892,7 +903,11 @@ export class InvoicePdfService {
     const amount =
       invoice.status === "paid" ? 0 : Math.max(0, Math.round((totals.totalWithVat - Number(invoice.amountPaid ?? 0)) * 100) / 100);
     if (!payable || !(amount > 0) || !iban || invoice.paymentMethod !== "bank_transfer") return null;
-    const scheme = paymentQrSchemeFor(tenantTaxCountry(tenant), { payeeIban: iban, currency: invoice.currency, buyerCountry: contact.addressCountry });
+    const scheme = paymentQrSchemeWith(tenantTaxCountry(tenant), countryPrefsOf(tenant.countryPrefs), {
+      payeeIban: iban,
+      currency: invoice.currency,
+      buyerCountry: contact.addressCountry,
+    });
     if (scheme !== "epc") return null;
     const payload = epcQrPayload({
       name: tenant.legalName,
@@ -914,7 +929,7 @@ export class InvoicePdfService {
    * a slip a bank would reject.
    */
   private swissQrBill(invoice: InvoiceRow, contact: ContactRow, tenant: TenantRow, totals: InvoiceVatBreakdown, payable: boolean) {
-    if (!hasSwissQrBill(tenantTaxCountry(tenant))) return null;
+    if (!swissQrBillOn(tenantTaxCountry(tenant), countryPrefsOf(tenant.countryPrefs))) return null;
     const amount =
       invoice.status === "paid" ? 0 : Math.max(0, Math.round((totals.totalWithVat - Number(invoice.amountPaid ?? 0)) * 100) / 100);
     if (!payable || !(amount > 0) || invoice.paymentMethod !== "bank_transfer") return null;
@@ -1068,8 +1083,10 @@ export class InvoicePdfService {
         : [];
     // "Not a VAT payer" is a Czech idea; a pack says it its own way, or not at all where there is
     // no registration to speak of (US sales tax, HK).
+    // A company may leave the plain statement out (Settings → Country and documents); a note the law asks for stays.
     const packNote = pack ? unregisteredSellerNote(sellerCountry, lang) : null;
-    const nonPayerNote = packNote === false ? null : (packNote ?? t.nonVatPayer);
+    const nonPayerNote =
+      packNote === false || !taxStatusNoteOn(sellerCountry, countryPrefsOf(tenant.countryPrefs)) ? null : (packNote ?? t.nonVatPayer);
     const supplier = [
       ...address(tenant.addressStreet, tenant.addressCity, displayPostalCode(tenant.addressPostalCode, sellerCountry)),
       ...(foreignBuyer ? [{ text: countryName(sellerCountry, lang) }] : []),

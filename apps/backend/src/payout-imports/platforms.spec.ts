@@ -16,4 +16,12 @@ describe("payoutPlatformOffered", () => {
       expect(payoutPlatformOffered("paddle", country)).toBe(true);
     }
   });
+
+  it("follows the company's own choice of Czech and Slovak apps", () => {
+    expect(payoutPlatformOffered("herohero", "IE", { czSkApps: true })).toBe(true);
+    expect(payoutPlatformOffered("forendors", "CZ", { czSkApps: false })).toBe(false);
+    // The switch only touches the Czech platforms.
+    expect(payoutPlatformOffered("tebex", "CZ", { czSkApps: false })).toBe(true);
+    expect(payoutPlatformOffered("herohero", "SK", { czSkApps: null })).toBe(true);
+  });
 });

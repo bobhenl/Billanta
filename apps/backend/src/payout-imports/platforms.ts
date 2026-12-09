@@ -1,4 +1,4 @@
-import { countryFeatures } from "@faktur/cz-compliance";
+import { countryFeatures, type CountryPrefs } from "@faktur/cz-compliance";
 
 /**
  * Who a creator platform is in the books. The research behind each entry,
@@ -21,9 +21,13 @@ export const isPayoutPlatform = (v: unknown): v is PayoutPlatform => typeof v ==
 /** Czech platforms that pay out to Czech and Slovak creators only (countryFeatures().czSkPayoutPlatforms). */
 const CZ_SK_PAYOUT_PLATFORMS: ReadonlySet<PayoutPlatform> = new Set(["herohero", "forendors"]);
 
-/** Whether a company of this tax country can import the platform's payouts. */
-export function payoutPlatformOffered(platform: PayoutPlatform, country: string): boolean {
-  return !CZ_SK_PAYOUT_PLATFORMS.has(platform) || countryFeatures(country).czSkPayoutPlatforms;
+/**
+ * Whether a company of this tax country can import the platform's payouts.
+ * The company may show or hide the Czech ones itself (Settings → Country and
+ * documents, e.g. a Czech creator who moved abroad); the pack decides otherwise.
+ */
+export function payoutPlatformOffered(platform: PayoutPlatform, country: string, prefs?: CountryPrefs | null): boolean {
+  return !CZ_SK_PAYOUT_PLATFORMS.has(platform) || (prefs?.czSkApps ?? countryFeatures(country).czSkPayoutPlatforms);
 }
 
 export interface PlatformParty {

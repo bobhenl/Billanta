@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { assertStepUp, stepUpChange } from "../auth/step-up";
+import { EINVOICE_EXTENSION, emailEinvoiceFormat } from "./einvoice-attachment";
 import { peppolRelevant } from "./peppol-relevance";
 import { assertKsefDocument, generateKsefXml, ksefOptions } from "./ksef-input";
 import { buildNationalEInvoice, type NationalEInvoiceFormat } from "./national-einvoice";
@@ -447,10 +448,16 @@ export class InvoicesService {
       if (prefs.attachPdf) {
         attachments.push({ filename: `${base}.pdf`, content: await this.generateInvoicePdf(db, tenantId, invoice.id), contentType: "application/pdf" });
       }
-      // ISDOC is Czech; a pack-country company's e-mail goes out with the PDF only.
-      if (prefs.attachIsdoc && isLegacyCountry(tenantTaxCountry(liveTenant))) {
-        const xml = await this.generateInvoiceIsdoc(db, tenantId, invoice.id);
-        attachments.push({ filename: `${base}.isdoc`, content: Buffer.from(xml, "utf8"), contentType: "application/xml" });
+      // ISDOC is Czech; elsewhere the country's (or the company's chosen) format, or none.
+      const format = emailEinvoiceFormat(tenantTaxCountry(liveTenant), liveTenant?.countryPrefs, prefs.attachIsdoc, invoice.documentType);
+      if (format) {
+        const xml =
+          format === "isdoc"
+            ? await this.generateInvoiceIsdoc(db, tenantId, invoice.id)
+            : format === "xrechnung"
+              ? await this.generateInvoiceXRechnung(db, tenantId, invoice.id)
+              : await this.generateInvoiceUbl(db, tenantId, invoice.id);
+        attachments.push({ filename: `${base}${EINVOICE_EXTENSION[format]}`, content: Buffer.from(xml, "utf8"), contentType: "application/xml" });
       }
     }
     if (kind === "invoice" && this.attachmentsService) {

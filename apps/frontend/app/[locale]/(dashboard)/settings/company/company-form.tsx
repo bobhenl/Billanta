@@ -477,10 +477,10 @@ export function CompanyForm({
               <BankCodeOptions id="company-bank-codes" />
             </>
           )}
-          {field('bankAccountIban', 'IBAN', { placeholder: pack ? undefined : 'CZ65 0800 0000 1920 0014 5399', maxLength: 42 }, 'sm:col-span-3', t(hasSwissQrBill(taxCountry) ? 'ibanHintSwissQr' : 'ibanHint'))}
+          {field('bankAccountIban', 'IBAN', { placeholder: pack ? undefined : 'CZ65 0800 0000 1920 0014 5399', maxLength: 42 }, 'sm:col-span-3', t(hasSwissQrBill(taxCountry) ? 'ibanHintSwissQr' : pack ? 'ibanHintPack' : 'ibanHint'))}
           {field('bankAccountSwift', 'SWIFT / BIC', { maxLength: 11 }, 'sm:col-span-1')}
         </div>
-        <BankAccounts accounts={accounts} readOnly={readOnly} homeCurrency={tenant.homeCurrency ?? homeCurrencyForCountry(taxCountry)} />
+        <BankAccounts accounts={accounts} readOnly={readOnly} domestic={!pack} homeCurrency={tenant.homeCurrency ?? homeCurrencyForCountry(taxCountry)} />
       </Section>
 
       {/* Invoice defaults (language, due days, payment, notes, customer, items…) live together in Settings → Faktury. */}

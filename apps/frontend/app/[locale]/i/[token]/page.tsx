@@ -7,7 +7,7 @@ import {
   generateQrInvoiceString,
   epcQrPayload,
   generateSpaydString,
-  paymentQrSchemeFor,
+  paymentQrSchemeWith,
   qrInvoiceForSpayd,
   type SealedPdfQrPlan,
 } from "@faktur/cz-compliance";
@@ -173,8 +173,15 @@ export default async function PublicInvoicePage({
   const amountToPay = remainingToPay;
   const paid = invoice.status === "paid";
   const showPayment = !invoice.quote && !paid && invoice.status !== "cancelled" && (amountsSealed || remainingToPay > 0);
-  // A pack-country supplier gets the EPC (SEPA) code for EUR and no QR otherwise, as on its PDF.
-  const qrScheme = iban ? paymentQrSchemeFor(supplier?.country, { payeeIban: iban, currency: invoice.currency, buyerCountry: invoice.buyerCountry }) : null;
+  // A pack-country supplier gets the EPC (SEPA) code for EUR and no QR otherwise, as on its PDF;
+  // the company may switch payment codes off or on (Settings → Country and documents).
+  const qrScheme = iban
+    ? paymentQrSchemeWith(
+        supplier?.country,
+        { paymentQr: supplier?.paymentQr ?? null },
+        { payeeIban: iban, currency: invoice.currency, buyerCountry: invoice.buyerCountry },
+      )
+    : null;
   if (iban && showPayment && isTransfer && !amountsSealed && qrScheme === "epc") {
     const epc = epcQrPayload({ iban, name: supplier?.companyName ?? "", amount: amountToPay, text: invoice.invoiceNumber ?? undefined });
     if (epc) {

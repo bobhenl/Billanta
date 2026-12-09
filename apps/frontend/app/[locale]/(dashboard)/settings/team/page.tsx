@@ -6,7 +6,8 @@ import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { fetchAccountants, type PublicAccountant } from '@/lib/accountant-directory';
 import { apiFetch, NotSignedInError } from '@/lib/api-client';
-import { canManage, fetchMyRole } from '@/lib/tenant';
+import { countryFeatures } from '@faktur/cz-compliance';
+import { canManage, fetchMyRole, fetchTenant, taxCountryOf } from '@/lib/tenant';
 import { TeamManager, type TeamData } from './team-manager';
 import { settingsGate } from '@/components/settings-gate';
 
@@ -27,7 +28,15 @@ export default async function TeamPage() {
   let accountants: PublicAccountant[];
   try {
     // The directory is public and fails soft to an empty list, so it never blocks the team page.
-    [team, role, accountants] = await Promise.all([apiFetch<TeamData>('/api/v1/team'), fetchMyRole(), fetchAccountants()]);
+    const [teamData, myRole, directory, tenant] = await Promise.all([
+      apiFetch<TeamData>('/api/v1/team'),
+      fetchMyRole(),
+      fetchAccountants(),
+      fetchTenant().catch(() => null)
+    ]);
+    [team, role] = [teamData, myRole];
+    // The directory lists Czech and Slovak accountants only; elsewhere the picker would offer nobody relevant.
+    accountants = !tenant || countryFeatures(taxCountryOf(tenant)).accountantDirectory ? directory : [];
   } catch (error) {
     if (error instanceof NotSignedInError) redirect({ href: '/login', locale });
     return <Banner tone="err" title={t('loadError')} className="mt-6" />;

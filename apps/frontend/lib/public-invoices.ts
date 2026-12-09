@@ -41,6 +41,8 @@ export interface PublicInvoiceSupplier {
   bankAccountBankCode: string | null;
   /** Registered country: SK gets a PAY by square code instead of SPAYD. */
   country?: string | null;
+  /** Payment codes switched on / off in Settings → Country and documents; null or missing = the country pack decides. */
+  paymentQr?: boolean | null;
 }
 
 export interface PublicInvoice {

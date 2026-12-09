@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Globe } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { COUNTRY_REGISTERS, isLegacyCountry } from '@faktur/cz-compliance';
+import { useCountryPrefs } from '@/components/country-prefs-provider';
 import { cn } from '@/lib/utils';
 
 /** Company registers the customer typeahead can ask (mirrors the backend's COMPANY_REGISTRIES). */
@@ -12,19 +13,30 @@ export type CompanyRegistry = (typeof COMPANY_REGISTRIES)[number];
 
 const STORAGE_KEY = 'billanta.registry';
 
-/** The picked register, remembered per browser (falls back to "auto"). */
+const isRegistry = (r: unknown): r is CompanyRegistry => typeof r === 'string' && (COMPANY_REGISTRIES as readonly string[]).includes(r);
+
+/**
+ * The picked register, remembered per browser (falls back to "auto"). A
+ * company default (Settings → Country and documents) wins over what the
+ * browser remembers, so everyone in the company starts in the same register;
+ * a pick still changes it for the search at hand.
+ */
 export function useCompanyRegistry(): [CompanyRegistry, (r: CompanyRegistry) => void] {
-  const [registry, setRegistry] = useState<CompanyRegistry>('auto');
+  const companyDefault = useCountryPrefs()?.customerRegistry;
+  const preset = isRegistry(companyDefault) ? companyDefault : null;
+  const [registry, setRegistry] = useState<CompanyRegistry>(preset ?? 'auto');
   useEffect(() => {
+    if (preset) return;
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && (COMPANY_REGISTRIES as readonly string[]).includes(saved)) setRegistry(saved as CompanyRegistry);
+      if (isRegistry(saved)) setRegistry(saved);
     } catch {
       // storage blocked – keep "auto"
     }
-  }, []);
+  }, [preset]);
   const pick = (r: CompanyRegistry) => {
     setRegistry(r);
+    if (preset) return;
     try {
       localStorage.setItem(STORAGE_KEY, r);
     } catch {

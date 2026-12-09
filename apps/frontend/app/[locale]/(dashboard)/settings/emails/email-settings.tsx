@@ -7,7 +7,12 @@ import { InfoHint } from '@/components/info-hint';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { toast } from '@/components/toaster';
 import { Link, useRouter } from '@/i18n/navigation';
+import type { EInvoiceFormat } from '@faktur/cz-compliance';
 import type { EmailPrefs } from '@/lib/tenant';
+
+// Same suffixes as the backend's EINVOICE_EXTENSION.
+const EINVOICE_FILE: Record<EInvoiceFormat, string> = { isdoc: '.isdoc', ubl: '.ubl.xml', xrechnung: '.xrechnung.xml' };
+const EINVOICE_NAME: Record<EInvoiceFormat, string> = { isdoc: 'ISDOC', ubl: 'UBL', xrechnung: 'XRechnung' };
 import { fillSample, sampleValues, type TemplateVar } from '@/lib/template-vars';
 import { cn } from '@/lib/utils';
 import { PDF_ACCENTS } from '../../invoices/new/types';
@@ -37,15 +42,15 @@ export function EmailSettings({
   companyEmail,
   customVars,
   readOnly,
-  isdoc = true
+  einvoice = 'isdoc'
 }: {
   prefs: EmailPrefs;
   companyName: string;
   companyEmail: string | null;
   customVars: TemplateVar[];
   readOnly: boolean;
-  /** ISDOC is a Czech and Slovak format; elsewhere the attachment is not offered (nor sent). */
-  isdoc?: boolean;
+  /** The e-invoice the e-mail carries (Settings → Country and documents); null = none, so not offered. */
+  einvoice?: EInvoiceFormat | null;
 }) {
   const t = useTranslations('settings.emails');
   const router = useRouter();
@@ -283,11 +288,11 @@ export function EmailSettings({
                 <span>{t('attachPdf')}</span>
               </InfoHint>
             </label>
-            {isdoc && (
+            {einvoice && (
             <label className={check}>
               <input type="checkbox" checked={attachIsdoc} onChange={(e) => setAttachIsdoc(e.target.checked)} className="accent-[hsl(var(--primary))]" />
               <InfoHint hint={t('attachIsdocHint')}>
-                <span>{t('attachIsdoc')}</span>
+                <span>{einvoice === 'isdoc' ? t('attachIsdoc') : t('attachEinvoice', { format: EINVOICE_NAME[einvoice] })}</span>
               </InfoHint>
             </label>
             )}
@@ -356,10 +361,10 @@ export function EmailSettings({
               <span className="mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: accent }}>
                 Zobrazit a zaplatit fakturu
               </span>
-              {(attachPdf || (isdoc && attachIsdoc)) && (
+              {(attachPdf || (einvoice && attachIsdoc)) && (
                 <p className="mt-4 flex flex-wrap items-center gap-1.5 text-xs text-[#6b7280]">
                   <FileText className="h-3.5 w-3.5" />
-                  {[attachPdf && `faktura-${sample.number}.pdf`, isdoc && attachIsdoc && `faktura-${sample.number}.isdoc`].filter(Boolean).join(', ')}
+                  {[attachPdf && `faktura-${sample.number}.pdf`, einvoice && attachIsdoc && `faktura-${sample.number}${EINVOICE_FILE[einvoice]}`].filter(Boolean).join(', ')}
                 </p>
               )}
               {signature.trim() && <p className="mt-4 whitespace-pre-line border-t border-black/10 pt-3 text-sm text-[#374151]">{fill(signature)}</p>}

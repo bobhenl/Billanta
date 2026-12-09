@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Bell, BellRing, Blocks, Bot, Braces, Briefcase, Building2, Calculator, Coins, CreditCard, DatabaseBackup, Download, FileSliders, FolderInput, Gift, Globe, Hash, History, ChevronRight, KeyRound, LockKeyhole, Mail, MessageCircle, Plug, Receipt, ShieldCheck, Store, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
+import { Bell, BellRing, Blocks, Bot, Braces, Briefcase, Building2, Calculator, Coins, CreditCard, DatabaseBackup, Download, FileSliders, Flag, FolderInput, Gift, Globe, Hash, History, ChevronRight, KeyRound, LockKeyhole, Mail, MessageCircle, Plug, Receipt, ShieldCheck, Store, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { countryFeatures } from '@faktur/cz-compliance';
@@ -33,6 +33,7 @@ const GROUPS: { key: string; items: { key: string; href: string; icon: LucideIco
       { key: 'paymentMethods', href: '/settings/payment-methods', icon: Wallet },
       { key: 'eet', href: '/settings/eet', icon: Receipt },
       { key: 'emails', href: '/settings/emails', icon: Mail },
+      { key: 'country', href: '/settings/country', icon: Flag },
       { key: 'variables', href: '/settings/variables', icon: Braces }
     ]
   },

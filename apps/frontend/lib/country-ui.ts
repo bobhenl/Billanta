@@ -1,7 +1,7 @@
 // Client-safe (no next/headers): what the dashboard offers a company of a
 // given tax country. Every rule reads the country pack (countryFeatures,
 // taxIdLabel) so a new pack country needs no change here.
-import { countryFeatures, homeMarketCountries, isLegacyCountry, taxIdLabel } from '@faktur/cz-compliance';
+import { countryFeatures, czSkAppsOn, homeMarketCountries, isLegacyCountry, taxIdLabel, type CountryPrefs } from '@faktur/cz-compliance';
 import type { CompanyRegistry } from '@/components/registry-picker';
 import { registryForCountry } from './company-lookup';
 
@@ -51,8 +51,8 @@ export const partyIdLabeler =
 const CZ_SK_IMPORT_SOURCES = new Set(['fakturoid', 'idoklad', 'superfaktura', 'vyfakturuj', 'kros', 'bitfaktura', 'faktorio']);
 
 /** The import sources a company of this country can come from, in the given order. */
-export function importSourcesFor<S extends string>(sources: readonly S[], country: string): S[] {
-  if (countryFeatures(country).czSkImportSources) return [...sources];
+export function importSourcesFor<S extends string>(sources: readonly S[], country: string, prefs?: CountryPrefs | null): S[] {
+  if (czSkAppsOn(country, prefs)) return [...sources];
   return sources.filter((s) => !CZ_SK_IMPORT_SOURCES.has(s));
 }
 
@@ -78,8 +78,9 @@ export function importTemplateCsv(country: string, currency: string): string {
 const CZ_SK_PAYOUT_PLATFORMS = new Set(['herohero', 'forendors']);
 
 /** The payout-import platforms a company of this country can use, in the given order. */
-export function payoutPlatformsFor<P extends { id: string }>(platforms: readonly P[], country: string): P[] {
-  if (countryFeatures(country).czSkPayoutPlatforms) return [...platforms];
+export function payoutPlatformsFor<P extends { id: string }>(platforms: readonly P[], country: string, prefs?: CountryPrefs | null): P[] {
+  // Same switch as the backend's payoutPlatformOffered.
+  if (prefs?.czSkApps ?? countryFeatures(country).czSkPayoutPlatforms) return [...platforms];
   return platforms.filter((p) => !CZ_SK_PAYOUT_PLATFORMS.has(p.id));
 }
 

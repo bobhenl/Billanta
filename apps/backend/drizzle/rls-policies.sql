@@ -642,7 +642,12 @@ RETURNS TABLE (
   bank_account_number text,
   bank_account_bank_code varchar(4),
   -- The tax country picks the payment QR (EPC for a pack country), as on the PDF.
-  tax_country text
+  tax_country text,
+  -- Settings → Country and documents: payment codes switched on (true), off
+  -- (false) or as the country pack says (null). Only this one key, not the
+  -- whole settings object. An issued document keeps the value of its
+  -- supplier snapshot (migration 0155); one issued before it had none.
+  payment_qr boolean
 )
 LANGUAGE sql
 SECURITY DEFINER
@@ -661,7 +666,10 @@ AS $$
       ELSE coalesce(a.account_number, CASE WHEN a.id IS NULL THEN t.bank_account_number END) END,
     CASE WHEN i.seller_snapshot -> 'bankAccountBankCode' IS NOT NULL THEN (i.seller_snapshot->>'bankAccountBankCode')::varchar(4)
       ELSE coalesce(a.bank_code, CASE WHEN a.id IS NULL THEN t.bank_account_bank_code END) END,
-    t.country::text
+    t.country::text,
+    (SELECT CASE WHEN jsonb_typeof(p->'paymentQr') = 'boolean' THEN (p->>'paymentQr')::boolean END
+      FROM (SELECT CASE WHEN jsonb_typeof(i.seller_snapshot) = 'object' THEN coalesce(i.seller_snapshot->'countryPrefs', '{}'::jsonb)
+        ELSE t.country_prefs END AS p) prefs)
   FROM tenants t
   JOIN invoices i ON i.tenant_id = t.id
   LEFT JOIN LATERAL (

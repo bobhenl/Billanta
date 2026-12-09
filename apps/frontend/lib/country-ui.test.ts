@@ -52,6 +52,11 @@ describe('importSourcesFor', () => {
     assert.deepEqual(importSourcesFor(all, 'IE'), ['billdu', 'invoiceNinja', 'excel']);
     assert.deepEqual(importSourcesFor(all, 'JP'), ['billdu', 'invoiceNinja', 'excel']);
   });
+  it('follows Settings → Country and documents over the pack', () => {
+    assert.deepEqual(importSourcesFor(all, 'IE', { czSkApps: true }), [...all]);
+    assert.deepEqual(importSourcesFor(all, 'CZ', { czSkApps: false }), ['billdu', 'invoiceNinja', 'excel']);
+    assert.deepEqual(importSourcesFor(all, 'IE', { czSkApps: null }), ['billdu', 'invoiceNinja', 'excel']);
+  });
 });
 
 describe('importTemplateCsv', () => {
@@ -110,6 +115,10 @@ describe('payoutPlatformsFor', () => {
     assert.deepEqual(ids('CZ'), ['herohero', 'forendors', 'tebex', 'paddle']);
     assert.deepEqual(ids('SK'), ['herohero', 'forendors', 'tebex', 'paddle']);
     for (const country of ['IE', 'DE', 'JP']) assert.deepEqual(ids(country), ['tebex', 'paddle']);
+  });
+  it('follows the company override of Czech and Slovak apps', () => {
+    assert.deepEqual(payoutPlatformsFor(all, 'IE', { czSkApps: true }).map((p) => p.id), ['herohero', 'forendors', 'tebex', 'paddle']);
+    assert.deepEqual(payoutPlatformsFor(all, 'CZ', { czSkApps: false }).map((p) => p.id), ['tebex', 'paddle']);
   });
 });
 

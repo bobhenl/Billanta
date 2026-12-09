@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, CloudDownload, Download, FileSpreadsheet, FileText, Hash, Loader2, Sparkles, Upload, Users } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Banner } from '@/components/banner';
+import { useCountryPrefs } from '@/components/country-prefs-provider';
 import { InfoHint } from '@/components/info-hint';
 import { toast } from '@/components/toaster';
 import { Link } from '@/i18n/navigation';
@@ -88,7 +89,7 @@ export function MigrationWizard({
   const locale = useLocale();
   // Outside CZ / SK the hints and field names say the pack's ID names, not IČO / DIČ.
   const idTerms = companyIdTerms(country, locale, { ico: tIds('companyId'), dic: tIds('vatId') });
-  const sources = importSourcesFor(SOURCES, country);
+  const sources = importSourcesFor(SOURCES, country, useCountryPrefs());
   const [source, setSource] = useState<Source>(initialSource ?? sources[0] ?? 'excel');
   const steps = t.raw(`sources.${source}.steps`) as string[];
 

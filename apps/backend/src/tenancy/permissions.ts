@@ -249,6 +249,7 @@ export const TENANT_FIELD_SECTIONS: Record<string, PermissionAction> = {
   default_note_below: "settings.templates",
   invoice_form_prefs: "settings.templates",
   email_prefs: "settings.templates",
+  country_prefs: "settings.templates",
   template_vars: "settings.templates",
   buyer_details_required: "settings.templates",
   payment_methods: "settings.paymentMethods",

@@ -2032,6 +2032,10 @@
         "marketplaces": {
           "title": "Marketplace",
           "description": "Allegro, Kaufland a eMAG: objednávky ako faktúry"
+        },
+        "country": {
+          "title": "Krajina a doklady",
+          "description": "Platobné QR, e-faktúra, riadok o DPH, aplikácie podľa krajiny"
         }
       },
       "managedByAdmins": "Údaje firmy, tím, predplatné a ďalšie nastavenia firmy spravuje vlastník alebo administrátor."
@@ -2247,7 +2251,8 @@
         "deleteTitle": "Zmazať bankový účet?",
         "deleteBody": "Účet „{label}“ zmizne z nastavení. Faktúry, ktoré ho mali vybraný, začnú používať automatickú voľbu.",
         "cancel": "Zrušiť",
-        "save": "Uložiť"
+        "save": "Uložiť",
+        "needIban": "Vyplňte IBAN."
       },
       "logo": {
         "title": "Logo",
@@ -2300,7 +2305,8 @@
       "holidayRegion": "Sviatky podľa regiónu",
       "holidayRegionNational": "Iba celoštátne sviatky",
       "holidayRegionHint": "Spolková krajina alebo kantón s vlastnými sviatkami. Podľa nich posúvame splatnosť a daňové termíny na ďalší pracovný deň.",
-      "registryLoaded": "Načítané z registra – skontrolujte a uložte."
+      "registryLoaded": "Načítané z registra – skontrolujte a uložte.",
+      "ibanHintPack": "Tento IBAN sa zobrazí na faktúrach pre platbu prevodom. Pre platby mimo SEPA doplňte SWIFT / BIC."
     },
     "team": {
       "title": "Tím",
@@ -3159,7 +3165,8 @@
       "previewReplyTo": "Odpovedať",
       "previewNote": "Ukážkové dáta. Skutočný e-mail sa môže v poštovom programe mierne líšiť.",
       "moreVars": "Ďalšie premenné →",
-      "bccHintNoEmail": "Kópia príde na e-mail firmy – zatiaľ ho nemáte vyplnený vo fakturačných údajoch."
+      "bccHintNoEmail": "Kópia príde na e-mail firmy – zatiaľ ho nemáte vyplnený vo fakturačných údajoch.",
+      "attachEinvoice": "Priložiť e-faktúru ({format})"
     },
     "variables": {
       "title": "Premenné",
@@ -4368,6 +4375,50 @@
         "rate_limited": "Marketplace nás dočasne obmedzil, nabudúce to skúsime znova.",
         "sync_failed": "Načítanie sa nepodarilo.",
         "api_error": "Marketplace vrátil chybu."
+      }
+    },
+    "country": {
+      "title": "Krajina a doklady",
+      "description": "Funkcie, ktoré závisia od krajiny firmy. Predvolené nastavenie určuje krajina, tu ho môžete zmeniť.",
+      "intro": "Predvolené hodnoty sa riadia daňovou krajinou firmy ({country}). Meňte len to, čo vašej firme nesedí.",
+      "readOnly": "Nastavenia môže meniť len vlastník alebo správca.",
+      "loadError": "Nastavenia sa nepodarilo načítať.",
+      "countryDefault": "Podľa krajiny ({value})",
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "save": "Uložiť",
+      "saved": "Nastavenia uložené",
+      "saveFailed": "Uloženie sa nepodarilo",
+      "newDocumentsOnly": "Zmeny platia pre nové doklady. Vystavené faktúry zostávajú tak, ako boli vystavené.",
+      "paymentQr": {
+        "title": "Platobný QR kód",
+        "hint": {
+          "spayd": "QR Platba na faktúrach platených prevodom, zákazník ju naskenuje v aplikácii banky a zaplatí.",
+          "payBySquare": "Kód PAY by square na faktúrach platených prevodom, zákazník ho naskenuje v aplikácii banky a zaplatí.",
+          "epc": "Kód EPC (SEPA) na eurových faktúrach platených prevodom na IBAN. Čítajú ho banky v eurozóne.",
+          "swiss": "Švajčiarska QR faktúra (platobná časť a potvrdenie) na faktúrach platených prevodom."
+        },
+        "qrMode": "Či sa QR kód tlačí vôbec a aký, nastavíte v <link>Nastavenia → Faktúry</link>."
+      },
+      "taxStatusNote": {
+        "title": "Riadok o DPH",
+        "hint": "Údaj, že nie ste platiteľ DPH, pri vašich údajoch na faktúre. Ak ho nepotrebujete, môžete ho vynechať. Poznámka, ktorú vyžaduje zákon (napríklad oslobodenie malého podniku), zostane vždy."
+      },
+      "einvoice": {
+        "title": "E-faktúra v e-mailoch",
+        "hint": "Strojovo čitateľný súbor, ktorý ide s PDF, keď je v <link>Nastavenia → E-maily</link> zapnuté „Priložiť e-faktúru“.",
+        "none": "Žiadna"
+      },
+      "czSkApps": {
+        "title": "České a slovenské aplikácie",
+        "hint": "Fakturoid, iDoklad, SuperFaktura a ďalšie v importe a Herohero s Forendors v importe výplat. Hodí sa, keď ste firmu presťahovali z Česka alebo Slovenska.",
+        "show": "Zobraziť",
+        "hide": "Skryť"
+      },
+      "registry": {
+        "title": "Hľadanie odberateľov",
+        "hint": "Register, v ktorom sa hľadá najprv, keď pridávate odberateľa. Platí pre všetkých vo firme namiesto toho, čo si pamätá každý prehliadač.",
+        "auto": "Automaticky (podľa krajiny)"
       }
     }
   },

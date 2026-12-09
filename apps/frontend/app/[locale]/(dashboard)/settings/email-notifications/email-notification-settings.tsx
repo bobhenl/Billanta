@@ -13,8 +13,8 @@ import { cn } from '@/lib/utils';
 
 const GROUPS: EmailTypeRow['group'][] = ['activity', 'digest', 'account', 'customers'];
 
-// Members are almost all in CZ/SK; the current value is added if it is something else.
-const TIME_ZONES = ['Europe/Prague', 'Europe/Bratislava', 'Europe/Vienna', 'Europe/Berlin', 'Europe/London', 'UTC'];
+// CZ/SK first, then the zones of the other country packs; the current value is added if it is something else.
+const TIME_ZONES = ['Europe/Prague', 'Europe/Bratislava', 'Europe/Vienna', 'Europe/Berlin', 'Europe/London', 'Europe/Dublin', 'Europe/Paris', 'Europe/Warsaw', 'Europe/Helsinki', 'America/New_York', 'America/Chicago', 'America/Los_Angeles', 'Asia/Tokyo', 'Australia/Sydney', 'UTC'];
 
 /**
  * One switch per e-mail type. Toggles save at once like Settings → Notifikace;

@@ -66,6 +66,7 @@ export { NO_STATE_SALES_TAX, US_ECONOMIC_NEXUS, US_STATES, type UsEconomicNexus 
 export { ukBankHolidays, type UkNation } from './countries/gb/index.js';
 export * from './tenant-country.js';
 export * from './country-profile.js';
+export * from './country-prefs.js';
 export * from './platform-sales.js';
 export * from './document-languages.js';
 export * from './invoice-currencies.js';

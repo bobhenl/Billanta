@@ -1,3 +1,4 @@
+import { countryPrefsOf } from "@faktur/cz-compliance";
 import { BadRequestException, ConflictException, Injectable, NotFoundException, Optional } from "@nestjs/common";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
@@ -252,11 +253,16 @@ export class PayoutImportsService {
 
   private async prepare(db: TenantDb, tenantId: string, platform: PayoutPlatform, buffer: Buffer) {
     const [tenant] = await db
-      .select({ country: schema.tenants.country, vatStatus: schema.tenants.vatStatus, locale: schema.tenants.defaultLocale })
+      .select({
+        country: schema.tenants.country,
+        vatStatus: schema.tenants.vatStatus,
+        locale: schema.tenants.defaultLocale,
+        countryPrefs: schema.tenants.countryPrefs,
+      })
       .from(schema.tenants)
       .where(eq(schema.tenants.id, tenantId));
     // Herohero and Forendors pay out to Czech and Slovak creators only.
-    if (!payoutPlatformOffered(platform, tenantTaxCountry(tenant))) throw new BadRequestException({ error: "payout_import_unknown_platform" });
+    if (!payoutPlatformOffered(platform, tenantTaxCountry(tenant), countryPrefsOf(tenant?.countryPrefs))) throw new BadRequestException({ error: "payout_import_unknown_platform" });
     let table: string[][];
     try {
       table = readTableFile(buffer);

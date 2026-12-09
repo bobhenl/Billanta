@@ -300,6 +300,10 @@ export const tenants = pgTable("tenants", {
   // Which optional invoice-form fields start expanded, preset custom-field
   // labels, default "issued by"/place — see `tenants/invoice-form-prefs.ts`.
   invoiceFormPrefs: jsonb("invoice_form_prefs").notNull().default({}),
+  // Settings → Country and documents (0155): the company's own choice for
+  // country-dependent features (payment QR, e-invoice format…); a missing key
+  // follows the country pack. See countryPrefsOf in @faktur/cz-compliance.
+  countryPrefs: jsonb("country_prefs").notNull().default({}),
   // Emails to customers: subject/text templates, sender name, reply-to,
   // what to attach — see `tenants/email-prefs.ts`.
   emailPrefs: jsonb("email_prefs").notNull().default({}),
