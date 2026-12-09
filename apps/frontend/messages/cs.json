@@ -1277,7 +1277,9 @@
         "failedTitle": "Banku se nepodařilo připojit",
         "back": "Zpět na banku",
         "bankFallback": "Banka",
-        "backfillHint": "{provider} přes PSD2 obvykle vydá 90 dní zpět. Delší historii dává hlavně krátce po novém přihlášení k bance (Obnovit souhlas). Starší platby jen spárujeme s fakturami a platí pro ně pravidla pro import. Co už v Billantě je, se znovu nestáhne."
+        "backfillHint": "{provider} přes PSD2 obvykle vydá 90 dní zpět. Delší historii dává hlavně krátce po novém přihlášení k bance (Obnovit souhlas). Starší platby jen spárujeme s fakturami a platí pro ně pravidla pro import. Co už v Billantě je, se znovu nestáhne.",
+        "hintGeneric": "Příchozí platby z banky nebo PayPalu se stahují a párují s fakturami podle čísla faktury v platbě a podle částky. U PSD2 udělíte bance souhlas jen ke čtení (90–180 dní) a účty se stahují zhruba každých 6 hodin. Zaplatit přes napojení nejde nic.",
+        "personalGeneric": "Osobní"
       },
       "paypal": {
         "connect": "Připojit PayPal",
@@ -1295,7 +1297,8 @@
         "backfillRun": "Synchronizovat",
         "backfillDone": "Staženo {total, plural, one {# starší platba} few {# starší platby} other {# starších plateb}}, {matched} spárováno.",
         "backfillNothing": "Žádné nové starší platby. Co {provider} za to období vydal, už v Billantě je.",
-        "backfillNets": "U {count, plural, one {# platby} other {# plateb}} jsme doplnili částku po převodu měny."
+        "backfillNets": "U {count, plural, one {# platby} other {# plateb}} jsme doplnili částku po převodu měny.",
+        "noteGeneric": "Platby se párují podle čísla faktury v poznámce a podle částky. Poplatek PayPalu se zapíše k faktuře. PayPal ukazuje platby se zpožděním až 3 hodiny."
       },
       "connectBank": "Připojit banku",
       "chooseProvider": "Co chcete připojit?",
@@ -1303,7 +1306,9 @@
         "psd2": {
           "title": "Banka přes PSD2",
           "text": "ČSOB, KB, Česká spořitelna, Revolut a další banky v EHP.",
-          "textGeneric": "Vaše banka a další banky v EHP, jen ke čtení."
+          "textGeneric": "Vaše banka a další banky v EHP, jen ke čtení.",
+          "textExamples": "{banks} a další banky v EHP, jen ke čtení.",
+          "textAbroad": "Jen banky v EHP. Pro vaši zemi zatím nefunguje."
         },
         "fio": {
           "title": "Fio banka",
@@ -1316,6 +1321,14 @@
         "stripe": {
           "title": "Stripe",
           "text": "Omezený klíč jen pro čtení, poplatek se zapíše k faktuře."
+        },
+        "statement": {
+          "title": "Výpis z banky",
+          "text": "Soubor z internetového bankovnictví: CSV, CAMT, OFX nebo MT940."
+        },
+        "payouts": {
+          "title": "Výplaty z platforem",
+          "text": "Export výplat z Tebexu, Paddlu, Gumroadu a dalších platforem."
         }
       },
       "syncPending": "Fio jsme připravili. Platby stáhneme při další synchronizaci, zkuste to za 30 sekund.",
@@ -1323,7 +1336,8 @@
         "key": "Omezený klíč (rk_…)",
         "keyHint": "Ve Stripe Dashboardu (Developers → API keys → Create restricted key) vytvořte omezený klíč a dejte mu jen čtení (Read) pro Balance transactions, Charges a Customers. Ostatní oprávnění nechte na None. Billanta s ním jen čte přijaté platby, nic neodesílá ani nevrací. Klíč ukládáme šifrovaně a už ho nikdy nezobrazíme.",
         "note": "Přijaté platby se párují s fakturami podle čísla faktury nebo VS v popisu či metadatech platby a podle částky. Poplatek, který si Stripe strhl, se zapíše k faktuře. Platby kartou z odkazu na fakturu Billanta zapisuje sama, tady se znovu neobjeví.",
-        "connected": "Stripe připojen. Platby za posledních 30 dní stáhneme při nejbližší synchronizaci."
+        "connected": "Stripe připojen. Platby za posledních 30 dní stáhneme při nejbližší synchronizaci.",
+        "noteGeneric": "Přijaté platby se párují s fakturami podle čísla faktury v popisu či metadatech platby a podle částky. Poplatek, který si Stripe strhl, se zapíše k faktuře. Platby kartou z odkazu na fakturu se zapisují samy, tady se znovu neobjeví."
       },
       "uploadStatement": "Nahrát výpis",
       "edit": {
@@ -1333,7 +1347,10 @@
         "filterMoved": "Co se z tohoto účtu stahuje, nově nastavíte v pravidlech pro platby.",
         "filterRule": "Nastavit pravidlo „Stahovat jen…“"
       },
-      "emptyNoFio": "Zatím žádný účet. Připojte PayPal nebo Stripe, nebo nahrajte výpis ze své banky."
+      "emptyNoFio": "Zatím žádný účet. Připojte PayPal nebo Stripe, nebo nahrajte výpis ze své banky.",
+      "hintGeneric": "Každou hodinu se stáhnou příchozí platby z banky nebo PayPalu a spárují se s fakturami podle čísla faktury v platbě a podle částky. Odchozí platby se nestahují.",
+      "chooseSource": "Co chcete připojit nebo nahrát?",
+      "psd2Abroad": "Připojení přes PSD2 pokrývá jen banky v EHP, banky z vaší země ({country}) v něm zatím nejsou. Nahrajte výpis z banky (CSV, CAMT, OFX nebo MT940), nebo připojte PayPal či Stripe."
     },
     "fee": "poplatek {amount}",
     "netReceived": "připsáno {amount}",
@@ -1987,7 +2004,8 @@
         "import": {
           "title": "Import z jiného systému",
           "description": "Z Fakturoidu, iDokladu, Excelu…",
-          "descriptionGeneric": "Z Invoice Ninja, Billdu, Excelu…"
+          "descriptionGeneric": "Z Invoice Ninja, Billdu, Excelu…",
+          "descriptionApps": "Z aplikací {apps} nebo z Excelu"
         },
         "companies": {
           "title": "Moje firmy a živnosti",
@@ -3803,6 +3821,17 @@
         "adopt": "Pokračovat v číselné řadě z importu (změní se nastavení číslování)",
         "adopted": "Číslování teď pokračuje v řadě z importu.",
         "check": "Zkontrolovat číslování"
+      },
+      "apps": {
+        "other": "Jiná aplikace",
+        "choose": "Vyberte aplikaci…",
+        "step1": "V aplikaci {app} vyexportujte zákazníky a faktury do CSV nebo Excelu (.xlsx). Kde export najdete, popisuje nápověda aplikace {app}.",
+        "step2": {
+          "invoices": "Export prodejů nahrajte beze změn v kroku 3. Billanta pozná sloupce z aplikace {app} včetně řádků položek a částek daně.",
+          "contacts": "Seznam zákazníků nahrajte v kroku 2, názvy sloupců z aplikace {app} Billanta pozná sama. U faktur v kroku 3 přiřadíte sloupce k polím.",
+          "generic": "Soubory nahrajte v krocích 2 a 3 a u každého sloupce vyberte, co obsahuje (zákazník, číslo, datum, částka). Ostatní sloupce jsou nepovinné."
+        },
+        "step3": "Importované faktury si ponechají svá čísla a zůstanou označené jako importované. Zákazníkům se nic neodešle."
       }
     },
     "companies": {
@@ -6896,7 +6925,19 @@
       "vaultOutbox": "fronta čekající e-maily pdf odeslat",
       "vaultDevice": "zařízení pamatovat odemčení prohlížeč",
       "vaultIntegrity": "ověření kódu integrita hash podpis",
-      "serverView": "co vidí server obálka šifrovaný text"
+      "serverView": "co vidí server obálka šifrovaný text",
+      "companyGeneric": "daňové číslo dph adresa firma logo registrace",
+      "importGeneric": "excel csv převod migrace přechod",
+      "bankConnectionsGeneric": "psd2 paypal stripe napojení synchronizace výpis",
+      "exchangeRateGeneric": "kurz cizí měna eur usd",
+      "exportDataGeneric": "csv xml účetní export",
+      "modulesGeneric": "typ podnikání moduly",
+      "invoiceDefaultsGeneric": "výchozí splatnost daň poznámka měna jazyk",
+      "country": "země stát daňový balíček qr e-faktura jazyk",
+      "eet": "eet tržby účtenky pokladna",
+      "marketplaces": "allegro kaufland emag objednávky e-shop",
+      "payoutImports": "výplaty platformy tebex builtbybit paddle gumroad herohero forendors",
+      "bankStatement": "výpis csv camt ofx mt940 nahrát banka"
     },
     "aiSearch": "AI hledání ve fakturách",
     "aiOpen": "Zeptat se AI / hledat přirozeně",

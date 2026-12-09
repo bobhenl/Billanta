@@ -1,6 +1,6 @@
 # Payout imports from creator platforms
 
-Settings → Výplaty z platforem (`/settings/payout-imports`, backend
+Bank → Výplaty z platforem (`/bank/payouts`; the old `/settings/payout-imports` redirects there; backend
 `src/payout-imports/`). A creator uploads the export of a platform that pays
 them out, sees a preview, and confirms. Billanta creates **drafts only**
 (`pending_review` invoices with `needs_attention`, expenses with
@@ -58,7 +58,7 @@ What Billanta does:
 - The draft is flagged self-billed. `POST /invoices/:id/issue` refuses it
   (`self_billed_by_platform`); the user records it with Tebex's invoice
   number instead (list "Čeká na číslo faktury od platformy" on the same
-  settings page, `POST /v1/payout-imports/self-billed/:id`, needs
+  page, `POST /v1/payout-imports/self-billed/:id`, needs
   `invoices.issue`), which stores it as an issued,
   paid document with that number (`source = import`), CNB rate of the
   taxable date. No second invoice is ever issued for the same supply.

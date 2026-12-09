@@ -138,6 +138,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     if (!countryFeatures(country).selfEmployedTaxTools) paletteHidden.push('taxReturn');
     // The accountant directory lists Czech and Slovak accountants only.
     if (!countryFeatures(country).accountantDirectory) paletteHidden.push('czSkDirectory');
+    // EET is a Czech register (hidden on the settings hub elsewhere too).
+    if (!countryFeatures(country).eet) paletteHidden.push('czEet');
   }
   // Linked chats need the bots, which are off until CHAT_BOTS_LIVE (as on the settings hub).
   if (!chatBotsLive()) paletteHidden.push('chatBots');

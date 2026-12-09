@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { countryFeatures, isLegacyCountry } from '@faktur/cz-compliance';
 import { chatBotsLive } from '@/lib/chat-bots';
+import { topImportAppNames } from '@/lib/import-apps';
 import { canManage, fetchMyAccess, fetchTenant, forbiddenSettings, taxCountryOf } from '@/lib/tenant';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -54,7 +55,7 @@ const GROUPS: { key: string; items: { key: string; href: string; icon: LucideIco
       { key: 'exports', href: '/settings/exports', icon: Download },
       { key: 'backup', href: '/settings/backup', icon: DatabaseBackup },
       { key: 'import', href: '/settings/import', icon: FolderInput },
-      { key: 'payoutImports', href: '/settings/payout-imports', icon: Coins },
+      { key: 'payoutImports', href: '/bank/payouts', icon: Coins },
       { key: 'activity', href: '/activity', icon: History }
     ]
   },
@@ -95,6 +96,12 @@ export default async function SettingsPage() {
   // "Moje firmy a živnosti": the živnost is Czech / Slovak.
   const genericTitle = new Set<string>();
   if (tenant && !isLegacyCountry(taxCountryOf(tenant))) genericTitle.add('companies');
+  // Abroad the import row names the country's own apps (Xero, MYOB…) where we compare them.
+  const homeApps = tenant && features && !features.czSkImportSources ? topImportAppNames(taxCountryOf(tenant)) : [];
+  const describe = (key: string) =>
+    key === 'import' && homeApps.length > 0
+      ? t('items.import.descriptionApps', { apps: homeApps.join(', ') })
+      : t(`items.${key}.${generic.has(key) ? 'descriptionGeneric' : 'description'}`);
   const manager = !access || canManage(access.role);
   const groups = GROUPS.map((group) => ({ ...group, items: group.items.filter((item) => !hidden.has(item.key)) })).filter((group) => group.items.length > 0);
 
@@ -114,7 +121,7 @@ export default async function SettingsPage() {
                   <Icon className="h-5 w-5 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-bold">{t(`items.${key}.${genericTitle.has(key) ? 'titleGeneric' : 'title'}`)}</span>
-                    <span className="block truncate text-xs text-muted-foreground">{t(`items.${key}.${generic.has(key) ? 'descriptionGeneric' : 'description'}`)}</span>
+                    <span className="block truncate text-xs text-muted-foreground">{describe(key)}</span>
                   </span>
                   <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                 </Link>

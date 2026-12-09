@@ -66,6 +66,100 @@ describe("mapContactRows", () => {
   });
 });
 
+/**
+ * One made-up customer per app, in the header names that app's contact
+ * export uses. The company's country is the importing tenant's.
+ */
+const PRESETS: { app: string; tenant: string; csv: string; expected: Record<string, unknown> }[] = [
+  {
+    app: "MYOB (cards)",
+    tenant: "AU",
+    csv: "Co./Last Name,First Name,Addr 1 - Line 1,Addr 1 - Line 2,City,State,Postcode,Country,Addr 1 - Email,A.B.N.\nSmith,Jo,4 Sample St,Unit 2,Ballarat,VIC,3350,Australia,jo@example.com,",
+    expected: { legalName: "Jo Smith", addressStreet: "4 Sample St, Unit 2", addressCity: "Ballarat", addressPostalCode: "3350", addressCountry: "AU", email: "jo@example.com" },
+  },
+  {
+    app: "Sage",
+    tenant: "GB",
+    csv: "Company Name,Main Address Line 1,Main Address Line 2,Main Address Town,Post Code,Country,Main Contact Email,VAT Number\nOakleaf Joinery Ltd,7 Mill Lane,,York,YO1 7HH,GB,office@example.co.uk,",
+    expected: { legalName: "Oakleaf Joinery Ltd", addressStreet: "7 Mill Lane", addressCity: "York", addressPostalCode: "YO1 7HH", addressCountry: "GB", email: "office@example.co.uk" },
+  },
+  {
+    app: "Spiris",
+    tenant: "SE",
+    csv: "Name;InvoiceAddress1;InvoicePostalCode;InvoiceCity;InvoiceCountryCode;Corp.ID no.;VatNumber;EmailAddress\nKoivu Oy;Esimerkkikatu 3;00100;Helsinki;FI;;;info@example.fi",
+    expected: { legalName: "Koivu Oy", addressStreet: "Esimerkkikatu 3", addressCity: "Helsinki", addressPostalCode: "00100", addressCountry: "FI", email: "info@example.fi" },
+  },
+  {
+    app: "QuickBooks Online",
+    tenant: "US",
+    csv: "Customer,Email Address,Street,City,Zip,Country\nPinecone Design LLC,hello@example.com,12 Elm Street,Portland,97201,United States",
+    expected: { legalName: "Pinecone Design LLC", addressStreet: "12 Elm Street", addressCity: "Portland", addressPostalCode: "97201", addressCountry: "US", email: "hello@example.com" },
+  },
+  {
+    app: "Lexware Office",
+    tenant: "DE",
+    csv: "Firmenname;Vorname;Nachname;Straße 1;PLZ 1;Ort 1;Land 1;E-Mail 1;Umsatzsteuer ID\nMusterbau GmbH;;;Hauptstraße 5;1010;Wien;Österreich;info@example.at;",
+    expected: { legalName: "Musterbau GmbH", addressStreet: "Hauptstraße 5", addressCity: "Wien", addressPostalCode: "1010", addressCountry: "AT", email: "info@example.at" },
+  },
+  {
+    app: "sevdesk",
+    tenant: "DE",
+    csv: "Organisation;Strasse;PLZ;Ort;Land;Umsatzsteuer-ID\nBeispiel Werkstatt UG;Ringweg 9;80331;München;Deutschland;",
+    expected: { legalName: "Beispiel Werkstatt UG", addressStreet: "Ringweg 9", addressCity: "München", addressPostalCode: "80331", addressCountry: "DE" },
+  },
+  {
+    app: "FreeFinance",
+    tenant: "AT",
+    csv: "Firmenname;Straße;Hausnummer;PLZ;Ort;Land;UIDNummer\nAlpenblick KG;Bergstraße;12;6020;Innsbruck;Österreich;",
+    expected: { legalName: "Alpenblick KG", addressStreet: "Bergstraße 12", addressCity: "Innsbruck", addressPostalCode: "6020", addressCountry: "AT" },
+  },
+  {
+    app: "AbaNinja",
+    tenant: "CH",
+    csv: "Unternehmensname;Strasse;PLZ;Ort;Land;MWST-Nr.\nSeeblick GmbH;Seestrasse 4;8001;Zürich;Schweiz;",
+    expected: { legalName: "Seeblick GmbH", addressStreet: "Seestrasse 4", addressCity: "Zürich", addressPostalCode: "8001", addressCountry: "CH" },
+  },
+  {
+    app: "Bokio",
+    tenant: "SE",
+    csv: "Namn;Postadress;Postnummer;Ort;Land;E-post;Organisationsnummer;Momsnummer\nFjordhytta AS;Bryggen 1;5003;Bergen;Norge;hej@example.no;;",
+    expected: { legalName: "Fjordhytta AS", addressStreet: "Bryggen 1", addressCity: "Bergen", addressPostalCode: "5003", addressCountry: "NO", email: "hej@example.no" },
+  },
+  {
+    app: "Dinero",
+    tenant: "DK",
+    csv: "Kontaktnavn;Adresse;Postnummer;By;Landekode;CVR-nummer\nØresund Handel AB;Storgatan 8;211 22;Malmö;SE;",
+    expected: { legalName: "Øresund Handel AB", addressStreet: "Storgatan 8", addressCity: "Malmö", addressPostalCode: "211 22", addressCountry: "SE" },
+  },
+  {
+    app: "freee",
+    tenant: "JP",
+    csv: "名前（通称）,正式名称,郵便番号,市区町村・番地,適格請求書発行事業者の登録番号\nサンプル商店,株式会社サンプル商店,100-0001,千代田区1-1,",
+    expected: { legalName: "株式会社サンプル商店", addressStreet: "千代田区1-1", addressPostalCode: "100-0001", addressCountry: "JP" },
+  },
+];
+
+describe.each(PRESETS)("$app contact export", ({ tenant, csv, expected }) => {
+  it("maps without help, in the company's country", () => {
+    const { contacts, skipped } = mapContactRows(parseCsv(csv), tenant);
+    expect(skipped).toEqual([]);
+    expect(contacts[0]!.contact).toMatchObject(expected);
+  });
+});
+
+describe("mapContactRows – IDs abroad", () => {
+  it("keeps a foreign company's register number instead of requiring an 8-digit IČO", () => {
+    const { contacts } = mapContactRows(parseCsv("Name;Corp.ID no.;Country\nBjörkdalen AB;5560360793;SE"), "SE");
+    expect(contacts[0]!.contact.ico).toBeTruthy();
+    expect(contacts[0]!.contact.ico).not.toBe("00000000");
+  });
+
+  it("does not read the Austrian UID as a register number", () => {
+    const { contacts } = mapContactRows(parseCsv("Firmenname;UID;Land\nAlpenblick KG;;AT"), "AT");
+    expect(contacts[0]!.contact.ico).toBeNull();
+  });
+});
+
 describe("contactsToCsv", () => {
   it("round-trips through the importer", () => {
     const csv = contactsToCsv([
