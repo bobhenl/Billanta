@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { GuideSection } from '@/components/public-tools/guide-page';
 import { CountryOnly } from '@/components/marketing-country-gate';
+import { CountryTemplateTabs } from '@/components/public-tools/country-templates';
 import { TemplatesElsewhere } from '@/components/public-tools/templates-elsewhere';
 import { templateLawCountry } from '@/lib/marketing-copy';
 import { InvoiceTemplateSample, LawLink, TemplateTabs, templateMetadata } from '@/components/public-tools/invoice-template';
@@ -24,6 +25,7 @@ import { cn } from '@/lib/utils';
  */
 type Params = { locale: string; slug: string };
 type Field = { name: string; text: string; rule?: string };
+const CZ_SK = ['CZ', 'SK'];
 
 // No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
 // answer every prerendered slug with a cached 404. Unknown slugs hit notFound() below.
@@ -67,10 +69,13 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
           ])
         ])}
       />
-      <TemplateTabs current={slug} />
-      <ToolHeader hubHref="/invoice-templates" hubLabel={t('indexName')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={t(`${k}.lead`)} icon={tpl.icon} />
+      {/* Czechia and Slovakia keep the Czech / Slovak template; a pack country gets its own tabs, heading and list of the others (CountryTemplatePage). */}
+      <CountryOnly countries={CZ_SK} defaultCountry={law} otherwise={<CountryTemplateTabs law={law} current={slug} />}>
+        <TemplateTabs current={slug} />
+        <ToolHeader hubHref="/invoice-templates" hubLabel={t('indexName')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={t(`${k}.lead`)} icon={tpl.icon} />
+      </CountryOnly>
       {/* The server HTML is the law country's template, as the metadata says; a visitor from elsewhere gets their own country's sample. */}
-      <CountryOnly countries={[law]} defaultCountry={law} otherwise={<TemplatesElsewhere law={law} variant="template" className="mt-10" />}>
+      <CountryOnly countries={[law]} defaultCountry={law} otherwise={<TemplatesElsewhere law={law} variant="template" className="mt-10" slug={slug} czechName={t(`${k}.name`)} />}>
       <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start">
         <div className="min-w-0 lg:sticky lg:top-24 lg:order-2">
           <InvoiceTemplateSample tpl={tpl} />
@@ -117,6 +122,7 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
       </div>
       </CountryOnly>
 
+      <CountryOnly countries={CZ_SK} defaultCountry={law}>
       <nav aria-label={t('common.otherTitle')} className="mt-12 border-t border-border pt-8">
         <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('common.otherTitle')}</h2>
         <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -134,6 +140,7 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
           </li>
         </ul>
       </nav>
+      </CountryOnly>
       <div className="mt-12">
         <RemindersLink />
       </div>
