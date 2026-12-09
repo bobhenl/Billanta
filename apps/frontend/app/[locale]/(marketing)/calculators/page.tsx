@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { ByVisitorMarket, CountryResourcesBox, HomeMarketSection } from '@/components/country-resources';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
 import { SignupCta } from '@/components/public-tools/parts';
 import { CALCULATORS, GUIDES, isPublishedIn } from '@/lib/public-tools';
+import { CALCULATOR_SCOPE, isHomeMarketResource } from '@/lib/resource-scope';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { CountryToolsSection } from '@/components/public-tools/country-tools-section';
@@ -33,6 +35,9 @@ export default async function CalculatorsHub({ params }: { params: Promise<Param
   const own = CALCULATORS.filter((c) => isPublishedIn(c, locale));
   const czech = CALCULATORS.filter((c) => !isPublishedIn(c, locale));
   const guides = GUIDES.filter((g) => isPublishedIn(g, locale));
+  // A visitor from outside CZ / SK gets the tools for anywhere first and the Czech and Slovak ones folded away.
+  const all = [...own, ...czech];
+  const czSk = all.filter((c) => isHomeMarketResource(CALCULATOR_SCOPE, c.slug));
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -47,6 +52,25 @@ export default async function CalculatorsHub({ params }: { params: Promise<Param
   };
 
   const card = 'group block h-full rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40 sm:p-5';
+  // The Czech-only calculators that are not pages of this language link to the Czech page with a tag.
+  const grid = (items: (typeof CALCULATORS)[number][]) => (
+    <ul className="mt-6 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+      {items.map((c) => {
+        const czechOnly = !isPublishedIn(c, locale);
+        return (
+          <li key={c.slug}>
+            <Link href={`/calculators/${c.slug}`} {...(czechOnly ? { locale: 'cs', hrefLang: 'cs' } : {})} className={card}>
+              <span className="block font-semibold group-hover:text-primary">
+                {t(`calculators.items.${c.key}.name`)}
+                {czechOnly && <span className="text-xs font-normal text-muted-foreground"> · {t('common.czTag')}</span>}
+              </span>
+              <span className="mt-1 block text-sm text-muted-foreground">{t(`calculators.items.${c.key}.description`)}</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
   return (
     <section className="container py-6 sm:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(itemList)} />
@@ -54,26 +78,18 @@ export default async function CalculatorsHub({ params }: { params: Promise<Param
       <h1 className="max-w-3xl text-2xl font-extrabold tracking-tight sm:text-4xl">{t('calculators.indexTitle')}</h1>
       <p className="mt-2 max-w-2xl text-base text-muted-foreground sm:mt-4 sm:text-lg">{t('calculators.indexLead')}</p>
 
-      <ul className="mt-6 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {own.map((c) => (
-          <li key={c.slug}>
-            <Link href={`/calculators/${c.slug}`} className={card}>
-              <span className="block font-semibold group-hover:text-primary">{t(`calculators.items.${c.key}.name`)}</span>
-              <span className="mt-1 block text-sm text-muted-foreground">{t(`calculators.items.${c.key}.description`)}</span>
-            </Link>
-          </li>
-        ))}
-        {czech.map((c) => (
-          <li key={c.slug}>
-            <Link href={`/calculators/${c.slug}`} locale="cs" hrefLang="cs" className={card}>
-              <span className="block font-semibold group-hover:text-primary">
-                {t(`calculators.items.${c.key}.name`)} <span className="text-xs font-normal text-muted-foreground">· {t('common.czTag')}</span>
-              </span>
-              <span className="mt-1 block text-sm text-muted-foreground">{t(`calculators.items.${c.key}.description`)}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ByVisitorMarket
+        home={grid(all)}
+        abroad={
+          <>
+            <CountryResourcesBox className="mt-6 sm:mt-10" />
+            {grid(all.filter((c) => !isHomeMarketResource(CALCULATOR_SCOPE, c.slug)))}
+            <HomeMarketSection label={t('calculators.abroad.section')} count={czSk.length}>
+              {grid(czSk)}
+            </HomeMarketSection>
+          </>
+        }
+      />
 
       <CountryToolsSection locale={locale} />
 

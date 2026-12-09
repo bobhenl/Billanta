@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link, permanentRedirect } from '@/i18n/navigation';
+import { HomeMarketNote } from '@/components/country-resources';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 import {
@@ -172,6 +173,7 @@ export default async function MunicipalityPage({ params }: { params: Promise<Par
 
       <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('heading', { name: municipality.name })}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead', { name: municipality.name })}</p>
+      <HomeMarketNote className="mt-4 max-w-2xl" />
 
       <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm">
         <div>

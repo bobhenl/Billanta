@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ChipRow, chipClass } from '@/components/chip-row';
+import { ByVisitorMarket, CountryResourcesBox, HomeMarketSection } from '@/components/country-resources';
 import { SignupCta } from '@/components/public-tools/parts';
 import { glossaryTermsFor, type GlossaryMarket } from '@/lib/glossary';
 import { GLOSSARY_LOCALES, glossaryText } from '@/lib/glossary-content';
@@ -12,6 +13,11 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
  * Hub of the glossary (see lib/glossary.ts). cs lists the shared and the
  * Czech terms, sk the shared and the Slovak ones, en all of them. The list
  * is mirrored in DefinedTermSet markup.
+ *
+ * Every term is Czech or Slovak law, so a visitor from another country gets
+ * a neutral heading, the pages about their own country, and the terms folded
+ * into a labelled section (components/country-resources.tsx). The server
+ * HTML stays the Czech / Slovak view.
  */
 type Params = { locale: string };
 
@@ -64,41 +70,56 @@ export default async function GlossaryHub({ params }: { params: Promise<Params> 
   return (
     <section className="container py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
-      <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexTitle')}</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('indexLead')}</p>
+      <ByVisitorMarket
+        home={
+          <>
+            <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexTitle')}</h1>
+            <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('indexLead')}</p>
+          </>
+        }
+        abroad={
+          <>
+            <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('abroad.title')}</h1>
+            <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('abroad.lead')}</p>
+          </>
+        }
+      />
+      <CountryResourcesBox className="mt-8" />
 
-      {/* With more than one group the page is long: jump straight to the market you invoice in. */}
-      {groups.length > 1 ? (
-        <ChipRow label={t('indexTitle')} className="mt-6">
-          {groups.map((g) => (
-            <li key={g.market}>
-              <a href={`#${g.market}`} className={chipClass}>
-                {t(g.key)}
-                <span className="text-xs text-muted-foreground">{g.items.length}</span>
-              </a>
-            </li>
-          ))}
-        </ChipRow>
-      ) : null}
-
-      {groups.map((g) => (
-        <div key={g.market} id={g.market} className="mt-10 scroll-mt-24">
-          {groups.length > 1 ? <h2 className="text-xl font-bold tracking-tight">{t(g.key)}</h2> : null}
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {g.items.map(({ term, text }) => (
-              <li key={term.slug}>
-                <Link
-                  href={`/glossary/${term.slug}`}
-                  className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
-                >
-                  <span className="font-bold group-hover:text-primary">{text.term}</span>
-                  <span className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{text.definition}</span>
-                </Link>
+      <HomeMarketSection label={t('abroad.section')} count={terms.length}>
+        {/* With more than one group the page is long: jump straight to the market you invoice in. */}
+        {groups.length > 1 ? (
+          <ChipRow label={t('indexTitle')} className="mt-6">
+            {groups.map((g) => (
+              <li key={g.market}>
+                <a href={`#${g.market}`} className={chipClass}>
+                  {t(g.key)}
+                  <span className="text-xs text-muted-foreground">{g.items.length}</span>
+                </a>
               </li>
             ))}
-          </ul>
-        </div>
-      ))}
+          </ChipRow>
+        ) : null}
+
+        {groups.map((g) => (
+          <div key={g.market} id={g.market} className="mt-10 scroll-mt-24">
+            {groups.length > 1 ? <h2 className="text-xl font-bold tracking-tight">{t(g.key)}</h2> : null}
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {g.items.map(({ term, text }) => (
+                <li key={term.slug}>
+                  <Link
+                    href={`/glossary/${term.slug}`}
+                    className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
+                  >
+                    <span className="font-bold group-hover:text-primary">{text.term}</span>
+                    <span className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{text.definition}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </HomeMarketSection>
 
       <div className="mt-12">
         <SignupCta />

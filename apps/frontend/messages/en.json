@@ -10486,6 +10486,9 @@
             "We check the company ID, VAT ID, bank account and IBAN checksums, the line and VAT totals, and the mandatory items for whoever issued the invoice. We don't look up VAT registration or the company in public registers."
           ]
         }
+      },
+      "abroad": {
+        "section": "Czech and Slovak calculators"
       }
     },
     "guides": {
@@ -11461,6 +11464,11 @@
             }
           }
         }
+      },
+      "abroad": {
+        "title": "Guides",
+        "lead": "Guides for a business anywhere come first, the ones about Czech and Slovak rules below.",
+        "section": "Czech and Slovak guides"
       }
     },
     "invoiceChecklist": {
@@ -12150,7 +12158,11 @@
     "ctaButton": "Create a free account",
     "aiAuto": "This article was written by AI from our own data and only checked automatically before publishing. If you spot a mistake, <contact>let us know</contact>.",
     "aiReviewed": "This article was drafted with the help of AI and reviewed by a person before publishing. If you spot a mistake, <contact>let us know</contact>.",
-    "toc": "Contents"
+    "toc": "Contents",
+    "abroad": {
+      "lead": "Our articles cover Czech and Slovak deadlines and rules. Other countries have their own.",
+      "section": "Czech and Slovak articles"
+    }
   },
   "adminBlog": {
     "title": "Blog",
@@ -15544,6 +15556,11 @@
     "tools": {
       "heading": "Tools and guides",
       "createInvoice": "Create an invoice without sign-up"
+    },
+    "abroad": {
+      "title": "Invoicing and VAT glossary",
+      "lead": "These terms explain invoicing and VAT under Czech and Slovak law. Other countries have their own rules.",
+      "section": "Czech and Slovak terms"
     }
   },
   "businessDirectory": {
@@ -19173,5 +19190,12 @@
     "attribution": "City names, population and coordinates: {geonames}, licensed under {license}.",
     "citiesTitle": "Invoicing in cities of {country}",
     "citiesMore": "{n, plural, one {# more city} other {# more cities}}"
+  },
+  "countryResources": {
+    "boxTitle": "Pages about {country}",
+    "note": "This page explains Czech and Slovak rules. They do not apply to a business in another country.",
+    "menuHint": "VAT, invoice rules and tax deadlines",
+    "calculatorsHint": "VAT, invoice rules and exchange rates by country",
+    "guidesHint": "Crypto tax by country, Czech and Slovak VAT"
   }
 }

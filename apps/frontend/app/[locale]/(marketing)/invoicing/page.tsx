@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { HomeMarketNote } from '@/components/country-resources';
 import { SkEinvoicingCallout } from '@/components/public-tools/sk-einvoicing-callout';
 import { getAllMunicipalities, getRegionGroups, isMajorMunicipality, municipalityLocale, regionAnchorId } from '@/lib/municipalities';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
@@ -64,6 +65,7 @@ export default async function MunicipalityIndexPage({ params }: { params: Promis
         )}
       </p>
 
+      <HomeMarketNote className="mt-4 max-w-2xl" />
       {country === 'SK' && <SkEinvoicingCallout className="mt-8 max-w-2xl" />}
 
       <div className="mt-12 grid gap-10 lg:grid-cols-2">

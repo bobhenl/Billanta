@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { countryInvoiceSample, countryPack, type Region } from '@faktur/cz-compliance';
 import { Link } from '@/i18n/navigation';
+import { CountryResourcesBox } from '@/components/country-resources';
 import { intlLocale } from '@/i18n/locales';
 import { landingPath } from '@/lib/country-links';
 import { landingCountries } from '@/lib/open-countries';
@@ -68,6 +69,8 @@ export default async function InvoicingByCountry({ params }: { params: Promise<{
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(webPageLd(locale, PATH, 'CollectionPage', t('title'), t('lead')))} />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead')}</p>
+      {/* The visitor's own country first, when it is one of these. */}
+      <CountryResourcesBox className="mt-8" />
 
       {groups.map((g) => (
         <section key={g.region} className="mt-10" aria-labelledby={`r-${g.region}`}>

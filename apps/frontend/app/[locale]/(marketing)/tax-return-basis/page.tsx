@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowRight, CalendarClock, Check, Download, Layers, Percent, Scale, Wallet } from 'lucide-react';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { OSVC_FLAT_EXPENSE_CAPS, SK_FLAT_EXPENSE_CAP, SK_FLAT_EXPENSE_SHARE, taxReturnDeadlines } from '@faktur/cz-compliance';
+import { HomeMarketNote } from '@/components/country-resources';
 import { faqLd, FaqList, IconCards } from '@/components/segment-page';
 import { Link } from '@/i18n/navigation';
 import { CALCULATORS, isPublishedIn } from '@/lib/public-tools';
@@ -82,6 +83,7 @@ export default async function TaxReturnBasisLanding({ params }: { params: Promis
       <p className="text-sm font-bold uppercase tracking-wider text-primary">{t('eyebrow')}</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title', { year })}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead')}</p>
+      <HomeMarketNote className="mt-4 max-w-2xl" />
       <div className="mt-6 flex flex-wrap gap-2">
         <Link href="/signup" className={cn(buttonClass.primary, 'px-6 py-3')}>
           {t('cta')}

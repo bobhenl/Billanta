@@ -1,10 +1,11 @@
 'use client';
 
-import { BadgePercent, BellRing, BookA, BookOpenCheck, Calculator, CircleHelp, FileText, Handshake, History, Home, LayoutDashboard, Lightbulb, LogIn, Mail, Megaphone, Newspaper, Plus, Sparkles, SquarePercent, Store, UserRound, Users, UserSearch } from 'lucide-react';
+import { BadgePercent, BellRing, BookA, BookOpenCheck, Calculator, CircleHelp, FileText, Handshake, History, Home, LayoutDashboard, Lightbulb, LogIn, Mail, MapPin, Megaphone, Newspaper, Plus, Sparkles, SquarePercent, Store, UserRound, Users, UserSearch } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useCreateInvoiceHref } from '@/components/marketing-account-links';
+import { useAbroadCountry, useCountryResources } from '@/components/country-resources';
 import { MobileTabBar } from '@/components/mobile-tab-bar';
 import { GUIDES_HUB_LOCALES } from '@/lib/public-tools';
 import { buttonClass } from '@/lib/ui-classes';
@@ -30,6 +31,8 @@ export function MarketingTabBar() {
   const { status } = useSession();
   const signedIn = status === 'authenticated';
   const createInvoiceHref = useCreateInvoiceHref();
+  const abroad = useAbroadCountry() != null;
+  const own = useCountryResources()?.links[0];
 
   return (
     <MobileTabBar
@@ -51,13 +54,19 @@ export function MarketingTabBar() {
           { key: 'team-roles', href: '/team-roles', label: t('teamRoles'), icon: Users }
         ].map((link) => ({ ...link, group: 'product', groupLabel: tMobile('groupProduct') })),
         ...[
+          // A visitor from outside CZ / SK: their country's overview first, no glossary or blog (both Czech and Slovak only).
+          ...(abroad && own ? [{ key: 'own-country', href: own.href, label: own.label, icon: MapPin }] : []),
           { key: 'templates', href: '/invoice-templates', label: tTemplates('menu'), icon: FileText },
           { key: 'reminders', href: '/payment-reminder-templates', label: tMenu('reminders'), icon: BellRing },
           // Calculator is taken by the accountants link, so the calculators get a percent sign.
           { key: 'calculators', href: '/calculators', label: tMenu('calculators'), icon: SquarePercent },
           ...(GUIDES_HUB_LOCALES.includes(locale) ? [{ key: 'guides', href: '/guides', label: tMenu('guides'), icon: BookOpenCheck }] : []),
-          { key: 'glossary', href: '/glossary', label: tMenu('glossary'), icon: BookA },
-          { key: 'blog', href: '/blog', label: tMenu('blog'), icon: Newspaper }
+          ...(abroad
+            ? []
+            : [
+                { key: 'glossary', href: '/glossary', label: tMenu('glossary'), icon: BookA },
+                { key: 'blog', href: '/blog', label: tMenu('blog'), icon: Newspaper }
+              ])
         ].map((link) => ({ ...link, group: 'resources', groupLabel: tMobile('groupResources') })),
         ...[
           { key: 'find-accountant', href: '/accountants', label: tMenu('findAccountant'), icon: UserSearch },
