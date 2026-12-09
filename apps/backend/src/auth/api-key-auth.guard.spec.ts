@@ -45,7 +45,7 @@ describe("ApiKeyAuthGuard", () => {
     const req: MockRequest = { headers: { authorization: "Bearer sk_live_unknown" } };
 
     await expect(guard.canActivate(makeContext(req))).rejects.toBeInstanceOf(UnauthorizedException);
-    expect(apiKeysService.validateKey).toHaveBeenCalledWith("sk_live_unknown");
+    expect(apiKeysService.validateKey).toHaveBeenCalledWith("sk_live_unknown", { mcp: false });
   });
 
   it("throws UnauthorizedException for a revoked key", async () => {
