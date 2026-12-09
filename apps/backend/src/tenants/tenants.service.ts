@@ -14,7 +14,7 @@ import { addressCountryAfter, countryChange, documentLanguageAfter, dueDaysAfter
 import type { BankAccountDto } from "./dto/bank-account.dto";
 import type { UpdateTenantDto } from "./dto/update-tenant.dto";
 import { getNumberFormats, saveNumberFormats, type NumberFormatsInput } from "./number-formats";
-import { RESERVED_PROFILE_SLUGS, SLUG_PATTERN, withServiceIds } from "./public-profile";
+import { RESERVED_PROFILE_SLUGS, SLUG_PATTERN, directoryTownMissing, withServiceIds } from "./public-profile";
 import { NUMBER_DOCUMENT_TYPES } from "@faktur/cz-compliance";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
@@ -205,6 +205,9 @@ export class TenantsService {
     const slug = dto.public_profile?.slug;
     if (slug && (await this.profileSlugTaken(db, id, slug))) throw new ConflictException({ error: "slug_taken" });
     const [row] = await db.select().from(schema.tenants).where(eq(schema.tenants.id, id)).limit(1);
+    if (dto.public_profile && directoryTownMissing(dto.public_profile, values.addressCountry ?? row?.addressCountry)) {
+      throw new BadRequestException("directory_town_required");
+    }
     // EPO rejects a pracoviště that belongs to another office, so the pair is
     // checked as it will be stored, whichever half the patch changes.
     if (dto.tax_office !== undefined || dto.tax_workplace !== undefined) {

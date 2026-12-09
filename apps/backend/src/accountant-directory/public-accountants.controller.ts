@@ -17,8 +17,8 @@ export class PublicAccountantsController {
   @Get()
   @Header("Cache-Control", PUBLIC_LIST)
   @ApiOperation({ summary: "Approved accountant listings (`?region=CZ-64`, `?service=vat`)" })
-  list(@Query("region") region?: string, @Query("service") service?: string) {
-    return this.directory.listPublic({ region, service });
+  list(@Query("region") region?: string, @Query("service") service?: string, @Query("country") country?: string) {
+    return this.directory.listPublic({ region, service, country });
   }
 }
 

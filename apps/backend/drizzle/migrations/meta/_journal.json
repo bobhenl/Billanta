@@ -1016,6 +1016,13 @@
       "when": 1793865600000,
       "tag": "0155_tenant_country_prefs",
       "breakpoints": true
+    },
+    {
+      "idx": 146,
+      "version": "7",
+      "when": 1793952000000,
+      "tag": "0156_directories_by_country",
+      "breakpoints": true
     }
   ]
 }

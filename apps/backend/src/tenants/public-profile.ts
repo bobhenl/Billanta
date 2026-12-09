@@ -111,6 +111,9 @@ export const publicProfileSchema = z
     // town page of `town` (the municipality of the company's address, picked
     // by the owner). Strictly opt-in and off by default; the public listing
     // is read only through public_directory_profiles() (migration 0077).
+    // Towns are Czech and Slovak municipalities, so the schema asks only for
+    // the trade; directoryTownMissing() asks for the town where there is one
+    // to pick (0156).
     directory: z
       .object({
         enabled: z.boolean().default(false),
@@ -124,11 +127,23 @@ export const publicProfileSchema = z
           .transform((v) => v || null),
       })
       .default({})
-      .refine((d) => !d.enabled || (d.trade && d.town), { message: "trade and town are required to list", path: ["enabled"] }),
+      .refine((d) => !d.enabled || d.trade, { message: "trade is required to list", path: ["enabled"] }),
   })
   .refine((p) => !p.enabled || p.slug, { message: "slug is required to publish", path: ["slug"] });
 
 export type PublicProfile = z.output<typeof publicProfileSchema>;
+
+/** Countries whose municipalities have town pages (the frontend's municipality list). */
+const TOWN_COUNTRIES = new Set(["CZ", "SK"]);
+
+/**
+ * A Czech or Slovak company lists under the town of its address, as before;
+ * a company anywhere else has no town to pick and lists by country and trade.
+ */
+export function directoryTownMissing(profile: Pick<PublicProfile, "directory">, addressCountry: string | null | undefined): boolean {
+  const d = profile.directory;
+  return d.enabled && !d.town && TOWN_COUNTRIES.has((addressCountry ?? "").trim().toUpperCase());
+}
 
 /** Stored profile, tolerant of an empty `{}` or hand-edited shape. */
 export function publicProfileOf(stored: unknown): PublicProfile {

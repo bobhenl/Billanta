@@ -42,6 +42,35 @@ describe("public accountant directory", () => {
     expect(body).not.toMatch(/referral_program/);
   });
 
+  // The page lists the visitor's country (0156); the country is the company's,
+  // so a listing cannot claim another one. Dropping and recreating the
+  // function must not lose the grants either.
+  it("says which country each listing belongs to, with the grants re-applied", () => {
+    const body = latestFunction("public_accountant_listings").replace(/\s+/g, " ");
+    expect(body).toMatch(/country char\(2\)/);
+    expect(body).toMatch(/l\.reviewed_at, t\.country FROM/);
+    const migration = readFileSync(join(MIGRATIONS, "0156_directories_by_country.sql"), "utf8");
+    expect(migration).toMatch(/REVOKE ALL ON FUNCTION public_accountant_listings\(\) FROM PUBLIC/);
+    expect(migration).toMatch(/GRANT EXECUTE ON FUNCTION public_accountant_listings\(\) TO faktur_app/);
+  });
+
+  // The business directory takes companies with no Czech or Slovak town, but
+  // still only opted-in, published, active, non-demo profiles with a trade.
+  it("lists business profiles without a town, with the opt-in checks intact", () => {
+    const body = latestFunction("public_directory_profiles").replace(/\s+/g, " ");
+    expect(body).toMatch(/SECURITY DEFINER/);
+    expect(body).not.toMatch(/'town' IS NOT NULL/);
+    for (const check of [
+      /\(t\.public_profile->>'enabled'\)::boolean IS TRUE/,
+      /\(t\.public_profile->'directory'->>'enabled'\)::boolean IS TRUE/,
+      /'trade' IS NOT NULL/,
+      /t\.suspended_at IS NULL/,
+      /NOT t\.is_demo/,
+    ]) {
+      expect(body).toMatch(check);
+    }
+  });
+
 
   it("reads through the SECURITY DEFINER function, not the RLS-protected table", async () => {
     const execute = vi.fn(async (_query: SQL) => [] as unknown[]);
