@@ -71,6 +71,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       {
         name: t(`plans.${plan.key}.name`),
         tagline: t(`plans.${plan.key}.tagline`),
+        taglinePack: t.has(`plans.${plan.key}.taglinePack`) ? t(`plans.${plan.key}.taglinePack`) : undefined,
         cta: t(`plans.${plan.key}.cta`),
         features: t.raw(`plans.${plan.key}.features`) as Record<string, string>
       }
@@ -110,12 +111,13 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   // partner split) in `a`; the default country picks the answer that is true
   // for it, so the FAQ and its FAQPage data never promise them elsewhere.
   const faqParams = { percent: BANK_TRANSFER_SURCHARGE_PERCENT, ...addonFaqParams(addonCurrency, locale) };
-  const faqItems = t.raw('faq.items') as { q: string; aOther?: string }[];
+  const faqItems = t.raw('faq.items') as { q: string; qOther?: string; aOther?: string }[];
   const faqFor = (countryCaps: typeof defaultCaps) => {
-    const otherAnswer: Record<number, boolean> = { 0: !countryCaps.legacy, 8: !addonApplies('extra_partner', countryCaps) };
+    // 1: "excluding DPH" is the Czech and Slovak name of the tax; elsewhere it is just tax (qOther too).
+    const otherAnswer: Record<number, boolean> = { 0: !countryCaps.legacy, 1: !countryCaps.legacy, 8: !addonApplies('extra_partner', countryCaps) };
     // Item 3 is about paying by bank transfer, which only Czech and Slovak companies can.
     return faqItems
-      .map(({ q, aOther }, i) => ({ q, a: t(`faq.items.${i}.${aOther && otherAnswer[i] ? 'aOther' : 'a'}`, faqParams), i }))
+      .map(({ q, qOther, aOther }, i) => ({ q: qOther && otherAnswer[i] ? qOther : q, a: t(`faq.items.${i}.${aOther && otherAnswer[i] ? 'aOther' : 'a'}`, faqParams), i }))
       .filter(({ i }) => i !== 3 || paymentCopyKeys(countryCaps.legacy).transfer)
       .map(({ q, a }) => ({ q, a }));
   };

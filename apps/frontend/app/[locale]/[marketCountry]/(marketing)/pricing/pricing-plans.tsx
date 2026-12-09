@@ -30,7 +30,14 @@ import { PricingAddons, type AddonsCopy } from './pricing-addons';
 const CARD_FEATURES = 5;
 
 /** `features` by line id (PLAN_LINES in lib/pricing-country.ts). */
-export type PlanCopy = { name: string; tagline: string; cta: string; features: Record<string, string> };
+export type PlanCopy = {
+  name: string;
+  tagline: string;
+  /** `tagline` for a company outside Czechia and Slovakia, where it names a Czech or Slovak legal form. */
+  taglinePack?: string;
+  cta: string;
+  features: Record<string, string>;
+};
 
 export type { CompareCopy };
 
@@ -249,7 +256,7 @@ export function PricingPlans({
                 </span>
               )}
               <h2 className="text-base font-bold">{text.name}</h2>
-              <p className="mt-0.5 text-xs text-muted-foreground">{text.tagline}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{(!c.legacy && text.taglinePack) || text.tagline}</p>
               <p className="mt-4 flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
                 <span className="text-3xl font-extrabold tracking-tight">{money(shown)}</span>
                 {saved > 0 && (

@@ -46,7 +46,9 @@ describe('paymentCopyKeys', () => {
       ...k.pricingAddonNotes.map((key) => `pricing.${key}`),
       `billing.${k.billingVat}`,
       `billing.${k.addonsBusiness}`,
-      `billing.${k.addonsVat}`
+      `billing.${k.addonsVat}`,
+      // The /pricing variants picked for a pack country in its page.tsx.
+      ...(legacy ? [] : ['pricing.plans.start.taglinePack', 'pricing.faq.items.1.qOther', 'pricing.faq.items.1.aOther'])
     ];
   };
 

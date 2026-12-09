@@ -5454,6 +5454,7 @@
       "start": {
         "name": "Start",
         "tagline": "For freelancers who invoice regularly",
+        "taglinePack": "For freelancers who invoice regularly",
         "cta": "Choose Start",
         "features": {
           "unlimited": "Unlimited documents",
@@ -5592,7 +5593,9 @@
         },
         {
           "q": "Do the prices include VAT?",
-          "a": "No, all prices are shown excluding VAT."
+          "qOther": "Do the prices include tax?",
+          "a": "No, all prices are shown excluding VAT.",
+          "aOther": "No, all prices are shown excluding tax."
         },
         {
           "q": "Can I change or cancel my plan at any time?",

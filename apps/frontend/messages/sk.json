@@ -5454,6 +5454,7 @@
       "start": {
         "name": "Start",
         "tagline": "Pre živnostníkov, ktorí fakturujú pravidelne",
+        "taglinePack": "Pre podnikateľov, ktorí fakturujú pravidelne",
         "cta": "Vybrať Start",
         "features": {
           "unlimited": "Neobmedzene dokladov",
@@ -5592,7 +5593,9 @@
         },
         {
           "q": "Sú ceny vrátane DPH?",
-          "a": "Nie, všetky ceny sú uvedené bez DPH."
+          "qOther": "Sú ceny vrátane dane?",
+          "a": "Nie, všetky ceny sú uvedené bez DPH.",
+          "aOther": "Nie, všetky ceny sú uvedené bez dane."
         },
         {
           "q": "Môžem tarif kedykoľvek zmeniť alebo zrušiť?",
