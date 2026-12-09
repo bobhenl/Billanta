@@ -4739,7 +4739,7 @@
         {
           "title": "Abbonamento e pagamenti",
           "body": [
-            "I piani a pagamento si pagano in anticipo per il periodo scelto tramite un gateway di pagamento (Stripe o GoPay). Gli abbonamenti si rinnovano automaticamente se non vengono disdetti. L’utente può disdire in qualsiasi momento nelle impostazioni, con effetto alla fine del periodo pagato. Le parti di periodo non utilizzate non vengono rimborsate.",
+            "I piani a pagamento si pagano in anticipo per il periodo scelto, con carta tramite un fornitore di pagamenti (Paddle o Stripe) oppure, se disponibile, con bonifico bancario. Gli abbonamenti si rinnovano automaticamente se non vengono disdetti. L’utente può disdire in qualsiasi momento nelle impostazioni, con effetto alla fine del periodo pagato. Le parti di periodo non utilizzate non vengono rimborsate, salvo quanto previsto dalla Politica di rimborso (sezione 20).",
             "Il gestore può modificare il prezzo, in particolare a causa dell’inflazione o di variazioni dei costi o dell’ambito del servizio. La modifica viene annunciata con almeno 30 giorni di anticipo e si applica dal periodo di fatturazione successivo; il prezzo di un periodo già pagato non cambia. L’utente che non è d’accordo può disdire l’abbonamento alla fine del periodo in corso.",
             "Se un pagamento è in ritardo di oltre 7 giorni, il gestore può passare l’account in modalità di sola lettura ed esportazione. Se il ritardo supera i 60 giorni, il gestore può recedere dal contratto. I dati restano disponibili per l’esportazione ai sensi della sezione 13.",
             "Il gestore può modificare l’ambito e i limiti del piano gratuito. L’uso gratuito non dà diritto al mantenimento di una determinata funzione."
@@ -4808,6 +4808,14 @@
             "I crediti si possono usare solo per pagare i piani Billanta. Non hanno valore in denaro e non possono essere pagati né trasferiti a un’altra azienda. I crediti non scadono finché esiste l’account dell’azienda e decadono alla chiusura dell’account.",
             "Il gestore può modificare o terminare il programma. Annuncerà la modifica con almeno 30 giorni di anticipo nell’app o via e-mail. I crediti concessi fino a quel momento possono comunque essere usati ai sensi di questa sezione."
           ]
+        },
+        {
+          "title": "Paddle come rivenditore e rimborsi",
+          "body": [
+            "Il nostro processo di ordine è gestito dal nostro rivenditore online Paddle.com. Per gli ordini pagati nel checkout Paddle, Paddle.com è il Merchant of Record: vende l’abbonamento all’utente, incassa il pagamento, emette la fattura e gestisce le domande sui pagamenti e i rimborsi. A tale pagamento si applicano le condizioni per gli acquirenti di Paddle (Buyer Terms). L’uso del servizio in sé resta disciplinato dai presenti termini.",
+            "I pagamenti che non passano dal checkout Paddle (ad esempio un pagamento con carta tramite Stripe o un bonifico bancario) sono effettuati direttamente al gestore.",
+            "I rimborsi seguono la Politica di rimborso pubblicata sul sito, che fa parte dei presenti termini."
+          ]
         }
       ]
     },
@@ -4848,7 +4856,7 @@
           "body": [
             "Hosting e database: OVHcloud (OVH Hosting Inc.), un server virtuale in un data center in Canada. Il Canada è coperto da una decisione di adeguatezza della Commissione europea, vedi la sezione 5.",
             "Resend: invio di e-mail (fatture, solleciti, verifica dell’account).",
-            "Stripe e GoPay: pagamenti degli abbonamenti. I dati delle carte sono trattati solo da questi gateway; Billanta non li vede mai.",
+            "Stripe: pagamenti con carta che non passano dal checkout Paddle, se disponibili. I dati delle carte sono trattati solo dal gateway di pagamento; Billanta non li vede mai.",
             "Cloudflare (Cloudflare, Inc.): la rete davanti al sito web. Protegge il sito dagli attacchi, memorizza in cache le pagine pubbliche e controlla i moduli contro i bot (Turnstile). Tutto il traffico del sito, compresi gli indirizzi IP, passa attraverso di essa. Cloudflare è certificata nell'ambito dell'EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Regno Unito): rivenditore e Merchant of Record per gli ordini pagati nel checkout Paddle. Paddle riceve il nome di fatturazione, l'e-mail, il paese e i dati di pagamento e li tratta come titolare autonomo secondo la propria informativa privacy. Per il Regno Unito vale una decisione di adeguatezza della Commissione europea.",
             "Anthropic: bozze di fattura con IA da testi e immagini. OpenAI: trascrizione dei messaggi vocali in testo. Entrambi solo quando l’utente usa una funzione di IA.",
@@ -5009,6 +5017,61 @@
             "Al termine del contratto il responsabile consente al titolare di esportare i dati per 30 giorni. Poi, a scelta del titolare, li cancella o li restituisce come esportazione, salvo che la legge ne imponga la conservazione. Dai backup i dati vengono rimossi entro 90 giorni al più tardi.",
             "Il responsabile fornirà al titolare le informazioni necessarie a dimostrare il rispetto del presente accordo. Un audit in loco è possibile previo accordo, a spese del titolare e al massimo una volta all’anno.",
             "La limitazione di responsabilità prevista nei Termini (sezione 10) si applica alla responsabilità delle parti ai sensi del presente accordo. Non si applica alle pretese degli interessati ai sensi dell’art. 82 GDPR nella misura in cui non possono essere limitate per contratto."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Politica di rimborso",
+      "intro": "Quando e come puoi riavere il denaro per un piano a pagamento di Billanta. Gli ordini pagati nel checkout Paddle sono gestiti da Paddle.com come rivenditore e Merchant of Record.",
+      "sections": [
+        {
+          "title": "Chi vende e chi gestisce i pagamenti",
+          "body": [
+            "Billanta è gestita da {operator} (il “gestore”).",
+            "Il nostro processo di ordine è gestito dal nostro rivenditore online Paddle.com. Paddle.com è il Merchant of Record di ogni ordine pagato nel checkout Paddle: incassa il pagamento, emette la ricevuta o la fattura e gestisce le domande sui pagamenti e i rimborsi.",
+            "I pagamenti che non passano dal checkout Paddle (ad esempio un pagamento con carta tramite Stripe o un bonifico bancario sulla nostra fattura proforma) sono ricevuti direttamente dal gestore, che ne gestisce anche i rimborsi."
+          ]
+        },
+        {
+          "title": "Cosa rimborsiamo",
+          "body": [
+            "Primo pagamento: entro 14 giorni dal primo pagamento di un piano a pagamento (mensile o annuale) puoi chiedere il rimborso completo. Non devi indicare alcun motivo. Il rimborso copre tutto ciò che rientra in quel pagamento, compresi i servizi aggiuntivi ordinati insieme al piano.",
+            "I rinnovi dei piani mensili e annuali non vengono rimborsati. Puoi disdire l’abbonamento in qualsiasi momento e non verrà addebitato alcun altro pagamento.",
+            "I pacchetti una tantum (ad esempio crediti IA o documenti aggiuntivi) vengono rimborsati entro 14 giorni dall’acquisto se non ne hai ancora usato nessuno.",
+            "Gli errori di pagamento vengono sempre rimborsati per intero, a prescindere dalla data: un doppio addebito, un addebito avvenuto dopo una disdetta fatta in tempo o un addebito di importo errato.",
+            "Non rimborsiamo i pagamenti in caso di frode o di evidente abuso di questa politica, come acquisti ripetuti seguiti da richieste di rimborso."
+          ]
+        },
+        {
+          "title": "Come chiedere un rimborso",
+          "body": [
+            "Se hai pagato tramite Paddle: vai su paddle.net, trova il tuo ordine con l’e-mail che hai usato e scegli “Request refund”, oppure usa il link nell’e-mail di conferma del pagamento inviata da Paddle.",
+            "Puoi anche scriverci all’indirizzo e-mail indicato nella sezione 1, in qualunque modo tu abbia pagato. Indica la ragione sociale, l’e-mail del tuo account e la data del pagamento. Per gli ordini tramite Paddle avvieremo noi stessi il rimborso in Paddle.",
+            "Il denaro torna per la stessa via da cui è arrivato: sulla carta con cui hai pagato o sul conto bancario da cui è partito il bonifico. I tempi di accredito dipendono dalla tua banca o dall’emittente della carta."
+          ]
+        },
+        {
+          "title": "Cosa succede dopo un rimborso",
+          "body": [
+            "Il rimborso pone fine al piano a pagamento e l’account passa al piano gratuito. I tuoi dati restano nell’account e puoi continuare a esportarli; si applicano i limiti del piano gratuito.",
+            "Il documento di rettifica per il rimborso è emesso da chi ha emesso quello originale: Paddle per gli ordini tramite Paddle, il gestore per gli altri pagamenti."
+          ]
+        },
+        {
+          "title": "Disdire un abbonamento",
+          "body": [
+            "Puoi disdire in qualsiasi momento nella pagina di fatturazione delle impostazioni. Per gli ordini tramite Paddle puoi disdire anche nel portale clienti di Paddle. La disdetta ha effetto alla fine del periodo pagato: fino ad allora il servizio continua a funzionare e non viene addebitato alcun altro pagamento.",
+            "Le parti di periodo non utilizzate non vengono rimborsate, salvo i casi della sezione 2."
+          ]
+        },
+        {
+          "title": "Rapporto con i Termini di servizio e le condizioni di Paddle",
+          "body": [
+            "Questa politica fa parte dei Termini di servizio (sezioni 12 e 20). La regola dei termini secondo cui le parti di periodo non utilizzate non vengono rimborsate si applica con le eccezioni qui previste.",
+            "Per gli ordini tramite Paddle, al pagamento si applicano inoltre le condizioni per gli acquirenti (Buyer Terms) e la politica di rimborso di Paddle. Questa politica non limita i diritti che ti spettano in base ad esse.",
+            "Billanta è riservata alle imprese, quindi non si applica il diritto di recesso previsto dalla legge per i consumatori nei contratti a distanza (sezione 2 dei termini). I rimborsi previsti da questa politica sono un impegno volontario del gestore verso tutti i clienti.",
+            "Il gestore può modificare questa politica. Una modifica si applica ai pagamenti effettuati dopo la sua pubblicazione."
           ]
         }
       ]

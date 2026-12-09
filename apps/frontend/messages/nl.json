@@ -4739,7 +4739,7 @@
         {
           "title": "Abonnement en betalingen",
           "body": [
-            "Betaalde abonnementen worden voor de gekozen periode vooraf betaald via een betaalprovider (Stripe of GoPay). Abonnementen worden automatisch verlengd, tenzij ze worden opgezegd. De gebruiker kan op elk moment in de instellingen opzeggen, met ingang van het einde van de betaalde periode. Niet-gebruikte delen van een periode worden niet terugbetaald.",
+            "Betaalde abonnementen worden voor de gekozen periode vooraf betaald, per kaart via een betaalprovider (Paddle of Stripe) of, waar aangeboden, per bankoverschrijving. Abonnementen worden automatisch verlengd, tenzij ze worden opgezegd. De gebruiker kan op elk moment in de instellingen opzeggen, met ingang van het einde van de betaalde periode. Niet-gebruikte delen van een periode worden niet terugbetaald, behalve zoals bepaald in het Terugbetalingsbeleid (artikel 20).",
             "De exploitant mag de prijs wijzigen, met name door inflatie of door veranderingen in de kosten of de omvang van de dienst. Een wijziging wordt ten minste 30 dagen vooraf aangekondigd en geldt vanaf de volgende factuurperiode; de prijs van een al betaalde periode verandert niet. Een gebruiker die het er niet mee eens is, kan het abonnement opzeggen tegen het einde van de lopende periode.",
             "Is een betaling meer dan 7 dagen te laat, dan mag de exploitant het account omzetten naar een modus waarin alleen lezen en exporteren mogelijk is. Is ze meer dan 60 dagen te laat, dan mag de exploitant de overeenkomst beëindigen. De gegevens blijven beschikbaar voor export volgens artikel 13.",
             "De exploitant mag de omvang en limieten van het gratis abonnement wijzigen. Gratis gebruik geeft geen recht op het behoud van een bepaalde functie."
@@ -4808,6 +4808,14 @@
             "Tegoed kan alleen worden gebruikt om Billanta-abonnementen te betalen. Het heeft geen geldwaarde en kan niet worden uitbetaald of overgedragen aan een ander bedrijf. Tegoed vervalt niet zolang het account van het bedrijf bestaat en vervalt bij sluiting van het account.",
             "De exploitant mag het programma wijzigen of beëindigen. Hij kondigt de wijziging ten minste 30 dagen vooraf aan in de app of per e-mail. Tegoed dat tot dan is toegekend, kan nog volgens dit artikel worden gebruikt."
           ]
+        },
+        {
+          "title": "Paddle als wederverkoper en terugbetalingen",
+          "body": [
+            "Ons bestelproces wordt uitgevoerd door onze online wederverkoper Paddle.com. Voor bestellingen die in de Paddle-checkout worden betaald, is Paddle.com de Merchant of Record: Paddle verkoopt het abonnement aan de gebruiker, int de betaling, stelt de factuur op en behandelt vragen over betalingen en terugbetalingen. Op die betaling zijn de kopersvoorwaarden van Paddle (Buyer Terms) van toepassing. Op het gebruik van de dienst zelf blijven deze voorwaarden van toepassing.",
+            "Betalingen die niet via de Paddle-checkout lopen (bijvoorbeeld een kaartbetaling via Stripe of een bankoverschrijving), gaan rechtstreeks naar de exploitant.",
+            "Terugbetalingen volgen het Terugbetalingsbeleid dat op de website is gepubliceerd en dat deel uitmaakt van deze voorwaarden."
+          ]
         }
       ]
     },
@@ -4848,7 +4856,7 @@
           "body": [
             "Hosting en database: OVHcloud (OVH Hosting Inc.), een virtuele server in een datacenter in Canada. Voor Canada geldt een adequaatheidsbesluit van de Europese Commissie, zie artikel 5.",
             "Resend: versturen van e-mail (facturen, herinneringen, accountverificatie).",
-            "Stripe en GoPay: abonnementsbetalingen. Kaartgegevens worden alleen door deze betaalproviders verwerkt; Billanta ziet ze nooit.",
+            "Stripe: kaartbetalingen die niet via de Paddle-checkout lopen, waar aangeboden. Kaartgegevens worden alleen door de betaalprovider verwerkt; Billanta ziet ze nooit.",
             "Cloudflare (Cloudflare, Inc.): het netwerk vóór de website. Het beschermt de site tegen aanvallen, cachet openbare pagina's en controleert formulieren op bots (Turnstile). Al het verkeer naar de website, inclusief IP-adressen, loopt erdoor. Cloudflare is gecertificeerd onder het EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Verenigd Koninkrijk): wederverkoper en Merchant of Record voor bestellingen die in de Paddle-checkout worden betaald. Paddle ontvangt de factuurnaam, het e-mailadres, het land en de betaalgegevens en verwerkt die als zelfstandige verwerkingsverantwoordelijke volgens zijn eigen privacyverklaring. Voor het Verenigd Koninkrijk geldt een adequaatheidsbesluit van de Europese Commissie.",
             "Anthropic: AI-conceptfacturen uit tekst en afbeeldingen. OpenAI: omzetten van spraakberichten naar tekst. Beide alleen als de gebruiker een AI-functie gebruikt.",
@@ -5009,6 +5017,61 @@
             "Na afloop van de overeenkomst laat de verwerker de verwerkingsverantwoordelijke de gegevens 30 dagen exporteren. Daarna verwijdert hij ze, of geeft hij ze naar keuze van de verwerkingsverantwoordelijke terug als export, tenzij de wet vereist dat ze worden bewaard. Uit back-ups worden de gegevens uiterlijk binnen 90 dagen verwijderd.",
             "De verwerker geeft de verwerkingsverantwoordelijke de informatie die nodig is om aan te tonen dat deze overeenkomst wordt nageleefd. Een audit ter plaatse is mogelijk na voorafgaande afspraak, op kosten van de verwerkingsverantwoordelijke en hoogstens één keer per jaar.",
             "De beperking van aansprakelijkheid in de Gebruiksvoorwaarden (artikel 10) geldt voor de aansprakelijkheid van de partijen op grond van deze overeenkomst. Ze geldt niet voor vorderingen van betrokkenen op grond van art. 82 AVG voor zover die niet contractueel kunnen worden beperkt."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Terugbetalingsbeleid",
+      "intro": "Wanneer en hoe u uw geld terugkrijgt voor een betaald Billanta-abonnement. Bestellingen die in de Paddle-checkout worden betaald, worden afgehandeld door Paddle.com als wederverkoper en Merchant of Record.",
+      "sections": [
+        {
+          "title": "Wie verkoopt en wie de betalingen afhandelt",
+          "body": [
+            "Billanta wordt geëxploiteerd door {operator} (de “exploitant”).",
+            "Ons bestelproces wordt uitgevoerd door onze online wederverkoper Paddle.com. Paddle.com is de Merchant of Record voor elke bestelling die in de Paddle-checkout wordt betaald: Paddle int de betaling, stelt het betaalbewijs of de factuur op en behandelt vragen over betalingen en terugbetalingen.",
+            "Betalingen die niet via de Paddle-checkout lopen (bijvoorbeeld een kaartbetaling via Stripe of een bankoverschrijving op basis van onze proformafactuur), ontvangt de exploitant rechtstreeks, en de exploitant handelt de terugbetaling daarvan zelf af."
+          ]
+        },
+        {
+          "title": "Wat we terugbetalen",
+          "body": [
+            "Eerste betaling: binnen 14 dagen na de eerste betaling voor een betaald abonnement (maandelijks of jaarlijks) kunt u om volledige terugbetaling vragen. U hoeft geen reden op te geven. Dit geldt voor alles in die betaling, ook voor add-ons die samen met het abonnement zijn besteld.",
+            "Verlengingen van maand- en jaarabonnementen worden niet terugbetaald. U kunt het abonnement op elk moment opzeggen; daarna wordt er niets meer afgeschreven.",
+            "Eenmalige pakketten (bijvoorbeeld AI-tegoed of extra documenten) worden binnen 14 dagen na aankoop terugbetaald als u er nog niets van hebt gebruikt.",
+            "Betaalfouten worden altijd volledig terugbetaald, ongeacht de datum: een dubbele afschrijving, een afschrijving na een tijdige opzegging of een afschrijving van een verkeerd bedrag.",
+            "Bij fraude of duidelijk misbruik van dit beleid, zoals herhaaldelijk kopen en om terugbetaling vragen, betalen we niets terug."
+          ]
+        },
+        {
+          "title": "Zo vraagt u een terugbetaling aan",
+          "body": [
+            "Als u via Paddle hebt betaald: ga naar paddle.net, zoek uw bestelling op met het e-mailadres dat u hebt gebruikt en kies “Request refund”, of gebruik de link in de betalingsbevestiging van Paddle.",
+            "U kunt ons ook schrijven op het e-mailadres uit artikel 1, ongeacht hoe u hebt betaald. Vermeld uw bedrijfsnaam, het e-mailadres van uw account en de datum van de betaling. Bij bestellingen via Paddle zetten wij de terugbetaling dan zelf in gang in Paddle.",
+            "Het geld gaat terug langs dezelfde weg als het kwam: naar de kaart waarmee u betaalde of naar de bankrekening waarvan de overschrijving kwam. Hoe snel het zichtbaar is, hangt af van uw bank of kaartuitgever."
+          ]
+        },
+        {
+          "title": "Wat er na een terugbetaling gebeurt",
+          "body": [
+            "Met de terugbetaling eindigt het betaalde abonnement en gaat het account over naar het gratis abonnement. Uw gegevens blijven in het account en u kunt ze nog steeds exporteren; de limieten van het gratis abonnement gelden.",
+            "Het correctiedocument voor de terugbetaling wordt opgesteld door wie ook het oorspronkelijke document heeft opgesteld: Paddle bij bestellingen via Paddle, de exploitant bij andere betalingen."
+          ]
+        },
+        {
+          "title": "Een abonnement opzeggen",
+          "body": [
+            "U kunt op elk moment opzeggen op de factuurpagina in de instellingen. Bij bestellingen via Paddle kunt u ook opzeggen in het klantenportaal van Paddle. De opzegging gaat in aan het einde van de betaalde periode: tot dan blijft de dienst werken en wordt er niets meer afgeschreven.",
+            "Niet-gebruikte delen van een periode worden niet terugbetaald, behalve in de gevallen uit artikel 2."
+          ]
+        },
+        {
+          "title": "Verhouding tot de Gebruiksvoorwaarden en de voorwaarden van Paddle",
+          "body": [
+            "Dit beleid maakt deel uit van de Gebruiksvoorwaarden (artikelen 12 en 20). De regel uit de voorwaarden dat niet-gebruikte delen van een periode niet worden terugbetaald, geldt met de uitzonderingen die hier staan.",
+            "Bij bestellingen via Paddle zijn op de betaling ook de kopersvoorwaarden (Buyer Terms) en het terugbetalingsbeleid van Paddle van toepassing. Dit beleid beperkt de rechten die u daaraan ontleent niet.",
+            "Billanta is alleen voor ondernemers, dus het wettelijke herroepingsrecht voor consumenten bij overeenkomsten op afstand is niet van toepassing (artikel 2 van de voorwaarden). De terugbetalingen in dit beleid zijn een vrijwillige toezegging van de exploitant aan alle klanten.",
+            "De exploitant kan dit beleid wijzigen. Een wijziging geldt voor betalingen die na de publicatie ervan worden gedaan."
           ]
         }
       ]

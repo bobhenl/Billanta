@@ -4739,7 +4739,7 @@
         {
           "title": "Abonament și plăți",
           "body": [
-            "Planurile plătite se achită în avans pentru perioada aleasă, printr-un procesator de plăți (Stripe sau GoPay). Abonamentele se reînnoiesc automat dacă nu sunt anulate. Utilizatorul poate anula oricând din setări, cu efect de la sfârșitul perioadei plătite. Partea neutilizată a unei perioade nu se rambursează.",
+            "Planurile plătite se achită în avans pentru perioada aleasă, cu cardul printr-un furnizor de plăți (Paddle sau Stripe) sau, acolo unde este oferit, prin transfer bancar. Abonamentele se reînnoiesc automat dacă nu sunt anulate. Utilizatorul poate anula oricând din setări, cu efect de la sfârșitul perioadei plătite. Partea neutilizată a unei perioade nu se rambursează, cu excepția cazurilor prevăzute în Politica de rambursare (secțiunea 20).",
             "Operatorul poate modifica prețul, în special din cauza inflației sau a modificării costurilor ori a sferei serviciului. Modificarea se anunță cu cel puțin 30 de zile înainte și se aplică din următoarea perioadă de facturare; prețul unei perioade deja plătite nu se modifică. Utilizatorul care nu este de acord poate anula abonamentul la sfârșitul perioadei curente.",
             "Dacă o plată este întârziată cu peste 7 zile, operatorul poate trece contul în modul doar citire și export. Dacă întârzierea depășește 60 de zile, operatorul poate rezilia contractul. Datele rămân disponibile pentru export conform secțiunii 13.",
             "Operatorul poate modifica sfera și limitele planului gratuit. Utilizarea gratuită nu dă dreptul la păstrarea unei anumite funcții."
@@ -4808,6 +4808,14 @@
             "Creditele pot fi folosite doar pentru plata planurilor Billanta. Nu au valoare în bani și nu pot fi plătite sau transferate unei alte firme. Creditele nu expiră cât timp există contul firmei și se pierd la închiderea contului.",
             "Operatorul poate modifica sau încheia programul. Modificarea va fi anunțată cu cel puțin 30 de zile înainte, în aplicație sau prin e-mail. Creditele acordate până atunci pot fi folosite în continuare conform acestei secțiuni."
           ]
+        },
+        {
+          "title": "Paddle ca revânzător și rambursări",
+          "body": [
+            "Procesul nostru de comandă este derulat de revânzătorul nostru online Paddle.com. Pentru comenzile plătite în casa de plată Paddle, Paddle.com este Merchant of Record: vinde abonamentul utilizatorului, încasează plata, emite factura și se ocupă de întrebările legate de plăți și de rambursări. Acestei plăți i se aplică termenii pentru cumpărători ai Paddle (Buyer Terms). Utilizarea serviciului în sine rămâne guvernată de acești termeni.",
+            "Plățile care nu trec prin casa de plată Paddle (de exemplu, o plată cu cardul prin Stripe sau un transfer bancar) se fac direct către operator.",
+            "Rambursările urmează Politica de rambursare publicată pe site, care face parte din acești termeni."
+          ]
         }
       ]
     },
@@ -4848,7 +4856,7 @@
           "body": [
             "Găzduire și bază de date: OVHcloud (OVH Hosting Inc.), un server virtual într-un centru de date din Canada. Pentru Canada există o decizie de adecvare a Comisiei Europene, vedeți secțiunea 5.",
             "Resend: trimiterea e-mailurilor (facturi, remindere, verificarea contului).",
-            "Stripe și GoPay: plățile pentru abonament. Datele cardului sunt prelucrate doar de aceste procesatoare de plăți; Billanta nu le vede niciodată.",
+            "Stripe: plăți cu cardul care nu trec prin casa de plată Paddle, acolo unde sunt oferite. Datele cardului sunt prelucrate doar de procesatorul de plăți; Billanta nu le vede niciodată.",
             "Cloudflare (Cloudflare, Inc.): rețeaua prin care funcționează site-ul. Protejează site-ul de atacuri, păstrează paginile publice în cache și verifică formularele împotriva roboților (Turnstile). Tot traficul site-ului, inclusiv adresele IP, trece prin ea. Cloudflare este certificată în cadrul EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Regatul Unit): revânzător și Merchant of Record pentru comenzile plătite în casa de plată Paddle. Paddle primește numele de facturare, e-mailul, țara și datele de plată și le prelucrează ca operator independent, conform propriei politici de confidențialitate. Pentru Regatul Unit există o decizie de adecvare a Comisiei Europene.",
             "Anthropic: ciorne de facturi generate de AI din text și imagini. OpenAI: transcrierea mesajelor vocale în text. Ambele doar când utilizatorul folosește o funcție AI.",
@@ -5009,6 +5017,61 @@
             "După încetarea acordului, persoana împuternicită îi permite operatorului de date să exporte datele timp de 30 de zile. Apoi, la alegerea operatorului de date, le șterge sau le returnează sub formă de export, cu excepția cazului în care legea impune păstrarea lor. Datele sunt eliminate din backupuri cel târziu în 90 de zile.",
             "Persoana împuternicită îi va pune la dispoziție operatorului de date informațiile necesare pentru a demonstra respectarea acestui acord. Un audit la fața locului este posibil cu programare prealabilă, pe cheltuiala operatorului de date și cel mult o dată pe an.",
             "Limitarea răspunderii din Termeni (secțiunea 10) se aplică răspunderii părților în temeiul acestui acord. Nu se aplică pretențiilor persoanelor vizate conform art. 82 GDPR, în măsura în care acestea nu pot fi limitate prin contract."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Politica de rambursare",
+      "intro": "Când și cum vă puteți recupera banii pentru un plan plătit Billanta. Comenzile plătite în casa de plată Paddle sunt gestionate de Paddle.com în calitate de revânzător și Merchant of Record.",
+      "sections": [
+        {
+          "title": "Cine vinde și cine gestionează plățile",
+          "body": [
+            "Billanta este operată de {operator} („operatorul”).",
+            "Procesul nostru de comandă este derulat de revânzătorul nostru online Paddle.com. Paddle.com este Merchant of Record pentru fiecare comandă plătită în casa de plată Paddle: încasează plata, emite chitanța sau factura și se ocupă de întrebările legate de plăți și de rambursări.",
+            "Plățile care nu trec prin casa de plată Paddle (de exemplu, o plată cu cardul prin Stripe sau un transfer bancar pe baza facturii noastre proforma) sunt încasate direct de operator, care se ocupă singur și de rambursarea lor."
+          ]
+        },
+        {
+          "title": "Ce rambursăm",
+          "body": [
+            "Prima plată: în termen de 14 zile de la prima plată pentru un plan plătit (lunar sau anual) puteți cere rambursarea integrală. Nu trebuie să indicați niciun motiv. Aceasta acoperă tot ce cuprinde plata respectivă, inclusiv suplimentele comandate împreună cu planul.",
+            "Reînnoirile planurilor lunare și anuale nu se rambursează. Puteți anula abonamentul oricând și nu se va mai încasa nicio plată.",
+            "Pachetele unice (de exemplu, credite AI sau documente suplimentare) se rambursează în termen de 14 zile de la cumpărare, dacă nu ați folosit încă nimic din ele.",
+            "Erorile de plată se rambursează întotdeauna integral, indiferent de dată: o debitare dublă, o debitare făcută după o anulare efectuată la timp sau o debitare cu o sumă greșită.",
+            "Nu rambursăm plăți în caz de fraudă sau de abuz evident al acestei politici, cum ar fi cumpărarea repetată urmată de cereri de rambursare."
+          ]
+        },
+        {
+          "title": "Cum cereți o rambursare",
+          "body": [
+            "Dacă ați plătit prin Paddle: accesați paddle.net, găsiți comanda după adresa de e-mail folosită și alegeți „Request refund” sau folosiți linkul din e-mailul de confirmare a plății primit de la Paddle.",
+            "Ne puteți scrie și la adresa de e-mail din secțiunea 1, indiferent cum ați plătit. Indicați numele firmei, adresa de e-mail a contului și data plății. Pentru comenzile prin Paddle, inițiem apoi noi înșine rambursarea în Paddle.",
+            "Banii se întorc pe aceeași cale pe care au venit: pe cardul cu care ați plătit sau în contul bancar din care a venit transferul. Când apar depinde de banca dumneavoastră sau de emitentul cardului."
+          ]
+        },
+        {
+          "title": "Ce se întâmplă după o rambursare",
+          "body": [
+            "Rambursarea încheie planul plătit, iar contul trece la planul gratuit. Datele rămân în cont și le puteți exporta în continuare; se aplică limitele planului gratuit.",
+            "Documentul de corecție pentru rambursare este emis de cel care a emis documentul inițial: Paddle pentru comenzile prin Paddle, operatorul pentru celelalte plăți."
+          ]
+        },
+        {
+          "title": "Anularea unui abonament",
+          "body": [
+            "Puteți anula oricând din pagina de facturare din setări. Pentru comenzile prin Paddle puteți anula și din portalul pentru clienți Paddle. Anularea produce efecte la sfârșitul perioadei plătite: până atunci serviciul funcționează în continuare și nu se mai încasează nicio plată.",
+            "Partea neutilizată a unei perioade nu se rambursează, cu excepția cazurilor din secțiunea 2."
+          ]
+        },
+        {
+          "title": "Legătura cu Termenii și condițiile și cu termenii Paddle",
+          "body": [
+            "Această politică face parte din Termenii și condițiile (secțiunile 12 și 20). Regula din termeni potrivit căreia partea neutilizată a unei perioade nu se rambursează se aplică cu excepțiile prevăzute aici.",
+            "Pentru comenzile prin Paddle, plății i se aplică și termenii pentru cumpărători (Buyer Terms) și politica de rambursare ale Paddle. Această politică nu limitează drepturile pe care le aveți în temeiul acestora.",
+            "Billanta este destinată numai firmelor, așa că dreptul legal de retragere al consumatorilor din contractele la distanță nu se aplică (secțiunea 2 din termeni). Rambursările din această politică sunt un angajament voluntar al operatorului față de toți clienții.",
+            "Operatorul poate modifica această politică. O modificare se aplică plăților efectuate după publicarea ei."
           ]
         }
       ]

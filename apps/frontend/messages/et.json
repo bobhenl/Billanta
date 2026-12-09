@@ -6668,7 +6668,7 @@
           "body": [
             "Majutus ja andmebaas: OVHcloud (OVH Hosting Inc.), virtuaalserver Kanada andmekeskuses. Kanada kohta on Euroopa Komisjoni kaitse piisavuse otsus, vt punkt 5.",
             "Resend: e-kirjade saatmine (arved, meeldetuletused, konto kinnitamine).",
-            "Stripe ja GoPay: tellimuse maksed. Kaardiandmeid töötlevad ainult need makselahendused; Billanta neid kunagi ei näe.",
+            "Stripe: kaardimaksed, mis ei käi läbi Paddle'i kassa, kui seda pakutakse. Kaardiandmeid töötleb ainult makselahendus; Billanta neid kunagi ei näe.",
             "Cloudflare (Cloudflare, Inc.): võrk, mille kaudu veebisait töötab. See kaitseb saiti rünnakute eest, hoiab avalikke lehti vahemälus ja kontrollib vorme robotite suhtes (Turnstile). Kogu saidi liiklus, sh IP-aadressid, läbib selle. Cloudflare on sertifitseeritud EU–US Data Privacy Frameworki alusel.",
             "Paddle (Paddle.com Market Ltd, Ühendkuningriik): edasimüüja ja Merchant of Record Paddle'i kassas makstud tellimuste puhul. Paddle saab arveldusnime, e-posti, riigi ja makseandmed ning töötleb neid iseseisva vastutava töötlejana oma privaatsusteate alusel. Ühendkuningriigi kohta kehtib Euroopa Komisjoni piisavusotsus.",
             "Anthropic: AI arvemustandid tekstist ja piltidest. OpenAI: häälsõnumite tekstiks transkribeerimine. Mõlemad ainult siis, kui kasutaja kasutab AI-funktsiooni.",

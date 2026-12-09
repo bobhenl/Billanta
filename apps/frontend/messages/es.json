@@ -4739,7 +4739,7 @@
         {
           "title": "Suscripción y pagos",
           "body": [
-            "Los planes de pago se abonan por adelantado para el periodo elegido a través de una pasarela de pago (Stripe o GoPay). Las suscripciones se renuevan automáticamente salvo que se cancelen. El usuario puede cancelarla en cualquier momento en los ajustes, con efecto al final del periodo pagado. Las partes no utilizadas de un periodo no se reembolsan.",
+            "Los planes de pago se abonan por adelantado para el periodo elegido, con tarjeta a través de un proveedor de pagos (Paddle o Stripe) o, cuando se ofrezca, por transferencia bancaria. Las suscripciones se renuevan automáticamente salvo que se cancelen. El usuario puede cancelarla en cualquier momento en los ajustes, con efecto al final del periodo pagado. Las partes no utilizadas de un periodo no se reembolsan, salvo en lo previsto en la Política de reembolsos (apartado 20).",
             "El operador puede modificar el precio, en particular por la inflación o por cambios en los costes o en el alcance del servicio. El cambio se anuncia con al menos 30 días de antelación y se aplica a partir del siguiente periodo de facturación; el precio de un periodo ya pagado no cambia. El usuario que no esté de acuerdo puede cancelar la suscripción al final del periodo en curso.",
             "Si un pago lleva más de 7 días de retraso, el operador puede pasar la cuenta al modo de solo lectura y exportación. Si lleva más de 60 días de retraso, el operador puede resolver el contrato. Los datos siguen disponibles para su exportación según el apartado 13.",
             "El operador puede modificar el alcance y los límites del plan gratuito. El uso gratuito no da derecho a conservar ninguna función concreta."
@@ -4808,6 +4808,14 @@
             "Los créditos solo pueden utilizarse para pagar planes de Billanta. No tienen valor monetario y no pueden pagarse en efectivo ni transferirse a otra empresa. Los créditos no caducan mientras exista la cuenta de la empresa y se pierden cuando se cierra la cuenta.",
             "El operador puede modificar o finalizar el programa. Anunciará el cambio con al menos 30 días de antelación en la aplicación o por correo electrónico. Los créditos concedidos hasta entonces podrán seguir utilizándose según este apartado."
           ]
+        },
+        {
+          "title": "Paddle como revendedor y reembolsos",
+          "body": [
+            "Nuestro proceso de pedido lo gestiona nuestro revendedor en línea Paddle.com. En los pedidos pagados en el checkout de Paddle, Paddle.com es el Merchant of Record: vende la suscripción al usuario, cobra el pago, emite la factura y atiende las consultas sobre pagos y los reembolsos. A ese pago se aplican las condiciones para compradores de Paddle (Buyer Terms). El uso del propio servicio sigue rigiéndose por estas condiciones.",
+            "Los pagos que no pasan por el checkout de Paddle (por ejemplo, un pago con tarjeta a través de Stripe o una transferencia bancaria) se realizan directamente al operador.",
+            "Los reembolsos se rigen por la Política de reembolsos publicada en el sitio web, que forma parte de estas condiciones."
+          ]
         }
       ]
     },
@@ -4848,7 +4856,7 @@
           "body": [
             "Alojamiento y base de datos: OVHcloud (OVH Hosting Inc.), un servidor virtual en un centro de datos de Canadá. Canadá cuenta con una decisión de adecuación de la Comisión Europea, véase el apartado 5.",
             "Resend: envío de correos electrónicos (facturas, recordatorios, verificación de la cuenta).",
-            "Stripe y GoPay: pagos de suscripciones. Los datos de la tarjeta solo los tratan estas pasarelas; Billanta nunca los ve.",
+            "Stripe: pagos con tarjeta que no pasan por el checkout de Paddle, cuando se ofrezcan. Los datos de la tarjeta solo los trata la pasarela de pago; Billanta nunca los ve.",
             "Cloudflare (Cloudflare, Inc.): la red situada delante del sitio web. Lo protege frente a ataques, guarda en caché las páginas públicas y comprueba los formularios contra bots (Turnstile). Todo el tráfico del sitio, incluidas las direcciones IP, pasa por ella. Cloudflare está certificada en el marco del EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Reino Unido): revendedor y Merchant of Record de los pedidos pagados en el checkout de Paddle. Paddle recibe el nombre de facturación, el correo electrónico, el país y los datos de pago y los trata como responsable independiente según su propia política de privacidad. El Reino Unido cuenta con una decisión de adecuación de la Comisión Europea.",
             "Anthropic: borradores de factura con IA a partir de texto e imágenes. OpenAI: transcripción de mensajes de voz a texto. Ambos solo cuando el usuario utiliza una función de IA.",
@@ -5009,6 +5017,61 @@
             "Tras la finalización del contrato, el encargado permite al responsable exportar los datos durante 30 días. Después, a elección del responsable, los elimina o se los devuelve como exportación, salvo que la ley exija conservarlos. Los datos se eliminan de las copias de seguridad como máximo en 90 días.",
             "El encargado facilitará al responsable la información necesaria para demostrar el cumplimiento de este contrato. Es posible una auditoría presencial previo acuerdo, a cargo del responsable y como máximo una vez al año.",
             "La limitación de responsabilidad de las Condiciones (apartado 10) se aplica a la responsabilidad de las partes según este contrato. No se aplica a las reclamaciones de los interesados según el art. 82 del RGPD en la medida en que no puedan limitarse contractualmente."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Política de reembolsos",
+      "intro": "Cuándo y cómo puede recuperar el dinero de un plan de pago de Billanta. Los pedidos pagados en el checkout de Paddle los gestiona Paddle.com como revendedor y Merchant of Record.",
+      "sections": [
+        {
+          "title": "Quién vende y quién gestiona los pagos",
+          "body": [
+            "Billanta está operada por {operator} (el “operador”).",
+            "Nuestro proceso de pedido lo gestiona nuestro revendedor en línea Paddle.com. Paddle.com es el Merchant of Record de todos los pedidos pagados en el checkout de Paddle: cobra el pago, emite el recibo o la factura y atiende las consultas sobre pagos y los reembolsos.",
+            "Los pagos que no pasan por el checkout de Paddle (por ejemplo, un pago con tarjeta a través de Stripe o una transferencia bancaria contra nuestra factura proforma) los recibe directamente el operador, que también gestiona sus reembolsos."
+          ]
+        },
+        {
+          "title": "Qué reembolsamos",
+          "body": [
+            "Primer pago: en los 14 días siguientes al primer pago de un plan de pago (mensual o anual) puede pedir el reembolso íntegro. No tiene que dar ningún motivo. Incluye todo lo que abarca ese pago, también los complementos contratados junto con el plan.",
+            "Las renovaciones de los planes mensuales y anuales no se reembolsan. Puede cancelar la suscripción en cualquier momento y no se cobrará ningún pago más.",
+            "Los paquetes únicos (por ejemplo, créditos de IA o documentos adicionales) se reembolsan en los 14 días siguientes a la compra si todavía no ha usado ninguno.",
+            "Los errores de pago se reembolsan siempre en su totalidad, sea cual sea la fecha: un cargo duplicado, un cargo hecho después de cancelar a tiempo o un cargo por un importe incorrecto.",
+            "No reembolsamos pagos en caso de fraude o abuso evidente de esta política, como comprar y pedir el reembolso de forma repetida."
+          ]
+        },
+        {
+          "title": "Cómo pedir un reembolso",
+          "body": [
+            "Si pagó a través de Paddle: vaya a paddle.net, busque su pedido con el correo electrónico que utilizó y elija “Request refund”, o use el enlace del correo de confirmación de pago de Paddle.",
+            "También puede escribirnos a la dirección de correo electrónico del apartado 1, sea cual sea la forma en que pagó. Indique el nombre de su empresa, el correo electrónico de su cuenta y la fecha del pago. En los pedidos a través de Paddle, iniciaremos nosotros mismos el reembolso en Paddle.",
+            "El dinero vuelve por el mismo camino por el que llegó: a la tarjeta con la que pagó o a la cuenta bancaria desde la que se hizo la transferencia. Cuándo aparece depende de su banco o del emisor de la tarjeta."
+          ]
+        },
+        {
+          "title": "Qué ocurre después de un reembolso",
+          "body": [
+            "El reembolso pone fin al plan de pago y la cuenta pasa al plan gratuito. Sus datos se quedan en la cuenta y puede seguir exportándolos; se aplican los límites del plan gratuito.",
+            "El documento rectificativo del reembolso lo emite quien emitió el original: Paddle en los pedidos a través de Paddle y el operador en los demás pagos."
+          ]
+        },
+        {
+          "title": "Cancelar una suscripción",
+          "body": [
+            "Puede cancelar en cualquier momento en la página de facturación de los ajustes. En los pedidos a través de Paddle también puede cancelar en el portal de clientes de Paddle. La cancelación surte efecto al final del periodo pagado: hasta entonces el servicio sigue funcionando y no se cobra ningún pago más.",
+            "Las partes no utilizadas de un periodo no se reembolsan, salvo en los casos del apartado 2."
+          ]
+        },
+        {
+          "title": "Relación con las Condiciones del servicio y las condiciones de Paddle",
+          "body": [
+            "Esta política forma parte de las Condiciones del servicio (apartados 12 y 20). La regla de las condiciones según la cual las partes no utilizadas de un periodo no se reembolsan se aplica con las excepciones aquí previstas.",
+            "En los pedidos a través de Paddle, al pago se aplican además las condiciones para compradores (Buyer Terms) y la política de reembolsos de Paddle. Esta política no limita los derechos que le correspondan en virtud de ellas.",
+            "Billanta es solo para empresas y profesionales, por lo que no se aplica el derecho legal de desistimiento de los consumidores en los contratos a distancia (apartado 2 de las condiciones). Los reembolsos de esta política son un compromiso voluntario del operador con todos los clientes.",
+            "El operador puede modificar esta política. Un cambio se aplica a los pagos realizados después de su publicación."
           ]
         }
       ]

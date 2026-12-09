@@ -4856,7 +4856,7 @@
           "body": [
             "Mitināšana un datubāze: OVHcloud (OVH Hosting Inc.), virtuālais serveris datu centrā Kanādā. Attiecībā uz Kanādu ir pieņemts Eiropas Komisijas lēmums par aizsardzības līmeņa pietiekamību, skatiet 5. sadaļu.",
             "Resend: e-pastu sūtīšana (rēķini, atgādinājumi, konta verifikācija).",
-            "Stripe un GoPay: abonementu maksājumi. Kartes datus apstrādā tikai šīs vārtejas; Billanta tos nekad neredz.",
+            "Stripe: maksājumi ar karti, kas netiek veikti Paddle kasē, ja tiek piedāvāti. Kartes datus apstrādā tikai maksājumu vārteja; Billanta tos nekad neredz.",
             "Cloudflare (Cloudflare, Inc.): tīkls, caur kuru darbojas tīmekļa vietne. Tas aizsargā vietni pret uzbrukumiem, saglabā publiskās lapas kešatmiņā un pārbauda veidlapas pret robotiem (Turnstile). Caur to iet visa vietnes datplūsma, arī IP adreses. Cloudflare ir sertificēts saskaņā ar EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Apvienotā Karaliste): tālākpārdevējs un Merchant of Record pasūtījumiem, kas apmaksāti Paddle kasē. Paddle saņem norēķinu vārdu, e-pastu, valsti un maksājuma datus un apstrādā tos kā patstāvīgs pārzinis saskaņā ar savu privātuma paziņojumu. Attiecībā uz Apvienoto Karalisti ir pieņemts Eiropas Komisijas lēmums par aizsardzības pietiekamību.",
             "Anthropic: AI rēķinu melnraksti no teksta un attēliem. OpenAI: balss ziņu pārveidošana tekstā. Abi tikai tad, ja lietotājs izmanto AI funkciju.",

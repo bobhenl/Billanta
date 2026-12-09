@@ -4739,7 +4739,7 @@
         {
           "title": "Előfizetés és fizetés",
           "body": [
-            "A fizetős csomagok díját a választott időszakra előre kell megfizetni fizetési kapun keresztül (Stripe vagy GoPay). Az előfizetés automatikusan megújul, hacsak nem mondják le. A felhasználó a beállításokban bármikor lemondhatja, a lemondás a kifizetett időszak végén lép hatályba. Az időszak fel nem használt részéért visszatérítés nem jár.",
+            "A fizetős csomagok díját a választott időszakra előre kell megfizetni, kártyával egy fizetési szolgáltatón keresztül (Paddle vagy Stripe), vagy ahol ez elérhető, banki átutalással. Az előfizetés automatikusan megújul, hacsak nem mondják le. A felhasználó a beállításokban bármikor lemondhatja, a lemondás a kifizetett időszak végén lép hatályba. Az időszak fel nem használt részéért visszatérítés nem jár, kivéve a Visszatérítési szabályzatban (20. pont) foglalt eseteket.",
             "Az üzemeltető módosíthatja az árat, különösen az infláció, a költségek vagy a szolgáltatás terjedelmének változása miatt. A változást legalább 30 nappal előre bejelenti, és az a következő számlázási időszaktól alkalmazandó; a már kifizetett időszak ára nem változik. Az a felhasználó, aki nem ért egyet, az előfizetést a folyó időszak végére lemondhatja.",
             "Ha egy fizetés több mint 7 napja lejárt, az üzemeltető a fiókot csak olvasási és exportálási módba állíthatja. Ha több mint 60 napja lejárt, az üzemeltető felmondhatja a szerződést. Az adatok a 13. pont szerint továbbra is exportálhatók.",
             "Az üzemeltető módosíthatja az ingyenes csomag terjedelmét és korlátait. Az ingyenes használat nem keletkeztet jogot valamely funkció megtartására."
@@ -4808,6 +4808,14 @@
             "A kreditek csak Billanta-csomagok kifizetésére használhatók fel. Nincs pénzbeli értékük, nem fizethetők ki, és nem ruházhatók át másik vállalkozásra. A kreditek a vállalkozás fiókjának fennállása alatt nem járnak le, a fiók megszüntetésével pedig megszűnnek.",
             "Az üzemeltető módosíthatja vagy megszüntetheti a programot. A változást legalább 30 nappal előre bejelenti az alkalmazásban vagy e-mailben. Az addig jóváírt kreditek e pont szerint továbbra is felhasználhatók."
           ]
+        },
+        {
+          "title": "A Paddle mint viszonteladó és a visszatérítések",
+          "body": [
+            "Rendelési folyamatunkat online viszonteladónk, a Paddle.com bonyolítja. A Paddle pénztárban fizetett rendeléseknél a Paddle.com a Merchant of Record: ő értékesíti az előfizetést a felhasználónak, ő szedi be a díjat, ő állítja ki a számlát, és ő intézi a fizetéssel kapcsolatos kérdéseket és a visszatérítéseket. Erre a fizetésre a Paddle vásárlói feltételei (Buyer Terms) vonatkoznak. Magának a szolgáltatásnak a használatára továbbra is ezek a feltételek irányadók.",
+            "A nem a Paddle pénztáron keresztül teljesített fizetések (például Stripe-on keresztüli kártyás fizetés vagy banki átutalás) közvetlenül az üzemeltetőnek érkeznek.",
+            "A visszatérítésekre a weboldalon közzétett Visszatérítési szabályzat irányadó, amely ezeknek a feltételeknek a része."
+          ]
         }
       ]
     },
@@ -4848,7 +4856,7 @@
           "body": [
             "Tárhely és adatbázis: OVHcloud (OVH Hosting Inc.), virtuális szerver egy kanadai adatközpontban. Kanadára az Európai Bizottság megfelelőségi határozata vonatkozik, lásd az 5. pontot.",
             "Resend: e-mailek küldése (számlák, emlékeztetők, fiókellenőrzés).",
-            "Stripe és GoPay: előfizetési díjak fizetése. A kártyaadatokat kizárólag ezek a fizetési kapuk kezelik; a Billanta soha nem látja őket.",
+            "Stripe: kártyás fizetések, amelyek nem a Paddle pénztáron keresztül történnek, ahol ez elérhető. A kártyaadatokat kizárólag a fizetési kapu kezeli; a Billanta soha nem látja őket.",
             "Cloudflare (Cloudflare, Inc.): a hálózat, amelyen keresztül a weboldal fut. Védi az oldalt a támadásoktól, gyorsítótárazza a nyilvános oldalakat, és ellenőrzi az űrlapokat robotok ellen (Turnstile). A weboldal teljes forgalma, az IP-címeket is beleértve, rajta halad át. A Cloudflare rendelkezik EU–US Data Privacy Framework tanúsítással.",
             "Paddle (Paddle.com Market Ltd, Egyesült Királyság): viszonteladó és Merchant of Record a Paddle pénztárban fizetett rendeléseknél. A Paddle megkapja a számlázási nevet, az e-mail-címet, az országot és a fizetési adatokat, és ezeket önálló adatkezelőként, saját adatvédelmi tájékoztatója szerint kezeli. Az Egyesült Királyságra az Európai Bizottság megfelelőségi határozata vonatkozik.",
             "Anthropic: AI-alapú számlapiszkozatok szövegből és képekből. OpenAI: hangüzenetek szöveggé alakítása. Mindkettő csak akkor, ha a felhasználó AI-funkciót használ.",
@@ -5009,6 +5017,61 @@
             "A szerződés megszűnése után az adatfeldolgozó 30 napig lehetővé teszi az adatkezelő számára az adatok exportálását. Ezt követően az adatkezelő választása szerint törli vagy exportként visszaadja azokat, kivéve, ha jogszabály a megőrzésüket írja elő. Az adatok a biztonsági mentésekből legkésőbb 90 napon belül törlődnek.",
             "Az adatfeldolgozó az adatkezelő rendelkezésére bocsátja az e szerződésnek való megfelelés igazolásához szükséges információkat. Helyszíni ellenőrzés előzetes egyeztetés alapján, az adatkezelő költségére és legfeljebb évente egyszer lehetséges.",
             "A feleknek az e szerződés szerinti felelősségére az Általános szerződési feltételek (10. pont) szerinti felelősségkorlátozás alkalmazandó. Ez nem vonatkozik az érintettek GDPR 82. cikke szerinti igényeire, amennyiben azok szerződéssel nem korlátozhatók."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Visszatérítési szabályzat",
+      "intro": "Mikor és hogyan kaphatja vissza a pénzét egy fizetős Billanta-csomagért. A Paddle pénztárban fizetett rendeléseket a Paddle.com intézi viszonteladóként és Merchant of Recordként.",
+      "sections": [
+        {
+          "title": "Ki értékesít, és ki kezeli a fizetéseket",
+          "body": [
+            "A Billantát a(z) {operator} üzemelteti (a továbbiakban: „üzemeltető”).",
+            "Rendelési folyamatunkat online viszonteladónk, a Paddle.com bonyolítja. A Paddle.com a Merchant of Record minden olyan rendelésnél, amelyet a Paddle pénztárban fizettek ki: ő szedi be a díjat, ő állítja ki a nyugtát vagy a számlát, és ő intézi a fizetéssel kapcsolatos kérdéseket és a visszatérítéseket.",
+            "A nem a Paddle pénztáron keresztül teljesített fizetéseket (például Stripe-on keresztüli kártyás fizetést vagy díjbekérőnk alapján indított banki átutalást) közvetlenül az üzemeltető kapja meg, és ezek visszatérítését is maga intézi."
+          ]
+        },
+        {
+          "title": "Mit térítünk vissza",
+          "body": [
+            "Első fizetés: egy fizetős csomag (havi vagy éves) első díjfizetésétől számított 14 napon belül teljes visszatérítést kérhet. Indoklást nem kell adnia. Ez a fizetésben foglalt mindenre vonatkozik, a csomaggal együtt rendelt kiegészítőkre is.",
+            "A havi és éves csomagok megújításának díját nem térítjük vissza. Az előfizetést bármikor lemondhatja, és további díjat nem vonunk le.",
+            "Az egyszeri csomagokat (például AI-krediteket vagy további dokumentumokat) a vásárlástól számított 14 napon belül visszatérítjük, ha még semmit sem használt fel belőlük.",
+            "A fizetési hibákat a dátumtól függetlenül mindig teljes összegben visszatérítjük: kétszeres terhelés, időben történt lemondás utáni terhelés vagy hibás összegű terhelés esetén.",
+            "Csalás vagy e szabályzattal való nyilvánvaló visszaélés esetén, például ismételt vásárlás és visszatérítési kérés esetén, nem térítünk vissza."
+          ]
+        },
+        {
+          "title": "Hogyan kérhet visszatérítést",
+          "body": [
+            "Ha a Paddle-on keresztül fizetett: lépjen a paddle.net oldalra, keresse meg a rendelését a használt e-mail-cím alapján, és válassza a „Request refund” lehetőséget, vagy használja a Paddle fizetési visszaigazoló e-mailjében található linket.",
+            "Írhat nekünk az 1. pontban megadott e-mail-címre is, bármilyen módon fizetett. Adja meg a cég nevét, a fiókjához tartozó e-mail-címet és a fizetés dátumát. A Paddle-on keresztüli rendeléseknél ezután mi magunk indítjuk el a visszatérítést a Paddle-ban.",
+            "A pénz ugyanazon az úton érkezik vissza, amelyen jött: arra a kártyára, amellyel fizetett, vagy arra a bankszámlára, amelyről az átutalás érkezett. Hogy mikor jelenik meg, az a bankjától vagy a kártyakibocsátótól függ."
+          ]
+        },
+        {
+          "title": "Mi történik a visszatérítés után",
+          "body": [
+            "A visszatérítéssel a fizetős csomag megszűnik, és a fiók az ingyenes csomagra vált. Az adatai a fiókban maradnak, és továbbra is exportálhatja őket; az ingyenes csomag korlátai érvényesek.",
+            "A visszatérítésről szóló helyesbítő bizonylatot az állítja ki, aki az eredetit kiállította: a Paddle-on keresztüli rendeléseknél a Paddle, más fizetéseknél az üzemeltető."
+          ]
+        },
+        {
+          "title": "Az előfizetés lemondása",
+          "body": [
+            "Bármikor lemondhatja a beállítások számlázási oldalán. A Paddle-on keresztüli rendeléseknél a Paddle ügyfélportálján is lemondhatja. A lemondás a kifizetett időszak végén lép hatályba: addig a szolgáltatás tovább működik, és további díjat nem vonunk le.",
+            "Az időszak fel nem használt részéért visszatérítés nem jár, kivéve a 2. pontban felsorolt eseteket."
+          ]
+        },
+        {
+          "title": "Kapcsolat az Általános szerződési feltételekkel és a Paddle feltételeivel",
+          "body": [
+            "Ez a szabályzat az Általános szerződési feltételek része (12. és 20. pont). A feltételeknek az a szabálya, hogy az időszak fel nem használt részéért visszatérítés nem jár, az itt meghatározott kivételekkel érvényes.",
+            "A Paddle-on keresztüli rendeléseknél a fizetésre a Paddle vásárlói feltételei (Buyer Terms) és visszatérítési szabályzata is vonatkoznak. Ez a szabályzat nem korlátozza az azokból eredő jogait.",
+            "A Billanta kizárólag vállalkozásoknak szól, ezért a fogyasztókat távollevők között kötött szerződéseknél megillető törvényes elállási jog nem alkalmazandó (a feltételek 2. pontja). Az e szabályzat szerinti visszatérítések az üzemeltető önkéntes vállalásai minden ügyfele felé.",
+            "Az üzemeltető módosíthatja ezt a szabályzatot. A módosítás a közzététele után teljesített fizetésekre vonatkozik."
           ]
         }
       ]

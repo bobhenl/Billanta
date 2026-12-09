@@ -4739,7 +4739,7 @@
         {
           "title": "Abo und Zahlungen",
           "body": [
-            "Kostenpflichtige Tarife werden für den gewählten Zeitraum im Voraus über einen Zahlungsdienst (Stripe oder GoPay) bezahlt. Abos verlängern sich automatisch, sofern sie nicht gekündigt werden. Der Nutzer kann jederzeit in den Einstellungen kündigen, wirksam zum Ende des bezahlten Zeitraums. Nicht genutzte Teile eines Zeitraums werden nicht erstattet.",
+            "Kostenpflichtige Tarife werden für den gewählten Zeitraum im Voraus bezahlt, per Karte über einen Zahlungsanbieter (Paddle oder Stripe) oder, sofern angeboten, per Banküberweisung. Abos verlängern sich automatisch, sofern sie nicht gekündigt werden. Der Nutzer kann jederzeit in den Einstellungen kündigen, wirksam zum Ende des bezahlten Zeitraums. Nicht genutzte Teile eines Zeitraums werden nicht erstattet, soweit die Erstattungsrichtlinie (Abschnitt 20) nichts anderes bestimmt.",
             "Der Betreiber kann den Preis ändern, insbesondere wegen Inflation oder geänderter Kosten oder eines geänderten Leistungsumfangs. Eine Änderung wird mindestens 30 Tage im Voraus angekündigt und gilt ab dem nächsten Abrechnungszeitraum; der Preis eines bereits bezahlten Zeitraums ändert sich nicht. Ein Nutzer, der nicht einverstanden ist, kann das Abo zum Ende des laufenden Zeitraums kündigen.",
             "Ist eine Zahlung mehr als 7 Tage überfällig, kann der Betreiber das Konto in einen Nur-Lese- und Exportmodus versetzen. Ist sie mehr als 60 Tage überfällig, kann der Betreiber den Vertrag beenden. Die Daten bleiben nach Abschnitt 13 für den Export verfügbar.",
             "Der Betreiber kann Umfang und Limits des kostenlosen Tarifs ändern. Die kostenlose Nutzung begründet keinen Anspruch auf den Erhalt einer bestimmten Funktion."
@@ -4808,6 +4808,14 @@
             "Credits können nur zur Bezahlung von Billanta-Tarifen verwendet werden. Sie haben keinen Barwert und können weder ausgezahlt noch auf ein anderes Unternehmen übertragen werden. Credits verfallen nicht, solange das Konto des Unternehmens besteht, und erlöschen mit der Schließung des Kontos.",
             "Der Betreiber kann das Programm ändern oder beenden. Die Änderung kündigt er mindestens 30 Tage im Voraus in der App oder per E-Mail an. Bis dahin gewährte Credits können nach diesem Abschnitt weiter verwendet werden."
           ]
+        },
+        {
+          "title": "Paddle als Wiederverkäufer und Erstattungen",
+          "body": [
+            "Unser Bestellprozess wird von unserem Online-Wiederverkäufer Paddle.com durchgeführt. Bei Bestellungen, die im Paddle-Checkout bezahlt werden, ist Paddle.com der Merchant of Record: Paddle verkauft dem Nutzer das Abo, nimmt die Zahlung entgegen, stellt die Rechnung aus und bearbeitet Fragen zur Zahlung sowie Erstattungen. Für diese Zahlung gelten die Käuferbedingungen von Paddle (Buyer Terms). Für die Nutzung des Dienstes selbst gelten weiterhin diese Bedingungen.",
+            "Zahlungen, die nicht über den Paddle-Checkout laufen (zum Beispiel eine Kartenzahlung über Stripe oder eine Banküberweisung), gehen direkt an den Betreiber.",
+            "Erstattungen richten sich nach der auf der Website veröffentlichten Erstattungsrichtlinie, die Bestandteil dieser Bedingungen ist."
+          ]
         }
       ]
     },
@@ -4848,7 +4856,7 @@
           "body": [
             "Hosting und Datenbank: OVHcloud (OVH Hosting Inc.), ein virtueller Server in einem Rechenzentrum in Kanada. Für Kanada besteht ein Angemessenheitsbeschluss der Europäischen Kommission, siehe Abschnitt 5.",
             "Resend: E-Mail-Versand (Rechnungen, Zahlungserinnerungen, Kontobestätigung).",
-            "Stripe und GoPay: Abozahlungen. Kartendaten werden nur von diesen Zahlungsdiensten verarbeitet; Billanta sieht sie nie.",
+            "Stripe: Kartenzahlungen, die nicht über den Paddle-Checkout laufen, sofern angeboten. Kartendaten werden nur vom Zahlungsdienst verarbeitet; Billanta sieht sie nie.",
             "Cloudflare (Cloudflare, Inc.): das Netzwerk vor der Website. Es schützt die Seite vor Angriffen, speichert öffentliche Seiten zwischen und prüft Formulare auf Bots (Turnstile). Der gesamte Datenverkehr der Website einschließlich IP-Adressen läuft darüber. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert.",
             "Paddle (Paddle.com Market Ltd, Vereinigtes Königreich): Wiederverkäufer und Merchant of Record für Bestellungen, die im Paddle-Checkout bezahlt werden. Paddle erhält Rechnungsname, E-Mail, Land und Zahlungsdaten und verarbeitet sie als eigenständiger Verantwortlicher nach seiner eigenen Datenschutzerklärung. Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der Europäischen Kommission.",
             "Anthropic: KI-Rechnungsentwürfe aus Text und Bildern. OpenAI: Umwandlung von Sprachnachrichten in Text. Beide nur, wenn der Nutzer eine KI-Funktion verwendet.",
@@ -5009,6 +5017,61 @@
             "Nach Vertragsende ermöglicht der Auftragsverarbeiter dem Verantwortlichen 30 Tage lang den Export der Daten. Danach löscht er sie nach Wahl des Verantwortlichen oder gibt sie als Export heraus, sofern das Gesetz keine Aufbewahrung verlangt. Aus Backups werden die Daten spätestens innerhalb von 90 Tagen entfernt.",
             "Der Auftragsverarbeiter stellt dem Verantwortlichen die Informationen zur Verfügung, die zum Nachweis der Einhaltung dieses Vertrags erforderlich sind. Eine Prüfung vor Ort ist nach vorheriger Absprache möglich, auf Kosten des Verantwortlichen und höchstens einmal im Jahr.",
             "Die Haftungsbeschränkung der Nutzungsbedingungen (Abschnitt 10) gilt für die Haftung der Parteien aus diesem Vertrag. Sie gilt nicht für Ansprüche betroffener Personen nach Art. 82 DSGVO, soweit diese vertraglich nicht beschränkt werden können."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Erstattungsrichtlinie",
+      "intro": "Wann und wie Sie Ihr Geld für einen bezahlten Billanta-Tarif zurückbekommen. Bestellungen, die im Paddle-Checkout bezahlt werden, wickelt Paddle.com als Wiederverkäufer und Merchant of Record ab.",
+      "sections": [
+        {
+          "title": "Wer verkauft und wer die Zahlungen abwickelt",
+          "body": [
+            "Billanta wird betrieben von {operator} (der „Betreiber“).",
+            "Unser Bestellprozess wird von unserem Online-Wiederverkäufer Paddle.com durchgeführt. Paddle.com ist der Merchant of Record für jede Bestellung, die im Paddle-Checkout bezahlt wird: Paddle nimmt die Zahlung entgegen, stellt den Beleg oder die Rechnung aus und bearbeitet Fragen zur Zahlung sowie Erstattungen.",
+            "Zahlungen, die nicht über den Paddle-Checkout laufen (zum Beispiel eine Kartenzahlung über Stripe oder eine Banküberweisung auf unsere Proformarechnung), nimmt der Betreiber direkt entgegen und erstattet sie auch selbst."
+          ]
+        },
+        {
+          "title": "Was wir erstatten",
+          "body": [
+            "Erste Zahlung: Innerhalb von 14 Tagen nach der ersten Zahlung für einen bezahlten Tarif (monatlich oder jährlich) können Sie eine vollständige Erstattung verlangen. Einen Grund müssen Sie nicht angeben. Das gilt für alles, was in dieser Zahlung enthalten ist, auch für Zusatzleistungen, die zusammen mit dem Tarif bestellt wurden.",
+            "Verlängerungen von Monats- und Jahrestarifen werden nicht erstattet. Sie können das Abo jederzeit kündigen; danach wird keine weitere Zahlung eingezogen.",
+            "Einmalige Pakete (zum Beispiel KI-Guthaben oder zusätzliche Dokumente) werden innerhalb von 14 Tagen nach dem Kauf erstattet, wenn Sie noch nichts davon verbraucht haben.",
+            "Zahlungsfehler werden unabhängig vom Datum immer vollständig erstattet: eine doppelte Abbuchung, eine Abbuchung nach rechtzeitiger Kündigung oder eine Abbuchung in falscher Höhe.",
+            "Bei Betrug oder offensichtlichem Missbrauch dieser Richtlinie, etwa wiederholtem Kaufen und anschließendem Erstattungsverlangen, erstatten wir keine Zahlungen."
+          ]
+        },
+        {
+          "title": "So beantragen Sie eine Erstattung",
+          "body": [
+            "Wenn Sie über Paddle bezahlt haben: Gehen Sie auf paddle.net, suchen Sie Ihre Bestellung anhand der verwendeten E-Mail-Adresse und wählen Sie „Request refund“, oder nutzen Sie den Link in der Zahlungsbestätigung von Paddle.",
+            "Sie können uns auch an die E-Mail-Adresse aus Abschnitt 1 schreiben, egal wie Sie bezahlt haben. Nennen Sie Ihren Firmennamen, die E-Mail-Adresse Ihres Kontos und das Datum der Zahlung. Bei Bestellungen über Paddle veranlassen wir die Erstattung dann selbst in Paddle.",
+            "Das Geld geht auf demselben Weg zurück, auf dem es gekommen ist: auf die Karte, mit der Sie bezahlt haben, oder auf das Bankkonto, von dem die Überweisung kam. Wann es dort ankommt, hängt von Ihrer Bank oder Ihrem Kartenaussteller ab."
+          ]
+        },
+        {
+          "title": "Was nach einer Erstattung passiert",
+          "body": [
+            "Mit der Erstattung endet der bezahlte Tarif und das Konto wechselt in den kostenlosen Tarif. Ihre Daten bleiben im Konto und Sie können sie weiterhin exportieren; es gelten die Grenzen des kostenlosen Tarifs.",
+            "Den Korrekturbeleg zur Erstattung stellt aus, wer auch den ursprünglichen Beleg ausgestellt hat: Paddle bei Bestellungen über Paddle, der Betreiber bei anderen Zahlungen."
+          ]
+        },
+        {
+          "title": "Kündigung eines Abos",
+          "body": [
+            "Sie können jederzeit auf der Abrechnungsseite in den Einstellungen kündigen. Bei Bestellungen über Paddle können Sie auch im Kundenportal von Paddle kündigen. Die Kündigung wird zum Ende des bezahlten Zeitraums wirksam: Bis dahin funktioniert der Dienst weiter und es wird keine weitere Zahlung eingezogen.",
+            "Nicht genutzte Teile eines Zeitraums werden nicht erstattet, außer in den Fällen aus Abschnitt 2."
+          ]
+        },
+        {
+          "title": "Verhältnis zu den Nutzungsbedingungen und den Bedingungen von Paddle",
+          "body": [
+            "Diese Richtlinie ist Bestandteil der Nutzungsbedingungen (Abschnitte 12 und 20). Die Regel der Nutzungsbedingungen, dass nicht genutzte Teile eines Zeitraums nicht erstattet werden, gilt mit den hier genannten Ausnahmen.",
+            "Bei Bestellungen über Paddle gelten für die Zahlung außerdem die Käuferbedingungen (Buyer Terms) und die Erstattungsrichtlinie von Paddle. Diese Richtlinie schränkt Ihre Rechte daraus nicht ein.",
+            "Billanta richtet sich ausschließlich an Unternehmer, daher gilt das gesetzliche Widerrufsrecht für Verbraucher bei Fernabsatzverträgen nicht (Abschnitt 2 der Nutzungsbedingungen). Die Erstattungen nach dieser Richtlinie sind eine freiwillige Zusage des Betreibers an alle Kunden.",
+            "Der Betreiber kann diese Richtlinie ändern. Eine Änderung gilt für Zahlungen, die nach ihrer Veröffentlichung geleistet werden."
           ]
         }
       ]

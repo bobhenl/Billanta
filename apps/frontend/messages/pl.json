@@ -4739,7 +4739,7 @@
         {
           "title": "Subskrypcja i płatności",
           "body": [
-            "Płatne plany są opłacane z góry za wybrany okres przez bramkę płatniczą (Stripe lub GoPay). Subskrypcja odnawia się automatycznie, jeśli nie zostanie anulowana. Użytkownik może ją w każdej chwili anulować w ustawieniach ze skutkiem na koniec opłaconego okresu. Niewykorzystana część okresu nie podlega zwrotowi.",
+            "Płatne plany są opłacane z góry za wybrany okres, kartą przez dostawcę płatności (Paddle lub Stripe) albo, jeśli jest to dostępne, przelewem bankowym. Subskrypcja odnawia się automatycznie, jeśli nie zostanie anulowana. Użytkownik może ją w każdej chwili anulować w ustawieniach ze skutkiem na koniec opłaconego okresu. Niewykorzystana część okresu nie podlega zwrotowi, z wyjątkiem przypadków określonych w Polityce zwrotów (punkt 20).",
             "Operator może zmienić cenę, w szczególności z powodu inflacji, zmiany kosztów lub zakresu usługi. Zmiana zostanie ogłoszona z co najmniej 30-dniowym wyprzedzeniem i obowiązuje od następnego okresu rozliczeniowego; cena już opłaconego okresu się nie zmienia. Użytkownik, który się nie zgadza, może anulować subskrypcję na koniec bieżącego okresu.",
             "Jeśli płatność jest opóźniona o ponad 7 dni, operator może przełączyć konto w tryb tylko do odczytu i eksportu. Jeśli opóźnienie przekracza 60 dni, operator może wypowiedzieć umowę. Dane pozostają dostępne do eksportu zgodnie z punktem 13.",
             "Operator może zmienić zakres i limity bezpłatnego planu. Bezpłatne korzystanie nie daje prawa do zachowania żadnej konkretnej funkcji."
@@ -4808,6 +4808,14 @@
             "Kredyty można wykorzystać wyłącznie do opłacenia planów Billanta. Nie mają wartości pieniężnej, nie można ich wypłacić ani przenieść na inną firmę. Kredyty nie wygasają, dopóki istnieje konto firmy, i przepadają z chwilą jego zamknięcia.",
             "Operator może zmienić lub zakończyć program. Zmianę ogłosi z co najmniej 30-dniowym wyprzedzeniem w aplikacji lub e-mailem. Kredyty przyznane do tego czasu można nadal wykorzystać zgodnie z tym punktem."
           ]
+        },
+        {
+          "title": "Paddle jako odsprzedawca i zwroty",
+          "body": [
+            "Nasz proces zamówienia prowadzi nasz internetowy odsprzedawca Paddle.com. W przypadku zamówień opłaconych w kasie Paddle Paddle.com jest Merchant of Record: sprzedaje użytkownikowi subskrypcję, przyjmuje płatność, wystawia fakturę oraz obsługuje pytania dotyczące płatności i zwroty. Do tej płatności stosuje się warunki dla kupujących Paddle (Buyer Terms). Korzystanie z samej usługi nadal podlega niniejszemu regulaminowi.",
+            "Płatności, które nie przechodzą przez kasę Paddle (na przykład płatność kartą przez Stripe lub przelew bankowy), są dokonywane bezpośrednio na rzecz operatora.",
+            "Zwroty odbywają się zgodnie z Polityką zwrotów opublikowaną na stronie internetowej, która stanowi część niniejszego regulaminu."
+          ]
         }
       ]
     },
@@ -4848,7 +4856,7 @@
           "body": [
             "Hosting i baza danych: OVHcloud (OVH Hosting Inc.), serwer wirtualny w centrum danych w Kanadzie. Kanada jest objęta decyzją Komisji Europejskiej stwierdzającą odpowiedni stopień ochrony, zob. punkt 5.",
             "Resend: wysyłanie e-maili (faktury, przypomnienia, weryfikacja konta).",
-            "Stripe i GoPay: płatności za subskrypcję. Dane kart przetwarzają wyłącznie te bramki; Billanta nigdy ich nie widzi.",
+            "Stripe: płatności kartą, które nie przechodzą przez kasę Paddle, jeśli są dostępne. Dane kart przetwarza wyłącznie bramka płatnicza; Billanta nigdy ich nie widzi.",
             "Cloudflare (Cloudflare, Inc.): sieć, przez którą działa strona. Chroni ją przed atakami, przechowuje publiczne strony w pamięci podręcznej i sprawdza formularze pod kątem botów (Turnstile). Przechodzi przez nią cały ruch na stronie, w tym adresy IP. Cloudflare ma certyfikację w ramach EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Wielka Brytania): odsprzedawca i Merchant of Record dla zamówień opłaconych w kasie Paddle. Paddle otrzymuje imię i nazwisko do faktury, e-mail, kraj i dane płatności i przetwarza je jako niezależny administrator zgodnie z własną polityką prywatności. Wielka Brytania jest objęta decyzją Komisji Europejskiej stwierdzającą odpowiedni stopień ochrony.",
             "Anthropic: szkice faktur tworzone przez AI z tekstu i obrazów. OpenAI: transkrypcja wiadomości głosowych na tekst. Oba tylko wtedy, gdy użytkownik korzysta z funkcji AI.",
@@ -5009,6 +5017,61 @@
             "Po zakończeniu umowy podmiot przetwarzający umożliwia administratorowi eksport danych przez 30 dni. Następnie, według wyboru administratora, usuwa je lub zwraca w postaci eksportu, chyba że prawo wymaga ich przechowywania. Z kopii zapasowych dane są usuwane najpóźniej w ciągu 90 dni.",
             "Podmiot przetwarzający udostępni administratorowi informacje potrzebne do wykazania zgodności z niniejszą umową. Audyt na miejscu jest możliwy po wcześniejszym uzgodnieniu, na koszt administratora i najwyżej raz w roku.",
             "Do odpowiedzialności stron na podstawie niniejszej umowy stosuje się ograniczenie odpowiedzialności z Regulaminu (punkt 10). Nie dotyczy ono roszczeń osób, których dane dotyczą, na podstawie art. 82 RODO w zakresie, w jakim nie można ich ograniczyć umownie."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Polityka zwrotów",
+      "intro": "Kiedy i jak możesz odzyskać pieniądze za płatny plan Billanta. Zamówienia opłacone w kasie Paddle obsługuje Paddle.com jako odsprzedawca i Merchant of Record.",
+      "sections": [
+        {
+          "title": "Kto sprzedaje i kto obsługuje płatności",
+          "body": [
+            "Operatorem Billanty jest {operator} („operator”).",
+            "Nasz proces zamówienia prowadzi nasz internetowy odsprzedawca Paddle.com. Paddle.com jest Merchant of Record dla każdego zamówienia opłaconego w kasie Paddle: przyjmuje płatność, wystawia potwierdzenie lub fakturę oraz obsługuje pytania dotyczące płatności i zwroty.",
+            "Płatności, które nie przechodzą przez kasę Paddle (na przykład płatność kartą przez Stripe lub przelew bankowy na podstawie naszej faktury proforma), otrzymuje bezpośrednio operator i sam obsługuje ich zwroty."
+          ]
+        },
+        {
+          "title": "Co zwracamy",
+          "body": [
+            "Pierwsza płatność: w ciągu 14 dni od pierwszej płatności za płatny plan (miesięczny lub roczny) możesz poprosić o pełny zwrot. Nie musisz podawać powodu. Zwrot obejmuje wszystko, co wchodzi w skład tej płatności, także dodatki zamówione razem z planem.",
+            "Odnowienia planów miesięcznych i rocznych nie podlegają zwrotowi. Subskrypcję możesz w każdej chwili anulować i żadne kolejne płatności nie zostaną pobrane.",
+            "Jednorazowe pakiety (na przykład kredyty AI lub dodatkowe dokumenty) zwracamy w ciągu 14 dni od zakupu, jeśli nic z nich jeszcze nie zostało wykorzystane.",
+            "Błędy płatności zawsze zwracamy w całości, niezależnie od daty: podwójne obciążenie, obciążenie po anulowaniu dokonanym w terminie lub obciążenie w niewłaściwej kwocie.",
+            "Nie zwracamy płatności w przypadku oszustwa lub oczywistego nadużycia tej polityki, takiego jak wielokrotne kupowanie i żądanie zwrotu."
+          ]
+        },
+        {
+          "title": "Jak poprosić o zwrot",
+          "body": [
+            "Jeśli płaciłeś przez Paddle: wejdź na paddle.net, znajdź swoje zamówienie po użytym adresie e-mail i wybierz „Request refund” albo skorzystaj z linku w e-mailu z potwierdzeniem płatności od Paddle.",
+            "Możesz też napisać do nas na adres e-mail podany w punkcie 1, niezależnie od sposobu płatności. Podaj nazwę firmy, e-mail swojego konta i datę płatności. W przypadku zamówień przez Paddle sami zainicjujemy wtedy zwrot w Paddle.",
+            "Pieniądze wracają tą samą drogą, którą przyszły: na kartę, którą zapłaciłeś, albo na rachunek bankowy, z którego wyszedł przelew. To, kiedy się pojawią, zależy od Twojego banku lub wydawcy karty."
+          ]
+        },
+        {
+          "title": "Co dzieje się po zwrocie",
+          "body": [
+            "Zwrot kończy płatny plan, a konto przechodzi na plan bezpłatny. Twoje dane pozostają na koncie i nadal możesz je eksportować; obowiązują limity planu bezpłatnego.",
+            "Dokument korygujący do zwrotu wystawia ten, kto wystawił dokument pierwotny: Paddle w przypadku zamówień przez Paddle, operator w przypadku pozostałych płatności."
+          ]
+        },
+        {
+          "title": "Anulowanie subskrypcji",
+          "body": [
+            "Możesz anulować w każdej chwili na stronie rozliczeń w ustawieniach. W przypadku zamówień przez Paddle możesz anulować także w portalu klienta Paddle. Anulowanie staje się skuteczne z końcem opłaconego okresu: do tego czasu usługa działa dalej i żadne kolejne płatności nie są pobierane.",
+            "Niewykorzystana część okresu nie podlega zwrotowi, z wyjątkiem przypadków z punktu 2."
+          ]
+        },
+        {
+          "title": "Związek z Regulaminem usługi i warunkami Paddle",
+          "body": [
+            "Ta polityka stanowi część Regulaminu usługi (punkty 12 i 20). Zasada regulaminu, zgodnie z którą niewykorzystana część okresu nie podlega zwrotowi, obowiązuje z wyjątkami określonymi tutaj.",
+            "W przypadku zamówień przez Paddle do płatności stosuje się również warunki dla kupujących (Buyer Terms) i polityka zwrotów Paddle. Ta polityka nie ogranicza praw, które Ci z nich przysługują.",
+            "Billanta jest przeznaczona wyłącznie dla przedsiębiorców, dlatego ustawowe prawo konsumenta do odstąpienia od umowy zawartej na odległość nie ma zastosowania (punkt 2 regulaminu). Zwroty opisane w tej polityce są dobrowolnym zobowiązaniem operatora wobec wszystkich klientów.",
+            "Operator może zmienić tę politykę. Zmiana dotyczy płatności dokonanych po jej opublikowaniu."
           ]
         }
       ]

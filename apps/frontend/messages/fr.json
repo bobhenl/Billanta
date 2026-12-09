@@ -4739,7 +4739,7 @@
         {
           "title": "Abonnement et paiements",
           "body": [
-            "Les formules payantes sont réglées d’avance pour la période choisie via une passerelle de paiement (Stripe ou GoPay). L’abonnement se renouvelle automatiquement sauf résiliation. L’utilisateur peut résilier à tout moment dans les paramètres, avec effet à la fin de la période payée. Les parties non utilisées d’une période ne sont pas remboursées.",
+            "Les formules payantes sont réglées d’avance pour la période choisie, par carte via un prestataire de paiement (Paddle ou Stripe) ou, lorsque cela est proposé, par virement bancaire. L’abonnement se renouvelle automatiquement sauf résiliation. L’utilisateur peut résilier à tout moment dans les paramètres, avec effet à la fin de la période payée. Les parties non utilisées d’une période ne sont pas remboursées, sauf dans les cas prévus par la Politique de remboursement (article 20).",
             "L’exploitant peut modifier le prix, notamment en raison de l’inflation ou de l’évolution des coûts ou du périmètre du service. Toute modification est annoncée au moins 30 jours à l’avance et s’applique à partir de la période de facturation suivante ; le prix d’une période déjà payée ne change pas. L’utilisateur en désaccord peut résilier l’abonnement à la fin de la période en cours.",
             "En cas de retard de paiement de plus de 7 jours, l’exploitant peut passer le compte en mode lecture et export uniquement. Au-delà de 60 jours de retard, l’exploitant peut résilier le contrat. Les données restent disponibles à l’export selon l’article 13.",
             "L’exploitant peut modifier le périmètre et les limites de la formule gratuite. L’utilisation gratuite ne donne aucun droit au maintien d’une fonctionnalité particulière."
@@ -4808,6 +4808,14 @@
             "Les crédits ne peuvent servir qu’à payer les formules Billanta. Ils n’ont aucune valeur monétaire et ne peuvent être ni versés ni transférés à une autre entreprise. Les crédits n’expirent pas tant que le compte de l’entreprise existe et sont perdus à la fermeture du compte.",
             "L’exploitant peut modifier ou arrêter le programme. Il annonce la modification au moins 30 jours à l’avance dans l’application ou par e-mail. Les crédits accordés jusque-là restent utilisables selon le présent article."
           ]
+        },
+        {
+          "title": "Paddle comme revendeur et remboursements",
+          "body": [
+            "Notre processus de commande est assuré par notre revendeur en ligne Paddle.com. Pour les commandes payées dans le checkout Paddle, Paddle.com est le Merchant of Record : il vend l’abonnement à l’utilisateur, encaisse le paiement, émet la facture et traite les questions de paiement et les remboursements. Les conditions acheteur de Paddle (Buyer Terms) s’appliquent à ce paiement. L’utilisation du service lui-même reste régie par les présentes conditions.",
+            "Les paiements qui ne passent pas par le checkout Paddle (par exemple un paiement par carte via Stripe ou un virement bancaire) sont versés directement à l’exploitant.",
+            "Les remboursements suivent la Politique de remboursement publiée sur le site, qui fait partie des présentes conditions."
+          ]
         }
       ]
     },
@@ -4848,7 +4856,7 @@
           "body": [
             "Hébergement et base de données : OVHcloud (OVH Hosting Inc.), un serveur virtuel dans un centre de données au Canada. Le Canada bénéficie d’une décision d’adéquation de la Commission européenne, voir l’article 5.",
             "Resend : envoi d’e-mails (factures, relances, vérification du compte).",
-            "Stripe et GoPay : paiement des abonnements. Les données de carte sont traitées uniquement par ces passerelles ; Billanta ne les voit jamais.",
+            "Stripe : paiements par carte qui ne passent pas par le checkout Paddle, lorsque cela est proposé. Les données de carte sont traitées uniquement par la passerelle de paiement ; Billanta ne les voit jamais.",
             "Cloudflare (Cloudflare, Inc.) : le réseau placé devant le site. Il protège le site contre les attaques, met en cache les pages publiques et vérifie les formulaires contre les robots (Turnstile). Tout le trafic du site, y compris les adresses IP, passe par lui. Cloudflare est certifié au titre du EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Royaume-Uni) : revendeur et Merchant of Record pour les commandes payées dans le checkout Paddle. Paddle reçoit le nom de facturation, l'e-mail, le pays et les données de paiement et les traite en tant que responsable de traitement indépendant, selon sa propre politique de confidentialité. Le Royaume-Uni bénéficie d'une décision d'adéquation de la Commission européenne.",
             "Anthropic : brouillons de facture par IA à partir de textes et d’images. OpenAI : transcription des messages vocaux en texte. Les deux uniquement lorsque l’utilisateur utilise une fonction d’IA.",
@@ -5009,6 +5017,61 @@
             "À la fin du contrat, le sous-traitant permet au responsable du traitement d’exporter les données pendant 30 jours. Ensuite, au choix du responsable du traitement, il les supprime ou les restitue sous forme d’export, sauf si la loi impose leur conservation. Les données sont effacées des sauvegardes au plus tard sous 90 jours.",
             "Le sous-traitant fournit au responsable du traitement les informations nécessaires pour démontrer le respect du présent accord. Un audit sur place est possible après accord préalable, aux frais du responsable du traitement et au maximum une fois par an.",
             "La limitation de responsabilité des Conditions (article 10) s’applique à la responsabilité des parties au titre du présent accord. Elle ne s’applique pas aux demandes des personnes concernées au titre de l’art. 82 du RGPD dans la mesure où elles ne peuvent pas être limitées par contrat."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Politique de remboursement",
+      "intro": "Quand et comment récupérer votre argent pour une formule payante Billanta. Les commandes payées dans le checkout Paddle sont traitées par Paddle.com en tant que revendeur et Merchant of Record.",
+      "sections": [
+        {
+          "title": "Qui vend et qui gère les paiements",
+          "body": [
+            "Billanta est exploité par {operator} (l’« exploitant »).",
+            "Notre processus de commande est assuré par notre revendeur en ligne Paddle.com. Paddle.com est le Merchant of Record de toute commande payée dans le checkout Paddle : il encaisse le paiement, émet le reçu ou la facture et traite les questions de paiement et les remboursements.",
+            "Les paiements qui ne passent pas par le checkout Paddle (par exemple un paiement par carte via Stripe ou un virement bancaire sur notre facture proforma) sont reçus directement par l’exploitant, qui gère lui-même leur remboursement."
+          ]
+        },
+        {
+          "title": "Ce que nous remboursons",
+          "body": [
+            "Premier paiement : dans les 14 jours suivant le premier paiement d’une formule payante (mensuelle ou annuelle), vous pouvez demander un remboursement intégral. Vous n’avez pas à donner de motif. Cela couvre tout ce qui figure dans ce paiement, y compris les options commandées avec la formule.",
+            "Les renouvellements des formules mensuelles et annuelles ne sont pas remboursés. Vous pouvez résilier l’abonnement à tout moment et aucun autre paiement ne sera prélevé.",
+            "Les packs ponctuels (par exemple des crédits IA ou des documents supplémentaires) sont remboursés dans les 14 jours suivant l’achat si vous n’en avez encore rien utilisé.",
+            "Les erreurs de paiement sont toujours remboursées intégralement, quelle que soit la date : un double prélèvement, un prélèvement effectué après une résiliation faite à temps ou un prélèvement d’un montant erroné.",
+            "Nous ne remboursons pas les paiements en cas de fraude ou d’abus manifeste de cette politique, par exemple des achats suivis de demandes de remboursement à répétition."
+          ]
+        },
+        {
+          "title": "Comment demander un remboursement",
+          "body": [
+            "Si vous avez payé via Paddle : rendez-vous sur paddle.net, retrouvez votre commande grâce à l’e-mail utilisé et choisissez « Request refund », ou utilisez le lien figurant dans l’e-mail de confirmation de paiement de Paddle.",
+            "Vous pouvez aussi nous écrire à l’adresse e-mail indiquée à l’article 1, quel que soit votre mode de paiement. Indiquez le nom de votre entreprise, l’e-mail de votre compte et la date du paiement. Pour les commandes passées via Paddle, nous lançons alors nous-mêmes le remboursement dans Paddle.",
+            "L’argent revient par le même chemin : sur la carte avec laquelle vous avez payé, ou sur le compte bancaire d’où provenait le virement. Le délai d’apparition dépend de votre banque ou de l’émetteur de votre carte."
+          ]
+        },
+        {
+          "title": "Ce qui se passe après un remboursement",
+          "body": [
+            "Le remboursement met fin à la formule payante et le compte passe à la formule gratuite. Vos données restent dans le compte et vous pouvez toujours les exporter ; les limites de la formule gratuite s’appliquent.",
+            "Le document rectificatif du remboursement est émis par celui qui a émis le document d’origine : Paddle pour les commandes passées via Paddle, l’exploitant pour les autres paiements."
+          ]
+        },
+        {
+          "title": "Résilier un abonnement",
+          "body": [
+            "Vous pouvez résilier à tout moment sur la page de facturation dans les paramètres. Pour les commandes passées via Paddle, vous pouvez aussi résilier dans le portail client de Paddle. La résiliation prend effet à la fin de la période payée : jusque-là, le service continue de fonctionner et aucun autre paiement n’est prélevé.",
+            "Les parties non utilisées d’une période ne sont pas remboursées, sauf dans les cas prévus à l’article 2."
+          ]
+        },
+        {
+          "title": "Lien avec les Conditions générales d’utilisation et les conditions de Paddle",
+          "body": [
+            "Cette politique fait partie des Conditions générales d’utilisation (articles 12 et 20). La règle des conditions selon laquelle les parties non utilisées d’une période ne sont pas remboursées s’applique avec les exceptions prévues ici.",
+            "Pour les commandes passées via Paddle, les conditions acheteur (Buyer Terms) et la politique de remboursement de Paddle s’appliquent aussi au paiement. Cette politique ne limite aucun des droits que vous tenez de celles-ci.",
+            "Billanta est réservé aux professionnels ; le droit légal de rétractation des consommateurs pour les contrats à distance ne s’applique donc pas (article 2 des conditions). Les remboursements prévus par cette politique sont un engagement volontaire de l’exploitant envers tous les clients.",
+            "L’exploitant peut modifier cette politique. Une modification s’applique aux paiements effectués après sa publication."
           ]
         }
       ]
