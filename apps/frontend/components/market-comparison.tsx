@@ -156,10 +156,8 @@ export function MarketFootnotes({ market, only }: { market: CompetitorMarket; on
               {[...new Set([b.pricingUrl, ...b.sources])].map((url, i) => (
                 <span key={url}>
                   {i > 0 && ', '}
-                  {/* Plain citations, not endorsements: nofollow. */}
-                  <a href={url} rel="nofollow noopener noreferrer" target="_blank" className="break-all underline hover:text-foreground">
-                    {url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                  </a>
+                  {/* Cited as text, not linked: the owner does not want to send competitors any links, even nofollow ones. */}
+                  <span className="break-all">{url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
                 </span>
               ))}
             </li>
