@@ -4348,7 +4348,7 @@
       "subscriptionMonth": "Prenumerata, mokama kas mėnesį.",
       "subscriptionYear": "Prenumerata, mokama kasmet.",
       "free": "Nemokamas planas. Pagerinkite, kai prireiks daugiau.",
-      "pastDue": "Paskutinis mokėjimas nepavyko. Stripe bandys dar kartą; tuo tarpu mokėjimo būdą galite pakeisti portale."
+      "pastDue": "Paskutinis mokėjimas nepavyko. Bandysime dar kartą; tuo tarpu mokėjimo būdą galite pakeisti portale."
     },
     "portal": "Tvarkyti prenumeratą",
     "choose": {
@@ -4405,7 +4405,7 @@
       "generic": "Kažkas nepavyko. Bandykite dar kartą.",
       "billing_not_configured": "Mokėjimai kortele dar neįjungti.",
       "already_subscribed": "Įmonė jau turi prenumeratą. Ją tvarkote šio puslapio viršuje.",
-      "no_stripe_customer": "Įmonė dar neturi Stripe prenumeratos.",
+      "no_stripe_customer": "Įmonė dar neturi prenumeratos kortele.",
       "bank_transfer_not_configured": "Banko pavedimas dar neįjungtas.",
       "too_many_pending_proformas": "Jau turite tris neapmokėtas išankstines sąskaitas. Apmokėkite vieną iš jų arba palaukite, kol ją susiesime.",
       "forbidden": "Mokėti gali tik įmonės savininkas arba administratorius.",
@@ -4432,7 +4432,7 @@
       "price_not_configured": "Šio produkto kol kas negalima įsigyti kortele. Bandykite vėliau arba mokėkite banko pavedimu.",
       "invalid_quantity": "Pasirinkite kiekį nuo 1 iki 20."
     },
-    "portalHint": "Stripe portale galite pakeisti kortelę ar atsiskaitymo duomenis ir atsisiųsti sąskaitas.",
+    "portalHint": "Mokėjimų portale galite pakeisti kortelę ar atsiskaitymo duomenis ir atsisiųsti sąskaitas.",
     "sub": {
       "renewsOn": "Kitas mokėjimas ir atnaujinimas {date}.",
       "endsOn": "Prenumerata atšaukta ir baigsis {date}. Iki tol planas veikia.",
@@ -4454,7 +4454,7 @@
       "body": "Pridėkite kortelę, ir bandomasis laikotarpis iš viso pailgės iki {days} d. Niekas nenuskaičiuojama, o prieš jam baigiantis paklausime, ar norite tęsti.",
       "bodyWithheld": "Šiai įmonei negalėjome suteikti bandomojo laikotarpio be kortelės. Su kortele gausite {days} d. Niekas nenuskaičiuojama, o prieš jam baigiantis paklausime, ar norite tęsti.",
       "button": "Pridėti kortelę",
-      "hint": "Kortelę tikrina Stripe. Kiekviena kortelė bandomąjį laikotarpį pratęsia tik kartą.",
+      "hint": "Kortelę tikrina mokėjimų paslaugų teikėjas. Kiekviena kortelė bandomąjį laikotarpį pratęsia tik kartą.",
       "extended": "Atlikta – bandomasis laikotarpis dabar trunka {days} d. Kortelė išsaugota, nieko nenuskaičiuota.",
       "errors": {
         "generic": "Nepavyko pratęsti bandomojo laikotarpio. Bandykite dar kartą.",

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { AddonsService } from "./addons.service";
+import { EXTRA_PLAN_CURRENCIES } from "./plan-currencies";
 import { MAX_ADDON_QUANTITY, MAX_PACK_QUANTITY, PACK_KEYS, RECURRING_ADDON_KEYS, type PackKey, type RecurringAddonKey } from "./plans";
 
 const pack = z.enum(PACK_KEYS as [PackKey, ...PackKey[]]);
@@ -15,7 +16,7 @@ export class PackCheckoutDto extends createZodDto(
   z.object({
     pack,
     quantity: packQuantity,
-    currency: z.enum(["CZK", "EUR"]).default("CZK"),
+    currency: z.enum(["CZK", "EUR", ...EXTRA_PLAN_CURRENCIES]).default("CZK"),
     locale: z.string().regex(/^[a-z]{2}$/).optional(),
   }),
 ) {}

@@ -17,6 +17,8 @@ export class CheckoutDto extends createZodDto(
     // The extra currencies pass validation; the service refuses them while PLAN_EXTRA_CURRENCIES is off.
     currency: z.enum(["CZK", "EUR", ...EXTRA_PLAN_CURRENCIES]).default("CZK"),
     locale,
+    // One period paid by card without a subscription (Paddle one-time price).
+    once: z.boolean().optional(),
   }),
 ) {}
 export class IntervalDto extends createZodDto(z.object({ interval: z.enum(["month", "year"]) })) {}

@@ -4349,7 +4349,7 @@
       "subscriptionMonth": "Subskrypcja, rozliczana co miesiąc.",
       "subscriptionYear": "Subskrypcja, rozliczana co rok.",
       "free": "Plan bezpłatny. Przejdź na wyższy, gdy tylko będziesz potrzebować więcej.",
-      "pastDue": "Ostatnia płatność nie powiodła się. Stripe spróbuje ponownie; w międzyczasie możesz zmienić metodę płatności w portalu."
+      "pastDue": "Ostatnia płatność nie powiodła się. Spróbujemy ponownie; w międzyczasie możesz zmienić metodę płatności w portalu."
     },
     "portal": "Zarządzaj subskrypcją",
     "choose": {
@@ -4406,7 +4406,7 @@
       "generic": "Coś poszło nie tak. Spróbuj ponownie.",
       "billing_not_configured": "Płatności kartą nie są jeszcze włączone.",
       "already_subscribed": "Firma ma już subskrypcję. Zarządzasz nią na górze tej strony.",
-      "no_stripe_customer": "Firma nie ma jeszcze subskrypcji Stripe.",
+      "no_stripe_customer": "Firma nie ma jeszcze subskrypcji kartą.",
       "bank_transfer_not_configured": "Przelew bankowy nie jest jeszcze włączony.",
       "too_many_pending_proformas": "Masz już trzy nieopłacone proformy. Opłać jedną z nich lub poczekaj, aż ją dopasujemy.",
       "forbidden": "Płacić może tylko właściciel firmy lub administrator.",
@@ -4433,7 +4433,7 @@
       "price_not_configured": "Tej pozycji nie można jeszcze kupić kartą. Spróbuj później lub zapłać przelewem.",
       "invalid_quantity": "Wybierz ilość od 1 do 20."
     },
-    "portalHint": "W portalu Stripe możesz zmienić kartę lub dane rozliczeniowe i pobrać faktury.",
+    "portalHint": "W portalu płatności możesz zmienić kartę lub dane rozliczeniowe i pobrać faktury.",
     "sub": {
       "renewsOn": "Następna płatność i odnowienie {date}.",
       "endsOn": "Subskrypcja jest anulowana i kończy się {date}. Do tego czasu plan nadal działa.",
@@ -4455,7 +4455,7 @@
       "body": "Dodaj kartę, a Twój okres próbny wydłuży się łącznie do {days} dni. Nic nie zostanie pobrane, a przed jego końcem zapytamy, czy chcesz kontynuować.",
       "bodyWithheld": "Nie mogliśmy przyznać tej firmie okresu próbnego bez karty. Z kartą otrzymasz {days} dni. Nic nie zostanie pobrane, a przed jego końcem zapytamy, czy chcesz kontynuować.",
       "button": "Dodaj kartę",
-      "hint": "Stripe weryfikuje kartę. Każda karta przedłuża okres próbny tylko raz.",
+      "hint": "Bramka płatnicza weryfikuje kartę. Każda karta przedłuża okres próbny tylko raz.",
       "extended": "Gotowe – Twój okres próbny trwa teraz {days} dni. Karta jest zapisana i nic nie zostało pobrane.",
       "errors": {
         "generic": "Nie udało się przedłużyć okresu próbnego. Spróbuj ponownie.",

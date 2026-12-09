@@ -4349,7 +4349,7 @@
       "subscriptionMonth": "Abo, monatliche Abrechnung.",
       "subscriptionYear": "Abo, jährliche Abrechnung.",
       "free": "Free-Tarif. Wechseln Sie, sobald Sie mehr brauchen.",
-      "pastDue": "Die letzte Zahlung ist fehlgeschlagen. Stripe versucht es erneut; in der Zwischenzeit können Sie die Zahlungsmethode im Portal ändern."
+      "pastDue": "Die letzte Zahlung ist fehlgeschlagen. Wir versuchen es erneut; in der Zwischenzeit können Sie die Zahlungsmethode im Portal ändern."
     },
     "portal": "Abo verwalten",
     "choose": {
@@ -4406,7 +4406,7 @@
       "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
       "billing_not_configured": "Kartenzahlungen sind noch nicht aktiviert.",
       "already_subscribed": "Das Unternehmen hat bereits ein Abo. Sie verwalten es oben auf dieser Seite.",
-      "no_stripe_customer": "Das Unternehmen hat noch kein Stripe-Abo.",
+      "no_stripe_customer": "Das Unternehmen hat noch kein Karten-Abo.",
       "bank_transfer_not_configured": "Überweisungen sind noch nicht aktiviert.",
       "too_many_pending_proformas": "Sie haben bereits drei unbezahlte Proformarechnungen. Bezahlen Sie eine davon oder warten Sie, bis wir sie zugeordnet haben.",
       "forbidden": "Nur der Inhaber oder ein Administrator des Unternehmens kann bezahlen.",
@@ -4433,7 +4433,7 @@
       "price_not_configured": "Dieser Artikel kann noch nicht per Karte gekauft werden. Versuchen Sie es später erneut oder zahlen Sie per Überweisung.",
       "invalid_quantity": "Wählen Sie eine Menge von 1 bis 20."
     },
-    "portalHint": "Im Stripe-Portal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
+    "portalHint": "Im Zahlungsportal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
     "sub": {
       "renewsOn": "Nächste Zahlung und Verlängerung am {date}.",
       "endsOn": "Das Abo ist gekündigt und endet am {date}. Bis dahin läuft der Tarif weiter.",
@@ -4455,7 +4455,7 @@
       "body": "Hinterlegen Sie eine Karte, und Ihre Testphase verlängert sich auf insgesamt {days} Tage. Es wird nichts berechnet, und vor dem Ende fragen wir, ob Sie weitermachen möchten.",
       "bodyWithheld": "Wir konnten diesem Unternehmen die Testphase ohne Karte nicht gewähren. Mit Karte erhalten Sie {days} Tage. Es wird nichts berechnet, und vor dem Ende fragen wir, ob Sie weitermachen möchten.",
       "button": "Karte hinzufügen",
-      "hint": "Stripe prüft die Karte. Jede Karte verlängert eine Testphase nur einmal.",
+      "hint": "Der Zahlungsanbieter prüft die Karte. Jede Karte verlängert eine Testphase nur einmal.",
       "extended": "Erledigt – Ihre Testphase läuft jetzt {days} Tage. Die Karte ist gespeichert, und es wurde nichts berechnet.",
       "errors": {
         "generic": "Die Testphase konnte nicht verlängert werden. Bitte versuchen Sie es erneut.",

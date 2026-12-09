@@ -1,5 +1,18 @@
 import { homeCurrencyForCountry, isEuCountry } from "@faktur/cz-compliance";
-import { PLAN_PRICES_MINOR, periodPriceMinor, type PaidPlan, type PlanCurrency } from "./plans";
+import {
+  PACKS,
+  PACK_KEYS,
+  PLAN_PRICES_MINOR,
+  RECURRING_ADDONS,
+  RECURRING_ADDON_KEYS,
+  addonUnitPriceMinor,
+  periodPriceMinor,
+  type PackKey,
+  type PaidPlan,
+  type PlanCurrency,
+  type PlanKey,
+  type RecurringAddonKey,
+} from "./plans";
 
 /**
  * Plan prices for currencies beyond CZK and EUR, billed as inline price_data
@@ -372,4 +385,89 @@ export function cardPeriodPriceMinor(plan: PaidPlan, currency: CardCurrency, int
   }
   const p = cardPlanPriceMinor(plan, currency, tier);
   return interval === "year" ? p.yearly * 12 : p.monthly;
+}
+
+/**
+ * How far a market's plan list sits above the euro one: Plus per month in
+ * that currency over Plus per month in euro. Packs and add-ons carry the
+ * same mark-up, so a pack costs the same share of a plan in every market.
+ */
+export function marketFactor(currency: ExtraPlanCurrency): number {
+  return PROPOSED_PLAN_PRICES_MINOR.plus[currency].monthly / PLAN_PRICES_MINOR.plus.EUR.monthly;
+}
+
+/** The smallest price at or above `minor` that isNaturalPricePoint() accepts. */
+export function naturalPriceCeil(minor: number, currency: ExtraPlanCurrency): number {
+  const at = Math.max(1, Math.ceil(minor));
+  switch (currency) {
+    case "CHF":
+      return Math.ceil(at / 10) * 10;
+    case "HUF":
+      return Math.ceil(at / 1000) * 1000;
+    case "SEK":
+    case "NOK":
+    case "DKK": {
+      let whole = Math.ceil(at / 100);
+      while (whole % 10 !== 5 && whole % 10 !== 9) whole++;
+      return whole * 100;
+    }
+    default: {
+      const base = Math.floor(at / 100) * 100;
+      return [base + 49, base + 99, base + 149].find((p) => p >= at)!;
+    }
+  }
+}
+
+/**
+ * A pack or add-on price in an extra currency: the euro price times the
+ * market's factor, rounded up to the next local price point. Derived rather
+ * than listed, so a change to PACKS or RECURRING_ADDONS carries over;
+ * plan-currencies.spec.ts pins the resulting table.
+ */
+export function extraCurrencyAddonMinor(eurMinor: number, currency: ExtraPlanCurrency): number {
+  return naturalPriceCeil(eurMinor * marketFactor(currency), currency);
+}
+
+export type AddonItem = { kind: "pack"; key: PackKey } | { kind: "addon"; key: RecurringAddonKey };
+
+/** One pack or one unit of an add-on for a month, card price, in any card currency. */
+export function cardAddonUnitPriceMinor(item: AddonItem, currency: CardCurrency): number {
+  const list = item.kind === "pack" ? PACKS[item.key].price : RECURRING_ADDONS[item.key].price;
+  return isExtraPlanCurrency(currency) ? extraCurrencyAddonMinor(list.EUR, currency) : list[currency];
+}
+
+/** A recurring add-on for one card period: twelve monthly prices for a year, as addonPeriodPriceMinor. */
+export function cardAddonPeriodPriceMinor(addon: RecurringAddonKey, currency: CardCurrency, interval: "month" | "year"): number {
+  const unit = cardAddonUnitPriceMinor({ kind: "addon", key: addon }, currency);
+  return interval === "year" ? unit * 12 : unit;
+}
+
+type AddonPrice = {
+  units: number;
+  plans: readonly PlanKey[];
+  card: Partial<Record<CardCurrency, number>>;
+  transfer: Record<PlanCurrency, number>;
+};
+
+/**
+ * Every pack and add-on with its card price in each of `currencies` (the
+ * company's checkout currencies) and its transfer price in CZK and EUR, for
+ * the billing page.
+ */
+export function addonPriceListFor(currencies: readonly CardCurrency[]): {
+  packs: Record<PackKey, AddonPrice>;
+  recurring: Record<RecurringAddonKey, AddonPrice>;
+} {
+  const entry = (item: AddonItem, units: number, plans: readonly PlanKey[]): AddonPrice => ({
+    units,
+    plans,
+    card: Object.fromEntries(currencies.map((c) => [c, cardAddonUnitPriceMinor(item, c)])),
+    transfer: { CZK: addonUnitPriceMinor(item, "CZK", "transfer"), EUR: addonUnitPriceMinor(item, "EUR", "transfer") },
+  });
+  return {
+    packs: Object.fromEntries(PACK_KEYS.map((k) => [k, entry({ kind: "pack", key: k }, PACKS[k].units, PACKS[k].plans)])) as Record<PackKey, AddonPrice>,
+    recurring: Object.fromEntries(
+      RECURRING_ADDON_KEYS.map((k) => [k, entry({ kind: "addon", key: k }, RECURRING_ADDONS[k].units, RECURRING_ADDONS[k].plans)]),
+    ) as Record<RecurringAddonKey, AddonPrice>,
+  };
 }

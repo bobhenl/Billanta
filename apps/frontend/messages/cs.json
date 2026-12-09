@@ -4379,7 +4379,7 @@
       "subscriptionMonth": "Předplatné s měsíční platbou.",
       "subscriptionYear": "Předplatné s roční platbou.",
       "free": "Tarif Zdarma. Na vyšší přejdete, až ho budete potřebovat.",
-      "pastDue": "Poslední platba neprošla. Stripe ji zkusí znovu, mezitím si v portálu můžete změnit platební metodu."
+      "pastDue": "Poslední platba neprošla. Zkusíme ji strhnout znovu, mezitím si v portálu můžete změnit platební metodu."
     },
     "portal": "Spravovat předplatné",
     "choose": {
@@ -4389,16 +4389,39 @@
       "perMonth": "/ měsíc",
       "billedYearly": "{total} za rok",
       "billedMonthly": "platba každý měsíc",
-      "payCard": "Zaplatit kartou",
-      "renewCard": "Prodloužit kartou",
       "cardUnavailable": "Platba kartou zatím není zapnutá.",
-      "cardTitle": "Předplatné kartou – automatické obnovení, levnější",
-      "cardBody": "Kartou, Apple Pay nebo Google Pay. Obnovuje se samo a zrušíte ho tady jedním kliknutím.",
-      "transferTitle": "Převodem – bez automatického obnovení",
-      "transferBody": "Zálohová faktura s QR kódem na měsíc nebo rok dopředu, o {percent} % dráž. Před koncem období pošleme připomínku.",
-      "transferPrice": "Převodem {price} / měsíc ({total})",
       "currency": "Měna",
-      "countryPrices": "Cenu a měnu určuje země, ve které je firma registrována."
+      "countryPrices": "Cenu a měnu určuje země, ve které je firma registrována.",
+      "interval": "Období",
+      "methodLabel": "Jak zaplatíte",
+      "planLabel": "Tarif",
+      "methods": {
+        "card": {
+          "title": "Předplatné kartou",
+          "body": "Nejlevnější. Obnovuje se samo, zrušíte ho jedním kliknutím."
+        },
+        "once": {
+          "title": "Jednorázově kartou",
+          "body": "{interval, select, year {Rok} other {Měsíc}} zaplatíte hned, nic se samo neobnovuje."
+        },
+        "transfer": {
+          "title": "Převodem",
+          "body": "Zálohová faktura s QR kódem, o {percent} % dráž, bez obnovení."
+        },
+        "czkOnly": "Převodem jde platit jen v korunách.",
+        "notInCurrency": "V této měně zatím nenabízíme."
+      },
+      "current": "Váš tarif",
+      "popular": "Nejčastější volba",
+      "paidOnceYear": "{total} jednorázově za rok",
+      "paidOnceMonth": "{total} jednorázově za měsíc",
+      "cta": {
+        "card": "Předplatit {plan} kartou",
+        "once": "Zaplatit {plan} kartou",
+        "transfer": "Vystavit zálohovou fakturu na {plan}"
+      },
+      "compare": "Porovnat tarify",
+      "priceMissing": "Tento tarif v této měně a období zatím nenabízíme. Zkuste jiné období nebo měnu."
     },
     "terms": {
       "renewYearly": "Předplatné se obnovuje automaticky každý rok za stejnou cenu, dokud ho nezrušíte.",
@@ -4408,7 +4431,8 @@
       "transfer": "Převodem platíte rok dopředu, o {percent} % dráž než kartou. Nic se samo neobnovuje: 14 a 3 dny před koncem vám pošleme e-mail s novou zálohovou fakturou a QR kódem. Tarif zapneme, jakmile platba dorazí na účet.",
       "transferMonthly": "Převodem platíte měsíc dopředu, o {percent} % dráž než kartou. Nic se samo neobnovuje: 14 a 3 dny před koncem vám pošleme e-mail s novou zálohovou fakturou a QR kódem.",
       "transferCzkOnly": "Převodem jde platit jen v korunách.",
-      "vat": "Ceny jsou bez DPH."
+      "vat": "Ceny jsou bez DPH.",
+      "once": "Jednorázová platba se sama neobnovuje. Před koncem období vám pošleme připomínku a pak můžete zaplatit znovu."
     },
     "transfer": {
       "title": "Platby převodem",
@@ -4436,7 +4460,7 @@
       "generic": "Něco se nepovedlo. Zkuste to prosím znovu.",
       "billing_not_configured": "Platba kartou zatím není zapnutá.",
       "already_subscribed": "Firma už předplatné má. Spravujete ho nahoře na této stránce.",
-      "no_stripe_customer": "Firma zatím nemá předplatné u Stripe.",
+      "no_stripe_customer": "Firma zatím nemá předplatné kartou.",
       "bank_transfer_not_configured": "Platba převodem zatím není zapnutá.",
       "too_many_pending_proformas": "Máte už tři nezaplacené zálohové faktury. Zaplaťte některou z nich, nebo počkejte, až ji spárujeme.",
       "forbidden": "Platit může jen vlastník nebo správce firmy.",
@@ -4461,9 +4485,11 @@
       "business_region_unsupported": "Firmám z Québecu zatím placené tarify a doplňky neprodáváme. Nejdřív potřebujeme obchodní podmínky ve francouzštině.",
       "billing_provider_unavailable": "Platební brána teď neodpovídá. Zkuste to prosím za chvíli.",
       "price_not_configured": "Tato položka se zatím kartou koupit nedá. Zkuste to později nebo zvolte platbu převodem.",
-      "invalid_quantity": "Zvolte počet od 1 do 20."
+      "invalid_quantity": "Zvolte počet od 1 do 20.",
+      "once_not_offered": "Jednorázovou platbu kartou zatím nenabízíme.",
+      "currency_not_offered": "V této měně tuto položku zatím nenabízíme."
     },
-    "portalHint": "V portálu Stripe změníte kartu nebo fakturační údaje a stáhnete faktury.",
+    "portalHint": "V platebním portálu změníte kartu nebo fakturační údaje a stáhnete faktury.",
     "sub": {
       "renewsOn": "Další platba a obnovení {date}.",
       "endsOn": "Předplatné je zrušené a skončí {date}. Do té doby tarif běží dál.",
@@ -4485,7 +4511,7 @@
       "body": "Přidejte kartu a zkušební doba se prodlouží na {days} dní celkem. Nic se nestrhne a před koncem se vás zeptáme, jestli chcete pokračovat.",
       "bodyWithheld": "Zkušební verzi bez karty jsme této firmě dát nemohli. S kartou ji dostanete na {days} dní. Nic se nestrhne a před koncem se vás zeptáme, jestli chcete pokračovat.",
       "button": "Přidat kartu",
-      "hint": "Kartu ověří Stripe. Každá karta prodlouží zkušební dobu jen jednou.",
+      "hint": "Kartu ověří platební brána. Každá karta prodlouží zkušební dobu jen jednou.",
       "extended": "Hotovo, zkušební doba teď trvá {days} dní. Karta je uložená a nic se nestrhlo.",
       "errors": {
         "generic": "Zkušební dobu se nepodařilo prodloužit. Zkuste to prosím znovu.",
@@ -4582,7 +4608,8 @@
       "heldTitle": "Vaše balíčky",
       "heldLeft": "zbývá {left} z {units}, koupeno {date}",
       "packSuccess": "Platba proběhla. Balíček připíšeme během chvilky.",
-      "packCanceled": "Platba balíčku byla zrušená. Nic jsme nestrhli."
+      "packCanceled": "Platba balíčku byla zrušená. Nic jsme nestrhli.",
+      "currency": "Měna"
     },
     "portalHintPaddle": "V portálu Paddle změníte kartu nebo fakturační údaje a stáhnete faktury."
   },

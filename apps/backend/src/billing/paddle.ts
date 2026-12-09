@@ -10,7 +10,6 @@ import {
   type BillingInterval,
   type PackKey,
   type PaidPlan,
-  type PlanCurrency,
   type RecurringAddonKey,
 } from "./plans";
 import type { SubscriptionStatus } from "./tenant-billing.repository";
@@ -135,35 +134,67 @@ export function parsePaddlePriceIds(raw: string | undefined): PaddlePriceIds {
 
 /**
  * What a PADDLE_PRICE_IDS key stands for. Besides the plans:
- * `pack.<pack>.<CZK|EUR>` (one-time) and `addon.<addon>.<month|year>.<CZK|EUR>`
- * (recurring, on the plan's subscription). Packs and add-ons are priced in
- * CZK and EUR only (PACKS, RECURRING_ADDONS), so other currencies are dropped.
+ * `plan_once.<plan>.<interval>.<CUR>[.<tier>]` (one-time: a month or a year
+ * paid up front without a subscription), `pack.<pack>.<CUR>` (one-time) and
+ * `addon.<addon>.<month|year>.<CUR>` (recurring, on the plan's subscription).
+ * Every card currency is accepted (cardAddonUnitPriceMinor prices packs and
+ * add-ons in the extra ones too).
  */
 export type PaddlePriceRef =
-  | { kind: "plan"; plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; tier: PriceTier }
-  | { kind: "pack"; pack: PackKey; currency: PlanCurrency }
-  | { kind: "addon"; addon: RecurringAddonKey; interval: BillingInterval; currency: PlanCurrency };
+  | { kind: "plan" | "plan_once"; plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; tier: PriceTier }
+  | { kind: "pack"; pack: PackKey; currency: CardCurrency }
+  | { kind: "addon"; addon: RecurringAddonKey; interval: BillingInterval; currency: CardCurrency };
 
 const isInterval = (v: unknown): v is BillingInterval => v === "month" || v === "year";
-const isPlanCurrency = (v: unknown): v is PlanCurrency => v === "CZK" || v === "EUR";
+/** Exactly as written (upper case), so a key has one spelling. */
+const exactCurrency = (v: string | undefined): CardCurrency | null => {
+  const card = cardCurrencyOf(v);
+  return card && card === v ? card : null;
+};
+
+function planRefOf(kind: "plan" | "plan_once", parts: string[]): PaddlePriceRef | null {
+  const [plan, interval, currency, tier, ...rest] = parts;
+  const card = exactCurrency(currency);
+  if (rest.length || !isPaidPlan(plan) || !isInterval(interval) || !card) return null;
+  if (tier !== undefined && tier !== "high" && tier !== "low") return null;
+  return { kind, plan, interval, currency: card, tier: tier ?? "base" };
+}
 
 function priceRefOfKey(key: string): PaddlePriceRef | null {
   const parts = key.split(".");
   if (parts[0] === "pack") {
     const [, pack, currency, ...rest] = parts;
-    return !rest.length && isPackKey(pack) && isPlanCurrency(currency) ? { kind: "pack", pack, currency } : null;
+    const card = exactCurrency(currency);
+    return !rest.length && isPackKey(pack) && card ? { kind: "pack", pack, currency: card } : null;
   }
   if (parts[0] === "addon") {
     const [, addon, interval, currency, ...rest] = parts;
-    return !rest.length && isRecurringAddonKey(addon) && isInterval(interval) && isPlanCurrency(currency)
-      ? { kind: "addon", addon, interval, currency }
-      : null;
+    const card = exactCurrency(currency);
+    return !rest.length && isRecurringAddonKey(addon) && isInterval(interval) && card ? { kind: "addon", addon, interval, currency: card } : null;
   }
-  const [plan, interval, currency, tier, ...rest] = parts;
-  const card = cardCurrencyOf(currency);
-  if (rest.length || !isPaidPlan(plan) || !isInterval(interval) || !card || card !== currency) return null;
-  if (tier !== undefined && tier !== "high" && tier !== "low") return null;
-  return { kind: "plan", plan, interval, currency: card, tier: tier ?? "base" };
+  if (parts[0] === "plan_once") return planRefOf("plan_once", parts.slice(1));
+  return planRefOf("plan", parts);
+}
+
+/**
+ * The configured keys a company on `tier` can buy with, tier suffix
+ * dropped (`start.month.EUR`, `plan_once.plus.year.CZK`, `pack.ai_credits.PLN`,
+ * `addon.extra_user.month.EUR`), so the billing page hides a card button
+ * whose price is missing instead of failing on the click.
+ */
+export function paddleOfferedKeys(ids: PaddlePriceIds, tier: PriceTier): string[] {
+  const out: string[] = [];
+  for (const key of ids.keys()) {
+    const ref = priceRefOfKey(key);
+    if (!ref) continue;
+    if (ref.kind === "plan" || ref.kind === "plan_once") {
+      if (ref.tier !== tier) continue;
+      out.push(`${ref.kind === "plan_once" ? "plan_once." : ""}${ref.plan}.${ref.interval}.${ref.currency}`);
+    } else {
+      out.push(key);
+    }
+  }
+  return out.sort();
 }
 
 /** What a configured price id is for, or null when it is not in PADDLE_PRICE_IDS. */
@@ -175,11 +206,11 @@ export function paddlePriceRef(ids: PaddlePriceIds, priceId: string | null | und
   return null;
 }
 
-export function paddlePackPriceId(ids: PaddlePriceIds, pack: PackKey, currency: PlanCurrency): string | null {
+export function paddlePackPriceId(ids: PaddlePriceIds, pack: PackKey, currency: CardCurrency): string | null {
   return ids.get(`pack.${pack}.${currency}`) ?? null;
 }
 
-export function paddleAddonPriceId(ids: PaddlePriceIds, addon: RecurringAddonKey, interval: BillingInterval, currency: PlanCurrency): string | null {
+export function paddleAddonPriceId(ids: PaddlePriceIds, addon: RecurringAddonKey, interval: BillingInterval, currency: CardCurrency): string | null {
   return ids.get(`addon.${addon}.${interval}.${currency}`) ?? null;
 }
 
@@ -191,6 +222,18 @@ export function paddlePriceId(
   tier: PriceTier,
 ): string | null {
   const key = `${plan}.${interval}.${currency}`;
+  return (tier === "base" ? ids.get(key) : ids.get(`${key}.${tier}`)) ?? null;
+}
+
+/** The one-time price for a month or a year of `plan` paid without a subscription. */
+export function paddlePlanOncePriceId(
+  ids: PaddlePriceIds,
+  plan: PaidPlan,
+  interval: BillingInterval,
+  currency: CardCurrency,
+  tier: PriceTier,
+): string | null {
+  const key = `plan_once.${plan}.${interval}.${currency}`;
   return (tier === "base" ? ids.get(key) : ids.get(`${key}.${tier}`)) ?? null;
 }
 
@@ -437,7 +480,7 @@ export function paddleAddonChange(
   quantity: number,
 ): PaddleItemsChange & { was?: number } {
   const plan = planTerms(sub, ids);
-  if (!plan || !isPlanCurrency(plan.currency)) return { ok: false, error: "subscription_not_changeable" };
+  if (!plan) return { ok: false, error: "subscription_not_changeable" };
   const items = (sub.items ?? []).filter((i) => liveItem(i) && i.price?.id);
   const ofAddon = (i: PaddleSubscriptionItem) => {
     const ref = paddlePriceRef(ids, i.price?.id);
@@ -470,7 +513,7 @@ export function paddleIntervalChange(sub: PaddleSubscription, ids: PaddlePriceId
     if (!liveItem(item)) continue;
     const ref = paddlePriceRef(ids, item.price?.id);
     if (ref?.kind === "plan") continue;
-    if (ref?.kind !== "addon" || !isPlanCurrency(plan.currency)) return { ok: false, error: "subscription_not_changeable" };
+    if (ref?.kind !== "addon") return { ok: false, error: "subscription_not_changeable" };
     const price = paddleAddonPriceId(ids, ref.addon, interval, plan.currency);
     if (!price) return { ok: false, error: "price_not_configured" };
     out.push({ price_id: price, quantity: item.quantity ?? 1 });
@@ -492,7 +535,7 @@ export function paddlePackCheckout(
   ids: PaddlePriceIds,
   secret: string,
   tenantId: string,
-  input: { pack: PackKey; quantity: number; currency: PlanCurrency },
+  input: { pack: PackKey; quantity: number; currency: CardCurrency },
 ): { ok: true; items: PaddleItem[]; customData: Record<string, string> } | { ok: false; error: "price_not_configured" | "invalid_quantity" } {
   if (!Number.isInteger(input.quantity) || input.quantity < 1 || input.quantity > MAX_PACK_QUANTITY) return { ok: false, error: "invalid_quantity" };
   const priceId = paddlePackPriceId(ids, input.pack, input.currency);
@@ -526,6 +569,66 @@ export function paddlePackLines(txn: PaddleTransaction, ids: PaddlePriceIds): { 
     byPack.set(ref.pack, (byPack.get(ref.pack) ?? 0) + quantity);
   }
   return [...byPack].map(([pack, quantity]) => ({ pack, quantity: Math.min(quantity, MAX_PACK_QUANTITY), capped: quantity > MAX_PACK_QUANTITY }));
+}
+
+// ---------------------------------------------------------------------------
+// A plan period paid once by card (no subscription)
+// ---------------------------------------------------------------------------
+
+/**
+ * The months a completed one-time transaction paid for, from its items
+ * (what was paid), never from custom_data: the twin of a paid plan
+ * proforma. Null when it holds no `plan_once` price. Our checkout sells one
+ * item of quantity 1; a larger quantity (only if the Paddle price allows it)
+ * is credited as that many periods, at most twelve, and flagged.
+ */
+export function paddlePlanOnceLine(
+  txn: PaddleTransaction,
+  ids: PaddlePriceIds,
+): { plan: PaidPlan; interval: BillingInterval; months: number; currency: CardCurrency; capped: boolean; mixed: boolean } | null {
+  if (txn.status !== "completed" || txn.subscription_id) return null;
+  const lines: { plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; quantity: number }[] = [];
+  for (const item of txn.items ?? []) {
+    const ref = paddlePriceRef(ids, item.price?.id ?? item.price_id);
+    if (ref?.kind !== "plan_once") continue;
+    const quantity = item.quantity ?? 1;
+    if (!Number.isInteger(quantity) || quantity < 1) continue;
+    lines.push({ plan: ref.plan, interval: ref.interval, currency: ref.currency, quantity });
+  }
+  const first = lines[0];
+  if (!first) return null;
+  const periods = lines.filter((l) => l.plan === first.plan && l.interval === first.interval).reduce((n, l) => n + l.quantity, 0);
+  return {
+    plan: first.plan,
+    interval: first.interval,
+    months: Math.min(periods, 12) * (first.interval === "year" ? 12 : 1),
+    currency: first.currency,
+    capped: periods > 12,
+    // Another plan or interval in the same transaction: not something our checkout makes.
+    mixed: lines.some((l) => l.plan !== first.plan || l.interval !== first.interval),
+  };
+}
+
+/** `subscription_events.provider_event_id` that marks a one-time plan transaction as credited. */
+export function paddlePlanOnceReference(transactionId: string): string {
+  return `plan-once:${transactionId}`;
+}
+
+/** A one-time plan payment as a referral payment, like a paid plan proforma: without tax, after discounts. */
+export function paddlePlanOnceReferralPayment(txn: PaddleTransaction, months: number): ReferralPayment | null {
+  const currency = cardCurrencyOf(txn.currency_code);
+  if (!currency) return null;
+  const total = Number(txn.details?.totals?.total ?? NaN);
+  const tax = Number(txn.details?.totals?.tax ?? 0);
+  if (!Number.isFinite(total) || !Number.isFinite(tax)) return null;
+  const amountMinor = Math.floor(total - tax);
+  return amountMinor > 0 ? { amountMinor, currency, longPeriod: months > 1 } : null;
+}
+
+/** Whether a transaction paid for a plan period once (for a refund, which reads line_items too). */
+export function isPaddlePlanOnceTransaction(txn: PaddleTransaction, ids: PaddlePriceIds): boolean {
+  const priceIds = [...(txn.items ?? []).map((i) => i.price?.id ?? i.price_id), ...(txn.details?.line_items ?? []).map((l) => l.price_id)];
+  return !txn.subscription_id && priceIds.some((id) => paddlePriceRef(ids, id)?.kind === "plan_once");
 }
 
 // ---------------------------------------------------------------------------

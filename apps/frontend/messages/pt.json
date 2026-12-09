@@ -4349,7 +4349,7 @@
       "subscriptionMonth": "Subscrição com faturação mensal.",
       "subscriptionYear": "Subscrição com faturação anual.",
       "free": "Plano Grátis. Faça upgrade sempre que precisar de mais.",
-      "pastDue": "O último pagamento falhou. A Stripe vai tentar de novo; entretanto, pode alterar o método de pagamento no portal."
+      "pastDue": "O último pagamento falhou. Vamos tentar de novo; entretanto, pode alterar o método de pagamento no portal."
     },
     "portal": "Gerir subscrição",
     "choose": {
@@ -4406,7 +4406,7 @@
       "generic": "Ocorreu um erro. Tente novamente.",
       "billing_not_configured": "Os pagamentos com cartão ainda não estão ativos.",
       "already_subscribed": "A empresa já tem uma subscrição. Pode geri-la no topo desta página.",
-      "no_stripe_customer": "A empresa ainda não tem subscrição na Stripe.",
+      "no_stripe_customer": "A empresa ainda não tem subscrição com cartão.",
       "bank_transfer_not_configured": "A transferência bancária ainda não está ativa.",
       "too_many_pending_proformas": "Já tem três proformas por pagar. Pague uma delas ou aguarde até a identificarmos.",
       "forbidden": "Só o proprietário da empresa ou um administrador pode efetuar pagamentos.",
@@ -4433,7 +4433,7 @@
       "price_not_configured": "Este item ainda não pode ser comprado com cartão. Tente mais tarde ou pague por transferência.",
       "invalid_quantity": "Escolha uma quantidade de 1 a 20."
     },
-    "portalHint": "No portal da Stripe pode alterar o cartão ou os dados de faturação e descarregar faturas.",
+    "portalHint": "No portal de pagamentos pode alterar o cartão ou os dados de faturação e descarregar faturas.",
     "sub": {
       "renewsOn": "Próximo pagamento e renovação a {date}.",
       "endsOn": "A subscrição foi cancelada e termina a {date}. O plano mantém-se ativo até lá.",
@@ -4455,7 +4455,7 @@
       "body": "Adicione um cartão e o seu período experimental passa a ter {days} dias no total. Nada é cobrado e, antes de terminar, perguntamos se quer continuar.",
       "bodyWithheld": "Não foi possível atribuir a esta empresa o período experimental sem cartão. Com um cartão tem {days} dias. Nada é cobrado e, antes de terminar, perguntamos se quer continuar.",
       "button": "Adicionar cartão",
-      "hint": "A Stripe verifica o cartão. Cada cartão só prolonga um período experimental uma vez.",
+      "hint": "O gateway de pagamento verifica o cartão. Cada cartão só prolonga um período experimental uma vez.",
       "extended": "Feito – o seu período experimental tem agora {days} dias. O cartão ficou guardado e nada foi cobrado.",
       "errors": {
         "generic": "Não foi possível prolongar o período experimental. Tente novamente.",

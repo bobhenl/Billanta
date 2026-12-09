@@ -4349,7 +4349,7 @@
       "subscriptionMonth": "Suscripción con facturación mensual.",
       "subscriptionYear": "Suscripción con facturación anual.",
       "free": "Plan gratuito. Mejórelo cuando necesite más.",
-      "pastDue": "El último pago ha fallado. Stripe lo volverá a intentar; mientras tanto, puede cambiar el método de pago en el portal."
+      "pastDue": "El último pago ha fallado. Lo volveremos a intentar; mientras tanto, puede cambiar el método de pago en el portal."
     },
     "portal": "Gestionar suscripción",
     "choose": {
@@ -4406,7 +4406,7 @@
       "generic": "Algo ha salido mal. Vuelva a intentarlo.",
       "billing_not_configured": "Los pagos con tarjeta aún no están activados.",
       "already_subscribed": "La empresa ya tiene una suscripción. Puede gestionarla en la parte superior de esta página.",
-      "no_stripe_customer": "La empresa aún no tiene una suscripción de Stripe.",
+      "no_stripe_customer": "La empresa aún no tiene una suscripción con tarjeta.",
       "bank_transfer_not_configured": "La transferencia bancaria aún no está activada.",
       "too_many_pending_proformas": "Ya tiene tres facturas proforma sin pagar. Pague una de ellas o espere a que la conciliemos.",
       "forbidden": "Solo el propietario o un administrador de la empresa puede pagar.",
@@ -4433,7 +4433,7 @@
       "price_not_configured": "Este artículo todavía no se puede comprar con tarjeta. Inténtalo más tarde o paga por transferencia.",
       "invalid_quantity": "Elige una cantidad de 1 a 20."
     },
-    "portalHint": "En el portal de Stripe puede cambiar su tarjeta o sus datos de facturación y descargar facturas.",
+    "portalHint": "En el portal de pagos puede cambiar su tarjeta o sus datos de facturación y descargar facturas.",
     "sub": {
       "renewsOn": "Próximo pago y renovación el {date}.",
       "endsOn": "La suscripción está cancelada y termina el {date}. Hasta entonces, el plan sigue activo.",
@@ -4455,7 +4455,7 @@
       "body": "Añada una tarjeta y su prueba se ampliará a {days} días en total. No se cobra nada y, antes de que termine, le preguntaremos si desea continuar.",
       "bodyWithheld": "No hemos podido ofrecer a esta empresa la prueba sin tarjeta. Con una tarjeta obtiene {days} días. No se cobra nada y, antes de que termine, le preguntaremos si desea continuar.",
       "button": "Añadir una tarjeta",
-      "hint": "Stripe verifica la tarjeta. Cada tarjeta amplía una prueba una sola vez.",
+      "hint": "La pasarela de pago verifica la tarjeta. Cada tarjeta amplía una prueba una sola vez.",
       "extended": "Hecho – su prueba dura ahora {days} días. La tarjeta se ha guardado y no se ha cobrado nada.",
       "errors": {
         "generic": "No hemos podido ampliar la prueba. Vuelva a intentarlo.",

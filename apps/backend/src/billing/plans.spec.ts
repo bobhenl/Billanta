@@ -15,10 +15,15 @@ import {
   cardTrialEnabled,
   PLAN_PRICES_MINOR,
   TRIAL_PLAN,
+  PACK_KEYS,
+  PLAN_KEYS,
+  packOnPlan,
   periodPriceMinor,
   transferPriceMinor,
   transferPricesMinor,
   trialDays,
+  type PackKey,
+  type PlanKey,
 } from "./plans";
 
 describe("transferPriceMinor", () => {
@@ -133,5 +138,37 @@ describe("welcome trial", () => {
     expect(/export const TRIAL_PLAN[^=]*=\s*'(\w+)'/.exec(src)?.[1]).toBe(TRIAL_PLAN);
     expect(Number(/DEFAULT_TRIAL_DAYS\s*=\s*(\d+)/.exec(src)?.[1])).toBe(DEFAULT_TRIAL_DAYS);
     expect(Number(/CARD_TRIAL_DAYS\s*=\s*(\d+)/.exec(src)?.[1])).toBe(CARD_TRIAL_DAYS);
+  });
+});
+
+describe("pack availability", () => {
+  const order = (p: PlanKey) => PLAN_KEYS.indexOf(p);
+  /**
+   * A pack is offered on a plan exactly when it tops up something that plan
+   * has: a finite monthly limit above zero (documents, AI credits, API
+   * requests), or the free taste of a feature the plan does not include yet
+   * (VAT filings, the accountant export).
+   */
+  const expected = (pack: PackKey, plan: PlanKey): boolean => {
+    if (pack in PLAN_LIMITS) {
+      const limit = PLAN_LIMITS[pack as keyof typeof PLAN_LIMITS][plan];
+      return limit !== null && limit > 0;
+    }
+    const feature = pack as keyof typeof FEATURE_TASTE;
+    return Boolean(FEATURE_TASTE[feature]) && order(plan) < order(FEATURE_MIN_PLAN[feature] as PlanKey);
+  };
+
+  it("offers every pack on every plan that has the limit it tops up, and nowhere else", () => {
+    for (const pack of PACK_KEYS) for (const plan of PLAN_KEYS) expect([pack, plan, packOnPlan(pack, plan)]).toEqual([pack, plan, expected(pack, plan)]);
+  });
+
+  it("matches the matrix in the billing page brief", () => {
+    expect(Object.fromEntries(PACK_KEYS.map((k) => [k, PLAN_KEYS.filter((p) => packOnPlan(k, p))]))).toEqual({
+      documents: ["free"],
+      ai_credits: ["free", "start", "plus", "business"],
+      api_requests: ["start", "plus", "business"],
+      vat_filings: ["free", "start"],
+      accounting_export: ["free"],
+    });
   });
 });

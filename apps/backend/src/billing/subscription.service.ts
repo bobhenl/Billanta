@@ -19,13 +19,13 @@ import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSp
 import { planSummary } from "./plan-access";
 import {
   LEGACY_EUR_HIGH_TIER_COUNTRIES,
+  cardAddonPeriodPriceMinor,
   cardCurrencyOf,
   cardPeriodPriceMinor,
   cardPlanPriceMinor,
   cardPricesMinor,
   checkoutTerms,
   isEeaCountry,
-  isExtraPlanCurrency,
   offeredCheckoutCurrency,
   subscriptionPriceTier,
   type CardCurrency,
@@ -34,7 +34,6 @@ import {
 import {
   BANK_TRANSFER_SURCHARGE_PERCENT,
   CARD_TRIAL_DAYS,
-  addonPeriodPriceMinor,
   cardTrialEnabled,
   isPaidPlan,
   transferPricesMinor,
@@ -44,6 +43,8 @@ import {
 import {
   billingProvider,
   paddleIntervalChange,
+  paddleOfferedKeys,
+  paddlePlanOncePriceId,
   paddlePriceId,
   paddleSubscriptionUpdate,
   paddleTenantRef,
@@ -131,6 +132,15 @@ export class SubscriptionService {
     return this.provider === "paddle" ? this.paddle.configured && Boolean(this.config.get<string>("PADDLE_WEBHOOK_SECRET")) : this.stripeConfigured;
   }
 
+  /**
+   * What the card buttons may offer: the configured Paddle keys on `tier`
+   * (paddleOfferedKeys), so a missing price hides its button. Null with
+   * Stripe, which prices every plan, pack and add-on itself.
+   */
+  cardPriceKeys(tier: PriceTier): string[] | null {
+    return this.provider === "paddle" ? paddleOfferedKeys(this.paddle.priceIds(), tier) : null;
+  }
+
   async tenant(db: TenantDb, tenantId: string) {
     const [t] = await db.select().from(schema.tenants).where(eq(schema.tenants.id, tenantId)).limit(1);
     if (!t) throw new BadRequestException("tenant_not_found");
@@ -172,7 +182,7 @@ export class SubscriptionService {
       currencyLocked: terms.locked,
       transferPrices: transferPricesMinor(),
       transferSurchargePercent: BANK_TRANSFER_SURCHARGE_PERCENT,
-      card: { enabled: this.cardConfigured, provider: this.provider },
+      card: { enabled: this.cardConfigured, provider: this.provider, priceKeys: this.cardPriceKeys(terms.tier) },
       // "ok", "needs_vies" (checked at purchase) or what to fill in before buying.
       buyer: businessBuyerStatus(t),
       trialOffer: this.trialOffer(t, plan.source),
@@ -208,9 +218,11 @@ export class SubscriptionService {
     db: TenantDb,
     tenantId: string,
     email: string | undefined,
-    input: { plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; locale?: string },
+    input: { plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; locale?: string; once?: boolean },
   ): Promise<{ url: string }> {
     if (!this.cardConfigured) throw new ServiceUnavailableException("billing_not_configured");
+    // A period paid once by card exists as a Paddle one-time price only.
+    if (input.once && this.provider !== "paddle") throw new BadRequestException("once_not_offered");
     const t = await this.tenant(db, tenantId);
     // PLN, HUF and the rest stay unpriced until PLAN_EXTRA_CURRENCIES=1; outside the EU/EEA the
     // country tiers sell in one currency.
@@ -274,16 +286,18 @@ export class SubscriptionService {
    * the invoice, so there is no customer to sync here. The checkout page
    * (/[locale]/pay on the frontend, an approved domain in Paddle) opens it
    * with Paddle.js. The signed tenant reference in custom_data is what the
-   * webhook trusts (paddle.ts).
+   * webhook trusts (paddle.ts). With `once` it is a one-time price for one
+   * period, no subscription: the webhook credits it as prepaid time, like
+   * a paid proforma (PaddleBillingService.creditPlanOnce).
    */
   private async paddleCheckout(
     db: TenantDb,
     t: typeof schema.tenants.$inferSelect,
-    input: { plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; locale?: string },
+    input: { plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; locale?: string; once?: boolean },
     tier: PriceTier,
     evidence: BuyerEvidence,
   ): Promise<{ url: string }> {
-    const priceId = paddlePriceId(this.paddle.priceIds(), input.plan, input.interval, input.currency, tier);
+    const priceId = (input.once ? paddlePlanOncePriceId : paddlePriceId)(this.paddle.priceIds(), input.plan, input.interval, input.currency, tier);
     if (!priceId) throw new BadRequestException("currency_not_offered");
     const secret = this.config.get<string>("PADDLE_WEBHOOK_SECRET");
     if (!secret) throw new ServiceUnavailableException("billing_not_configured");
@@ -291,7 +305,14 @@ export class SubscriptionService {
     const txn = await this.paddle.createTransaction({
       items: [{ price_id: priceId, quantity: 1 }],
       currency: input.currency,
-      customData: { tenantId: t.id, ref: paddleTenantRef(secret, t.id), plan: input.plan, interval: input.interval, priceTier: tier },
+      customData: {
+        tenantId: t.id,
+        ref: paddleTenantRef(secret, t.id),
+        plan: input.plan,
+        interval: input.interval,
+        priceTier: tier,
+        ...(input.once ? { purpose: "plan_once" } : {}),
+      },
       checkoutUrl: `${siteUrl()}/${lang}/pay`,
       customerId: t.paddleCustomerId,
     });
@@ -558,8 +579,6 @@ export class SubscriptionService {
     const productOf = (i: Stripe.SubscriptionItem) => (typeof i.price.product === "string" ? i.price.product : i.price.product.id);
     // Stripe wants one interval per subscription, so add-on items move with the plan.
     const addons = cardAddonItems(sub);
-    // Add-ons have no prices in the extra currencies, so they cannot be on such a subscription; refuse rather than misprice.
-    if (addons.length && isExtraPlanCurrency(currency)) throw new BadRequestException("subscription_not_changeable");
     const addonItems = addons.map((a) => {
       const addonItem = sub.items.data.find((i) => i.id === a.stripeItemId)!;
       return {
@@ -567,7 +586,7 @@ export class SubscriptionService {
         price_data: {
           currency: item.price.currency,
           product: productOf(addonItem),
-          unit_amount: addonPeriodPriceMinor(a.addon, currency as "CZK" | "EUR", interval),
+          unit_amount: cardAddonPeriodPriceMinor(a.addon, currency, interval),
           recurring: { interval },
         },
       };

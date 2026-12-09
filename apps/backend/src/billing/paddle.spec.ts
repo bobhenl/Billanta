@@ -2,7 +2,12 @@ import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   billingProvider,
+  isPaddlePlanOnceTransaction,
   mapPaddleSubscriptionStatus,
+  paddleOfferedKeys,
+  paddlePlanOnceLine,
+  paddlePlanOncePriceId,
+  paddlePlanOnceReferralPayment,
   paddleAddonChange,
   paddleApiBase,
   paddleIntervalChange,
@@ -132,20 +137,109 @@ describe("price ids", () => {
     expect(parsePaddlePriceIds("[1,2]").size).toBe(0);
   });
 
-  it("knows pack and add-on keys, in CZK and EUR only", () => {
+  it("knows pack, add-on and one-time plan keys in every card currency", () => {
     const more = parsePaddlePriceIds(
       JSON.stringify({
         "pack.ai_credits.CZK": "pri_aicz",
         "addon.extra_user.month.EUR": "pri_usermeur",
         "pack.ai_credits.USD": "pri_aiusd",
+        "plan_once.plus.year.PLN": "pri_onceplusypln",
+        "plan_once.start.month.USD.high": "pri_oncestartmusdhigh",
         "pack.gold.CZK": "pri_x1",
         "addon.extra_user.week.EUR": "pri_x2",
         "plus.month.czk": "pri_x3",
+        "pack.ai_credits.XYZ": "pri_x4",
+        "plan_once.plus.year.PLN.mid": "pri_x5",
       }),
     );
-    expect([...more.keys()]).toEqual(["pack.ai_credits.CZK", "addon.extra_user.month.EUR"]);
+    expect([...more.keys()]).toEqual([
+      "pack.ai_credits.CZK",
+      "addon.extra_user.month.EUR",
+      "pack.ai_credits.USD",
+      "plan_once.plus.year.PLN",
+      "plan_once.start.month.USD.high",
+    ]);
     expect(paddlePriceRef(more, "pri_aicz")).toEqual({ kind: "pack", pack: "ai_credits", currency: "CZK" });
+    expect(paddlePriceRef(more, "pri_aiusd")).toEqual({ kind: "pack", pack: "ai_credits", currency: "USD" });
     expect(paddlePriceRef(more, "pri_usermeur")).toEqual({ kind: "addon", addon: "extra_user", interval: "month", currency: "EUR" });
+    expect(paddlePriceRef(more, "pri_onceplusypln")).toEqual({ kind: "plan_once", plan: "plus", interval: "year", currency: "PLN", tier: "base" });
+    expect(paddlePlanOncePriceId(more, "plus", "year", "PLN", "base")).toBe("pri_onceplusypln");
+    expect(paddlePlanOncePriceId(more, "start", "month", "USD", "high")).toBe("pri_oncestartmusdhigh");
+    expect(paddlePlanOncePriceId(more, "start", "month", "USD", "base")).toBeNull();
+    // The subscription price is a different key.
+    expect(paddlePriceId(more, "plus", "year", "PLN", "base")).toBeNull();
+  });
+
+  it("lists the keys a company on a tier can buy, tier suffix dropped", () => {
+    const more = parsePaddlePriceIds(
+      JSON.stringify({
+        "start.month.EUR": "pri_1",
+        "start.month.USD.high": "pri_2",
+        "plan_once.start.month.EUR": "pri_3",
+        "plan_once.start.month.USD.high": "pri_4",
+        "pack.ai_credits.EUR": "pri_5",
+        "addon.extra_user.month.EUR": "pri_6",
+      }),
+    );
+    expect(paddleOfferedKeys(more, "base")).toEqual(["addon.extra_user.month.EUR", "pack.ai_credits.EUR", "plan_once.start.month.EUR", "start.month.EUR"]);
+    expect(paddleOfferedKeys(more, "high")).toEqual(["addon.extra_user.month.EUR", "pack.ai_credits.EUR", "plan_once.start.month.USD", "start.month.USD"]);
+  });
+});
+
+describe("one-time plan payments", () => {
+  const ids = parsePaddlePriceIds(
+    JSON.stringify({
+      "plan_once.plus.year.EUR": "pri_onceplusyeur",
+      "plan_once.start.month.EUR": "pri_oncestartmeur",
+      "plus.year.EUR": "pri_plusyeur",
+      "pack.ai_credits.EUR": "pri_aieur",
+    }),
+  );
+  const txn = (items: PaddleTransaction["items"], extra: Partial<PaddleTransaction> = {}) =>
+    ({ id: "txn_1", status: "completed", currency_code: "EUR", items, ...extra }) as PaddleTransaction;
+
+  it("reads the plan and months from the item paid for", () => {
+    expect(paddlePlanOnceLine(txn([{ price: { id: "pri_onceplusyeur" }, quantity: 1 }]), ids)).toEqual({
+      plan: "plus",
+      interval: "year",
+      months: 12,
+      currency: "EUR",
+      capped: false,
+      mixed: false,
+    });
+    expect(paddlePlanOnceLine(txn([{ price_id: "pri_oncestartmeur", quantity: 3 }, { price: { id: "pri_aieur" }, quantity: 1 }]), ids)).toMatchObject({
+      plan: "start",
+      months: 3,
+    });
+  });
+
+  it("caps the periods and flags a mix it did not sell", () => {
+    expect(paddlePlanOnceLine(txn([{ price: { id: "pri_oncestartmeur" }, quantity: 40 }]), ids)).toMatchObject({ months: 12, capped: true });
+    expect(paddlePlanOnceLine(txn([{ price: { id: "pri_oncestartmeur" }, quantity: 1 }, { price: { id: "pri_onceplusyeur" }, quantity: 1 }]), ids)).toMatchObject({
+      plan: "start",
+      months: 1,
+      mixed: true,
+    });
+  });
+
+  it("ignores subscriptions, unfinished transactions and other prices", () => {
+    const once = [{ price: { id: "pri_onceplusyeur" }, quantity: 1 }];
+    expect(paddlePlanOnceLine(txn(once, { subscription_id: "sub_01" }), ids)).toBeNull();
+    expect(paddlePlanOnceLine(txn(once, { status: "paid" }), ids)).toBeNull();
+    expect(paddlePlanOnceLine(txn([{ price: { id: "pri_plusyeur" }, quantity: 1 }]), ids)).toBeNull();
+    expect(paddlePlanOnceLine(txn([{ price: { id: "pri_aieur" }, quantity: 1 }]), ids)).toBeNull();
+  });
+
+  it("counts the payment without tax for the inviter, a year as a long period", () => {
+    const paid = txn([], { details: { totals: { total: "14520", tax: "2520" } } });
+    expect(paddlePlanOnceReferralPayment(paid, 12)).toEqual({ amountMinor: 12000, currency: "EUR", longPeriod: true });
+    expect(paddlePlanOnceReferralPayment(paid, 1)).toEqual({ amountMinor: 12000, currency: "EUR", longPeriod: false });
+    expect(paddlePlanOnceReferralPayment(txn([], { details: { totals: { total: "0", tax: "0" } } }), 1)).toBeNull();
+  });
+
+  it("recognises a refunded one-time plan transaction by its line items", () => {
+    expect(isPaddlePlanOnceTransaction({ id: "t", details: { line_items: [{ id: "l", price_id: "pri_onceplusyeur" }] } } as PaddleTransaction, ids)).toBe(true);
+    expect(isPaddlePlanOnceTransaction({ id: "t", details: { line_items: [{ id: "l", price_id: "pri_aieur" }] } } as PaddleTransaction, ids)).toBe(false);
   });
 });
 

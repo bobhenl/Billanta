@@ -8497,7 +8497,7 @@
       "subscriptionMonth": "Tellimus, arveldus kord kuus.",
       "subscriptionYear": "Tellimus, arveldus kord aastas.",
       "free": "Tasuta pakett. Uuenda, kui vajad rohkem.",
-      "pastDue": "Viimane makse ebaõnnestus. Stripe proovib uuesti; seni saad portaalis makseviisi muuta."
+      "pastDue": "Viimane makse ebaõnnestus. Proovime uuesti; seni saad portaalis makseviisi muuta."
     },
     "portal": "Halda tellimust",
     "addons": {
@@ -8578,7 +8578,7 @@
       "billing_not_configured": "Kaardimaksed pole veel sisse lülitatud.",
       "generic": "Midagi läks valesti. Proovi uuesti.",
       "already_subscribed": "Ettevõttel on juba tellimus. Halda seda selle lehe ülaosas.",
-      "no_stripe_customer": "Ettevõttel pole veel Stripe'i tellimust.",
+      "no_stripe_customer": "Ettevõttel pole veel kaardiga tellimust.",
       "bank_transfer_not_configured": "Pangaülekanne pole veel sisse lülitatud.",
       "too_many_pending_proformas": "Sul on juba kolm maksmata ettemaksuarvet. Maksa üks neist või oota, kuni selle seome.",
       "forbidden": "Maksta saab ainult ettevõtte omanik või administraator.",
@@ -8634,7 +8634,7 @@
       "body": "Lisa kaart ja sinu prooviperiood kasvab kokku {days} päevani. Midagi ei võeta ja enne lõppu küsime, kas soovid jätkata.",
       "bodyWithheld": "Me ei saanud sellele ettevõttele kaardita prooviperioodi anda. Kaardiga saad {days} päeva. Midagi ei võeta ja enne lõppu küsime, kas soovid jätkata.",
       "button": "Lisa kaart",
-      "hint": "Stripe kontrollib kaarti. Iga kaart pikendab prooviperioodi ainult üks kord.",
+      "hint": "Makselahendus kontrollib kaarti. Iga kaart pikendab prooviperioodi ainult üks kord.",
       "extended": "Valmis – sinu prooviperiood kestab nüüd {days} päeva. Kaart on salvestatud ja midagi ei võetud."
     },
     "buyer": {
@@ -8645,7 +8645,7 @@
       "business_tax_id_required": "Tasulisi pakette ja lisasid müüme ettevõtetele. Täida kõigepealt ettevõtte seadetes kehtiv oma riigi ettevõtte registrinumber või VAT / GST number.",
       "business_region_unsupported": "Québeci ettevõtetele me tasulisi pakette ja lisasid ei müü, kuni meie tingimused on prantsuse keeles saadaval. Saad edasi kasutada paketti Free."
     },
-    "portalHint": "Stripe'i portaalis saad muuta kaarti või arveldusandmeid ja alla laadida arveid.",
+    "portalHint": "Makseportaalis saad muuta kaarti või arveldusandmeid ja alla laadida arveid.",
     "sub": {
       "renewsOn": "Järgmine makse ja uuendamine {date}.",
       "endsOn": "Tellimus on tühistatud ja lõpeb {date}. Pakett töötab seni edasi.",
