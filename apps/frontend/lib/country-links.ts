@@ -1,7 +1,9 @@
+import { getTranslations } from 'next-intl/server';
 import { countryPack } from '@faktur/cz-compliance';
-import { countryToolGroups, type CountryToolLink } from '@/lib/country-tools';
+import { countryToolGroups, getRateSource, type CountryToolLink } from '@/lib/country-tools';
 import { cryptoCountryPath, isCryptoCountryLive } from '@/lib/crypto-tax';
 import { landingCountries } from '@/lib/open-countries';
+import { countryInText } from '@/lib/tool-countries';
 
 /**
  * Server-only. Every public page about one pack country, for the "More
@@ -30,4 +32,39 @@ export function countryLinks(code: string): CountryLink[] {
   if (countryPack(upper)?.currency === 'EUR') links.push(...(groups.find((g) => g.country === 'EU')?.links ?? []));
   if (isCryptoCountryLive(upper)) links.push({ href: cryptoCountryPath(upper), kind: 'crypto' });
   return links;
+}
+
+export interface LabelledCountryLink {
+  href: string;
+  label: string;
+}
+
+/**
+ * countryLinks with their labels in `locale`, minus the CZ / SK national
+ * calculators (they have their own hub and language rules, some are
+ * Czech-only). Shared by the "More about <country>" block and by
+ * /api/public/country-resources, which gives the resource hubs and the
+ * Resources menu the visitor's own country, so both name a page the same way.
+ */
+export async function labelledCountryLinks(code: string, locale: string): Promise<LabelledCountryLink[]> {
+  const links = countryLinks(code).filter((l): l is Exclude<CountryLink, { kind: 'calculator' }> => l.kind !== 'calculator');
+  if (links.length === 0) return [];
+  const t = await getTranslations({ locale });
+  // Every label below puts the name after a preposition ("Invoicing in the United States").
+  const country = countryInText(code, locale);
+  const label = (l: (typeof links)[number]) => {
+    switch (l.kind) {
+      case 'landing':
+        return t('countryLanding.title', { country });
+      case 'crypto':
+        return t('tools.guides.items.cryptoTax.country.title', { country });
+      case 'pack':
+        return t(`countryLanding.more.${l.id}`, { country });
+      case 'rates':
+        return t('countryTools.rates.name', { bank: getRateSource(l.id)!.short });
+      case 'regime':
+        return t(`countryTools.regimes.${l.id}.name`);
+    }
+  };
+  return links.map((l) => ({ href: l.href, label: label(l) ?? '' }));
 }

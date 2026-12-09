@@ -5,7 +5,7 @@ import { BrandMark } from '@/components/brand-mark';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { CountryPicker } from '@/components/marketing-country';
 import { CreateInvoiceLink, HeaderAccountLink } from '@/components/marketing-account-links';
-import { MarketingNavMenu } from '@/components/marketing-nav-menu';
+import { MarketingNavMenu, type NavMenuItem } from '@/components/marketing-nav-menu';
 import { MarketingSearch } from '@/components/marketing-search';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { GUIDES_HUB_LOCALES } from '@/lib/public-tools';
@@ -30,20 +30,22 @@ export async function MarketingNavbar() {
   const tApp = await getTranslations('app');
   const tMenu = await getTranslations('tools.menu');
   const tTemplates = await getTranslations('invoiceTemplates');
+  const tCountry = await getTranslations('countryResources');
   const locale = await getLocale();
 
   const links = [
     { href: '/features', label: t('features') },
     { href: '/pricing', label: t('pricing') }
   ];
-  const resources = [
+  // A visitor from outside CZ / SK gets their country's overview on top and no glossary or blog (both Czech and Slovak only).
+  const resources: NavMenuItem[] = [
     { href: '/invoice-templates', label: tTemplates('menu'), hint: tMenu('templatesHint') },
-    { href: '/calculators', label: tMenu('calculators'), hint: tMenu('calculatorsHint') },
-    ...(GUIDES_HUB_LOCALES.includes(locale) ? [{ href: '/guides', label: tMenu('guides'), hint: tMenu('guidesHint') }] : []),
-    { href: '/glossary', label: tMenu('glossary'), hint: tMenu('glossaryHint') },
+    { href: '/calculators', label: tMenu('calculators'), hint: tMenu('calculatorsHint'), abroadHint: tCountry('calculatorsHint') },
+    ...(GUIDES_HUB_LOCALES.includes(locale) ? [{ href: '/guides', label: tMenu('guides'), hint: tMenu('guidesHint'), abroadHint: tCountry('guidesHint') }] : []),
+    { href: '/glossary', label: tMenu('glossary'), hint: tMenu('glossaryHint'), homeOnly: true },
     { href: '/accountants', label: tMenu('findAccountant'), hint: tMenu('findAccountantHint') },
     { href: '/directory', label: tMenu('businessDirectory'), hint: tMenu('businessDirectoryHint') },
-    { href: '/blog', label: tMenu('blog'), hint: tMenu('blogHint') },
+    { href: '/blog', label: tMenu('blog'), hint: tMenu('blogHint'), homeOnly: true },
     { href: '/compare', label: tMenu('compare') }
   ];
 
@@ -65,7 +67,7 @@ export async function MarketingNavbar() {
               {label}
             </Link>
           ))}
-          <MarketingNavMenu label={tMenu('resources')} items={resources} />
+          <MarketingNavMenu label={tMenu('resources')} items={resources} countryItem />
         </nav>
 
         <div className="flex items-center gap-1.5">

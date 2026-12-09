@@ -10474,6 +10474,9 @@
             "Kontrolujeme kontrolní součty IČO, DIČ, čísla účtu a IBAN, součty položek a DPH a povinné náležitosti podle toho, kdo fakturu vystavil. Plátcovství DPH ani existenci firmy v registrech neověřujeme."
           ]
         }
+      },
+      "abroad": {
+        "section": "České a slovenské kalkulačky"
       }
     },
     "guides": {
@@ -11449,6 +11452,11 @@
             }
           }
         }
+      },
+      "abroad": {
+        "title": "Návody",
+        "lead": "Nahoře jsou návody pro podnikání kdekoli, níže ty o českých a slovenských pravidlech.",
+        "section": "České a slovenské návody"
       }
     },
     "invoiceChecklist": {
@@ -12138,7 +12146,11 @@
     "ctaButton": "Založit účet zdarma",
     "aiAuto": "Článek napsala umělá inteligence z našich podkladů a před zveřejněním prošel jen automatickou kontrolou. Pokud najdete chybu, <contact>napište nám</contact>.",
     "aiReviewed": "Článek jsme připravili s pomocí umělé inteligence, před zveřejněním ho zkontroloval člověk. Pokud najdete chybu, <contact>napište nám</contact>.",
-    "toc": "Obsah"
+    "toc": "Obsah",
+    "abroad": {
+      "lead": "Naše články se věnují českým a slovenským termínům a pravidlům. Jiné země mají vlastní.",
+      "section": "České a slovenské články"
+    }
   },
   "adminBlog": {
     "title": "Blog",
@@ -15527,6 +15539,11 @@
     "tools": {
       "heading": "Nástroje a návody",
       "createInvoice": "Vystavit fakturu bez registrace"
+    },
+    "abroad": {
+      "title": "Slovník fakturace a DPH",
+      "lead": "Tyto pojmy vysvětlují fakturaci a DPH podle českého a slovenského práva. Jiné země mají vlastní pravidla.",
+      "section": "České a slovenské pojmy"
     }
   },
   "businessDirectory": {
@@ -19156,5 +19173,12 @@
     "attribution": "Názvy měst, počet obyvatel a souřadnice: {geonames}, licence {license}.",
     "citiesTitle": "Fakturace ve městech: {country}",
     "citiesMore": "{n, plural, one {Další # město} few {Další # města} other {Dalších # měst}}"
+  },
+  "countryResources": {
+    "boxTitle": "Stránky o zemi {country}",
+    "note": "Tato stránka popisuje česká a slovenská pravidla. Na firmu v jiné zemi se nevztahují.",
+    "menuHint": "DPH, náležitosti faktury a daňové termíny",
+    "calculatorsHint": "DPH, náležitosti faktury a kurzy podle zemí",
+    "guidesHint": "Daň z kryptoměn podle zemí, česká a slovenská DPH"
   }
 }

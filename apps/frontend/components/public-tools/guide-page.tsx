@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import { Children, cloneElement, isValidElement, type ReactElement } from 'react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { VAT_FORM_VERSIONS, VAT_INFO_CHECKED, VAT_OFFICIAL_URL } from '@faktur/cz-compliance';
+import { HomeMarketNote } from '@/components/country-resources';
 import { NewsletterSignup } from '@/components/newsletter-signup';
 import { CzOnlyNotice, GuideLanguageNotice, GuideSources, RelatedTools, SignupCta, ToolHeader } from '@/components/public-tools/parts';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
 import { checkedDate } from '@/lib/legislation-checked';
 import { getGuide, isPublishedIn } from '@/lib/public-tools';
 import { guideArticleLd, toolPageMetadata } from '@/lib/public-tool-meta';
+import { GUIDE_SCOPE, isHomeMarketResource } from '@/lib/resource-scope';
 import { jsonLd } from '@/lib/seo';
 
 export function guideMetadata(slug: string, locale: string): Promise<Metadata> {
@@ -97,6 +99,7 @@ export async function GuidePage({
       <p className="mt-3 text-sm text-muted-foreground">
         {t('common.updated')}: <time dateTime={updatedOn}>{updated}</time>
       </p>
+      {isHomeMarketResource(GUIDE_SCOPE, slug) && <HomeMarketNote className="mt-4 max-w-2xl" />}
       {sections.length >= 4 && (
         <nav aria-label={t('common.toc')} className="mt-8 max-w-2xl border-l-2 border-border pl-4">
           <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('common.toc')}</p>

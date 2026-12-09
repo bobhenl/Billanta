@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { useAbroadCountry, useCountryResources } from '@/components/country-resources';
 import { Link, usePathname } from '@/i18n/navigation';
 
 /**
@@ -12,10 +13,34 @@ import { Link, usePathname } from '@/i18n/navigation';
  * and crawlable while closed, and it works without JavaScript. Script only
  * closes it on outside click, Escape and navigation.
  */
-export function MarketingNavMenu({ label, items }: { label: string; items: { href: string; label: string; hint?: string }[] }) {
+export interface NavMenuItem {
+  href: string;
+  label: string;
+  hint?: string;
+  /** Czech / Slovak material: left out for a visitor from another country (components/country-resources.tsx). */
+  homeOnly?: boolean;
+  /** The hint for a visitor from another country. */
+  abroadHint?: string;
+}
+
+/**
+ * With `countryItem`, a visitor from outside CZ / SK gets the overview of
+ * their own country at the top instead of the Czech and Slovak items. The
+ * server HTML is the home view.
+ */
+export function MarketingNavMenu({ label, items, countryItem = false }: { label: string; items: NavMenuItem[]; countryItem?: boolean }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
   const locale = useLocale();
+  const tCountry = useTranslations('countryResources');
+  const abroad = useAbroadCountry() != null && countryItem;
+  const own = useCountryResources()?.links[0];
+  const shown = abroad
+    ? [
+        ...(own ? [{ href: own.href, label: own.label, hint: tCountry('menuHint') }] : []),
+        ...items.filter((i) => !i.homeOnly).map((i) => ({ ...i, hint: i.abroadHint ?? i.hint }))
+      ]
+    : items;
 
   useEffect(() => {
     ref.current?.removeAttribute('open');
@@ -44,7 +69,7 @@ export function MarketingNavMenu({ label, items }: { label: string; items: { hre
         <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
       <ul className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-lg border border-border bg-card p-1 shadow-lg">
-        {items.map((item) => (
+        {shown.map((item) => (
           <li key={item.href}>
             <Link href={item.href} className="block rounded-md px-2.5 py-2 text-sm transition-colors hover:bg-secondary">
               <span className="block font-semibold text-foreground">{item.label}</span>

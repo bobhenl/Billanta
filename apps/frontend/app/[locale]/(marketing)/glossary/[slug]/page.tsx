@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, Scale } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { lawUrl } from '@faktur/cz-compliance';
 import { Link } from '@/i18n/navigation';
+import { HomeMarketNote } from '@/components/country-resources';
 import { glossaryLinker } from '@/components/glossary-linker';
 import { SignupCta } from '@/components/public-tools/parts';
 import { GLOSSARY, getGlossaryTerm, glossaryLocales, localeMarket, type GlossaryTerm, type GlossaryTool } from '@/lib/glossary';
@@ -146,6 +147,7 @@ export default async function GlossaryTermPage({ params }: { params: Promise<Par
           {term.market === 'cz' ? t('marketCz') : t('marketSk')}
         </p>
       ) : null}
+      <HomeMarketNote className="mt-4" />
 
       <p className="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-5 text-base leading-relaxed sm:text-lg">{text.definition}</p>
 
