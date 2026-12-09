@@ -10,7 +10,7 @@ import { BillingController } from "../billing/billing.controller";
 import { ChannelLinksServiceController } from "../channel-links/channel-links.controller";
 import { ContactsController } from "../contacts/contacts.controller";
 import { OAuthController } from "../oauth/oauth.controller";
-import { apiKeyOperationIds, buildFullDocument, buildPublicDocument } from "./public-openapi";
+import { apiKeyOperationIds, buildFullDocument, buildPublicDocument, toPublicDocument } from "./public-openapi";
 
 /**
  * The key controllers next to internal ones the public document must not
@@ -116,11 +116,36 @@ describe("public OpenAPI document", () => {
     expect(pub.servers).toEqual([{ url: "https://billanta.test" }]);
   });
 
-  it("documents request bodies and keeps only the schemas the public routes use", () => {
-    const schemas = pub.components?.schemas ?? {};
-    expect((schemas.CreateInvoiceDto as { properties?: object }).properties).toHaveProperty("line_items");
-    const fullNames = Object.keys(full.components?.schemas ?? {});
-    expect(fullNames.length).toBeGreaterThan(Object.keys(schemas).length);
-    for (const name of Object.keys(schemas)) expect(name).not.toMatch(/Admin|Webhook(?!Event)|Partner|Promo|Billing/);
+  // Vitest compiles without decorator metadata, so the Nest-built documents
+  // above carry no request bodies. Pruning is checked on a hand-made one.
+  it("keeps only the schemas the public routes reference, also through nesting", () => {
+    const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
+    const body = (name: string) => ({ content: { "application/json": { schema: ref(name) } } });
+    const doc = toPublicDocument(
+      {
+        openapi: "3.0.0",
+        info: { title: "t", version: "1" },
+        paths: {
+          "/api/v1/invoices": { post: { operationId: "pub", requestBody: body("CreateInvoiceDto"), responses: {} } },
+          "/api/v1/admin/promo": { post: { operationId: "admin", requestBody: body("AdminPromoDto"), responses: {} } },
+        },
+        components: {
+          schemas: {
+            CreateInvoiceDto: { type: "object", properties: { line_items: { type: "array", items: ref("LineItemDto") } } },
+            LineItemDto: { type: "object" },
+            AdminPromoDto: { type: "object" },
+          },
+        },
+      },
+      new Set(["pub"]),
+    );
+    expect(Object.keys(doc.paths)).toEqual(["/api/v1/invoices"]);
+    const names = Object.keys(doc.components?.schemas ?? {});
+    expect(names).toEqual(expect.arrayContaining(["CreateInvoiceDto", "LineItemDto", "Error", "QuotaError", "WebhookEvent"]));
+    expect(names).not.toContain("AdminPromoDto");
+  });
+
+  it("keeps no schema of the excluded internal routes", () => {
+    for (const name of Object.keys(pub.components?.schemas ?? {})) expect(name).not.toMatch(/Admin|Webhook(?!Event)|Partner|Promo|Billing|ApiKey/);
   });
 });

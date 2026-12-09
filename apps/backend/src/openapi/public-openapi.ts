@@ -1,6 +1,7 @@
 import type { INestApplication, Type } from "@nestjs/common";
 import { GUARDS_METADATA, METHOD_METADATA } from "@nestjs/common/constants";
 import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from "@nestjs/swagger";
+import { dirname, join } from "node:path";
 import { patchNestJsSwagger } from "nestjs-zod";
 import { API_KEY_CONTROLLERS } from "../api-keys/api-key-controllers";
 import { ISSUE_ORDERS_SCOPE } from "../api-keys/api-key.util";
@@ -286,17 +287,27 @@ export function toPublicDocument(full: OpenAPIObject, allowed: Set<string>): Ope
   return doc;
 }
 
+/**
+ * Without the patch every createZodDto body is an empty object in the docs.
+ * nestjs-zod 3 finds the factory through a deep import that @nestjs/swagger 11
+ * no longer exports (it throws), so hand it the class by file path instead.
+ */
+function patchZodDtos(): void {
+  const dist = dirname(require.resolve("@nestjs/swagger"));
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  patchNestJsSwagger(require(join(dist, "services", "schema-object-factory")).SchemaObjectFactory);
+}
+
 /** The full document over every controller: local development only. */
 export function buildFullDocument(app: INestApplication): OpenAPIObject {
-  // Without the patch every createZodDto body is an empty object in the docs.
-  patchNestJsSwagger();
+  patchZodDtos();
   return SwaggerModule.createDocument(app, new DocumentBuilder().setTitle("Billanta API (internal, all routes)").addBearerAuth().build(), {
     operationIdFactory: defaultOperationId,
   });
 }
 
 export function buildPublicDocument(app: INestApplication, site = siteUrl()): OpenAPIObject {
-  patchNestJsSwagger();
+  patchZodDtos();
   const full = SwaggerModule.createDocument(app, config(site), { operationIdFactory: defaultOperationId });
   return toPublicDocument(full, apiKeyOperationIds());
 }
