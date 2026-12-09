@@ -131,7 +131,7 @@ async function callTool(ctx: McpContext, id: JsonRpcId, params: Record<string, u
  * actor column says "assistant" (set by the API key middleware on MCP).
  */
 async function auditAbilityUse(ctx: McpContext, tool: McpTool, args: unknown) {
-  if (!tool.ability) return;
+  if (!tool.ability || !tool.write) return;
   const a = (args && typeof args === "object" ? args : {}) as Record<string, unknown>;
   const entityId = [a.id, a.invoice_id].find((v): v is string => typeof v === "string") ?? null;
   await ctx.services.audit.record(ctx.db, ctx.user.tenantId, {

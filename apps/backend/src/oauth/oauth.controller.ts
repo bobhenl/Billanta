@@ -12,11 +12,13 @@ import { SlidingWindowLimiter, visitorIp } from "../guest-invoices/guest-limits"
  * Registration is open to anyone (that is what lets Claude or Cursor connect
  * without a developer account), so it is rate limited per address and in
  * total. A registered app can do nothing until an owner or admin approves it.
+ * The per-address limit is generous: Claude.ai registers from its own
+ * servers, so many people adding the connector share one address.
  */
 const REGISTER_WINDOW_MS = 60 * 60 * 1000;
 export const registerLimits = {
-  perVisitor: new SlidingWindowLimiter(REGISTER_WINDOW_MS, 10),
-  total: new SlidingWindowLimiter(REGISTER_WINDOW_MS, 500),
+  perVisitor: new SlidingWindowLimiter(REGISTER_WINDOW_MS, 120),
+  total: new SlidingWindowLimiter(REGISTER_WINDOW_MS, 1000),
 };
 
 /** Tokens and their answers must never sit in a cache (RFC 6749 §5.1). */

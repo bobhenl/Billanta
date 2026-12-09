@@ -25,6 +25,7 @@ import { planSummary } from "../billing/plan-access";
 import { usageOverview } from "../billing/plan-limits";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { effectiveActions, effectivePermissions } from "../tenancy/permissions";
+import { AssistantPrefsDto } from "./dto/assistant-prefs.dto";
 import { BankAccountDto } from "./dto/bank-account.dto";
 import { NumberFormatsDto } from "./dto/number-formats.dto";
 import { resolveModules } from "./modules";
@@ -92,6 +93,22 @@ export class TenantsController {
   @ApiOperation({ summary: "Set the number pattern and the next number per document type; affects only numbers issued from now on (owner/admin)" })
   updateNumberFormats(@Req() req: TenantScopedRequest, @Body() dto: NumberFormatsDto) {
     return this.tenantsService.updateNumberFormats(req.tenantDb!, req.user!.tenantId, req.user!, dto);
+  }
+
+  @Get("me/assistant")
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "What AI assistants (MCP) may do for this company beyond the safe default" })
+  getAssistantPrefs(@Req() req: TenantScopedRequest) {
+    return this.tenantsService.getAssistantPrefs(req.tenantDb!, req.user!.tenantId);
+  }
+
+  @Put("me/assistant")
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Switch AI assistant abilities on or off, optionally limited to selected contacts (owner/admin; widening needs two-factor sign-in, switching off never does)" })
+  setAssistantPrefs(@Req() req: TenantScopedRequest, @Body() dto: AssistantPrefsDto) {
+    return this.tenantsService.setAssistantPrefs(req.tenantDb!, req.user!.tenantId, req.user!, dto);
   }
 
   @Get("me/public-profile/slug")
