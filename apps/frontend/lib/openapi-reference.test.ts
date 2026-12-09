@@ -40,6 +40,13 @@ const doc: OpenApiDoc = {
   }
 };
 
+const at = <T,>(xs: readonly T[], i: number): T => {
+  const x = xs[i];
+  assert.ok(x, `no item ${i}`);
+  return x;
+};
+const groups = () => groupOperations(doc, 'https://api.example');
+
 describe('API reference from the OpenAPI document', () => {
   it('accepts only something shaped like an OpenAPI document', () => {
     assert.equal(isOpenApiDoc(doc), true);
@@ -59,13 +66,11 @@ describe('API reference from the OpenAPI document', () => {
   });
 
   it('reads the scope from x-billanta-scope and falls back on the method', () => {
-    const [invoices] = groupOperations(doc, 'https://api.example');
-    assert.deepEqual(invoices.operations.map((o) => o.scope), ['read', 'write']);
+    assert.deepEqual(at(groups(), 0).operations.map((o) => o.scope), ['read', 'write']);
   });
 
   it('resolves a referenced response description', () => {
-    const [invoices] = groupOperations(doc, 'https://api.example');
-    assert.deepEqual(invoices.operations[0].responses, [
+    assert.deepEqual(at(at(groups(), 0).operations, 0).responses, [
       { status: '200', description: 'OK' },
       { status: '401', description: 'Missing or invalid token' }
     ]);
@@ -81,21 +86,22 @@ describe('API reference from the OpenAPI document', () => {
         ['line_items', 'array of object', true, ['up to 200 items']]
       ]
     );
-    assert.deepEqual(fields[2].children.map((c) => [c.name, c.required]), [
+    assert.deepEqual(at(fields, 2).children.map((c) => [c.name, c.required]), [
       ['unit_price', true],
       ['note', false]
     ]);
   });
 
   it('builds a curl example with only the required fields and placeholders for path params', () => {
-    const [invoices, other] = groupOperations(doc, 'https://api.example');
-    const create = invoices.operations[1].curl;
+    const invoices = at(groups(), 0).operations;
+    const other = at(groups(), 1).operations;
+    const create = at(invoices, 1).curl;
     assert.match(create, /^curl -X POST "https:\/\/api\.example\/api\/v1\/invoices"/);
     assert.match(create, /"currency": "CZK"/);
     assert.match(create, /"unit_price": 1/);
     assert.doesNotMatch(create, /due_date|note/);
-    assert.match(other.operations[0].curl, /\/invoices\/<id>\/mark-paid"/);
-    assert.doesNotMatch(invoices.operations[0].curl, /-X|Content-Type/);
+    assert.match(at(other, 0).curl, /\/invoices\/<id>\/mark-paid"/);
+    assert.doesNotMatch(at(invoices, 0).curl, /-X|Content-Type/);
   });
 
   it('escapes single quotes in the shell body', () => {
