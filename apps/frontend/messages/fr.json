@@ -4349,7 +4349,7 @@
       "subscriptionMonth": "Abonnement, facturé mensuellement.",
       "subscriptionYear": "Abonnement, facturé annuellement.",
       "free": "Formule gratuite. Passez à la formule supérieure dès que vous en avez besoin.",
-      "pastDue": "Le dernier paiement a échoué. Stripe va réessayer ; en attendant, vous pouvez changer de moyen de paiement dans le portail."
+      "pastDue": "Le dernier paiement a échoué. Nous allons réessayer ; en attendant, vous pouvez changer de moyen de paiement dans le portail."
     },
     "portal": "Gérer l’abonnement",
     "choose": {
@@ -4406,7 +4406,7 @@
       "generic": "Une erreur s’est produite. Veuillez réessayer.",
       "billing_not_configured": "Le paiement par carte n’est pas encore activé.",
       "already_subscribed": "L’entreprise a déjà un abonnement. Vous le gérez en haut de cette page.",
-      "no_stripe_customer": "L’entreprise n’a pas encore d’abonnement Stripe.",
+      "no_stripe_customer": "L’entreprise n’a pas encore d’abonnement par carte.",
       "bank_transfer_not_configured": "Le virement bancaire n’est pas encore activé.",
       "too_many_pending_proformas": "Vous avez déjà trois factures proforma impayées. Réglez-en une ou attendez que nous la rapprochions.",
       "forbidden": "Seul le propriétaire ou un administrateur de l’entreprise peut payer.",
@@ -4433,7 +4433,7 @@
       "price_not_configured": "Cet article ne peut pas encore être acheté par carte. Réessayez plus tard ou payez par virement.",
       "invalid_quantity": "Choisissez une quantité de 1 à 20."
     },
-    "portalHint": "Dans le portail Stripe, vous pouvez changer de carte ou de coordonnées de facturation et télécharger vos factures.",
+    "portalHint": "Dans le portail de paiement, vous pouvez changer de carte ou de coordonnées de facturation et télécharger vos factures.",
     "sub": {
       "renewsOn": "Prochain paiement et renouvellement le {date}.",
       "endsOn": "L’abonnement est résilié et prend fin le {date}. La formule reste active jusque-là.",
@@ -4455,7 +4455,7 @@
       "body": "Ajoutez une carte et votre essai passe à {days} jours au total. Rien n’est prélevé, et avant la fin nous vous demandons si vous souhaitez continuer.",
       "bodyWithheld": "Nous n’avons pas pu accorder l’essai sans carte à cette entreprise. Avec une carte, vous bénéficiez de {days} jours. Rien n’est prélevé, et avant la fin nous vous demandons si vous souhaitez continuer.",
       "button": "Ajouter une carte",
-      "hint": "Stripe vérifie la carte. Chaque carte ne peut prolonger un essai qu’une seule fois.",
+      "hint": "La passerelle de paiement vérifie la carte. Chaque carte ne peut prolonger un essai qu’une seule fois.",
       "extended": "C’est fait – votre essai dure désormais {days} jours. La carte est enregistrée et rien n’a été prélevé.",
       "errors": {
         "generic": "Nous n’avons pas pu prolonger l’essai. Veuillez réessayer.",

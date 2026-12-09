@@ -20,10 +20,13 @@ async function post<T>(path: string, body: unknown): Promise<SettingsResult<T>> 
   }
 }
 
-/** Stripe Checkout URL; the client navigates there. */
-export async function startCheckout(plan: PaidPlanKey, interval: 'month' | 'year', currency: string) {
+/**
+ * The card checkout URL (Stripe or Paddle); the client navigates there.
+ * `once`: one period paid by card without a subscription (Paddle one-time price).
+ */
+export async function startCheckout(plan: PaidPlanKey, interval: 'month' | 'year', currency: string, once = false) {
   const locale = await getLocale();
-  return post<{ url: string }>('/api/v1/billing/subscription/checkout', { plan, interval, currency, locale });
+  return post<{ url: string }>('/api/v1/billing/subscription/checkout', { plan, interval, currency, locale, ...(once ? { once: true } : {}) });
 }
 
 /** Stripe Checkout in setup mode: saves a card for the longer trial, charges nothing. */
@@ -73,7 +76,7 @@ export async function requestBankTransfer(plan: PaidPlanKey, months: 1 | 12) {
 }
 
 /** Stripe Checkout for packs; the webhook credits them once paid. */
-export async function startPackCheckout(pack: PackKey, quantity: number, currency: 'CZK' | 'EUR') {
+export async function startPackCheckout(pack: PackKey, quantity: number, currency: string) {
   const locale = await getLocale();
   return post<{ url: string }>('/api/v1/billing/addons/packs/checkout', { pack, quantity, currency, locale });
 }

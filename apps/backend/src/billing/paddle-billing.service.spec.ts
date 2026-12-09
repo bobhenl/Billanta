@@ -342,3 +342,105 @@ describe("PaddleBillingService packs and refunds", () => {
     expect(tenantBilling.voidReferralReward).toHaveBeenCalledTimes(2);
   });
 });
+
+describe("PaddleBillingService – a plan period paid once by card", () => {
+  const ONCE_PRICES = { ...PRICES, "plan_once.plus.year.EUR": "pri_onceplusyeur", "plan_once.start.month.EUR": "pri_oncestartmeur" };
+  const onceData = {
+    id: "txn_once",
+    status: "completed",
+    origin: "web",
+    subscription_id: null,
+    currency_code: "EUR",
+    // custom_data names Start for a month; what was paid (the item) is Plus for a year, and that wins.
+    custom_data: { ...ours, plan: "start", interval: "month", purpose: "plan_once" },
+    items: [{ price: { id: "pri_onceplusyeur" }, quantity: 1 }],
+    details: { totals: { total: "14520", tax: "2520", grand_total: "14520" }, line_items: [{ id: "txnitm_o", price_id: "pri_onceplusyeur", quantity: 1, totals: { total: "14520" } }] },
+  };
+
+  let tenantBilling: Record<string, ReturnType<typeof vi.fn>>;
+  let events: Record<string, ReturnType<typeof vi.fn>>;
+  let paddle: { priceIds: () => unknown; getTransaction: ReturnType<typeof vi.fn>; cancelNow: ReturnType<typeof vi.fn> };
+  let service: PaddleBillingService;
+  const seen = new Set<string>();
+  const credited = new Set<string>();
+
+  beforeEach(() => {
+    seen.clear();
+    credited.clear();
+    tenantBilling = {
+      findTenantIdByPaddleSubscriptionId: vi.fn().mockResolvedValue(null),
+      paddleSubscriptionIdOf: vi.fn().mockResolvedValue(null),
+      updateSubscriptionStatus: vi.fn().mockResolvedValue(undefined),
+      clearPastDue: vi.fn().mockResolvedValue(undefined),
+      recordReferralPayment: vi.fn().mockResolvedValue(0),
+      voidReferralReward: vi.fn().mockResolvedValue(false),
+      syncCardAddons: vi.fn().mockResolvedValue(undefined),
+      creditPack: vi.fn().mockResolvedValue(true),
+      takeBackPackUnits: vi.fn().mockResolvedValue(0),
+      // Behaves like the marker row: a reference is credited once.
+      creditPrepaidPlan: vi.fn(async (_t: string, _p: string, _m: number, ref: string) => (credited.has(ref) ? null : (credited.add(ref), "2027-12-09"))),
+    };
+    events = {
+      insertIfNew: vi.fn(async (_t: string, _p: string, id: string) => (seen.has(id) ? false : (seen.add(id), true))),
+      markProcessed: vi.fn().mockResolvedValue(undefined),
+    };
+    paddle = {
+      priceIds: () => parsePaddlePriceIds(JSON.stringify(ONCE_PRICES)),
+      getTransaction: vi.fn().mockResolvedValue(onceData),
+      cancelNow: vi.fn(),
+    };
+    const config = { get: (k: string) => (k === "PADDLE_WEBHOOK_SECRET" ? SECRET : undefined) } as unknown as ConfigService;
+    service = new PaddleBillingService(config, paddle as unknown as PaddleClient, tenantBilling as unknown as TenantBillingRepository, events as unknown as SubscriptionEventsRepository);
+  });
+
+  it("credits the paid plan and period as prepaid time, without touching the subscription", async () => {
+    const { raw, header } = signed({ event_id: "evt_o1", event_type: "transaction.completed", data: onceData });
+    await expect(service.handleWebhook(raw, header)).resolves.toEqual({ received: true });
+    expect(tenantBilling.creditPrepaidPlan).toHaveBeenCalledWith(
+      TENANT,
+      "plus",
+      12,
+      "plan-once:txn_once",
+      expect.objectContaining({ id: "txn_once" }),
+      expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
+    );
+    expect(tenantBilling.updateSubscriptionStatus).not.toHaveBeenCalled();
+    expect(tenantBilling.creditPack).not.toHaveBeenCalled();
+    // Without tax, and a year is a long period for the inviter's reward.
+    expect(tenantBilling.recordReferralPayment).toHaveBeenCalledWith(TENANT, { amountMinor: 12000, currency: "EUR", longPeriod: true });
+  });
+
+  it("credits a transaction once, even when Paddle sends it again under a new event id", async () => {
+    const first = signed({ event_id: "evt_o1", event_type: "transaction.completed", data: onceData });
+    const again = signed({ event_id: "evt_o2", event_type: "transaction.completed", data: onceData });
+    await service.handleWebhook(first.raw, first.header);
+    await service.handleWebhook(first.raw, first.header);
+    await service.handleWebhook(again.raw, again.header);
+    expect(tenantBilling.creditPrepaidPlan).toHaveBeenCalledTimes(2);
+    expect(credited.size).toBe(1);
+    expect(tenantBilling.recordReferralPayment).toHaveBeenCalledTimes(1);
+  });
+
+  it("credits a month for a monthly one-time price", async () => {
+    const month = { ...onceData, id: "txn_m", items: [{ price: { id: "pri_oncestartmeur" }, quantity: 1 }] };
+    const { raw, header } = signed({ event_id: "evt_o3", event_type: "transaction.completed", data: month });
+    await service.handleWebhook(raw, header);
+    expect(tenantBilling.creditPrepaidPlan).toHaveBeenCalledWith(TENANT, "start", 1, "plan-once:txn_m", expect.anything(), expect.any(String));
+    expect(tenantBilling.recordReferralPayment).toHaveBeenCalledWith(TENANT, expect.objectContaining({ longPeriod: false }));
+  });
+
+  it("credits nothing for an unsigned or unfinished transaction", async () => {
+    const forged = signed({ event_id: "evt_o4", event_type: "transaction.completed", data: { ...onceData, custom_data: { tenantId: TENANT } } });
+    await service.handleWebhook(forged.raw, forged.header);
+    const billed = signed({ event_id: "evt_o5", event_type: "transaction.completed", data: { ...onceData, status: "billed" } });
+    await service.handleWebhook(billed.raw, billed.header);
+    expect(tenantBilling.creditPrepaidPlan).not.toHaveBeenCalled();
+  });
+
+  it("leaves a refunded one-time period for staff and cancels nothing", async () => {
+    const refund = signed({ event_id: "evt_or", event_type: "adjustment.created", data: { id: "adj_o", action: "refund", status: "approved", type: "full", transaction_id: "txn_once" } });
+    await service.handleWebhook(refund.raw, refund.header);
+    expect(paddle.cancelNow).not.toHaveBeenCalled();
+    expect(tenantBilling.voidReferralReward).toHaveBeenCalledWith(TENANT, "refunded");
+  });
+});

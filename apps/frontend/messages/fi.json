@@ -4348,7 +4348,7 @@
       "subscriptionMonth": "Tilaus, laskutetaan kuukausittain.",
       "subscriptionYear": "Tilaus, laskutetaan vuosittain.",
       "free": "Ilmaispaketti. Päivitä, kun tarvitset enemmän.",
-      "pastDue": "Viimeisin maksu epäonnistui. Stripe yrittää uudelleen; sillä välin voit vaihtaa maksutavan portaalissa."
+      "pastDue": "Viimeisin maksu epäonnistui. Yritämme uudelleen; sillä välin voit vaihtaa maksutavan portaalissa."
     },
     "portal": "Hallitse tilausta",
     "choose": {
@@ -4405,7 +4405,7 @@
       "generic": "Jokin meni pieleen. Yritä uudelleen.",
       "billing_not_configured": "Korttimaksut eivät ole vielä käytössä.",
       "already_subscribed": "Yrityksellä on jo tilaus. Hallitset sitä tämän sivun yläosassa.",
-      "no_stripe_customer": "Yrityksellä ei ole vielä Stripe-tilausta.",
+      "no_stripe_customer": "Yrityksellä ei ole vielä korttitilausta.",
       "bank_transfer_not_configured": "Tilisiirto ei ole vielä käytössä.",
       "too_many_pending_proformas": "Sinulla on jo kolme maksamatonta ennakkolaskua. Maksa yksi niistä tai odota, kunnes kohdistamme maksun.",
       "forbidden": "Vain yrityksen omistaja tai ylläpitäjä voi maksaa.",
@@ -4432,7 +4432,7 @@
       "price_not_configured": "Tätä tuotetta ei voi vielä ostaa kortilla. Yritä myöhemmin uudelleen tai maksa tilisiirrolla.",
       "invalid_quantity": "Valitse määrä väliltä 1–20."
     },
-    "portalHint": "Stripe-portaalissa voit vaihtaa korttisi tai laskutustietosi ja ladata laskut.",
+    "portalHint": "Maksuportaalissa voit vaihtaa korttisi tai laskutustietosi ja ladata laskut.",
     "sub": {
       "renewsOn": "Seuraava maksu ja uusiutuminen {date}.",
       "endsOn": "Tilaus on peruttu ja päättyy {date}. Paketti on voimassa siihen asti.",
@@ -4454,7 +4454,7 @@
       "body": "Lisää kortti, niin kokeilujaksosi pitenee yhteensä {days} päivään. Mitään ei veloiteta, ja ennen jakson päättymistä kysymme, haluatko jatkaa.",
       "bodyWithheld": "Emme voineet antaa tälle yritykselle kokeilujaksoa ilman korttia. Kortin kanssa saat {days} päivää. Mitään ei veloiteta, ja ennen jakson päättymistä kysymme, haluatko jatkaa.",
       "button": "Lisää kortti",
-      "hint": "Stripe tarkistaa kortin. Kukin kortti pidentää kokeilujaksoa vain kerran.",
+      "hint": "Maksunvälittäjä tarkistaa kortin. Kukin kortti pidentää kokeilujaksoa vain kerran.",
       "extended": "Valmis – kokeilujaksosi kestää nyt {days} päivää. Kortti on tallennettu, eikä mitään veloitettu.",
       "errors": {
         "generic": "Kokeilujaksoa ei voitu pidentää. Yritä uudelleen.",

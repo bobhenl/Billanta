@@ -4348,7 +4348,7 @@
       "subscriptionMonth": "Abonements, norēķini reizi mēnesī.",
       "subscriptionYear": "Abonements, norēķini reizi gadā.",
       "free": "Bezmaksas plāns. Pārejiet uz augstāku plānu, kad vien jums vajag vairāk.",
-      "pastDue": "Pēdējais maksājums neizdevās. Stripe mēģinās vēlreiz; tikmēr portālā varat nomainīt maksājuma veidu."
+      "pastDue": "Pēdējais maksājums neizdevās. Mēģināsim vēlreiz; tikmēr portālā varat nomainīt maksājuma veidu."
     },
     "portal": "Pārvaldīt abonementu",
     "choose": {
@@ -4405,7 +4405,7 @@
       "generic": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
       "billing_not_configured": "Karšu maksājumi vēl nav ieslēgti.",
       "already_subscribed": "Uzņēmumam jau ir abonements. To pārvaldāt šīs lapas augšdaļā.",
-      "no_stripe_customer": "Uzņēmumam vēl nav Stripe abonementa.",
+      "no_stripe_customer": "Uzņēmumam vēl nav abonementa ar karti.",
       "bank_transfer_not_configured": "Bankas pārskaitījums vēl nav ieslēgts.",
       "too_many_pending_proformas": "Jums jau ir trīs neapmaksāti avansa rēķini. Apmaksājiet kādu no tiem vai pagaidiet, līdz mēs to sasaistīsim.",
       "forbidden": "Maksāt var tikai uzņēmuma īpašnieks vai administrators.",
@@ -4432,7 +4432,7 @@
       "price_not_configured": "Šo preci vēl nevar nopirkt ar karti. Mēģiniet vēlāk vai maksājiet ar bankas pārskaitījumu.",
       "invalid_quantity": "Izvēlieties daudzumu no 1 līdz 20."
     },
-    "portalHint": "Stripe portālā varat nomainīt karti vai norēķinu datus un lejupielādēt rēķinus.",
+    "portalHint": "Maksājumu portālā varat nomainīt karti vai norēķinu datus un lejupielādēt rēķinus.",
     "sub": {
       "renewsOn": "Nākamais maksājums un atjaunošana {date}.",
       "endsOn": "Abonements ir atcelts un beigsies {date}. Līdz tam plāns darbojas.",
@@ -4454,7 +4454,7 @@
       "body": "Pievienojiet karti, un jūsu izmēģinājuma periods pagarināsies līdz kopā {days} dienām. Nekas netiek iekasēts, un pirms beigām mēs pajautāsim, vai vēlaties turpināt.",
       "bodyWithheld": "Šim uzņēmumam nevarējām piešķirt izmēģinājumu bez kartes. Ar karti saņemsiet {days} dienas. Nekas netiek iekasēts, un pirms beigām mēs pajautāsim, vai vēlaties turpināt.",
       "button": "Pievienot karti",
-      "hint": "Stripe pārbauda karti. Katra karte izmēģinājumu var pagarināt tikai vienreiz.",
+      "hint": "Karti pārbauda maksājumu pakalpojumu sniedzējs. Katra karte izmēģinājumu var pagarināt tikai vienreiz.",
       "extended": "Gatavs – jūsu izmēģinājuma periods tagad ilgst {days} dienas. Karte ir saglabāta, un nekas netika iekasēts.",
       "errors": {
         "generic": "Izmēģinājuma periodu neizdevās pagarināt. Lūdzu, mēģiniet vēlreiz.",

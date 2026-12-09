@@ -52,6 +52,7 @@ function setup(tenant: Record<string, unknown> = PLUS_ON_CARD, items: unknown[] 
     stripeConfigured: true,
     cardConfigured: true,
     provider: paddleSub ? "paddle" : "stripe",
+    cardPriceKeys: vi.fn(() => null),
     livePaddleSubscription: vi.fn(async () => paddleSub),
     tenant: vi.fn(async () => tenant),
     liveSubscription: vi.fn(async () => ({ t: tenant, sub })),

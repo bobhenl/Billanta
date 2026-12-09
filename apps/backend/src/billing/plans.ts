@@ -191,7 +191,9 @@ export function upgradeFor(resource: LimitedResource, current: PlanKey): PaidPla
  * nowhere else in the backend; apps/frontend/lib/plans.ts mirrors PACKS and
  * RECURRING_ADDONS for the pricing page and plans.spec.ts keeps them equal.
  * Card prices without VAT in minor units; bank transfer adds
- * BANK_TRANSFER_SURCHARGE_PERCENT as it does for plans.
+ * BANK_TRANSFER_SURCHARGE_PERCENT as it does for plans. The extra card
+ * currencies are derived from the EUR price (cardAddonUnitPriceMinor in
+ * plan-currencies.ts).
  *
  * A pack is bought once and kept until used up. It is drawn on only after
  * the plan's own allowance for the month (or the taste) is gone, oldest pack
@@ -273,22 +275,4 @@ export function addonUnitPriceMinor(
 export function addonPeriodPriceMinor(addon: RecurringAddonKey, currency: PlanCurrency, interval: BillingInterval, method: PaymentMethod = "card"): number {
   const unit = addonUnitPriceMinor({ kind: "addon", key: addon }, currency, method);
   return interval === "year" ? unit * 12 : unit;
-}
-
-type AddonPrice = { units: number; plans: readonly PlanKey[]; card: Record<PlanCurrency, number>; transfer: Record<PlanCurrency, number> };
-
-/** Every pack and add-on with its card and transfer price in both currencies, for the billing page. */
-export function addonPriceList(): { packs: Record<PackKey, AddonPrice>; recurring: Record<RecurringAddonKey, AddonPrice> } {
-  const entry = (units: number, plans: readonly PlanKey[], card: Record<PlanCurrency, number>): AddonPrice => ({
-    units,
-    plans,
-    card: { CZK: card.CZK, EUR: card.EUR },
-    transfer: { CZK: transferPriceMinor(card.CZK, "CZK"), EUR: transferPriceMinor(card.EUR, "EUR") },
-  });
-  return {
-    packs: Object.fromEntries(PACK_KEYS.map((k) => [k, entry(PACKS[k].units, PACKS[k].plans, PACKS[k].price)])) as Record<PackKey, AddonPrice>,
-    recurring: Object.fromEntries(
-      RECURRING_ADDON_KEYS.map((k) => [k, entry(RECURRING_ADDONS[k].units, RECURRING_ADDONS[k].plans, RECURRING_ADDONS[k].price)]),
-    ) as Record<RecurringAddonKey, AddonPrice>,
-  };
 }

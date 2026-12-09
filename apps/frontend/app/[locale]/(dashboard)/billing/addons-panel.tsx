@@ -9,9 +9,10 @@ import { BANK_TRANSFER_SURCHARGE_PERCENT, PACK_KEYS, RECURRING_ADDON_KEYS, type 
 import { cn } from '@/lib/utils';
 import { requestAddonTransfer, requestPackTransfer, setCardAddon, startPackCheckout } from './actions';
 
-type Currency = 'CZK' | 'EUR';
+type Currency = string;
 type Amounts = { amountMinor: number; totalMinor: number };
-type AddonPrice = { units: number; plans: PlanKey[]; card: Record<Currency, number>; transfer: Record<Currency, number> };
+/** Card prices exist for every offered currency (extra ones derived from EUR); transfers are CZK/EUR. */
+type AddonPrice = { units: number; plans: PlanKey[]; card: Partial<Record<Currency, number>>; transfer: Record<'CZK' | 'EUR', number> };
 
 /** `GET /api/v1/billing/addons` (AddonsService.status in the backend). Prices in minor units. */
 export interface AddonsStatus {
@@ -20,7 +21,16 @@ export interface AddonsStatus {
   balances: Partial<Record<PackKey, number>>;
   packs: { id: string; pack: PackKey; units: number; used: number; left: number; source: string; createdAt: string }[];
   addons: { id: string; addon: RecurringAddonKey; quantity: number; source: 'card' | 'transfer'; activeFrom: string; activeUntil: string | null }[];
-  card: { enabled: boolean; subscription: { currency: Currency | null; interval: 'month' | 'year' | null } | null };
+  /** The same choice as the plan picker; missing on an older backend (CZK and EUR then). */
+  currencies?: Currency[];
+  defaultCurrency?: Currency;
+  currencyLocked?: boolean;
+  card: {
+    enabled: boolean;
+    subscription: { currency: Currency | null; interval: 'month' | 'year' | null } | null;
+    /** Configured Paddle prices (`pack.<k>.<CUR>`, `addon.<k>.<interval>.<CUR>`); null prices everything. */
+    priceKeys?: string[] | null;
+  };
   bankTransfer:
     | { enabled: true; vatRate: number; packs: Record<PackKey, Amounts>; monthly: Record<RecurringAddonKey, Amounts>; yearly: Record<RecurringAddonKey, Amounts> }
     | { enabled: false };
@@ -38,7 +48,13 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
   const t = useTranslations('billing.addons');
   const tErr = useTranslations('billing.errors');
   const format = useFormatter();
-  const [currency, setCurrency] = useState<Currency>(locale === 'cs' ? 'CZK' : 'EUR');
+  const currencies = status.currencies?.length ? status.currencies : ['CZK', 'EUR'];
+  const [currency, setCurrency] = useState<Currency>(() => {
+    const wanted = status.defaultCurrency ?? (locale === 'cs' ? 'CZK' : 'EUR');
+    return currencies.includes(wanted) ? wanted : (currencies[0] ?? 'EUR');
+  });
+  const keys = status.card.priceKeys ?? null;
+  const has = (key: string) => keys === null || keys.includes(key);
   const [pending, startTransition] = useTransition();
   const [busy, setBusy] = useState<string | null>(null);
   const [packQty, setPackQty] = useState<Partial<Record<PackKey, number>>>({});
@@ -86,20 +102,33 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
     <section id="addons" className="scroll-mt-20 rounded-xl border border-border bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-bold">{t('title')}</h2>
-        <div role="radiogroup" className="inline-flex rounded-full border border-border p-0.5 text-sm">
-          {(['CZK', 'EUR'] as const).map((c) => (
-            <button
-              key={c}
-              type="button"
-              role="radio"
-              aria-checked={currency === c}
-              onClick={() => setCurrency(c)}
-              className={cn('rounded-full px-3 py-1 font-semibold', currency === c ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+        {currencies.length > 2 ? (
+          <select
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value)}
+            aria-label={t('currency')}
+            className="rounded-full border border-border bg-background px-3 py-1 text-sm font-semibold"
+          >
+            {currencies.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        ) : currencies.length > 1 ? (
+          <div role="radiogroup" aria-label={t('currency')} className="inline-flex rounded-full border border-border p-0.5 text-sm">
+            {currencies.map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="radio"
+                aria-checked={currency === c}
+                onClick={() => setCurrency(c)}
+                className={cn('rounded-full px-3 py-1 font-semibold', currency === c ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
       <p className="mt-1 text-sm text-muted-foreground">{t('description')}</p>
 
@@ -112,6 +141,8 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
               const qty = packQty[k] ?? 1;
               const left = status.balances[k] ?? 0;
               const buyable = price.plans.includes(status.plan);
+              const unit = price.card[currency];
+              const cardOk = status.card.enabled && unit !== undefined && has(`pack.${k}.${currency}`);
               return (
                 <li
                   key={k}
@@ -120,12 +151,12 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
                 >
                   <p className="font-semibold">{t(`packs.${k}.name`)}</p>
                   <p className="text-xs text-muted-foreground">{t(`packs.${k}.body`)}</p>
-                  <p className="mt-2 text-lg font-extrabold">{money(price.card[currency], currency)}</p>
+                  {unit !== undefined && <p className="mt-2 text-lg font-extrabold">{money(unit, currency)}</p>}
                   {left > 0 && <p className="text-xs font-semibold text-success">{t('left', { left })}</p>}
-                  {buyable && !readOnly && (
+                  {buyable && !readOnly && (cardOk || transferOk) && (
                     <div className="mt-3 flex flex-col gap-2">
                       <Stepper value={qty} min={1} max={20} onChange={(n) => setPackQty({ ...packQty, [k]: n })} label={t('quantity')} less={t('less')} more={t('more')} />
-                      {status.card.enabled && (
+                      {cardOk && unit !== undefined && (
                         <button
                           type="button"
                           disabled={pending}
@@ -133,7 +164,7 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
                           className={buttonClass.secondary}
                         >
                           {spinner(`pack-card-${k}`, CreditCard)}
-                          {t('payCard', { total: money(price.card[currency] * qty, currency) })}
+                          {t('payCard', { total: money(unit * qty, currency) })}
                         </button>
                       )}
                       {transferOk && transfer && (
@@ -184,10 +215,12 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
               const qty = addonQty[k] ?? (onCard || 1);
               const counts = price.plans.includes(status.plan);
               const rows = status.addons.filter((r) => r.addon === k);
-              // Add-ons are priced in CZK and EUR only; a subscription in another currency cannot take them (the backend refuses too).
-              const subCurrency = (subscription?.currency ?? currency) as Currency;
-              const cardPriced = price.card[subCurrency] !== undefined;
+              // A card add-on joins the subscription, so it is charged in the subscription's currency and interval.
+              const subCurrency = subscription?.currency ?? currency;
               const yearly = subscription?.interval === 'year';
+              const subUnit = price.card[subCurrency];
+              const shownUnit = price.card[currency];
+              const cardPriced = subUnit !== undefined && has(`addon.${k}.${yearly ? 'year' : 'month'}.${subCurrency}`);
               return (
                 <li
                   key={k}
@@ -196,10 +229,12 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
                 >
                   <p className="font-semibold">{t(`recurring.${k}.name`)}</p>
                   <p className="text-xs text-muted-foreground">{t(`recurring.${k}.body`)}</p>
-                  <p className="mt-2 text-lg font-extrabold">
-                    {money(price.card[currency], currency)}
-                    <span className="text-sm font-normal text-muted-foreground"> {t('perMonth')}</span>
-                  </p>
+                  {shownUnit !== undefined && (
+                    <p className="mt-2 text-lg font-extrabold">
+                      {money(shownUnit, currency)}
+                      <span className="text-sm font-normal text-muted-foreground"> {t('perMonth')}</span>
+                    </p>
+                  )}
                   {rows.map((r) => (
                     <p key={r.id} className="text-xs text-muted-foreground">
                       {r.source === 'card'
@@ -225,7 +260,7 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
                             ? t('removeCard')
                             : t(yearly ? 'setCardYearly' : 'setCardMonthly', {
                                 n: qty,
-                                total: money(price.card[subCurrency] * qty * (yearly ? 12 : 1), subCurrency)
+                                total: money((subUnit ?? 0) * qty * (yearly ? 12 : 1), subCurrency)
                               })}
                         </button>
                       )}
@@ -253,13 +288,13 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
         </>
       )}
 
-      <div className="mt-4 flex flex-col gap-1.5 text-xs text-muted-foreground">
-        <p>{t('terms.packs')}</p>
-        <p>{subscription ? t('terms.cardAddons') : status.card.enabled ? t('terms.cardNeedsSubscription') : t('terms.cardUnavailable')}</p>
-        {transfer && <p>{currency === 'CZK' ? t('terms.transfer', { percent: BANK_TRANSFER_SURCHARGE_PERCENT }) : t('terms.transferCzkOnly')}</p>}
-        <p>{t('terms.business')}</p>
-        <p>{t('terms.vat')}</p>
-      </div>
+      <ul className="mt-4 list-disc space-y-1 pl-4 text-xs text-muted-foreground marker:text-border">
+        <li>{t('terms.packs')}</li>
+        <li>{subscription ? t('terms.cardAddons') : status.card.enabled ? t('terms.cardNeedsSubscription') : t('terms.cardUnavailable')}</li>
+        {transfer && <li>{currency === 'CZK' ? t('terms.transfer', { percent: BANK_TRANSFER_SURCHARGE_PERCENT }) : t('terms.transferCzkOnly')}</li>}
+        <li>{t('terms.business')}</li>
+        <li>{t('terms.vat')}</li>
+      </ul>
 
       {status.packs.length > 0 && (
         <div className="mt-5 border-t border-border pt-4">

@@ -4349,7 +4349,7 @@
       "subscriptionMonth": "Abonament, facturat lunar.",
       "subscriptionYear": "Abonament, facturat anual.",
       "free": "Plan gratuit. Treceți la un plan superior oricând aveți nevoie de mai mult.",
-      "pastDue": "Ultima plată a eșuat. Stripe va încerca din nou; între timp puteți schimba metoda de plată în portal."
+      "pastDue": "Ultima plată a eșuat. Vom încerca din nou; între timp puteți schimba metoda de plată în portal."
     },
     "portal": "Gestionați abonamentul",
     "choose": {
@@ -4406,7 +4406,7 @@
       "generic": "A apărut o eroare. Vă rugăm să încercați din nou.",
       "billing_not_configured": "Plățile cu cardul nu sunt încă activate.",
       "already_subscribed": "Firma are deja un abonament. Îl gestionați în partea de sus a acestei pagini.",
-      "no_stripe_customer": "Firma nu are încă un abonament Stripe.",
+      "no_stripe_customer": "Firma nu are încă un abonament cu cardul.",
       "bank_transfer_not_configured": "Transferul bancar nu este încă activat.",
       "too_many_pending_proformas": "Aveți deja trei proforme neplătite. Plătiți una dintre ele sau așteptați până o asociem.",
       "forbidden": "Doar proprietarul firmei sau un administrator poate efectua plata.",
@@ -4433,7 +4433,7 @@
       "price_not_configured": "Acest articol nu poate fi încă cumpărat cu cardul. Încercați mai târziu sau plătiți prin transfer bancar.",
       "invalid_quantity": "Alegeți o cantitate între 1 și 20."
     },
-    "portalHint": "În portalul Stripe puteți schimba cardul sau datele de facturare și puteți descărca facturile.",
+    "portalHint": "În portalul de plăți puteți schimba cardul sau datele de facturare și puteți descărca facturile.",
     "sub": {
       "renewsOn": "Următoarea plată și reînnoire la {date}.",
       "endsOn": "Abonamentul este anulat și se încheie la {date}. Până atunci planul rămâne activ.",
@@ -4455,7 +4455,7 @@
       "body": "Adăugați un card, iar perioada de probă crește la {days} de zile în total. Nu se percepe nimic, iar înainte de final vă întrebăm dacă doriți să continuați.",
       "bodyWithheld": "Nu am putut oferi acestei firme perioada de probă fără card. Cu un card primiți {days} de zile. Nu se percepe nimic, iar înainte de final vă întrebăm dacă doriți să continuați.",
       "button": "Adăugați un card",
-      "hint": "Stripe verifică cardul. Fiecare card poate prelungi o perioadă de probă o singură dată.",
+      "hint": "Procesatorul de plăți verifică cardul. Fiecare card poate prelungi o perioadă de probă o singură dată.",
       "extended": "Gata – perioada de probă durează acum {days} de zile. Cardul este salvat și nu s-a perceput nimic.",
       "errors": {
         "generic": "Nu am putut prelungi perioada de probă. Vă rugăm să încercați din nou.",

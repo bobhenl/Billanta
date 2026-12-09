@@ -4349,7 +4349,7 @@
       "subscriptionMonth": "Előfizetés, havi számlázással.",
       "subscriptionYear": "Előfizetés, éves számlázással.",
       "free": "Ingyenes csomag. Váltson magasabbra, amikor többre van szüksége.",
-      "pastDue": "Az utolsó fizetés nem sikerült. A Stripe újra megpróbálja; addig a portálon módosíthatja a fizetési módot."
+      "pastDue": "Az utolsó fizetés nem sikerült. Újra megpróbáljuk; addig a portálon módosíthatja a fizetési módot."
     },
     "portal": "Előfizetés kezelése",
     "choose": {
@@ -4406,7 +4406,7 @@
       "generic": "Hiba történt. Kérjük, próbálja újra.",
       "billing_not_configured": "A kártyás fizetés még nincs bekapcsolva.",
       "already_subscribed": "A cégnek már van előfizetése. Az oldal tetején kezelheti.",
-      "no_stripe_customer": "A cégnek még nincs Stripe-előfizetése.",
+      "no_stripe_customer": "A cégnek még nincs kártyás előfizetése.",
       "bank_transfer_not_configured": "A banki átutalás még nincs bekapcsolva.",
       "too_many_pending_proformas": "Már három kifizetetlen díjbekérője van. Fizesse ki valamelyiket, vagy várjon, amíg párosítjuk.",
       "forbidden": "Csak a cég tulajdonosa vagy adminisztrátora fizethet.",
@@ -4433,7 +4433,7 @@
       "price_not_configured": "Ezt a tételt még nem lehet kártyával megvenni. Próbálja újra később, vagy fizessen átutalással.",
       "invalid_quantity": "Válasszon 1 és 20 közötti mennyiséget."
     },
-    "portalHint": "A Stripe portálon módosíthatja a kártyáját vagy a számlázási adatait, és letöltheti a számlákat.",
+    "portalHint": "A fizetési portálon módosíthatja a kártyáját vagy a számlázási adatait, és letöltheti a számlákat.",
     "sub": {
       "renewsOn": "Következő fizetés és megújítás: {date}.",
       "endsOn": "Az előfizetést lemondta, megszűnés dátuma: {date}. A csomag addig érvényes.",
@@ -4455,7 +4455,7 @@
       "body": "Adjon meg egy kártyát, és a próbaidőszak összesen {days} napra hosszabbodik. Semmit sem terhelünk, és a lejárat előtt megkérdezzük, szeretné-e folytatni.",
       "bodyWithheld": "Ennek a cégnek nem tudtuk megadni a kártya nélküli próbaidőszakot. Kártyával {days} napot kap. Semmit sem terhelünk, és a lejárat előtt megkérdezzük, szeretné-e folytatni.",
       "button": "Kártya hozzáadása",
-      "hint": "A Stripe ellenőrzi a kártyát. Minden kártya csak egyszer hosszabbíthat meg próbaidőszakot.",
+      "hint": "A fizetési szolgáltató ellenőrzi a kártyát. Minden kártya csak egyszer hosszabbíthat meg próbaidőszakot.",
       "extended": "Kész – a próbaidőszaka most {days} napig tart. A kártyát elmentettük, és semmit sem terheltünk.",
       "errors": {
         "generic": "A próbaidőszakot nem sikerült meghosszabbítani. Kérjük, próbálja újra.",

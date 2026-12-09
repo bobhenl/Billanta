@@ -132,6 +132,15 @@ export function PricingPlans({
     if (shown.chosen && shown.chosen !== country) pickCountry(shown.chosen);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown.chosen]);
+  // "Compare plans" in the dashboard links to #compare: open the table it points at.
+  useEffect(() => {
+    if (window.location.hash !== '#compare') return;
+    const table = document.getElementById('compare');
+    if (table instanceof HTMLDetailsElement) {
+      table.open = true;
+      table.scrollIntoView({ block: 'start' });
+    }
+  }, []);
 
   const countryName = countryNames[country] ?? country;
   const format = (value: number, code: string) =>
@@ -280,7 +289,7 @@ export function PricingPlans({
 
       {/* Closed by default: most visitors decide from the cards. The table stays
           in the DOM, so it is still crawlable and one tap away. */}
-      <details className="group mt-10">
+      <details id="compare" className="group mt-10 scroll-mt-20">
         <summary className="inline-flex cursor-pointer list-none items-center gap-2 text-xl font-bold tracking-tight [&::-webkit-details-marker]:hidden">
           {comparison.title}
           <ChevronDown className="h-5 w-5 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />

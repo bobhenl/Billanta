@@ -22,10 +22,15 @@ import {
   offeredCardCurrency,
   cardCurrencyOf,
   offeredPlanCurrencies,
+  addonPriceListFor,
+  cardAddonPeriodPriceMinor,
+  cardAddonUnitPriceMinor,
+  marketFactor,
+  naturalPriceCeil,
   type CardCurrency,
   type PriceTier,
 } from "./plan-currencies";
-import { PAID_PLANS, PLAN_PRICES_MINOR, periodPriceMinor } from "./plans";
+import { PACKS, PACK_KEYS, PAID_PLANS, PLAN_PRICES_MINOR, RECURRING_ADDONS, RECURRING_ADDON_KEYS, periodPriceMinor } from "./plans";
 
 const TIERS = { PLAN_COUNTRY_TIERS: "1" };
 const ALL = { PLAN_COUNTRY_TIERS: "1", PLAN_EXTRA_CURRENCIES: "1", PLAN_EUR_HIGH_TIER: "1" };
@@ -315,5 +320,71 @@ describe("proposed prices in more currencies", () => {
     expect(toMinor).toEqual(PROPOSED_PLAN_PRICES_MINOR);
     expect(/'PLN', 'HUF', 'RON', 'GBP', 'CHF', 'SEK', 'NOK', 'DKK', 'USD', 'AUD', 'NZD', 'CAD', 'SGD'/.test(src)).toBe(true);
     expect(/flag === '1' \? \['CZK', 'EUR', \.\.\.EXTRA_PLAN_CURRENCIES\] : \['CZK', 'EUR'\]/.test(src)).toBe(true);
+  });
+});
+
+describe("pack and add-on prices in the extra currencies", () => {
+  const items = [
+    ...PACK_KEYS.map((key) => ({ kind: "pack" as const, key, eur: PACKS[key].price.EUR })),
+    ...RECURRING_ADDON_KEYS.map((key) => ({ kind: "addon" as const, key, eur: RECURRING_ADDONS[key].price.EUR })),
+  ];
+
+  it("rounds up to the next local price point", () => {
+    expect(naturalPriceCeil(1667.7, "PLN")).toBe(1699);
+    expect(naturalPriceCeil(1650, "PLN")).toBe(1699);
+    expect(naturalPriceCeil(1649, "PLN")).toBe(1649);
+    expect(naturalPriceCeil(1601, "USD")).toBe(1649);
+    expect(naturalPriceCeil(1600, "USD")).toBe(1649);
+    expect(naturalPriceCeil(1599, "USD")).toBe(1599);
+    expect(naturalPriceCeil(631, "CHF")).toBe(640);
+    expect(naturalPriceCeil(156_412, "HUF")).toBe(157_000);
+    expect(naturalPriceCeil(5_970, "SEK")).toBe(6_500);
+    expect(naturalPriceCeil(5_900, "NOK")).toBe(5_900);
+  });
+
+  it("charges each market its plan mark-up, rounded up to a price point, never less than the euro price converted", () => {
+    for (const currency of EXTRA_PLAN_CURRENCIES) {
+      for (const item of items) {
+        const price = cardAddonUnitPriceMinor(item, currency);
+        expect([currency, item.key, isNaturalPricePoint(price, currency)]).toEqual([currency, item.key, true]);
+        expect(price).toBeGreaterThanOrEqual(item.eur * marketFactor(currency));
+      }
+    }
+  });
+
+  it("keeps CZK and EUR on the PACKS and RECURRING_ADDONS list, and twelve months for a year", () => {
+    expect(cardAddonUnitPriceMinor({ kind: "pack", key: "ai_credits" }, "CZK")).toBe(PACKS.ai_credits.price.CZK);
+    expect(cardAddonUnitPriceMinor({ kind: "addon", key: "extra_user" }, "EUR")).toBe(RECURRING_ADDONS.extra_user.price.EUR);
+    expect(cardAddonPeriodPriceMinor("extra_user", "PLN", "year")).toBe(cardAddonUnitPriceMinor({ kind: "addon", key: "extra_user" }, "PLN") * 12);
+  });
+
+  it("lists card prices in the company's currencies and transfer prices in CZK and EUR", () => {
+    const list = addonPriceListFor(["EUR", "PLN"]);
+    expect(Object.keys(list.packs.ai_credits.card)).toEqual(["EUR", "PLN"]);
+    expect(Object.keys(list.packs.ai_credits.transfer)).toEqual(["CZK", "EUR"]);
+    expect(list.recurring.extra_user.plans).toEqual(RECURRING_ADDONS.extra_user.plans);
+  });
+
+  it("pins the price table (the Paddle prices to create)", () => {
+    const table = Object.fromEntries(
+      EXTRA_PLAN_CURRENCIES.map((c) => [c, items.map((i) => `${i.kind}.${i.key} ${(cardAddonUnitPriceMinor(i, c) / 100).toFixed(2)}`).join(", ")]),
+    );
+    expect(table).toMatchInlineSnapshot(`
+      {
+        "AUD": "pack.documents 4.99, pack.ai_credits 9.49, pack.api_requests 4.99, pack.vat_filings 4.99, pack.accounting_export 2.49, addon.extra_user 7.49, addon.extra_partner 2.49, addon.company_slots 9.49",
+        "CAD": "pack.documents 4.49, pack.ai_credits 8.49, pack.api_requests 4.49, pack.vat_filings 4.49, pack.accounting_export 2.49, addon.extra_user 6.49, addon.extra_partner 2.49, addon.company_slots 8.49",
+        "CHF": "pack.documents 3.20, pack.ai_credits 6.40, pack.api_requests 3.20, pack.vat_filings 3.20, pack.accounting_export 1.60, addon.extra_user 4.80, addon.extra_partner 1.60, addon.company_slots 6.40",
+        "DKK": "pack.documents 25.00, pack.ai_credits 45.00, pack.api_requests 25.00, pack.vat_filings 25.00, pack.accounting_export 15.00, addon.extra_user 35.00, addon.extra_partner 15.00, addon.company_slots 45.00",
+        "GBP": "pack.documents 2.99, pack.ai_credits 5.49, pack.api_requests 2.99, pack.vat_filings 2.99, pack.accounting_export 1.49, addon.extra_user 3.99, addon.extra_partner 1.49, addon.company_slots 5.49",
+        "HUF": "pack.documents 790.00, pack.ai_credits 1570.00, pack.api_requests 790.00, pack.vat_filings 790.00, pack.accounting_export 400.00, addon.extra_user 1180.00, addon.extra_partner 400.00, addon.company_slots 1570.00",
+        "NOK": "pack.documents 35.00, pack.ai_credits 65.00, pack.api_requests 35.00, pack.vat_filings 35.00, pack.accounting_export 15.00, addon.extra_user 45.00, addon.extra_partner 15.00, addon.company_slots 65.00",
+        "NZD": "pack.documents 5.49, pack.ai_credits 10.49, pack.api_requests 5.49, pack.vat_filings 5.49, pack.accounting_export 2.99, addon.extra_user 7.99, addon.extra_partner 2.99, addon.company_slots 10.49",
+        "PLN": "pack.documents 8.49, pack.ai_credits 16.99, pack.api_requests 8.49, pack.vat_filings 8.49, pack.accounting_export 4.49, addon.extra_user 12.99, addon.extra_partner 4.49, addon.company_slots 16.99",
+        "RON": "pack.documents 10.49, pack.ai_credits 20.49, pack.api_requests 10.49, pack.vat_filings 10.49, pack.accounting_export 5.49, addon.extra_user 15.49, addon.extra_partner 5.49, addon.company_slots 20.49",
+        "SEK": "pack.documents 35.00, pack.ai_credits 65.00, pack.api_requests 35.00, pack.vat_filings 35.00, pack.accounting_export 15.00, addon.extra_user 45.00, addon.extra_partner 15.00, addon.company_slots 65.00",
+        "SGD": "pack.documents 4.49, pack.ai_credits 8.49, pack.api_requests 4.49, pack.vat_filings 4.49, pack.accounting_export 2.49, addon.extra_user 6.49, addon.extra_partner 2.49, addon.company_slots 8.49",
+        "USD": "pack.documents 3.49, pack.ai_credits 6.49, pack.api_requests 3.49, pack.vat_filings 3.49, pack.accounting_export 1.99, addon.extra_user 4.99, addon.extra_partner 1.99, addon.company_slots 6.49",
+      }
+    `);
   });
 });

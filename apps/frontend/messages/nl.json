@@ -4349,7 +4349,7 @@
       "subscriptionMonth": "Abonnement, maandelijks gefactureerd.",
       "subscriptionYear": "Abonnement, jaarlijks gefactureerd.",
       "free": "Free-abonnement. Upgrade wanneer je meer nodig hebt.",
-      "pastDue": "De laatste betaling is mislukt. Stripe probeert het opnieuw; intussen kun je de betaalmethode in het portaal wijzigen."
+      "pastDue": "De laatste betaling is mislukt. We proberen het opnieuw; intussen kun je de betaalmethode in het portaal wijzigen."
     },
     "portal": "Abonnement beheren",
     "choose": {
@@ -4406,7 +4406,7 @@
       "generic": "Er ging iets mis. Probeer het opnieuw.",
       "billing_not_configured": "Kaartbetalingen zijn nog niet ingeschakeld.",
       "already_subscribed": "Het bedrijf heeft al een abonnement. Je beheert het bovenaan deze pagina.",
-      "no_stripe_customer": "Het bedrijf heeft nog geen Stripe-abonnement.",
+      "no_stripe_customer": "Het bedrijf heeft nog geen kaartabonnement.",
       "bank_transfer_not_configured": "Betalen per overschrijving is nog niet ingeschakeld.",
       "too_many_pending_proformas": "Je hebt al drie onbetaalde proforma's. Betaal er een of wacht tot we de betaling hebben gekoppeld.",
       "forbidden": "Alleen de eigenaar of een beheerder van het bedrijf kan betalen.",
@@ -4433,7 +4433,7 @@
       "price_not_configured": "Dit item kan nog niet met een kaart worden gekocht. Probeer het later opnieuw of betaal per overschrijving.",
       "invalid_quantity": "Kies een aantal van 1 tot 20."
     },
-    "portalHint": "In het Stripe-portaal kun je je kaart of factuurgegevens wijzigen en facturen downloaden.",
+    "portalHint": "In het betaalportaal kun je je kaart of factuurgegevens wijzigen en facturen downloaden.",
     "sub": {
       "renewsOn": "Volgende betaling en verlenging op {date}.",
       "endsOn": "Het abonnement is opgezegd en eindigt op {date}. Tot dan blijft het actief.",
@@ -4455,7 +4455,7 @@
       "body": "Voeg een kaart toe en je proefperiode groeit naar {days} dagen in totaal. Er wordt niets afgeschreven en voor het einde vragen we of je wilt doorgaan.",
       "bodyWithheld": "We konden dit bedrijf geen proefperiode zonder kaart geven. Met een kaart krijg je {days} dagen. Er wordt niets afgeschreven en voor het einde vragen we of je wilt doorgaan.",
       "button": "Kaart toevoegen",
-      "hint": "Stripe controleert de kaart. Elke kaart verlengt een proefperiode maar één keer.",
+      "hint": "De betaalprovider controleert de kaart. Elke kaart verlengt een proefperiode maar één keer.",
       "extended": "Klaar – je proefperiode loopt nu {days} dagen. De kaart is opgeslagen en er is niets afgeschreven.",
       "errors": {
         "generic": "We konden de proefperiode niet verlengen. Probeer het opnieuw.",

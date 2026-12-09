@@ -4348,7 +4348,7 @@
       "subscriptionMonth": "Abonnement, faktureres månedligt.",
       "subscriptionYear": "Abonnement, faktureres årligt.",
       "free": "Gratisplan. Opgrader, når du har brug for mere.",
-      "pastDue": "Den seneste betaling mislykkedes. Stripe prøver igen; i mellemtiden kan du ændre betalingsmåden i portalen."
+      "pastDue": "Den seneste betaling mislykkedes. Vi prøver igen; i mellemtiden kan du ændre betalingsmåden i portalen."
     },
     "portal": "Administrér abonnement",
     "choose": {
@@ -4405,7 +4405,7 @@
       "generic": "Noget gik galt. Prøv igen.",
       "billing_not_configured": "Kortbetalinger er endnu ikke slået til.",
       "already_subscribed": "Virksomheden har allerede et abonnement. Du administrerer det øverst på denne side.",
-      "no_stripe_customer": "Virksomheden har endnu intet Stripe-abonnement.",
+      "no_stripe_customer": "Virksomheden har endnu intet kortabonnement.",
       "bank_transfer_not_configured": "Bankoverførsel er endnu ikke slået til.",
       "too_many_pending_proformas": "Du har allerede tre ubetalte proformafakturaer. Betal en af dem, eller vent, til vi har matchet den.",
       "forbidden": "Kun virksomhedens ejer eller en administrator kan betale.",
@@ -4432,7 +4432,7 @@
       "price_not_configured": "Dette kan endnu ikke købes med kort. Prøv igen senere, eller betal med bankoverførsel.",
       "invalid_quantity": "Vælg et antal fra 1 til 20."
     },
-    "portalHint": "I Stripe-portalen kan du skifte kort eller faktureringsoplysninger og downloade fakturaer.",
+    "portalHint": "I betalingsportalen kan du skifte kort eller faktureringsoplysninger og downloade fakturaer.",
     "sub": {
       "renewsOn": "Næste betaling og fornyelse den {date}.",
       "endsOn": "Abonnementet er opsagt og slutter den {date}. Planen kører indtil da.",
@@ -4454,7 +4454,7 @@
       "body": "Tilføj et kort, så bliver din prøveperiode i alt {days} dage. Intet opkræves, og før den slutter, spørger vi, om du vil fortsætte.",
       "bodyWithheld": "Vi kunne ikke give denne virksomhed prøveperioden uden kort. Med et kort får du {days} dage. Intet opkræves, og før den slutter, spørger vi, om du vil fortsætte.",
       "button": "Tilføj et kort",
-      "hint": "Stripe tjekker kortet. Hvert kort forlænger kun en prøveperiode én gang.",
+      "hint": "Betalingsgatewayen tjekker kortet. Hvert kort forlænger kun en prøveperiode én gang.",
       "extended": "Færdig – din prøveperiode varer nu {days} dage. Kortet er gemt, og intet blev opkrævet.",
       "errors": {
         "generic": "Vi kunne ikke forlænge prøveperioden. Prøv igen.",

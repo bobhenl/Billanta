@@ -4348,7 +4348,7 @@
       "subscriptionMonth": "Abonnemang, debiteras månadsvis.",
       "subscriptionYear": "Abonnemang, debiteras årsvis.",
       "free": "Gratisplan. Uppgradera när du behöver mer.",
-      "pastDue": "Den senaste betalningen misslyckades. Stripe försöker igen; under tiden kan du byta betalningssätt i portalen."
+      "pastDue": "Den senaste betalningen misslyckades. Vi försöker igen; under tiden kan du byta betalningssätt i portalen."
     },
     "portal": "Hantera abonnemang",
     "choose": {
@@ -4405,7 +4405,7 @@
       "generic": "Något gick fel. Försök igen.",
       "billing_not_configured": "Kortbetalningar är inte påslagna än.",
       "already_subscribed": "Företaget har redan ett abonnemang. Du hanterar det högst upp på den här sidan.",
-      "no_stripe_customer": "Företaget har inget Stripe-abonnemang än.",
+      "no_stripe_customer": "Företaget har inget kortabonnemang än.",
       "bank_transfer_not_configured": "Banköverföring är inte påslagen än.",
       "too_many_pending_proformas": "Du har redan tre obetalda proformafakturor. Betala en av dem eller vänta tills vi har matchat den.",
       "forbidden": "Bara företagets ägare eller en administratör kan betala.",
@@ -4432,7 +4432,7 @@
       "price_not_configured": "Det här kan inte köpas med kort än. Försök igen senare eller betala med banköverföring.",
       "invalid_quantity": "Välj en mängd från 1 till 20."
     },
-    "portalHint": "I Stripe-portalen kan du byta kort eller faktureringsuppgifter och ladda ner fakturor.",
+    "portalHint": "I betalportalen kan du byta kort eller faktureringsuppgifter och ladda ner fakturor.",
     "sub": {
       "renewsOn": "Nästa betalning och förnyelse den {date}.",
       "endsOn": "Abonnemanget är uppsagt och upphör den {date}. Planen gäller fram till dess.",
@@ -4454,7 +4454,7 @@
       "body": "Lägg till ett kort så förlängs din provperiod till totalt {days} dagar. Inget debiteras, och innan den tar slut frågar vi om du vill fortsätta.",
       "bodyWithheld": "Vi kunde inte ge det här företaget provperioden utan kort. Med ett kort får du {days} dagar. Inget debiteras, och innan den tar slut frågar vi om du vill fortsätta.",
       "button": "Lägg till ett kort",
-      "hint": "Stripe kontrollerar kortet. Varje kort förlänger en provperiod bara en gång.",
+      "hint": "Betalleverantören kontrollerar kortet. Varje kort förlänger en provperiod bara en gång.",
       "extended": "Klart – din provperiod gäller nu i {days} dagar. Kortet är sparat och inget debiterades.",
       "errors": {
         "generic": "Vi kunde inte förlänga provperioden. Försök igen.",

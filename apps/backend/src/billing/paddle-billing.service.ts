@@ -3,12 +3,16 @@ import { ConfigService } from "@nestjs/config";
 // Value imports: Nest resolves these constructor params by their runtime class (see billing.service.ts).
 import { PaddleClient } from "./paddle.client";
 import {
+  isPaddlePlanOnceTransaction,
   isPaddleRefund,
   isPaddleSubscriptionEvent,
   paddleEventSubscriptionId,
   paddlePackLines,
   paddlePackReference,
   paddlePackRefund,
+  paddlePlanOnceLine,
+  paddlePlanOnceReference,
+  paddlePlanOnceReferralPayment,
   paddleSubscriptionAddons,
   paddleSubscriptionUpdate,
   paddleTransactionReferralPayment,
@@ -135,6 +139,7 @@ export class PaddleBillingService {
         const txn = event.data as unknown as PaddleTransaction;
         if (!txn.subscription_id) {
           await this.creditPacks(tenantId, txn);
+          await this.creditPlanOnce(tenantId, txn);
           return true;
         }
         if (txn.origin === "web") {
@@ -187,7 +192,28 @@ export class PaddleBillingService {
     }
   }
 
+  /**
+   * A month or a year of a plan paid once by card: credited from the item
+   * Paddle charged, like a paid plan proforma. creditPrepaidPlan marks the
+   * transaction in the same database transaction, so a redelivery (even
+   * under a new event id) credits nothing, and only a first credit counts
+   * towards the inviter's reward.
+   */
+  private async creditPlanOnce(tenantId: string, txn: PaddleTransaction): Promise<void> {
+    const line = paddlePlanOnceLine(txn, this.paddle.priceIds());
+    if (!line) return;
+    if (line.capped || line.mixed) this.logger.warn(`Paddle transaction ${txn.id}: unexpected plan items, crediting ${line.months} month(s) of ${line.plan}`);
+    const until = await this.tenantBilling.creditPrepaidPlan(tenantId, line.plan, line.months, paddlePlanOnceReference(txn.id), txn, usageDay());
+    if (!until) return;
+    const payment = paddlePlanOnceReferralPayment(txn, line.months);
+    if (payment) await this.tenantBilling.recordReferralPayment(tenantId, payment);
+  }
+
   private async applyRefund(tenantId: string, adj: PaddleAdjustment, txn: PaddleTransaction): Promise<void> {
+    if (isPaddlePlanOnceTransaction(txn, this.paddle.priceIds())) {
+      // A paid period is not shortened automatically (a refunded proforma is not either): staff decide.
+      this.logger.warn(`Paddle transaction ${txn.id}: a one-time plan payment was refunded – shorten tenant ${tenantId}'s prepaid period by hand if needed`);
+    }
     for (const { pack, units } of paddlePackRefund(adj, txn, this.paddle.priceIds())) {
       await this.tenantBilling.takeBackPackUnits(tenantId, paddlePackReference(txn.id, pack), units);
     }

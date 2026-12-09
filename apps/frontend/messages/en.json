@@ -4379,7 +4379,7 @@
       "subscriptionMonth": "Subscription, billed monthly.",
       "subscriptionYear": "Subscription, billed yearly.",
       "free": "Free plan. Upgrade whenever you need more.",
-      "pastDue": "The last payment failed. Stripe will retry it; meanwhile you can change the payment method in the portal."
+      "pastDue": "The last payment failed. We'll retry it; meanwhile you can change the payment method in the portal."
     },
     "portal": "Manage subscription",
     "choose": {
@@ -4389,16 +4389,39 @@
       "perMonth": "/ month",
       "billedYearly": "{total} per year",
       "billedMonthly": "billed every month",
-      "payCard": "Pay by card",
-      "renewCard": "Renew by card",
       "cardUnavailable": "Card payments aren't switched on yet.",
-      "cardTitle": "Card subscription – renews automatically, cheaper",
-      "cardBody": "Card, Apple Pay or Google Pay. Renews by itself, and you can cancel it here in one click.",
-      "transferTitle": "Bank transfer – no automatic renewal",
-      "transferBody": "A proforma with a QR code for a month or a year ahead, {percent} % more. We send a reminder before the period ends.",
-      "transferPrice": "By transfer {price} / month ({total})",
       "currency": "Currency",
-      "countryPrices": "The price and currency follow the country your company is registered in."
+      "countryPrices": "The price and currency follow the country your company is registered in.",
+      "interval": "Billing period",
+      "methodLabel": "How you pay",
+      "planLabel": "Plan",
+      "methods": {
+        "card": {
+          "title": "Card subscription",
+          "body": "The cheapest. Renews by itself, cancel in one click."
+        },
+        "once": {
+          "title": "One-off card payment",
+          "body": "Pay for {interval, select, year {a year} other {a month}} now, nothing renews."
+        },
+        "transfer": {
+          "title": "Bank transfer",
+          "body": "A proforma with a QR code, {percent} % more, no renewal."
+        },
+        "czkOnly": "Bank transfers are in Czech koruna only.",
+        "notInCurrency": "Not offered in this currency yet."
+      },
+      "current": "Your plan",
+      "popular": "Most popular",
+      "paidOnceYear": "{total} once for a year",
+      "paidOnceMonth": "{total} once for a month",
+      "cta": {
+        "card": "Subscribe to {plan} by card",
+        "once": "Pay for {plan} by card",
+        "transfer": "Issue a proforma for {plan}"
+      },
+      "compare": "Compare plans",
+      "priceMissing": "This plan isn't offered in this currency and period yet. Try another period or currency."
     },
     "terms": {
       "renewYearly": "The subscription renews automatically every year at the same price until you cancel it.",
@@ -4408,7 +4431,8 @@
       "transfer": "By bank transfer you pay a year ahead, {percent} % more than by card. Nothing renews by itself: 14 and 3 days before the end we e-mail you a new proforma with a QR code. The plan starts as soon as the payment reaches our account.",
       "transferMonthly": "By bank transfer you pay a month ahead, {percent} % more than by card. Nothing renews by itself: 14 and 3 days before the end we e-mail you a new proforma with a QR code.",
       "transferCzkOnly": "Bank transfer is available in CZK only.",
-      "vat": "Prices exclude VAT."
+      "vat": "Prices exclude VAT.",
+      "once": "A one-off payment doesn't renew. We send a reminder before the period ends, and you can pay again then."
     },
     "transfer": {
       "title": "Bank transfer payments",
@@ -4436,7 +4460,7 @@
       "generic": "Something went wrong. Please try again.",
       "billing_not_configured": "Card payments aren't switched on yet.",
       "already_subscribed": "The company already has a subscription. You manage it at the top of this page.",
-      "no_stripe_customer": "The company has no Stripe subscription yet.",
+      "no_stripe_customer": "The company has no card subscription yet.",
       "bank_transfer_not_configured": "Bank transfer isn't switched on yet.",
       "too_many_pending_proformas": "You already have three unpaid proformas. Pay one of them, or wait until we match it.",
       "forbidden": "Only the company's owner or an admin can pay.",
@@ -4461,9 +4485,11 @@
       "business_region_unsupported": "We don't sell paid plans and add-ons to companies in Québec yet. Our terms need a French version first.",
       "billing_provider_unavailable": "The payment provider isn't responding right now. Please try again in a moment.",
       "price_not_configured": "This item can't be bought by card yet. Try again later or pay by bank transfer.",
-      "invalid_quantity": "Choose a quantity from 1 to 20."
+      "invalid_quantity": "Choose a quantity from 1 to 20.",
+      "once_not_offered": "One-off card payments aren't offered yet.",
+      "currency_not_offered": "This item isn't offered in this currency yet."
     },
-    "portalHint": "In the Stripe portal you can change your card or billing details and download invoices.",
+    "portalHint": "In the payment portal you can change your card or billing details and download invoices.",
     "sub": {
       "renewsOn": "Next payment and renewal on {date}.",
       "endsOn": "The subscription is cancelled and ends on {date}. The plan keeps running until then.",
@@ -4485,7 +4511,7 @@
       "body": "Add a card and your trial grows to {days} days in total. Nothing is charged, and before it ends we ask whether you want to continue.",
       "bodyWithheld": "We could not give this company the no-card trial. With a card you get {days} days. Nothing is charged, and before it ends we ask whether you want to continue.",
       "button": "Add a card",
-      "hint": "Stripe checks the card. Each card extends a trial only once.",
+      "hint": "The payment gateway checks the card. Each card extends a trial only once.",
       "extended": "Done – your trial now runs for {days} days. The card is saved and nothing was charged.",
       "errors": {
         "generic": "We could not extend the trial. Please try again.",
@@ -4582,7 +4608,8 @@
       "heldTitle": "Your packs",
       "heldLeft": "{left} of {units} left, bought {date}",
       "packSuccess": "Payment received. The pack will be credited in a moment.",
-      "packCanceled": "The pack payment was canceled. Nothing was charged."
+      "packCanceled": "The pack payment was canceled. Nothing was charged.",
+      "currency": "Currency"
     },
     "portalHintPaddle": "In the Paddle portal you can change your card or billing details and download invoices."
   },

@@ -4349,7 +4349,7 @@
       "subscriptionMonth": "Abbonamento con fatturazione mensile.",
       "subscriptionYear": "Abbonamento con fatturazione annuale.",
       "free": "Piano Free. Passi a un piano superiore quando Le serve di più.",
-      "pastDue": "L'ultimo pagamento non è andato a buon fine. Stripe riproverà; nel frattempo può cambiare il metodo di pagamento nel portale."
+      "pastDue": "L'ultimo pagamento non è andato a buon fine. Riproveremo; nel frattempo può cambiare il metodo di pagamento nel portale."
     },
     "portal": "Gestisci abbonamento",
     "choose": {
@@ -4406,7 +4406,7 @@
       "generic": "Qualcosa è andato storto. Riprovi.",
       "billing_not_configured": "I pagamenti con carta non sono ancora attivi.",
       "already_subscribed": "L'azienda ha già un abbonamento. Lo gestisce in alto in questa pagina.",
-      "no_stripe_customer": "L'azienda non ha ancora un abbonamento Stripe.",
+      "no_stripe_customer": "L'azienda non ha ancora un abbonamento con carta.",
       "bank_transfer_not_configured": "Il bonifico bancario non è ancora attivo.",
       "too_many_pending_proformas": "Ha già tre fatture proforma non pagate. Ne paghi una oppure attenda che la abbiniamo.",
       "forbidden": "Solo il titolare o un amministratore dell'azienda può effettuare pagamenti.",
@@ -4433,7 +4433,7 @@
       "price_not_configured": "Questo articolo non si può ancora acquistare con carta. Riprova più tardi o paga con bonifico.",
       "invalid_quantity": "Scegli una quantità da 1 a 20."
     },
-    "portalHint": "Nel portale Stripe può cambiare la carta o i dati di fatturazione e scaricare le fatture.",
+    "portalHint": "Nel portale di pagamento può cambiare la carta o i dati di fatturazione e scaricare le fatture.",
     "sub": {
       "renewsOn": "Prossimo pagamento e rinnovo il {date}.",
       "endsOn": "L'abbonamento è disdetto e termina il {date}. Fino ad allora il piano resta attivo.",
@@ -4455,7 +4455,7 @@
       "body": "Aggiunga una carta e la Sua prova si estende a {days} giorni in totale. Non viene addebitato nulla e prima della scadenza Le chiediamo se desidera continuare.",
       "bodyWithheld": "Non abbiamo potuto concedere a questa azienda la prova senza carta. Con una carta ottiene {days} giorni. Non viene addebitato nulla e prima della scadenza Le chiediamo se desidera continuare.",
       "button": "Aggiungi una carta",
-      "hint": "Stripe verifica la carta. Ogni carta può estendere una prova una sola volta.",
+      "hint": "Il gateway di pagamento verifica la carta. Ogni carta può estendere una prova una sola volta.",
       "extended": "Fatto – ora la Sua prova dura {days} giorni. La carta è salvata e non è stato addebitato nulla.",
       "errors": {
         "generic": "Non è stato possibile estendere la prova. Riprovi.",

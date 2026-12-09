@@ -13,14 +13,19 @@ import {
   PACK_KEYS,
   RECURRING_ADDON_KEYS,
   addonOnPlan,
-  addonPeriodPriceMinor,
-  addonPriceList,
-  addonUnitPriceMinor,
   packOnPlan,
   type PackKey,
-  type PlanCurrency,
   type RecurringAddonKey,
 } from "./plans";
+import {
+  addonPriceListFor,
+  cardAddonPeriodPriceMinor,
+  cardAddonUnitPriceMinor,
+  cardCurrencyOf,
+  checkoutTerms,
+  offeredCheckoutCurrency,
+  type CardCurrency,
+} from "./plan-currencies";
 import { paddleAddonChange, paddlePackCheckout, paddleSubscriptionAddons } from "./paddle";
 import { PaddleClient } from "./paddle.client";
 import { STRIPE_CLIENT } from "./stripe-client.provider";
@@ -87,9 +92,14 @@ export class AddonsService {
     const payee = platformBillingEntity();
     const holdings = await addonHoldings(db, tenantId, today);
     const onCard = summary.source === "subscription" && Boolean(t.stripeSubscriptionId || t.paddleSubscriptionId);
+    // Packs and add-ons are sold in the currencies the company may buy a plan in, on the same terms.
+    const terms = checkoutTerms(t.country);
     return {
       plan: summary.plan,
-      prices: addonPriceList(),
+      prices: addonPriceListFor(terms.currencies),
+      currencies: terms.currencies,
+      defaultCurrency: terms.defaultCurrency,
+      currencyLocked: terms.locked,
       balances: await packBalances(db, tenantId),
       packs: holdings.packs.map((p) => ({ ...p, left: p.units - p.used })),
       addons: holdings.addons,
@@ -98,6 +108,8 @@ export class AddonsService {
         enabled: this.subscriptions.cardConfigured || Boolean(onCard && t.paddleSubscriptionId),
         // Card add-ons ride on the plan's subscription, in its currency and interval.
         subscription: onCard ? { currency: t.subscriptionCurrency, interval: t.subscriptionInterval } : null,
+        // Configured Paddle keys (pack.*, addon.*); null with Stripe, which prices everything itself.
+        priceKeys: this.subscriptions.cardPriceKeys(terms.tier),
       },
       bankTransfer: payee
         ? {
@@ -131,10 +143,11 @@ export class AddonsService {
     db: TenantDb,
     tenantId: string,
     email: string | undefined,
-    input: { pack: PackKey; quantity: number; currency: PlanCurrency; locale?: string },
+    input: { pack: PackKey; quantity: number; currency: CardCurrency; locale?: string },
   ): Promise<{ url: string }> {
     if (!this.subscriptions.cardConfigured) throw new ServiceUnavailableException("billing_not_configured");
     const { t, evidence } = await this.buyer(db, tenantId, { kind: "pack", key: input.pack });
+    if (!offeredCheckoutCurrency(input.currency, t.country)) throw new BadRequestException("currency_not_offered");
     if (this.subscriptions.provider === "paddle") return this.paddlePackCheckout(db, t, evidence, input);
     const lang = siteLocale(input.locale);
     const customer = await this.subscriptions.billingCustomer(db, t, email, evidence, input.locale);
@@ -150,7 +163,7 @@ export class AddonsService {
           quantity: input.quantity,
           price_data: {
             currency: input.currency.toLowerCase(),
-            unit_amount: addonUnitPriceMinor({ kind: "pack", key: input.pack }, input.currency),
+            unit_amount: cardAddonUnitPriceMinor({ kind: "pack", key: input.pack }, input.currency),
             product_data: { name: PACK_NAMES[input.pack] },
           },
         },
@@ -187,7 +200,7 @@ export class AddonsService {
     db: TenantDb,
     t: { id: string; paddleCustomerId: string | null },
     evidence: BuyerEvidence,
-    input: { pack: PackKey; quantity: number; currency: PlanCurrency; locale?: string },
+    input: { pack: PackKey; quantity: number; currency: CardCurrency; locale?: string },
   ): Promise<{ url: string }> {
     const secret = this.config.get<string>("PADDLE_WEBHOOK_SECRET");
     if (!secret) throw new ServiceUnavailableException("billing_not_configured");
@@ -264,10 +277,10 @@ export class AddonsService {
     const { sub } = await this.subscriptions.liveSubscription(db, tenantId);
     if (sub.status === "past_due") throw new ConflictException("subscription_past_due");
     const plan = subscriptionItem(sub);
-    const currency = plan?.price.currency.toUpperCase();
+    const currency = cardCurrencyOf(plan?.price.currency);
     const rawInterval: string | undefined = plan?.price.recurring?.interval;
     const interval = rawInterval === "month" || rawInterval === "year" ? rawInterval : null;
-    if (!plan || (currency !== "CZK" && currency !== "EUR") || !interval) {
+    if (!plan || !currency || !interval) {
       throw new BadRequestException("subscription_not_changeable");
     }
     const current = sub.items.data.find((i) => i.metadata?.addon === addon) ?? null;
@@ -286,7 +299,7 @@ export class AddonsService {
       await this.changeAddonItem(sub.id, current, quantity, proration_behavior, pay, async () => ({
         currency: plan.price.currency,
         product: await this.addonProduct(addon),
-        unit_amount: addonPeriodPriceMinor(addon, currency, interval),
+        unit_amount: cardAddonPeriodPriceMinor(addon, currency, interval),
         recurring: { interval },
       }), addon);
     } catch (err) {

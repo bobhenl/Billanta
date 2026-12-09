@@ -1,14 +1,15 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Building2, CreditCard, ExternalLink, Loader2, Repeat, RotateCcw } from 'lucide-react';
+import { CreditCard, ExternalLink, Loader2, Repeat, RotateCcw } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
 import { buttonClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import type { PaidPlanKey, PlanSummary } from '@/lib/plan';
 import { cn } from '@/lib/utils';
-import { cancelSubscription, openPortal, requestBankTransfer, resumeSubscription, startCheckout, startTrialCard, switchInterval, type SubscriptionInfo } from './actions';
+import { cancelSubscription, openPortal, resumeSubscription, startTrialCard, switchInterval, type SubscriptionInfo } from './actions';
+import { PlanChooser } from './plan-chooser';
 
 /** CZK and EUR, plus the extra currencies the backend lists in `prices` once PLAN_EXTRA_CURRENCIES is on. */
 type Currency = string;
@@ -62,7 +63,16 @@ export interface BillingStatus {
   transferPrices: Record<PaidPlanKey, Partial<Record<Currency, { monthly: number; yearly: number }>>>;
   transferSurchargePercent: number;
   /** `provider` sells new subscriptions (BILLING_PROVIDER); missing from an older backend means Stripe. */
-  card: { enabled: boolean; provider?: 'stripe' | 'paddle' };
+  card: {
+    enabled: boolean;
+    provider?: 'stripe' | 'paddle';
+    /**
+     * Configured Paddle prices, tier suffix dropped (`plus.year.EUR`,
+     * `plan_once.plus.year.EUR`): a card option without one is not offered.
+     * Null or missing (Stripe, an older backend): everything is priced.
+     */
+    priceKeys?: string[] | null;
+  };
   /**
    * A card saved through Stripe (nothing charged) makes the trial `totalDays`
    * long. `withheld`: the no-card trial was refused or ended; never says why.
@@ -82,19 +92,10 @@ export interface BillingStatus {
   buyer?: string;
 }
 
-const PAID: PaidPlanKey[] = ['start', 'plus', 'business'];
-
-/** Current plan, the plan picker (card or transfer) and the proformas. Paying is for owners and admins. */
-export function BillingPanel({ status, locale, readOnly }: { status: BillingStatus; locale: string; readOnly: boolean }) {
+/** Current plan, the plan picker (plan-chooser.tsx) and the proformas. Paying is for owners and admins. */
+export function BillingPanel({ status, locale, readOnly, highlights }: { status: BillingStatus; locale: string; readOnly: boolean; highlights: Record<PaidPlanKey, string[]> }) {
   const t = useTranslations('billing');
   const format = useFormatter();
-  const [interval, setInterval] = useState<Interval>('year');
-  // The currency of the company's registered country (the backend picks it); outside the EU/EEA with
-  // country prices on it is the only one offered, so koruna may be missing even in Czech.
-  const [currency, setCurrency] = useState<Currency>(() => {
-    const wanted = status.defaultCurrency ?? (locale === 'cs' ? 'CZK' : 'EUR');
-    return wanted in status.prices.plus ? wanted : (Object.keys(status.prices.plus)[0] ?? 'EUR');
-  });
   const [pending, startTransition] = useTransition();
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -104,8 +105,6 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
   const planName = (key: string) => t(`planNames.${key}`);
   // A live Stripe subscription is changed or cancelled in the portal, not bought again.
   const subscribed = plan.source === 'subscription';
-  // Proformas are in CZK only; the interval toggle picks a month or a year up front.
-  const transferOk = status.bankTransfer.enabled && currency === 'CZK';
   const [confirmCancel, setConfirmCancel] = useState(false);
   const sub = subscribed ? status.subscription : null;
   const subPlan = plan.paidPlan && plan.paidPlan !== 'free' ? plan.paidPlan : null;
@@ -115,7 +114,6 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
   // The list the subscription was sold at (the backend reads it from Stripe); status.prices is today's list for new checkouts.
   const subPrice = sub?.planPrices ?? (subPlan ? status.prices[subPlan][subCurrency] : undefined);
   const switchPrice = subPrice && otherInterval ? money(otherInterval === 'year' ? subPrice.yearly : subPrice.monthly, subCurrency) : '';
-  const currencies = Object.keys(status.prices.plus);
 
   const proformaLabel = (p: Proforma) => {
     const qty = p.quantity && p.quantity > 1 ? `${p.quantity}× ` : '';
@@ -269,114 +267,7 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
         </section>
       )}
 
-      {!subscribed && (
-        <section className="rounded-xl border border-border bg-card p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-bold">{t('choose.title')}</h2>
-            <div className="flex flex-wrap gap-2 text-sm">
-              <Toggle
-                value={interval}
-                onChange={setInterval}
-                options={[
-                  ['year', t('choose.yearly')],
-                  ['month', t('choose.monthly')]
-                ]}
-              />
-              {currencies.length > 2 ? (
-                <select value={currency} onChange={(e) => setCurrency(e.target.value)} aria-label={t('choose.currency')} className="rounded-full border border-border bg-background px-3 py-1 font-semibold">
-                  {currencies.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
-                </select>
-              ) : (
-                <Toggle value={currency} onChange={setCurrency} options={currencies.map((c) => [c, c] as [string, string])} />
-              )}
-            </div>
-          </div>
-          {status.currencyLocked && <p className="mt-2 text-xs text-muted-foreground">{t('choose.countryPrices')}</p>}
-
-          {/* The titles carry the difference; the details repeat the terms below, so they sit behind (i). */}
-          <div className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-            <div className="flex items-start gap-2 rounded-lg bg-primary/[0.06] p-2.5">
-              <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              <InfoHint hint={t('choose.cardBody')} className="min-w-0 flex-1" rowClassName="items-start">
-                <span className="font-semibold">{t('choose.cardTitle')}</span>
-              </InfoHint>
-            </div>
-            {status.bankTransfer.enabled && (
-              <div className="flex items-start gap-2 rounded-lg border border-border p-2.5">
-                <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                <InfoHint hint={t('choose.transferBody', { percent: status.transferSurchargePercent })} className="min-w-0 flex-1" rowClassName="items-start">
-                  <span className="font-semibold">{t('choose.transferTitle')}</span>
-                </InfoHint>
-              </div>
-            )}
-          </div>
-
-          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-            {PAID.map((key) => {
-              const price = status.prices[key][currency] ?? { monthly: 0, yearly: 0 };
-              const perMonth = interval === 'year' ? price.yearly : price.monthly;
-              const total = interval === 'year' ? price.yearly * 12 : price.monthly;
-              const tPrice = status.transferPrices[key][currency] ?? { monthly: 0, yearly: 0 };
-              const tTotal = interval === 'year' ? tPrice.yearly * 12 : tPrice.monthly;
-              const current = plan.paidPlan === key;
-              return (
-                <li key={key} className={cn('flex flex-col rounded-lg border p-3', key === 'plus' ? 'border-primary/50' : 'border-border')}>
-                  <p className="font-bold">{planName(key)}</p>
-                  <p className="mt-1 text-lg font-extrabold">
-                    {money(perMonth, currency)}
-                    <span className="text-sm font-normal text-muted-foreground"> {t('choose.perMonth')}</span>
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {interval === 'year' ? t('choose.billedYearly', { total: money(total, currency) }) : t('choose.billedMonthly')}
-                  </p>
-                  <div className="mt-3 flex flex-col gap-2">
-                    <button
-                      type="button"
-                      disabled={readOnly || pending || !status.card.enabled}
-                      onClick={() => act(`card-${key}`, () => startCheckout(key, interval, currency))}
-                      className={key === 'plus' ? buttonClass.primary : buttonClass.secondary}
-                    >
-                      {busy === `card-${key}` ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <CreditCard className="h-4 w-4" aria-hidden="true" />}
-                      {current ? t('choose.renewCard') : t('choose.payCard')}
-                    </button>
-                    {transferOk && (
-                      <>
-                      <p className="mt-1 border-t border-border pt-2 text-xs text-muted-foreground">
-                        {t('choose.transferPrice', { price: money(interval === 'year' ? tPrice.yearly : tPrice.monthly, currency), total: money(tTotal, currency) })}
-                      </p>
-                      <button
-                        type="button"
-                        disabled={readOnly || pending}
-                        onClick={() =>
-                          act(`bank-${key}`, () => requestBankTransfer(key, interval === 'year' ? 12 : 1), () => toast({ text: t('transfer.created'), tone: 'ok' }))
-                        }
-                        className={buttonClass.ghost}
-                      >
-                        {busy === `bank-${key}` ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Building2 className="h-4 w-4" aria-hidden="true" />}
-                        {t('transfer.button')}
-                      </button>
-                      </>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-
-          {!status.card.enabled && <p className="mt-3 text-sm text-muted-foreground">{t('choose.cardUnavailable')}</p>}
-          <div className="mt-4 flex flex-col gap-1.5 text-xs text-muted-foreground">
-            <p>{t(interval === 'year' ? 'terms.renewYearly' : 'terms.renewMonthly')}</p>
-            <p>{t('terms.cancel')}</p>
-            <p>{t('terms.methods')}</p>
-            {status.bankTransfer.enabled && (
-              <p>{t(!transferOk ? 'terms.transferCzkOnly' : interval === 'year' ? 'terms.transfer' : 'terms.transferMonthly', { percent: status.transferSurchargePercent })}</p>
-            )}
-            <p>{t('terms.vat')}</p>
-          </div>
-        </section>
-      )}
+      {!subscribed && <PlanChooser status={status} locale={locale} readOnly={readOnly} pending={pending} busy={busy} act={act} highlights={highlights} />}
 
       {status.proformas.length > 0 && (
         <section className="rounded-xl border border-border bg-card p-4 sm:p-5">
@@ -440,21 +331,3 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
   );
 }
 
-function Toggle<V extends string>({ value, onChange, options }: { value: V; onChange: (v: V) => void; options: [V, string][] }) {
-  return (
-    <div role="radiogroup" className="inline-flex rounded-full border border-border p-0.5">
-      {options.map(([v, label]) => (
-        <button
-          key={v}
-          type="button"
-          role="radio"
-          aria-checked={value === v}
-          onClick={() => onChange(v)}
-          className={cn('rounded-full px-3 py-1 font-semibold', value === v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  );
-}
