@@ -12,7 +12,6 @@ let front: {
   entryHref: (layout: Layout, key: string) => string | null;
   slugTarget: (rows: Row[], layout: Layout, locale: string, slug: string) => string | null;
   pageLocales: (rows: Row[], layout: Layout, path: string, candidates: string[]) => string[];
-  changelogSitemapPages: (rows: Row[], candidates: string[]) => { path: string; locales: string[]; lastModified: Record<string, string> }[];
   quarterOf: (iso: string) => string;
 };
 
@@ -112,19 +111,4 @@ describe("changelog indexing and sitemap", () => {
     expect(front.pageLocales(ROWS, layout, "/changelog/2026-q1", LOCALES)).toEqual([]);
   });
 
-  it("lists pages, never one URL per entry, with the same languages the page indexes", () => {
-    const pages = front.changelogSitemapPages(ROWS, LOCALES);
-    expect(pages.map((p) => p.path)).toEqual(["/changelog", "/changelog/2026-q2", "/changelog/2025-q4"]);
-    const layout = front.changelogLayout(ROWS);
-    for (const p of pages) expect(p.locales).toEqual(front.pageLocales(ROWS, layout, p.path, LOCALES));
-    const slugs = ROWS.map((r) => r.slug);
-    for (const p of pages) expect(slugs.some((s) => p.path.includes(s))).toBe(false);
-  });
-
-  it("dates each language of a page by its own newest edit", () => {
-    const main = front.changelogSitemapPages(ROWS, LOCALES).find((p) => p.path === "/changelog")!;
-    expect(main.lastModified).toEqual({ cs: "2026-11-25T09:00:00Z", en: "2026-11-22T09:00:00Z" });
-    const q2 = front.changelogSitemapPages(ROWS, LOCALES).find((p) => p.path === "/changelog/2026-q2")!;
-    expect(q2.lastModified).toEqual({ cs: "2026-06-30T09:00:00Z", en: "2026-07-06T09:00:00Z" });
-  });
 });

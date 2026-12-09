@@ -260,7 +260,9 @@
             "U českého DIČ ukážeme, jestli je firma plátce DPH a jestli ji Finanční správa vede jako nespolehlivého plátce. U ostatních zemí VIES řekne jen, jestli je DIČ platné.",
             "Podle názvu hledáme v ARES a RPO. Pro firmy z jiných zemí vyberte jejich registr.",
             "V Billantě se odběratel podle IČO nebo DIČ doplní sám přímo na faktuře.",
-            "Jak to funguje"
+            "Jak to funguje",
+            "Vyhledání firmy podle daňového čísla nebo názvu",
+            "Ověřte DIČ v evropském registru VIES nebo najděte firmu podle názvu v obchodním rejstříku, než jí vystavíte fakturu."
           ]
         },
         "sk": {
@@ -273,7 +275,9 @@
             "Pri českom DIČ ukážeme, či je firma platiteľ DPH a či ju finančná správa vedie ako nespoľahlivého platiteľa. Pri ostatných krajinách VIES povie iba to, či je IČ DPH platné.",
             "Podľa názvu hľadáme v RPO a ARES. Pre firmy z iných krajín vyberte ich register.",
             "V Billante sa odberateľ podľa IČO alebo IČ DPH doplní sám priamo na faktúre.",
-            "Ako to funguje"
+            "Ako to funguje",
+            "Vyhľadanie firmy podľa daňového čísla alebo názvu",
+            "Overte IČ DPH v európskom registri VIES alebo nájdite firmu podľa názvu v obchodnom registri skôr, než jej vystavíte faktúru."
           ]
         }
       }
@@ -318,7 +322,8 @@
             "Splatnost se počítá v kalendářních dnech od data vystavení, víkendy a svátky se nepřeskakují.",
             "Svátky počítáme pro každý rok zvlášť, včetně Velkého pátku a Velikonočního pondělí.",
             "Mezi podnikateli lze splatnost delší než 60 dní sjednat jen výslovně a jen tehdy, když není vůči věřiteli hrubě nespravedlivá (§ 1963 občanského zákoníku).",
-            "Jak to funguje"
+            "Jak to funguje",
+            "Spočítejte splatnost faktury z data vystavení a lhůty, s vyznačenými víkendy a svátky."
           ]
         },
         "sk": {
@@ -330,7 +335,8 @@
             "Splatnosť sa počíta v kalendárnych dňoch od dátumu vyhotovenia, víkendy a sviatky sa nepreskakujú.",
             "Sviatky počítame pre každý rok zvlášť vrátane Veľkého piatku a Veľkonočného pondelka. Zohľadňujeme aj to, že 1. september a 17. november už od roku 2025 nie sú dňami pracovného pokoja.",
             "Medzi podnikateľmi možno splatnosť dlhšiu ako 60 dní dohodnúť len výslovne a len vtedy, ak nie je voči veriteľovi hrubo nespravodlivá (§ 340b Obchodného zákonníka).",
-            "Ako to funguje"
+            "Ako to funguje",
+            "Vypočítajte splatnosť faktúry z dátumu vystavenia a lehoty, s vyznačenými víkendmi a sviatkami."
           ]
         }
       }
@@ -1166,7 +1172,8 @@
       },
       "reports": {
         "title": "Exporty pro účetní",
-        "description": "CSV a XML pro Pohodu a Money S3 za měsíc, kvartál nebo rok."
+        "description": "CSV a XML pro Pohodu a Money S3 za měsíc, kvartál nebo rok.",
+        "descriptionGeneric": "Exporty CSV pro účetní za měsíc, kvartál nebo rok."
       },
       "ai": {
         "title": "AI asistent",
@@ -1192,7 +1199,8 @@
       },
       "reports": {
         "title": "Exporty pre účtovníka",
-        "description": "CSV a XML pre Pohodu a Money S3 za mesiac, kvartál alebo rok."
+        "description": "CSV a XML pre Pohodu a Money S3 za mesiac, kvartál alebo rok.",
+        "descriptionGeneric": "Exporty CSV pre účtovníka za mesiac, kvartál alebo rok."
       },
       "ai": {
         "title": "AI asistent",
