@@ -106,7 +106,7 @@ export type PublicListingRow = {
   contact_email: string | null;
   website: string | null;
   profile_slug: string | null;
-  /** The company's tax country (migration 0156). */
+  /** The company's tax country (migration 0158). */
   country: string | null;
 };
 
@@ -141,7 +141,7 @@ export function toPublicListing(row: PublicListingRow): PublicListing {
     contactEmail: row.contact_email,
     website: row.website,
     profileSlug: row.profile_slug,
-    // Before 0156 the function had no country column; every listing then was Czech or Slovak.
+    // Before 0158 the function had no country column; every listing then was Czech or Slovak.
     country: (row.country ?? "CZ").trim().toUpperCase(),
   };
 }

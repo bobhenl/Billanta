@@ -18,7 +18,7 @@ export interface DirectoryListing {
   name: string;
   tagline: string | null;
   trade: DirectoryTrade;
-  /** Czech or Slovak municipality slug (the town pages); null for a company elsewhere (0156). */
+  /** Czech or Slovak municipality slug (the town pages); null for a company elsewhere (0158). */
   town: string | null;
   /** The address city, only when the owner shows the address on the profile. */
   city: string | null;

@@ -113,7 +113,7 @@ export const publicProfileSchema = z
     // is read only through public_directory_profiles() (migration 0077).
     // Towns are Czech and Slovak municipalities, so the schema asks only for
     // the trade; directoryTownMissing() asks for the town where there is one
-    // to pick (0156).
+    // to pick (0158).
     directory: z
       .object({
         enabled: z.boolean().default(false),

@@ -42,14 +42,14 @@ describe("public accountant directory", () => {
     expect(body).not.toMatch(/referral_program/);
   });
 
-  // The page lists the visitor's country (0156); the country is the company's,
+  // The page lists the visitor's country (0158); the country is the company's,
   // so a listing cannot claim another one. Dropping and recreating the
   // function must not lose the grants either.
   it("says which country each listing belongs to, with the grants re-applied", () => {
     const body = latestFunction("public_accountant_listings").replace(/\s+/g, " ");
     expect(body).toMatch(/country char\(2\)/);
     expect(body).toMatch(/l\.reviewed_at, t\.country FROM/);
-    const migration = readFileSync(join(MIGRATIONS, "0156_directories_by_country.sql"), "utf8");
+    const migration = readFileSync(join(MIGRATIONS, "0158_directories_by_country.sql"), "utf8");
     expect(migration).toMatch(/REVOKE ALL ON FUNCTION public_accountant_listings\(\) FROM PUBLIC/);
     expect(migration).toMatch(/GRANT EXECUTE ON FUNCTION public_accountant_listings\(\) TO faktur_app/);
   });

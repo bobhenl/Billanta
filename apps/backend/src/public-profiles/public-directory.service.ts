@@ -6,7 +6,7 @@ import { filterDirectory, toDirectoryListing, type DirectoryListing, type Direct
 /**
  * The business directory (/directory and the town pages): public profiles
  * whose owners opted in. Read only through the SECURITY DEFINER function of
- * migrations 0077 and 0156, which return nothing but the listed, public fields.
+ * migrations 0077 and 0158, which return nothing but the listed, public fields.
  */
 @Injectable()
 export class PublicDirectoryService {
