@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useState, useTransition } from 'react';
-import { Building2, ChevronDown, CreditCard, History, Landmark, Loader2, Pencil, Plus, RefreshCw, ShieldCheck, Trash2, Wallet } from 'lucide-react';
+import { Building2, ChevronDown, Coins, CreditCard, FileUp, History, Landmark, Loader2, Pencil, Plus, RefreshCw, ShieldCheck, Trash2, Wallet } from 'lucide-react';
 import { useFormatter, useLocale, useNow, useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
 import { toast } from '@/components/toaster';
 import { useCanDo, useCanWrite } from '@/components/access-provider';
 import { Link, useRouter } from '@/i18n/navigation';
-import { isLegacyCountry } from '@faktur/cz-compliance';
 import { importWordsOf, type BankRule } from '@/lib/bank-rules';
+import { bankCopyKey, bankSourcesFor, psd2CardText, psd2ExampleBanks, psd2Reach } from '@/lib/bank-sources';
 import { bankProvidersFor, psd2DefaultCountry } from '@/lib/country-ui';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
@@ -104,7 +104,19 @@ export function BankConnections({
   const [label, setLabel] = useState('');
   const [country, setCountry] = useState(() => psd2DefaultCountry(psd2.countries, taxCountry));
   const providers = bankProvidersFor(taxCountry, psd2.available);
-  const legacy = isLegacyCountry(taxCountry);
+  // The chooser also offers the two file uploads: a bank statement (the /bank
+  // write right, like the upload button) and platform payout exports, which
+  // write invoice and expense drafts.
+  const canInvoice = useCanDo('invoices.create');
+  const canExpense = useCanDo('expenses.create');
+  const sources = bankSourcesFor(taxCountry, psd2.available, {
+    statement: canWriteBank,
+    payouts: canInvoice && canExpense
+  });
+  const reach = psd2Reach(taxCountry, psd2);
+  const psd2Text = psd2CardText(taxCountry, reach);
+  // Hints that name the Czech variable symbol or OSVČ read a neutral variant abroad.
+  const local = (key: string) => t(bankCopyKey(key, taxCountry));
   const locale = useLocale();
   const countryName = (code: string) => {
     try {
@@ -283,7 +295,7 @@ export function BankConnections({
   return (
     <section className="mt-6 rounded-xl border border-border bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <InfoHint hint={psd2.available ? t('psd2.hint') : t('hint')} label={t('title')}>
+        <InfoHint hint={local(psd2.available ? 'psd2.hint' : 'hint')} label={t('title')}>
           <h2 className="flex items-center gap-2 text-sm font-bold">
             <Landmark className="h-4 w-4 text-primary" />
             {t('title')}
@@ -303,23 +315,39 @@ export function BankConnections({
 
       {mode === 'choose' && (
         <div className="anim-fade mt-3">
-          <p className="text-xs font-semibold">{t('chooseProvider')}</p>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="text-xs font-semibold">{t('chooseSource')}</p>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {(
               [
-                // The PSD2 card names Czech and Slovak banks as examples; elsewhere it stays generic.
-                { key: 'psd2', icon: Building2, title: t('providers.psd2.title'), text: t(legacy ? 'providers.psd2.text' : 'providers.psd2.textGeneric') },
+                // The PSD2 card names the company's own banks; outside the EEA it says PSD2 does not reach them.
+                {
+                  key: 'psd2',
+                  icon: Building2,
+                  title: t('providers.psd2.title'),
+                  text:
+                    psd2Text === 'examples'
+                      ? t('providers.psd2.textExamples', { banks: (psd2ExampleBanks(taxCountry) ?? []).join(', ') })
+                      : t(psd2Text === 'abroad' ? 'providers.psd2.textAbroad' : 'providers.psd2.textGeneric')
+                },
                 { key: 'fio', icon: Landmark, title: t('providers.fio.title'), text: t('providers.fio.text') },
                 { key: 'paypal', icon: Wallet, title: t('providers.paypal.title'), text: t('providers.paypal.text') },
-                { key: 'stripe', icon: CreditCard, title: t('providers.stripe.title'), text: t('providers.stripe.text') }
+                { key: 'stripe', icon: CreditCard, title: t('providers.stripe.title'), text: t('providers.stripe.text') },
+                { key: 'statement', icon: FileUp, title: t('providers.statement.title'), text: t('providers.statement.text') },
+                { key: 'payouts', icon: Coins, title: t('providers.payouts.title'), text: t('providers.payouts.text') }
               ] as const
             )
-              .filter((p) => providers.includes(p.key))
+              .filter((p) => sources.includes(p.key))
               .map(({ key, icon: Icon, title, text }) => (
               <button
                 key={key}
                 type="button"
-                onClick={() => setMode(key)}
+                onClick={() =>
+                  key === 'statement'
+                    ? document.getElementById(STATEMENT_INPUT_ID)?.click()
+                    : key === 'payouts'
+                      ? router.push('/bank/payouts')
+                      : setMode(key)
+                }
                 className="flex flex-col items-start gap-1 rounded-lg border border-border bg-background p-3 text-left hover:border-primary hover:bg-accent/40"
               >
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
@@ -330,6 +358,7 @@ export function BankConnections({
               </button>
             ))}
           </div>
+          {reach === 'abroad' && <p className="mt-2 text-[11px] text-muted-foreground">{t('psd2Abroad', { country: countryName(taxCountry.toUpperCase()) })}</p>}
           {!psd2.available && (
             <p className="mt-2 text-[11px] text-muted-foreground">
               {t('otherBanks')}{' '}
@@ -611,7 +640,7 @@ export function BankConnections({
             {(['business', 'personal'] as const).map((type) => (
               <label key={type} className="inline-flex items-center gap-1.5">
                 <input type="radio" name="psuType" checked={psuType === type} onChange={() => setPsuType(type)} className="accent-primary" />
-                {t(type === 'business' ? 'psd2.business' : 'psd2.personal')}
+                {type === 'business' ? t('psd2.business') : local('psd2.personal')}
               </label>
             ))}
           </fieldset>
@@ -698,7 +727,7 @@ export function BankConnections({
               {t('cancel')}
             </button>
           </div>
-          <p className="text-[11px] text-muted-foreground sm:col-span-3">{t('paypal.note')}</p>
+          <p className="text-[11px] text-muted-foreground sm:col-span-3">{local('paypal.note')}</p>
         </form>
       )}
 
@@ -745,7 +774,7 @@ export function BankConnections({
               {t('cancel')}
             </button>
           </div>
-          <p className="text-[11px] text-muted-foreground sm:col-span-2">{t('stripe.note')}</p>
+          <p className="text-[11px] text-muted-foreground sm:col-span-2">{local('stripe.note')}</p>
         </form>
       )}
 

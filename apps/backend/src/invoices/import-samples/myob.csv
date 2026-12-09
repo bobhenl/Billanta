@@ -1,0 +1,7 @@
+Co./Last Name,First Name,Addr 1 - Line 1,Inclusive,Invoice #,Date,Customer PO,Description,Account #,Amount,Inc-Tax Amount,Tax Code,Non-GST Amount,GST Amount,Sale Status,Currency Code,Exchange Rate,Amount Paid,Payment Method,Card Number,BSB,Account Number,Card ID,Record ID
+Wattle Creek Bakery Pty Ltd,,12 Example Rd,,00000041,3/09/2025,,Website build,4-1000,2000.00,2200.00,GST,0.00,200.00,I,AUD,1,2200.00,,,,,*None,101
+Wattle Creek Bakery Pty Ltd,,12 Example Rd,,00000041,3/09/2025,,Hosting for a year,4-1000,300.00,330.00,GST,0.00,30.00,I,AUD,1,2200.00,,,,,*None,101
+
+Smith,Jo,4 Sample St,,00000042,18/09/2025,,Logo design,4-1000,500.00,550.00,GST,0.00,50.00,I,AUD,1,0.00,,,,,*None,102
+
+Kiwi Trails Ltd,,1 Demo Lane,,00000043,30/09/2025,,Export consulting,4-1000,800.00,800.00,FRE,800.00,0.00,I,AUD,1,0.00,,,,,*None,103

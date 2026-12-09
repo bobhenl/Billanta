@@ -1277,7 +1277,9 @@
         "failedTitle": "The bank could not be connected",
         "back": "Back to bank",
         "bankFallback": "Bank",
-        "backfillHint": "Over PSD2, {provider} usually gives 90 days of history. Longer history is mostly available right after you sign in at the bank again (Renew consent). Older payments are only matched to invoices, and the import rules apply to them. Anything already in Billanta is not downloaded again."
+        "backfillHint": "Over PSD2, {provider} usually gives 90 days of history. Longer history is mostly available right after you sign in at the bank again (Renew consent). Older payments are only matched to invoices, and the import rules apply to them. Anything already in Billanta is not downloaded again.",
+        "hintGeneric": "Incoming payments from your bank or PayPal are downloaded and matched to invoices by the invoice number in the payment and by amount. With PSD2 you give the bank read-only consent (90–180 days) and accounts sync about every 6 hours. Nothing can be paid through the connection.",
+        "personalGeneric": "Personal"
       },
       "paypal": {
         "connect": "Connect PayPal",
@@ -1295,7 +1297,8 @@
         "backfillRun": "Sync",
         "backfillDone": "Downloaded {total, plural, one {# older payment} other {# older payments}}, {matched} matched.",
         "backfillNothing": "No new older payments. Everything {provider} has for that period is already in Billanta.",
-        "backfillNets": "Filled in the amount after currency conversion for {count, plural, one {# payment} other {# payments}}."
+        "backfillNets": "Filled in the amount after currency conversion for {count, plural, one {# payment} other {# payments}}.",
+        "noteGeneric": "Payments match by the invoice number in the note and by amount. The PayPal fee is booked on the invoice. PayPal shows payments with up to a 3-hour delay."
       },
       "connectBank": "Connect a bank",
       "chooseProvider": "What do you want to connect?",
@@ -1303,7 +1306,9 @@
         "psd2": {
           "title": "Bank over PSD2",
           "text": "ČSOB, KB, Tatra banka, Revolut and other EEA banks.",
-          "textGeneric": "Your bank and others across the EEA, read-only."
+          "textGeneric": "Your bank and others across the EEA, read-only.",
+          "textExamples": "{banks} and other EEA banks, read-only.",
+          "textAbroad": "EEA banks only. Not available for your country yet."
         },
         "fio": {
           "title": "Fio banka",
@@ -1316,6 +1321,14 @@
         "stripe": {
           "title": "Stripe",
           "text": "Read-only restricted key; the fee is booked on the invoice."
+        },
+        "statement": {
+          "title": "Bank statement",
+          "text": "A file from your online banking: CSV, CAMT, OFX or MT940."
+        },
+        "payouts": {
+          "title": "Platform payouts",
+          "text": "Payout exports from Tebex, Paddle, Gumroad and other platforms."
         }
       },
       "syncPending": "Fio is ready. Payments come with the next sync, try again in 30 seconds.",
@@ -1323,7 +1336,8 @@
         "key": "Restricted key (rk_…)",
         "keyHint": "In the Stripe Dashboard (Developers → API keys → Create restricted key) create a restricted key with Read access to Balance transactions, Charges and Customers only. Leave everything else at None. Billanta only reads received payments with it and never sends or refunds anything. The key is stored encrypted and never shown again.",
         "note": "Received payments are matched to invoices by the invoice number or variable symbol in the payment's description or metadata, and by amount. The fee Stripe kept is booked on the invoice. Card payments made from a Billanta invoice link are already recorded and will not show up here again.",
-        "connected": "Stripe connected. The last 30 days of payments arrive with the next sync."
+        "connected": "Stripe connected. The last 30 days of payments arrive with the next sync.",
+        "noteGeneric": "Received payments are matched to invoices by the invoice number in the payment's description or metadata, and by amount. The fee Stripe kept is booked on the invoice. Card payments made from an invoice link are already recorded and will not show up here again."
       },
       "uploadStatement": "Upload a statement",
       "edit": {
@@ -1333,7 +1347,10 @@
         "filterMoved": "What this account downloads is now set in the bank rules.",
         "filterRule": "Set up an “Only download” rule"
       },
-      "emptyNoFio": "No account yet. Connect PayPal or Stripe, or upload a statement from your bank."
+      "emptyNoFio": "No account yet. Connect PayPal or Stripe, or upload a statement from your bank.",
+      "hintGeneric": "Every hour incoming payments are downloaded from your bank or PayPal and matched to invoices by the invoice number in the payment and by amount. Outgoing payments are not downloaded.",
+      "chooseSource": "What do you want to connect or upload?",
+      "psd2Abroad": "PSD2 bank connection covers banks in the EEA only, so banks in your country ({country}) are not available yet. Upload a statement from your bank (CSV, CAMT, OFX or MT940), or connect PayPal or Stripe."
     },
     "fee": "fee {amount}",
     "netReceived": "credited {amount}",
@@ -1987,7 +2004,8 @@
         "import": {
           "title": "Import from another system",
           "description": "From Fakturoid, iDoklad, Excel…",
-          "descriptionGeneric": "From Invoice Ninja, Billdu, Excel…"
+          "descriptionGeneric": "From Invoice Ninja, Billdu, Excel…",
+          "descriptionApps": "From {apps} or Excel"
         },
         "companies": {
           "title": "My businesses",
@@ -3801,6 +3819,17 @@
         "adopt": "Continue the imported number sequence (changes your numbering settings)",
         "adopted": "Numbering now continues the imported sequence.",
         "check": "Check numbering"
+      },
+      "apps": {
+        "other": "Another app",
+        "choose": "Choose an app…",
+        "step1": "In {app}, export your customers and invoices to CSV or Excel (.xlsx). {app}'s help pages say where to find the export.",
+        "step2": {
+          "invoices": "Upload the sales export unchanged in step 3. Billanta recognises the {app} columns, including item rows and tax amounts.",
+          "contacts": "Upload the customer list in step 2: Billanta recognises the {app} column names. For invoices, match the columns to fields in step 3.",
+          "generic": "Upload the files in steps 2 and 3 and tell Billanta what each column holds (customer, number, date, amount). The other columns are optional."
+        },
+        "step3": "Imported invoices keep their numbers and stay marked as imported. Nothing is sent to your customers."
       }
     },
     "companies": {
@@ -6871,7 +6900,19 @@
       "vaultOutbox": "outbox pending emails pdf send queue",
       "vaultDevice": "device remember unlock browser",
       "vaultIntegrity": "code verification integrity hash signature",
-      "serverView": "what the server sees envelope ciphertext"
+      "serverView": "what the server sees envelope ciphertext",
+      "companyGeneric": "tax id vat address company logo registration",
+      "importGeneric": "excel csv migrate move switch",
+      "bankConnectionsGeneric": "psd2 paypal stripe connect sync statement",
+      "exchangeRateGeneric": "exchange rate foreign currency eur usd",
+      "exportDataGeneric": "csv xml accountant export",
+      "modulesGeneric": "business type modules",
+      "invoiceDefaultsGeneric": "defaults due date tax note currency language",
+      "country": "country tax pack qr e-invoice language",
+      "eet": "eet sales receipts register",
+      "marketplaces": "allegro kaufland emag orders online shop",
+      "payoutImports": "payouts platforms tebex builtbybit paddle gumroad herohero forendors",
+      "bankStatement": "statement csv camt ofx mt940 upload bank"
     },
     "aiSearch": "AI search in invoices",
     "aiOpen": "Ask AI / search in plain words",

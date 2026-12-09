@@ -26,7 +26,7 @@ import { getCnbDay, type CnbDay } from "../exports/cnb-rates";
 import { getHomeRateDay } from "../exports/home-rates";
 import { rateModeOf } from "./exchange-rate-mode";
 import type { HomeCurrency } from "@faktur/cz-compliance";
-import { tenantHomeCurrency } from "../tenants/home-currency";
+import { tenantHomeCurrency, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
 import { AuditService } from "../audit/audit.service";
 import { WelcomeTrialService } from "../billing/welcome-trial.service";
 import { buyerSnapshotFromImport } from "./party-snapshot";
@@ -275,9 +275,13 @@ export class InvoiceImportService {
       if (!dryRun || rows.length < 2) throw new BadRequestException({ error: "unknown_columns", missing: plan.missing });
       return { ...emptyResult(true), ...described, mappingRequired: plan.missing };
     }
+    // A row without a currency or country is in the company's own (an Australian
+    // company's customers are Australian and its invoices in AUD by default).
+    const [tenant] = await db.select({ country: schema.tenants.country }).from(schema.tenants).where(eq(schema.tenants.id, tenantId));
+    const defaults = { country: tenantTaxCountry(tenant), currency: tenantHomeCurrencyOf(tenant) };
     let mapped: ReturnType<typeof mapInvoiceRows>;
     try {
-      mapped = mapInvoiceRows(rows, plan.columns);
+      mapped = mapInvoiceRows(rows, plan.columns, defaults, { lineTax: plan.lineTax });
     } catch {
       throw new BadRequestException({ error: "unknown_columns" });
     }

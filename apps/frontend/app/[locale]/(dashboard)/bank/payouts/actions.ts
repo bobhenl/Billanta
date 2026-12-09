@@ -14,7 +14,7 @@ export async function recordSelfBilled(invoiceId: string, number: string): Promi
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ number })
     });
-    revalidatePath('/[locale]/(dashboard)/settings/payout-imports', 'page');
+    revalidatePath('/[locale]/(dashboard)/bank/payouts', 'page');
     revalidatePath('/[locale]/(dashboard)/invoices', 'layout');
     return { ok: true, data: undefined };
   } catch (error) {

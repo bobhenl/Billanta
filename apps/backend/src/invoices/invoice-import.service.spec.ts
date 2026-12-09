@@ -135,9 +135,11 @@ describe("InvoiceImportService – audit log entry per import run", () => {
     ];
     vi.spyOn(service as never, "importMapped").mockImplementation((async () => results.shift()) as never);
     const csv = Buffer.from("Číslo faktury;Odběratel;Datum vystavení;Celkem\nF1;Firma;1.10.2026;100\n");
-    await service.importCsv({} as never, "tenant-1", csv, false);
-    await service.importCsv({} as never, "tenant-1", csv, false);
-    await service.importCsv({} as never, "tenant-1", csv, true);
+    // Only the company's country is read from the database here (none: Czech defaults).
+    const noTenantDb = { select: () => ({ from: () => ({ where: async () => [] }) }) };
+    await service.importCsv(noTenantDb as never, "tenant-1", csv, false);
+    await service.importCsv(noTenantDb as never, "tenant-1", csv, false);
+    await service.importCsv(noTenantDb as never, "tenant-1", csv, true);
     expect(record).toHaveBeenCalledTimes(1);
     expect(record.mock.calls[0]![2]).toEqual({
       entityType: "import",

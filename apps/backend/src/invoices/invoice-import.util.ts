@@ -1,4 +1,4 @@
-import { isReverseChargeCode, parseDocumentNumber, type NumberFormats, type ReverseChargeCode } from "@faktur/cz-compliance";
+import { isLegacyCountry, isReverseChargeCode, parseDocumentNumber, type NumberFormats, type ReverseChargeCode } from "@faktur/cz-compliance";
 import { normalizeCountry, normalizeHeader } from "../contacts/contacts-csv.util";
 import { DOCUMENT_SERIES, type DocumentType, type SequenceBump } from "./invoice-numbering.util";
 import type { BuyerSnapshot, SellerSnapshot } from "./party-snapshot";
@@ -235,7 +235,23 @@ function statusOf(raw: string | undefined, paidAt: Date | null): "issued" | "pai
 }
 
 const clean = (v: string | undefined, max: number) => (v ? v.trim().slice(0, max) || null : null);
-const dicOf = (v: string | undefined) => (v ? v.replace(/\s/g, "").toUpperCase().slice(0, 14) || null : null);
+const dicOf = (v: string | undefined) => (v ? v.replace(/\s/g, "").toUpperCase().slice(0, 20) || null : null);
+
+/** What a row leaves out: the importing company's own country and currency. */
+export interface ImportDefaults {
+  country: string;
+  currency: string;
+}
+
+const CZ_DEFAULTS: ImportDefaults = { country: "CZ", currency: "CZK" };
+
+export interface MapOptions {
+  /**
+   * Each row is one item line carrying its own tax amount (MYOB): the line's
+   * rate comes from that amount when no rate column says it.
+   */
+  lineTax?: boolean;
+}
 
 /**
  * The sentence people type (or a template prints) on a reverse-charge
@@ -339,7 +355,12 @@ export function missingImportFields(columns: (ImportField | null)[]): RequiredIm
  * Throws `unknown_columns` when there is no number + customer + amount
  * column, i.e. it is clearly not an invoice list.
  */
-export function mapInvoiceRows(rows: string[][], mapping?: (ImportField | null)[]): { invoices: ImportedInvoice[]; skipped: ImportSkip[] } {
+export function mapInvoiceRows(
+  rows: string[][],
+  mapping?: (ImportField | null)[],
+  defaults: ImportDefaults = CZ_DEFAULTS,
+  options: MapOptions = {},
+): { invoices: ImportedInvoice[]; skipped: ImportSkip[] } {
   const [header, ...body] = rows;
   if (!header) return { invoices: [], skipped: [] };
   const columns = mapping ? header.map((_, i) => mapping[i] ?? null) : header.map((h) => fieldForHeader(h));
@@ -368,12 +389,14 @@ export function mapInvoiceRows(rows: string[][], mapping?: (ImportField | null)[
       const unitPrice = parseAmount(raw.unitPrice);
       const quantity = raw.quantity === undefined ? 1 : parseAmount(raw.quantity);
       if (unitPrice === null || quantity === null || quantity === 0) return "invalid";
+      const lineTax = options.lineTax ? parseAmount(raw.totalVat) : null;
+      const derived = lineTax !== null && unitPrice !== 0 ? (lineTax / (unitPrice * quantity)) * 100 : null;
       return {
         description: clean(raw.description, 500) ?? number,
         quantity,
         unit: clean(raw.unit, 16),
         unitPrice,
-        vatRate: snapRate(parseRate(raw.lineVatRate ?? raw.vatRate) ?? 0),
+        vatRate: snapRate(parseRate(raw.lineVatRate ?? raw.vatRate) ?? derived ?? 0),
       };
     };
 
@@ -410,8 +433,9 @@ export function mapInvoiceRows(rows: string[][], mapping?: (ImportField | null)[
 
     const paidAt = parseDate(raw.paidDate);
     const status = statusOf(raw.status, paidAt) ?? "issued";
-    const currency = /^[A-Za-z]{3}$/.test(raw.currency ?? "") ? raw.currency!.toUpperCase() : /€|eur/i.test(`${raw.totalGross ?? ""}${raw.currency ?? ""}`) ? "EUR" : "CZK";
+    const currency = /^[A-Za-z]{3}$/.test(raw.currency ?? "") ? raw.currency!.toUpperCase() : /€|eur/i.test(`${raw.totalGross ?? ""}${raw.currency ?? ""}`) ? "EUR" : defaults.currency;
     const ico = raw.ico ? raw.ico.replace(/\s/g, "") : null;
+    const customerCountry = normalizeCountry(raw.country, defaults.country) ?? defaults.country;
     const reverseCharge = reverseChargeOf(raw);
     if (reverseCharge === "hint") reverseChargeHints.add(number);
     const constantSymbol = (raw.constantSymbol ?? "").replace(/\s/g, "");
@@ -431,13 +455,14 @@ export function mapInvoiceRows(rows: string[][], mapping?: (ImportField | null)[
       amountPaid: parseAmount(raw.paidAmount) ?? 0,
       customer: {
         legalName: customerName,
-        ico: ico && /^\d{1,8}$/.test(ico) ? ico.padStart(8, "0") : null,
+        // A Czech or Slovak IČO lost its leading zeros in Excel; another country's ID is kept as written.
+        ico: isLegacyCountry(customerCountry) ? (ico && /^\d{1,8}$/.test(ico) ? ico.padStart(8, "0") : null) : ico ? ico.slice(0, 20) : null,
         dic: dicOf(raw.vatId ?? raw.dic),
         email: raw.email && /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(raw.email.split(/[,;\s]+/)[0]!) ? raw.email.split(/[,;\s]+/)[0]! : null,
         addressStreet: clean(raw.street, 255),
         addressCity: clean(raw.city, 255),
         addressPostalCode: clean(raw.postalCode, 10),
-        addressCountry: normalizeCountry(raw.country) ?? "CZ",
+        addressCountry: customerCountry,
         ...(raw.phone ? { phone: clean(raw.phone, 32) } : {}),
         ...(contactPerson ? { contactPerson } : {}),
       },

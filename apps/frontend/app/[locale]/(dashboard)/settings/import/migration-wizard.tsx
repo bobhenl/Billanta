@@ -10,6 +10,7 @@ import { toast } from '@/components/toaster';
 import { Link } from '@/i18n/navigation';
 import { isLegacyCountry } from '@faktur/cz-compliance';
 import { companyIdTerms, importSourcesFor, importTemplateCsv } from '@/lib/country-ui';
+import { importApp, importAppsFor, type ImportApp } from '@/lib/import-apps';
 import { cn } from '@/lib/utils';
 import { updateCompany } from '../actions';
 import { isSource, SOURCES, type Source } from './import-sources';
@@ -75,11 +76,14 @@ const primary =
 export function MigrationWizard({
   readOnly,
   initialSource,
+  initialApp,
   country = 'CZ',
   currency = 'CZK'
 }: {
   readOnly: boolean;
   initialSource?: Source;
+  /** A key of lib/import-apps (`?source=xero`). */
+  initialApp?: string;
   /** The company's tax country: the Czech and Slovak apps are offered only there. */
   country?: string;
   currency?: string;
@@ -90,8 +94,22 @@ export function MigrationWizard({
   // Outside CZ / SK the hints and field names say the pack's ID names, not IČO / DIČ.
   const idTerms = companyIdTerms(country, locale, { ico: tIds('companyId'), dic: tIds('vatId') });
   const sources = importSourcesFor(SOURCES, country, useCountryPrefs());
-  const [source, setSource] = useState<Source>(initialSource ?? sources[0] ?? 'excel');
-  const steps = t.raw(`sources.${source}.steps`) as string[];
+  // The apps of the company's country come first as tabs; every other compared app is in "Another app".
+  const { apps, home } = importAppsFor(country);
+  const [appKey, setAppKey] = useState<string | null>(initialSource ? null : (importApp(initialApp)?.key ?? null));
+  const [source, setSource] = useState<Source>(initialSource ?? (home > 0 ? 'excel' : sources[0] ?? 'excel'));
+  const app = importApp(appKey);
+  // An app with its own steps (Invoice Ninja) is that source; any other reads the neutral steps with its name.
+  const shown: Source = app ? (app.source ?? 'excel') : source;
+  const pick = (next: Source | ImportApp) => {
+    if (typeof next === 'string') {
+      setAppKey(null);
+      setSource(next);
+    } else setAppKey(next.key);
+  };
+  const homeApps = apps.slice(0, home).filter((a) => !a.source || !sources.includes(a.source));
+  const tabSources = sources.filter((s) => !(home > 0 && s === 'excel'));
+  const steps = app && !app.source ? appSteps(t, app) : (t.raw(`sources.${shown}.steps`) as string[]);
 
   const downloadTemplate = () => {
     const legacy = isLegacyCountry(country);
@@ -109,28 +127,39 @@ export function MigrationWizard({
       <section className={card}>
         <StepTitle n={1} title={t('step1.title')} hint={t('step1.hint')} />
         <div className="mt-3 flex flex-wrap gap-2" role="tablist">
-          {sources.map((s) => (
-            <button
-              key={s}
-              type="button"
-              role="tab"
-              aria-selected={s === source}
-              onClick={() => setSource(s)}
-              className={cn(
-                'rounded-full border px-3 py-1.5 text-sm font-semibold',
-                s === source ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:bg-secondary'
-              )}
-            >
-              {t(`sources.${s}.name`)}
-            </button>
+          {homeApps.map((a) => (
+            <SourceTab key={a.key} selected={a.key === appKey} onClick={() => pick(a)} label={a.name} />
           ))}
+          {tabSources.map((s) => (
+            <SourceTab key={s} selected={!app && s === source} onClick={() => pick(s)} label={t(`sources.${s}.name`)} />
+          ))}
+          {home > 0 && <SourceTab selected={!app && source === 'excel'} onClick={() => pick('excel')} label={t('sources.excel.name')} />}
         </div>
+        <label className="mt-3 flex max-w-sm flex-col gap-1 text-sm font-semibold">
+          {t('apps.other')}
+          <select
+            className="h-10 max-w-full rounded-lg border border-border bg-background px-3 font-normal"
+            value={app && !homeApps.includes(app) ? app.key : ''}
+            onChange={(e) => {
+              const chosen = importApp(e.target.value);
+              if (chosen) pick(chosen);
+              else pick(sources[0] ?? 'excel');
+            }}
+          >
+            <option value="">{t('apps.choose')}</option>
+            {apps.slice(home).map((a) => (
+              <option key={a.key} value={a.key}>
+                {a.name}
+              </option>
+            ))}
+          </select>
+        </label>
         <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-sm">
           {steps.map((step, i) => (
             <li key={i}>{step}</li>
           ))}
         </ol>
-        {source === 'excel' && (
+        {shown === 'excel' && !app && (
           <button type="button" className={cn(button, 'mt-4')} onClick={downloadTemplate}>
             <Download className="h-4 w-4" />
             {t('template')}
@@ -139,8 +168,30 @@ export function MigrationWizard({
       </section>
 
       <ContactsStep readOnly={readOnly} idTerms={idTerms} />
-      <InvoicesStep readOnly={readOnly} source={source} idTerms={idTerms} />
+      <InvoicesStep readOnly={readOnly} source={shown} idTerms={idTerms} />
     </div>
+  );
+}
+
+/** The neutral export steps for an app we have no own steps for, by how far the importer knows its files. */
+function appSteps(t: ReturnType<typeof useTranslations<'settings.import'>>, app: ImportApp): string[] {
+  return [t('apps.step1', { app: app.name }), t(`apps.step2.${app.kind}`, { app: app.name }), t('apps.step3')];
+}
+
+function SourceTab({ selected, onClick, label }: { selected: boolean; onClick: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={selected}
+      onClick={onClick}
+      className={cn(
+        'rounded-full border px-3 py-1.5 text-sm font-semibold',
+        selected ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:bg-secondary'
+      )}
+    >
+      {label}
+    </button>
   );
 }
 
@@ -441,7 +492,9 @@ function InvoicesStep({ readOnly, source, idTerms }: { readOnly: boolean; source
               <span>
                 {preview.detectedSource && isSource(preview.detectedSource)
                   ? t('mapping.detected', { source: t(`sources.${preview.detectedSource}.name`) })
-                  : t('mapping.notDetected')}
+                  : importApp(preview.detectedSource)
+                    ? t('mapping.detected', { source: importApp(preview.detectedSource)!.name })
+                    : t('mapping.notDetected')}
               </span>
             </p>
           )}

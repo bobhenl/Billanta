@@ -13,7 +13,7 @@ import { fieldForHeader, missingImportFields, type ImportField, type RequiredImp
  * lets people pick and reorder the columns.
  */
 
-export const IMPORT_SOURCES = ["fakturoid", "idoklad", "superfaktura", "vyfakturuj", "kros", "billdu", "bitfaktura"] as const;
+export const IMPORT_SOURCES = ["fakturoid", "idoklad", "superfaktura", "vyfakturuj", "kros", "billdu", "bitfaktura", "myob"] as const;
 export type ImportSource = (typeof IMPORT_SOURCES)[number];
 
 interface SourceProfile {
@@ -21,6 +21,8 @@ interface SourceProfile {
   signature: string[];
   /** Names this tool uses for something else than the shared alias says. */
   aliases?: Record<string, ImportField>;
+  /** One row per item line with its own tax amount (see `MapOptions.lineTax`). */
+  lineTax?: boolean;
 }
 
 const PROFILES: Record<ImportSource, SourceProfile> = {
@@ -46,6 +48,21 @@ const PROFILES: Record<ImportSource, SourceProfile> = {
   },
   bitfaktura: {
     signature: ["Number", "Kind", "Sell date", "Payment to", "Buyer name", "Buyer tax no", "Price net", "Price gross"],
+  },
+  // MYOB AccountRight (AU, NZ) "Sales – Service" export, by the field list in MYOB's
+  // import/export help. One row per item line; its bank and card fields are never read.
+  myob: {
+    signature: ["Co./Last Name", "Invoice #", "Date", "Description", "Amount", "Inc-Tax Amount", "GST Amount", "Sale Status", "Currency Code", "Amount Paid"],
+    aliases: {
+      [normalizeHeader("Co./Last Name")]: "customer",
+      // The line amount without tax, not the invoice total the shared alias means.
+      [normalizeHeader("Amount")]: "unitPrice",
+      [normalizeHeader("Inc-Tax Amount")]: "totalGross",
+      [normalizeHeader("GST Amount")]: "totalVat",
+      [normalizeHeader("Sale Status")]: "status",
+      [normalizeHeader("Currency Code")]: "currency",
+    },
+    lineTax: true,
   },
 };
 
@@ -107,6 +124,8 @@ export interface ImportPlan {
   source: ImportSource | null;
   columns: (ImportField | null)[];
   missing: RequiredImportField[];
+  /** Read each row's tax amount as its line's (MYOB). */
+  lineTax: boolean;
 }
 
 /**
@@ -117,5 +136,5 @@ export function planImport(rows: string[][], mapping?: (ImportField | null)[] | 
   const header = rows[0] ?? [];
   const source = detectImportSource(header);
   const columns = mapping ? header.map((_, i) => mapping[i] ?? null) : columnsForHeader(header, source);
-  return { source, columns, missing: missingImportFields(columns) };
+  return { source, columns, missing: missingImportFields(columns), lineTax: !!(source && PROFILES[source].lineTax) };
 }

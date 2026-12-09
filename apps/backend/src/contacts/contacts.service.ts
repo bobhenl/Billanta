@@ -430,10 +430,12 @@ export class ContactsService {
    * sparse spreadsheet never blanks out data already on the contact.
    */
   async importCsv(db: TenantDb, tenantId: string, buffer: Buffer): Promise<{ created: number; updated: number; skipped: CsvSkip[] }> {
+    // A row without a country is a customer from the company's own country.
+    const [tenant] = await db.select({ country: schema.tenants.country }).from(schema.tenants).where(eq(schema.tenants.id, tenantId));
     let mapped: ReturnType<typeof mapContactRows>;
     try {
       // CSV or an .xlsx address book export.
-      mapped = mapContactRows(readTableFile(buffer));
+      mapped = mapContactRows(readTableFile(buffer), tenantTaxCountry(tenant));
     } catch (error) {
       if (error instanceof TableFileError) throw new BadRequestException({ error: error.code });
       throw new BadRequestException({ error: "unknown_columns" });

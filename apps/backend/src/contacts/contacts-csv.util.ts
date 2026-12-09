@@ -8,9 +8,17 @@
  * `vat_no`, `main_email`, …), Fakturoid's subject export and plain Czech /
  * Slovak column names typed by hand in Excel. The delimiter (`;`, `,` or
  * tab) and a UTF-8 BOM are auto-detected.
+ *
+ * It also reads the customer lists other invoicing apps export, by the
+ * column names their help pages document (MYOB, QuickBooks Online, Sage,
+ * Lexware Office, sevdesk, FreeFinance, AbaNinja, Spiris, Bokio, Dinero,
+ * freee). Their names go into the import wizard's app list
+ * (apps/frontend/lib/import-apps.ts).
  */
 
+import { isLegacyCountry } from "@faktur/cz-compliance";
 import { csvText } from "../exports/csv-cell";
+import { checkContactIds } from "./contact-ids";
 
 export interface CsvContact {
   legalName: string;
@@ -30,7 +38,12 @@ export interface CsvSkip {
   name: string;
 }
 
-type Field = keyof CsvContact | "street2";
+/**
+ * Columns that only help build a contact: a person's first and last name
+ * when the file has no company name, a display name used when the legal one
+ * is missing, and a house number kept in its own column (AT, CH).
+ */
+type Field = keyof CsvContact | "street2" | "houseNumber" | "firstName" | "lastName" | "altName";
 
 /** Normalised header (lowercase, no diacritics/spaces/punctuation) → field. */
 const HEADER_ALIASES: Record<string, Field> = {};
@@ -46,6 +59,25 @@ alias("addressPostalCode", "PSČ", "PSC", "ZIP", "Postal code", "Postcode", "add
 alias("internalNote", "Interní poznámka", "Interni poznamka", "Soukromá poznámka", "Poznámka", "Poznamka", "Note", "Notes", "private_notes", "Internal note", "internalNote");
 alias("addressCountry", "Země", "Zeme", "Stát", "Stat", "Krajina", "Country", "Country code", "addressCountry");
 
+// Other apps' customer exports, by the column names their help pages give.
+// MYOB (AU, NZ) cards: "Co./Last Name" is the company, or a person's surname next to "First Name".
+alias("lastName", "Co./Last Name", "Last name", "Surname", "Nachname", "Efternamn");
+alias("firstName", "First Name", "Vorname", "Förnamn");
+alias("addressStreet", "Addr 1 - Line 1", "Main Address Line 1", "InvoiceAddress1", "Straße 1", "Straße", "Strasse", "Straße (Rechnungsadresse)", "Adresse", "Postadress", "市区町村・番地");
+alias("street2", "Addr 1 - Line 2", "Main Address Line 2", "InvoiceAddress2");
+alias("houseNumber", "Hausnummer");
+alias("addressCity", "Main Address Town", "Town", "InvoiceCity", "Ort 1", "Ort", "By");
+alias("addressPostalCode", "Main Address Post Code", "InvoicePostalCode", "PLZ 1", "PLZ", "Postnummer", "郵便番号");
+alias("addressCountry", "Main Address Country", "InvoiceCountryCode", "Land 1", "Land", "Landekode");
+alias("email", "Addr 1 - Email", "Email Address", "EmailAddress", "Main Contact Email", "E-Mail 1", "E-post");
+// Sage, Lexware, sevdesk, FreeFinance, AbaNinja, Spiris, Bokio, Dinero, freee (official name).
+alias("legalName", "Company Name", "Firmenname", "Organisation", "Unternehmensname", "Namn", "Kontaktnavn", "正式名称");
+// QuickBooks Online lists the display name ("Customer") before the company; freee its common name.
+alias("altName", "Customer", "Display name", "名前（通称）");
+alias("ico", "A.B.N.", "ABN", "Corp.ID no.", "Organisationsnummer", "Organisationsnummr", "CVR-nummer", "CVR", "Unternehmens-Id");
+alias("dic", "GST ID No.", "VAT Number", "VatNumber", "Umsatzsteuernummer", "Umsatzsteuer ID", "Umsatzsteuer-ID", "USt-IdNr.", "UIDNummer", "MWST-Nr.", "Momsnummer", "適格請求書発行事業者の登録番号");
+
+/** Hand-typed Czech and Slovak spellings; every other name comes from `countryNames()`. */
 const COUNTRY_NAMES: Record<string, string> = {
   "cesko": "CZ", "ceskarepublika": "CZ", "czechia": "CZ", "czechrepublic": "CZ", "cr": "CZ",
   "slovensko": "SK", "slovakia": "SK", "slovenskarepublika": "SK", "sr": "SK",
@@ -62,7 +94,41 @@ export function normalizeHeader(value: string): string {
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9]/g, "");
+    // Letters of any script stay, so a Japanese (freee) header is not reduced to nothing.
+    .replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+/** Languages whose country names an exported "Land" / "Country" column may use. */
+const COUNTRY_NAME_LANGUAGES = ["en", "de", "fr", "it", "es", "nl", "sv", "da", "nb", "fi", "pl", "cs", "sk", "hu", "ja"];
+let countryNameIndex: Map<string, string> | null = null;
+
+/** "Schweiz", "Sverige", "Australia" → code, built once from the runtime's own country names. */
+function countryNames(): Map<string, string> {
+  if (countryNameIndex) return countryNameIndex;
+  const index = new Map<string, string>();
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for (const language of COUNTRY_NAME_LANGUAGES) {
+    let names: Intl.DisplayNames;
+    try {
+      names = new Intl.DisplayNames([language], { type: "region", fallback: "none" });
+    } catch {
+      continue;
+    }
+    for (const a of letters)
+      for (const b of letters) {
+        const code = a + b;
+        let name: string | undefined;
+        try {
+          name = names.of(code);
+        } catch {
+          name = undefined;
+        }
+        const key = name ? normalizeHeader(name) : "";
+        if (key && !index.has(key)) index.set(key, code);
+      }
+  }
+  countryNameIndex = index;
+  return index;
 }
 
 /** RFC 4180-ish parser: quoted fields, doubled quotes, newlines inside quotes. */
@@ -117,12 +183,13 @@ function count(line: string, ch: string): number {
  * become a valid contact are reported with their 1-based file line instead
  * of failing the whole import. Throws `unknown_columns` when no header
  * matches the name column, i.e. the file is clearly not a contact list.
+ * A row without a country is the company's own country (`defaultCountry`).
  */
-export function mapContactRows(rows: string[][]): { contacts: { line: number; contact: CsvContact }[]; skipped: CsvSkip[] } {
+export function mapContactRows(rows: string[][], defaultCountry = "CZ"): { contacts: { line: number; contact: CsvContact }[]; skipped: CsvSkip[] } {
   const [header, ...body] = rows;
   if (!header) return { contacts: [], skipped: [] };
   const columns = header.map((h) => HEADER_ALIASES[normalizeHeader(h)] ?? null);
-  if (!columns.includes("legalName")) throw new Error("unknown_columns");
+  if (!columns.some((c) => c === "legalName" || c === "altName" || c === "lastName")) throw new Error("unknown_columns");
 
   const contacts: { line: number; contact: CsvContact }[] = [];
   const skipped: CsvSkip[] = [];
@@ -134,26 +201,38 @@ export function mapContactRows(rows: string[][]): { contacts: { line: number; co
       if (field && value && raw[field] === undefined) raw[field] = value;
     });
 
-    const name = raw.legalName ?? "";
+    const person = [raw.firstName, raw.lastName].filter(Boolean).join(" ");
+    const name = raw.legalName ?? raw.altName ?? person;
     if (!name) return skipped.push({ line, reason: "missing_name", name: "" });
-
-    const ico = raw.ico ? raw.ico.replace(/\s/g, "") : null;
-    const icoPadded = ico && /^\d{1,8}$/.test(ico) ? ico.padStart(8, "0") : ico;
-    if (icoPadded && !/^\d{8}$/.test(icoPadded)) return skipped.push({ line, reason: "invalid_ico", name });
 
     const email = raw.email ? raw.email.split(/[,;\s]+/)[0] : null;
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return skipped.push({ line, reason: "invalid_email", name });
 
-    const country = normalizeCountry(raw.addressCountry);
+    const country = normalizeCountry(raw.addressCountry, defaultCountry);
     if (!country) return skipped.push({ line, reason: "invalid_country", name });
 
-    const street = [raw.addressStreet, raw.street2].filter(Boolean).join(", ") || null;
+    // The Czech and Slovak IČO is 8 digits (a shorter one lost its leading
+    // zeros in Excel); any other country's IDs follow that country's pack.
+    let ico = raw.ico ? raw.ico.replace(/\s/g, "") : null;
+    let dic = raw.dic ? raw.dic.replace(/\s/g, "").toUpperCase() : null;
+    if (isLegacyCountry(country)) {
+      if (ico && /^\d{1,8}$/.test(ico)) ico = ico.padStart(8, "0");
+      if (ico && !/^\d{8}$/.test(ico)) return skipped.push({ line, reason: "invalid_ico", name });
+    } else {
+      const ids = checkContactIds(country, { ico, dic });
+      if (!ids.ok) return skipped.push({ line, reason: "invalid_ico", name });
+      ico = ids.ico ?? null;
+      dic = ids.dic ?? null;
+    }
+
+    const streetLine = [raw.addressStreet, raw.houseNumber].filter(Boolean).join(" ");
+    const street = [streetLine, raw.street2].filter(Boolean).join(", ") || null;
     contacts.push({
       line,
       contact: {
         legalName: name,
-        ico: icoPadded,
-        dic: raw.dic ? raw.dic.replace(/\s/g, "").toUpperCase().slice(0, 14) : null,
+        ico: ico ? ico.slice(0, 20) : null,
+        dic: dic ? dic.slice(0, 20) : null,
         email,
         addressStreet: street,
         addressCity: raw.addressCity ?? null,
@@ -166,10 +245,12 @@ export function mapContactRows(rows: string[][]): { contacts: { line: number; co
   return { contacts, skipped };
 }
 
-export function normalizeCountry(value: string | undefined): string | null {
-  if (!value) return "CZ";
+/** A country code or name → ISO code; an empty value is `fallback` (the company's own country). */
+export function normalizeCountry(value: string | undefined, fallback = "CZ"): string | null {
+  if (!value) return fallback;
   if (/^[A-Za-z]{2}$/.test(value)) return value.toUpperCase();
-  return COUNTRY_NAMES[normalizeHeader(value)] ?? null;
+  const key = normalizeHeader(value);
+  return COUNTRY_NAMES[key] ?? countryNames().get(key) ?? null;
 }
 
 const EXPORT_HEADER = ["Název", "IČO", "DIČ", "E-mail", "Ulice", "Město", "PSČ", "Země", "Plátce DPH", "Interní poznámka"];

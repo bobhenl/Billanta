@@ -7,7 +7,7 @@ import { Globe, LogOut } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { MobileTabBar, type PanelLink } from '@/components/mobile-tab-bar';
 import { ThemeSegment } from '@/components/theme-toggle';
-import { ACTIONS } from '@/components/command-palette';
+import { ACTIONS } from '@/lib/palette-index';
 import { useLeaveOffline } from '@/components/offline-sync';
 import { DASHBOARD_NAV_ITEMS } from '@/lib/dashboard-nav-items';
 
