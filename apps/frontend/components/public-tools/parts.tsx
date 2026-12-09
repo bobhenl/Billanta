@@ -2,7 +2,9 @@ import { ArrowRight, ChevronDown, ExternalLink, Info, type LucideIcon } from 'lu
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { CreateInvoiceLink } from '@/components/marketing-account-links';
-import { CALCULATORS, GUIDES, isPublishedIn } from '@/lib/public-tools';
+import { ByVisitorMarket, CountryResourcesBox } from '@/components/country-resources';
+import { calculatorIsHomeMarket, guideIsHomeMarket } from '@/lib/market-hubs';
+import { CALCULATORS, GUIDES, isPublishedIn, type Calculator, type Guide } from '@/lib/public-tools';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -155,7 +157,7 @@ export async function InvoiceCta({ title, text, templates = false }: { title?: s
   return (
     <div className="rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-6">
       <h2 className="text-lg font-semibold">{title ?? t('invoiceCtaTitle')}</h2>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{text ?? t('invoiceCtaText')}</p>
+      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{text ?? <ByVisitorMarket home={t('invoiceCtaText')} abroad={t('invoiceCtaTextAbroad')} />}</p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <CreateInvoiceLink className={cn(buttonClass.primary, 'px-5 py-2.5')}>
           {t('invoiceCtaButton')}
@@ -175,21 +177,43 @@ export async function InvoiceCta({ title, text, templates = false }: { title?: s
   );
 }
 
-/** Links to the other calculators and guides published in this language. */
+/**
+ * Links to the other calculators and guides published in this language.
+ * A visitor from outside Czechia and Slovakia gets the ones for anywhere
+ * and the pages about their own country instead of the Czech and Slovak
+ * tools (lib/market-hubs.ts), which the hubs still link.
+ */
 export async function RelatedTools({ current }: { current: string }) {
-  const t = await getTranslations('tools');
   const locale = await getLocale();
   const calculators = CALCULATORS.filter((c) => c.slug !== current && isPublishedIn(c, locale));
   const guides = GUIDES.filter((g) => g.slug !== current && isPublishedIn(g, locale));
+  return (
+    <ByVisitorMarket
+      home={<RelatedToolsList calculators={calculators} guides={guides} />}
+      abroad={
+        <RelatedToolsList
+          calculators={calculators.filter((c) => !calculatorIsHomeMarket(c))}
+          guides={guides.filter((g) => !guideIsHomeMarket(g))}
+          abroad
+        />
+      }
+    />
+  );
+}
+
+async function RelatedToolsList({ calculators, guides, abroad = false }: { calculators: Calculator[]; guides: Guide[]; abroad?: boolean }) {
+  const t = await getTranslations('tools');
   const pill = 'text-sm font-medium hover:text-primary hover:underline';
+  const name = (c: Calculator) => (abroad && t.has(`calculators.items.${c.key}.nameAbroad`) ? t(`calculators.items.${c.key}.nameAbroad`) : t(`calculators.items.${c.key}.name`));
   return (
     <nav aria-label={t('common.related')} className="border-t border-border pt-8">
+      {abroad && <CountryResourcesBox className="mb-8" />}
       <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('common.related')}</h2>
       <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
         {calculators.map((c) => (
           <li key={c.slug}>
             <Link href={`/calculators/${c.slug}`} className={pill}>
-              {t(`calculators.items.${c.key}.name`)}
+              {name(c)}
             </Link>
           </li>
         ))}

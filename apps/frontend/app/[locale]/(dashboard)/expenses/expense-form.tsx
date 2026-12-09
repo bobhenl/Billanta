@@ -604,10 +604,10 @@ export function ExpenseForm({
           {isReverseCharge && !identified && <p className="mt-2 text-xs text-muted-foreground">{t(legacy ? 'reverseChargeRequiredHint' : 'reverseChargeRequiredHintGeneric')}</p>}
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <label className="block">
-              <span className={label}>{t('dicLabel')}</span>
+              <span className={label}>{t(legacy ? 'dicLabel' : 'dicLabelGeneric')}</span>
               <input
                 className={field}
-                placeholder="CZ12345678"
+                placeholder={legacy ? 'CZ12345678' : undefined}
                 required={isReverseCharge}
                 pattern="[A-Za-z]{2}[0-9A-Za-z]{2,12}"
                 maxLength={14}

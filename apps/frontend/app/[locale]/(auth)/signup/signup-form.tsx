@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { TOS_VERSION } from '@/lib/tos';
 import { PasswordInput } from '@/components/password-input';
 import { useTurnstile } from '@/components/turnstile';
+import { namePlaceholderParts } from '@/lib/country-ui';
 
 // Signup gates on this exact ToS version (see lib/tos.ts).
 
@@ -31,7 +32,9 @@ import { useTurnstile } from '@/components/turnstile';
  * form's own ToS-acceptance gating logic (the required, non-preselected
  * checkbox) is unchanged and still enforced client-side regardless.
  */
-export function SignupForm({ audience = null }: { audience?: 'accountant' | 'teacher' | null }) {
+export function SignupForm({ audience = null, country = 'CZ' }: { audience?: 'accountant' | 'teacher' | null; country?: string }) {
+  // Outside CZ / SK: no OSVČ / IČO wording, and local example names with the local legal form.
+  const sample = namePlaceholderParts(country);
   const t = useTranslations('auth.signup');
   const locale = useLocale();
   const router = useRouter();
@@ -135,12 +138,12 @@ export function SignupForm({ audience = null }: { audience?: 'accountant' | 'tea
             required
             autoComplete="organization"
             aria-describedby="companyNameHint"
-            placeholder={t('companyNamePlaceholder')}
+            placeholder={sample ? t('companyNamePlaceholderGeneric', sample) : t('companyNamePlaceholder')}
             value={companyName}
             onChange={(event) => setCompanyName(event.target.value)}
             className={`min-h-10 ${inputClass}`}
           />
-          <p id="companyNameHint" className="text-xs text-muted-foreground">{t('companyNameHint')}</p>
+          <p id="companyNameHint" className="text-xs text-muted-foreground">{t(sample ? 'companyNameHintGeneric' : 'companyNameHint')}</p>
         </div>
 
         <div className="flex flex-col gap-1.5">

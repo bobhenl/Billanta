@@ -4,10 +4,11 @@ import { useState } from 'react';
 import { Loader2, MailCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Banner } from '@/components/banner';
+import { useAbroadCountry } from '@/components/country-resources';
 import { useTurnstile } from '@/components/turnstile';
 import { Link } from '@/i18n/navigation';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
-import { NEWSLETTER_TOPICS, type NewsletterCountry, type NewsletterSource, type NewsletterTopic } from '@/lib/newsletter';
+import { LEGACY_NEWSLETTER_TOPICS as NEWSLETTER_TOPICS, type NewsletterCountry, type NewsletterSource, type NewsletterTopic } from '@/lib/newsletter';
 
 /**
  * Newsletter signup for the public pages (blog, guides, calculators, the SK
@@ -15,8 +16,23 @@ import { NEWSLETTER_TOPICS, type NewsletterCountry, type NewsletterSource, type 
  * confirmation e-mail; nothing else is sent until the link in it is opened
  * and confirmed. The consent wording stored as evidence is taken by the
  * server route from the same messages shown here, never from the browser.
+ *
+ * The newsletter covers Czech and Slovak rates, limits and deadlines only,
+ * so a visitor from another country does not get the form, except on a page
+ * that is itself about those rules (a preset `country`).
  */
-export function NewsletterSignup({
+export function NewsletterSignup(props: {
+  source: NewsletterSource;
+  country?: NewsletterCountry;
+  topics?: NewsletterTopic[];
+  className?: string;
+}) {
+  const abroad = useAbroadCountry();
+  if (abroad && !props.country) return null;
+  return <NewsletterSignupForm {...props} />;
+}
+
+function NewsletterSignupForm({
   source,
   country: presetCountry,
   topics: presetTopics,

@@ -8,6 +8,8 @@ import { ShareQr } from '@/components/share-qr';
 import { CountryOnly, CountryVariants } from '@/components/marketing-country-gate';
 import { VisitorCountryRules } from '@/components/public-tools/country-sample-invoice';
 import { templateLawCountry } from '@/lib/marketing-copy';
+import { toolToday } from '@/lib/tool-countries';
+import { VisitorTax } from '@/components/visitor-tax';
 import { Link } from '@/i18n/navigation';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
@@ -53,6 +55,8 @@ export default async function FirstInvoicePage({ params }: { params: Promise<{ l
   const steps = t.raw('steps') as { title: string; body: string }[];
   // The server renders the page language's country (a Slovak reader sees the Slovak rules first).
   const defaultCountry = templateLawCountry(locale);
+  const today = toolToday();
+  const Tax = ({ k }: { k: string }) => <VisitorTax k={`firstInvoice.${k}`} defaultCountry={defaultCountry} today={today} />;
   const CzSk = ({ children, otherwise }: { children: ReactNode; otherwise: ReactNode }) => (
     <CountryOnly countries={['CZ', 'SK']} defaultCountry={defaultCountry} otherwise={otherwise}>
       {children}
@@ -97,7 +101,9 @@ export default async function FirstInvoicePage({ params }: { params: Promise<{ l
       </PageIntro>
 
       <h2 className="mt-12 text-xl font-bold tracking-tight">{t('contentTitle')}</h2>
-      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{t('contentLead')}</p>
+      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+        <CzSk otherwise={<Tax k="contentLead" />}>{t('contentLead')}</CzSk>
+      </p>
       {/* Czech and Slovak visitors see both countries, their own first; anyone else their own country's rules from the pack. */}
       <CountryVariants
         defaultCountry={defaultCountry}
@@ -106,7 +112,7 @@ export default async function FirstInvoicePage({ params }: { params: Promise<{ l
         variants={{
           cz: <CountryCards order={['cz', 'sk']} />,
           sk: <CountryCards order={['sk', 'cz']} />,
-          other: <VisitorCountryRules defaultCountry={defaultCountry} className="mt-4" />
+          other: <VisitorCountryRules defaultCountry={defaultCountry} today={today} className="mt-4" />
         }}
       />
 
@@ -119,7 +125,11 @@ export default async function FirstInvoicePage({ params }: { params: Promise<{ l
       <CzSk
         otherwise={
           <IconCards
-            items={MISTAKES.map(({ icon, key }) => ({ icon, title: t(`mistakes.${key}.title`), body: key in OTHER_MISTAKES ? ta(`mistakes.${key}`) : t(`mistakes.${key}.body`) }))}
+            items={MISTAKES.map(({ icon, key }) =>
+              key === 'vatShown'
+                ? { icon, title: <Tax k="vatShownTitle" />, body: <Tax k="vatShownBody" /> }
+                : { icon, title: t(`mistakes.${key}.title`), body: key in OTHER_MISTAKES ? ta(`mistakes.${key}`) : t(`mistakes.${key}.body`) }
+            )}
           />
         }
       >

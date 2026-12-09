@@ -327,11 +327,12 @@ export function isCryptoCountryLive(code: string): boolean {
   return !!c && (isLegacyCountry(c.code) || isLivePackCountry(c.code));
 }
 
-/** The live country pages, CZ and SK first, the rest by name in `locale`. */
-export function liveCryptoCountries(locale: string): CryptoCountry[] {
+/** The live country pages, CZ and SK first, the rest by name in `locale` (all by name with `homeFirst` false). */
+export function liveCryptoCountries(locale: string, homeFirst = true): CryptoCountry[] {
   const codes = sortCountries(
     CRYPTO_COUNTRIES.filter((c) => isCryptoCountryLive(c.code)).map((c) => c.code),
-    locale
+    locale,
+    homeFirst
   );
   return codes.map((c) => getCryptoCountry(c)!);
 }

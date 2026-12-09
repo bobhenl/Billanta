@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useMemo, useState, useTransition } from 'react';
 import { Loader2, Newspaper } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
 import { toast } from '@/components/toaster';
 import { inputClass } from '@/lib/ui-classes';
-import { NEWSLETTER_TOPICS, type NewsletterCountry, type NewsletterTopic } from '@/lib/newsletter';
+import { isLegacyCountry } from '@faktur/cz-compliance';
+import { newsletterTopicsFor, topicsForCountry, type NewsletterCountry, type NewsletterTopic } from '@/lib/newsletter';
 import { saveMyNewsletter, type MyNewsletter } from '@/lib/newsletter-actions';
 import { cn } from '@/lib/utils';
 import { Toggle } from './email-notification-settings';
@@ -18,10 +19,19 @@ import { Toggle } from './email-notification-settings';
  * account e-mail is subscribed at once; otherwise a confirmation e-mail
  * goes out first.
  */
-export function NewsletterSettings({ initial }: { initial: MyNewsletter }) {
+export function NewsletterSettings({ initial, countries }: { initial: MyNewsletter; countries: string[] }) {
   const t = useTranslations('newsletter.settings');
   const tSignup = useTranslations('newsletter.signup');
-  const [state, setState] = useState(initial);
+  const locale = useLocale();
+  const regionName = useMemo(() => {
+    const names = new Intl.DisplayNames([locale], { type: 'region' });
+    return (code: string) => names.of(code) ?? code;
+  }, [locale]);
+  // A first subscription starts from the backend's full topic list; only the country's own topics stay ticked.
+  const [state, setState] = useState(() => ({ ...initial, topics: topicsForCountry(initial.topics, newsletterTopicsFor(initial.country, locale)) }));
+  const options = newsletterTopicsFor(state.country, locale);
+  // CZ and SK first as before; a subscriber whose country has since closed still sees it selected.
+  const choices = [...new Set([...countries, state.country])];
   const [pending, start] = useTransition();
   const on = state.status === 'confirmed' || state.status === 'pending';
 
@@ -48,14 +58,15 @@ export function NewsletterSettings({ initial }: { initial: MyNewsletter }) {
   };
 
   const setCountry = (country: NewsletterCountry) => {
-    if (on) save({ subscribed: true, country }, { ...state, country });
-    else setState({ ...state, country });
+    const topics = topicsForCountry(state.topics, newsletterTopicsFor(country, locale));
+    if (on) save({ subscribed: true, country, topics }, { ...state, country, topics });
+    else setState({ ...state, country, topics });
   };
 
   return (
     <section className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3">
-        <InfoHint hint={t('hint')}>
+        <InfoHint hint={t(isLegacyCountry(state.country) ? 'hint' : 'hintGeneric')}>
           <h2 className="flex items-center gap-2 font-bold">
             <Newspaper className="h-4 w-4 text-primary" />
             {t('title')}
@@ -81,14 +92,17 @@ export function NewsletterSettings({ initial }: { initial: MyNewsletter }) {
         <label className="text-sm">
           <span className="mb-1 block text-xs font-semibold text-muted-foreground">{t('country')}</span>
           <select className={inputClass} value={state.country} disabled={pending} onChange={(e) => setCountry(e.target.value as NewsletterCountry)}>
-            <option value="CZ">{tSignup('countries.CZ')}</option>
-            <option value="SK">{tSignup('countries.SK')}</option>
+            {choices.map((code) => (
+              <option key={code} value={code}>
+                {tSignup.has(`countries.${code}`) ? tSignup(`countries.${code}`) : regionName(code)}
+              </option>
+            ))}
           </select>
         </label>
         <fieldset className="text-sm">
           <legend className="mb-1 block text-xs font-semibold text-muted-foreground">{t('topics')}</legend>
           <div className="grid gap-2 sm:grid-cols-2">
-            {NEWSLETTER_TOPICS.map((topic) => (
+            {options.map(({ topic, pack, tax }) => (
               <label key={topic} className="flex items-center gap-2">
                 <input
                   type="checkbox"
@@ -97,7 +111,7 @@ export function NewsletterSettings({ initial }: { initial: MyNewsletter }) {
                   disabled={pending}
                   onChange={() => toggleTopic(topic)}
                 />
-                {tSignup(`topics.${topic}`)}
+                {pack ? t(`topicsPack.${topic}`, { tax: tax ?? '', country: regionName(state.country) }) : tSignup(`topics.${topic}`)}
               </label>
             ))}
           </div>

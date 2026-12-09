@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useTransition, type ReactNode } from 'react';
+import { isLegacyCountry } from '@faktur/cz-compliance';
 import {
   Ban,
   BellRing,
@@ -413,7 +414,7 @@ export function InvoiceActions({
                 </a>
                 )}
                 {(documentType === 'invoice' || documentType === 'credit_note') && (
-                  <a href={`/api/files/invoices/${id}/ubl`} title={t('actions.ublHint')} className={menuItem}>
+                  <a href={`/api/files/invoices/${id}/ubl`} title={t(isLegacyCountry(taxCountry ?? 'CZ') ? 'actions.ublHint' : 'actions.ublHintGeneric')} className={menuItem}>
                     <FileCode2 className="h-4 w-4" />
                     UBL
                   </a>

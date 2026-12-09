@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
-import { Check, Copy, Download, Loader2 } from 'lucide-react';
+import { ArrowRight, Check, Copy, Download, Loader2 } from 'lucide-react';
 import { homeCurrencyForCountry } from '@faktur/cz-compliance';
+import { intlLocale } from '@/i18n/locales';
+import { Link } from '@/i18n/navigation';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { AmountField, parseAmount, Segmented, SelectField, TextField } from '@/components/public-tools/fields';
 import { templateLawCountry } from '@/lib/marketing-copy';
+import { neutralLetterKey, reminderCurrencies, usesLocalLetters } from '@/lib/reminder-country';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -15,8 +18,6 @@ type Tone = 'polite' | 'firm';
 type Letter = { greeting: string; body: string[] };
 
 const DEADLINES = ['7', '10', '14', '15', '30'];
-/** Always offered, after the visitor's own country's currency. */
-const BASE_CURRENCIES = ['CZK', 'EUR'] as const;
 
 const toInput = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function fromInput(v: string): Date | null {
@@ -52,7 +53,9 @@ export function ReminderGenerator({ kinds: published, initialKind }: { kinds: re
   const [amount, setAmount] = useState('');
   const [currency, setCurrency] = useState<string>(homeCurrencyForCountry(law));
   const currencyTouched = useRef(false);
-  const currencies = [...new Set([homeCurrencyForCountry(country), ...BASE_CURRENCIES])];
+  const currencies = reminderCurrencies(country);
+  // Czechia and Slovakia get the letters of the page language's law; anyone else letters without its statutory figures.
+  const local = usesLocalLetters(country);
   // The visitor's country arrives after mount (and with a later header pick): its currency, unless picked here.
   useEffect(() => {
     if (!currencyTouched.current) setCurrency(homeCurrencyForCountry(country));
@@ -82,7 +85,8 @@ export function ReminderGenerator({ kinds: published, initialKind }: { kinds: re
     pay: account.trim() ? t('letter.payAccount', { account: account.trim() }) : t('letter.payInvoice')
   };
   const title = t(`letter.${kind}.title`);
-  const letter = t.raw(`letter.${kind}.${tone}`) as Letter;
+  const neutral = local ? null : neutralLetterKey(kind, tone);
+  const letter = (neutral ? tc.raw(`letter.${neutral}`) : t.raw(`letter.${kind}.${tone}`)) as Letter;
   const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in params ? params[k as keyof typeof params] : m));
   const sender = creditor.trim() || t('blank.creditor');
   const head = [
@@ -144,8 +148,8 @@ export function ReminderGenerator({ kinds: published, initialKind }: { kinds: re
           options={(['polite', 'firm'] as const).map((x) => ({ value: x, label: t(`fields.${x}`) }))}
         />
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label={t('fields.creditor')} value={creditor} onChange={setCreditor} placeholder={t('fields.creditorPh')} maxLength={200} />
-          <TextField label={t('fields.debtor')} value={debtor} onChange={setDebtor} placeholder={t('fields.debtorPh')} maxLength={200} />
+          <TextField label={t('fields.creditor')} value={creditor} onChange={setCreditor} placeholder={local ? t('fields.creditorPh') : tc('creditorPh')} maxLength={200} />
+          <TextField label={t('fields.debtor')} value={debtor} onChange={setDebtor} placeholder={local ? t('fields.debtorPh') : tc('debtorPh')} maxLength={200} />
           <TextField label={t('fields.invoice')} value={invoice} onChange={setInvoice} placeholder="2026-0042" maxLength={40} />
           <TextField label={t('fields.due')} type="date" value={due} onChange={setDue} />
           <AmountField label={t('fields.amount')} value={amount} onChange={setAmount} />
@@ -203,6 +207,27 @@ export function ReminderGenerator({ kinds: published, initialKind }: { kinds: re
         )}
       </section>
       <p className="text-xs text-muted-foreground">{t('note')}</p>
+    </div>
+  );
+}
+
+/**
+ * The pre-action notice's page for a visitor from a country whose courts do
+ * not ask for it: says so and points to the payment demand.
+ */
+export function PreActionElsewhere({ law, name, demandName }: { law: string; name: string; demandName: string }) {
+  const tc = useTranslations('countryAware.reminders');
+  const locale = useLocale();
+  const { country } = useMarketingCountry(law);
+  const countryName = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(country) ?? country;
+  return (
+    <div className="max-w-2xl rounded-2xl border border-border bg-card p-6">
+      <h1 className="text-2xl font-extrabold tracking-tight">{tc('preActionTitle', { name })}</h1>
+      <p className="mt-3 text-muted-foreground">{tc('preActionText', { name, country: countryName })}</p>
+      <Link href="/payment-reminder-templates/payment-demand" className={cn(buttonClass.primary, 'mt-6 px-5 py-2.5')}>
+        {demandName}
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
     </div>
   );
 }

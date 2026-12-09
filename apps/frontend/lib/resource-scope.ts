@@ -4,9 +4,8 @@
  * (components/country-resources.tsx). Pure data, safe for the browser bundle.
  *
  * - The glossary explains Czech and Slovak law only (lib/glossary.ts).
- * - The blog writes about Czech and Slovak deadlines and rules (the
- *   generated kinds are built from CZ / SK data, see the backend's
- *   blog-topics.ts); posts carry no country of their own yet.
+ * - Blog posts carry their own country (lib/blog-country.ts); the
+ *   generated kinds are built from CZ / SK data and tagged CZ or SK.
  * - Calculators and guides are listed below. `intl` works for a business
  *   anywhere; the rest follow Czech or Slovak rules. The VAT, invoice
  *   requirements and tax calendar pages are CZ / SK here: a pack country has
