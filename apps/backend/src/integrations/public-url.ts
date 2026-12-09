@@ -108,3 +108,45 @@ export async function postToPublicUrl(
     req.end(body);
   });
 }
+
+/**
+ * Any method to a tenant-supplied URL (e.g. their S3-compatible storage),
+ * with the same checks as `postToPublicUrl`: public hosts only, pinned to a
+ * public address in production, no redirects. Resolves with the status and
+ * the response body (capped: an error page or a listing is all we read).
+ */
+export async function requestPublicUrl(
+  raw: string,
+  init: { method: string; headers: Record<string, string>; body?: Buffer },
+  timeoutMs: number,
+  production = process.env.NODE_ENV === "production",
+): Promise<{ status: number; body: Buffer }> {
+  const problem = await publicUrlProblem(raw, production);
+  if (problem) throw new Error(problem);
+  const url = new URL(raw);
+  const request = url.protocol === "http:" ? httpRequest : httpsRequest;
+  const maxBody = 16 * 1024 * 1024;
+  return new Promise((resolve, reject) => {
+    const req = request(
+      url,
+      {
+        method: init.method,
+        headers: { ...init.headers, "content-length": String(init.body?.length ?? 0) },
+        signal: AbortSignal.timeout(timeoutMs),
+        ...(production ? { lookup: publicOnlyLookup } : {}),
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        let size = 0;
+        res.on("data", (chunk: Buffer) => {
+          size += chunk.length;
+          if (size <= maxBody) chunks.push(chunk);
+        });
+        res.on("end", () => resolve({ status: res.statusCode ?? 0, body: Buffer.concat(chunks) }));
+        res.on("error", reject);
+      },
+    );
+    req.on("error", reject);
+    req.end(init.body);
+  });
+}

@@ -253,6 +253,15 @@ CREATE POLICY tenant_isolation ON backup_runs
   USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
   WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
 
+-- A webhook's ZIP waiting for its signed download link (0156).
+ALTER TABLE backup_artifacts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE backup_artifacts FORCE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS tenant_isolation ON backup_artifacts;
+CREATE POLICY tenant_isolation ON backup_artifacts
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+
 -- ---------------------------------------------------------------------------
 -- Deliberately EXCLUDED from RLS — global / catalog tables, no tenant_id:
 -- ---------------------------------------------------------------------------

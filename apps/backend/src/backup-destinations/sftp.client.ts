@@ -85,4 +85,79 @@ export class SftpBackupClient {
     }
     return { fingerprint: seen ?? target.fingerprint ?? "" };
   }
+}@Injectable()
+export class SftpBackupClient {
+  /** Connects with host-key pinning; the caller must `end()` the client. */
+  private async open(target: SftpTarget): Promise<{ client: SftpClient; seen: string | null }> {
+    // Connect to the address that passed the public check, not the name:
+    // resolving twice would let a rebinding domain point the socket inward.
+    let address: string;
+    try {
+      address = await resolvePublicHost(target.host);
+    } catch (err) {
+      throw new Error(`SFTP host refused: ${(err as Error).message}`);
+    }
+
+    let seen: string | null = null;
+    const client = new SftpClient("billanta-backup");
+    try {
+      await client.connect({
+        host: address,
+        port: target.port,
+        username: target.username,
+        ...(target.password ? { password: target.password } : { privateKey: target.privateKey }),
+        readyTimeout: 20_000,
+        hostVerifier: (key: Buffer) => {
+          seen = hostKeyFingerprint(key);
+          return target.fingerprint === null || target.fingerprint === seen;
+        },
+      });
+    } catch (err) {
+      if (seen && target.fingerprint && seen !== target.fingerprint) {
+        throw new Error(`SFTP host key changed (expected ${target.fingerprint}, got ${seen})`);
+      }
+      throw new Error(`SFTP connection failed: ${(err as Error).message}`);
+    }
+    return { client, seen };
+  }
+
+  private async session<T>(target: SftpTarget, work: (client: SftpClient, dir: string) => Promise<T>): Promise<{ result: T; fingerprint: string }> {
+    const { client, seen } = await this.open(target);
+    try {
+      const dir = target.path.trim().replace(//+$/, "");
+      const result = await work(client, dir);
+      return { result, fingerprint: seen ?? target.fingerprint ?? "" };
+    } finally {
+      await client.end().catch(() => undefined);
+    }
+  }
+
+  async upload(target: SftpTarget, filename: string, content: Buffer): Promise<{ fingerprint: string }> {
+    const { fingerprint } = await this.session(target, async (client, dir) => {
+      if (dir && !(await client.exists(dir))) await client.mkdir(dir, true);
+      await client.put(content, remoteFilePath(dir, filename));
+    });
+    return { fingerprint };
+  }
+
+  /** Plain files in the backup folder (none when it does not exist yet). */
+  async list(target: SftpTarget): Promise<string[]> {
+    const { result } = await this.session(target, async (client, dir) => {
+      if (dir && !(await client.exists(dir))) return [];
+      return (await client.list(dir || ".")).filter((f) => f.type === "-").map((f) => f.name);
+    });
+    return result;
+  }
+
+  async remove(target: SftpTarget, filename: string): Promise<void> {
+    await this.session(target, (client, dir) => client.delete(remoteFilePath(dir, filename)));
+  }
+
+  /** Logs in and makes sure the folder exists or can be created; returns the host key to pin. */
+  async test(target: SftpTarget): Promise<{ fingerprint: string }> {
+    const { fingerprint } = await this.session(target, async (client, dir) => {
+      if (dir && !(await client.exists(dir))) await client.mkdir(dir, true);
+    });
+    return { fingerprint };
+  }
 }
