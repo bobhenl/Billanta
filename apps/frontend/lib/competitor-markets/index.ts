@@ -11,7 +11,14 @@ import { createMarketRegistry, type MarketLoader } from './registry';
  * sitemap. The file is checked against types.ts when it loads (build and
  * `pnpm test`), see marketProblems() in ./select.ts.
  */
-const LOADERS: Record<string, MarketLoader> = {};
+const LOADERS: Record<string, MarketLoader> = {
+  GB: () => import('./gb'),
+  IE: () => import('./ie'),
+  US: () => import('./us'),
+  CA: () => import('./ca'),
+  AU: () => import('./au'),
+  NZ: () => import('./nz'),
+};
 
 export const markets = createMarketRegistry(LOADERS);
 
