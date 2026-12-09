@@ -9705,6 +9705,19 @@
       "brandLocal": "{brand} is an invoicing app for companies in {countries}, so this comparison is written for them.",
       "brandInternational": "This comparison uses {brand}’s plans and prices for {countries}. {brand} sells in other countries too, where its plans may differ.",
       "marketLink": "Comparison for {country}"
+    },
+    "market": {
+      "title": "Billanta vs. invoicing apps in {country}",
+      "seoTitle": "Billanta vs. invoicing apps in {country}: prices and features",
+      "lead": "Billanta next to the invoicing apps companies in {country} most often choose between: free plans, prices and features, each taken from the vendor’s own price list for {country}.",
+      "disclaimer": "Based on each vendor’s public price list for {country} as of {date}. Prices in {currency}. Approximate, check with the provider. Names are trademarks of their owners.",
+      "sourcesTitle": "Sources",
+      "fullLink": "Full comparison for {country}",
+      "loading": "Loading the comparison for {country}…",
+      "brandTitle": "Billanta vs. {brand} in {country}",
+      "brandSeoTitle": "Billanta vs. {brand} ({country}): prices and features",
+      "switchTitle": "How to move from {brand} to Billanta",
+      "readerNote": "This comparison is written for companies in {country}."
     }
   },
   "tools": {

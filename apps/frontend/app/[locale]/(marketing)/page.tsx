@@ -9,7 +9,7 @@ import { routing } from '@/i18n/routing';
 import { MarketingHeroSlides } from '@/components/marketing-hero-slides';
 import { HomeFaq, HomeFeatures } from '@/components/marketing-home-country';
 import { CompareCountryNote } from '@/components/marketing-country-scope';
-import { ComparedCountriesOnly } from '@/components/compare-country-scope';
+import { CompareTeaserForCountry } from '@/components/compare-country-scope';
 import { TEASER_ROW_KEYS, brandsFor, comparedAtLabel, rowsFor } from '@/lib/competitors';
 import { compareMarketCountry, homeFaqKeys } from '@/lib/marketing-copy';
 import { homeCountriesAnswer, marketingCountryFacts, type CountriesAnswerText } from '@/lib/marketing-facts';
@@ -171,8 +171,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* A taste of /compare: the rows people ask about first, from the same data and wording as the full table.
-          Only for visitors from a compared country; the apps in it are no one else's options. */}
-      <ComparedCountriesOnly marketCountry={compareMarketCountry(locale)}>
+          Visitors from a country with its own market file see that market instead; anyone else nothing. */}
+      <CompareTeaserForCountry marketCountry={compareMarketCountry(locale)}>
       <section id="compare" className="scroll-mt-16 border-b border-border py-12 sm:py-16">
         <div className="container">
           <SectionHeading title={t('compare.title')} lead={t('compare.lead')} />
@@ -238,7 +238,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Link>
         </div>
       </section>
-      </ComparedCountriesOnly>
+      </CompareTeaserForCountry>
 
       <section id="faq" className="scroll-mt-16 border-b border-border py-12 sm:py-16">
         <div className="container max-w-3xl">

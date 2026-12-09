@@ -59,4 +59,11 @@ export type CompetitorMarket = {
   rows: MarketRow[];
   /** Short notes shown under the table (e.g. "prices without VAT"). */
   notes?: MarketText[];
+  /**
+   * The locale `local` texts are written in, when it is not the country's
+   * default from lib/cities/locales.ts (de for DE/AT/CH/LI, fr for LU, nl,
+   * sv, da, fi, et, lv, lt, ja). Set it e.g. to `de` for a Luxembourg file
+   * written in German.
+   */
+  localLocale?: string;
 };

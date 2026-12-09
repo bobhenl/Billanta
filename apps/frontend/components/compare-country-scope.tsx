@@ -6,7 +6,10 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { Link } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
+import { MarketSection, MarketTeaser } from '@/components/market-comparison';
 import { compareLocaleFor, COMPARED_COUNTRIES } from '@/lib/competitors';
+import { hasMarket } from '@/lib/competitor-markets';
+import { marketSlug } from '@/lib/competitor-markets/select';
 import { cn } from '@/lib/utils';
 
 /**
@@ -48,6 +51,19 @@ export function ComparedCountriesOnly({ marketCountry, children }: { marketCount
   return inCompared(country) ? <>{children}</> : null;
 }
 
+/** The /pricing link to /compare: for any visitor whose country has a comparison, CZ/SK or a market file. */
+export function ComparisonAvailableOnly({ marketCountry, children }: { marketCountry: string; children: ReactNode }) {
+  const { country } = useMarketingCountry(marketCountry);
+  return inCompared(country) || hasMarket(country) ? <>{children}</> : null;
+}
+
+/** The homepage teaser: the CZ/SK one (children), the visitor's market's own, or nothing. */
+export function CompareTeaserForCountry({ marketCountry, children }: { marketCountry: string; children: ReactNode }) {
+  const { country } = useMarketingCountry(marketCountry);
+  if (inCompared(country)) return <>{children}</>;
+  return hasMarket(country) ? <MarketTeaser country={country} /> : null;
+}
+
 /**
  * /compare: the table for a visitor from a compared country. Anyone else
  * reads why it is not about them and where their own prices are, with the
@@ -60,6 +76,21 @@ export function CompareForCountry({ marketCountry, children }: { marketCountry: 
   const { name, list } = useNames();
   if (inCompared(country)) return <>{children}</>;
   const markets = list(COMPARED_COUNTRIES);
+  // A country with its own market file gets its own table; the CZ/SK one stays folded below, as under the note.
+  if (hasMarket(country)) {
+    return (
+      <>
+        <MarketSection country={country} />
+        <details className="group mt-10">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+            <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+            {t('showTable', { markets })}
+          </summary>
+          {children}
+        </details>
+      </>
+    );
+  }
   return (
     <>
       <div className="mt-8 max-w-3xl rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-6">
@@ -131,8 +162,12 @@ export function CompareBrandCountryNote({
         brand,
         countries: list(countries)
       })}{' '}
-      {compareLocale ? (
-        <Link href="/compare" locale={compareLocale} className={linkClass}>
+      {compareLocale || hasMarket(country) ? (
+        <Link
+          href={compareLocale ? '/compare' : `/compare/${marketSlug(country)}`}
+          locale={compareLocale ?? undefined}
+          className={linkClass}
+        >
           {t('marketLink', { country: name(country) })}
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>

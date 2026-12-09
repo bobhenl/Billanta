@@ -9705,6 +9705,19 @@
       "brandLocal": "{brand} je fakturační aplikace pro firmy z těchto zemí: {countries}. Srovnání je proto psané pro ně.",
       "brandInternational": "Srovnání vychází z tarifů a cen aplikace {brand} pro tyto země: {countries}. {brand} se prodává i v dalších zemích, kde se tarify mohou lišit.",
       "marketLink": "Srovnání pro zemi {country}"
+    },
+    "market": {
+      "title": "Billanta vs. fakturační aplikace v zemi {country}",
+      "seoTitle": "Billanta vs. fakturační aplikace v zemi {country}: ceny a funkce",
+      "lead": "Billanta vedle fakturačních aplikací, mezi kterými firmy v zemi {country} vybírají nejčastěji: tarify zdarma, ceny a funkce, vše z ceníku, který dodavatel pro tuto zemi zveřejňuje.",
+      "disclaimer": "Podle veřejných ceníků dodavatelů pro zemi {country} ke stavu {date}. Ceny v měně {currency}. Orientační, ověřte si je u poskytovatele. Názvy jsou ochranné známky svých vlastníků.",
+      "sourcesTitle": "Zdroje",
+      "fullLink": "Celé srovnání pro zemi {country}",
+      "loading": "Načítám srovnání pro zemi {country}…",
+      "brandTitle": "Billanta vs. {brand} v zemi {country}",
+      "brandSeoTitle": "Billanta vs. {brand} ({country}): ceny a funkce",
+      "switchTitle": "Jak přejít z aplikace {brand} do Billanty",
+      "readerNote": "Srovnání je psané pro firmy v zemi {country}."
     }
   },
   "tools": {
