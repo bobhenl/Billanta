@@ -13,6 +13,8 @@ import { saveListing, withdrawListing, type ListingInput } from './actions';
 
 export interface OwnListing {
   eligible: boolean;
+  /** The company's country; regions (kraje) exist for Czechia and Slovakia only. */
+  country?: string;
   listing:
     | (Omit<ListingInput, 'bio' | 'priceHint' | 'contactEmail' | 'website'> & {
         bio: string | null;
@@ -39,10 +41,10 @@ const STATUS_TONE = {
 } as const;
 
 /** Mirrors the backend refinements so the common mistakes get a precise message before a round trip. */
-function localError(v: ListingInput): string | null {
+function localError(v: ListingInput, home: boolean): string | null {
   if (v.services.length === 0) return 'services_required';
   if (v.languages.length === 0) return 'languages_required';
-  if (v.regions.length === 0 && !v.remote) return 'region_required';
+  if (home && v.regions.length === 0 && !v.remote) return 'region_required';
   if (!v.contactEmail.trim() && !v.website.trim()) return 'contact_required';
   return null;
 }
@@ -54,10 +56,11 @@ export function ListingForm({ own, readOnly }: { own: OwnListing; readOnly: bool
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const l = own.listing;
+  const home = !own.country || ['CZ', 'SK'].includes(own.country);
   const [v, setV] = useState<ListingInput>({
     displayName: l?.displayName ?? '',
     bio: l?.bio ?? '',
-    regions: l?.regions ?? [],
+    regions: home ? (l?.regions ?? []) : [],
     remote: l?.remote ?? false,
     services: l?.services ?? [],
     languages: l?.languages ?? [locale],
@@ -77,7 +80,7 @@ export function ListingForm({ own, readOnly }: { own: OwnListing; readOnly: bool
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const local = localError(v);
+    const local = localError(v, home);
     if (local) return void toast({ text: t(`settings.errors.${local}`), tone: 'err' });
     startTransition(async () => {
       const result = await saveListing(v);
@@ -135,8 +138,8 @@ export function ListingForm({ own, readOnly }: { own: OwnListing; readOnly: bool
           </div>
 
           <div>
-            <p className="text-sm font-semibold">{t('settings.regions')}</p>
-            {(['CZ', 'SK'] as const).map((country) => (
+            {home && <p className="text-sm font-semibold">{t('settings.regions')}</p>}
+            {(home ? (['CZ', 'SK'] as const) : []).map((country) => (
               <div key={country} className="mt-2">
                 <p className="text-xs text-muted-foreground">{countryNames.of(country)}</p>
                 <div className="mt-1 flex flex-wrap gap-1.5">
@@ -148,7 +151,7 @@ export function ListingForm({ own, readOnly }: { own: OwnListing; readOnly: bool
                 </div>
               </div>
             ))}
-            <label className="mt-3 flex items-center gap-2 text-sm">
+            <label className={cn('flex items-center gap-2 text-sm', home && 'mt-3')}>
               <input type="checkbox" checked={v.remote} onChange={(e) => setV({ ...v, remote: e.target.checked })} />
               {t('settings.remote')}
             </label>

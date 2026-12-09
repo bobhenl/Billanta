@@ -3497,7 +3497,8 @@
           "eshop": "E-shops and retail",
           "cleaning": "Cleaning and maintenance",
           "other": "Other services"
-        }
+        },
+        "byCountry": "Your company is listed under its country and trade. Town pages exist for Czechia and Slovakia only."
       }
     },
     "import": {
@@ -12672,6 +12673,11 @@
         "ico_required": "Add your company ID in Settings → Company first.",
         "generic": "Could not send the request. Please try again."
       }
+    },
+    "abroad": {
+      "lead": "Accountants and bookkeeping firms that work with Billanta. Pick a service and contact them directly.",
+      "empty": "No accountant from {country} is listed yet. Are you an accountant there? Be the first.",
+      "emptyCta": "Get listed as an accountant"
     }
   },
   "companyLookup": {
@@ -15891,6 +15897,11 @@
       "eshop": "Small e-shops and stores – from handmade goods to specialist products.",
       "cleaning": "Cleaning companies, home and garden maintenance, window cleaning and other services around the house.",
       "other": "Other sole traders and companies that do not fit the other trades."
+    },
+    "abroad": {
+      "lead": "Companies and freelancers that invoice with {site} and chose to be listed. Browse by country and trade.",
+      "empty": "No company from {country} is listed yet. Invoicing with Billanta? Be the first: switch on your directory listing in Settings → Public profile.",
+      "emptyTrade": "Nobody from {country} is listed in this trade yet. Invoicing with Billanta? Switch on your directory listing."
     }
   },
   "invoiceTemplates": {
@@ -19485,13 +19496,6 @@
     "guidesHint": "Crypto tax by country"
   },
   "countryAware": {
-    "accountants": {
-      "lead": "Accountants and bookkeeping firms that work with Billanta. So far they are all based in Czechia and Slovakia; many of them also work remotely. Pick a service and contact them directly."
-    },
-    "directory": {
-      "otherTitle": "Only Czech and Slovak companies for now",
-      "otherBody": "The directory lists companies registered in Czechia and Slovakia. You can still invoice from Billanta in your country – the directory will follow once it opens for more countries."
-    },
     "templates": {
       "legacyTitle": "Invoice templates for {country}",
       "legacyLead": "The templates on this page follow the law of another country. The version for {country} is in the matching language.",
@@ -20058,5 +20062,11 @@
         "exportsAnswer": "CSV of invoices and expenses for any accounting software, and each invoice as a UBL e-invoice (EN 16931)."
       }
     }
+  },
+  "directoryCountry": {
+    "label": "Countries",
+    "home": "{cz} and {sk}",
+    "showing": "Showing:",
+    "others": "Other countries"
   }
 }

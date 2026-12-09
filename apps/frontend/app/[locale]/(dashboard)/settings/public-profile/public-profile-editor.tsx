@@ -43,6 +43,7 @@ export function PublicProfileEditor({
   readOnly,
   suggestedSlug,
   towns,
+  townsApply,
   company
 }: {
   initial: PublicProfileSettings;
@@ -50,6 +51,8 @@ export function PublicProfileEditor({
   suggestedSlug: string;
   /** Municipalities the company address can mean (the directory town picker). */
   towns: { slug: string; name: string; district: string }[];
+  /** Whether the company's country has town pages (Czechia, Slovakia); elsewhere it lists by country and trade. */
+  townsApply: boolean;
   company: CompanyFacts;
 }) {
   const t = useTranslations('settings.publicProfile');
@@ -89,7 +92,8 @@ export function PublicProfileEditor({
   };
 
   const setDirectory = (patch: Partial<PublicProfileSettings['directory']>) => set({ directory: { ...p.directory, ...patch } });
-  const directoryIncomplete = p.directory.enabled && (!p.directory.trade || !p.directory.town);
+  const directoryIncomplete = p.directory.enabled && (!p.directory.trade || (townsApply && !p.directory.town));
+  const noTown = townsApply && towns.length === 0;
 
   const dirty = JSON.stringify(p) !== JSON.stringify(saved);
   const invalid = directoryIncomplete || (p.enabled && !slug) || (slug !== '' && !SLUG.test(slug)) || slugState.state === 'bad' || p.services.some((s) => !s.title.trim());
@@ -416,7 +420,7 @@ export function PublicProfileEditor({
       </section>
 
       <section className={cn(card, p.directory.enabled ? 'border-primary/40' : '')}>
-        <label className={cn('flex cursor-pointer items-start gap-3', towns.length === 0 && !p.directory.enabled && 'cursor-not-allowed opacity-60')}>
+        <label className={cn('flex cursor-pointer items-start gap-3', noTown && !p.directory.enabled && 'cursor-not-allowed opacity-60')}>
           <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-lg', p.directory.enabled ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary')}>
             <MapPin className="h-5 w-5" />
           </span>
@@ -429,14 +433,15 @@ export function PublicProfileEditor({
             role="switch"
             className="mt-1 h-5 w-5 accent-primary"
             checked={p.directory.enabled}
-            disabled={towns.length === 0 && !p.directory.enabled}
+            disabled={noTown && !p.directory.enabled}
             onChange={(e) =>
               // A single matching town is the obvious pick; with several the owner chooses by district.
-              setDirectory({ enabled: e.target.checked, town: p.directory.town ?? (towns.length === 1 ? towns[0]!.slug : null) })
+              setDirectory({ enabled: e.target.checked, town: townsApply ? (p.directory.town ?? (towns.length === 1 ? towns[0]!.slug : null)) : null })
             }
           />
         </label>
-        {towns.length === 0 && (
+        {!townsApply && <p className="mt-3 text-xs text-muted-foreground">{t('directory.byCountry')}</p>}
+        {noTown && (
           <p className="mt-3 text-xs text-muted-foreground">
             {t('directory.noTown')}{' '}
             <Link href="/settings/company" className="font-semibold text-primary hover:underline">
@@ -457,17 +462,19 @@ export function PublicProfileEditor({
                 ))}
               </select>
             </label>
-            <label className="block text-sm font-semibold">
-              {t('directory.town')}
-              <select value={p.directory.town ?? ''} onChange={(e) => setDirectory({ town: e.target.value || null })} className={cn(inputClass, 'mt-1', !p.directory.town && 'border-destructive')}>
-                {towns.length !== 1 && <option value="">{t('directory.pickTown')}</option>}
-                {towns.map((m) => (
-                  <option key={m.slug} value={m.slug}>
-                    {towns.length > 1 ? t('directory.townWithDistrict', { name: m.name, district: m.district }) : m.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {townsApply && (
+              <label className="block text-sm font-semibold">
+                {t('directory.town')}
+                <select value={p.directory.town ?? ''} onChange={(e) => setDirectory({ town: e.target.value || null })} className={cn(inputClass, 'mt-1', !p.directory.town && 'border-destructive')}>
+                  {towns.length !== 1 && <option value="">{t('directory.pickTown')}</option>}
+                  {towns.map((m) => (
+                    <option key={m.slug} value={m.slug}>
+                      {towns.length > 1 ? t('directory.townWithDistrict', { name: m.name, district: m.district }) : m.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
           </div>
         )}
         <div className="mt-4 rounded-lg bg-muted/50 px-3 py-3 text-xs text-muted-foreground">

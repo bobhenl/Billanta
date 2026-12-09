@@ -5,6 +5,7 @@ import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { NotSignedInError } from '@/lib/api-client';
 import { townCandidates } from '@/lib/business-directory';
+import { hasTownPages } from '@/lib/directory-country';
 import { getMunicipalityBySlug } from '@/lib/municipalities';
 import { canManage, fetchMayEditSettings, fetchMyRole, fetchTenant, type PublicProfileSettings, type TenantSettings } from '@/lib/tenant';
 import { PublicProfileEditor } from './public-profile-editor';
@@ -80,6 +81,7 @@ export default async function PublicProfileSettingsPage() {
         readOnly={!editable}
         suggestedSlug={suggestSlug(tenant.companyName)}
         towns={towns}
+        townsApply={hasTownPages(tenant.addressCountry)}
         company={{ name: tenant.companyName, email: tenant.email, phone: tenant.phone, website: tenant.website, hasLogo: tenant.hasLogo, hasAddress: Boolean(tenant.addressStreet || tenant.addressCity), ico: tenant.ico, hasBankAccount: Boolean(tenant.bankAccountIban || tenant.bankAccountNumber) }}
       />
     </div>

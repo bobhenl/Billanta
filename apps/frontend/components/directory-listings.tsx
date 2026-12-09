@@ -5,7 +5,9 @@ import { profileUrl, SITE_URL } from '@/lib/site';
 
 /**
  * Cards of listed public profiles (directory and town pages). Only what the
- * owner agreed to show in the directory: name, tagline, trade, town, logo.
+ * owner agreed to show in the directory: name, tagline, trade, town (the
+ * address city for a company outside Czechia and Slovakia, when the profile
+ * shows the address), logo.
  * Profile links are plain <a>: with PROFILE_DOMAIN they leave the site.
  */
 export function DirectoryListings({
@@ -22,7 +24,7 @@ export function DirectoryListings({
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {listings.map((l) => {
-        const town = getMunicipalityBySlug(l.town);
+        const town = l.town ? getMunicipalityBySlug(l.town) : undefined;
         return (
           <li key={l.slug}>
             <a href={profileUrl(l.slug, locale)} className="flex h-full min-w-0 items-start gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40">
@@ -39,10 +41,10 @@ export function DirectoryListings({
                 {l.tagline && <span className="mt-0.5 line-clamp-2 block break-words text-sm text-muted-foreground">{l.tagline}</span>}
                 <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                   <span>{tradeLabel(l.trade)}</span>
-                  {showTown && town && (
+                  {showTown && (town || l.city) && (
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="h-3 w-3" />
-                      {town.name}
+                      {town ? town.name : l.city}
                     </span>
                   )}
                 </span>
@@ -64,7 +66,7 @@ export function directoryItemListLd(name: string, path: string, locale: string, 
     url: `${SITE_URL}/${locale}${path}`,
     numberOfItems: listings.length,
     itemListElement: listings.map((l, i) => {
-      const town = getMunicipalityBySlug(l.town);
+      const town = l.town ? getMunicipalityBySlug(l.town) : undefined;
       return {
         '@type': 'ListItem',
         position: i + 1,
@@ -75,7 +77,11 @@ export function directoryItemListLd(name: string, path: string, locale: string, 
           ...(l.tagline ? { description: l.tagline } : {}),
           ...(l.hasLogo ? { logo: `${SITE_URL}${logoUrl(l)}` } : {}),
           knowsAbout: tradeLabel(l.trade),
-          ...(town ? { address: { '@type': 'PostalAddress', addressLocality: town.name, addressCountry: town.country } } : {})
+          ...(town
+            ? { address: { '@type': 'PostalAddress', addressLocality: town.name, addressCountry: town.country } }
+            : l.city
+              ? { address: { '@type': 'PostalAddress', addressLocality: l.city, addressCountry: l.country } }
+              : {})
         }
       };
     })

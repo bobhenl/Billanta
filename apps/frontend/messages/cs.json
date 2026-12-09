@@ -3497,7 +3497,8 @@
           "eshop": "E-shopy a obchod",
           "cleaning": "Úklid a údržba",
           "other": "Ostatní služby"
-        }
+        },
+        "byCountry": "Vaše firma se v katalogu zobrazí podle země a oboru. Stránky obcí máme jen pro Česko a Slovensko."
       }
     },
     "import": {
@@ -12672,6 +12673,11 @@
         "ico_required": "Nejdřív doplňte IČO firmy v Nastavení → Firma.",
         "generic": "Žádost se nepodařilo odeslat. Zkuste to prosím znovu."
       }
+    },
+    "abroad": {
+      "lead": "Účetní a účetní kanceláře, které pracují s Billantou. Vyberte službu a ozvěte se jim napřímo.",
+      "empty": "Pro zemi {country} tu zatím žádnou účetní nemáme. Jste tam účetní? Buďte první.",
+      "emptyCta": "Zapsat se jako účetní"
     }
   },
   "companyLookup": {
@@ -15891,6 +15897,11 @@
       "eshop": "Malé e-shopy a obchody – od rukodělných výrobků po specializované zboží.",
       "cleaning": "Úklidové firmy, údržba domů a zahrad, mytí oken a další služby kolem domu.",
       "other": "Další živnostníci a firmy, kteří se do ostatních oborů nevešli."
+    },
+    "abroad": {
+      "lead": "Firmy a podnikatelé, kteří fakturují s {site} a sami se rozhodli zobrazit v katalogu. Hledejte podle země a oboru.",
+      "empty": "Pro zemi {country} zatím v katalogu nikdo není. Fakturujete s Billantou? Buďte první: zapněte si zobrazení v katalogu v Nastavení → Veřejný profil.",
+      "emptyTrade": "Pro zemi {country} v tomto oboru zatím nikdo není. Fakturujete s Billantou? Zapněte si zobrazení v katalogu."
     }
   },
   "invoiceTemplates": {
@@ -19485,13 +19496,6 @@
     "guidesHint": "Daň z kryptoměn podle zemí"
   },
   "countryAware": {
-    "accountants": {
-      "lead": "Účetní a účetní kanceláře, které pracují s Billantou. Zatím všechny sídlí v Česku a na Slovensku, mnohé ale pracují i na dálku. Vyberte službu a ozvěte se jim napřímo."
-    },
-    "directory": {
-      "otherTitle": "Zatím jen české a slovenské firmy",
-      "otherBody": "Katalog uvádí firmy registrované v Česku a na Slovensku. Fakturovat z Billanty můžete i ve své zemi – katalog přijde, až se otevře dalším zemím."
-    },
     "templates": {
       "legacyTitle": "Vzory faktur – {country}",
       "legacyLead": "Vzory na této stránce vycházejí z práva jiné země. Verze pro zemi {country} je v příslušném jazyce.",
@@ -20058,5 +20062,11 @@
         "exportsAnswer": "CSV faktur a výdajů pro jakýkoli účetní program a každou fakturu jako e-fakturu UBL (EN 16931)."
       }
     }
+  },
+  "directoryCountry": {
+    "label": "Země",
+    "home": "{cz} a {sk}",
+    "showing": "Zobrazeno:",
+    "others": "Další země"
   }
 }
