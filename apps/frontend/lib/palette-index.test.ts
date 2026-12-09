@@ -7,7 +7,11 @@ import { indexedRoutes, PAGES, paletteCountryTerms, paletteKeywordKey, paletteKe
 
 const SETTINGS = join(process.cwd(), 'app', '[locale]', '(dashboard)', 'settings');
 /** Settings folders that are no page of their own. */
-const MOVED: Record<string, string> = { 'payout-imports': '/bank/payouts' };
+const MOVED: Record<string, string> = {
+  'payout-imports': '/bank/payouts',
+  'api-keys': '/settings/integrations/api-keys',
+  'connected-apps': '/settings/integrations'
+};
 
 const messagesOf = (locale: string) => {
   const root = JSON.parse(readFileSync(join(process.cwd(), 'messages', `${locale}.json`), 'utf8'));
