@@ -996,9 +996,87 @@ connection. Three destination types:
   failure) — this server never accumulates tenant export files on disk,
   not even transiently.
 
+### Formats, more destinations, retention
+
+Each destination has a `format` (`backup-format.ts`; null means the type's
+old default, so existing rows behave as before):
+
+- **`zip`** (`backup-archive.ts`, `zip.util.ts`, no dependency): `data.json`
+  (the JSON bundle without attachment bytes), `csv/*.csv` (BOM, `;`, CRLF,
+  for Excel), `pdf/<number>.pdf`, `attachments/{invoices,expenses}/<id>/…`
+  (attachments sealed in the browser stay sealed as `<id>.sealed`),
+  `manifest.json` (every file, plus PDFs that were skipped and why) and
+  `README.txt`. With encryption set, the whole ZIP is age-encrypted
+  (`.zip.age`).
+- **`json`**, **`sqlite`**: as before.
+
+Storage targets implement `BackupStorage` (`storage/*.ts`: upload, list,
+remove) and talk to the provider over `fetch`, with no SDKs:
+
+- **`dropbox`**, **`onedrive`**: OAuth (`cloud-oauth.service.ts`,
+  `CloudOAuthCallbackController`), app-folder scope only, refresh token
+  stored encrypted. Without `DROPBOX_*`/`ONEDRIVE_*` env vars,
+  `GET /backup-destinations/providers` reports them unavailable and the
+  authorize route redirects back with `<provider>_unavailable`.
+- **`s3`**: any S3-compatible API (AWS, B2, R2, Wasabi, custom `https://`
+  endpoint, path or virtual-host style). SigV4 is signed by hand
+  (`s3.storage.ts`, checked against AWS's published test vectors).
+- **`github`**: release assets in a private repository, with a fine-grained
+  token (Contents: read and write on that one repo). Each backup is its own
+  release (tag = file name without extension, `make_latest: false`). Releases, not
+  commits, because a commit stays in the history forever, hits the 100 MB
+  push limit and would need force-pushes to prune, while a release asset can
+  be 2 GiB and deleting the release frees the space. The repo must be
+  private (checked before every upload, `github_repo_not_private`), must have
+  one commit (a release needs a tag on a commit), and encryption is required
+  (`github_requires_encryption`).
+
+`retention_count` (1–365, null keeps everything) prunes the oldest of our
+own files (`billanta-zaloha-*`) after a successful upload, for every file
+target. `POST /:id/test` checks a target without building a backup (lists
+the folder or bucket, checks the GitHub repo, or sends a signed
+`backup.test` ping to a webhook).
+
+### Webhook with ZIP: signed notification and download link
+
+A webhook can't usefully receive a large archive in a POST body, so with
+`format: "zip"` it gets a small JSON body instead (`webhook-notification.ts`):
+
+```json
+{ "event": "backup.ready", "version": 1, "destinationId": "…", "createdAt": "…",
+  "file": { "name": "billanta-zaloha-….zip", "contentType": "application/zip",
+            "size": 12345, "sha256": "…", "encrypted": false },
+  "download": { "url": "https://…/api/v1/backup-downloads/<token>", "expiresAt": "…" } }
+```
+
+The archive waits in `backup_artifacts` (RLS like any tenant table, one per
+destination, removed by the hourly cron once expired). The URL carries an
+HMAC token (`download-token.util.ts`, key derived from
+`BACKUP_CONFIG_ENCRYPTION_KEY`) with the artifact, tenant and expiry: 24
+hours. An expired link answers 410, a tampered one 403. The response has
+`X-Backup-SHA256`.
+
+To verify a notification (the same check as for the JSON format):
+
+```js
+const crypto = require("node:crypto");
+function verify(rawBody, header, secret) {
+  const expected = "sha256=" + crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+  return header.length === expected.length && crypto.timingSafeEqual(Buffer.from(header), Buffer.from(expected));
+}
+```
+
+Compute it over the raw bytes, before any JSON parsing. Then reject a
+notification with an old `createdAt` (replays), download before
+`download.expiresAt` and compare the file's SHA-256 with `file.sha256`.
+
 ### Endpoints
 
-All under `JwtAuthGuard` + `OwnerOnlyGuard` except the OAuth callback:
+All under `JwtAuthGuard` + `OwnerOnlyGuard` except the OAuth callbacks and
+`GET /api/v1/backup-downloads/:token` (see above). New: `GET /providers`,
+`GET /:provider/authorize` and `/:provider/callback` (dropbox, onedrive),
+`POST /:id/test`; create accepts `s3` and `github`, create and update accept
+`format` and `retentionCount`.
 
 | Endpoint | What it does |
 |---|---|
@@ -1087,6 +1165,8 @@ before depending on this in production.
 `BACKUP_CONFIG_ENCRYPTION_KEY` (root `.env.example`) — see "Secret
 encryption" above. `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` (already
 present for NextAuth sign-in) are reused for the Drive OAuth flow.
+`DROPBOX_CLIENT_ID`/`_SECRET` and `ONEDRIVE_CLIENT_ID`/`_SECRET` are
+optional (see the root `.env.example` for the console setup).
 
 ## Public API (tenant-managed API keys)
 

@@ -1802,7 +1802,10 @@
         "scheduleLabel": "Plán",
         "cancel": "Zrušiť",
         "submit": "Pridať",
-        "submitting": "Pridávam…"
+        "submitting": "Pridávam…",
+        "formatHint": "Pri voľbe ZIP dostane webhook podpísané oznámenie s odkazom na stiahnutie namiesto samotných dát.",
+        "formatJson": "JSON v tele požiadavky",
+        "formatZip": "ZIP cez odkaz na stiahnutie (platí 24 hodín)"
       },
       "reveal": {
         "title": "Podpisový tajný kľúč webhooku",
@@ -1861,7 +1864,106 @@
         "badgeKey": "Šifrované kľúčom",
         "badgePassphrase": "Šifrované heslom"
       },
-      "twoFactorRequired": "Cieľ zálohy sa dá pripojiť iba s dvojfázovým overením."
+      "twoFactorRequired": "Cieľ zálohy sa dá pripojiť iba s dvojfázovým overením.",
+      "typeDropbox": "Dropbox",
+      "typeOneDrive": "OneDrive",
+      "typeS3": "Úložisko kompatibilné s S3",
+      "typeGithub": "GitHub (súkromný repozitár)",
+      "appFolder": "Priečinok aplikácie",
+      "unavailable": "Nedostupné",
+      "unavailableHint": "Toto úložisko zatiaľ na tomto serveri nie je nastavené.",
+      "connectCloud": {
+        "button": "Pripojiť",
+        "connecting": "Presmerúvam…",
+        "dropboxDescription": "Do priečinka aplikácie Billanta vo vašom Dropboxe. Ostatné vaše súbory Billanta nevidí.",
+        "onedriveDescription": "Do priečinka aplikácie Billanta vo vašom OneDrive. Ostatné vaše súbory Billanta nevidí.",
+        "connectedDropbox": "Dropbox je úspešne pripojený.",
+        "connectedOnedrive": "OneDrive je úspešne pripojený.",
+        "errorBanner": "Pripojenie úložiska sa nepodarilo alebo bolo zrušené. Skúste to, prosím, znova."
+      },
+      "format": {
+        "label": "Formát",
+        "zip": "ZIP (dáta, CSV, PDF, prílohy)",
+        "json": "JSON (iba dáta)",
+        "sqlite": "Databáza SQLite"
+      },
+      "retention": {
+        "label": "Uchovávať",
+        "all": "Uchovávať všetky zálohy",
+        "keep": "Uchovávať posledných {n, plural, one {# zálohu} few {# zálohy} other {# záloh}}"
+      },
+      "test": {
+        "button": "Otestovať pripojenie",
+        "running": "Testujem…",
+        "ok": "Pripojenie funguje.",
+        "failed": "Pripojenie zlyhalo: {error}"
+      },
+      "addS3": {
+        "button": "Pridať bucket",
+        "title": "Úložisko kompatibilné s S3",
+        "description": "AWS S3, Backblaze B2, Cloudflare R2, Wasabi alebo vlastný endpoint.",
+        "hint": "Vytvorte prístupový kľúč, ktorý môže v tomto jedinom buckete iba zapisovať, čítať a mazať objekty. Billanta ho ukladá zašifrovaný.",
+        "provider": "Poskytovateľ",
+        "presets": {
+          "aws": "Amazon S3",
+          "b2": "Backblaze B2",
+          "r2": "Cloudflare R2",
+          "wasabi": "Wasabi",
+          "custom": "Iný (vlastný endpoint)"
+        },
+        "region": "Región",
+        "endpoint": "Endpoint",
+        "endpointHint": "Musí sa začínať https://. Pri Cloudflare R2 použite endpoint s ID vášho účtu.",
+        "bucket": "Bucket",
+        "prefix": "Priečinok v buckete (nepovinné)",
+        "accessKeyId": "ID prístupového kľúča",
+        "secretAccessKey": "Tajný prístupový kľúč",
+        "secretHint": "Uloží sa zašifrovaný a už sa znova nezobrazí.",
+        "pathStyle": "Používať adresy v štýle cesty (potrebujú ich niektoré vlastné úložiská, napr. MinIO)"
+      },
+      "addGithub": {
+        "button": "Pridať repozitár",
+        "title": "GitHub (súkromný repozitár)",
+        "description": "Šifrované zálohy ako súbory releasov vo vašom súkromnom repozitári.",
+        "why": "Zálohy sa ukladajú do Releases, nie do commitov. Commit by v histórii repozitára zostal navždy a narazil by na limit veľkosti súboru. Súbor releasu môže mať až 2 GB a jeho zmazaním sa miesto naozaj uvoľní. Uchovávajú sa iba posledné zálohy.",
+        "privateWarning": "Repozitár musí byť súkromný a mať aspoň jeden commit. Billanta pred každým nahraním overí, že je súkromný, a ak nie je, zálohu nenahrá. Zálohy sú vždy šifrované.",
+        "owner": "Vlastník (používateľ alebo organizácia)",
+        "repo": "Repozitár",
+        "token": "Fine-grained prístupový token",
+        "tokenHint": "Vytvorte ho v GitHub › Settings › Developer settings › Fine-grained tokens iba pre tento repozitár, s oprávnením Contents nastaveným na čítanie a zápis.",
+        "passphraseHint": "Aspoň 12 znakov. Bez neho sa zálohy nedajú otvoriť – uložte si ho na bezpečné miesto."
+      },
+      "restore": {
+        "link": "Ako obnoviť",
+        "title": "Ako obnoviť zálohu",
+        "intro": "Zálohy sú súbory, ktoré máte u seba. Tu je, čo v nich nájdete a ako ich otvoriť.",
+        "zipTitle": "ZIP",
+        "zip": "Rozbaľte ho. V data.json sú všetky dáta, v priečinku csv tabuľky pre Excel, v pdf PDF faktúr a v attachments priložené súbory. manifest.json vypisuje všetky súbory a README.txt opisuje štruktúru.",
+        "jsonTitle": "JSON",
+        "json": "Jeden súbor so všetkými faktúrami, kontaktmi, výdavkami a nastaveniami. Prečíta ho každý programátor alebo prehliadač JSON.",
+        "sqliteTitle": "SQLite",
+        "sqlite": "Databázový súbor, ktorý otvoríte v DB Browser for SQLite alebo príkazom sqlite3.",
+        "encryptedTitle": "Šifrované súbory (.age)",
+        "encrypted": "Dešifrujte ich bezplatným nástrojom age: age -d -i key.txt zaloha.zip.age > zaloha.zip pre kľúč, alebo age -d zaloha.zip.age > zaloha.zip pre heslo. Pri GitHube súbor najprv stiahnite zo stránky Releases v repozitári.",
+        "webhookTitle": "Webhook",
+        "webhook": "Pri voľbe ZIP obsahuje oznámenie odkaz platný 24 hodín, veľkosť súboru a jeho SHA-256. Pred stiahnutím overte podpis v hlavičke X-Faktur-Signature.",
+        "noImport": "Billanta zatiaľ nevie nahrať zálohu späť do účtu sama. Ak potrebujete dáta obnoviť, napíšte podpore."
+      },
+      "errors": {
+        "github_requires_encryption": "Zálohy na GitHub musia byť šifrované.",
+        "github_repo_not_private": "Repozitár na GitHube nie je súkromný. Zálohy sa nenahrali.",
+        "github_token_read_only": "Token pre GitHub nemôže do repozitára zapisovať. Dajte mu oprávnenie Contents na čítanie a zápis.",
+        "webhook_format_unsupported": "Webhook dokáže prijať iba JSON alebo ZIP.",
+        "backup_format_unsupported": "Tento formát nie je pre toto úložisko dostupný.",
+        "encryption_needs_file_format": "Šifrovanie pri webhooku vyžaduje formát ZIP.",
+        "oauth_destination_use_authorize": "Toto úložisko pripojte tlačidlom Pripojiť.",
+        "dropbox_unavailable": "Dropbox zatiaľ na tomto serveri nie je nastavený.",
+        "onedrive_unavailable": "OneDrive zatiaľ na tomto serveri nie je nastavený.",
+        "backup_zip_too_large": "Záloha je na súbor ZIP príliš veľká.",
+        "backup_zip_too_many_files": "Záloha má na súbor ZIP príliš veľa súborov.",
+        "backup_too_large_for_webhook": "Záloha je príliš veľká na odoslanie webhookom. Prepnite webhook na ZIP.",
+        "backup_destination_not_configured": "Toto úložisko ešte nie je nastavené."
+      }
     },
     "ai": {
       "title": "AI",

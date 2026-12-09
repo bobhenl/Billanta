@@ -19,6 +19,7 @@ export class DropboxStorage implements BackupStorage {
     private readonly client: OAuthClient,
     private readonly http: HttpFetch = defaultFetch,
     private readonly chunkSize = SESSION_CHUNK,
+    private readonly singleUploadLimit = DROPBOX_SINGLE_UPLOAD_LIMIT,
   ) {}
 
   private async token(): Promise<string> {
@@ -63,7 +64,7 @@ export class DropboxStorage implements BackupStorage {
 
   async upload(name: string, data: Buffer): Promise<void> {
     const commit = { path: `/${name}`, mode: "add", autorename: true, mute: true };
-    if (data.length <= DROPBOX_SINGLE_UPLOAD_LIMIT) {
+    if (data.length <= this.singleUploadLimit) {
       await this.content("files/upload", commit, data, "Dropbox upload");
       return;
     }

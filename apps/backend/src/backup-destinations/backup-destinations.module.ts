@@ -1,11 +1,14 @@
 import { Module } from "@nestjs/common";
+import { InvoicesModule } from "../invoices/invoices.module";
 import { BackupDestinationsController } from "./backup-destinations.controller";
 import { BackupDestinationsService } from "./backup-destinations.service";
+import { BackupDownloadController } from "./backup-download.controller";
 import { BackupExportCron } from "./backup-export.cron";
+import { CloudOAuthCallbackController } from "./cloud-oauth-callback.controller";
+import { CloudOAuthService } from "./cloud-oauth.service";
 import { ExportService } from "./export.service";
 import { GoogleDriveCallbackController } from "./google-drive-callback.controller";
 import { GoogleDriveOAuthService } from "./google-drive-oauth.service";
-import { GoogleDriveClient } from "./google-drive.client";
 import { SftpBackupClient } from "./sftp.client";
 import { OwnerOnlyGuard } from "./owner-only.guard";
 import { SqliteExportService } from "./sqlite-export.service";
@@ -16,25 +19,24 @@ import { SqliteExportService } from "./sqlite-export.service";
  * the platform-wide `apps/backup` pg_dump sidecar.
  *
  * `DbService`/`JwtService` are resolved via the `@Global()`
- * `DbModule`/`JwtModule` (see those modules' doc comments) without needing
- * to import `DbModule`/`AuthModule` here — same as
- * `TenantContextMiddleware`, `ApiKeysService`, and every other consumer of
- * either already does.
+ * `DbModule`/`JwtModule`. `InvoicesModule` renders the PDFs of a ZIP backup.
  *
- * Two controllers, deliberately NOT one — see
- * `GoogleDriveCallbackController`'s doc comment for why the OAuth callback
- * must be a structurally separate controller class from
- * `BackupDestinationsController` (only the latter is registered on
- * `TenantContextMiddleware.forRoutes(...)` in `app.module.ts`).
+ * Only `BackupDestinationsController` is in the tenant middleware's
+ * `forRoutes(...)`. The OAuth callbacks and the signed download link are
+ * reached without our bearer token, so they are separate classes that take
+ * the tenant from a verified `state` or download token instead. The Google
+ * callback is listed before the generic `:provider/callback` one so its
+ * literal route wins.
  */
 @Module({
-  controllers: [BackupDestinationsController, GoogleDriveCallbackController],
+  imports: [InvoicesModule],
+  controllers: [BackupDestinationsController, GoogleDriveCallbackController, CloudOAuthCallbackController, BackupDownloadController],
   providers: [
     BackupDestinationsService,
     ExportService,
-    GoogleDriveClient,
     SftpBackupClient,
     GoogleDriveOAuthService,
+    CloudOAuthService,
     OwnerOnlyGuard,
     BackupExportCron,
     SqliteExportService,

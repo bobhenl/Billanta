@@ -46,47 +46,6 @@ export function remoteFilePath(dir: string, filename: string): string {
  */
 @Injectable()
 export class SftpBackupClient {
-  async upload(target: SftpTarget, filename: string, content: Buffer): Promise<{ fingerprint: string }> {
-    // Connect to the address that passed the public check, not the name:
-    // resolving twice would let a rebinding domain point the socket inward.
-    let address: string;
-    try {
-      address = await resolvePublicHost(target.host);
-    } catch (err) {
-      throw new Error(`SFTP host refused: ${(err as Error).message}`);
-    }
-
-    let seen: string | null = null;
-    const client = new SftpClient("billanta-backup");
-    try {
-      await client.connect({
-        host: address,
-        port: target.port,
-        username: target.username,
-        ...(target.password ? { password: target.password } : { privateKey: target.privateKey }),
-        readyTimeout: 20_000,
-        hostVerifier: (key: Buffer) => {
-          seen = hostKeyFingerprint(key);
-          return target.fingerprint === null || target.fingerprint === seen;
-        },
-      });
-    } catch (err) {
-      if (seen && target.fingerprint && seen !== target.fingerprint) {
-        throw new Error(`SFTP host key changed (expected ${target.fingerprint}, got ${seen})`);
-      }
-      throw new Error(`SFTP connection failed: ${(err as Error).message}`);
-    }
-    try {
-      const dir = target.path.trim().replace(/\/+$/, "");
-      if (dir && !(await client.exists(dir))) await client.mkdir(dir, true);
-      await client.put(content, remoteFilePath(dir, filename));
-    } finally {
-      await client.end().catch(() => undefined);
-    }
-    return { fingerprint: seen ?? target.fingerprint ?? "" };
-  }
-}@Injectable()
-export class SftpBackupClient {
   /** Connects with host-key pinning; the caller must `end()` the client. */
   private async open(target: SftpTarget): Promise<{ client: SftpClient; seen: string | null }> {
     // Connect to the address that passed the public check, not the name:
@@ -124,7 +83,7 @@ export class SftpBackupClient {
   private async session<T>(target: SftpTarget, work: (client: SftpClient, dir: string) => Promise<T>): Promise<{ result: T; fingerprint: string }> {
     const { client, seen } = await this.open(target);
     try {
-      const dir = target.path.trim().replace(//+$/, "");
+      const dir = target.path.trim().replace(/\/+$/, "");
       const result = await work(client, dir);
       return { result, fingerprint: seen ?? target.fingerprint ?? "" };
     } finally {

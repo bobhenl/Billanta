@@ -183,7 +183,7 @@ export const backupDestinationTypeEnum = pgEnum("backup_destination_type", [
   "local",
   // The company's own server over SFTP (SQLite file per run, see `sftp.client.ts`).
   "sftp",
-  // OAuth app-folder storages and key-based ones (0156, see `storage/`).
+  // OAuth app-folder storages and key-based ones (0162, see `storage/`).
   "dropbox",
   "onedrive",
   "s3",

@@ -31,10 +31,10 @@ const CALLBACK_SEGMENT: Record<OAuthBackupType, string> = { google_drive: "googl
  */
 @Injectable()
 export class CloudOAuthService {
-  constructor(
-    private readonly config: ConfigService,
-    private readonly http: HttpFetch = defaultFetch,
-  ) {}
+  /** Replaced by a mock in specs; Nest would try to inject a constructor parameter. */
+  http: HttpFetch = defaultFetch;
+
+  constructor(private readonly config: ConfigService) {}
 
   clientFor(type: OAuthBackupType): OAuthClient | null {
     const [idVar, secretVar] = ENV[type];

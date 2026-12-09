@@ -1,6 +1,6 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
-import { backupEncryptionSchema, sftpTargetSchema } from "./create-backup-destination.dto";
+import { backupEncryptionSchema, backupFormatSchema, githubTargetSchema, retentionSchema, s3TargetSchema, sftpTargetSchema } from "./create-backup-destination.dto";
 
 /**
  * `PATCH /api/v1/backup-destinations/:id` body — every field optional.
@@ -32,7 +32,13 @@ export const updateBackupDestinationSchema = z.object({
   // sftp only; a new host/port forgets the pinned host key. Omitting the
   // password keeps the stored credential.
   sftp: sftpTargetSchema.partial().optional(),
-  // sftp and google_drive uploads.
+  // s3 / github only; omitting the secret key or token keeps the stored one.
+  s3: s3TargetSchema.partial().optional(),
+  github: githubTargetSchema.partial().optional(),
+  // Checked against the row's type in the service (webhook: json or zip).
+  format: backupFormatSchema.optional(),
+  retentionCount: retentionSchema.optional(),
+  // Every file destination, and a webhook on the ZIP format.
   encryption: backupEncryptionSchema.optional(),
 });
 

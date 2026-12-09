@@ -253,7 +253,7 @@ CREATE POLICY tenant_isolation ON backup_runs
   USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
   WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
 
--- A webhook's ZIP waiting for its signed download link (0156).
+-- A webhook's ZIP waiting for its signed download link (0162).
 ALTER TABLE backup_artifacts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE backup_artifacts FORCE ROW LEVEL SECURITY;
 
