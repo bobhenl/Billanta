@@ -9694,6 +9694,17 @@
           }
         ]
       }
+    },
+    "countryScope": {
+      "title": "Vybíráte fakturační aplikaci pro firmu ze země {country}?",
+      "body": "Tabulka na této stránce srovnává Billantu s aplikacemi a cenami pro firmy z těchto zemí: {markets}. Aplikace používané v zemi {country} jsme nesrovnávali, takže by vám s výběrem nepomohla. Tohle Billanta nabízí firmě ze země {country}:",
+      "pricingLink": "Tarify a ceny pro zemi {country}",
+      "invoiceLink": "Vystavit fakturu ze země {country}",
+      "featuresLink": "Všechny funkce",
+      "showTable": "Zobrazit srovnání pro tyto země: {markets}",
+      "brandLocal": "{brand} je fakturační aplikace pro firmy z těchto zemí: {countries}. Srovnání je proto psané pro ně.",
+      "brandInternational": "Srovnání vychází z tarifů a cen aplikace {brand} pro tyto země: {countries}. {brand} se prodává i v dalších zemích, kde se tarify mohou lišit.",
+      "marketLink": "Srovnání pro zemi {country}"
     }
   },
   "tools": {
@@ -15485,6 +15496,11 @@
         "extra": "S API kódem načteme i kontakty, kterým jste zatím nefakturovali, kurzy a způsob úhrady.",
         "seoTitle": "Přechod z BitFaktury na Billantu – návod k exportu a importu dat"
       }
+    },
+    "countryScope": {
+      "brand": "{brand} je fakturační aplikace používaná v těchto zemích: {countries}. Přecházíte z jiné aplikace? Billanta naimportuje i vaši vlastní tabulku z exportu.",
+      "hub": "Většina aplikací níže se používá v těchto zemích: {markets}. Přecházíte z jiné aplikace? Import načte i vaši vlastní tabulku z exportu.",
+      "importLink": "Jak funguje import"
     }
   },
   "glossaryPages": {

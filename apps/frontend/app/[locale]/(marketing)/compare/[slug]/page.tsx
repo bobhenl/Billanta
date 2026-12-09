@@ -7,7 +7,9 @@ import { Link } from '@/i18n/navigation';
 import { SkEinvoicingCallout } from '@/components/public-tools/sk-einvoicing-callout';
 import { FaqList } from '@/components/segment-page';
 import { routing } from '@/i18n/routing';
-import { brandsFor, comparedAtLabel, comparedBrandsFor, comparedPages, getComparedBrand, rowsFor } from '@/lib/competitors';
+import { brandScope, brandsFor, comparedAtLabel, comparedBrandsFor, comparedPages, getComparedBrand, rowsFor } from '@/lib/competitors';
+import { CompareBrandCountryNote } from '@/components/compare-country-scope';
+import { compareMarketCountry } from '@/lib/marketing-copy';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
 import { compareEntryPrice } from '@/lib/pricing-caps';
@@ -97,6 +99,8 @@ export default async function CompareBrandPage({ params }: { params: Promise<Par
       <div className="mt-4 max-w-2xl">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
         <p className="mt-3 text-muted-foreground sm:text-lg">{t(`${k}.lead`)}</p>
+        {/* The page stays for Czech and Slovak searches; a visitor from elsewhere is told whom it is for. */}
+        <CompareBrandCountryNote marketCountry={compareMarketCountry(locale)} brand={brand.name} {...brandScope(brand.key)} className="mt-4" />
       </div>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">

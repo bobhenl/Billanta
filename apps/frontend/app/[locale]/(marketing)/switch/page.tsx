@@ -6,6 +6,8 @@ import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
 import { switchBrandsFor } from '@/lib/switch';
 import { SwitchCta } from './switch-cta';
+import { SwitchCountryNote } from '@/components/compare-country-scope';
+import { compareMarketCountry } from '@/lib/marketing-copy';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -38,6 +40,7 @@ export default async function SwitchHubPage({ params }: { params: Promise<{ loca
       <div className="max-w-2xl">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
         <p className="mt-3 text-muted-foreground">{t('lead')}</p>
+        <SwitchCountryNote marketCountry={compareMarketCountry(locale)} className="mt-4" />
       </div>
 
       <h2 className="mt-10 text-xl font-bold">{t('pickTitle')}</h2>

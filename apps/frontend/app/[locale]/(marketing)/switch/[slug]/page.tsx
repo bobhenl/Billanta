@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { brandName, getComparedBrand } from '@/lib/competitors';
+import { brandName, brandScope, getComparedBrand } from '@/lib/competitors';
+import { SwitchCountryNote } from '@/components/compare-country-scope';
+import { compareMarketCountry } from '@/lib/marketing-copy';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
 import { isSwitchBrand, SWITCH_BRANDS, switchBrandsFor } from '@/lib/switch';
@@ -45,6 +47,7 @@ export default async function SwitchBrandPage({ params }: { params: Promise<Para
   const faq = t.raw('faq') as Faq[];
   // The /compare page exists only in the locales of the brand's market.
   const compared = getComparedBrand(locale, slug);
+  const scope = brandScope(slug);
 
   return (
     <section className="container py-12 sm:py-16">
@@ -81,6 +84,12 @@ export default async function SwitchBrandPage({ params }: { params: Promise<Para
       <div className="mt-4 max-w-2xl">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
         <p className="mt-3 text-muted-foreground">{t(`${k}.lead`)}</p>
+        <SwitchCountryNote
+          marketCountry={compareMarketCountry(locale)}
+          brand={{ name, countries: scope.countries }}
+          international={scope.international}
+          className="mt-4"
+        />
       </div>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">

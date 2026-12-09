@@ -9694,6 +9694,17 @@
           }
         ]
       }
+    },
+    "countryScope": {
+      "title": "Choosing an invoicing app in {country}?",
+      "body": "The table on this page compares Billanta with apps and prices for companies in {markets}. We have not compared the apps used in {country}, so it would not help you choose. Here is what Billanta offers a company from {country}:",
+      "pricingLink": "Plans and prices for {country}",
+      "invoiceLink": "Create an invoice from {country}",
+      "featuresLink": "All features",
+      "showTable": "Show the comparison for {markets}",
+      "brandLocal": "{brand} is an invoicing app for companies in {countries}, so this comparison is written for them.",
+      "brandInternational": "This comparison uses {brand}’s plans and prices for {countries}. {brand} sells in other countries too, where its plans may differ.",
+      "marketLink": "Comparison for {country}"
     }
   },
   "tools": {
@@ -15485,6 +15496,11 @@
         "extra": "With the API code we also load contacts you have not invoiced yet, exchange rates and payment methods.",
         "seoTitle": "Switching from BitFaktura to Billanta – export and import guide"
       }
+    },
+    "countryScope": {
+      "brand": "{brand} is an invoicing app used in {countries}. Coming from a different app? Billanta also imports your own spreadsheet export.",
+      "hub": "Most of the apps below are used in {markets}. Coming from a different app? The import also reads your own spreadsheet export.",
+      "importLink": "How import works"
     }
   },
   "glossaryPages": {

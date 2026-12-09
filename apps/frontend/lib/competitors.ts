@@ -116,6 +116,52 @@ export function rowsFor(locale: string): { key: string; good: BrandKey[] }[] {
   });
 }
 
+/**
+ * Where the comparison applies. Every market here is a country whose apps
+ * and price lists we compared; a visitor from anywhere else (the header's
+ * country picker, else the CDN guess) gets no competitor table, since the
+ * apps they would choose between are not in it.
+ */
+export const MARKET_COUNTRY: Record<Market, string> = { cz: 'CZ', sk: 'SK' };
+export const COMPARED_COUNTRIES: readonly string[] = Object.values(MARKET_COUNTRY);
+
+/**
+ * How far each app reaches. `local`: sold to Czech and Slovak companies only,
+ * so its pages mean nothing to anyone else. `international`: sold in other
+ * countries too (Billdu lists the UK, US, Germany and more on billdu.com),
+ * but our cells still come from its Czech or Slovak price list only.
+ */
+const BRAND_REACH: Record<Exclude<BrandKey, 'billanta'>, 'local' | 'international'> = {
+  fakturoid: 'local',
+  idoklad: 'local',
+  superfaktura: 'local',
+  vyfakturuj: 'local',
+  bitfaktura: 'local',
+  kros: 'local',
+  billdu: 'international'
+};
+
+/**
+ * The countries a brand's comparison covers (the markets whose price list we
+ * read for it), and whether the app sells beyond them.
+ */
+export function brandScope(key: BrandKey): { countries: string[]; international: boolean } {
+  if (key === 'billanta') return { countries: [...COMPARED_COUNTRIES], international: true };
+  const urls: Partial<Record<Market, string>> = BRAND_DATA[key].pricingUrl;
+  return {
+    countries: (Object.keys(MARKET_COUNTRY) as Market[]).filter((m) => urls[m]).map((m) => MARKET_COUNTRY[m]),
+    international: BRAND_REACH[key] === 'international'
+  };
+}
+
+/** The locale whose /compare shows `country`'s market: the current one when it already does. */
+export function compareLocaleFor(country: string, locale: string): string | null {
+  const market = (Object.keys(MARKET_COUNTRY) as Market[]).find((m) => MARKET_COUNTRY[m] === country);
+  if (!market) return null;
+  if (marketOf(locale) === market) return locale;
+  return market === 'sk' ? 'sk' : 'cs';
+}
+
 /** The homepage teaser: the rows people ask about first, out of the same data. */
 export const TEASER_ROW_KEYS = ['free', 'entry', 'ai', 'taxEstimate'] as const;
 
