@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { FULL_LOCALES, INDEXED_LOCALES, isIndexedLocale } from '@/i18n/locales';
 import { routing } from '@/i18n/routing';
 import { comparedPages } from '@/lib/competitors';
+import { marketSitemapPages } from '@/lib/competitor-markets/pages';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { GLOSSARY, glossaryLocales } from '@/lib/glossary';
 import { GLOSSARY_LOCALES } from '@/lib/glossary-content';
@@ -212,7 +213,22 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
       priority,
       alternates: { languages }
     };
-  }), ...(Number(id) === 0 ? [...countryEntries(), ...foreignCitySitemapEntries(), ...(await blogEntries()), ...(await directoryEntries())] : [])];
+  }), ...(Number(id) === 0 ? [...countryEntries(), ...foreignCitySitemapEntries(), ...(await marketEntries()), ...(await blogEntries()), ...(await directoryEntries())] : [])];
+}
+
+/**
+ * The other countries' competitor comparisons (/compare/<cc> and their brand
+ * pages, lib/competitor-markets). The files load asynchronously, so they ride
+ * on the first shard like the blog. Each page only in the locales it is
+ * indexed in (marketIndexLocales), the same list its hreflang uses.
+ */
+async function marketEntries(): Promise<MetadataRoute.Sitemap> {
+  return (await marketSitemapPages()).flatMap(({ path, locales }) => {
+    if (!locales.length) return [];
+    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`]));
+    languages['x-default'] = `${SITE_URL}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0]}${path}`;
+    return locales.map((l) => ({ url: `${SITE_URL}/${l}${path}`, changeFrequency: 'monthly' as const, priority: 0.6, alternates: { languages } }));
+  });
 }
 
 /**

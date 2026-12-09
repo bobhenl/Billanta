@@ -14,6 +14,10 @@ import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
 import { compareEntryPrice } from '@/lib/pricing-caps';
 import { isSwitchBrand } from '@/lib/switch';
+import { MARKET_COUNTRIES } from '@/lib/competitor-markets';
+import { marketForSlug } from '@/lib/competitor-markets/pages';
+import { marketSlug } from '@/lib/competitor-markets/select';
+import { MarketHub, marketHubMetadata } from './market-hub';
 
 /**
  * Billanta next to one competitor. The table reuses the cells of the full
@@ -29,8 +33,9 @@ type Faq = { q: string; a: string };
 const PRICE_ROWS: string[] = ['free', 'entry'];
 
 // A brand only has pages in the locales of its market (KROS and Billdu: Slovak only).
+// The other countries' markets (/compare/<cc>, lib/competitor-markets) exist in every locale.
 export function generateStaticParams({ params }: { params: { locale: string } }) {
-  return comparedBrandsFor(params.locale).map((b) => ({ slug: b.key }));
+  return [...comparedBrandsFor(params.locale).map((b) => ({ slug: b.key })), ...MARKET_COUNTRIES.map((c) => ({ slug: marketSlug(c) }))];
 }
 
 // No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
@@ -38,6 +43,8 @@ export function generateStaticParams({ params }: { params: { locale: string } })
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale, slug } = await params;
+  const market = await marketForSlug(slug);
+  if (market) return marketHubMetadata(market, locale);
   const brand = getComparedBrand(locale, slug);
   if (!brand) return {};
   const t = await getTranslations({ locale, namespace: 'comparePage' });
@@ -52,6 +59,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function CompareBrandPage({ params }: { params: Promise<Params> }) {
   const { locale, slug } = await params;
+  const market = await marketForSlug(slug);
+  if (market) return <MarketHub market={market} locale={locale} />;
   const brand = getComparedBrand(locale, slug);
   if (!brand) notFound();
 

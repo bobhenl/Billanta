@@ -6,7 +6,7 @@ import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { FaqList, faqLd } from '@/components/segment-page';
 import { CountryVariants } from '@/components/marketing-country-gate';
 import { ShareQr } from '@/components/share-qr';
-import { ComparedCountriesOnly } from '@/components/compare-country-scope';
+import { ComparisonAvailableOnly } from '@/components/compare-country-scope';
 import { compareMarketCountry } from '@/lib/marketing-copy';
 import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
@@ -264,12 +264,12 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-2 text-sm">
           {/* The comparison names Czech and Slovak apps; no use to a visitor from elsewhere. */}
-          <ComparedCountriesOnly marketCountry={compareMarketCountry(locale)}>
+          <ComparisonAvailableOnly marketCountry={compareMarketCountry(locale)}>
             <Link href="/compare" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
               {t('compareCompetitors')}
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
-          </ComparedCountriesOnly>
+          </ComparisonAvailableOnly>
           <Link href="/demo" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
             {tDemo('cta')}
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

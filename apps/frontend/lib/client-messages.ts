@@ -156,8 +156,29 @@ function trimTools(messages: AbstractIntlMessages): AbstractIntlMessages {
   };
 }
 
+/**
+ * The parts of SERVER_ONLY namespaces that client components do read: the
+ * country notes and the per-country comparison of /compare, the homepage
+ * and /pricing switch with the visitor's country in the browser
+ * (components/compare-country-scope.tsx, components/market-comparison.tsx).
+ */
+const CLIENT_PICKS: Record<string, string[]> = {
+  comparePage: ['countryScope', 'market', 'brand', 'feature', 'notStated', 'verified'],
+  switchPage: ['countryScope']
+};
+
+function addPicks(out: AbstractIntlMessages, messages: AbstractIntlMessages): AbstractIntlMessages {
+  for (const [ns, keys] of Object.entries(CLIENT_PICKS)) {
+    const source = messages[ns] as Tree | undefined;
+    if (!source) continue;
+    out[ns] = Object.fromEntries(keys.filter((k) => k in source).map((k) => [k, source[k]])) as AbstractIntlMessages;
+  }
+  return out;
+}
+
 /** For the root layout: public site, auth pages and public token pages. */
-export const publicClientMessages = (messages: AbstractIntlMessages) => trimTools(omit(messages, [...SERVER_ONLY, ...DASHBOARD_ONLY]));
+export const publicClientMessages = (messages: AbstractIntlMessages) =>
+  addPicks(trimTools(omit(messages, [...SERVER_ONLY, ...DASHBOARD_ONLY])), messages);
 
 /** For the dashboard layout, which replaces the root provider's messages. */
 export const dashboardClientMessages = (messages: AbstractIntlMessages) => omit(messages, SERVER_ONLY);
