@@ -4655,7 +4655,8 @@
           "title": "Exploitant en toepassingsgebied",
           "body": [
             "Billanta wordt geëxploiteerd door {operator} (de “exploitant”).",
-            "Billanta is een webapplicatie (SaaS) voor het uitgeven van facturen en bijbehorende documenten, het bijhouden van klanten, betalingen en uitgaven en het exporteren van gegevens. Deze voorwaarden regelen de verhouding tussen de exploitant en iedereen die een account aanmaakt (de “gebruiker”)."
+            "Billanta is een webapplicatie (SaaS) voor het uitgeven van facturen en bijbehorende documenten, het bijhouden van klanten, betalingen en uitgaven en het exporteren van gegevens. Deze voorwaarden regelen de verhouding tussen de exploitant en iedereen die een account aanmaakt (de “gebruiker”).",
+            "De dienst is bedoeld voor bedrijven in Tsjechië, Slowakije, andere EU-landen en de andere landen die de app aanbiedt bij het aanmaken van een bedrijf. De app werkt in meerdere talen, en documenten kunnen in verschillende talen en valuta’s worden uitgegeven."
           ]
         },
         {
@@ -4702,7 +4703,7 @@
           "title": "Verantwoordelijkheid voor de inhoud van documenten",
           "body": [
             "Alleen de gebruiker is verantwoordelijk voor de juistheid en volledigheid van elk document dat hij uitgeeft, verstuurt of exporteert. Dat omvat bedragen, btw-tarieven en btw-behandeling, klantgegevens, datum van uitgifte, leveringsdatum en vervaldatum, nummerreeksen en alle gegevens die de btw- en boekhoudwetgeving vereist.",
-            "Hetzelfde geldt voor exports voor boekhoudsoftware (ISDOC, UBL, Pohoda, Money S3, CSV), voor cijfers voor belastingaangiften en btw-controleaangiften, en voor e-mails en herinneringen die vanuit de dienst worden verstuurd. De gebruiker moet ze voor gebruik controleren.",
+            "Hetzelfde geldt voor exports voor boekhoudsoftware (ISDOC, UBL, Pohoda, Money S3, CSV), voor cijfers voor belastingaangiften en andere fiscale opgaven (zoals btw-aangiften, controleaangiften of ICP-opgaven), en voor e-mails en herinneringen die vanuit de dienst worden verstuurd. De gebruiker moet ze voor gebruik controleren.",
             "Billanta dient namens jou geen enkele belastingaangifte, opgave of melding in bij een overheidsinstantie en verstuurt die ook niet. Dat geldt bijvoorbeeld voor btw-aangiften, controleoverzichten en opgaven intracommunautaire prestaties, Making Tax Digital (MTD) in het Verenigd Koninkrijk, de BAS in Australië, GST-aangiften in Canada, Nieuw-Zeeland of Singapore, sales-tax-aangiften in de VS en meldingen op grond van e-factureringsregels (zoals InvoiceNow in Singapore). Als de dienst een bestand voorbereidt voor een aangifte of voor een nationaal e-factuursysteem (bijvoorbeeld een XML-bestand voor het Tsjechische of Slowaakse belastingportaal, KSeF in Polen, FatturaPA in Italië of e-Factura in Roemenië), controleer je het en dien je het zelf in. Herinneringen aan termijnen en de belastingkalender in de app zijn alleen ter informatie. Een ontbrekende of late herinnering verandert niets aan jouw termijn.",
             "De enige uitzondering is een document dat je zelf verstuurt via een functie van de dienst, bijvoorbeeld een e-factuur via het Peppol-netwerk, ook aan een overheidsinstantie als klant. De exploitant bezorgt het in jouw opdracht en via zijn Peppol-dienstverlener bij de ontvanger die jij kiest. Als de regels van een land voorschrijven dat de factuurgegevens bij zo’n verzending ook aan de belastingdienst worden gemeld, blijf jij verantwoordelijk voor de inhoud en voor het naleven van die regels."
           ]
@@ -4747,7 +4748,7 @@
         {
           "title": "Abonnement en betalingen",
           "body": [
-            "Betaalde abonnementen worden voor de gekozen periode vooraf betaald, per kaart via een betaalprovider (Paddle of Stripe) of, waar aangeboden, per bankoverschrijving. Abonnementen worden automatisch verlengd, tenzij ze worden opgezegd. De gebruiker kan op elk moment in de instellingen opzeggen, met ingang van het einde van de betaalde periode. Niet-gebruikte delen van een periode worden niet terugbetaald, behalve zoals bepaald in het Terugbetalingsbeleid (artikel 20).",
+            "Betaalde abonnementen worden voor de gekozen periode vooraf betaald, per kaart of met een andere betaalmethode die in de Paddle-checkout wordt aangeboden, of, waar aangeboden, per bankoverschrijving in Tsjechische kronen (CZK) op basis van een proformafactuur van de exploitant. Abonnementen worden automatisch verlengd, tenzij ze worden opgezegd. De gebruiker kan op elk moment in de instellingen opzeggen, met ingang van het einde van de betaalde periode. Niet-gebruikte delen van een periode worden niet terugbetaald, behalve zoals bepaald in het Terugbetalingsbeleid (artikel 20).",
             "De exploitant mag de prijs wijzigen, met name door inflatie of door veranderingen in de kosten of de omvang van de dienst. Een wijziging wordt ten minste 30 dagen vooraf aangekondigd en geldt vanaf de volgende factuurperiode; de prijs van een al betaalde periode verandert niet. Een gebruiker die het er niet mee eens is, kan het abonnement opzeggen tegen het einde van de lopende periode.",
             "Is een betaling meer dan 7 dagen te laat, dan mag de exploitant het account omzetten naar een modus waarin alleen lezen en exporteren mogelijk is. Is ze meer dan 60 dagen te laat, dan mag de exploitant de overeenkomst beëindigen. De gegevens blijven beschikbaar voor export volgens artikel 13.",
             "De exploitant mag de omvang en limieten van het gratis abonnement wijzigen. Gratis gebruik geeft geen recht op het behoud van een bepaalde functie."
@@ -4758,7 +4759,7 @@
           "body": [
             "Gegevens die de gebruiker in de dienst invoert, zijn van de gebruiker, die ze op elk moment kan exporteren. De exploitant verwerkt de persoonsgegevens van de klanten van de gebruiker als verwerker volgens de verwerkersovereenkomst (DPA), die deel uitmaakt van deze voorwaarden.",
             "De gebruiker kan het account op elk moment sluiten. De exploitant mag een account opschorten of sluiten bij schending van deze voorwaarden, misbruik van de dienst of een te late betaling volgens artikel 12, en meldt dit vooraf per e-mail, behalve in dringende gevallen. Na sluiting blijven de gegevens 30 dagen beschikbaar voor export; daarna worden ze verwijderd (uit back-ups uiterlijk binnen 90 dagen), tenzij de wet anders vereist.",
-            "Voordat de gebruiker het account sluit, moet hij de documenten exporteren die hij moet archiveren (belastingdocumenten meestal 10 jaar). Na afloop van de exportperiode kan de exploitant ze niet meer herstellen. Het herstellen van gegevens die de gebruiker zelf heeft verwijderd, is niet gegarandeerd.",
+            "Voordat de gebruiker het account sluit, moet hij de documenten exporteren die hij moet archiveren (zo lang als de wet van zijn land voorschrijft; in Tsjechië en Slowakije belastingdocumenten meestal 10 jaar). Na afloop van de exportperiode kan de exploitant ze niet meer herstellen. Het herstellen van gegevens die de gebruiker zelf heeft verwijderd, is niet gegarandeerd.",
             "Overstappen naar een andere aanbieder (EU-dataverordening). Je kunt op elk moment overstappen naar een andere aanbieder of je gegevens naar je eigen systemen overbrengen (Verordening (EU) 2023/2854, Data Act). Het is genoeg om de exploitant dat per e-mail te laten weten. De opzegtermijn is maximaal 2 maanden en als je dat wilt, kan de overstap eerder beginnen.",
             "Na de opzegtermijn volgt een overgangsperiode van 30 dagen. In die periode blijft de dienst werken, kun je al je gegevens exporteren en helpt de exploitant je redelijkerwijs bij de overstap. Daarna wordt het account gesloten en blijven de gegevens nog 30 dagen beschikbaar voor export, zoals hierboven beschreven. De exploitant rekent niets voor de overstap of voor het exporteren van gegevens.",
             "Je kunt exporteren: documenten als PDF, ISDOC en UBL (en XRechnung of ZUGFeRD waar de dienst die aanbiedt), facturen en uitgaven als CSV, bestanden voor de boekhoudprogramma’s Pohoda en Money S3 (in de abonnementen waarin die zitten) en een volledige back-up van alle bedrijfsgegevens als SQLite-database of JSON-bestand, beschikbaar in elk abonnement, om te downloaden of naar je eigen opslag te sturen. Dit omvat alle gegevens die jij en je team in de dienst hebben ingevoerd of aangemaakt, maar niet de interne gegevens van de exploitant, zoals beveiligingslogs.",
@@ -4821,7 +4822,8 @@
           "title": "Paddle als wederverkoper en terugbetalingen",
           "body": [
             "Ons bestelproces wordt uitgevoerd door onze online wederverkoper Paddle.com. Voor bestellingen die in de Paddle-checkout worden betaald, is Paddle.com de Merchant of Record: Paddle verkoopt het abonnement aan de gebruiker, int de betaling, stelt de factuur op en behandelt vragen over betalingen en terugbetalingen. Op die betaling zijn de kopersvoorwaarden van Paddle (Buyer Terms) van toepassing. Op het gebruik van de dienst zelf blijven deze voorwaarden van toepassing.",
-            "Betalingen die niet via de Paddle-checkout lopen (bijvoorbeeld een kaartbetaling via Stripe of een bankoverschrijving), gaan rechtstreeks naar de exploitant.",
+            "Voor deze bestellingen berekent en int Paddle ook de btw, GST of sales tax die in het land van de gebruiker verschuldigd is.",
+            "Betalingen per bankoverschrijving op basis van een proformafactuur van de exploitant lopen niet via Paddle en gaan rechtstreeks naar de exploitant.",
             "Terugbetalingen volgen het Terugbetalingsbeleid dat op de website is gepubliceerd en dat deel uitmaakt van deze voorwaarden."
           ]
         }
@@ -4864,7 +4866,6 @@
           "body": [
             "Hosting en database: OVHcloud (OVH Hosting Inc.), een virtuele server in een datacenter in Canada. Voor Canada geldt een adequaatheidsbesluit van de Europese Commissie, zie artikel 5.",
             "Resend: versturen van e-mail (facturen, herinneringen, accountverificatie).",
-            "Stripe: kaartbetalingen die niet via de Paddle-checkout lopen, waar aangeboden. Kaartgegevens worden alleen door de betaalprovider verwerkt; Billanta ziet ze nooit.",
             "Cloudflare (Cloudflare, Inc.): het netwerk vóór de website. Het beschermt de site tegen aanvallen, cachet openbare pagina's en controleert formulieren op bots (Turnstile). Al het verkeer naar de website, inclusief IP-adressen, loopt erdoor. Cloudflare is gecertificeerd onder het EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Verenigd Koninkrijk): wederverkoper en Merchant of Record voor bestellingen die in de Paddle-checkout worden betaald. Paddle ontvangt de factuurnaam, het e-mailadres, het land en de betaalgegevens en verwerkt die als zelfstandige verwerkingsverantwoordelijke volgens zijn eigen privacyverklaring. Voor het Verenigd Koninkrijk geldt een adequaatheidsbesluit van de Europese Commissie.",
             "Anthropic: AI-conceptfacturen uit tekst en afbeeldingen. OpenAI: omzetten van spraakberichten naar tekst. Beide alleen als de gebruiker een AI-functie gebruikt.",
@@ -4873,7 +4874,7 @@
             "Microsoft (Clarity): analyse op openbare pagina’s (alleen met toestemming waar die vereist is).",
             "Umami (op onze eigen server): anonieme bezoekstatistieken van de openbare pagina's, zonder cookies.",
             "Google (Google Ireland Ltd. en Google LLC, Google Analytics): bezoekersstatistieken op openbare pagina’s (alleen met toestemming waar die vereist is).",
-            "Verder gaan gegevens alleen naar waar de gebruiker ze naartoe stuurt: zijn bank of PayPal via een koppeling die hij heeft ingeschakeld (Fio, PSD2 via Enable Banking, PayPal), zijn eigen webhooks en back-upopslag, en e-mails aan zijn klanten. Zoekopdrachten in openbare registers (ARES, RPO, VIES en buitenlandse registers zoals Companies House of het Zwitserse UID-register) bevatten alleen het gezochte bedrijfsnummer, btw-nummer of de bedrijfsnaam.",
+            "Verder gaan gegevens alleen naar waar de gebruiker ze naartoe stuurt: zijn bank, PayPal of Stripe-account via een koppeling die hij heeft ingeschakeld (Fio, PSD2 via Enable Banking, PayPal, Stripe; kaartbetalingen via factuurlinks gaan naar het eigen Stripe-account van de gebruiker), zijn eigen webhooks en back-upopslag, en e-mails aan zijn klanten. Zoekopdrachten in openbare registers (ARES, RPO, VIES en buitenlandse registers zoals Companies House of het Zwitserse UID-register) bevatten alleen het gezochte bedrijfsnummer, btw-nummer of de bedrijfsnaam.",
             "De lijst van verwerkers in dit artikel is actueel op de ingangsdatum die bovenaan staat. Wijzigingen melden we volgens de verwerkersovereenkomst."
           ]
         },
@@ -4881,7 +4882,7 @@
           "title": "Doorgifte buiten de EU",
           "body": [
             "De server waarop de app en de database draaien, staat in Canada. Die doorgifte berust op het adequaatheidsbesluit van de Europese Commissie voor Canada (2002/2/EG, art. 45 AVG).",
-            "Sommige verwerkers (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) kunnen gegevens in de VS verwerken. Doorgifte berust op het EU-VS-kader voor gegevensbescherming (Data Privacy Framework) als de ontvanger daarvoor is gecertificeerd, en anders op de standaardcontractbepalingen van de Europese Commissie (art. 46 AVG)."
+            "Sommige verwerkers (Anthropic, OpenAI, Microsoft, Google, Resend) kunnen gegevens in de VS verwerken. Doorgifte berust op het EU-VS-kader voor gegevensbescherming (Data Privacy Framework) als de ontvanger daarvoor is gecertificeerd, en anders op de standaardcontractbepalingen van de Europese Commissie (art. 46 AVG)."
           ]
         },
         {
@@ -5038,7 +5039,7 @@
           "body": [
             "Billanta wordt geëxploiteerd door {operator} (de “exploitant”).",
             "Ons bestelproces wordt uitgevoerd door onze online wederverkoper Paddle.com. Paddle.com is de Merchant of Record voor elke bestelling die in de Paddle-checkout wordt betaald: Paddle int de betaling, stelt het betaalbewijs of de factuur op en behandelt vragen over betalingen en terugbetalingen.",
-            "Betalingen die niet via de Paddle-checkout lopen (bijvoorbeeld een kaartbetaling via Stripe of een bankoverschrijving op basis van onze proformafactuur), ontvangt de exploitant rechtstreeks, en de exploitant handelt de terugbetaling daarvan zelf af."
+            "Betalingen per bankoverschrijving op basis van onze proformafactuur lopen niet via Paddle. De exploitant ontvangt ze rechtstreeks en handelt de terugbetaling daarvan zelf af."
           ]
         },
         {

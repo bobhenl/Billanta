@@ -4655,7 +4655,8 @@
           "title": "Üzemeltető és hatály",
           "body": [
             "A Billantát a(z) {operator} üzemelteti (a továbbiakban: „üzemeltető”).",
-            "A Billanta webalkalmazás (SaaS) számlák és kapcsolódó bizonylatok kiállítására, vevők, befizetések és költségek nyilvántartására, valamint adatok exportálására. Ezek a feltételek szabályozzák az üzemeltető és a fiókot létrehozó személy (a továbbiakban: „felhasználó”) közötti jogviszonyt."
+            "A Billanta webalkalmazás (SaaS) számlák és kapcsolódó bizonylatok kiállítására, vevők, befizetések és költségek nyilvántartására, valamint adatok exportálására. Ezek a feltételek szabályozzák az üzemeltető és a fiókot létrehozó személy (a továbbiakban: „felhasználó”) közötti jogviszonyt.",
+            "A szolgáltatás Csehországban, Szlovákiában, más EU-országokban és azokban a további országokban működő vállalkozásoknak szól, amelyeket az alkalmazás a cég létrehozásakor felkínál. Az alkalmazás több nyelven érhető el, a bizonylatok pedig különböző nyelveken és pénznemekben állíthatók ki."
           ]
         },
         {
@@ -4702,7 +4703,7 @@
           "title": "Felelősség a bizonylatok tartalmáért",
           "body": [
             "Minden általa kiállított, elküldött vagy exportált bizonylat helyességéért és teljességéért kizárólag a felhasználó felel. Ide tartoznak az összegek, az ÁFA-kulcsok és az ÁFA-kezelés, a vevő adatai, a kiállítás és a teljesítés dátuma, a fizetési határidő, a számozási sorozatok, valamint az ÁFA- és számviteli jogszabályok által előírt minden kötelező adat.",
-            "Ugyanez vonatkozik a könyvelőprogramokba szánt exportokra (ISDOC, UBL, Pohoda, Money S3, CSV), az adóbevallásokhoz és az ÁFA-összesítő jelentésekhez (kontrolní hlášení) készült adatokra, valamint a szolgáltatásból küldött e-mailekre és emlékeztetőkre. A felhasználónak ezeket felhasználás előtt ellenőriznie kell.",
+            "Ugyanez vonatkozik a könyvelőprogramokba szánt exportokra (ISDOC, UBL, Pohoda, Money S3, CSV), az adóbevallásokhoz és más adóügyi jelentésekhez (például ÁFA-bevallásokhoz, ellenőrző jelentésekhez vagy összesítő nyilatkozatokhoz) készült adatokra, valamint a szolgáltatásból küldött e-mailekre és emlékeztetőkre. A felhasználónak ezeket felhasználás előtt ellenőriznie kell.",
             "A Billanta a felhasználó nevében semmilyen adóbevallást, jelentést vagy kimutatást nem nyújt be és nem küld el egyetlen hatóságnak sem. Ez vonatkozik például az ÁFA-bevallásokra, az ellenőrző és összesítő nyilatkozatokra, az egyesült királyságbeli Making Tax Digital (MTD) beküldésekre, az ausztráliai BAS-ra, a kanadai, új-zélandi vagy szingapúri GST-bevallásokra, az egyesült államokbeli forgalmiadó-bevallásokra és az e-számlázási szabályok szerinti jelentésekre (például a szingapúri InvoiceNow). Ha a szolgáltatás fájlt készít egy bevalláshoz vagy egy nemzeti e-számla-rendszerhez (például XML-t a cseh vagy szlovák adóportálhoz, a lengyel KSeF-hez, az olasz FatturaPA-hoz vagy a román e-Facturához), azt a felhasználó ellenőrzi és maga nyújtja be. Az alkalmazás határidő-emlékeztetői és adónaptára csak tájékoztató jellegűek. Egy elmaradt vagy késve érkező emlékeztető nem módosítja a felhasználó határidejét.",
             "Kivételt csak az a bizonylat jelent, amelyet a felhasználó maga küld el a szolgáltatás egy funkciójával, például a Peppol-hálózaton küldött e-számla, akkor is, ha a vevő hatóság. Az üzemeltető ezt a felhasználó utasítására, Peppol-szolgáltatóján keresztül kézbesíti a felhasználó által választott címzettnek. Ha egy ország szabályai előírják, hogy ilyen küldéskor a számla adatait az adóhatóságnak is jelenteni kell, a tartalomért és e szabályok betartásáért továbbra is a felhasználó felel."
           ]
@@ -4747,7 +4748,7 @@
         {
           "title": "Előfizetés és fizetés",
           "body": [
-            "A fizetős csomagok díját a választott időszakra előre kell megfizetni, kártyával egy fizetési szolgáltatón keresztül (Paddle vagy Stripe), vagy ahol ez elérhető, banki átutalással. Az előfizetés automatikusan megújul, hacsak nem mondják le. A felhasználó a beállításokban bármikor lemondhatja, a lemondás a kifizetett időszak végén lép hatályba. Az időszak fel nem használt részéért visszatérítés nem jár, kivéve a Visszatérítési szabályzatban (20. pont) foglalt eseteket.",
+            "A fizetős csomagok díját a választott időszakra előre kell megfizetni, kártyával vagy a Paddle pénztárban kínált más fizetési móddal, vagy ahol ez elérhető, banki átutalással cseh koronában (CZK) az üzemeltető díjbekérője alapján. Az előfizetés automatikusan megújul, hacsak nem mondják le. A felhasználó a beállításokban bármikor lemondhatja, a lemondás a kifizetett időszak végén lép hatályba. Az időszak fel nem használt részéért visszatérítés nem jár, kivéve a Visszatérítési szabályzatban (20. pont) foglalt eseteket.",
             "Az üzemeltető módosíthatja az árat, különösen az infláció, a költségek vagy a szolgáltatás terjedelmének változása miatt. A változást legalább 30 nappal előre bejelenti, és az a következő számlázási időszaktól alkalmazandó; a már kifizetett időszak ára nem változik. Az a felhasználó, aki nem ért egyet, az előfizetést a folyó időszak végére lemondhatja.",
             "Ha egy fizetés több mint 7 napja lejárt, az üzemeltető a fiókot csak olvasási és exportálási módba állíthatja. Ha több mint 60 napja lejárt, az üzemeltető felmondhatja a szerződést. Az adatok a 13. pont szerint továbbra is exportálhatók.",
             "Az üzemeltető módosíthatja az ingyenes csomag terjedelmét és korlátait. Az ingyenes használat nem keletkeztet jogot valamely funkció megtartására."
@@ -4758,7 +4759,7 @@
           "body": [
             "A felhasználó által a szolgáltatásba bevitt adatok a felhasználóéi, aki azokat bármikor exportálhatja. Az üzemeltető a felhasználó vevőinek személyes adatait adatfeldolgozóként kezeli az adatfeldolgozási szerződés (DPA) alapján, amely ezen feltételek részét képezi.",
             "A felhasználó a fiókját bármikor megszüntetheti. Az üzemeltető felfüggesztheti vagy megszüntetheti a fiókot ezen feltételek megsértése, a szolgáltatással való visszaélés vagy a 12. pont szerinti fizetési késedelem esetén, és erről – sürgős esetek kivételével – előzetesen e-mailben értesít. A megszüntetés után az adatok 30 napig exportálhatók maradnak, majd törlésre kerülnek (a biztonsági mentésekből legkésőbb 90 napon belül), hacsak jogszabály másként nem rendelkezik.",
-            "A fiók megszüntetése előtt a felhasználónak exportálnia kell azokat a bizonylatokat, amelyeket meg kell őriznie (az adóügyi bizonylatokat általában 10 évig). Az exportálási időszak lejárta után az üzemeltető már nem tudja visszaállítani őket. A felhasználó által saját maga törölt adatok visszaállítása nem garantált.",
+            "A fiók megszüntetése előtt a felhasználónak exportálnia kell azokat a bizonylatokat, amelyeket meg kell őriznie (annyi ideig, amennyit országa joga előír; Csehországban és Szlovákiában az adóügyi bizonylatokat általában 10 évig). Az exportálási időszak lejárta után az üzemeltető már nem tudja visszaállítani őket. A felhasználó által saját maga törölt adatok visszaállítása nem garantált.",
             "Szolgáltatóváltás (uniós adatrendelet). A felhasználó bármikor átválthat másik szolgáltatóra, vagy átviheti adatait saját rendszereibe (az (EU) 2023/2854 rendelet, Data Act). Ehhez elég e-mailben értesítenie az üzemeltetőt. A felmondási idő legfeljebb 2 hónap, és a felhasználó kérésére a váltás korábban is megkezdődhet.",
             "A felmondási időt 30 napos átmeneti időszak követi. Ez alatt a szolgáltatás tovább működik, a felhasználó minden adatát exportálhatja, és az üzemeltető észszerű segítséget nyújt a váltáshoz. Ezután a fiók megszűnik, és az adatok a fent leírtak szerint további 30 napig exportálhatók maradnak. A váltásért és az adatok exportjáért az üzemeltető nem számít fel díjat.",
             "A felhasználó exportálhatja: a bizonylatokat PDF, ISDOC és UBL formátumban (és XRechnung vagy ZUGFeRD formátumban, ahol a szolgáltatás kínálja), a számlákat és kiadásokat CSV-ben, a Pohoda és Money S3 könyvelőprogramokhoz készült fájlokat (az ezeket tartalmazó csomagokban), valamint a cég összes adatának teljes mentését SQLite-adatbázisként vagy JSON-fájlként, amely minden csomagban elérhető, letöltésként vagy saját tárhelyre. Ez kiterjed minden adatra, amelyet a felhasználó és csapata a szolgáltatásba bevitt vagy abban létrehozott, de nem terjed ki az üzemeltető belső adataira, például a biztonsági naplókra.",
@@ -4821,7 +4822,8 @@
           "title": "A Paddle mint viszonteladó és a visszatérítések",
           "body": [
             "Rendelési folyamatunkat online viszonteladónk, a Paddle.com bonyolítja. A Paddle pénztárban fizetett rendeléseknél a Paddle.com a Merchant of Record: ő értékesíti az előfizetést a felhasználónak, ő szedi be a díjat, ő állítja ki a számlát, és ő intézi a fizetéssel kapcsolatos kérdéseket és a visszatérítéseket. Erre a fizetésre a Paddle vásárlói feltételei (Buyer Terms) vonatkoznak. Magának a szolgáltatásnak a használatára továbbra is ezek a feltételek irányadók.",
-            "A nem a Paddle pénztáron keresztül teljesített fizetések (például Stripe-on keresztüli kártyás fizetés vagy banki átutalás) közvetlenül az üzemeltetőnek érkeznek.",
+            "Ezeknél a rendeléseknél a Paddle a felhasználó országában fizetendő ÁFÁ-t, GST-t vagy forgalmi adót (sales tax) is kiszámítja és beszedi.",
+            "Az üzemeltető díjbekérője alapján banki átutalással teljesített fizetések nem a Paddle-en keresztül mennek, hanem közvetlenül az üzemeltetőnek érkeznek.",
             "A visszatérítésekre a weboldalon közzétett Visszatérítési szabályzat irányadó, amely ezeknek a feltételeknek a része."
           ]
         }
@@ -4864,7 +4866,6 @@
           "body": [
             "Tárhely és adatbázis: OVHcloud (OVH Hosting Inc.), virtuális szerver egy kanadai adatközpontban. Kanadára az Európai Bizottság megfelelőségi határozata vonatkozik, lásd az 5. pontot.",
             "Resend: e-mailek küldése (számlák, emlékeztetők, fiókellenőrzés).",
-            "Stripe: kártyás fizetések, amelyek nem a Paddle pénztáron keresztül történnek, ahol ez elérhető. A kártyaadatokat kizárólag a fizetési kapu kezeli; a Billanta soha nem látja őket.",
             "Cloudflare (Cloudflare, Inc.): a hálózat, amelyen keresztül a weboldal fut. Védi az oldalt a támadásoktól, gyorsítótárazza a nyilvános oldalakat, és ellenőrzi az űrlapokat robotok ellen (Turnstile). A weboldal teljes forgalma, az IP-címeket is beleértve, rajta halad át. A Cloudflare rendelkezik EU–US Data Privacy Framework tanúsítással.",
             "Paddle (Paddle.com Market Ltd, Egyesült Királyság): viszonteladó és Merchant of Record a Paddle pénztárban fizetett rendeléseknél. A Paddle megkapja a számlázási nevet, az e-mail-címet, az országot és a fizetési adatokat, és ezeket önálló adatkezelőként, saját adatvédelmi tájékoztatója szerint kezeli. Az Egyesült Királyságra az Európai Bizottság megfelelőségi határozata vonatkozik.",
             "Anthropic: AI-alapú számlapiszkozatok szövegből és képekből. OpenAI: hangüzenetek szöveggé alakítása. Mindkettő csak akkor, ha a felhasználó AI-funkciót használ.",
@@ -4873,7 +4874,7 @@
             "Microsoft (Clarity): analitika a nyilvános oldalakon (ahol kötelező, csak hozzájárulással).",
             "Umami (saját szerverünkön): a nyilvános oldalak névtelen látogatottsági statisztikája, sütik nélkül.",
             "Google (Google Ireland Ltd. és Google LLC, Google Analytics): látogatottsági statisztika a nyilvános oldalakon (ahol kötelező, csak hozzájárulással).",
-            "Ezen túl az adatok csak oda kerülnek, ahová a felhasználó küldi őket: a bankjához vagy a PayPalhoz az általa engedélyezett kapcsolaton keresztül (Fio, PSD2 az Enable Bankingen keresztül, PayPal), a saját webhookjaihoz és mentési tárhelyéhez, valamint e-mailben a vevőihez. A nyilvános nyilvántartásokban (ARES, RPO, VIES és külföldi nyilvántartások, például a Companies House vagy a svájci UID-nyilvántartás) végzett lekérdezések csak a keresett cégazonosítót, adószámot vagy cégnevet tartalmazzák.",
+            "Ezen túl az adatok csak oda kerülnek, ahová a felhasználó küldi őket: a bankjához, a PayPalhoz vagy a Stripe-fiókjához az általa engedélyezett kapcsolaton keresztül (Fio, PSD2 az Enable Bankingen keresztül, PayPal, Stripe; a számlalinkekről indított kártyás fizetések a felhasználó saját Stripe-fiókjába érkeznek), a saját webhookjaihoz és mentési tárhelyéhez, valamint e-mailben a vevőihez. A nyilvános nyilvántartásokban (ARES, RPO, VIES és külföldi nyilvántartások, például a Companies House vagy a svájci UID-nyilvántartás) végzett lekérdezések csak a keresett cégazonosítót, adószámot vagy cégnevet tartalmazzák.",
             "Az e cikkben szereplő adatfeldolgozók listája a fent megadott hatálybalépés napján érvényes. A változásokról az Adatfeldolgozási szerződés szerint tájékoztatunk."
           ]
         },
@@ -4881,7 +4882,7 @@
           "title": "Adattovábbítás az EU-n kívülre",
           "body": [
             "Az alkalmazást és az adatbázist futtató szerver Kanadában van. Ez az adattovábbítás az Európai Bizottság Kanadára vonatkozó megfelelőségi határozatán alapul (2002/2/EK, GDPR 45. cikk).",
-            "Egyes adatfeldolgozók (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) az Egyesült Államokban is kezelhetnek adatokat. Az adattovábbítás az EU–USA adatvédelmi keretrendszeren (Data Privacy Framework) alapul, ha a címzett tanúsítvánnyal rendelkezik, egyébként az Európai Bizottság általános szerződési feltételein (GDPR 46. cikk)."
+            "Egyes adatfeldolgozók (Anthropic, OpenAI, Microsoft, Google, Resend) az Egyesült Államokban is kezelhetnek adatokat. Az adattovábbítás az EU–USA adatvédelmi keretrendszeren (Data Privacy Framework) alapul, ha a címzett tanúsítvánnyal rendelkezik, egyébként az Európai Bizottság általános szerződési feltételein (GDPR 46. cikk)."
           ]
         },
         {
@@ -5038,7 +5039,7 @@
           "body": [
             "A Billantát a(z) {operator} üzemelteti (a továbbiakban: „üzemeltető”).",
             "Rendelési folyamatunkat online viszonteladónk, a Paddle.com bonyolítja. A Paddle.com a Merchant of Record minden olyan rendelésnél, amelyet a Paddle pénztárban fizettek ki: ő szedi be a díjat, ő állítja ki a nyugtát vagy a számlát, és ő intézi a fizetéssel kapcsolatos kérdéseket és a visszatérítéseket.",
-            "A nem a Paddle pénztáron keresztül teljesített fizetéseket (például Stripe-on keresztüli kártyás fizetést vagy díjbekérőnk alapján indított banki átutalást) közvetlenül az üzemeltető kapja meg, és ezek visszatérítését is maga intézi."
+            "A díjbekérőnk alapján banki átutalással teljesített fizetések nem a Paddle-en keresztül mennek. Ezeket közvetlenül az üzemeltető kapja meg, és visszatérítésüket is maga intézi."
           ]
         },
         {

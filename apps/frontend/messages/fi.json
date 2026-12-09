@@ -4654,7 +4654,8 @@
           "title": "Palveluntarjoaja ja soveltamisala",
           "body": [
             "Billantaa ylläpitää {operator} (”palveluntarjoaja”).",
-            "Billanta on verkkosovellus (SaaS) laskujen ja niihin liittyvien asiakirjojen laatimiseen, asiakkaiden, maksujen ja kulujen kirjaamiseen sekä tietojen vientiin. Nämä ehdot koskevat palveluntarjoajan ja jokaisen tilin luovan henkilön (”käyttäjä”) välistä suhdetta."
+            "Billanta on verkkosovellus (SaaS) laskujen ja niihin liittyvien asiakirjojen laatimiseen, asiakkaiden, maksujen ja kulujen kirjaamiseen sekä tietojen vientiin. Nämä ehdot koskevat palveluntarjoajan ja jokaisen tilin luovan henkilön (”käyttäjä”) välistä suhdetta.",
+            "Palvelu on tarkoitettu yrityksille Tšekissä, Slovakiassa, muissa EU-maissa ja muissa maissa, joita sovellus tarjoaa yritystä perustettaessa. Sovellus toimii useilla kielillä, ja asiakirjoja voi laatia eri kielillä ja valuutoissa."
           ]
         },
         {
@@ -4701,7 +4702,7 @@
           "title": "Vastuu asiakirjojen sisällöstä",
           "body": [
             "Käyttäjä vastaa yksin jokaisen laatimansa, lähettämänsä tai viemänsä asiakirjan oikeellisuudesta ja täydellisyydestä. Tämä koskee summia, ALV-kantoja ja -käsittelyä, asiakastietoja, laskun-, toimitus- ja eräpäiviä, numerosarjoja sekä kaikkia arvonlisävero- ja kirjanpitolainsäädännön edellyttämiä tietoja.",
-            "Sama koskee kirjanpito-ohjelmiin tarkoitettuja vientejä (ISDOC, UBL, Pohoda, Money S3, CSV), veroilmoitusten ja ALV:n kontrolní hlášení -ilmoitusten lukuja sekä palvelusta lähetettyjä sähköposteja ja muistutuksia. Käyttäjän on tarkistettava ne ennen käyttöä.",
+            "Sama koskee kirjanpito-ohjelmiin tarkoitettuja vientejä (ISDOC, UBL, Pohoda, Money S3, CSV), veroilmoituksiin ja muihin veroviranomaisille annettaviin ilmoituksiin (esimerkiksi arvonlisäveroilmoitukset, kontrolli-ilmoitukset tai yhteenvetoilmoitukset) tarkoitettuja lukuja sekä palvelusta lähetettyjä sähköposteja ja muistutuksia. Käyttäjän on tarkistettava ne ennen käyttöä.",
             "Billanta ei tee eikä toimita mitään veroilmoitusta, raporttia tai selvitystä millekään viranomaiselle käyttäjän puolesta. Tämä koskee esimerkiksi ALV-ilmoituksia, kontrolní hlášení -ilmoituksia ja yhteenvetoilmoituksia, Iso-Britannian Making Tax Digital (MTD) -ilmoituksia, Australian BAS-ilmoituksia, Kanadan, Uuden-Seelannin tai Singaporen GST-ilmoituksia, Yhdysvaltojen sales tax -ilmoituksia sekä verkkolaskusääntöjen edellyttämiä raportteja (kuten InvoiceNow Singaporessa). Kun palvelu laatii tiedoston ilmoitusta tai kansallista verkkolaskujärjestelmää varten (esimerkiksi XML-tiedoston Tšekin tai Slovakian veroportaaliin, KSeF Puolassa, FatturaPA Italiassa tai e-Factura Romaniassa), käyttäjä tarkistaa ja lähettää sen itse. Sovelluksen verojen määräaikamuistutukset ja verokalenteri ovat vain tiedoksi. Puuttuva tai myöhästynyt muistutus ei muuta käyttäjän määräaikaa.",
             "Ainoa poikkeus on asiakirja, jonka käyttäjä lähettää itse palvelun toiminnon avulla, esimerkiksi Peppol-verkon kautta lähetetty verkkolasku, myös julkiselle viranomaiselle asiakkaana. Palveluntarjoaja toimittaa sen käyttäjän ohjeen mukaisesti Peppol-palveluntarjoajansa kautta käyttäjän valitsemalle vastaanottajalle. Jos jonkin maan säännöt edellyttävät, että laskun tiedot ilmoitetaan veroviranomaiselle tällaisen lähettämisen yhteydessä, käyttäjä vastaa edelleen sisällöstä ja näiden sääntöjen noudattamisesta."
           ]
@@ -4746,7 +4747,7 @@
         {
           "title": "Tilaus ja maksut",
           "body": [
-            "Maksulliset paketit maksetaan etukäteen valitulta jaksolta kortilla maksupalveluntarjoajan (Paddle tai Stripe) kautta tai, jos tarjolla, tilisiirrolla. Tilaukset uusiutuvat automaattisesti, ellei niitä peruta. Käyttäjä voi perua tilauksen milloin tahansa asetuksista, ja peruutus tulee voimaan maksetun jakson päättyessä. Jakson käyttämättä jäävää osaa ei hyvitetä, paitsi palautusehdoissa (kohta 20) määritellyllä tavalla.",
+            "Maksulliset paketit maksetaan etukäteen valitulta jaksolta kortilla tai muulla Paddlen kassalla tarjotulla maksutavalla tai, jos tarjolla, tilisiirrolla Tšekin korunoissa (CZK) palveluntarjoajan ennakkolaskua vastaan. Tilaukset uusiutuvat automaattisesti, ellei niitä peruta. Käyttäjä voi perua tilauksen milloin tahansa asetuksista, ja peruutus tulee voimaan maksetun jakson päättyessä. Jakson käyttämättä jäävää osaa ei hyvitetä, paitsi palautusehdoissa (kohta 20) määritellyllä tavalla.",
             "Palveluntarjoaja voi muuttaa hintaa erityisesti inflaation tai kustannusten tai palvelun laajuuden muutosten vuoksi. Muutoksesta ilmoitetaan vähintään 30 päivää etukäteen, ja se tulee voimaan seuraavasta laskutusjaksosta alkaen; jo maksetun jakson hinta ei muutu. Käyttäjä, joka ei hyväksy muutosta, voi perua tilauksen kuluvan jakson päättyessä.",
             "Jos maksu on yli 7 päivää myöhässä, palveluntarjoaja voi siirtää tilin vain luku- ja vientitilaan. Jos maksu on yli 60 päivää myöhässä, palveluntarjoaja voi irtisanoa sopimuksen. Tiedot pysyvät vietävissä kohdan 13 mukaisesti.",
             "Palveluntarjoaja voi muuttaa ilmaispaketin sisältöä ja rajoja. Maksuton käyttö ei anna oikeutta säilyttää mitään tiettyä ominaisuutta."
@@ -4757,7 +4758,7 @@
           "body": [
             "Tiedot, jotka käyttäjä tallentaa palveluun, kuuluvat käyttäjälle, joka voi viedä ne milloin tahansa. Palveluntarjoaja käsittelee käyttäjän asiakkaiden henkilötietoja henkilötietojen käsittelijänä henkilötietojen käsittelysopimuksen (DPA) mukaisesti, joka on osa näitä ehtoja.",
             "Käyttäjä voi sulkea tilin milloin tahansa. Palveluntarjoaja voi keskeyttää tai sulkea tilin näiden ehtojen rikkomisen, palvelun väärinkäytön tai kohdan 12 mukaisen maksuviivästyksen vuoksi ja ilmoittaa siitä etukäteen sähköpostitse, kiireellisiä tapauksia lukuun ottamatta. Sulkemisen jälkeen tiedot ovat vietävissä 30 päivän ajan, minkä jälkeen ne poistetaan (varmuuskopioista viimeistään 90 päivän kuluessa), ellei laki edellytä muuta.",
-            "Ennen tilin sulkemista käyttäjän on vietävä asiakirjat, jotka hänen on arkistoitava (veroasiakirjat yleensä 10 vuoden ajan). Kun vientiaika on kulunut, palveluntarjoaja ei voi palauttaa niitä. Käyttäjän itse poistamien tietojen palauttamista ei taata.",
+            "Ennen tilin sulkemista käyttäjän on vietävä asiakirjat, jotka hänen on arkistoitava (niin kauan kuin hänen maansa laki edellyttää; Tšekissä ja Slovakiassa veroasiakirjat yleensä 10 vuoden ajan). Kun vientiaika on kulunut, palveluntarjoaja ei voi palauttaa niitä. Käyttäjän itse poistamien tietojen palauttamista ei taata.",
             "Palveluntarjoajan vaihtaminen (EU:n datasäädös). Käyttäjä voi milloin tahansa vaihtaa toiseen palveluntarjoajaan tai siirtää tietonsa omiin järjestelmiinsä (asetus (EU) 2023/2854). Sähköposti palveluntarjoajalle riittää. Irtisanomisaika on enintään 2 kuukautta, ja vaihto voi alkaa aiemmin, jos käyttäjä niin haluaa.",
             "Irtisanomisajan jälkeen alkaa 30 päivän siirtymäkausi. Sen aikana palvelu toimii edelleen, käyttäjä voi viedä kaikki tietonsa ja palveluntarjoaja avustaa kohtuullisesti siirrossa. Sen jälkeen tili suljetaan, ja tiedot ovat vietävissä vielä 30 päivän ajan edellä kuvatulla tavalla. Palveluntarjoaja ei peri maksua vaihtamisesta eikä tietojen viennistä.",
             "Käyttäjä voi viedä: asiakirjat PDF-, ISDOC- ja UBL-muodossa (sekä XRechnung- tai ZUGFeRD-muodossa, jos palvelu tarjoaa niitä), laskut ja kulut CSV-muodossa, tiedostot Pohoda- ja Money S3 -kirjanpito-ohjelmiin (paketeissa, joihin ne sisältyvät) sekä kaikkien yrityksen tietojen täydellisen varmuuskopion SQLite-tietokantana tai JSON-tiedostona, joka on saatavilla kaikissa paketeissa ladattavana tai käyttäjän omaan tallennustilaan. Tämä kattaa kaikki tiedot, jotka käyttäjä ja hänen tiiminsä ovat tallentaneet tai luoneet palvelussa, mutta ei palveluntarjoajan sisäisiä tietoja, kuten tietoturvalokeja.",
@@ -4820,7 +4821,8 @@
           "title": "Paddle jälleenmyyjänä ja palautukset",
           "body": [
             "Tilausprosessimme hoitaa verkkojälleenmyyjämme Paddle.com. Paddlen kassalla maksetuissa tilauksissa Paddle.com on myyjä (Merchant of Record): se myy tilauksen käyttäjälle, ottaa vastaan maksun, laatii laskun ja hoitaa maksuihin liittyvät kysymykset ja palautukset. Kyseiseen maksuun sovelletaan Paddlen ostajaehtoja (Buyer Terms). Itse palvelun käyttöön sovelletaan edelleen näitä ehtoja.",
-            "Maksut, jotka eivät kulje Paddlen kassan kautta (esimerkiksi korttimaksu Stripen kautta tai tilisiirto), maksetaan suoraan palveluntarjoajalle.",
+            "Näissä tilauksissa Paddle myös laskee ja perii käyttäjän maassa maksettavan arvonlisäveron, GST:n tai myyntiveron.",
+            "Palveluntarjoajan ennakkolaskua vastaan tilisiirrolla maksetut maksut eivät kulje Paddlen kautta, vaan ne maksetaan suoraan palveluntarjoajalle.",
             "Palautuksiin sovelletaan verkkosivustolla julkaistuja palautusehtoja, jotka ovat osa näitä ehtoja."
           ]
         }
@@ -4863,7 +4865,6 @@
           "body": [
             "Palvelinympäristö ja tietokanta: OVHcloud (OVH Hosting Inc.), virtuaalipalvelin kanadalaisessa datakeskuksessa. Kanadaa koskee Euroopan komission tietosuojan riittävyyttä koskeva päätös, ks. kohta 5.",
             "Resend: sähköpostien lähettäminen (laskut, muistutukset, tilin vahvistus).",
-            "Stripe: korttimaksut, jotka eivät kulje Paddlen kassan kautta, jos tarjolla. Korttitietoja käsittelee vain maksunvälittäjä; Billanta ei näe niitä koskaan.",
             "Cloudflare (Cloudflare, Inc.): verkko verkkosivuston edessä. Se suojaa sivustoa hyökkäyksiltä, tallentaa julkiset sivut välimuistiin ja tarkistaa lomakkeet bottien varalta (Turnstile). Kaikki sivuston liikenne IP-osoitteineen kulkee sen kautta. Cloudflare on sertifioitu EU–US Data Privacy Frameworkin mukaisesti.",
             "Paddle (Paddle.com Market Ltd, Yhdistynyt kuningaskunta): jälleenmyyjä ja Merchant of Record Paddlen kassalla maksetuissa tilauksissa. Paddle saa laskutusnimen, sähköpostin, maan ja maksutiedot ja käsittelee niitä itsenäisenä rekisterinpitäjänä oman tietosuojaselosteensa mukaisesti. Yhdistyneestä kuningaskunnasta on Euroopan komission tietosuojan riittävyyttä koskeva päätös.",
             "Anthropic: tekoälyn laatimat laskuluonnokset tekstistä ja kuvista. OpenAI: ääniviestien litterointi tekstiksi. Molemmat vain, kun käyttäjä käyttää tekoälyominaisuutta.",
@@ -4872,7 +4873,7 @@
             "Microsoft (Clarity): julkisten sivujen analytiikka (suostumuksella siellä, missä sitä edellytetään).",
             "Umami (omalla palvelimellamme): julkisten sivujen anonyymit käyntitilastot ilman evästeitä.",
             "Google (Google Ireland Ltd. ja Google LLC, Google Analytics): julkisten sivujen käyntitilastot (suostumuksella siellä, missä sitä edellytetään).",
-            "Muutoin tiedot siirtyvät vain sinne, minne käyttäjä ne lähettää: käyttäjän pankkiin tai PayPaliin hänen käyttöön ottamansa yhteyden kautta (Fio, PSD2 Enable Bankingin kautta, PayPal), hänen omiin webhookeihinsa ja varmuuskopiotallennustilaansa sekä sähköpostit hänen asiakkailleen. Julkisten rekisterien hauissa (ARES, RPO, VIES ja ulkomaiset rekisterit, kuten Companies House tai Sveitsin UID-rekisteri) välitetään vain haettava yritystunnus, ALV-numero tai yrityksen nimi.",
+            "Muutoin tiedot siirtyvät vain sinne, minne käyttäjä ne lähettää: käyttäjän pankkiin, PayPaliin tai Stripe-tilille hänen käyttöön ottamansa yhteyden kautta (Fio, PSD2 Enable Bankingin kautta, PayPal, Stripe; laskulinkkien korttimaksut menevät käyttäjän omalle Stripe-tilille), hänen omiin webhookeihinsa ja varmuuskopiotallennustilaansa sekä sähköpostit hänen asiakkailleen. Julkisten rekisterien hauissa (ARES, RPO, VIES ja ulkomaiset rekisterit, kuten Companies House tai Sveitsin UID-rekisteri) välitetään vain haettava yritystunnus, ALV-numero tai yrityksen nimi.",
             "Tämän kohdan käsittelijäluettelo on ajan tasalla yllä mainittuna voimaantulopäivänä. Ilmoitamme muutoksista tietojenkäsittelysopimuksen mukaisesti."
           ]
         },
@@ -4880,7 +4881,7 @@
           "title": "Siirrot EU:n ulkopuolelle",
           "body": [
             "Sovellusta ja tietokantaa ajava palvelin sijaitsee Kanadassa. Siirto perustuu Euroopan komission Kanadaa koskevaan tietosuojan riittävyyttä koskevaan päätökseen (2002/2/EY, GDPR 45 artikla).",
-            "Jotkin käsittelijät (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) voivat käsitellä tietoja Yhdysvalloissa. Siirrot perustuvat EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework), jos vastaanottaja on sertifioitu, ja muussa tapauksessa Euroopan komission vakiosopimuslausekkeisiin (GDPR 46 artikla)."
+            "Jotkin käsittelijät (Anthropic, OpenAI, Microsoft, Google, Resend) voivat käsitellä tietoja Yhdysvalloissa. Siirrot perustuvat EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework), jos vastaanottaja on sertifioitu, ja muussa tapauksessa Euroopan komission vakiosopimuslausekkeisiin (GDPR 46 artikla)."
           ]
         },
         {
@@ -5037,7 +5038,7 @@
           "body": [
             "Billantaa ylläpitää {operator} (”palveluntarjoaja”).",
             "Tilausprosessimme hoitaa verkkojälleenmyyjämme Paddle.com. Paddle.com on myyjä (Merchant of Record) jokaisessa Paddle-kassassa maksetussa tilauksessa: se vastaanottaa maksun, antaa kuitin tai laskun sekä käsittelee maksuihin liittyvät kysymykset ja palautukset.",
-            "Maksut, jotka eivät kulje Paddle-kassan kautta (esimerkiksi korttimaksu Stripen kautta tai tilisiirto ennakkolaskumme perusteella), vastaanottaa suoraan palveluntarjoaja, joka myös käsittelee niiden palautukset itse."
+            "Ennakkolaskumme perusteella tilisiirrolla maksetut maksut eivät kulje Paddlen kautta. Ne vastaanottaa suoraan palveluntarjoaja, joka myös käsittelee niiden palautukset itse."
           ]
         },
         {

@@ -4654,7 +4654,8 @@
           "title": "Udbyder og omfang",
           "body": [
             "Billanta drives af {operator} („udbyderen“).",
-            "Billanta er en webapplikation (SaaS) til udstedelse af fakturaer og tilknyttede dokumenter, registrering af kunder, betalinger og udgifter samt eksport af data. Disse vilkår regulerer forholdet mellem udbyderen og alle, der opretter en konto („brugeren“)."
+            "Billanta er en webapplikation (SaaS) til udstedelse af fakturaer og tilknyttede dokumenter, registrering af kunder, betalinger og udgifter samt eksport af data. Disse vilkår regulerer forholdet mellem udbyderen og alle, der opretter en konto („brugeren“).",
+            "Tjenesten er for virksomheder i Tjekkiet, Slovakiet, andre EU-lande og de øvrige lande, der tilbydes, når en virksomhed oprettes i appen. Appen findes på flere sprog, og dokumenter kan udstedes på forskellige sprog og i forskellige valutaer."
           ]
         },
         {
@@ -4701,7 +4702,7 @@
           "title": "Ansvar for dokumenternes indhold",
           "body": [
             "Brugeren alene er ansvarlig for, at hvert dokument, brugeren udsteder, sender eller eksporterer, er korrekt og fuldstændigt. Det omfatter beløb, momssatser og -behandling, kundeoplysninger, udstedelses-, leverings- og forfaldsdatoer, nummerserier og alle oplysninger, som moms- og regnskabslovgivningen kræver.",
-            "Det samme gælder eksport til regnskabsprogrammer (ISDOC, UBL, Pohoda, Money S3, CSV), tal til selvangivelser og kontrolerklæringer for moms samt e-mails og rykkere sendt fra tjenesten. Brugeren skal kontrollere dem før brug.",
+            "Det samme gælder eksport til regnskabsprogrammer (ISDOC, UBL, Pohoda, Money S3, CSV), tal til selvangivelser og andre indberetninger (f.eks. momsangivelser, kontrolerklæringer eller EU-salgsangivelser) samt e-mails og rykkere sendt fra tjenesten. Brugeren skal kontrollere dem før brug.",
             "Billanta indsender ikke nogen selvangivelse, indberetning eller erklæring til nogen myndighed på brugerens vegne. Det gælder f.eks. momsangivelser, kontrolerklæringer og EU-salgslister, Making Tax Digital-indberetninger (MTD) i Storbritannien, BAS i Australien, GST-angivelser i Canada, New Zealand eller Singapore, amerikanske salgsafgiftsangivelser og indberetninger, som regler om e-fakturering kræver (f.eks. InvoiceNow i Singapore). Hvor tjenesten udarbejder en fil til en angivelse eller til et nationalt e-faktureringssystem (f.eks. en XML-fil til den tjekkiske eller slovakiske skatteportal, KSeF i Polen, FatturaPA i Italien eller e-Factura i Rumænien), kontrollerer og indsender brugeren den selv. Påmindelser om skattefrister og skattekalenderen i appen er kun til orientering. En manglende eller forsinket påmindelse ændrer ikke brugerens frist.",
             "Den eneste undtagelse er et dokument, som brugeren selv sender via en funktion i tjenesten, f.eks. en e-faktura sendt via Peppol-netværket, også til en offentlig myndighed som kunde. Udbyderen leverer det efter brugerens instruks via sin Peppol-tjenesteudbyder til den modtager, brugeren har valgt. Hvis et lands regler kræver, at fakturadata indberettes til skattemyndigheden som led i en sådan afsendelse, forbliver brugeren ansvarlig for indholdet og for at overholde disse regler."
           ]
@@ -4746,7 +4747,7 @@
         {
           "title": "Abonnement og betalinger",
           "body": [
-            "Betalte planer betales forud for den valgte periode med kort via en betalingsudbyder (Paddle eller Stripe) eller, hvor det tilbydes, ved bankoverførsel. Abonnementer fornyes automatisk, medmindre de opsiges. Brugeren kan altid opsige i indstillingerne med virkning ved udgangen af den betalte periode. Ubrugte dele af en periode refunderes ikke, undtagen som beskrevet i refusionspolitikken (afsnit 20).",
+            "Betalte planer betales forud for den valgte periode med kort eller en anden betalingsmetode, der tilbydes i Paddle-checkouten, eller, hvor det tilbydes, ved bankoverførsel i tjekkiske kroner (CZK) på grundlag af udbyderens proformafaktura. Abonnementer fornyes automatisk, medmindre de opsiges. Brugeren kan altid opsige i indstillingerne med virkning ved udgangen af den betalte periode. Ubrugte dele af en periode refunderes ikke, undtagen som beskrevet i refusionspolitikken (afsnit 20).",
             "Udbyderen kan ændre prisen, især på grund af inflation eller ændringer i omkostninger eller i tjenestens omfang. En ændring varsles mindst 30 dage i forvejen og gælder fra den næste faktureringsperiode; prisen for en allerede betalt periode ændres ikke. En bruger, der ikke er enig, kan opsige abonnementet ved udgangen af den aktuelle periode.",
             "Er en betaling mere end 7 dage forsinket, kan udbyderen sætte kontoen i skrivebeskyttet tilstand med kun eksport. Er den mere end 60 dage forsinket, kan udbyderen opsige aftalen. Data forbliver tilgængelige for eksport efter afsnit 13.",
             "Udbyderen kan ændre gratisplanens omfang og begrænsninger. Gratis brug giver ikke ret til at beholde en bestemt funktion."
@@ -4757,7 +4758,7 @@
           "body": [
             "Data, som brugeren lægger ind i tjenesten, tilhører brugeren, som til enhver tid kan eksportere dem. Udbyderen behandler personoplysninger om brugerens kunder som databehandler efter databehandleraftalen (DPA), der er en del af disse vilkår.",
             "Brugeren kan til enhver tid lukke kontoen. Udbyderen kan suspendere eller lukke en konto ved overtrædelse af disse vilkår, misbrug af tjenesten eller forsinket betaling efter afsnit 12 og giver forudgående besked på e-mail, undtagen i hastetilfælde. Efter lukning forbliver data tilgængelige for eksport i 30 dage, hvorefter de slettes (fra sikkerhedskopier senest inden for 90 dage), medmindre loven kræver andet.",
-            "Før kontoen lukkes, skal brugeren eksportere de dokumenter, brugeren er forpligtet til at opbevare (skattedokumenter som regel i 10 år). Når eksportperioden er udløbet, kan udbyderen ikke gendanne dem. Gendannelse af data, som brugeren selv har slettet, er ikke garanteret.",
+            "Før kontoen lukkes, skal brugeren eksportere de dokumenter, brugeren er forpligtet til at opbevare (i den periode, som loven i brugerens land kræver; i Tjekkiet og Slovakiet som regel 10 år for skattedokumenter). Når eksportperioden er udløbet, kan udbyderen ikke gendanne dem. Gendannelse af data, som brugeren selv har slettet, er ikke garanteret.",
             "Skift af udbyder (EU's dataforordning). Brugeren kan til enhver tid skifte til en anden udbyder eller flytte sine data til egne systemer (forordning (EU) 2023/2854). En e-mail til udbyderen er nok. Varslet er højst 2 måneder, og skiftet kan begynde tidligere, hvis brugeren ønsker det.",
             "Efter varslet følger en overgangsperiode på 30 dage. I den fortsætter tjenesten med at virke, brugeren kan eksportere alle sine data, og udbyderen yder rimelig hjælp til flytningen. Derefter lukkes kontoen, og data forbliver tilgængelige for eksport i yderligere 30 dage som beskrevet ovenfor. Udbyderen opkræver ikke gebyr for skift eller for eksport af data.",
             "Brugeren kan eksportere: dokumenter som PDF, ISDOC og UBL (og XRechnung eller ZUGFeRD, hvor tjenesten tilbyder dem), fakturaer og udgifter som CSV, filer til regnskabsprogrammerne Pohoda og Money S3 (på planer, der omfatter dem) og en fuld sikkerhedskopi af alle virksomhedens data som SQLite-database eller JSON-fil, tilgængelig på alle planer, som download eller til brugerens eget lager. Det omfatter alle data, som brugeren og brugerens team har lagt ind i eller oprettet i tjenesten, men ikke udbyderens interne data såsom sikkerhedslogs.",
@@ -4820,7 +4821,8 @@
           "title": "Paddle som forhandler og refusion",
           "body": [
             "Vores ordreproces håndteres af vores onlineforhandler Paddle.com. For ordrer betalt i Paddle-checkouten er Paddle.com Merchant of Record: Paddle sælger abonnementet til brugeren, modtager betalingen, udsteder fakturaen og håndterer spørgsmål om betaling og refusion. Paddles Buyer Terms gælder for den betaling. Selve brugen af tjenesten er stadig underlagt disse vilkår.",
-            "Betalinger, der ikke går gennem Paddle-checkouten (f.eks. en kortbetaling via Stripe eller en bankoverførsel), foretages direkte til udbyderen.",
+            "For disse ordrer beregner og opkræver Paddle også den moms, GST eller sales tax, der skal betales i brugerens land.",
+            "Betalinger ved bankoverførsel på grundlag af udbyderens proformafaktura går ikke gennem Paddle og foretages direkte til udbyderen.",
             "Refusion følger den refusionspolitik, der er offentliggjort på websitet, og som er en del af disse vilkår."
           ]
         }
@@ -4863,7 +4865,6 @@
           "body": [
             "Hosting og database: OVHcloud (OVH Hosting Inc.), en virtuel server i et datacenter i Canada. Canada er omfattet af en afgørelse om tilstrækkeligt beskyttelsesniveau fra Europa-Kommissionen, se afsnit 5.",
             "Resend: afsendelse af e-mails (fakturaer, rykkere, bekræftelse af konto).",
-            "Stripe: kortbetalinger, der ikke går gennem Paddles checkout, hvor det tilbydes. Kortoplysninger behandles kun af betalingsgatewayen; Billanta ser dem aldrig.",
             "Cloudflare (Cloudflare, Inc.): netværket foran hjemmesiden. Det beskytter siden mod angreb, cacher offentlige sider og tjekker formularer for bots (Turnstile). Al trafik til hjemmesiden, også IP-adresser, går igennem det. Cloudflare er certificeret under EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Storbritannien): forhandler og Merchant of Record for ordrer, der betales i Paddles checkout. Paddle modtager faktureringsnavn, e-mail, land og betalingsoplysninger og behandler dem som selvstændig dataansvarlig efter sin egen privatlivspolitik. For Storbritannien gælder en tilstrækkelighedsafgørelse fra Europa-Kommissionen.",
             "Anthropic: AI-udkast til fakturaer ud fra tekst og billeder. OpenAI: transskription af talebeskeder til tekst. Begge kun når brugeren bruger en AI-funktion.",
@@ -4872,7 +4873,7 @@
             "Microsoft (Clarity): analyse på offentlige sider (kun med samtykke, hvor det kræves).",
             "Umami (på vores egen server): anonym besøgsstatistik for de offentlige sider, uden cookies.",
             "Google (Google Ireland Ltd. og Google LLC, Google Analytics): besøgsstatistik for offentlige sider (kun med samtykke, hvor det kræves).",
-            "Derudover går data kun derhen, hvor brugeren sender dem: til brugerens bank eller PayPal via en forbindelse, brugeren har aktiveret (Fio, PSD2 via Enable Banking, PayPal), til brugerens egne webhooks og backuplager og i e-mails til brugerens kunder. Opslag i offentlige registre (ARES, RPO, VIES og udenlandske registre som Companies House eller det schweiziske UID-register) indeholder kun det virksomhedsnummer, momsnummer eller firmanavn, der søges efter.",
+            "Derudover går data kun derhen, hvor brugeren sender dem: til brugerens bank, PayPal eller Stripe-konto via en forbindelse, brugeren har aktiveret (Fio, PSD2 via Enable Banking, PayPal, Stripe; kortbetalinger fra fakturalinks går til brugerens egen Stripe-konto), til brugerens egne webhooks og backuplager og i e-mails til brugerens kunder. Opslag i offentlige registre (ARES, RPO, VIES og udenlandske registre som Companies House eller det schweiziske UID-register) indeholder kun det virksomhedsnummer, momsnummer eller firmanavn, der søges efter.",
             "Listen over databehandlere i dette afsnit er gældende pr. ikrafttrædelsesdatoen ovenfor. Vi varsler ændringer som beskrevet i databehandleraftalen."
           ]
         },
@@ -4880,7 +4881,7 @@
           "title": "Overførsler uden for EU",
           "body": [
             "Serveren, der kører appen og databasen, står i Canada. Den overførsel bygger på Europa-Kommissionens afgørelse om tilstrækkeligt beskyttelsesniveau for Canada (2002/2/EF, art. 45 GDPR).",
-            "Nogle databehandlere (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) kan behandle data i USA. Overførsler bygger på EU-US Data Privacy Framework, hvor modtageren er certificeret, og ellers på Europa-Kommissionens standardkontraktbestemmelser (art. 46 GDPR)."
+            "Nogle databehandlere (Anthropic, OpenAI, Microsoft, Google, Resend) kan behandle data i USA. Overførsler bygger på EU-US Data Privacy Framework, hvor modtageren er certificeret, og ellers på Europa-Kommissionens standardkontraktbestemmelser (art. 46 GDPR)."
           ]
         },
         {
@@ -5037,7 +5038,7 @@
           "body": [
             "Billanta drives af {operator} („udbyderen“).",
             "Vores ordreproces håndteres af vores onlineforhandler Paddle.com. Paddle.com er Merchant of Record for alle ordrer betalt i Paddle-checkouten: Paddle modtager betalingen, udsteder kvitteringen eller fakturaen og håndterer spørgsmål om betaling og refusion.",
-            "Betalinger, der ikke går gennem Paddle-checkouten (f.eks. en kortbetaling via Stripe eller en bankoverførsel på grundlag af vores proformafaktura), modtages direkte af udbyderen, og udbyderen håndterer selv refusion af dem."
+            "Betalinger ved bankoverførsel på grundlag af vores proformafaktura går ikke gennem Paddle. Udbyderen modtager dem direkte og håndterer selv refusion af dem."
           ]
         },
         {

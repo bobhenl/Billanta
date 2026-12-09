@@ -4654,7 +4654,8 @@
           "title": "Operatör och tillämpningsområde",
           "body": [
             "Billanta drivs av {operator} (”operatören”).",
-            "Billanta är en webbapplikation (SaaS) för att utfärda fakturor och relaterade dokument, föra register över kunder, betalningar och utgifter samt exportera data. Dessa villkor reglerar förhållandet mellan operatören och var och en som skapar ett konto (”användaren”)."
+            "Billanta är en webbapplikation (SaaS) för att utfärda fakturor och relaterade dokument, föra register över kunder, betalningar och utgifter samt exportera data. Dessa villkor reglerar förhållandet mellan operatören och var och en som skapar ett konto (”användaren”).",
+            "Tjänsten är avsedd för företag i Tjeckien, Slovakien, andra EU-länder och de övriga länder som erbjuds när ett företag skapas i appen. Appen finns på flera språk, och dokument kan utfärdas på olika språk och i olika valutor."
           ]
         },
         {
@@ -4701,7 +4702,7 @@
           "title": "Ansvar för dokumentens innehåll",
           "body": [
             "Användaren ensam ansvarar för att varje dokument hen utfärdar, skickar eller exporterar är korrekt och fullständigt. Det omfattar belopp, momssatser och momsbehandling, kunduppgifter, faktura-, leverans- och förfallodatum, nummerserier och alla uppgifter som krävs enligt moms- och bokföringslagstiftning.",
-            "Detsamma gäller exporter till bokföringsprogram (ISDOC, UBL, Pohoda, Money S3, CSV), siffror till skattedeklarationer och kontrollrapporter för moms, samt e-post och påminnelser som skickas från tjänsten. Användaren måste kontrollera dem före användning.",
+            "Detsamma gäller exporter till bokföringsprogram (ISDOC, UBL, Pohoda, Money S3, CSV), siffror till skattedeklarationer och andra skatterapporter (till exempel momsdeklarationer, kontrollrapporter eller periodiska sammanställningar), samt e-post och påminnelser som skickas från tjänsten. Användaren måste kontrollera dem före användning.",
             "Billanta lämnar inte in någon skattedeklaration, rapport eller redovisning till någon myndighet för användarens räkning. Det gäller till exempel momsdeklarationer, kontrollrapporter och periodiska sammanställningar, inlämningar enligt Making Tax Digital (MTD) i Storbritannien, BAS i Australien, GST-deklarationer i Kanada, Nya Zeeland eller Singapore, deklarationer av sales tax i USA och rapporter som krävs enligt regler för e-fakturering (som InvoiceNow i Singapore). Där tjänsten tar fram en fil för en deklaration eller för ett nationellt e-faktureringssystem (till exempel en XML-fil för den tjeckiska eller slovakiska skatteportalen, KSeF i Polen, FatturaPA i Italien eller e-Factura i Rumänien) kontrollerar användaren den och lämnar in den själv. Påminnelser om skattedatum och skattekalendern i appen är endast information. En utebliven eller sen påminnelse ändrar inte användarens tidsfrist.",
             "Det enda undantaget är ett dokument som användaren själv skickar via en funktion i tjänsten, till exempel en e-faktura som skickas via Peppol-nätverket, även till en offentlig myndighet som kund. Operatören levererar det på användarens instruktion, via sin Peppol-tjänsteleverantör, till den mottagare användaren valt. Om ett lands regler kräver att fakturauppgifter rapporteras till skattemyndigheten som en del av ett sådant utskick förblir användaren ansvarig för innehållet och för att reglerna följs."
           ]
@@ -4746,7 +4747,7 @@
         {
           "title": "Abonnemang och betalningar",
           "body": [
-            "Betalda planer betalas i förskott för den valda perioden, med kort via en betalningsleverantör (Paddle eller Stripe) eller, där det erbjuds, med banköverföring. Abonnemang förnyas automatiskt om de inte sägs upp. Användaren kan när som helst säga upp i inställningarna, med verkan vid slutet av den betalda perioden. Outnyttjade delar av en period återbetalas inte, utom enligt återbetalningspolicyn (avsnitt 20).",
+            "Betalda planer betalas i förskott för den valda perioden, med kort eller ett annat betalsätt som erbjuds i Paddles kassa eller, där det erbjuds, med banköverföring i tjeckiska kronor (CZK) mot operatörens förskottsfaktura. Abonnemang förnyas automatiskt om de inte sägs upp. Användaren kan när som helst säga upp i inställningarna, med verkan vid slutet av den betalda perioden. Outnyttjade delar av en period återbetalas inte, utom enligt återbetalningspolicyn (avsnitt 20).",
             "Operatören får ändra priset, särskilt på grund av inflation eller förändrade kostnader eller förändrad omfattning av tjänsten. En ändring meddelas minst 30 dagar i förväg och gäller från nästa faktureringsperiod; priset för en redan betald period ändras inte. En användare som inte godtar ändringen kan säga upp abonnemanget till slutet av den aktuella perioden.",
             "Om en betalning är mer än 7 dagar försenad får operatören ställa kontot i läge för endast läsning och export. Om den är mer än 60 dagar försenad får operatören säga upp avtalet. Data förblir tillgängliga för export enligt avsnitt 13.",
             "Operatören får ändra gratisplanens omfattning och begränsningar. Gratis användning ger ingen rätt att behålla någon viss funktion."
@@ -4757,7 +4758,7 @@
           "body": [
             "Data som användaren lägger in i tjänsten tillhör användaren, som när som helst kan exportera dem. Operatören behandlar personuppgifter om användarens kunder som personuppgiftsbiträde enligt personuppgiftsbiträdesavtalet (DPA), som utgör en del av dessa villkor.",
             "Användaren kan när som helst avsluta kontot. Operatören får stänga av eller avsluta ett konto vid brott mot dessa villkor, missbruk av tjänsten eller försenad betalning enligt avsnitt 12, och meddelar det i förväg via e-post utom i brådskande fall. Efter avslut förblir data tillgängliga för export i 30 dagar, därefter raderas de (från säkerhetskopior senast inom 90 dagar) om inte lagen kräver något annat.",
-            "Innan kontot avslutas måste användaren exportera de dokument hen är skyldig att arkivera (skattehandlingar vanligen i 10 år). När exportperioden har löpt ut kan operatören inte återställa dem. Återställning av data som användaren själv har raderat garanteras inte.",
+            "Innan kontot avslutas måste användaren exportera de dokument hen är skyldig att arkivera (så länge som lagen i hens land kräver; i Tjeckien och Slovakien vanligen 10 år för skattehandlingar). När exportperioden har löpt ut kan operatören inte återställa dem. Återställning av data som användaren själv har raderat garanteras inte.",
             "Byte av leverantör (EU:s dataförordning). Användaren kan när som helst byta till en annan leverantör eller flytta sina data till egna system (förordning (EU) 2023/2854). Det räcker med ett e-postmeddelande till operatören. Uppsägningstiden är högst 2 månader, och bytet kan påbörjas tidigare om användaren vill.",
             "Efter uppsägningstiden följer en övergångsperiod på 30 dagar. Under den fortsätter tjänsten att fungera, användaren kan exportera alla sina data och operatören ger skälig hjälp med flytten. Kontot avslutas därefter och data förblir tillgängliga för export i ytterligare 30 dagar, enligt ovan. Operatören tar ingen avgift för byte eller för export av data.",
             "Användaren kan exportera: dokument som PDF, ISDOC och UBL (och XRechnung eller ZUGFeRD där tjänsten erbjuder dem), fakturor och utgifter som CSV, filer för bokföringsprogrammen Pohoda och Money S3 (i planer som omfattar dem) och en fullständig säkerhetskopia av alla företagets data som SQLite-databas eller JSON-fil, tillgänglig i alla planer, som nedladdning eller till användarens egen lagring. Detta omfattar alla data som användaren och hens team har lagt in i eller skapat i tjänsten, men inte operatörens interna data som säkerhetsloggar.",
@@ -4820,7 +4821,8 @@
           "title": "Paddle som återförsäljare och återbetalningar",
           "body": [
             "Vår beställningsprocess hanteras av vår återförsäljare online Paddle.com. För beställningar som betalas i Paddles kassa är Paddle.com Merchant of Record: Paddle säljer abonnemanget till användaren, tar emot betalningen, utfärdar fakturan och hanterar frågor om betalningar och återbetalningar. Paddles köparvillkor (Buyer Terms) gäller för den betalningen. Användningen av själva tjänsten regleras fortfarande av dessa villkor.",
-            "Betalningar som inte går via Paddles kassa (till exempel en kortbetalning via Stripe eller en banköverföring) görs direkt till operatören.",
+            "För dessa beställningar beräknar och tar Paddle också ut den moms, GST eller sales tax som ska betalas i användarens land.",
+            "Betalningar med banköverföring mot operatörens förskottsfaktura går inte via Paddle och görs direkt till operatören.",
             "Återbetalningar följer den återbetalningspolicy som publiceras på webbplatsen och som utgör en del av dessa villkor."
           ]
         }
@@ -4863,7 +4865,6 @@
           "body": [
             "Hosting och databas: OVHcloud (OVH Hosting Inc.), en virtuell server i ett datacenter i Kanada. Kanada omfattas av ett beslut om adekvat skyddsnivå från Europeiska kommissionen, se avsnitt 5.",
             "Resend: utskick av e-post (fakturor, påminnelser, kontoverifiering).",
-            "Stripe: kortbetalningar som inte går via Paddles kassa, där det erbjuds. Kortuppgifter behandlas endast av betalningsleverantören; Billanta ser dem aldrig.",
             "Cloudflare (Cloudflare, Inc.): nätverket framför webbplatsen. Det skyddar webbplatsen mot attacker, cachar offentliga sidor och kontrollerar formulär mot bottar (Turnstile). All trafik till webbplatsen, inklusive IP-adresser, går genom det. Cloudflare är certifierat enligt EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Storbritannien): återförsäljare och Merchant of Record för beställningar som betalas i Paddles kassa. Paddle får faktureringsnamn, e-post, land och betalningsuppgifter och behandlar dem som självständig personuppgiftsansvarig enligt sin egen integritetspolicy. För Storbritannien gäller ett beslut om adekvat skyddsnivå från Europeiska kommissionen.",
             "Anthropic: AI-utkast till fakturor från text och bilder. OpenAI: transkribering av röstmeddelanden till text. Båda endast när användaren använder en AI-funktion.",
@@ -4872,7 +4873,7 @@
             "Microsoft (Clarity): analys på publika sidor (endast med samtycke där det krävs).",
             "Umami (på vår egen server): anonym besöksstatistik för de publika sidorna, utan cookies.",
             "Google (Google Ireland Ltd. och Google LLC, Google Analytics): besöksstatistik för publika sidor (endast med samtycke där det krävs).",
-            "Utöver detta går uppgifter bara dit användaren skickar dem: till användarens bank eller PayPal via en koppling som användaren har aktiverat (Fio, PSD2 via Enable Banking, PayPal), användarens egna webhooks och lagring för säkerhetskopior, samt e-post till användarens kunder. Sökningar i offentliga register (ARES, RPO, VIES och utländska register som Companies House eller det schweiziska UID-registret) innehåller endast det organisationsnummer, momsregistreringsnummer eller företagsnamn som söks.",
+            "Utöver detta går uppgifter bara dit användaren skickar dem: till användarens bank, PayPal eller Stripe-konto via en koppling som användaren har aktiverat (Fio, PSD2 via Enable Banking, PayPal, Stripe; kortbetalningar från fakturalänkar går till användarens eget Stripe-konto), användarens egna webhooks och lagring för säkerhetskopior, samt e-post till användarens kunder. Sökningar i offentliga register (ARES, RPO, VIES och utländska register som Companies House eller det schweiziska UID-registret) innehåller endast det organisationsnummer, momsregistreringsnummer eller företagsnamn som söks.",
             "Förteckningen över personuppgiftsbiträden i detta avsnitt gäller per det ikraftträdandedatum som anges ovan. Vi meddelar ändringar enligt personuppgiftsbiträdesavtalet."
           ]
         },
@@ -4880,7 +4881,7 @@
           "title": "Överföringar utanför EU",
           "body": [
             "Servern som kör appen och databasen finns i Kanada. Den överföringen grundar sig på Europeiska kommissionens beslut om adekvat skyddsnivå för Kanada (2002/2/EG, art. 45 GDPR).",
-            "Vissa personuppgiftsbiträden (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) kan behandla uppgifter i USA. Överföringar grundar sig på EU–US Data Privacy Framework där mottagaren är certifierad, och annars på Europeiska kommissionens standardavtalsklausuler (art. 46 GDPR)."
+            "Vissa personuppgiftsbiträden (Anthropic, OpenAI, Microsoft, Google, Resend) kan behandla uppgifter i USA. Överföringar grundar sig på EU–US Data Privacy Framework där mottagaren är certifierad, och annars på Europeiska kommissionens standardavtalsklausuler (art. 46 GDPR)."
           ]
         },
         {
@@ -5037,7 +5038,7 @@
           "body": [
             "Billanta drivs av {operator} (”operatören”).",
             "Vår beställningsprocess hanteras av vår återförsäljare online Paddle.com. Paddle.com är Merchant of Record för varje beställning som betalas i Paddles kassa: Paddle tar emot betalningen, utfärdar kvittot eller fakturan och hanterar frågor om betalningar och återbetalningar.",
-            "Betalningar som inte går via Paddles kassa (till exempel en kortbetalning via Stripe eller en banköverföring mot vår förskottsfaktura) tas emot direkt av operatören, och operatören hanterar själv återbetalningen av dem."
+            "Betalningar med banköverföring mot vår förskottsfaktura går inte via Paddle. Operatören tar emot dem direkt och hanterar själv återbetalningen av dem."
           ]
         },
         {

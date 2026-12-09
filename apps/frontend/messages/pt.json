@@ -4655,7 +4655,8 @@
           "title": "Operador e âmbito",
           "body": [
             "A Billanta é operada por {operator} (o “operador”).",
-            "A Billanta é uma aplicação web (SaaS) para emitir faturas e documentos relacionados, manter registos de clientes, pagamentos e despesas e exportar dados. Estes termos regulam a relação entre o operador e qualquer pessoa que crie uma conta (o “utilizador”)."
+            "A Billanta é uma aplicação web (SaaS) para emitir faturas e documentos relacionados, manter registos de clientes, pagamentos e despesas e exportar dados. Estes termos regulam a relação entre o operador e qualquer pessoa que crie uma conta (o “utilizador”).",
+            "O serviço destina-se a empresas na República Checa, na Eslováquia, noutros países da UE e nos restantes países disponíveis ao criar uma empresa na aplicação. A aplicação funciona em várias línguas e os documentos podem ser emitidos em diferentes línguas e moedas."
           ]
         },
         {
@@ -4702,7 +4703,7 @@
           "title": "Responsabilidade pelo conteúdo dos documentos",
           "body": [
             "Só o utilizador é responsável pela exatidão e integridade de cada documento que emite, envia ou exporta. Isto inclui montantes, taxas e regime de IVA, dados do cliente, datas de emissão, de fornecimento e de vencimento, séries de numeração e todos os elementos exigidos pela legislação do IVA e da contabilidade.",
-            "O mesmo se aplica às exportações para software de contabilidade (ISDOC, UBL, Pohoda, Money S3, CSV), aos valores para declarações fiscais e declarações de controlo do IVA (kontrolní hlášení) e aos e-mails e lembretes enviados a partir do serviço. O utilizador deve verificá-los antes de os usar.",
+            "O mesmo se aplica às exportações para software de contabilidade (ISDOC, UBL, Pohoda, Money S3, CSV), aos valores para declarações fiscais e outras declarações tributárias (por exemplo, declarações de IVA, declarações de controlo ou declarações recapitulativas) e aos e-mails e lembretes enviados a partir do serviço. O utilizador deve verificá-los antes de os usar.",
             "A Billanta não apresenta nem envia, em nome do utilizador, qualquer declaração, comunicação ou mapa fiscal a qualquer autoridade. Isto inclui, por exemplo, declarações de IVA, declarações de controlo e declarações recapitulativas, envios Making Tax Digital (MTD) no Reino Unido, o BAS na Austrália, declarações de GST no Canadá, na Nova Zelândia ou em Singapura, declarações de imposto sobre vendas nos EUA e comunicações exigidas por regras de faturação eletrónica (como o InvoiceNow em Singapura). Quando o serviço prepara um ficheiro para uma declaração ou para um sistema nacional de fatura eletrónica (por exemplo, um XML para o portal fiscal checo ou eslovaco, o KSeF na Polónia, a FatturaPA em Itália ou a e-Factura na Roménia), o utilizador verifica-o e apresenta-o ele próprio. Os lembretes de prazos e o calendário fiscal da aplicação são apenas informativos. Um lembrete em falta ou atrasado não altera o prazo do utilizador.",
             "A única exceção é um documento que o utilizador envia ele próprio através de uma funcionalidade do serviço, por exemplo uma fatura eletrónica enviada pela rede Peppol, incluindo a uma entidade pública como cliente. O operador entrega-o, por instrução do utilizador e através do seu prestador de serviços Peppol, ao destinatário escolhido pelo utilizador. Se as regras de um país exigirem que, com esse envio, os dados da fatura sejam também comunicados à administração fiscal, o utilizador continua responsável pelo conteúdo e pelo cumprimento dessas regras."
           ]
@@ -4747,7 +4748,7 @@
         {
           "title": "Subscrição e pagamentos",
           "body": [
-            "Os planos pagos são pagos antecipadamente para o período escolhido, com cartão através de um prestador de pagamentos (Paddle ou Stripe) ou, quando disponível, por transferência bancária. As subscrições renovam-se automaticamente, salvo cancelamento. O utilizador pode cancelar a qualquer momento nas definições, com efeito no fim do período pago. As partes não utilizadas de um período não são reembolsadas, exceto nos termos da Política de reembolso (secção 20).",
+            "Os planos pagos são pagos antecipadamente para o período escolhido, com cartão ou outro meio de pagamento disponível no checkout da Paddle ou, quando disponível, por transferência bancária em coroas checas (CZK) com base na fatura pró-forma do operador. As subscrições renovam-se automaticamente, salvo cancelamento. O utilizador pode cancelar a qualquer momento nas definições, com efeito no fim do período pago. As partes não utilizadas de um período não são reembolsadas, exceto nos termos da Política de reembolso (secção 20).",
             "O operador pode alterar o preço, em especial devido à inflação ou a alterações dos custos ou do âmbito do serviço. Uma alteração é anunciada com pelo menos 30 dias de antecedência e aplica-se a partir do período de faturação seguinte; o preço de um período já pago não muda. O utilizador que não concorde pode cancelar a subscrição no fim do período em curso.",
             "Se um pagamento estiver em atraso há mais de 7 dias, o operador pode passar a conta para o modo só de leitura e exportação. Se estiver em atraso há mais de 60 dias, o operador pode resolver o contrato. Os dados continuam disponíveis para exportação nos termos da secção 13.",
             "O operador pode alterar o âmbito e os limites do plano gratuito. A utilização gratuita não dá direito a manter nenhuma funcionalidade específica."
@@ -4758,7 +4759,7 @@
           "body": [
             "Os dados que o utilizador introduz no serviço pertencem-lhe e podem ser exportados a qualquer momento. O operador trata os dados pessoais dos clientes do utilizador como subcontratante, nos termos do Acordo de Tratamento de Dados (DPA), que faz parte destes termos.",
             "O utilizador pode encerrar a conta a qualquer momento. O operador pode suspender ou encerrar uma conta por violação destes termos, utilização abusiva do serviço ou pagamento em atraso nos termos da secção 12, e avisa previamente por e-mail, salvo em casos urgentes. Após o encerramento, os dados ficam disponíveis para exportação durante 30 dias e depois são eliminados (das cópias de segurança no prazo máximo de 90 dias), salvo se a lei exigir o contrário.",
-            "Antes de encerrar a conta, o utilizador deve exportar os documentos que é obrigado a arquivar (documentos fiscais, normalmente durante 10 anos). Terminado o período de exportação, o operador não os pode recuperar. A recuperação de dados que o próprio utilizador eliminou não é garantida.",
+            "Antes de encerrar a conta, o utilizador deve exportar os documentos que é obrigado a arquivar (durante o prazo fixado pela lei do seu país; na República Checa e na Eslováquia, normalmente 10 anos para documentos fiscais). Terminado o período de exportação, o operador não os pode recuperar. A recuperação de dados que o próprio utilizador eliminou não é garantida.",
             "Mudança de fornecedor (Regulamento dos Dados da UE). O utilizador pode, a qualquer momento, mudar para outro fornecedor ou transferir os seus dados para os seus próprios sistemas (Regulamento (UE) 2023/2854, Data Act). Basta informar o operador por e-mail. O pré-aviso é de no máximo 2 meses e, se o utilizador quiser, a mudança pode começar mais cedo.",
             "Após o pré-aviso segue-se um período de transição de 30 dias. Durante esse período o serviço continua a funcionar, o utilizador pode exportar todos os seus dados e o operador presta uma ajuda razoável na mudança. Depois a conta é encerrada e os dados continuam disponíveis para exportação durante mais 30 dias, como indicado acima. O operador não cobra nada pela mudança nem pela exportação de dados.",
             "O utilizador pode exportar: documentos em PDF, ISDOC e UBL (e XRechnung ou ZUGFeRD onde o serviço os disponibilize), faturas e despesas em CSV, ficheiros para os programas de contabilidade Pohoda e Money S3 (nos planos que os incluem) e uma cópia de segurança completa de todos os dados da empresa como base de dados SQLite ou ficheiro JSON, disponível em todos os planos, para descarregar ou enviar para o seu próprio armazenamento. Isto abrange todos os dados que o utilizador e a sua equipa introduziram ou criaram no serviço, mas não os dados internos do operador, como os registos de segurança.",
@@ -4821,7 +4822,8 @@
           "title": "A Paddle como revendedor e reembolsos",
           "body": [
             "O nosso processo de encomenda é conduzido pelo nosso revendedor online Paddle.com. Nas encomendas pagas no checkout da Paddle, a Paddle.com é o Merchant of Record: vende a subscrição ao utilizador, recebe o pagamento, emite a fatura e trata das questões sobre pagamentos e dos reembolsos. A esse pagamento aplicam-se os termos para compradores da Paddle (Buyer Terms). A utilização do serviço em si continua a reger-se por estes termos.",
-            "Os pagamentos que não passam pelo checkout da Paddle (por exemplo, um pagamento com cartão através da Stripe ou uma transferência bancária) são feitos diretamente ao operador.",
+            "Nestas encomendas, a Paddle também calcula e cobra o IVA, o GST ou o imposto sobre vendas devido no país do utilizador.",
+            "Os pagamentos por transferência bancária com base na fatura pró-forma do operador não passam pela Paddle e são feitos diretamente ao operador.",
             "Os reembolsos seguem a Política de reembolso publicada no site, que faz parte destes termos."
           ]
         }
@@ -4864,7 +4866,6 @@
           "body": [
             "Alojamento e base de dados: OVHcloud (OVH Hosting Inc.), um servidor virtual num centro de dados no Canadá. O Canadá está abrangido por uma decisão de adequação da Comissão Europeia, ver secção 5.",
             "Resend: envio de e-mails (faturas, lembretes, verificação da conta).",
-            "Stripe: pagamentos com cartão que não passam pelo checkout da Paddle, quando disponíveis. Os dados dos cartões são tratados apenas pelo gateway de pagamento; a Billanta nunca os vê.",
             "Cloudflare (Cloudflare, Inc.): a rede à frente do site. Protege o site contra ataques, guarda em cache as páginas públicas e verifica os formulários contra bots (Turnstile). Todo o tráfego do site, incluindo endereços IP, passa por ela. A Cloudflare está certificada no âmbito do EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Reino Unido): revendedor e Merchant of Record das encomendas pagas no checkout da Paddle. A Paddle recebe o nome de faturação, o e-mail, o país e os dados de pagamento e trata-os como responsável independente, segundo a sua própria política de privacidade. O Reino Unido beneficia de uma decisão de adequação da Comissão Europeia.",
             "Anthropic: rascunhos de fatura por IA a partir de texto e imagens. OpenAI: transcrição de mensagens de voz para texto. Ambos apenas quando o utilizador usa uma funcionalidade de IA.",
@@ -4873,7 +4874,7 @@
             "Microsoft (Clarity): análise estatística nas páginas públicas (apenas com consentimento onde este é exigido).",
             "Umami (no nosso próprio servidor): estatísticas anónimas de visitas às páginas públicas, sem cookies.",
             "Google (Google Ireland Ltd. e Google LLC, Google Analytics): estatísticas de visitas nas páginas públicas (apenas com consentimento onde este é exigido).",
-            "Para além disso, os dados vão apenas para onde o utilizador os envia: para o seu banco ou PayPal através de uma ligação que ativou (Fio, PSD2 através da Enable Banking, PayPal), para os seus próprios webhooks e armazenamento de cópias de segurança e nos e-mails aos seus clientes. As pesquisas em registos públicos (ARES, RPO, VIES e registos estrangeiros como a Companies House ou o registo UID suíço) contêm apenas o número da empresa, o número de IVA ou o nome da empresa pesquisada.",
+            "Para além disso, os dados vão apenas para onde o utilizador os envia: para o seu banco, PayPal ou conta Stripe através de uma ligação que ativou (Fio, PSD2 através da Enable Banking, PayPal, Stripe; os pagamentos com cartão a partir de ligações de faturas vão para a própria conta Stripe do utilizador), para os seus próprios webhooks e armazenamento de cópias de segurança e nos e-mails aos seus clientes. As pesquisas em registos públicos (ARES, RPO, VIES e registos estrangeiros como a Companies House ou o registo UID suíço) contêm apenas o número da empresa, o número de IVA ou o nome da empresa pesquisada.",
             "A lista de subcontratantes deste artigo está atualizada à data de entrada em vigor indicada no topo. Informamos as alterações conforme o Acordo de Tratamento de Dados."
           ]
         },
@@ -4881,7 +4882,7 @@
           "title": "Transferências para fora da UE",
           "body": [
             "O servidor que executa a aplicação e a base de dados está no Canadá. Essa transferência baseia-se na decisão de adequação da Comissão Europeia relativa ao Canadá (2002/2/CE, art. 45.º do RGPD).",
-            "Alguns subcontratantes (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) podem tratar dados nos EUA. As transferências baseiam-se no Quadro de Privacidade de Dados UE–EUA (Data Privacy Framework) quando o destinatário está certificado e, caso contrário, nas cláusulas contratuais-tipo da Comissão Europeia (art. 46.º do RGPD)."
+            "Alguns subcontratantes (Anthropic, OpenAI, Microsoft, Google, Resend) podem tratar dados nos EUA. As transferências baseiam-se no Quadro de Privacidade de Dados UE–EUA (Data Privacy Framework) quando o destinatário está certificado e, caso contrário, nas cláusulas contratuais-tipo da Comissão Europeia (art. 46.º do RGPD)."
           ]
         },
         {
@@ -5038,7 +5039,7 @@
           "body": [
             "A Billanta é operada por {operator} (o “operador”).",
             "O nosso processo de encomenda é conduzido pelo nosso revendedor online Paddle.com. A Paddle.com é o Merchant of Record de todas as encomendas pagas no checkout da Paddle: recebe o pagamento, emite o recibo ou a fatura e trata das questões sobre pagamentos e dos reembolsos.",
-            "Os pagamentos que não passam pelo checkout da Paddle (por exemplo, um pagamento com cartão através da Stripe ou uma transferência bancária com base na nossa fatura pró-forma) são recebidos diretamente pelo operador, que trata ele próprio dos respetivos reembolsos."
+            "Os pagamentos por transferência bancária com base na nossa fatura pró-forma não passam pela Paddle. São recebidos diretamente pelo operador, que trata ele próprio dos respetivos reembolsos."
           ]
         },
         {

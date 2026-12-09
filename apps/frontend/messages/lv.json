@@ -4654,7 +4654,8 @@
           "title": "Operators un piemērošanas joma",
           "body": [
             "Billanta operators ir {operator} („operators”).",
-            "Billanta ir tīmekļa lietotne (SaaS) rēķinu un saistīto dokumentu izrakstīšanai, klientu, maksājumu un izdevumu uzskaitei un datu eksportam. Šie noteikumi regulē attiecības starp operatoru un ikvienu, kas izveido kontu („lietotājs”)."
+            "Billanta ir tīmekļa lietotne (SaaS) rēķinu un saistīto dokumentu izrakstīšanai, klientu, maksājumu un izdevumu uzskaitei un datu eksportam. Šie noteikumi regulē attiecības starp operatoru un ikvienu, kas izveido kontu („lietotājs”).",
+            "Pakalpojums ir paredzēts uzņēmumiem Čehijā, Slovākijā, citās ES valstīs un citās valstīs, kuras lietotne piedāvā, izveidojot uzņēmumu. Lietotne darbojas vairākās valodās, un dokumentus var izrakstīt dažādās valodās un valūtās."
           ]
         },
         {
@@ -4701,7 +4702,7 @@
           "title": "Atbildība par dokumentu saturu",
           "body": [
             "Tikai lietotājs ir atbildīgs par katra dokumenta, ko tas izraksta, nosūta vai eksportē, pareizību un pilnīgumu. Tas ietver summas, PVN likmes un režīmu, klienta datus, izrakstīšanas, darījuma un apmaksas datumus, numerācijas sērijas un visus rekvizītus, ko prasa PVN un grāmatvedības tiesību akti.",
-            "Tas pats attiecas uz eksportiem grāmatvedības programmām (ISDOC, UBL, Pohoda, Money S3, CSV), uz datiem nodokļu deklarācijām un PVN kontroles pārskatiem, kā arī uz e-pastiem un atgādinājumiem, kas nosūtīti no pakalpojuma. Lietotājam tie jāpārbauda pirms izmantošanas.",
+            "Tas pats attiecas uz eksportiem grāmatvedības programmām (ISDOC, UBL, Pohoda, Money S3, CSV), uz datiem nodokļu deklarācijām un citiem nodokļu pārskatiem (piemēram, PVN deklarācijām, kontroles pārskatiem vai kopsavilkuma pārskatiem), kā arī uz e-pastiem un atgādinājumiem, kas nosūtīti no pakalpojuma. Lietotājam tie jāpārbauda pirms izmantošanas.",
             "Billanta lietotāja vārdā neiesniedz nevienai iestādei nekādas nodokļu deklarācijas, ziņojumus vai pārskatus. Tas attiecas, piemēram, uz PVN deklarācijām, kontroles pārskatiem un kopsavilkuma pārskatiem par ES piegādēm, Making Tax Digital (MTD) iesniegumiem Apvienotajā Karalistē, BAS Austrālijā, GST deklarācijām Kanādā, Jaunzēlandē vai Singapūrā, ASV tirdzniecības nodokļa deklarācijām un ziņojumiem, ko prasa e-rēķinu noteikumi (piemēram, InvoiceNow Singapūrā). Ja pakalpojums sagatavo failu deklarācijai vai valsts e-rēķinu sistēmai (piemēram, XML failu Čehijas vai Slovākijas nodokļu portālam, KSeF Polijā, FatturaPA Itālijā vai e-Factura Rumānijā), lietotājs to pārbauda un iesniedz pats. Atgādinājumi par nodokļu termiņiem un nodokļu kalendārs lietotnē ir tikai informatīvi. Neatsūtīts vai novēlots atgādinājums nemaina lietotāja termiņu.",
             "Vienīgais izņēmums ir dokuments, ko lietotājs pats nosūta, izmantojot kādu pakalpojuma funkciju, piemēram, e-rēķins, kas nosūtīts caur Peppol tīklu, arī valsts iestādei kā klientam. Operators to piegādā pēc lietotāja norādījuma, ar sava Peppol pakalpojumu sniedzēja starpniecību, lietotāja izvēlētajam saņēmējam. Ja kādas valsts noteikumi prasa, lai šādas nosūtīšanas ietvaros rēķina dati tiktu paziņoti nodokļu iestādei, lietotājs joprojām ir atbildīgs par saturu un šo noteikumu izpildi."
           ]
@@ -4746,7 +4747,7 @@
         {
           "title": "Abonements un maksājumi",
           "body": [
-            "Maksas plāni tiek apmaksāti avansā par izvēlēto periodu ar karti, izmantojot maksājumu pakalpojumu sniedzēju (Paddle vai Stripe), vai, ja tiek piedāvāts, ar bankas pārskaitījumu. Abonementi tiek automātiski atjaunoti, ja vien tie netiek atcelti. Lietotājs var jebkurā laikā atcelt abonementu iestatījumos, un atcelšana stājas spēkā apmaksātā perioda beigās. Neizmantotās perioda daļas netiek atmaksātas, izņemot gadījumus, kas noteikti Atmaksas politikā (20. sadaļa).",
+            "Maksas plāni tiek apmaksāti avansā par izvēlēto periodu ar karti vai citu Paddle norēķinu lapā piedāvātu maksājuma veidu vai, ja tiek piedāvāts, ar bankas pārskaitījumu Čehijas kronās (CZK) pēc operatora avansa rēķina. Abonementi tiek automātiski atjaunoti, ja vien tie netiek atcelti. Lietotājs var jebkurā laikā atcelt abonementu iestatījumos, un atcelšana stājas spēkā apmaksātā perioda beigās. Neizmantotās perioda daļas netiek atmaksātas, izņemot gadījumus, kas noteikti Atmaksas politikā (20. sadaļa).",
             "Operators var mainīt cenu, jo īpaši inflācijas, izmaksu izmaiņu vai pakalpojuma apjoma izmaiņu dēļ. Par izmaiņām paziņo vismaz 30 dienas iepriekš, un tās piemēro no nākamā norēķinu perioda; jau apmaksāta perioda cena nemainās. Lietotājs, kas nepiekrīt, var atcelt abonementu pašreizējā perioda beigās.",
             "Ja maksājums kavējas vairāk nekā 7 dienas, operators var pārslēgt kontu tikai lasīšanas un eksporta režīmā. Ja tas kavējas vairāk nekā 60 dienas, operators var izbeigt līgumu. Dati paliek pieejami eksportam saskaņā ar 13. sadaļu.",
             "Operators var mainīt bezmaksas plāna apjomu un limitus. Bezmaksas lietošana nedod tiesības saglabāt kādu konkrētu funkciju."
@@ -4757,7 +4758,7 @@
           "body": [
             "Dati, ko lietotājs ievada pakalpojumā, pieder lietotājam, kas tos var jebkurā laikā eksportēt. Operators apstrādā lietotāja klientu personas datus kā apstrādātājs saskaņā ar Datu apstrādes līgumu (DPA), kas ir šo noteikumu neatņemama sastāvdaļa.",
             "Lietotājs var jebkurā laikā slēgt kontu. Operators var apturēt vai slēgt kontu par šo noteikumu pārkāpumu, pakalpojuma ļaunprātīgu izmantošanu vai kavētu maksājumu saskaņā ar 12. sadaļu, un, izņemot steidzamus gadījumus, iepriekš par to paziņo pa e-pastu. Pēc slēgšanas dati paliek pieejami eksportam 30 dienas, pēc tam tie tiek dzēsti (no rezerves kopijām ne vēlāk kā 90 dienu laikā), ja vien likums neprasa citādi.",
-            "Pirms konta slēgšanas lietotājam jāeksportē dokumenti, kas tam jāglabā (nodokļu dokumenti parasti 10 gadus). Kad eksporta periods ir beidzies, operators tos nevar atjaunot. Datu, ko lietotājs dzēsis pats, atjaunošana netiek garantēta.",
+            "Pirms konta slēgšanas lietotājam jāeksportē dokumenti, kas tam jāglabā (tik ilgi, cik nosaka viņa valsts tiesību akti; Čehijā un Slovākijā nodokļu dokumenti parasti 10 gadus). Kad eksporta periods ir beidzies, operators tos nevar atjaunot. Datu, ko lietotājs dzēsis pats, atjaunošana netiek garantēta.",
             "Pakalpojumu sniedzēja maiņa (ES Datu akts). Lietotājs jebkurā laikā var pāriet pie cita pakalpojumu sniedzēja vai pārvietot savus datus uz savām sistēmām (Regula (ES) 2023/2854). Pietiek ar e-pastu operatoram. Uzteikuma termiņš ir ne ilgāks par 2 mēnešiem, un pāreja var sākties ātrāk, ja lietotājs to vēlas.",
             "Pēc uzteikuma termiņa seko 30 dienu pārejas periods. Tā laikā pakalpojums turpina darboties, lietotājs var eksportēt visus savus datus, un operators sniedz saprātīgu palīdzību pārejā. Pēc tam konts tiek slēgts, un dati paliek pieejami eksportam vēl 30 dienas, kā noteikts iepriekš. Operators neiekasē maksu par pāreju vai datu eksportu.",
             "Lietotājs var eksportēt: dokumentus PDF, ISDOC un UBL formātā (un XRechnung vai ZUGFeRD, ja pakalpojums tos piedāvā), rēķinus un izdevumus CSV formātā, failus grāmatvedības programmām Pohoda un Money S3 (plānos, kuros tie ir iekļauti), kā arī pilnu visu uzņēmuma datu rezerves kopiju SQLite datubāzes vai JSON faila veidā, kas pieejama visos plānos, lejupielādei vai uz lietotāja paša krātuvi. Tas aptver visus datus, ko lietotājs un viņa komanda ievadījuši vai izveidojuši pakalpojumā, bet ne operatora iekšējos datus, piemēram, drošības žurnālus.",
@@ -4820,7 +4821,8 @@
           "title": "Paddle kā tālākpārdevējs un atmaksas",
           "body": [
             "Mūsu pasūtījumu procesu nodrošina mūsu tiešsaistes tālākpārdevējs Paddle.com. Pasūtījumiem, kas apmaksāti Paddle norēķinu lapā, Paddle.com ir Merchant of Record (oficiālais pārdevējs): tas pārdod lietotājam abonementu, pieņem maksājumu, izraksta rēķinu un risina jautājumus par maksājumiem un atmaksām. Šim maksājumam piemēro Paddle pircēja noteikumus (Buyer Terms). Pašu pakalpojuma lietošanu joprojām regulē šie noteikumi.",
-            "Maksājumi, kas neiet caur Paddle norēķinu lapu (piemēram, maksājums ar karti caur Stripe vai bankas pārskaitījums), tiek veikti tieši operatoram.",
+            "Šiem pasūtījumiem Paddle arī aprēķina un iekasē lietotāja valstī maksājamo PVN, GST vai pārdošanas nodokli.",
+            "Maksājumi ar bankas pārskaitījumu pēc operatora avansa rēķina neiet caur Paddle un tiek veikti tieši operatoram.",
             "Atmaksas notiek saskaņā ar tīmekļa vietnē publicēto Atmaksas politiku, kas ir šo noteikumu neatņemama sastāvdaļa."
           ]
         }
@@ -4863,7 +4865,6 @@
           "body": [
             "Mitināšana un datubāze: OVHcloud (OVH Hosting Inc.), virtuālais serveris datu centrā Kanādā. Attiecībā uz Kanādu ir pieņemts Eiropas Komisijas lēmums par aizsardzības līmeņa pietiekamību, skatiet 5. sadaļu.",
             "Resend: e-pastu sūtīšana (rēķini, atgādinājumi, konta verifikācija).",
-            "Stripe: maksājumi ar karti, kas netiek veikti Paddle kasē, ja tiek piedāvāti. Kartes datus apstrādā tikai maksājumu vārteja; Billanta tos nekad neredz.",
             "Cloudflare (Cloudflare, Inc.): tīkls, caur kuru darbojas tīmekļa vietne. Tas aizsargā vietni pret uzbrukumiem, saglabā publiskās lapas kešatmiņā un pārbauda veidlapas pret robotiem (Turnstile). Caur to iet visa vietnes datplūsma, arī IP adreses. Cloudflare ir sertificēts saskaņā ar EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Apvienotā Karaliste): tālākpārdevējs un Merchant of Record pasūtījumiem, kas apmaksāti Paddle kasē. Paddle saņem norēķinu vārdu, e-pastu, valsti un maksājuma datus un apstrādā tos kā patstāvīgs pārzinis saskaņā ar savu privātuma paziņojumu. Attiecībā uz Apvienoto Karalisti ir pieņemts Eiropas Komisijas lēmums par aizsardzības pietiekamību.",
             "Anthropic: AI rēķinu melnraksti no teksta un attēliem. OpenAI: balss ziņu pārveidošana tekstā. Abi tikai tad, ja lietotājs izmanto AI funkciju.",
@@ -4872,7 +4873,7 @@
             "Microsoft (Clarity): analītika publiskajās lapās (tikai ar piekrišanu, ja tā ir nepieciešama).",
             "Umami (mūsu pašu serverī): anonīma apmeklējumu statistika publiskajām lapām, bez sīkdatnēm.",
             "Google (Google Ireland Ltd. un Google LLC, Google Analytics): apmeklējumu statistika publiskajām lapām (tikai ar piekrišanu, ja tā ir nepieciešama).",
-            "Citur dati nonāk tikai tur, kur tos nosūta lietotājs: uz viņa banku vai PayPal, izmantojot viņa iespējotu savienojumu (Fio, PSD2 ar Enable Banking starpniecību, PayPal), uz viņa paša webhooks un rezerves kopiju krātuvi, kā arī e-pastos viņa klientiem. Vaicājumi publiskajos reģistros (ARES, RPO, VIES un ārvalstu reģistros, piemēram, Companies House vai Šveices UID reģistrā) satur tikai meklējamo reģistrācijas numuru, PVN numuru vai uzņēmuma nosaukumu.",
+            "Citur dati nonāk tikai tur, kur tos nosūta lietotājs: uz viņa banku, PayPal vai Stripe kontu, izmantojot viņa iespējotu savienojumu (Fio, PSD2 ar Enable Banking starpniecību, PayPal, Stripe; maksājumi ar karti no rēķinu saitēm nonāk paša lietotāja Stripe kontā), uz viņa paša webhooks un rezerves kopiju krātuvi, kā arī e-pastos viņa klientiem. Vaicājumi publiskajos reģistros (ARES, RPO, VIES un ārvalstu reģistros, piemēram, Companies House vai Šveices UID reģistrā) satur tikai meklējamo reģistrācijas numuru, PVN numuru vai uzņēmuma nosaukumu.",
             "Šajā sadaļā sniegtais apstrādātāju saraksts ir aktuāls iepriekš norādītajā spēkā stāšanās datumā. Par izmaiņām mēs paziņojam, kā noteikts Datu apstrādes līgumā."
           ]
         },
@@ -4880,7 +4881,7 @@
           "title": "Datu nosūtīšana ārpus ES",
           "body": [
             "Serveris, kurā darbojas lietotne un datubāze, atrodas Kanādā. Šī datu nosūtīšana balstās uz Eiropas Komisijas lēmumu par Kanādas aizsardzības līmeņa pietiekamību (2002/2/EK, VDAR 45. pants).",
-            "Daži apstrādātāji (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) var apstrādāt datus ASV. Datu nosūtīšana balstās uz ES un ASV Datu privātuma regulējumu (EU–US Data Privacy Framework), ja saņēmējs ir sertificēts, un citādi uz Eiropas Komisijas līguma standartklauzulām (VDAR 46. pants)."
+            "Daži apstrādātāji (Anthropic, OpenAI, Microsoft, Google, Resend) var apstrādāt datus ASV. Datu nosūtīšana balstās uz ES un ASV Datu privātuma regulējumu (EU–US Data Privacy Framework), ja saņēmējs ir sertificēts, un citādi uz Eiropas Komisijas līguma standartklauzulām (VDAR 46. pants)."
           ]
         },
         {
@@ -5037,7 +5038,7 @@
           "body": [
             "Billanta operators ir {operator} („operators”).",
             "Mūsu pasūtījumu procesu nodrošina mūsu tiešsaistes tālākpārdevējs Paddle.com. Paddle.com ir Merchant of Record (oficiālais pārdevējs) katram pasūtījumam, kas apmaksāts Paddle norēķinu lapā: tas pieņem maksājumu, izsniedz čeku vai rēķinu un risina jautājumus par maksājumiem un atmaksām.",
-            "Maksājumus, kas neiet caur Paddle norēķinu lapu (piemēram, maksājums ar karti caur Stripe vai bankas pārskaitījums pēc mūsu avansa rēķina), operators saņem tieši, un to atmaksas operators apstrādā pats."
+            "Maksājumi ar bankas pārskaitījumu pēc mūsu avansa rēķina neiet caur Paddle. Tos tieši saņem operators, un to atmaksas operators apstrādā pats."
           ]
         },
         {

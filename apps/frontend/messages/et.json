@@ -6459,7 +6459,8 @@
         {
           "body": [
             "Billantat haldab {operator} („haldaja“).",
-            "Billanta on veebirakendus (SaaS) arvete ja nendega seotud dokumentide väljastamiseks, klientide, maksete ja kulude arvestuseks ning andmete eksportimiseks. Need tingimused reguleerivad suhet haldaja ja iga konto loonud isiku („kasutaja“) vahel."
+            "Billanta on veebirakendus (SaaS) arvete ja nendega seotud dokumentide väljastamiseks, klientide, maksete ja kulude arvestuseks ning andmete eksportimiseks. Need tingimused reguleerivad suhet haldaja ja iga konto loonud isiku („kasutaja“) vahel.",
+            "Teenus on mõeldud ettevõtetele Tšehhis, Slovakkias, teistes ELi riikides ja muudes riikides, mida rakendus ettevõtte loomisel pakub. Rakendus töötab mitmes keeles ning dokumente saab väljastada eri keeltes ja valuutades."
           ],
           "title": "Haldaja ja kohaldamisala"
         },
@@ -6507,7 +6508,7 @@
           "title": "Vastutus dokumentide sisu eest",
           "body": [
             "Ainult kasutaja vastutab iga väljastatud, saadetud või eksporditud dokumendi õigsuse ja täielikkuse eest. See hõlmab summasid, käibemaksumäärasid ja -käsitlust, kliendi andmeid, väljastamise, tarne- ja maksetähtaja kuupäevi, numbriseeriaid ning kõiki käibemaksu- ja raamatupidamisseadusega nõutud andmeid.",
-            "Sama kehtib raamatupidamistarkvara ekspordi (ISDOC, UBL, Pohoda, Money S3, CSV), maksudeklaratsioonide ja käibemaksu kontrollaruannete andmete ning teenusest saadetud e-kirjade ja meeldetuletuste kohta. Kasutaja peab need enne kasutamist üle kontrollima.",
+            "Sama kehtib raamatupidamistarkvara ekspordi (ISDOC, UBL, Pohoda, Money S3, CSV), maksudeklaratsioonide ja muude maksuaruannete (näiteks käibedeklaratsioonide, kontrollaruannete või ühendusesisese käibe aruannete) andmete ning teenusest saadetud e-kirjade ja meeldetuletuste kohta. Kasutaja peab need enne kasutamist üle kontrollima.",
             "Billanta ei esita kasutaja nimel ühelegi asutusele ühtegi maksudeklaratsiooni, aruannet ega teatist. See hõlmab näiteks käibedeklaratsioone, kontrollaruandeid ja ühendusesisese käibe aruandeid, Making Tax Digitali (MTD) esitamist Ühendkuningriigis, BAS-i Austraalias, GST-deklaratsioone Kanadas, Uus-Meremaal või Singapuris, USA müügimaksu deklaratsioone ja e-arvete reeglitega nõutud aruandeid (nt InvoiceNow Singapuris). Kui teenus valmistab faili ette deklaratsiooni või riikliku e-arvete süsteemi jaoks (näiteks XML-faili Tšehhi või Slovakkia maksuportaali, Poola KSeF-i, Itaalia FatturaPA või Rumeenia e-Factura jaoks), kontrollib ja esitab kasutaja selle ise. Maksutähtaegade meeldetuletused ja maksukalender rakenduses on ainult teavitava iseloomuga. Puuduv või hilinenud meeldetuletus ei muuda kasutaja tähtaega.",
             "Ainus erand on dokument, mille kasutaja ise teenuse funktsiooni kaudu saadab, näiteks Peppoli võrgu kaudu saadetud e-arve, sealhulgas avalikule asutusele kui kliendile. Haldaja toimetab selle kasutaja korraldusel oma Peppoli teenusepakkuja kaudu kasutaja valitud saajale. Kui riigi reeglid nõuavad sellise saatmise osana arve andmete esitamist maksuametile, vastutab sisu ja nende reeglite täitmise eest jätkuvalt kasutaja."
           ]
@@ -6552,7 +6553,7 @@
         {
           "title": "Tellimus ja maksed",
           "body": [
-            "Tasulised paketid makstakse valitud perioodi eest ette, kaardiga makseteenuse pakkuja (Paddle või Stripe) kaudu või, kui seda pakutakse, pangaülekandega. Tellimus uueneb automaatselt, kui seda ei tühistata. Kasutaja saab tellimuse seadetes igal ajal tühistada ja see lõpeb makstud perioodi lõpus. Perioodi kasutamata osa ei hüvitata, välja arvatud tagastuspoliitikas (punkt 20) sätestatud juhtudel.",
+            "Tasulised paketid makstakse valitud perioodi eest ette, kaardiga või muul Paddle'i makselehel pakutud viisil või, kui seda pakutakse, pangaülekandega Tšehhi kroonides (CZK) haldaja ettemaksuarve alusel. Tellimus uueneb automaatselt, kui seda ei tühistata. Kasutaja saab tellimuse seadetes igal ajal tühistada ja see lõpeb makstud perioodi lõpus. Perioodi kasutamata osa ei hüvitata, välja arvatud tagastuspoliitikas (punkt 20) sätestatud juhtudel.",
             "Haldaja võib hinda muuta, eelkõige inflatsiooni, kulude või teenuse ulatuse muutumise tõttu. Muudatusest teatatakse vähemalt 30 päeva ette ja see kehtib järgmisest arveldusperioodist; juba makstud perioodi hind ei muutu. Kasutaja, kes ei nõustu, võib tellimuse jooksva perioodi lõpus tühistada.",
             "Kui makse on üle 7 päeva hilinenud, võib haldaja lülitada konto ainult lugemise ja ekspordi režiimi. Kui see on üle 60 päeva hilinenud, võib haldaja lepingu lõpetada. Andmed jäävad ekspordiks kättesaadavaks punkti 13 alusel.",
             "Haldaja võib muuta tasuta paketi ulatust ja piiranguid. Tasuta kasutamine ei anna õigust ühegi kindla funktsiooni säilimisele."
@@ -6563,7 +6564,7 @@
           "body": [
             "Andmed, mille kasutaja teenusesse sisestab, kuuluvad kasutajale, kes saab need igal ajal eksportida. Haldaja töötleb kasutaja klientide isikuandmeid volitatud töötlejana andmetöötluslepingu (DPA) alusel, mis on nende tingimuste osa.",
             "Kasutaja võib konto igal ajal sulgeda. Haldaja võib konto peatada või sulgeda nende tingimuste rikkumise, teenuse kuritarvitamise või punkti 12 kohase makseviivituse korral ning teatab sellest e-posti teel ette, välja arvatud kiireloomulistel juhtudel. Pärast sulgemist on andmed ekspordiks kättesaadavad 30 päeva, seejärel need kustutatakse (varukoopiatest hiljemalt 90 päeva jooksul), kui seadus ei nõua teisiti.",
-            "Enne konto sulgemist peab kasutaja eksportima dokumendid, mida ta on kohustatud arhiveerima (maksudokumendid tavaliselt 10 aastat). Pärast ekspordiperioodi möödumist ei saa haldaja neid taastada. Kasutaja enda kustutatud andmete taastamine ei ole tagatud.",
+            "Enne konto sulgemist peab kasutaja eksportima dokumendid, mida ta on kohustatud arhiveerima (nii kaua, kui tema riigi õigus nõuab; Tšehhis ja Slovakkias maksudokumendid tavaliselt 10 aastat). Pärast ekspordiperioodi möödumist ei saa haldaja neid taastada. Kasutaja enda kustutatud andmete taastamine ei ole tagatud.",
             "Teenusepakkuja vahetamine (ELi andmemäärus). Kasutaja võib igal ajal minna üle teisele teenusepakkujale või viia oma andmed enda süsteemidesse (määrus (EL) 2023/2854). Piisab e-kirjast haldajale. Etteteatamisaeg on kuni 2 kuud ja üleminekut saab kasutaja soovil alustada varem.",
             "Pärast etteteatamisaega järgneb 30-päevane üleminekuperiood. Selle ajal teenus töötab edasi, kasutaja saab eksportida kõik oma andmed ja haldaja abistab kolimisel mõistlikus ulatuses. Seejärel konto suletakse ja andmed jäävad ekspordiks kättesaadavaks veel 30 päeva, nagu eespool kirjeldatud. Haldaja ei võta teenusepakkuja vahetamise ega andmete eksportimise eest tasu.",
             "Kasutaja saab eksportida: dokumendid PDF-, ISDOC- ja UBL-vormingus (ning XRechnung või ZUGFeRD, kui teenus neid pakub), arved ja kulud CSV-na, failid raamatupidamistarkvarale Pohoda ja Money S3 (neid sisaldavates pakettides) ning kõigi ettevõtte andmete täieliku varukoopia SQLite-andmebaasi või JSON-failina, mis on saadaval igas paketis allalaadimisena või kasutaja enda salvestusruumi. See hõlmab kõiki andmeid, mille kasutaja ja tema meeskond teenusesse sisestasid või seal lõid, kuid mitte haldaja siseandmeid, näiteks turvalogisid.",
@@ -6626,7 +6627,8 @@
           "title": "Paddle edasimüüjana ja tagasimaksed",
           "body": [
             "Meie tellimusprotsessi viib läbi meie veebipõhine edasimüüja Paddle.com. Paddle'i makselehel makstud tellimuste puhul on Paddle.com müüja (Merchant of Record): ta müüb tellimuse kasutajale, võtab vastu makse, väljastab arve ning tegeleb makseküsimuste ja tagasimaksetega. Sellele maksele kehtivad Paddle'i ostjatingimused. Teenuse enda kasutamist reguleerivad endiselt need tingimused.",
-            "Maksed, mis ei läbi Paddle'i makselehte (näiteks kaardimakse Stripe'i kaudu või pangaülekanne), tehakse otse haldajale.",
+            "Nende tellimuste puhul arvutab ja kogub Paddle ka kasutaja riigis tasumisele kuuluva käibemaksu, GST või müügimaksu.",
+            "Pangaülekandega haldaja ettemaksuarve alusel tehtud maksed ei läbi Paddle'it ja tehakse otse haldajale.",
             "Tagasimaksed toimuvad veebilehel avaldatud tagastuspoliitika järgi, mis on nende tingimuste osa."
           ]
         }
@@ -6675,7 +6677,6 @@
           "body": [
             "Majutus ja andmebaas: OVHcloud (OVH Hosting Inc.), virtuaalserver Kanada andmekeskuses. Kanada kohta on Euroopa Komisjoni kaitse piisavuse otsus, vt punkt 5.",
             "Resend: e-kirjade saatmine (arved, meeldetuletused, konto kinnitamine).",
-            "Stripe: kaardimaksed, mis ei käi läbi Paddle'i kassa, kui seda pakutakse. Kaardiandmeid töötleb ainult makselahendus; Billanta neid kunagi ei näe.",
             "Cloudflare (Cloudflare, Inc.): võrk, mille kaudu veebisait töötab. See kaitseb saiti rünnakute eest, hoiab avalikke lehti vahemälus ja kontrollib vorme robotite suhtes (Turnstile). Kogu saidi liiklus, sh IP-aadressid, läbib selle. Cloudflare on sertifitseeritud EU–US Data Privacy Frameworki alusel.",
             "Paddle (Paddle.com Market Ltd, Ühendkuningriik): edasimüüja ja Merchant of Record Paddle'i kassas makstud tellimuste puhul. Paddle saab arveldusnime, e-posti, riigi ja makseandmed ning töötleb neid iseseisva vastutava töötlejana oma privaatsusteate alusel. Ühendkuningriigi kohta kehtib Euroopa Komisjoni piisavusotsus.",
             "Anthropic: AI arvemustandid tekstist ja piltidest. OpenAI: häälsõnumite tekstiks transkribeerimine. Mõlemad ainult siis, kui kasutaja kasutab AI-funktsiooni.",
@@ -6684,7 +6685,7 @@
             "Microsoft (Clarity): analüütika avalikel lehtedel (ainult nõusolekul, kus see on nõutav).",
             "Umami (meie enda serveris): avalike lehtede anonüümne külastusstatistika, ilma küpsisteta.",
             "Google (Google Ireland Ltd. ja Google LLC, Google Analytics): avalike lehtede külastusstatistika (ainult nõusolekul, kus see on nõutav).",
-            "Peale selle liiguvad andmed ainult sinna, kuhu kasutaja need saadab: tema panka või PayPali tema lubatud ühenduse kaudu (Fio, PSD2 Enable Bankingu kaudu, PayPal), tema enda veebikonksudesse ja varunduse salvestusruumi ning e-kirjadena tema klientidele. Päringud avalikesse registritesse (ARES, RPO, VIES ja välismaised registrid nagu Companies House või Šveitsi UID-register) sisaldavad ainult otsitava ettevõtte koodi, KMKR numbrit või ärinime.",
+            "Peale selle liiguvad andmed ainult sinna, kuhu kasutaja need saadab: tema panka, PayPali või Stripe'i kontole tema lubatud ühenduse kaudu (Fio, PSD2 Enable Bankingu kaudu, PayPal, Stripe; kaardimaksed arvelinkidelt lähevad kasutaja enda Stripe'i kontole), tema enda veebikonksudesse ja varunduse salvestusruumi ning e-kirjadena tema klientidele. Päringud avalikesse registritesse (ARES, RPO, VIES ja välismaised registrid nagu Companies House või Šveitsi UID-register) sisaldavad ainult otsitava ettevõtte koodi, KMKR numbrit või ärinime.",
             "Selle punkti volitatud töötlejate loetelu on ajakohane ülal toodud jõustumiskuupäeva seisuga. Muudatustest teatame andmetöötluslepingus kirjeldatud viisil."
           ]
         },
@@ -6692,7 +6693,7 @@
           "title": "Edastamine väljapoole ELi",
           "body": [
             "Rakendust ja andmebaasi käitav server asub Kanadas. See edastamine tugineb Euroopa Komisjoni kaitse piisavuse otsusele Kanada kohta (2002/2/EÜ, GDPR art 45).",
-            "Mõned volitatud töötlejad (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) võivad töödelda andmeid USA-s. Edastamine tugineb ELi–USA andmekaitse raamistikule, kui vastuvõtja on sertifitseeritud, ja muul juhul Euroopa Komisjoni tüüplepingutingimustele (GDPR art 46)."
+            "Mõned volitatud töötlejad (Anthropic, OpenAI, Microsoft, Google, Resend) võivad töödelda andmeid USA-s. Edastamine tugineb ELi–USA andmekaitse raamistikule, kui vastuvõtja on sertifitseeritud, ja muul juhul Euroopa Komisjoni tüüplepingutingimustele (GDPR art 46)."
           ]
         },
         {
@@ -6849,7 +6850,7 @@
           "body": [
             "Billantat haldab {operator} („haldaja“).",
             "Meie tellimusprotsessi viib läbi meie veebipõhine edasimüüja Paddle.com. Paddle.com on müüja (Merchant of Record) iga Paddle'i makselehel makstud tellimuse puhul: ta võtab vastu makse, väljastab kviitungi või arve ning tegeleb makseküsimuste ja tagasimaksetega.",
-            "Makseid, mis ei läbi Paddle'i makselehte (näiteks kaardimakse Stripe'i kaudu või pangaülekanne meie ettemaksuarve alusel), võtab vastu otse haldaja, kes tegeleb ka nende tagasimaksetega ise."
+            "Pangaülekanded meie ettemaksuarve alusel ei läbi Paddle'it. Need võtab vastu otse haldaja, kes tegeleb ka nende tagasimaksetega ise."
           ]
         },
         {

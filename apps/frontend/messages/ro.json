@@ -4655,7 +4655,8 @@
           "title": "Operatorul și domeniul de aplicare",
           "body": [
             "Billanta este operată de {operator} („operatorul”).",
-            "Billanta este o aplicație web (SaaS) pentru emiterea facturilor și a documentelor aferente, evidența clienților, a plăților și a cheltuielilor și exportul datelor. Acești termeni reglementează relația dintre operator și oricine își creează un cont („utilizatorul”)."
+            "Billanta este o aplicație web (SaaS) pentru emiterea facturilor și a documentelor aferente, evidența clienților, a plăților și a cheltuielilor și exportul datelor. Acești termeni reglementează relația dintre operator și oricine își creează un cont („utilizatorul”).",
+            "Serviciul se adresează firmelor din Cehia, Slovacia, alte țări din UE și celelalte țări oferite la crearea unei firme în aplicație. Aplicația funcționează în mai multe limbi, iar documentele pot fi emise în diferite limbi și monede."
           ]
         },
         {
@@ -4702,7 +4703,7 @@
           "title": "Răspunderea pentru conținutul documentelor",
           "body": [
             "Numai utilizatorul răspunde de corectitudinea și completitudinea fiecărui document pe care îl emite, îl trimite sau îl exportă. Aceasta include sumele, cotele și regimul de TVA, datele clientului, data emiterii, data livrării și data scadenței, seriile de numerotare și toate elementele cerute de legislația privind TVA și contabilitatea.",
-            "Același lucru este valabil pentru exporturile pentru programe de contabilitate (ISDOC, UBL, Pohoda, Money S3, CSV), pentru datele destinate declarațiilor fiscale și declarațiilor de control și pentru e-mailurile și reminderele trimise din serviciu. Utilizatorul trebuie să le verifice înainte de utilizare.",
+            "Același lucru este valabil pentru exporturile pentru programe de contabilitate (ISDOC, UBL, Pohoda, Money S3, CSV), pentru datele destinate declarațiilor fiscale și altor raportări fiscale (de exemplu decontul de TVA, declarațiile de control sau declarațiile recapitulative) și pentru e-mailurile și reminderele trimise din serviciu. Utilizatorul trebuie să le verifice înainte de utilizare.",
             "Billanta nu depune și nu trimite în numele dumneavoastră nicio declarație, raportare sau situație fiscală către vreo autoritate. Aceasta include, de exemplu, deconturile de TVA, declarațiile de control și declarațiile recapitulative, transmiterile Making Tax Digital (MTD) din Regatul Unit, BAS în Australia, declarațiile GST din Canada, Noua Zeelandă sau Singapore, declarațiile de taxă pe vânzări din SUA și raportările cerute de regulile de facturare electronică (cum ar fi InvoiceNow în Singapore). Când serviciul pregătește un fișier pentru o declarație sau pentru un sistem național de facturare electronică (de exemplu, un XML pentru portalul fiscal ceh sau slovac, KSeF în Polonia, FatturaPA în Italia sau e-Factura în România), îl verificați și îl depuneți dumneavoastră. Mementourile de termene și calendarul fiscal din aplicație au doar rol informativ. Un memento lipsă sau întârziat nu vă modifică termenul.",
             "Singura excepție este un document pe care îl trimiteți dumneavoastră printr-o funcție a serviciului, de exemplu o factură electronică trimisă prin rețeaua Peppol, inclusiv către o instituție publică în calitate de client. Operatorul o livrează, la instrucțiunea dumneavoastră și prin furnizorul său de servicii Peppol, destinatarului ales de dumneavoastră. Dacă regulile unei țări cer ca, la o astfel de trimitere, datele facturii să fie raportate și administrației fiscale, rămâneți răspunzător pentru conținut și pentru respectarea acestor reguli."
           ]
@@ -4747,7 +4748,7 @@
         {
           "title": "Abonament și plăți",
           "body": [
-            "Planurile plătite se achită în avans pentru perioada aleasă, cu cardul printr-un furnizor de plăți (Paddle sau Stripe) sau, acolo unde este oferit, prin transfer bancar. Abonamentele se reînnoiesc automat dacă nu sunt anulate. Utilizatorul poate anula oricând din setări, cu efect de la sfârșitul perioadei plătite. Partea neutilizată a unei perioade nu se rambursează, cu excepția cazurilor prevăzute în Politica de rambursare (secțiunea 20).",
+            "Planurile plătite se achită în avans pentru perioada aleasă, cu cardul sau prin altă metodă de plată oferită în casa de plată Paddle ori, acolo unde este oferit, prin transfer bancar în coroane cehe (CZK) pe baza facturii proforma a operatorului. Abonamentele se reînnoiesc automat dacă nu sunt anulate. Utilizatorul poate anula oricând din setări, cu efect de la sfârșitul perioadei plătite. Partea neutilizată a unei perioade nu se rambursează, cu excepția cazurilor prevăzute în Politica de rambursare (secțiunea 20).",
             "Operatorul poate modifica prețul, în special din cauza inflației sau a modificării costurilor ori a sferei serviciului. Modificarea se anunță cu cel puțin 30 de zile înainte și se aplică din următoarea perioadă de facturare; prețul unei perioade deja plătite nu se modifică. Utilizatorul care nu este de acord poate anula abonamentul la sfârșitul perioadei curente.",
             "Dacă o plată este întârziată cu peste 7 zile, operatorul poate trece contul în modul doar citire și export. Dacă întârzierea depășește 60 de zile, operatorul poate rezilia contractul. Datele rămân disponibile pentru export conform secțiunii 13.",
             "Operatorul poate modifica sfera și limitele planului gratuit. Utilizarea gratuită nu dă dreptul la păstrarea unei anumite funcții."
@@ -4758,7 +4759,7 @@
           "body": [
             "Datele introduse de utilizator în serviciu îi aparțin acestuia, care le poate exporta oricând. Operatorul prelucrează datele personale ale clienților utilizatorului în calitate de persoană împuternicită, conform Acordului de prelucrare a datelor (DPA), care face parte din acești termeni.",
             "Utilizatorul își poate închide contul oricând. Operatorul poate suspenda sau închide un cont pentru încălcarea acestor termeni, utilizarea abuzivă a serviciului sau întârzierea plății conform secțiunii 12 și va anunța acest lucru în prealabil prin e-mail, cu excepția cazurilor urgente. După închidere, datele rămân disponibile pentru export timp de 30 de zile, apoi sunt șterse (din backupuri cel târziu în 90 de zile), cu excepția cazului în care legea prevede altfel.",
-            "Înainte de închiderea contului, utilizatorul trebuie să exporte documentele pe care are obligația să le arhiveze (documentele fiscale, de regulă, timp de 10 ani). După expirarea perioadei de export, operatorul nu le mai poate restaura. Restaurarea datelor pe care utilizatorul le-a șters singur nu este garantată.",
+            "Înainte de închiderea contului, utilizatorul trebuie să exporte documentele pe care are obligația să le arhiveze (pe durata stabilită de legea țării sale; în Cehia și Slovacia, documentele fiscale de regulă 10 ani). După expirarea perioadei de export, operatorul nu le mai poate restaura. Restaurarea datelor pe care utilizatorul le-a șters singur nu este garantată.",
             "Schimbarea furnizorului (Regulamentul UE privind datele). Puteți trece oricând la alt furnizor sau vă puteți muta datele în propriile sisteme (Regulamentul (UE) 2023/2854, Data Act). Este suficient să anunțați operatorul prin e-mail. Termenul de preaviz este de cel mult 2 luni, iar dacă doriți, schimbarea poate începe mai devreme.",
             "După preaviz urmează o perioadă de tranziție de 30 de zile. În această perioadă serviciul funcționează în continuare, vă puteți exporta toate datele, iar operatorul vă oferă un ajutor rezonabil la schimbare. Apoi contul se închide, iar datele rămân disponibile pentru export încă 30 de zile, așa cum este descris mai sus. Operatorul nu percepe nicio taxă pentru schimbare sau pentru exportul datelor.",
             "Puteți exporta: documente în format PDF, ISDOC și UBL (și XRechnung sau ZUGFeRD acolo unde serviciul le oferă), facturi și cheltuieli în CSV, fișiere pentru programele de contabilitate Pohoda și Money S3 (în planurile care le includ) și o copie de siguranță completă a tuturor datelor firmei ca bază de date SQLite sau fișier JSON, disponibilă în toate planurile, pentru descărcare sau trimitere în propriul spațiu de stocare. Aceasta cuprinde toate datele pe care dumneavoastră și echipa dumneavoastră le-ați introdus sau creat în serviciu, dar nu și datele interne ale operatorului, cum ar fi jurnalele de securitate.",
@@ -4821,7 +4822,8 @@
           "title": "Paddle ca revânzător și rambursări",
           "body": [
             "Procesul nostru de comandă este derulat de revânzătorul nostru online Paddle.com. Pentru comenzile plătite în casa de plată Paddle, Paddle.com este Merchant of Record: vinde abonamentul utilizatorului, încasează plata, emite factura și se ocupă de întrebările legate de plăți și de rambursări. Acestei plăți i se aplică termenii pentru cumpărători ai Paddle (Buyer Terms). Utilizarea serviciului în sine rămâne guvernată de acești termeni.",
-            "Plățile care nu trec prin casa de plată Paddle (de exemplu, o plată cu cardul prin Stripe sau un transfer bancar) se fac direct către operator.",
+            "Pentru aceste comenzi, Paddle calculează și încasează și TVA-ul, GST-ul sau taxa pe vânzări datorate în țara utilizatorului.",
+            "Plățile prin transfer bancar pe baza facturii proforma a operatorului nu trec prin Paddle și se fac direct către operator.",
             "Rambursările urmează Politica de rambursare publicată pe site, care face parte din acești termeni."
           ]
         }
@@ -4864,7 +4866,6 @@
           "body": [
             "Găzduire și bază de date: OVHcloud (OVH Hosting Inc.), un server virtual într-un centru de date din Canada. Pentru Canada există o decizie de adecvare a Comisiei Europene, vedeți secțiunea 5.",
             "Resend: trimiterea e-mailurilor (facturi, remindere, verificarea contului).",
-            "Stripe: plăți cu cardul care nu trec prin casa de plată Paddle, acolo unde sunt oferite. Datele cardului sunt prelucrate doar de procesatorul de plăți; Billanta nu le vede niciodată.",
             "Cloudflare (Cloudflare, Inc.): rețeaua prin care funcționează site-ul. Protejează site-ul de atacuri, păstrează paginile publice în cache și verifică formularele împotriva roboților (Turnstile). Tot traficul site-ului, inclusiv adresele IP, trece prin ea. Cloudflare este certificată în cadrul EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Regatul Unit): revânzător și Merchant of Record pentru comenzile plătite în casa de plată Paddle. Paddle primește numele de facturare, e-mailul, țara și datele de plată și le prelucrează ca operator independent, conform propriei politici de confidențialitate. Pentru Regatul Unit există o decizie de adecvare a Comisiei Europene.",
             "Anthropic: ciorne de facturi generate de AI din text și imagini. OpenAI: transcrierea mesajelor vocale în text. Ambele doar când utilizatorul folosește o funcție AI.",
@@ -4873,7 +4874,7 @@
             "Microsoft (Clarity): analize pe paginile publice (doar cu consimțământ, acolo unde este necesar).",
             "Umami (pe serverul nostru): statistici anonime de vizitare a paginilor publice, fără cookie-uri.",
             "Google (Google Ireland Ltd. și Google LLC, Google Analytics): statistici de trafic pe paginile publice (doar cu consimțământ, acolo unde este necesar).",
-            "În rest, datele ajung doar acolo unde le trimite utilizatorul: la banca sa sau la PayPal printr-o conexiune pe care a activat-o (Fio, PSD2 prin Enable Banking, PayPal), la propriile webhookuri și spații de stocare pentru backup și în e-mailurile către clienții săi. Interogările în registrele publice (ARES, RPO, VIES și registre străine precum Companies House sau registrul UID elvețian) conțin doar numărul firmei, codul de TVA sau denumirea firmei căutate.",
+            "În rest, datele ajung doar acolo unde le trimite utilizatorul: la banca sa, la PayPal sau în contul său Stripe printr-o conexiune pe care a activat-o (Fio, PSD2 prin Enable Banking, PayPal, Stripe; plățile cu cardul din linkurile facturilor ajung în contul Stripe propriu al utilizatorului), la propriile webhookuri și spații de stocare pentru backup și în e-mailurile către clienții săi. Interogările în registrele publice (ARES, RPO, VIES și registre străine precum Companies House sau registrul UID elvețian) conțin doar numărul firmei, codul de TVA sau denumirea firmei căutate.",
             "Lista persoanelor împuternicite din acest articol este actualizată la data intrării în vigoare indicată sus. Anunțăm modificările conform Acordului de prelucrare a datelor."
           ]
         },
@@ -4881,7 +4882,7 @@
           "title": "Transferuri în afara UE",
           "body": [
             "Serverul pe care rulează aplicația și baza de date se află în Canada. Acest transfer se bazează pe decizia de adecvare a Comisiei Europene pentru Canada (2002/2/CE, art. 45 GDPR).",
-            "Unele persoane împuternicite (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) pot prelucra date în SUA. Transferurile se bazează pe Cadrul UE–SUA privind protecția datelor (Data Privacy Framework), dacă destinatarul este certificat, iar în caz contrar pe clauzele contractuale standard ale Comisiei Europene (art. 46 GDPR)."
+            "Unele persoane împuternicite (Anthropic, OpenAI, Microsoft, Google, Resend) pot prelucra date în SUA. Transferurile se bazează pe Cadrul UE–SUA privind protecția datelor (Data Privacy Framework), dacă destinatarul este certificat, iar în caz contrar pe clauzele contractuale standard ale Comisiei Europene (art. 46 GDPR)."
           ]
         },
         {
@@ -5038,7 +5039,7 @@
           "body": [
             "Billanta este operată de {operator} („operatorul”).",
             "Procesul nostru de comandă este derulat de revânzătorul nostru online Paddle.com. Paddle.com este Merchant of Record pentru fiecare comandă plătită în casa de plată Paddle: încasează plata, emite chitanța sau factura și se ocupă de întrebările legate de plăți și de rambursări.",
-            "Plățile care nu trec prin casa de plată Paddle (de exemplu, o plată cu cardul prin Stripe sau un transfer bancar pe baza facturii noastre proforma) sunt încasate direct de operator, care se ocupă singur și de rambursarea lor."
+            "Plățile prin transfer bancar pe baza facturii noastre proforma nu trec prin Paddle. Sunt încasate direct de operator, care se ocupă singur și de rambursarea lor."
           ]
         },
         {
