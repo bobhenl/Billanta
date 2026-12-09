@@ -19247,5 +19247,430 @@
       "reminder": "upomínka",
       "recurring": "opakovaná faktura"
     }
+  },
+  "featureCountry": {
+    "index": {
+      "lead": "Každá funkce má vlastní stránku s popisem, jak funguje, a odpověďmi na časté otázky.",
+      "description": "Funkce fakturace: upomínky, párování plateb z banky, opakované faktury, AI koncepty, API, e-faktury UBL a exporty CSV pro účetní."
+    },
+    "unavailable": {
+      "qr": {
+        "text": "Faktury firem ze země {country} zatím QR kód pro platbu nemají. Odběratel zaplatí podle bankovních údajů na faktuře, nebo kartou přes odkaz na online fakturu."
+      },
+      "isdoc": {
+        "text": "ISDOC je český formát e-faktury, který používají české a slovenské firmy. Firma ze země {country} si místo něj stáhne každou fakturu jako e-fakturu UBL (EN 16931)."
+      },
+      "vat": {
+        "text": "Tato stránka je o podání DPH v Česku a na Slovensku. Firma ze země {country} si faktury a výdaje vyexportuje do CSV a přiznání k DPH podá z nich.",
+        "textForm": "Tato stránka je o podání DPH v Česku a na Slovensku. Firmě ze země {country} Billanta spočítá údaje pro přiznání {form} a faktury a výdaje vyexportuje do CSV."
+      },
+      "taxEstimate": {
+        "text": "Odhad daně počítá podle českých pravidel pro OSVČ. Evidence výdajů ukáže příjmy, náklady a zisk v každé zemi."
+      }
+    },
+    "items": {
+      "qr": {
+        "epc": {
+          "title": "QR kódy EPC na fakturách v eurech",
+          "description": "Faktury v eurech nesou QR kód EPC, evropský standard pro převody SEPA. Odběratel ho naskenuje v aplikaci banky a zaplatí.",
+          "lead": "Odběratel nepřepisuje IBAN, částku ani referenci. Naskenuje QR kód v aplikaci banky a převod je připravený.",
+          "points": [
+            "QR kód EPC (známý také jako GiroCode nebo SEPA QR) pro převody SEPA",
+            "IBAN, částka a reference platby se převezmou přímo z faktury",
+            "Kód je v PDF i na odkazu na online fakturu, který posíláte",
+            "U částečně zaplacené faktury kód žádá jen zbývající částku",
+            "Standard pokrývá platby v eurech, faktury v jiné měně kód nemají"
+          ],
+          "faq": [
+            {
+              "q": "Funguje QR kód s každou bankou?",
+              "a": "Kódy EPC čte většina bankovních aplikací v eurozóně. Podpora se liší podle banky a země, proto je IBAN i reference na faktuře vypsaná také."
+            },
+            {
+              "q": "Musím to zapínat?",
+              "a": "Ne. Jakmile máte vyplněný IBAN, faktury v eurech kód ukazují automaticky."
+            }
+          ],
+          "steps": [
+            "V nastavení vyplníte bankovní účet (IBAN).",
+            "Vystavíte fakturu – QR kód se vygeneruje automaticky.",
+            "Odběratel kód naskenuje a zaplatí, vy platbu spárujete s fakturou."
+          ]
+        },
+        "swiss": {
+          "title": "Švýcarská QR faktura na vašich fakturách",
+          "description": "Každá faktura má platební část švýcarské QR faktury (QR-bill). Odběratel ji naskenuje v aplikaci banky a zaplatí.",
+          "lead": "Odběratel nepřepisuje účet, částku ani referenci. Naskenuje švýcarský QR kód a platba je připravená.",
+          "points": [
+            "Platební část se švýcarským QR kódem, platebním dokladem používaným ve Švýcarsku a Lichtenštejnsku",
+            "Účet, částka, měna a reference se převezmou přímo z faktury",
+            "Platební část je v PDF i na odkazu na online fakturu, který posíláte",
+            "U částečně zaplacené faktury kód žádá jen zbývající částku"
+          ],
+          "faq": [
+            {
+              "q": "Funguje QR faktura s každou bankou?",
+              "a": "Švýcarské bankovní aplikace QR fakturu čtou, protože nahradila dřívější platební složenky."
+            },
+            {
+              "q": "Musím to zapínat?",
+              "a": "Ne. Jakmile máte vyplněný bankovní účet, faktury platební část ukazují automaticky."
+            }
+          ],
+          "steps": [
+            "V nastavení vyplníte bankovní účet (IBAN).",
+            "Vystavíte fakturu – QR kód se vygeneruje automaticky.",
+            "Odběratel kód naskenuje a zaplatí, vy platbu spárujete s fakturou."
+          ]
+        }
+      },
+      "registry": {
+        "intl": {
+          "name": "Vyhledání firmy v obchodních rejstřících",
+          "title": "Odběratele vyplníte z obchodních rejstříků",
+          "description": "Napište DIČ nebo název firmy a údaje odběratele se načtou z evropského registru VIES, národního rejstříku nebo celosvětového indexu LEI.",
+          "points": [
+            "Kteroukoli firmu z EU podle DIČ přes VIES",
+            "Národní rejstříky: Francie, Norsko, Finsko, Dánsko, Švýcarsko, Polsko a Spojené království",
+            "Firmy z celého světa z indexu LEI a k tomu české a slovenské firmy pro odběratele odtamtud",
+            "Uložené kontakty se ukážou hned, výsledky z rejstříků se postupně doplní"
+          ],
+          "steps": [
+            "Do pole odběratel napíšete DIČ, identifikační číslo nebo název firmy.",
+            "Vyberete firmu ze seznamu – údaje se vyplní samy.",
+            "Odběratel se uloží do kontaktů pro další faktury."
+          ],
+          "faq": [
+            {
+              "q": "Je vyhledávání v ARES zdarma?",
+              "a": "Ano. ARES i ostatní použité registry jsou veřejné a pro vás je vyhledávání součástí aplikace."
+            },
+            {
+              "q": "Najdu podle jména i živnostníka?",
+              "a": "Záleží na rejstříku. VIES hledá jen podle DIČ a index LEI obsahuje firmy, ne živnostníky, takže živnostníka možná jednou vyplníte ručně."
+            }
+          ]
+        }
+      },
+      "requirements": {
+        "intl": {
+          "description": "Billanta vás před vystavením upozorní, když na faktuře chybí údaj, který vyžadují pravidla vaší země, například DIČ nebo adresa.",
+          "points": [
+            "Kontroluje údaje, které na faktuře vyžadují pravidla vaší země",
+            "Název a adresa dodavatele i odběratele, identifikační číslo a DIČ",
+            "U faktur s přenesenou daňovou povinností vyžaduje DIČ odběratele",
+            "Upozorní na fakturu bez položek, položku bez názvu nebo s nulovým množstvím",
+            "U zahraničních odběratelů navíc kontrola e-faktury podle pravidel Peppol BIS 3.0 (EN 16931)"
+          ],
+          "steps": [
+            "Připravíte koncept faktury jako obvykle.",
+            "V detailu faktury uvidíte seznam chybějících nebo neúplných údajů.",
+            "Údaje doplníte a fakturu vystavíte."
+          ]
+        }
+      },
+      "bankMatching": {
+        "intl": {
+          "description": "Příchozí platby se párují s fakturami podle reference platby nebo podle částky. PayPal a Stripe se synchronizují samy, z vaší banky nahrajete výpis.",
+          "points": [
+            "PayPal a Stripe: platby se stahují samy",
+            "Vaše banka: nahrajete výpis v CSV, camt.053, MT940 nebo OFX",
+            "Párování podle reference platby, nebo podle částky, měny a splatnosti",
+            "Částečné platby se na faktuře zapíšou jako dílčí úhrady",
+            "Nespárované platby zůstanou k ručnímu přiřazení"
+          ],
+          "faq": [
+            {
+              "q": "Které banky podporujete?",
+              "a": "Každou banku, která umí výpis v CSV, camt.053, MT940 nebo OFX. U CSV stačí datum, částka a měna."
+            },
+            {
+              "q": "Může Billanta posílat platby z mého účtu?",
+              "a": "Ne. Bankovní výpis je soubor, který nahrajete sami; Billanta k vašemu účtu přístup nemá."
+            },
+            {
+              "q": "Co když odběratel referenci nevyplní?",
+              "a": "Aplikace zkusí částku, měnu a splatnost. Pokud tak nenajde právě jednu fakturu, platba počká, až ji přiřadíte ručně."
+            }
+          ],
+          "steps": [
+            "V sekci Banka připojíte PayPal nebo Stripe, nebo nahrajete bankovní výpis.",
+            "Aplikace platby stáhne a spáruje s fakturami.",
+            "Zkontrolujete zbylé nespárované platby a přiřadíte je ručně."
+          ]
+        }
+      },
+      "bankSync": {
+        "intl": {
+          "name": "Synchronizace PayPalu a Stripe",
+          "title": "Automatické stahování plateb z PayPalu a Stripe",
+          "description": "Připojte PayPal nebo Stripe a přijaté platby se samy stáhnou a spárují s fakturami. Platby na bankovní účet přidáte nahraným výpisem.",
+          "lead": "PayPal nebo Stripe připojíte jednou. Od té doby platby chodí do Billanty a spárované faktury se označí jako zaplacené.",
+          "points": [
+            "Přijaté platby se stahují každou hodinu, nebo hned tlačítkem Synchronizovat",
+            "Přístupové údaje uložené šifrovaně a už nikdy nezobrazené",
+            "Spárované faktury se označí jako zaplacené a přijde vám upozornění",
+            "Každá platba se stáhne jen jednou, i když se období překrývají",
+            "Účet můžete kdykoli pozastavit nebo odpojit",
+            "Poplatek, který si PayPal strhl, se zaúčtuje na fakturu"
+          ],
+          "steps": [
+            "V Billantě otevřete Banka a klikněte na Připojit banku.",
+            "Zvolte PayPal nebo Stripe a vložte přístupové údaje k API.",
+            "Od té doby se platby stahují a párují samy."
+          ],
+          "faq": [
+            {
+              "q": "Kolik to stojí?",
+              "a": "Připojení je součástí Billanty. PayPal a Stripe si z plateb berou své obvyklé poplatky."
+            },
+            {
+              "q": "Jak daleko do minulosti se platby stáhnou?",
+              "a": "Při prvním stažení posledních 30 dní, pak vždy od posledního stažení."
+            },
+            {
+              "q": "A moje banka?",
+              "a": "V sekci Banka nahrajte výpis v CSV, camt.053, MT940 nebo OFX a platby se spárují stejně."
+            },
+            {
+              "q": "A platby přes PayPal?",
+              "a": "V sekci Banka klikněte na Připojit banku, zvolte PayPal a vložte Client ID a Secret své REST aplikace se zapnutým Transaction search. Přijaté platby se párují podle čísla faktury nebo reference platby a částky a poplatek PayPalu se zaúčtuje na fakturu. PayPal zveřejňuje transakce se zpožděním až 3 hodiny."
+            }
+          ]
+        }
+      },
+      "accounting": {
+        "intl": {
+          "title": "Export faktur a výdajů do CSV pro účetní",
+          "description": "Vystavené faktury a výdaje vyexportujete do CSV pro Excel nebo účetní program a každou fakturu si stáhnete jako e-fakturu UBL.",
+          "points": [
+            "CSV faktur a výdajů pro Excel nebo účetní program",
+            "Filtr podle data vystavení nebo DUZP, měny a typu dokladu",
+            "Každá faktura také jako e-faktura UBL (EN 16931)",
+            "Role účetní s vlastními místy v každém tarifu"
+          ],
+          "faq": [
+            {
+              "q": "Se kterým účetním programem to funguje?",
+              "a": "CSV načte většina programů a mnohé čtou i e-faktury UBL, které stáhnete u každé faktury."
+            },
+            {
+              "q": "Jak se přepočítávají cizí měny?",
+              "a": "CSV nechává každou fakturu v její měně a uvádí kurz použitý pro DPH."
+            }
+          ],
+          "details": [
+            {
+              "title": "Co který soubor obsahuje",
+              "text": [
+                "CSV faktur obsahuje vystavené doklady za období; můžete je řadit podle data vystavení nebo DUZP a filtrovat podle měny, jazyka, odběratele, typu dokladu a stavu. CSV výdajů má datum, dodavatele, identifikační číslo, číslo dokladu, referenci platby, popis, kategorii, částku, sazbu DPH, měnu, splatnost a úhradu."
+              ]
+            },
+            {
+              "title": "Tarify",
+              "text": [
+                "Soubory CSV jsou zdarma v každém tarifu.",
+                "Místo posílání souborů můžete účetní pozvat do týmu. Každý tarif má kromě zahrnutých uživatelů místo pro 2 účetní a účetní si exporty stáhne sama."
+              ]
+            },
+            {
+              "title": "Co export neumí",
+              "text": [
+                "Aplikace data do účetního programu sama neposílá; soubor naimportuje účetní. E-faktura UBL se stahuje u každé faktury zvlášť, ne za celé období. Úplnou kopii dat najdete v Nastavení → Zálohy."
+              ]
+            }
+          ],
+          "steps": [
+            "Otevřete Nastavení → Exporty pro účetní a zvolte měsíc nebo rozsah dat.",
+            "Vyberte CSV faktur nebo CSV výdajů.",
+            "Pošlete soubor účetní, nebo ji pozvěte, ať si ho stáhne sama."
+          ]
+        }
+      },
+      "currencies": {
+        "intl": {
+          "description": "Fakturujte v EUR, USD a dalších měnách. Kurz ke dni plnění se doplní sám a DPH se přepočte do domácí měny kurzem, který používají pravidla DPH vaší země.",
+          "points": [
+            "Faktury v eurech, dolarech a dalších měnách",
+            "Kurz ke dni zdanitelného plnění se doplní při vystavení: kurz centrální banky, kterou určuje váš zákon o DPH, jinak kurz ECB",
+            "Kurz můžete ručně upravit",
+            "Přepočet do domácí měny pro přehledy a exporty",
+            "Na faktuře se ukáže bankovní účet v měně faktury",
+            "Přenesená daňová povinnost pro zahraniční plátce DPH"
+          ],
+          "steps": [
+            "Na faktuře zvolíte měnu.",
+            "Při vystavení se doplní kurz.",
+            "V přehledech a exportech se částky přepočtou do domácí měny."
+          ],
+          "faq": [
+            {
+              "q": "Jaký kurz se použije?",
+              "a": "Pokud zákon o DPH vaší země určuje centrální banku, třeba NBP v Polsku, její kurz ke dni zdanitelného plnění. Jinak referenční kurz Evropské centrální banky. Kurz můžete vždy ručně upravit."
+            },
+            {
+              "q": "Můžu mít eurový účet?",
+              "a": "Ano. V nastavení firmy přidáte víc bankovních účtů a k faktuře se automaticky vybere účet ve stejné měně."
+            }
+          ]
+        }
+      },
+      "aiPrefill": {
+        "intl": {
+          "description": "Napište „faktura pro Acme, 3 hodiny konzultací po 80 za hodinu“ a AI doplní odběratele z kontaktů nebo z rejstříku, položky i ceny. Vy jen zkontrolujete a vystavíte."
+        }
+      },
+      "expenses": {
+        "intl": {
+          "faq": [
+            {
+              "q": "Počítají se výdaje do DPH?",
+              "a": "Výdaje nesou svou DPH a CSV výdajů dá účetní přehled o DPH na vstupu za období."
+            },
+            {
+              "q": "Můžu výdaje exportovat?",
+              "a": "Ano, do CSV pro Excel nebo účetní program."
+            }
+          ],
+          "steps": [
+            "Přidejte výdaj, nebo do formuláře přetáhněte fotku či PDF dokladu.",
+            "Zkontrolujte vyplněného dodavatele, částku, DPH a datum a uložte.",
+            "Výdaj se promítne do přehledů a exportů."
+          ],
+          "details": [
+            {
+              "title": "Načtení dokladu",
+              "text": [
+                "Přetáhněte fotku nebo PDF do formuláře nového výdaje. Aplikace nejdřív hledá na dokladu QR kód. Pokud QR kód nese údaje faktury, formulář se vyplní z něj, bez AI. Jinak soubor přečte AI (JPEG, PNG, WebP, GIF nebo PDF do 10 MB) a vyplní dodavatele, IČO, DIČ, číslo dokladu, variabilní symbol, data, celkovou částku, sazbu DPH, měnu a kategorii. Nic se neuloží, dokud to nezkontrolujete a neuložíte.",
+                "Jedno přečtení pomocí AI stojí jeden AI kredit. Free má 5 kreditů měsíčně, Start 30, Plus 150 a Business 500; nepovedené čtení kredit vrátí. S vlastním AI klíčem čtení kredity nespotřebovává."
+              ]
+            },
+            {
+              "title": "Co výdaj obsahuje",
+              "text": [
+                "Dodavatele, popis, částku s jednou sazbou DPH, měnu, datum, kategorii, číslo dokladu, referenci platby, splatnost a jestli je zaplacený. Kategorií je deset, například materiál, služby, software, cestovné, pohonné hmoty nebo nájem. Přiložit můžete až 10 souborů po 5 MB: PDF, obrázky, CSV, TXT nebo XML.",
+                "Odchozí platbu z banky, která není k ničemu spárovaná, změníte jedním kliknutím na výdaj; aplikace platbu propojí a výdaj označí jako zaplacený."
+              ]
+            },
+            {
+              "title": "Kam se výdaje promítnou",
+              "text": [
+                "Výdaje uvidíte v přehledech na nástěnce a v CSV výdajů pro účetní. Evidence výdajů je v každém tarifu. Výdaj má jednu sazbu DPH; doklad se dvěma sazbami zadáte jako dva výdaje."
+              ]
+            }
+          ]
+        }
+      },
+      "integrations": {
+        "intl": {
+          "details": [
+            {
+              "title": "API klíče a co umí",
+              "text": [
+                "Majitel nebo správce vytvoří klíč v Nastavení → API klíče a zvolí přístup: jen čtení, čtení a zápis, nebo čtení, zápis a vystavování faktur k objednávkám. Celý klíč se ukáže jen jednou; aplikace si ukládá jen jeho otisk a klíč můžete kdykoli zrušit. Posílá se v hlavičce Authorization jako Bearer token.",
+                "S klíčem můžete číst a zakládat faktury a koncepty, označovat je jako zaplacené, používat šablony faktur a zapisovat projekty a čas. Klíč neumí faktury vystavit ani odeslat a nestáhne PDF; jedinou výjimkou je vystavování faktur k objednávkám z e-shopu, které potřebuje vlastní oprávnění a drží se denních limitů, které nastavíte. Objednávka, která neprojde kontrolou, se uloží jako koncept ke kontrole."
+              ]
+            },
+            {
+              "title": "Webhooky, kalendář a RSS",
+              "text": [
+                "V Nastavení → Integrace přidáte až 10 webhooků. Adresy Discordu a Slacku aplikace pozná a zprávu pro ně naformátuje; ostatní adresy dostanou JSON podepsaný hlavičkou X-Billanta-Signature. Vyberte události, třeba zaplacená, zobrazená nebo neuhrazená faktura, odeslaná upomínka, import z banky nebo termín DPH, a pošlete zkušební zprávu. Doručení se zkouší jednou, bez opakování.",
+                "Adresy kalendáře a RSS obsahují váš vlastní tajný token. V kalendáři jsou splatnosti nezaplacených faktur a výdajů."
+              ]
+            },
+            {
+              "title": "AI asistenti a limity",
+              "text": [
+                "MCP server dovolí AI asistentovi číst vaše faktury, kontakty, výdaje a bankovní platby a zakládat kontakty, výdaje a koncepty faktur. Nikdy nic nevystaví, neodešle ani nesmaže. Postup nastavení je v Nastavení → API klíče.",
+                "API klíče a webhooky jsou v tarifu Start a vyšším. Požadavků na API měsíčně: Start 1 000, Plus 10 000, Business 50 000; další si dokoupíte jako doplněk, který nepropadá (viz Ceník). Kalendář a RSS fungují v každém tarifu."
+              ]
+            }
+          ]
+        }
+      },
+      "companies": {
+        "intl": {
+          "details": [
+            {
+              "title": "Jak jsou firmy oddělené",
+              "text": [
+                "Každá firma má vlastní faktury, kontakty, výdaje, číselné řady, bankovní účty, nastavení, tým i tarif. Oddělení hlídá přímo databáze: když pracujete v jedné firmě, aplikace smí číst a zapisovat jen její záznamy. Přepnutí je jedno kliknutí v nabídce pod avatarem nebo v Nastavení → Moje firmy a živnosti a aplikace si pamatuje, kterou firmu jste měli otevřenou.",
+                "V každé firmě můžete mít jinou roli. Svou živnost můžete vlastnit, v kamarádově firmě být správce a u několika klientů účetní, a to všechno pod jedním e-mailem a jedním heslem."
+              ]
+            },
+            {
+              "title": "Přidání firmy krok za krokem",
+              "text": [
+                "Jděte do Nastavení → Moje firmy a živnosti, vyplňte název v části Přidat další firmu nebo živnost, přijměte podmínky a klikněte na Založit firmu. Stanete se jejím majitelem a ocitnete se ve Fakturačních údajích. Pokud je rejstřík vaší země připojený, zadejte identifikační číslo nebo DIČ a aplikace doplní název a adresu. Pak nastavte bankovní účet a číselnou řadu a vystavte první fakturu.",
+                "Daňovou zemi zvolíte při nastavení a změnit ji jde, dokud nevystavíte první fakturu."
+              ]
+            },
+            {
+              "title": "Limity a placení",
+              "text": [
+                "Vlastnit můžete až 10 firem. Pokud potřebujete víc, přidáte dalších 10 míst měsíčním doplňkem, v kterémkoli tarifu (viz Ceník). Firmy, kam vás někdo pozval, se nepočítají. Každá firma má svůj tarif a svůj účet; společné předplatné pro všechny neexistuje a doklady ani kontakty nejde přesouvat z jedné firmy do druhé."
+              ]
+            }
+          ]
+        }
+      },
+      "reminders": {
+        "intl": {
+          "points": [
+            "Upomínky po splatnosti chodí e-mailem automaticky",
+            "Nastavitelný odstup mezi upomínkami a jejich maximální počet",
+            "Každá upomínka odkazuje na online fakturu",
+            "Upomínky skončí, jakmile je faktura zaplacená"
+          ],
+          "details": [
+            {
+              "title": "Kdy upomínka odejde",
+              "text": [
+                "Jednou denně aplikace hledá vystavené faktury a zálohy, které jsou po splatnosti a nejsou celé zaplacené. První upomínka odejde při prvním průchodu po dni splatnosti, další po nastaveném odstupu. Výchozí odstup je 7 dní a maximum 3 upomínky; odstup nastavíte od 1 do 60 dní a maximum od 1 do 10. Nabídky a dobropisy upomínky nikdy nedostávají, stejně jako zákazníci bez e-mailové adresy.",
+                "Každá upomínka je v jazyce faktury a uvádí zbývající částku, splatnost a referenci platby, s odkazem na online fakturu, a pokud ho vaše země má, i s QR kódem pro platbu. Od druhé upomínky je text důraznější. Předmět a text můžete přepsat v Nastavení → E-maily zákazníkům, s proměnnými jako {reminder_no} nebo {remaining}."
+              ]
+            },
+            {
+              "title": "Tarify a ruční upomínky",
+              "text": [
+                "Automatické upomínky jsou v tarifu Start a vyšším. V každém tarifu včetně Free můžete upomínku poslat ručně z detailu faktury, i před splatností. Aplikace vás upozorní na faktury po splatnosti i na každou odeslanou upomínku.",
+                "Upomínky nepřipočítávají úroky z prodlení ani poplatky a chodí jen e-mailem. Na formální dopis použijte bezplatné vzory upomínky a předžalobní výzvy."
+              ]
+            }
+          ]
+        }
+      },
+      "emails": {
+        "intl": {
+          "details": [
+            {
+              "title": "Co si nastavíte",
+              "text": [
+                "V Nastavení → E-maily zákazníkům nastavíte jméno odesílatele, které zákazníci uvidí, adresu pro odpověď (výchozí je e-mail firmy) a jestli chcete skrytou kopii každého e-mailu. Pak upravíte předmět a text e-mailu s fakturou i upomínky, společný podpis a barvu tlačítka. Náhled ukáže výsledek.",
+                "E-maily odcházejí z odesílací adresy Billanty s vaším jménem a adresou pro odpověď, ne z vašeho poštovního serveru. PDF se přikládá automaticky, k tomu soubory, které jste u faktury označili k odeslání. V e-mailu je také částka, splatnost, reference platby a odkaz na online fakturu, a pokud ho vaše země má, i QR kód pro platbu."
+              ]
+            },
+            {
+              "title": "Proměnné",
+              "text": [
+                "Mezi vestavěné proměnné patří {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} a {reminder_no}; celý seznam je v Nastavení → Proměnné. Přidat můžete až 30 vlastních, třeba číslo smlouvy, a použít je v textech e-mailů, v podpisu a v poznámkách nad a pod položkami. Proměnná, kterou aplikace nezná, zůstane v textu tak, jak jste ji napsali."
+              ]
+            },
+            {
+              "title": "Dobré vědět",
+              "text": [
+                "E-mail se řídí jazykem faktury, ale váš vlastní text je jedna verze pro všechny jazyky. Upomínky nemají přílohy, jen odkaz na fakturu. Aplikace zaznamená, jestli byl e-mail doručen nebo se vrátil, a dá vám vědět, když zákazník otevře online fakturu; otevření e-mailu nesleduje. Nastavení e-mailů je v každém tarifu."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "pages": {
+      "accountants": {
+        "exports": "CSV faktur a výdajů a e-faktury UBL stáhnete bez přepisování.",
+        "exportsAnswer": "CSV faktur a výdajů pro jakýkoli účetní program a každou fakturu jako e-fakturu UBL (EN 16931)."
+      }
+    }
   }
 }

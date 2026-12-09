@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import { ArrowRight, LockKeyhole } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { FEATURE_PAGES } from '@/lib/feature-pages';
-import { FeatureCardNote } from '@/components/marketing-country-scope';
+import { ByCountry, FeatureCardList } from '@/components/feature-country';
+import { featureCards } from '@/lib/feature-copy';
+import { featureVariant, isHomeCountry } from '@/lib/marketing-copy';
 import { marketingCountryFacts } from '@/lib/marketing-facts';
+import { pricingCountries } from '@/lib/pricing-caps';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { buttonClass } from '@/lib/ui-classes';
@@ -22,23 +24,35 @@ const AUDIENCES = [
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'featurePages' });
-  return publicPageMetadata({ locale, path: '/features', title: t('indexSeoTitle'), description: t('indexDescription') });
+  const tc = await getTranslations({ locale, namespace: 'featureCountry' });
+  // The snippet describes the page the locale's default country gets: no ISDOC or Pohoda where the cards leave them out.
+  const home = isHomeCountry(pricingCountries(locale).defaultCountry);
+  return publicPageMetadata({ locale, path: '/features', title: t('indexSeoTitle'), description: home ? t('indexDescription') : tc('index.description') });
 }
 
 export default async function FeaturesIndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('featurePages');
-  // Cards of Czech or Slovak-only features say so to a visitor from elsewhere; the server renders the locale's default country.
+  const tc = await getTranslations('featureCountry');
+  // The cards follow the visitor's country: a feature it does not get is left out, and the Czech banks,
+  // registers and laws give way to what that country has. The server renders the locale's default country.
   const { defaultCountry, facts } = marketingCountryFacts(locale);
+  const cards = await featureCards(locale);
+  const shown = cards.flatMap((card) => {
+    const variant = featureVariant(card.key, defaultCountry, facts[defaultCountry]!);
+    const copy = variant ? (card.copies[variant] ?? card.copies.home) : null;
+    return copy ? [{ slug: card.slug, name: copy.name }] : [];
+  });
 
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: FEATURE_PAGES.map((f, i) => ({
+    // The cards the server renders, so the list names what the page shows.
+    itemListElement: shown.map((f, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: t(`items.${f.key}.name`),
+      name: f.name,
       url: `${SITE_URL}/${locale}/features/${f.slug}`
     }))
   };
@@ -47,7 +61,9 @@ export default async function FeaturesIndexPage({ params }: { params: Promise<{ 
     <section className="container py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
       <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexHeading')}</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('indexLead')}</p>
+      <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">
+        <ByCountry defaultCountry={defaultCountry} home={t('indexLead')} abroad={tc('index.lead')} />
+      </p>
 
       {/* A full page load, not a client-side one: that page's stricter CSP only applies to a document fetched with it. */}
       <a
@@ -64,26 +80,7 @@ export default async function FeaturesIndexPage({ params }: { params: Promise<{ 
         </span>
       </a>
 
-      <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURE_PAGES.map(({ slug, key }) => (
-          <li key={slug}>
-            <Link
-              href={`/features/${slug}`}
-              className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
-            >
-              <h2 className="flex items-center justify-between gap-2 text-base font-bold">
-                {t(`items.${key}.name`)}
-                <ArrowRight
-                  className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
-                  aria-hidden="true"
-                />
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t(`items.${key}.description`)}</p>
-              <FeatureCardNote feature={key} facts={facts} defaultCountry={defaultCountry} />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <FeatureCardList cards={cards} facts={facts} defaultCountry={defaultCountry} />
 
       <div className="mt-12">
         <Link href="/signup" className={cn(buttonClass.primary, 'w-full px-6 py-3 sm:w-auto')}>

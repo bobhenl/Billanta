@@ -5,13 +5,12 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { Link } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
-import { FEATURE_SCOPES, outsideScope } from '@/lib/marketing-copy';
-import type { MarketingCountryFacts } from '@/lib/marketing-facts';
 import { cn } from '@/lib/utils';
 
 /**
  * Notes for the public pages whose content is Czech or Slovak by nature
- * (templates under Czech law, ISDOC, the EPO filing, the CZ comparison). They
+ * (templates under Czech law, the CZ comparison). Feature pages swap their
+ * copy per country instead (components/feature-country.tsx). These pages
  * stay as they are; a visitor whose country (the header picker, else the CDN
  * guess) is outside them is told so instead of reading it as their own.
  * Server HTML renders the locale's default country like the homepage, so a
@@ -23,8 +22,7 @@ function useNames() {
   const intl = intlLocale(locale);
   const names = new Intl.DisplayNames([intl], { type: 'region' });
   const name = (code: string) => names.of(code) ?? code;
-  const list = (codes: readonly string[]) => new Intl.ListFormat(intl, { type: 'conjunction' }).format(codes.map(name));
-  return { name, list };
+  return { name };
 }
 
 const noteClass = 'flex gap-2.5 rounded-xl border border-primary/30 bg-primary/5 p-3.5 text-sm leading-relaxed';
@@ -70,43 +68,4 @@ export function TemplatesCountryNote({ defaultCountry, law, className }: { defau
       </Link>
     </Note>
   );
-}
-
-type FeatureProps = { feature: string; facts: Record<string, MarketingCountryFacts>; defaultCountry: string };
-
-/** What a feature page's visitor gets in their own country, or null where the page already describes it. */
-function useFeatureText({ feature, facts, defaultCountry }: FeatureProps): string | null {
-  const t = useTranslations('marketing.countryScope');
-  const tf = useTranslations('marketing.features');
-  const { country } = useMarketingCountry(defaultCountry);
-  const { name, list } = useNames();
-  const f = facts[country];
-  if (!f) return null;
-  // The QR page is about the Czech QR Platba; every other country prints its own code, or none.
-  if (feature === 'qr') return country === 'CZ' ? null : f.qr ? tf(`qr.${f.qr}`) : t('qrNone', { country: name(country) });
-  const scope = FEATURE_SCOPES[feature];
-  if (!scope || !outsideScope(country, scope)) return null;
-  const instead = feature === 'isdoc' ? t('ubl') : feature === 'vat' && f.vat?.kind === 'pack' ? tf('vat.pack', { form: f.vat.form }) : null;
-  return [t('only', { countries: list(scope) }), instead].filter(Boolean).join(' ');
-}
-
-/** Under a feature page's lead. */
-export function FeatureCountryNote(props: FeatureProps & { className?: string }) {
-  const t = useTranslations('marketing.countryScope');
-  const { country } = useMarketingCountry(props.defaultCountry);
-  const { name } = useNames();
-  const text = useFeatureText(props);
-  if (!text) return null;
-  return (
-    <Note className={props.className}>
-      <span className="font-semibold">{t('yourCountry', { country: name(country) })}</span> {text}
-    </Note>
-  );
-}
-
-/** A feature card on /features: the server's description, with the visitor's country's line under it when it differs. */
-export function FeatureCardNote(props: FeatureProps) {
-  const text = useFeatureText(props);
-  if (!text) return null;
-  return <span className="mt-2 block text-xs leading-relaxed text-primary">{text}</span>;
 }

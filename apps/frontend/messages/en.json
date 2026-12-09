@@ -19247,5 +19247,430 @@
       "reminder": "payment reminder",
       "recurring": "recurring invoice"
     }
+  },
+  "featureCountry": {
+    "index": {
+      "lead": "Each feature has its own page with how it works and answers to common questions.",
+      "description": "Invoicing features: payment reminders, bank payment matching, recurring invoices, AI drafts, an API, UBL e-invoices and CSV exports for your accountant."
+    },
+    "unavailable": {
+      "qr": {
+        "text": "Invoices of companies from {country} don’t carry a payment QR code yet. Your customer pays from the bank details on the invoice, or by card from the online invoice link."
+      },
+      "isdoc": {
+        "text": "ISDOC is the Czech e-invoice format, used by Czech and Slovak companies. A company from {country} downloads each invoice as a UBL e-invoice (EN 16931) instead."
+      },
+      "vat": {
+        "text": "This page is about the Czech and Slovak VAT filings. A company from {country} exports its invoices and expenses as CSV for its VAT return.",
+        "textForm": "This page is about the Czech and Slovak VAT filings. For a company from {country}, Billanta works out the figures for the {form} return, and invoices and expenses export as CSV."
+      },
+      "taxEstimate": {
+        "text": "The tax estimate follows the Czech rules for sole traders. Expense tracking shows your income, costs and profit in any country."
+      }
+    },
+    "items": {
+      "qr": {
+        "epc": {
+          "title": "EPC QR codes on euro invoices",
+          "description": "Euro invoices carry the EPC QR code, the European standard for SEPA transfers. Your customer scans it in their banking app and pays.",
+          "lead": "Your customer doesn’t retype the IBAN, amount or reference. They scan the QR code in their bank’s app and the transfer is ready.",
+          "points": [
+            "EPC QR code (also called GiroCode or SEPA QR) for SEPA credit transfers",
+            "IBAN, amount and payment reference come straight from the invoice",
+            "The code is on the PDF and on the online invoice link you send",
+            "For a partly paid invoice, the code asks only for the remaining amount",
+            "The standard covers euro payments, so invoices in other currencies have no code"
+          ],
+          "faq": [
+            {
+              "q": "Does the QR code work with every bank?",
+              "a": "Most banking apps in the euro area read EPC QR codes. Support depends on the bank and the country, so the IBAN and reference are printed on the invoice too."
+            },
+            {
+              "q": "Do I have to turn it on?",
+              "a": "No. Once your IBAN is filled in, euro invoices show the code automatically."
+            }
+          ],
+          "steps": [
+            "Add your bank account (IBAN) in settings.",
+            "Issue an invoice – the QR code is generated automatically.",
+            "Your customer scans and pays, and you match the payment to the invoice."
+          ]
+        },
+        "swiss": {
+          "title": "Swiss QR-bill on your invoices",
+          "description": "Every invoice comes with the payment part of a Swiss QR-bill. Your customer scans it in their banking app and pays.",
+          "lead": "Your customer doesn’t retype the account, amount or reference. They scan the Swiss QR code and the payment is ready.",
+          "points": [
+            "Payment part with the Swiss QR code, the payment slip used in Switzerland and Liechtenstein",
+            "Account, amount, currency and reference come straight from the invoice",
+            "The payment part is on the PDF and on the online invoice link you send",
+            "For a partly paid invoice, the code asks only for the remaining amount"
+          ],
+          "faq": [
+            {
+              "q": "Does the QR-bill work with every bank?",
+              "a": "Swiss banking apps read the QR-bill, as it replaced the old payment slips."
+            },
+            {
+              "q": "Do I have to turn it on?",
+              "a": "No. Once your bank account is filled in, invoices show the payment part automatically."
+            }
+          ],
+          "steps": [
+            "Add your bank account (IBAN) in settings.",
+            "Issue an invoice – the QR code is generated automatically.",
+            "Your customer scans and pays, and you match the payment to the invoice."
+          ]
+        }
+      },
+      "registry": {
+        "intl": {
+          "name": "Company lookup in business registers",
+          "title": "Fill in customers from business registers",
+          "description": "Type a VAT number or company name and the customer’s details come from the EU VIES register, a national register or the worldwide LEI index.",
+          "points": [
+            "Any EU company by VAT number via VIES",
+            "National registers: France, Norway, Finland, Denmark, Switzerland, Poland and the UK",
+            "Companies worldwide from the LEI index, plus Czech and Slovak companies for customers there",
+            "Your saved contacts appear instantly, register results stream in"
+          ],
+          "steps": [
+            "Type the VAT number, company ID or name into the customer field.",
+            "Pick the company – the details fill in.",
+            "The customer is saved to your contacts for next time."
+          ],
+          "faq": [
+            {
+              "q": "Is the lookup free?",
+              "a": "Yes. The registers are public and the lookup is part of the app."
+            },
+            {
+              "q": "Can I find a sole trader by name?",
+              "a": "It depends on the register. VIES searches by VAT number only, and the LEI index lists companies rather than sole traders, so you may need to fill in a sole trader by hand once."
+            }
+          ]
+        }
+      },
+      "requirements": {
+        "intl": {
+          "description": "Billanta warns you before issuing when an invoice is missing a detail the rules of your country require, such as the VAT number or address.",
+          "points": [
+            "Checks the invoice details required by your country’s invoice rules",
+            "Supplier and customer name and address, company number and VAT number",
+            "Requires the customer’s VAT number for reverse-charge invoices",
+            "Flags invoices with no lines, lines with no name or a zero quantity",
+            "For foreign customers, an extra e-invoice check against Peppol BIS 3.0 (EN 16931) rules"
+          ],
+          "steps": [
+            "Prepare a draft invoice as usual.",
+            "The invoice detail lists the missing or incomplete details.",
+            "Fill them in and issue the invoice."
+          ]
+        }
+      },
+      "bankMatching": {
+        "intl": {
+          "description": "Incoming payments are matched to invoices by payment reference or by amount. PayPal and Stripe sync by themselves; from your bank, upload a statement.",
+          "points": [
+            "PayPal and Stripe: payments download on their own",
+            "Your bank: upload a statement in CSV, camt.053, MT940 or OFX",
+            "Matching by payment reference, or by amount, currency and due date",
+            "Partial payments are recorded on the invoice as part-payments",
+            "Unmatched payments stay for manual assignment"
+          ],
+          "faq": [
+            {
+              "q": "Which banks are supported?",
+              "a": "Any bank that exports statements as CSV, camt.053, MT940 or OFX. For a CSV, date, amount and currency are enough."
+            },
+            {
+              "q": "Can Billanta make payments from my account?",
+              "a": "No. A bank statement is a file you upload; Billanta has no access to your bank account."
+            },
+            {
+              "q": "What if the customer leaves out the reference?",
+              "a": "The app tries the amount, currency and due date instead. If that doesn’t find one invoice, the payment stays for you to assign by hand."
+            }
+          ],
+          "steps": [
+            "In Bank, connect PayPal or Stripe, or upload a bank statement.",
+            "The app downloads the payments and matches them to invoices.",
+            "Review the remaining unmatched payments and assign them by hand."
+          ]
+        }
+      },
+      "bankSync": {
+        "intl": {
+          "name": "PayPal and Stripe sync",
+          "title": "Automatic payment download from PayPal and Stripe",
+          "description": "Connect PayPal or Stripe, and received payments download and match to invoices by themselves. Payments to your bank come in as an uploaded statement.",
+          "lead": "Connect PayPal or Stripe once. From then on, payments arrive in Billanta and the matching invoices are marked paid.",
+          "points": [
+            "Received payments downloaded every hour, or right away with Sync now",
+            "Credentials stored encrypted and never shown again",
+            "Matched invoices are marked paid and you get a notification",
+            "Each payment is downloaded only once, even when periods overlap",
+            "Pause or disconnect the account any time",
+            "The fee PayPal kept is booked on the invoice"
+          ],
+          "steps": [
+            "In Billanta go to Bank and click Connect a bank.",
+            "Choose PayPal or Stripe and paste your API credentials.",
+            "From then on payments download and match on their own."
+          ],
+          "faq": [
+            {
+              "q": "How much does it cost?",
+              "a": "The connection is part of Billanta. PayPal and Stripe charge their usual fees on payments."
+            },
+            {
+              "q": "How far back are payments downloaded?",
+              "a": "The last 30 days on the first download, then always from the previous download."
+            },
+            {
+              "q": "What about my bank?",
+              "a": "Upload a statement in Bank, as CSV, camt.053, MT940 or OFX, and the payments are matched the same way."
+            },
+            {
+              "q": "And PayPal payments?",
+              "a": "In Bank click Connect a bank, choose PayPal and paste the Client ID and Secret of your REST app with Transaction search enabled. Received payments are matched by invoice number or payment reference and amount, and the PayPal fee is booked on the invoice. PayPal publishes transactions with a delay of up to 3 hours."
+            }
+          ]
+        }
+      },
+      "accounting": {
+        "intl": {
+          "title": "Export invoices and expenses as CSV for your accountant",
+          "description": "Export issued invoices and expenses as CSV for Excel or your accountant’s software, and download each invoice as a UBL e-invoice.",
+          "points": [
+            "Invoice and expense CSV for Excel or accounting software",
+            "Filter by issue date or tax point date, currency and document type",
+            "Each invoice also as a UBL e-invoice (EN 16931)",
+            "Accountant role with its own seats on every plan"
+          ],
+          "faq": [
+            {
+              "q": "Which accounting software does it work with?",
+              "a": "Most programs import CSV, and many read UBL e-invoices, which you download per invoice."
+            },
+            {
+              "q": "How are foreign currencies converted?",
+              "a": "The CSV keeps each invoice in its own currency, with the exchange rate used for the VAT."
+            }
+          ],
+          "details": [
+            {
+              "title": "What each file contains",
+              "text": [
+                "The invoice CSV lists issued documents for the period; you can date them by issue date or tax point date and filter by currency, language, customer, document type and status. The expense CSV has date, supplier, company number, document number, payment reference, description, category, amount, VAT rate, currency, due date and payment."
+              ]
+            },
+            {
+              "title": "Plans",
+              "text": [
+                "The CSV files are free on every plan.",
+                "Instead of sending files you can invite your accountant to the team. Every plan has room for 2 accountants on top of the users it includes, and the accountant can run the exports themselves."
+              ]
+            },
+            {
+              "title": "What it doesn’t do",
+              "text": [
+                "The app doesn’t push data into accounting software; your accountant imports the file. The UBL e-invoice is downloaded per invoice, not for a whole period. A full copy of your data is under Settings → Backups."
+              ]
+            }
+          ],
+          "steps": [
+            "Open Settings → Accountant exports and choose a month or a date range.",
+            "Pick the invoice or expense CSV.",
+            "Send the file to your accountant, or invite them to export it themselves."
+          ]
+        }
+      },
+      "currencies": {
+        "intl": {
+          "description": "Invoice in EUR, USD and other currencies. The exchange rate for the supply date fills in by itself and the VAT is converted to your home currency at the rate your country’s VAT rules use.",
+          "points": [
+            "Invoices in euros, dollars and other currencies",
+            "The rate for the taxable supply date filled in at issue: the central bank rate your VAT law names, otherwise the ECB rate",
+            "The rate can be adjusted by hand",
+            "Amounts converted to your home currency for reports and exports",
+            "The invoice shows the bank account in the invoice's currency",
+            "Reverse charge for foreign VAT payers"
+          ],
+          "steps": [
+            "Pick the currency on the invoice.",
+            "The exchange rate is filled in when you issue it.",
+            "Reports and exports convert the amounts to your home currency."
+          ],
+          "faq": [
+            {
+              "q": "Which rate is used?",
+              "a": "Where your country’s VAT law names a central bank, such as the NBP in Poland, its rate for the taxable supply date. Otherwise the European Central Bank reference rate. You can always change the rate by hand."
+            },
+            {
+              "q": "Can I have a euro account?",
+              "a": "Yes. Add several bank accounts in the company settings; the account in the invoice's currency is picked automatically."
+            }
+          ]
+        }
+      },
+      "aiPrefill": {
+        "intl": {
+          "description": "Write “invoice Acme for 3 hours of consulting at 80 an hour” and AI fills in the customer from your contacts or a register, the items and prices. You just review and issue."
+        }
+      },
+      "expenses": {
+        "intl": {
+          "faq": [
+            {
+              "q": "Do expenses count towards my VAT?",
+              "a": "Expenses carry their VAT, and the expense CSV gives your accountant the input VAT for the period."
+            },
+            {
+              "q": "Can I export expenses?",
+              "a": "Yes, as CSV for Excel or your accountant’s software."
+            }
+          ],
+          "steps": [
+            "Add an expense, or drop in a photo or PDF of the receipt.",
+            "Check the filled-in supplier, amount, VAT and date, and save.",
+            "It counts towards your overviews and exports."
+          ],
+          "details": [
+            {
+              "title": "Reading receipts",
+              "text": [
+                "Drop a photo or PDF into the new expense form. The app first looks for a QR code on the document. If the QR code carries the invoice details, the form is filled in from it, without AI. Otherwise AI reads the file (JPEG, PNG, WebP, GIF or PDF up to 10 MB) and fills in the supplier, company ID, VAT number, document number, variable symbol, dates, total, VAT rate, currency and category. Nothing is saved until you check it and click save.",
+                "One AI reading uses one AI credit. Free has 5 credits a month, Start 30, Plus 150 and Business 500; a failed reading gives the credit back. With your own AI key the readings don’t use credits."
+              ]
+            },
+            {
+              "title": "What an expense holds",
+              "text": [
+                "Supplier, description, amount with one VAT rate, currency, date, category, document number, payment reference, due date and whether it is paid. There are ten categories, such as material, services, software, travel, fuel or rent. You can attach up to 10 files of 5 MB each: PDF, images, CSV, TXT or XML.",
+                "An outgoing bank payment that isn’t matched to anything can become an expense with one click; the app links the payment and marks the expense paid."
+              ]
+            },
+            {
+              "title": "Where expenses go",
+              "text": [
+                "Expenses appear in the dashboard overviews and in the expense CSV for your accountant. Recording expenses is part of every plan. One VAT rate per expense; a receipt with two rates needs two expenses."
+              ]
+            }
+          ]
+        }
+      },
+      "integrations": {
+        "intl": {
+          "details": [
+            {
+              "title": "API keys and what they can do",
+              "text": [
+                "An owner or admin creates a key under Settings → API keys and chooses its access: read-only, read and write, or read, write and issuing invoices for orders. The full key is shown only once; the app stores just its fingerprint, and you can revoke it at any time. Send it in the Authorization header as a Bearer token.",
+                "With a key you can read and create invoices and drafts, mark them paid, use invoice templates and record projects and time. A key can’t issue or send invoices or download PDFs; the one exception is issuing invoices for shop orders, which needs its own permission and stays within daily limits you set. An order that fails a check is saved as a draft for you to review."
+              ]
+            },
+            {
+              "title": "Webhooks, calendar and RSS",
+              "text": [
+                "Under Settings → Integrations you can add up to 10 webhooks. The app recognises Discord and Slack addresses and formats the message for them; other addresses get JSON signed with the X-Billanta-Signature header. Pick the events, such as invoice paid, viewed, overdue, reminder sent, bank import or a VAT deadline, and send a test message. Delivery is attempted once, with no retries.",
+                "The calendar and RSS addresses contain a secret token of your own. The calendar holds due dates of unpaid invoices and bills."
+              ]
+            },
+            {
+              "title": "AI assistants and limits",
+              "text": [
+                "The MCP server lets an AI assistant read your invoices, contacts, expenses and bank payments, and create contacts, expenses and invoice drafts. It never issues, sends or deletes anything. The setup steps are under Settings → API keys.",
+                "API keys and webhooks are part of the Start plan and higher. API requests per month: Start 1,000, Plus 10,000, Business 50,000; more can be bought as an add-on that doesn’t expire (see Pricing). The calendar and RSS work on every plan."
+              ]
+            }
+          ]
+        }
+      },
+      "companies": {
+        "intl": {
+          "details": [
+            {
+              "title": "How companies are kept apart",
+              "text": [
+                "Each company has its own invoices, contacts, expenses, number series, bank accounts, settings, team and plan. The separation is enforced in the database itself: while you work in one company, the app can only read and write that company’s records. Switching takes one click in the avatar menu or under Settings → My businesses, and the app remembers which company you had open.",
+                "Your role can differ in each company. You can own your sole-trader business, be an admin in a friend’s firm and an accountant for several clients, all under one email and one password."
+              ]
+            },
+            {
+              "title": "Adding a company step by step",
+              "text": [
+                "Go to Settings → My businesses, fill in the name under Add another business, accept the terms and click Create company. You become its owner and land on Business details. Where your country’s register is connected, enter the company or VAT number and the app fills in the name and address. Then set up the bank account and number series and issue the first invoice.",
+                "The tax country is chosen during setup and can be changed until the first invoice is issued."
+              ]
+            },
+            {
+              "title": "Limits and billing",
+              "text": [
+                "You can own up to 10 companies. If you need more, add 10 more slots with a monthly add-on, on any plan (see Pricing). Companies you were invited to don’t count. Each company has its own plan and its own bill; there is no shared subscription for all of them, and documents or contacts can’t be moved from one company to another."
+              ]
+            }
+          ]
+        }
+      },
+      "reminders": {
+        "intl": {
+          "points": [
+            "Overdue reminders are emailed automatically",
+            "Configurable gap between reminders and a maximum count",
+            "Each reminder links to the online invoice",
+            "Reminders stop as soon as the invoice is paid"
+          ],
+          "details": [
+            {
+              "title": "When a reminder goes out",
+              "text": [
+                "Once a day the app looks for issued invoices and proformas that are past their due date and still not fully paid. The first reminder goes out on the first run after the due date, the next ones after the gap you set. By default the gap is 7 days and the maximum is 3 reminders; you can set the gap from 1 to 60 days and the maximum from 1 to 10. Quotes and credit notes never get reminders, and neither do customers without an email address.",
+                "Each reminder is in the invoice’s language and states the remaining amount, the due date and the payment reference, with a link to the online invoice and, where your country has one, a payment QR code. From the second reminder on the wording is firmer. You can rewrite the subject and text in Settings → Customer emails, with variables such as {reminder_no} or {remaining}."
+              ]
+            },
+            {
+              "title": "Plans and manual reminders",
+              "text": [
+                "Automatic reminders are part of the Start plan and higher. On any plan, including Free, you can send a reminder by hand from the invoice detail, even before the due date. The app notifies you about overdue invoices and about each reminder sent.",
+                "Reminders don’t add late-payment interest or fees and are sent by email only. For a formal letter, use the free reminder and payment demand templates."
+              ]
+            }
+          ]
+        }
+      },
+      "emails": {
+        "intl": {
+          "details": [
+            {
+              "title": "What you can set",
+              "text": [
+                "Under Settings → Customer emails you set the sender name your customers see, the reply-to address (your company email by default) and whether you want a blind copy of each email. Then you edit the subject and text of the invoice email and the reminder email, a shared signature and the button colour. A preview shows the result.",
+                "Emails go out from Billanta’s sending address with your name and reply-to, not from your own mail server. The PDF is attached by default, plus any files you marked for sending on the invoice. The email also shows the amount, due date, payment reference and a link to the online invoice, with a payment QR code where your country has one."
+              ]
+            },
+            {
+              "title": "Variables",
+              "text": [
+                "Built-in variables include {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} and {reminder_no}; the full list is in Settings → Variables. You can add up to 30 of your own, for example a contract number, and use them in email texts, the signature and the notes above and below the items. A variable the app doesn’t know stays in the text as you typed it."
+              ]
+            },
+            {
+              "title": "Good to know",
+              "text": [
+                "The email follows the invoice’s language, but your custom text is one version used for every language. Reminder emails carry no attachments, only the link to the invoice. The app records whether an email was delivered or bounced, and tells you when the customer opens the online invoice; it doesn’t track email opens. Email settings are on every plan."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "pages": {
+      "accountants": {
+        "exports": "Invoice and expense CSV and UBL e-invoices, without retyping anything.",
+        "exportsAnswer": "CSV of invoices and expenses for any accounting software, and each invoice as a UBL e-invoice (EN 16931)."
+      }
+    }
   }
 }

@@ -5,7 +5,10 @@ import { AudienceHero, ClosingCta, SectionTitle } from '@/components/audience-pa
 import { EmbedSection } from '@/components/embed-section';
 import { CheckList, NextPages, NumberedSteps } from '@/components/learn-page';
 import { FaqList, IconCards, faqLd } from '@/components/segment-page';
+import { ByCountry } from '@/components/feature-country';
 import { Link } from '@/i18n/navigation';
+import { isHomeCountry } from '@/lib/marketing-copy';
+import { pricingCountries } from '@/lib/pricing-caps';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { CONTACT_EMAIL, SITE_NAME } from '@/lib/site';
 import { REFERRAL_REWARDS } from '@/lib/referral';
@@ -43,6 +46,15 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
     q,
     a: a.replace('{welcome}', String(credits.welcome)).replace('{reward}', String(credits.reward))
   }));
+  // The export lines name EPO, eDane, ISDOC and Pohoda, which only Czech and Slovak firms get; anyone
+  // else reads the CSV and UBL exports instead. The FAQPage data quotes the answer the server renders.
+  const tc = await getTranslations('featureCountry.pages.accountants');
+  const { defaultCountry } = pricingCountries(locale);
+  const EXPORTS_FAQ = 3;
+  const faqForLd = isHomeCountry(defaultCountry) ? faq : faq.map((f, i) => (i === EXPORTS_FAQ ? { ...f, a: tc('exportsAnswer') } : f));
+  const faqShown = faq.map((f, i) =>
+    i === EXPORTS_FAQ ? { ...f, a: <ByCountry defaultCountry={defaultCountry} home={f.a} abroad={tc('exportsAnswer')} /> } : f
+  );
   const mailto = CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('shapeCta.mailSubject'))}` : null;
   const signup = { href: '/signup?for=accountant', label: t('cta') };
 
@@ -55,7 +67,7 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
             [SITE_NAME, '/'],
             [t('title'), '/for-accountants']
           ]),
-          faqLd(faq)
+          faqLd(faqForLd)
         ])}
       />
       <AudienceHero
@@ -69,7 +81,12 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
         items={BENEFITS.map(({ icon, key }) => ({
           icon,
           title: t(`benefits.${key}.title`),
-          body: t(`benefits.${key}.body`, { welcome: credits.welcome, reward: credits.reward })
+          body:
+            key === 'exports' ? (
+              <ByCountry defaultCountry={defaultCountry} home={t('benefits.exports.body')} abroad={tc('exports')} />
+            ) : (
+              t(`benefits.${key}.body`, { welcome: credits.welcome, reward: credits.reward })
+            )
         }))}
       />
 
@@ -96,7 +113,7 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
         }))}
       />
 
-      <FaqList title={t('faqTitle')} faq={faq} />
+      <FaqList title={t('faqTitle')} faq={faqShown} />
 
       {/* The credit rules matter to few readers, so they stay folded. */}
       <details className="mt-4 rounded-xl border border-border bg-card p-4">

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Check } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { DemoCta } from '@/components/demo/demo-cta';
-import { FeatureCountryNote } from '@/components/marketing-country-scope';
+import { FeaturePageBody } from '@/components/feature-country';
+import { copyFor, featureCopies, featureUnavailable } from '@/lib/feature-copy';
 import { marketingCountryFacts } from '@/lib/marketing-facts';
 import { FEATURE_LINKS, FEATURE_PAGES, featureDemo, getFeaturePage, relatedFeaturePages, type FeatureLink } from '@/lib/feature-pages';
 import { getCalculator, getGuide, getReminder, getTemplate, isPublishedIn } from '@/lib/public-tools';
@@ -20,8 +20,6 @@ import { cn } from '@/lib/utils';
  * message keys, so the markup always describes visible text).
  */
 type Params = { locale: string; slug: string };
-type Faq = { q: string; a: string };
-type Detail = { title: string; text: string[] };
 type ResolvedLink = { href: string; label: string };
 
 /**
@@ -75,13 +73,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale, slug } = await params;
   const feature = getFeaturePage(slug);
   if (!feature) return {};
-  const t = await getTranslations({ locale, namespace: 'featurePages' });
-  return publicPageMetadata({
-    locale,
-    path: `/features/${slug}`,
-    title: t(`items.${feature.key}.title`),
-    description: t(`items.${feature.key}.description`)
-  });
+  // The title and snippet of the copy the page renders for the locale's default country.
+  const { defaultCountry, facts } = marketingCountryFacts(locale);
+  const { copy } = copyFor(await featureCopies(locale, feature.key), feature.key, defaultCountry, facts);
+  return publicPageMetadata({ locale, path: `/features/${slug}`, title: copy.title, description: copy.description });
 }
 
 export default async function FeaturePage({ params }: { params: Promise<Params> }) {
@@ -91,20 +86,24 @@ export default async function FeaturePage({ params }: { params: Promise<Params> 
   if (!feature) notFound();
 
   const t = await getTranslations('featurePages');
-  const k = `items.${feature.key}` as const;
-  const points = t.raw(`${k}.points`) as string[];
-  const steps = t.raw(`${k}.steps`) as string[];
-  const faq = t.raw(`${k}.faq`) as Faq[];
+  const tScope = await getTranslations('marketing.features');
   const url = `${SITE_URL}/${locale}/features/${slug}`;
   const demo = featureDemo(feature.key);
   // Only some pages have a longer write-up and hand-picked links; the rest keep the short layout.
-  const details = t.has(`${k}.details`) ? (t.raw(`${k}.details`) as Detail[]) : [];
   const curated = FEATURE_LINKS[feature.key];
   const links: ResolvedLink[] = curated
     ? (await Promise.all(curated.map((l) => resolveLink(l, locale)))).filter((l): l is ResolvedLink => l !== null)
     : relatedFeaturePages(slug).map((r) => ({ href: `/features/${r.slug}`, label: t(`items.${r.key}.name`) }));
   const linksTitle = t(curated ? 'linksTitle' : 'relatedTitle');
+  // Every copy the page can show (Czech/Slovak, international, per QR scheme); the browser picks the
+  // visitor's country's. The server renders the locale's default country, and the markup below quotes
+  // that same copy, so the FAQPage entries are the questions on the page.
   const { defaultCountry, facts } = marketingCountryFacts(locale);
+  const copies = await featureCopies(locale, feature.key);
+  const { copy } = copyFor(copies, feature.key, defaultCountry, facts);
+  const unavailable = await featureUnavailable(locale, feature.key);
+  // Slovak invoices print PAY by square, not the SPAYD code this page is about.
+  const countryNotes = feature.key === 'qr' ? { SK: tScope('qr.sk') } : undefined;
 
   const structuredData = [
     {
@@ -113,94 +112,39 @@ export default async function FeaturePage({ params }: { params: Promise<Params> 
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/${locale}` },
         { '@type': 'ListItem', position: 2, name: t('breadcrumb'), item: `${SITE_URL}/${locale}/features` },
-        { '@type': 'ListItem', position: 3, name: t(`${k}.name`), item: url }
+        { '@type': 'ListItem', position: 3, name: copy.name, item: url }
       ]
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+      mainEntity: copy.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
     }
   ];
 
   return (
     <section className="container py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/features" className="hover:text-foreground">
-          {t('breadcrumb')}
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{t(`${k}.name`)}</span>
-      </nav>
-
-      <div className="mt-4">
-        <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t(`${k}.title`)}</h1>
-        <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t(`${k}.lead`)}</p>
-        <FeatureCountryNote feature={feature.key} facts={facts} defaultCountry={defaultCountry} className="mt-4 max-w-2xl" />
-      </div>
-
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('pointsTitle')}</h2>
-          <ul className="mt-4 space-y-3">
-            {points.map((p) => (
-              <li key={p} className="flex gap-3 text-sm leading-relaxed">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('stepsTitle')}</h2>
-          <ol className="mt-4 space-y-3">
-            {steps.map((s, i) => (
-              <li key={s} className="flex gap-3 text-sm leading-relaxed">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
-                  {i + 1}
-                </span>
-                {s}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-
-      {details.length > 0 && (
-        <div className="mt-12 max-w-3xl space-y-8">
-          {details.map((d) => (
-            <div key={d.title}>
-              <h2 className="text-xl font-bold tracking-tight">{d.title}</h2>
-              {d.text.map((p) => (
-                <p key={p} className="mt-3 leading-relaxed text-muted-foreground">
-                  {p}
-                </p>
-              ))}
+      <FeaturePageBody
+        featureKey={feature.key}
+        facts={facts}
+        defaultCountry={defaultCountry}
+        copies={copies}
+        labels={{ breadcrumb: t('breadcrumb'), pointsTitle: t('pointsTitle'), stepsTitle: t('stepsTitle'), faqTitle: t('faqTitle') }}
+        unavailable={unavailable}
+        countryNotes={countryNotes}
+        middle={
+          <>
+            <div className="mt-10">
+              <Link href="/signup" className={cn(buttonClass.primary, 'w-full px-6 py-3 sm:w-auto')}>
+                {t('cta')}
+              </Link>
+              <p className="mt-2 text-sm text-muted-foreground">{t('ctaNote')}</p>
             </div>
-          ))}
-        </div>
-      )}
-
-      <div className="mt-10">
-        <Link href="/signup" className={cn(buttonClass.primary, 'w-full px-6 py-3 sm:w-auto')}>
-          {t('cta')}
-        </Link>
-        <p className="mt-2 text-sm text-muted-foreground">{t('ctaNote')}</p>
-      </div>
-      {demo && <DemoCta view={demo.view} feature={t(`${k}.name`)} className="mt-6 max-w-3xl" />}
-
-      <div className="mt-14 max-w-3xl border-t border-border pt-8">
-        <h2 className="text-xl font-bold tracking-tight">{t('faqTitle')}</h2>
-        <dl className="mt-4 divide-y divide-border">
-          {faq.map(({ q, a }) => (
-            <div key={q} className="py-4">
-              <dt className="font-medium">{q}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{a}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+            {demo && <DemoCta view={demo.view} feature={copy.name} className="mt-6 max-w-3xl" />}
+          </>
+        }
+      />
 
       <nav aria-label={linksTitle} className="mt-12 border-t border-border pt-8">
         <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{linksTitle}</h2>
