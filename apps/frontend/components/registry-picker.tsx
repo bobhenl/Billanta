@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react';
 import { Globe } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { isLegacyCountry } from '@faktur/cz-compliance';
+import { COUNTRY_REGISTERS, isLegacyCountry } from '@faktur/cz-compliance';
 import { cn } from '@/lib/utils';
 
 /** Company registers the customer typeahead can ask (mirrors the backend's COMPANY_REGISTRIES). */
-export const COMPANY_REGISTRIES = ['auto', 'CZ', 'SK', 'EU', 'DE', 'AT', 'IT', 'PL', 'FR', 'GB', 'NO', 'FI', 'DK', 'CH', 'US', 'WORLD'] as const;
+export const COMPANY_REGISTRIES = ['auto', 'CZ', 'SK', 'EU', 'DE', 'AT', 'IT', 'PL', 'FR', 'GB', 'NO', 'FI', 'DK', 'CH', 'US', ...COUNTRY_REGISTERS, 'WORLD'] as const;
 export type CompanyRegistry = (typeof COMPANY_REGISTRIES)[number];
 
 const STORAGE_KEY = 'billanta.registry';

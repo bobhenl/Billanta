@@ -85,8 +85,9 @@ describe('psd2DefaultCountry', () => {
 describe('customerSearchRegistry', () => {
   it('keeps "auto" (ARES + RPO) for a Czech company only', () => {
     assert.equal(customerSearchRegistry('auto', 'CZ'), 'auto');
-    assert.equal(customerSearchRegistry('auto', 'IE'), 'EU');
-    assert.equal(customerSearchRegistry('auto', 'JP'), 'WORLD');
+    assert.equal(customerSearchRegistry('auto', 'IE'), 'IE');
+    assert.equal(customerSearchRegistry('auto', 'JP'), 'JP');
+    assert.equal(customerSearchRegistry('auto', 'BR'), 'WORLD');
     assert.equal(customerSearchRegistry('auto', 'GB'), 'GB');
     // A register picked by hand stays.
     assert.equal(customerSearchRegistry('CZ', 'JP'), 'CZ');

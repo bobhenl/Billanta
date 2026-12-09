@@ -1,11 +1,12 @@
 import { ForbiddenException, NotFoundException } from "@nestjs/common";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { DbService } from "../db/db.service";
-import { ContactsService, hasSlowPart, registryForCountry, sellerSearchRegistry } from "./contacts.service";
+import { ContactsService, countryRegisterKeys, hasSlowPart, registryForCountry, sellerSearchRegistry } from "./contacts.service";
 import type { SkCompaniesService } from "./sk-companies/sk-companies.service";
 
-const { getSubjectByIcoMock, getRpoSubjectByIcoMock, getRuzSubjectByIcoMock, searchRpoSubjectsMock, searchSubjectsTypeaheadMock, searchGleifMock } = vi.hoisted(() => ({
+const { getSubjectByIcoMock, getRpoSubjectByIcoMock, getRuzSubjectByIcoMock, searchRpoSubjectsMock, searchSubjectsTypeaheadMock, searchGleifMock, searchCountryRegisterMock } = vi.hoisted(() => ({
   searchGleifMock: vi.fn(),
+  searchCountryRegisterMock: vi.fn(),
   getSubjectByIcoMock: vi.fn(),
   getRpoSubjectByIcoMock: vi.fn(),
   getRuzSubjectByIcoMock: vi.fn(),
@@ -22,6 +23,7 @@ vi.mock("@faktur/cz-compliance", async (importOriginal) => ({
   searchRpoSubjects: searchRpoSubjectsMock,
   searchSubjectsTypeahead: searchSubjectsTypeaheadMock,
   searchGleif: searchGleifMock,
+  searchCountryRegister: searchCountryRegisterMock,
 }));
 
 const planLimits = vi.hoisted(() => ({ assertPlanFeature: vi.fn(async () => undefined) }));
@@ -433,11 +435,16 @@ describe("registryForCountry", () => {
     expect(registryForCountry("SK")).toBe("SK");
   });
 
-  it("sends a company outside the EU with no register of its own to the LEI index, never to ARES", () => {
-    expect(registryForCountry("JP")).toBe("WORLD");
-    expect(registryForCountry("nz")).toBe("WORLD");
-    expect(registryForCountry("IE")).toBe("EU");
+  it("sends a pack country to its own register, never to ARES", () => {
+    expect(registryForCountry("JP")).toBe("JP");
+    expect(registryForCountry("nz")).toBe("NZ");
+    expect(registryForCountry("IE")).toBe("IE");
+    expect(registryForCountry("EE")).toBe("EE");
     expect(registryForCountry("GB")).toBe("GB");
+  });
+
+  it("keeps the LEI index and VIES for countries without a pack", () => {
+    expect(registryForCountry("BR")).toBe("WORLD");
   });
 });
 describe("customer name search outside CZ/SK", () => {
@@ -454,7 +461,8 @@ describe("customer name search outside CZ/SK", () => {
   };
 
   beforeEach(() => {
-    for (const m of [getSubjectByIcoMock, getRpoSubjectByIcoMock, searchRpoSubjectsMock, searchSubjectsTypeaheadMock, searchGleifMock]) m.mockReset();
+    for (const m of [getSubjectByIcoMock, getRpoSubjectByIcoMock, searchRpoSubjectsMock, searchSubjectsTypeaheadMock, searchGleifMock, searchCountryRegisterMock]) m.mockReset();
+    searchCountryRegisterMock.mockResolvedValue([GLEIF_HIT]);
     searchSubjectsTypeaheadMock.mockResolvedValue([SUBJECT]);
     searchRpoSubjectsMock.mockResolvedValue([]);
     searchGleifMock.mockResolvedValue([GLEIF_HIT]);
@@ -481,9 +489,9 @@ describe("customer name search outside CZ/SK", () => {
   it("picks the seller's own register when the caller names none", () => {
     expect(sellerSearchRegistry("CZ")).toBe("auto");
     expect(sellerSearchRegistry("SK")).toBe("auto");
-    expect(sellerSearchRegistry("IE")).toBe("EU");
+    expect(sellerSearchRegistry("IE")).toBe("IE");
     expect(sellerSearchRegistry("DE")).toBe("DE");
-    expect(sellerSearchRegistry("JP")).toBe("WORLD");
+    expect(sellerSearchRegistry("JP")).toBe("JP");
   });
 
   it("looks a name typed into EU up in the LEI index of that country, never in ARES or RPO", async () => {
@@ -498,16 +506,84 @@ describe("customer name search outside CZ/SK", () => {
   it("follows an Irish, German or Japanese company's country with no register named, a Czech one keeps ARES", async () => {
     const service = serviceWithEmptyCache();
     await service.search(tenantDb("IE"), "Murphy Holdings", "seller");
-    expect(searchGleifMock).toHaveBeenLastCalledWith("Murphy Holdings", "IE");
+    expect(searchCountryRegisterMock).toHaveBeenLastCalledWith("IE", "Murphy Holdings", expect.any(Object));
     await service.search(tenantDb("DE"), "Siemens Energy", "seller");
     expect(searchGleifMock).toHaveBeenLastCalledWith("Siemens Energy", "DE");
     await service.search(tenantDb("JP"), "Toyota Motor", "seller");
-    expect(searchGleifMock).toHaveBeenLastCalledWith("Toyota Motor");
+    expect(searchCountryRegisterMock).toHaveBeenLastCalledWith("JP", "Toyota Motor", expect.any(Object));
     expect(searchSubjectsTypeaheadMock).not.toHaveBeenCalled();
     expect(searchRpoSubjectsMock).not.toHaveBeenCalled();
 
     const cz = await service.search(tenantDb("CZ"), "Novák Consulting", "seller");
     expect(cz.ares.map((a) => a.legalName)).toContain("Novák Consulting s.r.o.");
     expect(searchSubjectsTypeaheadMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("country registers", () => {
+  const ENV_KEYS = ["ABN_LOOKUP_GUID", "NZBN_API_KEY", "HOUJIN_BANGOU_APP_ID", "CORPORATIONS_CANADA_API_KEY", "CRO_API_EMAIL", "CRO_API_KEY", "KVK_API_KEY"];
+  const saved: Record<string, string | undefined> = {};
+
+  beforeEach(async () => {
+    for (const k of ENV_KEYS) (saved[k] = process.env[k]), delete process.env[k];
+    for (const m of [searchCountryRegisterMock, searchGleifMock, searchSubjectsTypeaheadMock, searchRpoSubjectsMock]) m.mockReset();
+    const real = await vi.importActual<typeof import("@faktur/cz-compliance")>("@faktur/cz-compliance");
+    searchCountryRegisterMock.mockImplementation(real.searchCountryRegister);
+  });
+  afterEach(() => {
+    for (const k of ENV_KEYS) (saved[k] === undefined ? delete process.env[k] : (process.env[k] = saved[k]));
+    vi.unstubAllGlobals();
+  });
+
+  /** Fetch stub that answers every register with nothing and records the URLs. */
+  function stubFetch(body: (url: string) => unknown = () => ({ data: [] })) {
+    const urls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => (urls.push(url), new Response(JSON.stringify(body(url))))));
+    return urls;
+  }
+
+  it("sends an Irish name to the CRO with the configured credentials", async () => {
+    process.env.CRO_API_EMAIL = "owner@example.ie";
+    process.env.CRO_API_KEY = "cro-key";
+    const urls = stubFetch(() => [{ company_num: 123456, company_name: "MURPHY HOLDINGS LIMITED", company_status_desc: "Normal" }]);
+    const hits = await serviceWithEmptyCache().registrySearch("Murphy Holdings", "IE", "all");
+    expect(urls[0]!.startsWith("https://services.cro.ie/cws/companies?")).toBe(true);
+    expect(hits.map((h) => [h.legalName, h.addressCountry])).toEqual([["Murphy Holdings Limited", "IE"]]);
+  });
+
+  it("asks GLEIF of Japan when no corporate-number app ID is configured", async () => {
+    const urls = stubFetch();
+    await serviceWithEmptyCache().registrySearch("Toyota Motor", "JP", "all");
+    expect(urls).toHaveLength(1);
+    expect(new URL(urls[0]!).host).toBe("api.gleif.org");
+    expect(new URL(urls[0]!).searchParams.get("filter[entity.legalAddress.country]")).toBe("JP");
+  });
+
+  it("asks VIES for a Greek EL VAT ID typed into the Greek register", async () => {
+    const urls = stubFetch(() => ({ isValid: true, name: "ACME AE", address: "ODOS 1\n10431 ATHINA" }));
+    const hits = await serviceWithEmptyCache().registrySearch("EL094014201", "GR", "all");
+    expect(urls[0]).toContain("/ms/EL/vat/094014201");
+    expect(hits[0]?.addressCountry).toBe("GR");
+  });
+
+  it("keeps a Czech company on ARES", async () => {
+    stubFetch();
+    searchSubjectsTypeaheadMock.mockResolvedValue([SUBJECT]);
+    searchRpoSubjectsMock.mockResolvedValue([]);
+    const hits = await serviceWithEmptyCache().registrySearch("Novák", registryForCountry("CZ"), "all");
+    expect(hits.map((h) => h.legalName)).toContain("Novák Consulting s.r.o.");
+    expect(searchCountryRegisterMock).not.toHaveBeenCalled();
+  });
+
+  it("reads empty keys as missing", () => {
+    expect(countryRegisterKeys({ KVK_API_KEY: "", ABN_LOOKUP_GUID: "g" })).toEqual({
+      abnGuid: "g",
+      nzbnKey: undefined,
+      houjinAppId: undefined,
+      canadaKey: undefined,
+      croEmail: undefined,
+      croKey: undefined,
+      kvkKey: undefined,
+    });
   });
 });

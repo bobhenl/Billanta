@@ -5,10 +5,11 @@
  * (through `/api/public/company-lookup` or a link-scoped route). No server or
  * client-only imports, so both sides can use it.
  */
+import { COUNTRY_REGISTERS } from '@faktur/cz-compliance';
 import type { CompanyRegistry } from '@/components/registry-picker';
 
 // Same list as COMPANY_REGISTRIES in registry-picker.tsx, repeated so server code never imports a client module.
-const REGISTRIES: readonly string[] = ['CZ', 'SK', 'EU', 'DE', 'AT', 'IT', 'PL', 'FR', 'GB', 'NO', 'FI', 'DK', 'CH', 'US'];
+const REGISTRIES: readonly string[] = ['CZ', 'SK', 'EU', 'DE', 'AT', 'IT', 'PL', 'FR', 'GB', 'NO', 'FI', 'DK', 'CH', 'US', ...COUNTRY_REGISTERS];
 
 /** One company from a public register, in the shape a form fills in. */
 export interface CompanyHit {

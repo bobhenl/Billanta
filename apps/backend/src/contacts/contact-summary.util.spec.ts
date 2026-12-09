@@ -6,7 +6,8 @@ import type { DbService } from "../db/db.service";
 import { summarizeContactInvoices, type ContactSummaryBucket } from "./contact-summary.util";
 import { ContactsService } from "./contacts.service";
 
-vi.mock("@faktur/cz-compliance", () => ({}));
+// contacts.service spreads the register list into COMPANY_REGISTRIES when it loads.
+vi.mock("@faktur/cz-compliance", () => ({ COUNTRY_REGISTERS: [] }));
 
 const TODAY = new Date("2026-10-17T12:00:00");
 

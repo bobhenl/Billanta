@@ -5,6 +5,10 @@ import { clientPortalLinkOf, newShortKey } from "../public-links/public-link";
 import { assertPlanFeature } from "../billing/plan-limits";
 import {
   checkVatPayer,
+  COUNTRY_REGISTERS,
+  searchCountryRegister,
+  type CountryRegister,
+  type CountryRegisterKeys,
   isEuCountry,
   isLegacyCountry,
   type VatPayerCheck,
@@ -58,12 +62,27 @@ import type { UpdateContactDto } from "./dto/update-contact.dto";
 /**
  * Which company register the typeahead asks: "auto" = CZ + SK (plus VIES for
  * prefixed VAT numbers), "none" = own contacts only (the instant first pass),
- * "WORLD" = the global LEI index. DE/AT/IT/US … go to GLEIF filtered by country.
+ * "WORLD" = the global LEI index. DE/AT/IT/US … go to GLEIF filtered by country;
+ * the other country packs to their own register (COUNTRY_REGISTERS, see
+ * company-registers.ts in cz-compliance), GLEIF where there is none.
  */
-export const COMPANY_REGISTRIES = ["auto", "none", "CZ", "SK", "FR", "NO", "PL", "GB", "FI", "DK", "CH", "DE", "AT", "IT", "US", "EU", "WORLD"] as const;
+export const COMPANY_REGISTRIES = ["auto", "none", "CZ", "SK", "FR", "NO", "PL", "GB", "FI", "DK", "CH", "DE", "AT", "IT", "US", ...COUNTRY_REGISTERS, "EU", "WORLD"] as const;
 /** Registers answered by the GLEIF LEI index filtered to that country. */
 const GLEIF_COUNTRIES = new Set(["DE", "AT", "IT", "US"]);
 export type CompanyRegistry = (typeof COMPANY_REGISTRIES)[number];
+
+/** Keys of the registers that need one (.env.example says where to get each). Without one that country asks GLEIF. */
+export function countryRegisterKeys(env: NodeJS.ProcessEnv = process.env): CountryRegisterKeys {
+  return {
+    abnGuid: env.ABN_LOOKUP_GUID || undefined,
+    nzbnKey: env.NZBN_API_KEY || undefined,
+    houjinAppId: env.HOUJIN_BANGOU_APP_ID || undefined,
+    canadaKey: env.CORPORATIONS_CANADA_API_KEY || undefined,
+    croEmail: env.CRO_API_EMAIL || undefined,
+    croKey: env.CRO_API_KEY || undefined,
+    kvkKey: env.KVK_API_KEY || undefined,
+  };
+}
 
 /**
  * Which half of a register search to run. A name search in "auto" asks ARES
@@ -127,8 +146,9 @@ const VAT_CHECK_RETRY_MS = 10 * 60 * 1000;
 /**
  * Which register a country's companies are looked up in. CZ (the default
  * country of every form) stays "auto" so a Slovak company typed into a
- * fresh form is still found; a blank country searches CZ + SK, and a country
- * outside the EU with no register of its own goes to the global LEI index.
+ * fresh form is still found; a blank country searches CZ + SK, every country
+ * pack its own register, the rest of the EU VIES and the rest of the world
+ * the global LEI index.
  */
 export function registryForCountry(country: string | null | undefined): CompanyRegistry {
   const c = (country ?? "").trim().toUpperCase();
@@ -630,7 +650,8 @@ export class ContactsService {
     const vat = parseVatId(q);
     const czSkVat = vat && (vat.country === "CZ" || vat.country === "SK");
     let hits: RegistryHit[] | null = null;
-    if (vat && !czSkVat && (registry === "auto" || registry === "EU" || registry === vat.country)) {
+    // VIES says EL for Greece, the register list GR.
+    if (vat && !czSkVat && (registry === "auto" || registry === "EU" || registry === vat.country || (registry === "GR" && vat.country === "EL"))) {
       hits = vat.country === "PL" ? await lookupPoland(vat.number) : await lookupVies(q);
     } else if (registry === "EU" && vat) {
       hits = await lookupVies(q);
@@ -653,6 +674,8 @@ export class ContactsService {
       hits = q.length >= 2 ? ((await searchCompaniesHouse(q, process.env.COMPANIES_HOUSE_API_KEY)) ?? (await searchGleif(q, "GB"))) : [];
     } else if (GLEIF_COUNTRIES.has(registry)) {
       hits = q.length >= 3 ? await searchGleif(q, registry) : [];
+    } else if ((COUNTRY_REGISTERS as readonly string[]).includes(registry)) {
+      hits = await searchCountryRegister(registry as CountryRegister, q, countryRegisterKeys());
     } else if (registry === "WORLD") {
       hits = q.length >= 3 ? await searchGleif(q) : [];
     }

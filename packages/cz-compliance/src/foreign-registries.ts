@@ -12,10 +12,12 @@
  * - FI — PRH / YTJ open data (avoindata.prh.fi; name or Y-tunnus; CC BY 4.0)
  * - DK — cvrapi.dk (name or CVR; free tier, best match only)
  * - CH — UID register public web service (uid-wse.admin.ch; name or CHE number)
+ *
+ * The registers of the other country packs are in company-registers.ts.
  */
 
 export interface RegistryHit {
-  registry: 'FR' | 'NO' | 'PL' | 'VIES' | 'GLEIF' | 'GB' | 'FI' | 'DK' | 'CH';
+  registry: 'FR' | 'NO' | 'PL' | 'VIES' | 'GLEIF' | 'GB' | 'FI' | 'DK' | 'CH' | 'EE' | 'LV' | 'LT' | 'SG' | 'HK' | 'RO' | 'AU' | 'NZ' | 'JP' | 'CA' | 'IE' | 'NL';
   /** National registration number (SIREN, org.nr, NIP …), when the register has one. */
   regNumber: string | null;
   vatId: string | null;

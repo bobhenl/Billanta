@@ -20,9 +20,10 @@ describe("planBuyerLookup", () => {
   });
 
   it("never sends a pack company's number to ARES", () => {
-    // NL KvK numbers are 8 digits like an IČO; "auto" would ask ARES.
-    expect(planBuyerLookup({ companyId: "12345678" }, "NL")).toEqual({ kind: "none" });
-    expect(planBuyerLookup({ companyId: "12345678" }, "AU")).toEqual({ kind: "none" });
+    // NL KvK numbers are 8 digits like an IČO; "auto" would ask ARES. They go to their own register.
+    expect(planBuyerLookup({ companyId: "12345678" }, "NL")).toEqual({ kind: "registry", query: "12345678", registry: "NL" });
+    expect(planBuyerLookup({ companyId: "12345678" }, "AU")).toEqual({ kind: "registry", query: "12345678", registry: "AU" });
+    expect(planBuyerLookup({ companyId: "10137319" }, "EE")).toEqual({ kind: "registry", query: "10137319", registry: "EE" });
   });
 
   it("keeps CZ and SK buyers on ARES / RPO", () => {
@@ -71,7 +72,7 @@ describe("lookupBuyer", () => {
 
   it("skips the registers when no capability fits", async () => {
     const contacts = { lookupById: vi.fn(), registrySearch: vi.fn() };
-    expect(await lookupBuyer(fakeDb([]) as never, contacts as never, { companyId: "51 824 753 556" }, "AU")).toEqual({ status: "skipped" });
+    expect(await lookupBuyer(fakeDb([]) as never, contacts as never, { companyId: "12345678" }, "BR")).toEqual({ status: "skipped" });
     expect(contacts.registrySearch).not.toHaveBeenCalled();
     expect(contacts.lookupById).not.toHaveBeenCalled();
   });
