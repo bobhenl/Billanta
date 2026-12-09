@@ -121,6 +121,62 @@ export function outsideScope(country: string, scope: readonly string[] | undefin
   return !!scope?.length && !scope.includes(country.toUpperCase());
 }
 
+/** The two countries the original copy of the public pages was written for. */
+export const isHomeCountry = (country: string): boolean => {
+  const code = country.toUpperCase();
+  return code === 'CZ' || code === 'SK';
+};
+
+/**
+ * Which copy of a feature page (lib/feature-pages.ts) a country reads:
+ * `home` is the Czech/Slovak text in `featurePages.items.<key>`, the others
+ * are overlays in `featureCountry.items.<key>.<variant>`. null means the
+ * country does not get the feature at all: its card leaves /features and
+ * its page shows a note pointing to what the country gets instead.
+ */
+export type FeatureVariant = 'home' | 'intl' | 'epc' | 'swiss';
+
+/** Pages whose CZ/SK copy names Czech banks, registers, laws or prices, and which have an `intl` overlay. */
+export const FEATURE_INTL_KEYS: readonly string[] = [
+  'registry',
+  'requirements',
+  'bankMatching',
+  'bankSync',
+  'accounting',
+  'currencies',
+  'aiPrefill',
+  'expenses',
+  'integrations',
+  'companies',
+  'reminders',
+  'emails'
+];
+
+export function featureVariant(key: string, country: string, facts: { qr: QrVariant | null; netIncome: boolean }): FeatureVariant | null {
+  const home = isHomeCountry(country);
+  switch (key) {
+    case 'qr':
+      if (home) return 'home';
+      return facts.qr === 'swiss' ? 'swiss' : facts.qr === 'epc' ? 'epc' : null;
+    case 'isdoc':
+    case 'vat':
+      return home ? 'home' : null;
+    // Worked out with the Czech sole-trader rules only, so Slovakia does not get it either.
+    case 'taxEstimate':
+      return facts.netIncome ? 'home' : null;
+    default:
+      return home || !FEATURE_INTL_KEYS.includes(key) ? 'home' : 'intl';
+  }
+}
+
+/** The page a country without the feature is pointed to instead. */
+export const FEATURE_INSTEAD: Readonly<Record<string, string>> = {
+  qr: 'card-payments',
+  isdoc: 'accountant-export',
+  vat: 'accountant-export',
+  taxEstimate: 'expense-tracking'
+};
+
 /** The law the invoice templates follow: Slovak on the sk pages, Czech in every other language (lib/public-tools.ts). */
 export const templateLawCountry = (locale: string): 'CZ' | 'SK' => (locale === 'sk' ? 'SK' : 'CZ');
 

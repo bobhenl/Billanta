@@ -2,12 +2,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  FEATURE_INSTEAD,
   FEATURE_SCOPES,
   bankVariant,
   compareMarketCountry,
   countriesAnswer,
   featureDescriptionKey,
   featureTitleKey,
+  featureVariant,
   homeFaqKeys,
   homeFeatureKeys,
   outsideScope,
@@ -184,6 +186,42 @@ describe('CZ / SK only features', () => {
   it('labels the templates and the comparison with the locale’s own market', () => {
     assert.deepEqual([templateLawCountry('sk'), templateLawCountry('cs'), templateLawCountry('de')], ['SK', 'CZ', 'CZ']);
     assert.deepEqual([compareMarketCountry('sk'), compareMarketCountry('en')], ['SK', 'CZ']);
+  });
+});
+
+describe('featureVariant', () => {
+  const epc = { qr: 'epc' as const, netIncome: false };
+  const none = { qr: null, netIncome: false };
+
+  it('keeps the Czech and Slovak copy for CZ and SK, whatever the facts say', () => {
+    for (const key of ['qr', 'isdoc', 'vat', 'registry', 'bankSync', 'recurring']) {
+      assert.equal(featureVariant(key, 'cz', none), 'home');
+      assert.equal(featureVariant(key, 'SK', none), 'home');
+    }
+  });
+
+  it('drops the CZ/SK-only features elsewhere and says where to go instead', () => {
+    for (const key of ['isdoc', 'vat']) {
+      assert.equal(featureVariant(key, 'IE', epc), null);
+      assert.ok(FEATURE_INSTEAD[key]);
+    }
+  });
+
+  it('gives the tax estimate only where the Czech sole-trader rules apply, Slovakia included', () => {
+    assert.equal(featureVariant('taxEstimate', 'CZ', { qr: 'cz', netIncome: true }), 'home');
+    assert.equal(featureVariant('taxEstimate', 'SK', { qr: 'sk', netIncome: false }), null);
+  });
+
+  it('describes the QR code the country really prints, or none', () => {
+    assert.equal(featureVariant('qr', 'IE', epc), 'epc');
+    assert.equal(featureVariant('qr', 'CH', { qr: 'swiss', netIncome: false }), 'swiss');
+    assert.equal(featureVariant('qr', 'US', none), null);
+  });
+
+  it('swaps the Czech banks, registers and laws for the international copy', () => {
+    assert.equal(featureVariant('bankMatching', 'IE', epc), 'intl');
+    assert.equal(featureVariant('registry', 'us', none), 'intl');
+    assert.equal(featureVariant('recurring', 'US', none), 'home');
   });
 });
 

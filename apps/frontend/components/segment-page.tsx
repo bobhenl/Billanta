@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { Plus } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -10,7 +10,7 @@ type Icon = ComponentType<{ className?: string }>;
  * /events), which are otherwise plain copy: a grid of icon cards and an FAQ
  * whose entries the page also emits as FAQPage data.
  */
-export function IconCards({ items }: { items: { icon: Icon; title: string; body: string }[] }) {
+export function IconCards({ items }: { items: { icon: Icon; title: string; body: ReactNode }[] }) {
   return (
     <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(({ icon: Icon, title, body }) => (
@@ -26,7 +26,7 @@ export function IconCards({ items }: { items: { icon: Icon; title: string; body:
   );
 }
 
-export function FaqList({ title, faq }: { title: string; faq: { q: string; a: string }[] }) {
+export function FaqList({ title, faq }: { title: string; faq: { q: string; a: ReactNode }[] }) {
   return (
     <>
       <h2 className="mt-12 text-xl font-bold tracking-tight">{title}</h2>
@@ -36,7 +36,7 @@ export function FaqList({ title, faq }: { title: string; faq: { q: string; a: st
 }
 
 /** The one FAQ accordion of the public site (home, pricing, segment pages), so every FAQ opens and closes the same way. */
-export function FaqAccordion({ faq, className }: { faq: { q: string; a: string }[]; className?: string }) {
+export function FaqAccordion({ faq, className }: { faq: { q: string; a: ReactNode }[]; className?: string }) {
   return (
     <div className={cn('divide-y divide-border overflow-hidden rounded-xl border border-border bg-card', className)}>
       {faq.map(({ q, a }) => (

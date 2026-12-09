@@ -16,6 +16,7 @@ import type { AbstractIntlMessages } from 'next-intl';
 const SERVER_ONLY = [
   'legal',
   'featurePages',
+  'featureCountry',
   'municipalityPages',
   'comparePage',
   'pricing',
