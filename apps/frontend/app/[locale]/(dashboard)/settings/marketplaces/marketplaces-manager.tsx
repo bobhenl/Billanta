@@ -8,6 +8,7 @@ import { toast } from '@/components/toaster';
 import { Link } from '@/i18n/navigation';
 import { formatDate } from '@/lib/invoice-ui';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
+import { marketplaceOrder } from '@/lib/integration-catalog';
 import { cn } from '@/lib/utils';
 import { connectWithKeys, disconnect, listOrders, startAllegro, syncNow, updateConnection } from './actions';
 import {
@@ -41,12 +42,13 @@ function formatDateTime(value: string | null, locale: string): string | null {
  * OSS, auto-issue with its daily cap, and the last orders it saw. Orders
  * become drafts unless an owner or admin turned auto-issue on.
  */
-export function MarketplacesManager({ initial, canEdit }: { initial: MarketplacesOverview; canEdit: boolean }) {
+export function MarketplacesManager({ initial, country, canEdit }: { initial: MarketplacesOverview; country: string; canEdit: boolean }) {
   const t = useTranslations('settings.marketplaces');
   const [connections, setConnections] = useState(initial.connections.filter((c) => c.status !== 'pending'));
   const [pending, start] = useTransition();
   // A server with only the Allegro sandbox app (development) still offers Allegro, sandbox only.
-  const offered = MARKETPLACE_IDS.filter((id) => initial.available[id] || (id === 'allegro' && initial.available.allegroSandbox));
+  // The company's own market first: eMAG for a Romanian shop, Kaufland for a German one.
+  const offered = marketplaceOrder(MARKETPLACE_IDS.filter((id) => initial.available[id] || (id === 'allegro' && initial.available.allegroSandbox)), country);
 
   const errorText = (code: string) => (t.has(`errors.${code}`) ? t(`errors.${code}`) : t('errors.generic'));
   const run = <T,>(action: () => Promise<Result<T>>, done: (data: T) => void) =>

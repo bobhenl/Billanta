@@ -20,7 +20,7 @@ export async function createApiKey(name: string, access: ApiKeyAccess = 'full'):
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: name.trim(), scopes: SCOPES[access] })
     });
-    revalidatePath('/[locale]/(dashboard)/settings/api-keys', 'page');
+    revalidatePath('/[locale]/(dashboard)/settings/integrations/api-keys', 'page');
     return { ok: true, data: { ...data, lastUsedAt: null, revokedAt: null } };
   } catch (error) {
     return { ok: false, error: backendMessage(error) };
@@ -31,7 +31,7 @@ export async function createApiKey(name: string, access: ApiKeyAccess = 'full'):
 export async function revokeApiKey(id: string): Promise<Result<{ id: string; revokedAt: string }>> {
   try {
     const data = await apiFetch<{ id: string; revokedAt: string }>(`/api/v1/api-keys/${encodeURIComponent(id)}`, { method: 'DELETE' });
-    revalidatePath('/[locale]/(dashboard)/settings/api-keys', 'page');
+    revalidatePath('/[locale]/(dashboard)/settings/integrations/api-keys', 'page');
     return { ok: true, data };
   } catch (error) {
     return { ok: false, error: backendMessage(error) };

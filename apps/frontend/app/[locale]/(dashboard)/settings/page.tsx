@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Bell, BellRing, Blocks, Bot, Braces, Briefcase, Building2, Calculator, Coins, CreditCard, DatabaseBackup, Download, FileSliders, Flag, FolderInput, Gift, Globe, Hash, History, ChevronRight, KeyRound, LockKeyhole, Mail, MessageCircle, Plug, Receipt, ShieldCheck, Store, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
+import { Bell, BellRing, Blocks, Bot, Braces, Briefcase, Building2, Calculator, Coins, CreditCard, DatabaseBackup, Download, FileSliders, Flag, FolderInput, Gift, Globe, Hash, History, ChevronRight, LockKeyhole, Mail, MessageCircle, Plug, Receipt, ShieldCheck, Store, UserCog, Users, Wallet, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { countryFeatures, isLegacyCountry } from '@faktur/cz-compliance';
@@ -64,9 +64,8 @@ const GROUPS: { key: string; items: { key: string; href: string; icon: LucideIco
       { key: 'channels', href: '/settings/channels', icon: MessageCircle },
       { key: 'ai', href: '/settings/ai', icon: Bot },
       { key: 'marketplaces', href: '/settings/marketplaces', icon: Store },
-      { key: 'integrations', href: '/settings/integrations', icon: Webhook },
-      { key: 'apiKeys', href: '/settings/api-keys', icon: KeyRound },
-      { key: 'connectedApps', href: '/settings/connected-apps', icon: Plug }
+      // One "Integrace a API" row: apps, the AI assistant, API keys and webhooks are tabs inside it.
+      { key: 'integrations', href: '/settings/integrations', icon: Plug }
     ]
   }
 ];
@@ -96,6 +95,9 @@ export default async function SettingsPage() {
   const genericTitle = new Set<string>();
   if (tenant && !isLegacyCountry(taxCountryOf(tenant))) genericTitle.add('companies');
   const manager = !access || canManage(access.role);
+  // A role that may use API keys but not the rest still gets the row, straight to its own tab.
+  const integrationsHref = hidden.has('integrations') && !hidden.has('apiKeys') ? '/settings/integrations/api-keys' : null;
+  if (integrationsHref) hidden.delete('integrations');
   const groups = GROUPS.map((group) => ({ ...group, items: group.items.filter((item) => !hidden.has(item.key)) })).filter((group) => group.items.length > 0);
 
   return (
@@ -110,7 +112,7 @@ export default async function SettingsPage() {
           <ul className="mt-2 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
             {group.items.map(({ key, href, icon: Icon }) => (
               <li key={key}>
-                <Link href={href} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-accent/50">
+                <Link href={key === 'integrations' && integrationsHref ? integrationsHref : href} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-accent/50">
                   <Icon className="h-5 w-5 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-bold">{t(`items.${key}.${genericTitle.has(key) ? 'titleGeneric' : 'title'}`)}</span>

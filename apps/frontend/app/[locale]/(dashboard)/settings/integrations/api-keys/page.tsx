@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
-import { TwoFactorNotice } from '@/components/two-factor-notice';
-import { SettingsHeader } from '@/components/settings-header';
 import { apiFetch, NotSignedInError } from '@/lib/api-client';
 import { canManage, fetchMayEditSettings, fetchMyRole, fetchUsage } from '@/lib/tenant';
 import { lockOf } from '@/lib/usage';
@@ -12,14 +10,15 @@ import { ApiKeysManager, type ApiKeyListItem } from './api-keys-manager';
 import { settingsGate } from '@/components/settings-gate';
 import { publicApiBase } from '@/lib/public-api';
 import { Link } from '@/i18n/navigation';
-import { Bot, ChevronRight } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
+import { AssistantConnections, type AssistantConnection } from '../assistant/assistant-connections';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('settings.apiKeys');
   return { title: t('title') };
 }
 
-/** Settings → API klíče: the tenant's own public-API keys. */
+/** Integrace a API → API klíče: the company's own public-API keys. The AI assistant has its own tab. */
 export default async function ApiKeysSettingsPage() {
   const gate = await settingsGate('apiKeys');
   if (gate) return gate;
@@ -30,8 +29,13 @@ export default async function ApiKeysSettingsPage() {
 
   let keys: ApiKeyListItem[];
   let role: string | null;
+  let assistants: AssistantConnection[] | null = null;
   try {
     [keys, role] = await Promise.all([apiFetch<ApiKeyListItem[]>('/api/v1/api-keys'), fetchMyRole()]);
+    // Assistants signed in over OAuth hold tokens like keys do, so they are listed here too.
+    assistants = await apiFetch<{ apps: (AssistantConnection & { assistant?: boolean })[] }>('/api/v1/platform-connections')
+      .then((r) => r.apps.filter((a) => a.assistant))
+      .catch(() => null);
   } catch (error) {
     if (error instanceof NotSignedInError) redirect({ href: '/login', locale });
     return <Banner tone="err" title={t('loadError')} className="mt-6" />;
@@ -46,9 +50,8 @@ export default async function ApiKeysSettingsPage() {
   const requests = usage?.apiRequests;
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <SettingsHeader title={t('title')} description={t('description')} />
-      <TwoFactorNotice className="mt-4" />
+    <div>
+      <p className="mt-4 text-sm text-muted-foreground">{t('description')}</p>
       {(lock || requests?.limit != null) && (
         <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           {lock ? <PlanLock plan={lock} /> : requests?.limit != null && <span>{tPlan('apiRequests', { used: requests.used, limit: requests.limit })}</span>}
@@ -60,15 +63,14 @@ export default async function ApiKeysSettingsPage() {
         </Banner>
       )}
       <ApiKeysManager initialKeys={keys} apiBase={apiBase} readOnly={!editable} />
-      <Link href="/settings/api-keys/mcp" className="mt-4 flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary sm:p-5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-          <Bot className="h-5 w-5" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-bold">{t('mcp.linkTitle')}</span>
-          <span className="block text-sm text-muted-foreground">{t('mcp.linkDescription')}</span>
-        </span>
-        <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+      {assistants && assistants.length > 0 && (
+        <div className="mt-4">
+          <AssistantConnections initial={assistants} canRevoke={canManage(role)} />
+        </div>
+      )}
+      <Link href="/developers" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+        <BookOpen className="h-4 w-4" aria-hidden="true" />
+        {t('docsLink')}
       </Link>
     </div>
   );

@@ -33,9 +33,9 @@ function hrefOf(item: AuditItem): string | null {
     case 'import':
       return '/settings/import';
     case 'api_key':
-      return '/settings/api-keys';
+      return '/settings/integrations/api-keys';
     case 'oauth_app':
-      return '/settings/connected-apps';
+      return '/settings/integrations#connected';
   }
 }
 
@@ -153,6 +153,7 @@ export function AuditLogList({
 
   const actor = (item: AuditItem) => {
     if (item.actor === 'ai') return { icon: Bot, name: t('actor.ai') };
+    if (item.actor === 'assistant') return { icon: Bot, name: t('actor.assistant') };
     if (item.actor === 'api_key') return { icon: KeyRound, name: t('actor.api_key') };
     if (item.actor === 'system') return { icon: Server, name: t('actor.system') };
     if (item.actor === 'customer') return { icon: UserPen, name: t('actor.customer') };

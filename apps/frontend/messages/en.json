@@ -1677,7 +1677,7 @@
           "read": "Read-only",
           "readHint": "The key can only read data (GET). Creating, updating or deleting returns 403. Good for reports and integrations that change nothing.",
           "orders": "Read, write and issue order invoices",
-          "ordersHint": "Like read and write, and it may also issue invoices for paid orders (POST /api/v1/invoices/from-order), but only after you switch order issuing on in Settings → Connected apps."
+          "ordersHint": "Like read and write, and it may also issue invoices for paid orders (POST /api/v1/invoices/from-order), but only after you switch order issuing on in Settings → Integrations & API → Apps."
         }
       },
       "reveal": {
@@ -1706,53 +1706,8 @@
       "readOnlyBadge": "Read-only",
       "twoFactorRequired": "API keys can only be created with two-factor authentication.",
       "planRequired": "This feature is part of a higher plan. Pick one under Plan and billing.",
-      "mcp": {
-        "linkTitle": "MCP / AI assistants",
-        "linkDescription": "Connect Claude, Cursor or another AI assistant to Billanta with an API key.",
-        "title": "MCP / AI assistants",
-        "description": "Over MCP, an AI assistant can read your Billanta data and prepare drafts. All it needs is an API key.",
-        "backToKeys": "Back to API keys",
-        "url": {
-          "title": "MCP server URL",
-          "description": "Give this URL to your assistant. The key goes in the Authorization header."
-        },
-        "step1": {
-          "title": "Create an API key",
-          "body": "Generate a new key under API keys. If the assistant should only read and answer questions, tick Read-only. To create contacts, invoice drafts and expenses it needs a read+write key.",
-          "link": "Go to API keys"
-        },
-        "step2": {
-          "title": "Connect the assistant",
-          "claudeCode": "Claude Code: run this command in a terminal and put your key in place of sk_live_...",
-          "desktop": "Claude Desktop, Cursor and others: add this entry to the MCP server config. The key only goes into the BILLANTA_API_KEY variable.",
-          "desktopHint": "In Claude Desktop the config is under Settings → Developer → Edit config, in Cursor under Settings → MCP. Restart the app after saving. mcp-remote is fetched by npx, so Node.js must be installed."
-        },
-        "step3": {
-          "title": "Try it",
-          "body": "Ask for example: \"Which invoices are overdue?\" or \"Draft an invoice for Novák s.r.o. for 10 hours of consulting.\" You will find the draft among your invoices with the status Pending review.",
-          "bodyGeneric": "Ask for example: \"Which invoices are overdue?\" or \"Draft an invoice for {customer} for 10 hours of consulting.\" You will find the draft among your invoices with the status Pending review."
-        },
-        "can": {
-          "title": "What the assistant can do",
-          "read": "Read invoices, contacts, expenses, bank transactions and the dashboard summary.",
-          "contacts": "Create and edit contacts and look a company up in the business register.",
-          "drafts": "Prepare or edit an invoice draft. The draft waits for your review.",
-          "expenses": "Record an expense for you to check.",
-          "settings": "Edit basic company details and invoice settings, such as due days or number formats."
-        },
-        "cannot": {
-          "title": "What the assistant cannot do",
-          "issue": "Issue or send an invoice, or mark it as sent. You always do that yourself in the app.",
-          "bank": "Change the bank account, payment details or the e-mail invoices are sent from.",
-          "delete": "Delete anything.",
-          "admin": "Manage API keys, the team, billing or webhooks."
-        },
-        "security": {
-          "title": "Treat the key like a password",
-          "body": "Anyone with your key can see your company data. Keep it out of shared files and repositories. If it leaks, revoke it under API keys straight away and create a new one."
-        }
-      },
-      "ordersBadge": "issues order invoices"
+      "ordersBadge": "issues order invoices",
+      "docsLink": "API documentation for developers"
     },
     "backup": {
       "title": "Backup destinations",
@@ -1973,8 +1928,8 @@
           "description": "Placeholders for emails and notes"
         },
         "integrations": {
-          "title": "Integrations",
-          "description": "Calendar, RSS and webhooks"
+          "title": "Integrations & API",
+          "description": "Apps, AI assistant, API keys and webhooks"
         },
         "paymentMethods": {
           "title": "Payment methods",
@@ -3268,7 +3223,7 @@
         "title": "Calendar & RSS",
         "hint": "A secret address you add to Google Calendar, Outlook or Apple Calendar (Add calendar → From URL). It refreshes by itself and contains the tax and insurance deadlines enabled on your dashboard, due dates of your unpaid invoices and bills to pay.",
         "off": "Calendar and RSS are off. Switching them on gives you a private address known only to whoever you share it with.",
-        "enable": "Create address",
+        "enable": "Create URL",
         "calendar": "Calendar (iCal)",
         "calendarHint": "Tax deadlines, due dates of issued invoices and bills to pay, a year ahead. Calendar apps fetch it roughly every 6 hours.",
         "rss": "Invoice RSS",
@@ -3304,13 +3259,6 @@
           "slack": "Slack",
           "json": "JSON"
         }
-      },
-      "api": {
-        "title": "REST API",
-        "hint": "The API reads invoices and creates invoice drafts, templates, projects and time entries from your e-shop or own system.",
-        "description": "Create an API key to connect an e-shop, CRM or your own scripts. The documentation lists every endpoint.",
-        "keys": "Manage API keys",
-        "docs": "API documentation"
       }
     },
     "paymentMethods": {
@@ -4440,7 +4388,250 @@
         "auto": "Automatic (by your country)"
       }
     },
-    "notAvailableIn": "This part isn't available for companies in {country}."
+    "notAvailableIn": "This part isn't available for companies in {country}.",
+    "integrationsHub": {
+      "title": "Integrations & API",
+      "description": "Apps, the AI assistant, API keys and webhooks in one place.",
+      "tabs": {
+        "label": "Integration sections",
+        "apps": "Apps",
+        "assistant": "AI assistant",
+        "apiKeys": "API keys",
+        "webhooks": "Webhooks"
+      },
+      "apps": {
+        "catalogTitle": "What you can connect",
+        "catalogHint": "Only services Billanta really works with. The ones for your company’s country come first.",
+        "home": "For your country",
+        "coming": "Coming soon",
+        "items": {
+          "assistant": {
+            "title": "AI assistant",
+            "description": "Claude, Cursor and other MCP assistants read your data and prepare drafts.",
+            "steps": "Add a custom connector with the MCP URL and sign in."
+          },
+          "fio": {
+            "title": "Fio banka",
+            "description": "Account transactions arrive on their own and payments are matched to invoices.",
+            "steps": "Create an API token in Fio internet banking and paste it under Bank."
+          },
+          "psd2": {
+            "title": "Banks via PSD2",
+            "description": "Read-only connection to your bank account through Enable Banking.",
+            "steps": "Under Bank, pick your bank and approve access in its online banking."
+          },
+          "bankStatements": {
+            "title": "Bank statements",
+            "description": "Upload a statement from any bank as a file and payments are matched.",
+            "steps": "Under Bank, upload a CSV, GPC, CAMT.053 or MT940 file."
+          },
+          "stripe": {
+            "title": "Card payments",
+            "description": "Your customer pays the invoice by card through your Stripe account.",
+            "steps": "Under Payment methods, paste your Stripe key."
+          },
+          "paypal": {
+            "title": "PayPal",
+            "description": "PayPal payments come in as transactions and are matched to invoices.",
+            "steps": "Under Bank, connect PayPal with its API credentials."
+          },
+          "allegro": {
+            "title": "Allegro",
+            "description": "Allegro orders become invoice drafts.",
+            "steps": "Under Marketplaces, click Connect and sign in to Allegro."
+          },
+          "kaufland": {
+            "title": "Kaufland",
+            "description": "Kaufland Marketplace orders as invoice drafts.",
+            "steps": "Under Marketplaces, paste the keys from the Kaufland Seller Portal."
+          },
+          "emag": {
+            "title": "eMAG",
+            "description": "eMAG orders as invoice drafts; the invoice is uploaded back to the order.",
+            "steps": "Under Marketplaces, enter your eMAG API login and allow our IP address."
+          },
+          "payouts": {
+            "title": "Platform payouts",
+            "description": "Payouts from sales platforms turned into accounting documents.",
+            "steps": "Under Platform payouts, upload the platform’s export."
+          },
+          "creatorPayouts": {
+            "title": "Herohero and Forendors",
+            "description": "Income from supporters as documents for your accounts.",
+            "steps": "Under Platform payouts, upload the export from Herohero or Forendors."
+          },
+          "shopApps": {
+            "title": "Online shop or your own app",
+            "description": "Apps connect with “Connect Billanta” or through the REST API.",
+            "steps": "Developers will find the steps in the API documentation."
+          },
+          "calendar": {
+            "title": "Calendar and RSS",
+            "description": "Invoice due dates in your calendar and new invoices in an RSS reader.",
+            "steps": "Create the URL below and add it to your calendar."
+          },
+          "chat": {
+            "title": "Discord and Slack",
+            "description": "A message in your channel when someone pays or opens an invoice.",
+            "steps": "Under Webhooks, paste the webhook URL from Discord or Slack."
+          },
+          "chatBots": {
+            "title": "Telegram and WhatsApp",
+            "description": "Dictate or type an invoice in a chat and a draft is created.",
+            "steps": "Link your account under Channels."
+          },
+          "accounting": {
+            "title": "POHODA and Money S3",
+            "description": "Documents for your accountant in a format their software reads.",
+            "steps": "Under Exports, pick the format and period."
+          },
+          "backup": {
+            "title": "Backup to Google Drive or SFTP",
+            "description": "Regular encrypted backup of all your data outside Billanta.",
+            "steps": "Under Backups, connect Google Drive or enter an SFTP server."
+          }
+        }
+      },
+      "assistant": {
+        "title": "AI assistant",
+        "loadError": "The assistant settings could not be loaded.",
+        "connect": {
+          "title": "Connect your assistant",
+          "description": "The easiest way is to add Billanta as a custom connector with this URL and sign in. No key to copy.",
+          "clients": {
+            "claude": {
+              "title": "Claude.ai and Claude Desktop",
+              "steps": "Settings → Connectors → Add custom connector. Paste the URL above and click Connect."
+            },
+            "claudeCode": {
+              "title": "Claude Code",
+              "steps": "Run this command in a terminal, then type /mcp in Claude Code and pick billanta."
+            },
+            "cursor": {
+              "title": "Cursor",
+              "steps": "Settings → MCP → Add new MCP server, or put this entry in mcp.json. Cursor then offers to sign in."
+            },
+            "other": {
+              "title": "Other assistants",
+              "steps": "Any client that supports remote MCP servers over HTTP with OAuth sign-in just needs the URL above."
+            }
+          },
+          "signIn": "After you connect, Billanta opens. Sign in, pick the company and approve access. Only an owner or admin can connect a company.",
+          "try": "Then ask, for example: “Which invoices are overdue?” or “Prepare an invoice for Novák s.r.o. for 10 hours of consulting.” You will find the draft among invoices marked Awaiting review.",
+          "tryGeneric": "Then ask, for example: “Which invoices are overdue?” or “Prepare an invoice for {customer} for 10 hours of consulting.” You will find the draft among invoices marked Awaiting review."
+        },
+        "abilities": {
+          "title": "What the assistant can do",
+          "stateOff": "Extended permissions are off. The assistant can do the safe basics only.",
+          "stateOn": "Extended permissions on: {n, plural, one {# extra} other {# extra}}.",
+          "contactsLimited": "The assistant sees only {n, plural, one {# selected contact} other {# selected contacts}}.",
+          "open": "Extended permissions",
+          "change": "Change permissions",
+          "switchOff": "Turn all off",
+          "switchedOff": "Extended permissions are off. This applies right away.",
+          "saved": "Saved. This applies right away to every connected assistant.",
+          "ownerOnly": "The company owner or an admin changes the permissions.",
+          "canTitle": "What the assistant can do",
+          "allowed": "on",
+          "offByDefault": "off",
+          "neverTitle": "What the assistant can never do",
+          "auditNote": "Everything the assistant does with an extended permission shows up in the change history as an AI assistant action.",
+          "safe": {
+            "read": "Read invoices, contacts, expenses, bank transactions and the dashboard summary.",
+            "contacts": "Create and edit contacts and look a company up in the business register.",
+            "drafts": "Prepare or edit an invoice draft. The draft waits for your review.",
+            "expenses": "Record an expense for you to check."
+          },
+          "items": {
+            "reminders": {
+              "label": "Send reminders for issued invoices",
+              "hint": "The customer gets the same reminder e-mail as from the app."
+            },
+            "payments": {
+              "label": "Mark an invoice as paid or unpaid",
+              "hint": "Changes the payment status, for example after a payment the assistant found."
+            },
+            "delete_drafts": {
+              "label": "Delete drafts",
+              "hint": "Only drafts that were never issued or imported."
+            },
+            "company_settings": {
+              "label": "Edit company details, invoice settings and number series",
+              "hint": "Address, due days, invoice texts and number format. Not the bank account or the sender e-mail."
+            },
+            "contacts": {
+              "label": "Import and delete contacts in bulk",
+              "hint": "Import a list of contacts and delete a contact."
+            },
+            "bank": {
+              "label": "Upload bank statements and match payments",
+              "hint": "Import a statement, match or ignore a transaction."
+            },
+            "webhooks": {
+              "label": "Manage webhooks",
+              "hint": "Add, change or delete a webhook that sends invoice data elsewhere."
+            }
+          },
+          "never": {
+            "issue": "Issue or send an invoice, or mark it as sent. You always do that in the app.",
+            "paymentDetails": "Change the bank account, payment details or the e-mail invoices are sent from.",
+            "deleteIssued": "Delete an issued or imported document.",
+            "admin": "Manage API keys, the team or the subscription."
+          },
+          "dialog": {
+            "title": "Extended assistant permissions",
+            "risk": "The assistant acts on what you tell it, and it can make mistakes or be misled by text in an e-mail or a document. Turn on only what you really need. You will see every action in the change history and can turn everything off at any time.",
+            "abilities": "The assistant may also:",
+            "webhooksRisk": "A webhook sends invoice data to an address the assistant enters. If someone took over the assistant, they could send the data to themselves.",
+            "webhooksUnderstand": "I understand the assistant can send invoice data to other addresses.",
+            "contactsTitle": "Limit to contacts",
+            "contactsLimit": "The assistant may work with selected contacts only",
+            "contactsHint": "It sees only their invoices and drafts. Tools that do not belong to one contact are turned off.",
+            "contactsSearch": "Search contacts",
+            "contactsPicked": "Selected: {n}",
+            "contactsEmpty": "No contact found.",
+            "understand": "I understand the risks and want to turn these permissions on.",
+            "cancel": "Cancel",
+            "save": "Save"
+          },
+          "errors": {
+            "two_factor_required": "Extending permissions needs a sign-in with two-factor authentication. Turn it on in Settings → Security and sign in again.",
+            "owner_or_admin_required": "Only the company owner or an admin can change the permissions.",
+            "assistant_ack_required": "First confirm that you understand the risks.",
+            "assistant_webhooks_ack_required": "For webhooks, also confirm the extra warning.",
+            "generic": "Saving failed. Please try again."
+          }
+        },
+        "connections": {
+          "title": "Signed-in assistants",
+          "hint": "Assistants that connected to the company by signing in. Disconnecting stops them at once.",
+          "empty": "No assistant has signed in yet.",
+          "connectedAt": "Connected {date}",
+          "lastUsed": "last used {date}",
+          "neverUsed": "not used yet",
+          "revoke": "Disconnect",
+          "cancel": "Back",
+          "confirmTitle": "Disconnect the assistant?",
+          "confirmBody": "{app} loses access to the company right away. It will have to sign in again to be used.",
+          "done": "{app} is disconnected.",
+          "failed": "Disconnecting failed. Please try again."
+        },
+        "advanced": {
+          "title": "Advanced: connect with an API key",
+          "description": "For clients that cannot sign in, or for scripts. The key works until you revoke it.",
+          "step1": "Create an API key. A read-only key is enough for reading; drafts and contacts need read and write.",
+          "keysLink": "Go to API keys",
+          "claudeCode": "Claude Code: run this command and put your key in place of sk_live_....",
+          "desktop": "Claude Desktop and other clients without sign-in: add this entry to the MCP server config. The key goes only into the BILLANTA_API_KEY variable.",
+          "desktopHint": "Claude Desktop keeps its config under Settings → Developer → Edit config. Restart the app after saving. The mcp-remote tool is fetched by npx, so Node.js must be installed.",
+          "docsLink": "API and MCP documentation for developers"
+        },
+        "security": {
+          "title": "Guard access like a password",
+          "body": "Anyone with the key or a signed-in assistant can see your company’s data. Never put the key in shared files. If it leaks, revoke it at once, and disconnect any assistant you do not recognise."
+        }
+      }
+    }
   },
   "billing": {
     "title": "Plan and billing",
@@ -6854,7 +7045,7 @@
       "billing": "plan subscription payment",
       "backup": "download data",
       "channels": "telegram whatsapp",
-      "apiKeys": "api key integration",
+      "apiKeys": "api key integration mcp",
       "shortcuts": "keyboard hotkey ctrl",
       "notifications": "alerts bell push e-mail notify",
       "numbering": "number series format prefix",
@@ -6896,7 +7087,10 @@
       "vaultOutbox": "outbox pending emails pdf send queue",
       "vaultDevice": "device remember unlock browser",
       "vaultIntegrity": "code verification integrity hash signature",
-      "serverView": "what the server sees envelope ciphertext"
+      "serverView": "what the server sees envelope ciphertext",
+      "aiAssistant": "mcp claude cursor chatgpt connector ai assistant oauth",
+      "integrationCatalog": "connect bank fio psd2 allegro kaufland emag pohoda money stripe paypal",
+      "connectedApps": "oauth app shop disconnect"
     },
     "aiSearch": "AI search in invoices",
     "aiOpen": "Ask AI / search in plain words",
@@ -9077,7 +9271,8 @@
       "ai": "AI assistant",
       "api_key": "API key",
       "system": "System",
-      "customer": "Customer"
+      "customer": "Customer",
+      "assistant": "AI assistant (MCP)"
     },
     "entities": {
       "all": "All",
@@ -9102,7 +9297,23 @@
       "any": {
         "created": "created",
         "updated": "edited",
-        "deleted": "deleted"
+        "deleted": "deleted",
+        "assistant_abilities_updated": "changed the AI assistant permissions",
+        "assistant_update_company_settings": "edited the company details",
+        "assistant_update_invoice_settings": "edited the invoice settings",
+        "assistant_update_number_formats": "edited the number series",
+        "assistant_send_payment_reminder": "sent a reminder",
+        "assistant_mark_invoice_paid": "marked the invoice as paid",
+        "assistant_mark_invoice_unpaid": "marked the invoice as unpaid",
+        "assistant_delete_invoice_draft": "deleted a draft",
+        "assistant_import_contacts": "imported contacts",
+        "assistant_delete_contact": "deleted a contact",
+        "assistant_import_bank_statement": "uploaded a bank statement",
+        "assistant_rematch_bank_transactions": "matched payments again",
+        "assistant_match_bank_transaction": "matched a payment",
+        "assistant_ignore_bank_transaction": "ignored a transaction",
+        "assistant_save_webhook": "saved a webhook",
+        "assistant_delete_webhook": "deleted a webhook"
       },
       "invoice": {
         "created": "created the draft",
@@ -9280,7 +9491,9 @@
       "orderIssuing": "Issuing order invoices",
       "orderIssuingDailyLimit": "Invoices per day",
       "orderIssuingMaxAmount": "Largest invoice",
-      "format": "Format"
+      "format": "Format",
+      "assistantAbilities": "AI assistant permissions",
+      "assistantContacts": "Contacts the assistant may use"
     },
     "values": {
       "invoice": "Invoice",
@@ -18212,7 +18425,7 @@
       "issueOrders": "Issue invoices for its orders, but only once you switch it on in Settings and within your limits"
     },
     "never": "It can never send, cancel or delete invoices, or change your bank details.",
-    "revokeHint": "You can disconnect the app at any time in Settings → Connected apps.",
+    "revokeHint": "You can disconnect the app at any time in Settings → Integrations & API.",
     "allow": "Allow",
     "deny": "Deny",
     "notManager": "Only an owner or admin of a company can connect an app. Ask one of them to do it.",
@@ -18224,7 +18437,14 @@
       "invalid_request": "The app sent an incomplete request. Let its developer know.",
       "no_company": "You do not have a company in Billanta yet. Create one first, then connect the app again.",
       "unknown": "Something went wrong. Try again in a moment."
-    }
+    },
+    "dynamicTitle": "This app registered itself",
+    "dynamicWarning": "The name “{app}” was chosen by the app itself and may not be true. If you allow it, your browser returns to {target}. Only allow an assistant you are connecting yourself right now.",
+    "assistantScopes": {
+      "read": "Read invoices, contacts, expenses and bank transactions over MCP",
+      "write": "Prepare invoice drafts, contacts and expenses over MCP"
+    },
+    "assistantNever": "It can never issue or send an invoice, change bank details, or manage API keys, the team or the subscription. You decide what else it may do in Settings → Integrations & API → AI assistant."
   },
   "developers": {
     "seoTitle": "Billanta for platforms: connect companies and invoice orders",
@@ -18246,7 +18466,7 @@
       "step4": "Your server exchanges the code for tokens at the token endpoint.",
       "token": "Exchange the code (client authentication via HTTP Basic or client_id and client_secret in the body; public apps send only client_id):",
       "refresh": "Access tokens last one hour. Refresh tokens last 90 days and rotate: every refresh returns a new one, and the old one stops working. Using an old refresh token again disconnects the app, because it means the token leaked.",
-      "revoke": "To disconnect from your side, POST the token to /api/v1/oauth/revoke. The company can also disconnect your app at any time in Settings → Connected apps."
+      "revoke": "To disconnect from your side, POST the token to /api/v1/oauth/revoke. The company can also disconnect your app at any time in Settings → Integrations & API → Apps."
     },
     "scopes": {
       "title": "Scopes",
@@ -18269,7 +18489,7 @@
     },
     "issuing": {
       "title": "When an invoice gets issued",
-      "body": "Issuing is opt-in on both sides: your token needs the invoices:issue_orders scope, and the company has to switch order issuing on in Settings → Connected apps. The company also sets a daily count and a largest amount. An order over a limit is never refused; it becomes a draft with a reason, and the company issues it with one click.",
+      "body": "Issuing is opt-in on both sides: your token needs the invoices:issue_orders scope, and the company has to switch order issuing on in Settings → Integrations & API → Apps. The company also sets a daily count and a largest amount. An order over a limit is never refused; it becomes a draft with a reason, and the company issues it with one click.",
       "reasonsIntro": "Values of draft_reason:"
     },
     "reasons": {

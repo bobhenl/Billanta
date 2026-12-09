@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Check, Loader2 } from 'lucide-react';
+import { Banner } from '@/components/banner';
 import { useTranslations } from 'next-intl';
 import { toast } from '@/components/toaster';
 import { buttonClass } from '@/lib/ui-classes';
@@ -11,7 +12,21 @@ import { decideAuthorization, type AuthorizeParams } from './actions';
 const SCOPE_KEYS: Record<string, string> = { read: 'read', write: 'write', 'invoices:issue_orders': 'issueOrders' };
 
 /** Company picker, what the app gets in plain words, and Allow / Deny. */
-export function ConsentForm({ params, appName, scopes, companies }: { params: AuthorizeParams; appName: string; scopes: string[]; companies: { id: string; name: string }[] }) {
+export function ConsentForm({
+  params,
+  appName,
+  scopes,
+  dynamic,
+  redirectTarget,
+  companies
+}: {
+  params: AuthorizeParams;
+  appName: string;
+  scopes: string[];
+  dynamic: boolean;
+  redirectTarget: string;
+  companies: { id: string; name: string }[];
+}) {
   const t = useTranslations('oauthConsent');
   const [tenantId, setTenantId] = useState(companies[0]?.id ?? '');
   const [busy, setBusy] = useState<'allow' | 'deny' | null>(null);
@@ -30,6 +45,13 @@ export function ConsentForm({ params, appName, scopes, companies }: { params: Au
 
   return (
     <div className="mt-5 space-y-5">
+      {/* Anyone can register a client under any name, so say where the browser really goes. */}
+      {dynamic && (
+        <Banner tone="warn">
+          <strong className="block">{t('dynamicTitle')}</strong>
+          {t('dynamicWarning', { app: appName, target: redirectTarget })}
+        </Banner>
+      )}
       {companies.length > 1 ? (
         <fieldset>
           <legend className="text-sm font-semibold">{t('company')}</legend>
@@ -52,11 +74,11 @@ export function ConsentForm({ params, appName, scopes, companies }: { params: Au
           {scopes.map((scope) => (
             <li key={scope} className="flex gap-2">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              <span>{t(`scopes.${SCOPE_KEYS[scope] ?? 'read'}`)}</span>
+              <span>{dynamic && (scope === 'read' || scope === 'write') ? t(`assistantScopes.${scope}`) : t(`scopes.${SCOPE_KEYS[scope] ?? 'read'}`)}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-muted-foreground">{t('never')}</p>
+        <p className="mt-3 text-xs text-muted-foreground">{dynamic ? t('assistantNever') : t('never')}</p>
       </div>
 
       <p className="text-xs text-muted-foreground">{t('revokeHint')}</p>
