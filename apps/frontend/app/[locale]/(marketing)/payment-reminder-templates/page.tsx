@@ -3,6 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { AutoRemindersBox, ReminderTabs } from '@/components/public-tools/payment-reminder';
 import { ReminderGenerator } from '@/components/public-tools/reminder-generator';
+import { CountryOnly } from '@/components/marketing-country-gate';
+import { templateLawCountry } from '@/lib/marketing-copy';
 import { isPublishedIn, REMINDERS } from '@/lib/public-tools';
 import { toolPageMetadata } from '@/lib/public-tool-meta';
 import { routing } from '@/i18n/routing';
@@ -17,6 +19,21 @@ import { SITE_URL } from '@/lib/site';
  */
 type Params = { locale: string };
 const HUB = { locales: routing.locales };
+/** The `how` step about going to court: the Czech pre-action notice, or the Slovak court route. */
+const PRE_ACTION_STEP = 2;
+
+function HowSteps({ steps }: { steps: string[] }) {
+  return (
+    <ol className="mt-4 space-y-3">
+      {steps.map((step, i) => (
+        <li key={step} className="flex gap-3 text-sm leading-relaxed">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">{i + 1}</span>
+          <span>{step}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale } = await params;
@@ -35,6 +52,9 @@ export default async function PaymentRemindersHub({ params }: { params: Promise<
   const t = await getTranslations('paymentReminders');
   const letters = REMINDERS.filter((x) => isPublishedIn(x, locale));
   const how = t.raw('how') as string[];
+  const tc = await getTranslations('countryAware.reminders');
+  const law = templateLawCountry(locale);
+  const hasPreAction = letters.some((x) => x.key === 'preAction');
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -53,12 +73,19 @@ export default async function PaymentRemindersHub({ params }: { params: Promise<
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(itemList)} />
       <ReminderTabs />
       <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexTitle')}</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('indexLead')}</p>
+      {/* The pre-action notice is a Czech court rule: elsewhere the lead and the list stop at the demand. */}
+      {hasPreAction ? (
+        <CountryOnly countries={['CZ']} defaultCountry={law} otherwise={<p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{tc('indexLead')}</p>}>
+          <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('indexLead')}</p>
+        </CountryOnly>
+      ) : (
+        <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('indexLead')}</p>
+      )}
 
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {letters.map((x, i) => {
           const Icon = x.icon;
-          return (
+          const card = (
             <li key={x.slug}>
               <Link
                 href={`/payment-reminder-templates/${x.slug}`}
@@ -75,6 +102,13 @@ export default async function PaymentRemindersHub({ params }: { params: Promise<
               </Link>
             </li>
           );
+          return x.key === 'preAction' ? (
+            <CountryOnly key={x.slug} countries={['CZ']} defaultCountry={law}>
+              {card}
+            </CountryOnly>
+          ) : (
+            card
+          );
         })}
       </ul>
 
@@ -85,16 +119,14 @@ export default async function PaymentRemindersHub({ params }: { params: Promise<
         <div className="min-w-0 space-y-6">
           <div>
             <h2 className="text-xl font-semibold">{t('howTitle')}</h2>
-            <ol className="mt-4 space-y-3">
-              {how.map((step, i) => (
-                <li key={step} className="flex gap-3 text-sm leading-relaxed">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">{i + 1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
+            {/* The pre-action step and the rules note are Czech (or Slovak) law; elsewhere the steps stop at the demand. */}
+            <CountryOnly countries={[law]} defaultCountry={law} otherwise={<HowSteps steps={how.filter((_, i) => i !== PRE_ACTION_STEP)} />}>
+              <HowSteps steps={how} />
+            </CountryOnly>
           </div>
-          <p className="text-xs text-muted-foreground">{t('common.rulesNote')}</p>
+          <CountryOnly countries={[law]} defaultCountry={law} otherwise={<p className="text-xs text-muted-foreground">{tc('rulesNote')}</p>}>
+            <p className="text-xs text-muted-foreground">{t('common.rulesNote')}</p>
+          </CountryOnly>
         </div>
       </div>
 

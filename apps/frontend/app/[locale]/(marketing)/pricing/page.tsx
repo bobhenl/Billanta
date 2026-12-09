@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { ArrowRight, CreditCard, Landmark } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { FaqList, faqLd } from '@/components/segment-page';
+import { CountryVariants } from '@/components/marketing-country-gate';
 import { ShareQr } from '@/components/share-qr';
 import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
@@ -123,11 +125,18 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   // partner split) in `a`; the default country picks the answer that is true
   // for it, so the FAQ and its FAQPage data never promise them elsewhere.
   const faqParams = { percent: BANK_TRANSFER_SURCHARGE_PERCENT, ...addonFaqParams(addonCurrency, locale) };
-  const otherAnswer: Record<number, boolean> = { 0: !defaultCaps.legacy, 8: !addonApplies('extra_partner', defaultCaps) };
-  const faq = (t.raw('faq.items') as { q: string; aOther?: string }[]).map(({ q, aOther }, i) => ({
-    q,
-    a: t(`faq.items.${i}.${aOther && otherAnswer[i] ? 'aOther' : 'a'}`, faqParams)
-  }));
+  const faqItems = t.raw('faq.items') as { q: string; aOther?: string }[];
+  const faqFor = (countryCaps: typeof defaultCaps) => {
+    const otherAnswer: Record<number, boolean> = { 0: !countryCaps.legacy, 8: !addonApplies('extra_partner', countryCaps) };
+    return faqItems.map(({ q, aOther }, i) => ({ q, a: t(`faq.items.${i}.${aOther && otherAnswer[i] ? 'aOther' : 'a'}`, faqParams) }));
+  };
+  const faq = faqFor(defaultCaps);
+  // The visible FAQ follows the visitor's country (a visitor from Ireland on /cs gets the
+  // answers true for Ireland); the FAQPage data stays on the default country above.
+  const faqVariant = (countryCaps: typeof defaultCaps) => `${countryCaps.legacy ? 'legacy' : 'pack'}-${addonApplies('extra_partner', countryCaps) ? 'partner' : 'solo'}`;
+  const defaultFaqVariant = faqVariant(defaultCaps);
+  const faqVariants: Record<string, ReactNode> = { [defaultFaqVariant]: <FaqList title={t('faq.title')} faq={faq} /> };
+  for (const c of countries) faqVariants[faqVariant(caps[c]!)] ??= <FaqList title={t('faq.title')} faq={faqFor(caps[c]!)} />;
 
   // One Offer per plan at its yearly-billed monthly price, in the currency
   // the default country shows first. That is the card-subscription price, the
@@ -243,7 +252,12 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         </div>
       </div>
 
-      <FaqList title={t('faq.title')} faq={faq} />
+      <CountryVariants
+        defaultCountry={defaultCountry}
+        variantOf={Object.fromEntries(countries.map((c) => [c, faqVariant(caps[c]!)]))}
+        fallback={defaultFaqVariant}
+        variants={faqVariants}
+      />
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-2 text-sm">

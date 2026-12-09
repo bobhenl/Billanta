@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { CountryOnly } from '@/components/marketing-country-gate';
+import { templateLawCountry } from '@/lib/marketing-copy';
 import { ArrowLeftRight, Building2, FileCheck2, FileText, Globe2, Landmark, PlayCircle, Repeat, Users, Webhook } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LinkCards, NextPages, PageIntro, ToolLinks } from '@/components/learn-page';
@@ -31,13 +34,32 @@ const TOPICS = [
   { icon: FileText, key: 'isdoc', href: '/features/isdoc' }
 ] as const;
 
+/** FAQ items by index: the ČNB exchange rate and the Czech control statement. */
+const FOREIGN_CURRENCY_FAQ = 1;
+const CONTROL_STATEMENT_FAQ = 2;
+
 /** For VAT payers and growing companies: the topics past the first year. */
 export default async function AdvancedPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('learnPages.advanced');
   const tc = await getTranslations('learnPages.common');
+  const ta = await getTranslations('countryAware.advanced');
   const faq = t.raw('faq') as { q: string; a: string }[];
+  const defaultCountry = templateLawCountry(locale);
+  const CzSk = ({ children, otherwise }: { children: ReactNode; otherwise: ReactNode }) => (
+    <CountryOnly countries={['CZ', 'SK']} defaultCountry={defaultCountry} otherwise={otherwise}>
+      {children}
+    </CountryOnly>
+  );
+  // Elsewhere ISDOC goes and the VAT card drops the Czech EPO forms.
+  const topicCards = (other: boolean) =>
+    TOPICS.filter(({ key }) => !(other && key === 'isdoc')).map(({ icon, key, href }) => ({
+      icon,
+      href,
+      title: t(`topics.${key}.title`),
+      body: other && key === 'vat' ? ta('vat') : t(`topics.${key}.body`)
+    }));
 
   return (
     <section className="container max-w-5xl py-12 sm:py-16">
@@ -63,11 +85,16 @@ export default async function AdvancedPage({ params }: { params: Promise<{ local
       </PageIntro>
 
       <h2 className="mt-12 text-xl font-bold tracking-tight">{t('topicsTitle')}</h2>
-      <LinkCards more={tc('more')} items={TOPICS.map(({ icon, key, href }) => ({ icon, href, title: t(`topics.${key}.title`), body: t(`topics.${key}.body`) }))} />
+      <CzSk otherwise={<LinkCards more={tc('more')} items={topicCards(true)} />}>
+        <LinkCards more={tc('more')} items={topicCards(false)} />
+      </CzSk>
 
       <div className="mt-12 rounded-2xl border border-primary/30 bg-primary/5 p-6 sm:p-8">
         <h2 className="text-xl font-bold tracking-tight">{t('switch.title')}</h2>
-        <p className="mt-2 max-w-3xl text-sm text-muted-foreground sm:text-base">{t('switch.body')}</p>
+        {/* Fakturoid and BitFaktura are Czech and Slovak apps. */}
+        <CzSk otherwise={<p className="mt-2 max-w-3xl text-sm text-muted-foreground sm:text-base">{ta('switch')}</p>}>
+          <p className="mt-2 max-w-3xl text-sm text-muted-foreground sm:text-base">{t('switch.body')}</p>
+        </CzSk>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link href="/features/switch-from-another-app" className={buttonClass.secondary}>
             {t('switch.cta')}
@@ -78,13 +105,16 @@ export default async function AdvancedPage({ params }: { params: Promise<{ local
         </div>
       </div>
 
-      <ToolLinks
-        locale={locale}
-        title={tc('toolsTitle')}
-        lead={tc('toolsLead')}
-        calculators={['vat', 'cnb-exchange-rates', 'company-lookup']}
-        features={['accountant-export', 'audit-log', 'partial-payments', 'templates-and-bulk-invoicing', 'bilingual-invoices', 'data-backups']}
-      />
+      {/* The calculators and guides follow Czech or Slovak rules. */}
+      <CzSk otherwise={null}>
+        <ToolLinks
+          locale={locale}
+          title={tc('toolsTitle')}
+          lead={tc('toolsLead')}
+          calculators={['vat', 'cnb-exchange-rates', 'company-lookup']}
+          features={['accountant-export', 'audit-log', 'partial-payments', 'templates-and-bulk-invoicing', 'bilingual-invoices', 'data-backups']}
+        />
+      </CzSk>
 
       <NextPages
         title={tc('nextTitle')}
@@ -96,7 +126,17 @@ export default async function AdvancedPage({ params }: { params: Promise<{ local
         ]}
       />
 
-      <FaqList title={tc('faqTitle')} faq={faq} />
+      {/* The FAQPage data keeps the full list. Elsewhere the ČNB rate answer gets a general one and the control statement goes. */}
+      <CzSk
+        otherwise={
+          <FaqList
+            title={tc('faqTitle')}
+            faq={faq.filter((_, i) => i !== CONTROL_STATEMENT_FAQ).map((x, i) => (i === FOREIGN_CURRENCY_FAQ ? { ...x, a: ta('foreignCurrency') } : x))}
+          />
+        }
+      >
+        <FaqList title={tc('faqTitle')} faq={faq} />
+      </CzSk>
     </section>
   );
 }

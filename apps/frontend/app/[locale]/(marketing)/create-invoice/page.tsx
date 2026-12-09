@@ -7,10 +7,15 @@ import { FaqList, faqLd } from '@/components/segment-page';
 import { openPackCountries } from '@/lib/open-countries';
 import { intlLocale } from '@/i18n/locales';
 import { GuestInvoiceForm } from './guest-invoice-form';
+import { CountryOnly } from '@/components/marketing-country-gate';
+import { templateLawCountry } from '@/lib/marketing-copy';
 
 // Like the homepage: rebuilt at run time, so the country buttons come with the deployment's open
 // countries (EXTRA_COUNTRIES is a run-time value) instead of appearing after load and pushing the form down.
 export const revalidate = 3600;
+
+/** FAQ items by index: the Czech / Slovak QR codes, and VAT payers with Slovakia and ARES. */
+const CZ_SK_FAQ = [2, 3];
 
 /**
  * Public "invoice without registration" tool: a full invoice form whose PDF
@@ -61,7 +66,14 @@ export default async function GuestInvoicePage({ params }: { params: Promise<{ l
       <div data-clarity-mask="true">
         <GuestInvoiceForm openCountries={openCountries} countryNames={countryNames} />
       </div>
-      <FaqList title={t('faq.title')} faq={faq} />
+      {/* The QR Platba / PAY by square and ARES answers are Czech and Slovak only; the FAQPage data keeps them. */}
+      <CountryOnly
+        countries={['CZ', 'SK']}
+        defaultCountry={templateLawCountry(locale)}
+        otherwise={<FaqList title={t('faq.title')} faq={faq.filter((_, i) => !CZ_SK_FAQ.includes(i))} />}
+      >
+        <FaqList title={t('faq.title')} faq={faq} />
+      </CountryOnly>
     </section>
   );
 }

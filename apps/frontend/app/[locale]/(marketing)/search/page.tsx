@@ -6,6 +6,8 @@ import { searchSite, type SearchKind } from '@/lib/site-search';
 import { ChipRow, chipClass } from '@/components/chip-row';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
+import { CountryOnly } from '@/components/marketing-country-gate';
+import { templateLawCountry } from '@/lib/marketing-copy';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -31,6 +33,7 @@ export default async function SiteSearchPage({
   const { q = '' } = await searchParams;
   const query = q.trim().slice(0, 100);
   const t = await getTranslations('siteSearch');
+  const tc = await getTranslations('countryAware.search');
   const hits = query ? await searchSite(locale, query) : [];
 
   return (
@@ -64,17 +67,30 @@ export default async function SiteSearchPage({
       ) : (
         <div className="mt-6 text-sm text-muted-foreground">
           <p>{query ? t('empty') : t('suggestTitle')}</p>
-          <ChipRow label={t('suggestTitle')} className="mt-3">
-            {(['isdoc', 'qr', 'dph', 'ares', 'banka', 'dobropis'] as const).map((s) => (
-              <li key={s}>
-                <Link href={{ pathname: '/search', query: { q: t(`suggest.${s}`) } }} className={cn(chipClass, 'text-foreground')}>
-                  {t(`suggest.${s}`)}
-                </Link>
-              </li>
-            ))}
-          </ChipRow>
+          {/* ISDOC and ARES mean nothing outside Czechia and Slovakia. */}
+          <CountryOnly
+            countries={['CZ', 'SK']}
+            defaultCountry={templateLawCountry(locale)}
+            otherwise={<Suggestions label={t('suggestTitle')} words={[t('suggest.qr'), t('suggest.dph'), tc('reminder'), tc('recurring'), t('suggest.banka'), t('suggest.dobropis')]} />}
+          >
+            <Suggestions label={t('suggestTitle')} words={(['isdoc', 'qr', 'dph', 'ares', 'banka', 'dobropis'] as const).map((s) => t(`suggest.${s}`))} />
+          </CountryOnly>
         </div>
       )}
     </div>
+  );
+}
+
+function Suggestions({ label, words }: { label: string; words: string[] }) {
+  return (
+    <ChipRow label={label} className="mt-3">
+      {words.map((q) => (
+        <li key={q}>
+          <Link href={{ pathname: '/search', query: { q } }} className={cn(chipClass, 'text-foreground')}>
+            {q}
+          </Link>
+        </li>
+      ))}
+    </ChipRow>
   );
 }

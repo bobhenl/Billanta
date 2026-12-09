@@ -19158,5 +19158,55 @@
     "attribution": "Názvy miest, počet obyvateľov a súradnice: {geonames}, licencia {license}.",
     "citiesTitle": "Fakturácia v mestách: {country}",
     "citiesMore": "{n, plural, one {Ďalšie # mesto} few {Ďalšie # mestá} other {Ďalších # miest}}"
+  },
+  "countryAware": {
+    "accountants": {
+      "lead": "Účtovníci a účtovné kancelárie, ktoré pracujú s Billantou. Zatiaľ všetci sídlia v Česku a na Slovensku, mnohí však pracujú aj na diaľku. Vyberte službu a ozvite sa im priamo."
+    },
+    "directory": {
+      "otherTitle": "Zatiaľ len české a slovenské firmy",
+      "otherBody": "Katalóg uvádza firmy registrované v Česku a na Slovensku. Fakturovať z Billanty môžete aj vo svojej krajine – katalóg príde, keď sa otvorí ďalším krajinám."
+    },
+    "templates": {
+      "legacyTitle": "Vzory faktúr – {country}",
+      "legacyLead": "Vzory na tejto stránke vychádzajú z práva inej krajiny. Verzia pre krajinu {country} je v príslušnom jazyku.",
+      "legacyCta": "Vzory – {country}",
+      "packTitle": "Faktúra – {country}",
+      "packLead": "Vzory tu vychádzajú zo slovenského a českého práva. Nižšie nájdete, čo musí obsahovať faktúra v krajine {country}, aj s ukážkou. Billanta tieto údaje doplní za vás."
+    },
+    "reminders": {
+      "indexLead": "Listy pre faktúru po splatnosti, od priateľskej upomienky po dôraznú výzvu na úhradu. Generátor nižšie ich za vás vyplní – text skopírujete do e-mailu, alebo si stiahnete PDF. Bez registrácie.",
+      "rulesNote": "Listy sú všeobecné a nenahrádzajú právnu radu. Úroky z omeškania, poplatky aj lehoty sa v každej krajine líšia, preto si pred použitím overte miestne pravidlá.",
+      "accountPh": "IBAN"
+    },
+    "firstInvoice": {
+      "lead": "Čo faktúra zvyčajne obsahuje, ako ju krok za krokom vystaviť a akým chybám sa vyhnúť. Bez právnických výrazov.",
+      "steps": {
+        "details": "Vyplňte názov firmy, adresu a daňové číslo alebo IČ DPH, ak ho máte. Pridajte bankový účet.",
+        "customer": "Vyplňte meno a adresu odberateľa. Pri firme pridajte jej IČ DPH, ak ho má.",
+        "dates": "Dátum vyhotovenia je dnes, splatnosť zvyčajne o 14 alebo 30 dní. Platiteľ DPH doplní dátum dodania tam, kde to zákon vyžaduje."
+      },
+      "mistakes": {
+        "buyer": "Preklep v mene, adrese alebo IČ DPH zdrží platbu. Údaje si odpíšte z dokladov odberateľa.",
+        "dates": "Platiteľ DPH potrebuje správny dátum dodania a faktúru musí vyhotoviť včas. Lehota závisí od krajiny."
+      }
+    },
+    "beginners": {
+      "topics": {
+        "payment": "Uveďte bankový účet a ako referenciu platby číslo faktúry. Billanta platbu k faktúre priradí sama.",
+        "tax": "Faktúry sú podkladom pre daňové priznanie. Odkladajte si ich spolu s výdavkami za celý rok."
+      },
+      "vatLead": "Či účtujete DPH a od akého obratu, závisí od vašej krajiny. Nižšie sú pravidlá pre vaše faktúry.",
+      "setup": "Názov firmy, adresa, daňové číslo, bankový účet a číselný rad. Zaberie to pár minút."
+    },
+    "advanced": {
+      "vat": "Sadzby, dátumy dodania a súčty podľa sadzieb pre daňové priznanie k DPH.",
+      "switch": "Preneste kontakty a vystavené faktúry z exportu CSV. Číslovanie pokračuje tam, kde ste skončili.",
+      "foreignCurrency": "Áno. Na faktúre zvolíte menu a kurz ku dňu dodania, ktorý môžete upraviť ručne."
+    },
+    "search": {
+      "reminder": "upomienka",
+      "recurring": "opakovaná faktúra"
+    }
   }
 }

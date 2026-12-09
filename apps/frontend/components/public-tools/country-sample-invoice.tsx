@@ -200,7 +200,7 @@ function SampleSheet({ sample, today, countryName }: { sample: CountryInvoiceSam
   );
 }
 
-function Rules({ sample, countryName }: { sample: CountryInvoiceSample; countryName: string }) {
+function Rules({ sample, countryName, className = 'mt-6' }: { sample: CountryInvoiceSample; countryName: string; className?: string }) {
   const t = useTranslations('countrySample');
   const locale = useLocale();
   const taxName = sample.taxName ?? t('taxFallback');
@@ -209,7 +209,7 @@ function Rules({ sample, countryName }: { sample: CountryInvoiceSample; countryN
   const seen = new Set<string>();
   const reqs = sample.requirements.filter((r: InvoiceRequirement) => !seen.has(r.field) && seen.add(r.field));
   return (
-    <div className="mt-6">
+    <div className={className}>
       <h3 className="font-semibold">{t('requiredTitle', { country: countryName })}</h3>
       <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         {reqs.map((r) => (
@@ -229,6 +229,28 @@ function Rules({ sample, countryName }: { sample: CountryInvoiceSample; countryN
         {sample.smallBusiness && <li>{t('smallBusiness', { amount: amount({ amount: sample.smallBusiness.threshold, currency: sample.smallBusiness.currency }), tax: taxName })}</li>}
         {sample.homeCurrencyTaxRequired && <li>{t('homeCurrency', { tax: taxName, currency: sample.currency })}</li>}
       </ul>
+    </div>
+  );
+}
+
+/**
+ * What an invoice in the visitor's country must show, from its pack, for the
+ * pages written for Czechia and Slovakia (your-first-invoice and the like).
+ * Nothing for CZ and SK, which those pages describe themselves, nor before
+ * the browser's clock sets the day the rules are read for.
+ */
+export function VisitorCountryRules({ defaultCountry, className }: { defaultCountry: string; className?: string }) {
+  const { country } = useMarketingCountry(defaultCountry);
+  const locale = useLocale();
+  const [today, setToday] = useState<string | null>(null);
+  useEffect(() => setToday(isoDay(new Date())), []);
+  const lang = locale === 'cs' || locale === 'sk' ? locale : 'en';
+  const sample = useMemo(() => (today ? countryInvoiceSample(country, today, lang) : null), [country, today, lang]);
+  if (!sample) return null;
+  const countryName = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(country) ?? country;
+  return (
+    <div className={cn('rounded-xl border border-border bg-card p-5', className)}>
+      <Rules sample={sample} countryName={countryName} className="mt-0" />
     </div>
   );
 }

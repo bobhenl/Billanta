@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { Building2, Globe, Languages, Mail, MapPin, Wallet } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { ClosingCta, SectionTitle } from '@/components/audience-page';
+import { CountryOnly } from '@/components/marketing-country-gate';
 import { Link } from '@/i18n/navigation';
+import { templateLawCountry } from '@/lib/marketing-copy';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import {
   fetchAccountants,
@@ -14,6 +16,7 @@ import {
 } from '@/lib/accountant-directory';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { profileUrl, SITE_NAME, SITE_URL } from '@/lib/site';
+import { AccountantRegionFilter } from './region-filter';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -47,6 +50,7 @@ export default async function AccountantsDirectoryPage({ params, searchParams }:
   const service = isService(query.service) ? query.service : undefined;
   const filtered = Boolean(region || service);
   const t = await getTranslations('accountantDirectory');
+  const tc = await getTranslations('countryAware');
   const listings = await fetchAccountants({ region, service });
 
   const countries = new Intl.DisplayNames([locale], { type: 'region' });
@@ -81,24 +85,26 @@ export default async function AccountantsDirectoryPage({ params, searchParams }:
     <section className="container max-w-5xl py-10 sm:py-14">
       {itemList && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(itemList)} />}
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead')}</p>
+      <CountryOnly
+        countries={['CZ', 'SK']}
+        defaultCountry={templateLawCountry(locale)}
+        otherwise={<p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{tc('accountants.lead')}</p>}
+      >
+        <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead')}</p>
+      </CountryOnly>
 
-      <form method="get" aria-label={t('filters.label')} className="mt-6 grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <label className="flex flex-col gap-1.5 text-sm font-semibold">
-          {t('filters.region')}
-          <select name="region" defaultValue={region ?? ''} className={inputClass}>
-            <option value="">{t('filters.anyRegion')}</option>
-            {(['CZ', 'SK'] as const).map((country) => (
-              <optgroup key={country} label={countries.of(country)}>
-                {LISTING_REGIONS.filter((r) => r.startsWith(country)).map((r) => (
-                  <option key={r} value={r}>
-                    {t(`regions.${r}`)}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
+      <form method="get" aria-label={t('filters.label')} className="mt-6 flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-end [&>label]:flex-1">
+        <AccountantRegionFilter
+          defaultCountry={templateLawCountry(locale)}
+          selected={region}
+          label={t('filters.region')}
+          anyRegion={t('filters.anyRegion')}
+          groups={(['CZ', 'SK'] as const).map((country) => ({
+            country,
+            name: countries.of(country) ?? country,
+            regions: LISTING_REGIONS.filter((r) => r.startsWith(country)).map((r) => ({ value: r, label: t(`regions.${r}`) }))
+          }))}
+        />
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           {t('filters.service')}
           <select name="service" defaultValue={service ?? ''} className={inputClass}>

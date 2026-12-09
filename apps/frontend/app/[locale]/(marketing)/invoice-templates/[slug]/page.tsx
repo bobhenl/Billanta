@@ -4,9 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { GuideSection } from '@/components/public-tools/guide-page';
-import { TemplatesCountryNote } from '@/components/marketing-country-scope';
+import { CountryOnly } from '@/components/marketing-country-gate';
+import { TemplatesElsewhere } from '@/components/public-tools/templates-elsewhere';
 import { templateLawCountry } from '@/lib/marketing-copy';
-import { pricingCountries } from '@/lib/pricing-caps';
 import { InvoiceTemplateSample, LawLink, TemplateTabs, templateMetadata } from '@/components/public-tools/invoice-template';
 import { RelatedTools, ToolHeader } from '@/components/public-tools/parts';
 import { RemindersLink } from '@/components/public-tools/payment-reminder';
@@ -52,6 +52,7 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
   const pitfalls = t.raw(`${k}.pitfalls`) as string[];
   const others = TEMPLATES.filter((x) => x.slug !== slug && isPublishedIn(x, locale));
   const pill = 'text-sm hover:text-primary hover:underline';
+  const law = templateLawCountry(locale);
 
   return (
     <article className="container py-12 sm:py-16">
@@ -68,8 +69,8 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
       />
       <TemplateTabs current={slug} />
       <ToolHeader hubHref="/invoice-templates" hubLabel={t('indexName')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={t(`${k}.lead`)} icon={tpl.icon} />
-      <TemplatesCountryNote defaultCountry={pricingCountries(locale).defaultCountry} law={templateLawCountry(locale)} className="mt-6 max-w-3xl" />
-
+      {/* The server HTML is the law country's template, as the metadata says; a visitor from elsewhere gets their own country's sample. */}
+      <CountryOnly countries={[law]} defaultCountry={law} otherwise={<TemplatesElsewhere law={law} variant="template" className="mt-10" />}>
       <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start">
         <div className="min-w-0 lg:sticky lg:top-24 lg:order-2">
           <InvoiceTemplateSample tpl={tpl} />
@@ -114,6 +115,7 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
           <p className="text-xs text-muted-foreground">{t('common.rulesNote')}</p>
         </div>
       </div>
+      </CountryOnly>
 
       <nav aria-label={t('common.otherTitle')} className="mt-12 border-t border-border pt-8">
         <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('common.otherTitle')}</h2>
