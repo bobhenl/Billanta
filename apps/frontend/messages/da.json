@@ -46,7 +46,14 @@
     "es": "Español",
     "it": "Italiano",
     "nl": "Nederlands",
-    "pt": "Português"
+    "pt": "Português",
+    "sv": "Svenska",
+    "da": "Dansk",
+    "fi": "Suomi",
+    "et": "Eesti",
+    "lv": "Latviešu",
+    "lt": "Lietuvių",
+    "ja": "日本語"
   },
   "marketing": {
     "nav": {
@@ -10617,27 +10624,27 @@
           "billanta": [
             {
               "text": "Eksport af fakturaer og kreditnotaer som UBL / Peppol BIS Billing 3.0-XML med den slovakiske adresse 0245:DIČ og en henvisning til den oprindelige faktura på kreditnotaer.",
-              "soon": {}
+              "soon": false
             },
             {
               "text": "Et tjek før udstedelse markerer manglende DIČ, momsnummer, adresse eller henvisning til den oprindelige faktura.",
-              "soon": {}
+              "soon": false
             },
             {
               "text": "Opslag af slovakiske virksomheder efter IČO og PAY by square-QR-betalinger på fakturaen.",
-              "soon": {}
+              "soon": false
             },
             {
               "text": "Afsendelse af e-fakturaer via en certificeret udbyder direkte fra Billanta.",
-              "soon": {}
+              "soon": true
             },
             {
               "text": "Modtagelse af indgående e-fakturaer som udgiftsudkast, du kan gennemgå.",
-              "soon": {}
+              "soon": true
             },
             {
               "text": "Status for levering og indberetning på hver faktura.",
-              "soon": {}
+              "soon": true
             }
           ],
           "soon": "kommer snart",
@@ -15716,17 +15723,17 @@
         "lines": [
           {
             "d": "Produktfotografering til en webshop (40 billeder)",
-            "q": {},
+            "q": 1,
             "u": "stk.",
-            "p": {},
-            "r": {}
+            "p": 8500,
+            "r": 0
           },
           {
             "d": "Retouchering af billeder",
-            "q": {},
+            "q": 4,
             "u": "t.",
-            "p": {},
-            "r": {}
+            "p": 600,
+            "r": 0
           }
         ],
         "when": [
@@ -15787,17 +15794,17 @@
         "lines": [
           {
             "d": "Design af logo og visuel identitet",
-            "q": {},
+            "q": 1,
             "u": "stk.",
-            "p": {},
-            "r": {}
+            "p": 12000,
+            "r": 21
           },
           {
             "d": "Rådgivning om emballagetryk",
-            "q": {},
+            "q": 3,
             "u": "t.",
-            "p": {},
-            "r": {}
+            "p": 900,
+            "r": 21
           }
         ],
         "when": [
@@ -15865,10 +15872,10 @@
         "lines": [
           {
             "d": "50 % forudbetaling for udvikling af hjemmeside",
-            "q": {},
+            "q": 1,
             "u": "stk.",
-            "p": {},
-            "r": {}
+            "p": 20000,
+            "r": 21
           }
         ],
         "when": [
@@ -15916,10 +15923,10 @@
         "lines": [
           {
             "d": "Rabat – logodesign",
-            "q": {},
+            "q": 1,
             "u": "stk.",
-            "p": {},
-            "r": {}
+            "p": -2000,
+            "r": 21
           }
         ],
         "when": [
@@ -15977,17 +15984,17 @@
         "lines": [
           {
             "d": "Murerarbejde – renovering af badeværelse, lejlighed 2.04",
-            "q": {},
+            "q": 1,
             "u": "stk.",
-            "p": {},
-            "r": {}
+            "p": 84000,
+            "r": 21
           },
           {
             "d": "Fliser på vægge og gulv inklusive materialer",
-            "q": {},
+            "q": 26,
             "u": "m²",
-            "p": {},
-            "r": {}
+            "p": 1250,
+            "r": 21
           }
         ],
         "when": [
@@ -16039,10 +16046,10 @@
         "lines": [
           {
             "d": "Webdesign – opdatering af webshoptema, oktober 2026",
-            "q": {},
+            "q": 1,
             "u": "stk.",
-            "p": {},
-            "r": {}
+            "p": 18000,
+            "r": 0
           }
         ],
         "when": [

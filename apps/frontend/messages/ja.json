@@ -32,7 +32,14 @@
     }
   },
   "language": {
-    "label": "言語"
+    "label": "言語",
+    "sv": "Svenska",
+    "da": "Dansk",
+    "fi": "Suomi",
+    "et": "Eesti",
+    "lv": "Latviešu",
+    "lt": "Lietuvių",
+    "ja": "日本語"
   },
   "marketing": {
     "nav": {

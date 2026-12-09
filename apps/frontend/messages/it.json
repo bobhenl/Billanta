@@ -46,7 +46,14 @@
     "es": "Español",
     "it": "Italiano",
     "nl": "Nederlands",
-    "pt": "Português"
+    "pt": "Português",
+    "sv": "Svenska",
+    "da": "Dansk",
+    "fi": "Suomi",
+    "et": "Eesti",
+    "lv": "Latviešu",
+    "lt": "Lietuvių",
+    "ja": "日本語"
   },
   "marketing": {
     "nav": {
