@@ -18325,7 +18325,7 @@
       "note": "Letzte 12 Monate, ohne MwSt., jede Währung getrennt. Zahlungen über Paddle sind noch nicht enthalten.",
       "month": "Monat",
       "currency": "Währung",
-      "card": "Karte (Stripe)",
+      "card": "Karte",
       "transfer": "Überweisung",
       "payments": "Zahlungen",
       "amount": "Betrag",

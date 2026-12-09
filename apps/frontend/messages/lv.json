@@ -18931,7 +18931,7 @@
       "note": "Pēdējie 12 mēneši, bez PVN, katra valūta atsevišķi. Maksājumi caur Paddle pagaidām nav iekļauti.",
       "month": "Mēnesis",
       "currency": "Valūta",
-      "card": "Karte (Stripe)",
+      "card": "Karte",
       "transfer": "Bankas pārskaitījums",
       "payments": "Maksājumi",
       "amount": "Summa",

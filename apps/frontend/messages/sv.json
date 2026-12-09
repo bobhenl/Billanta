@@ -18849,7 +18849,7 @@
       "note": "Senaste 12 månaderna, exklusive moms, varje valuta för sig. Betalningar via Paddle ingår inte än.",
       "month": "Månad",
       "currency": "Valuta",
-      "card": "Kort (Stripe)",
+      "card": "Kort",
       "transfer": "Banköverföring",
       "payments": "Betalningar",
       "amount": "Belopp",

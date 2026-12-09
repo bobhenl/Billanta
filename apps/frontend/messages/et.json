@@ -18799,7 +18799,7 @@
       "title": "Saadud maksed kuude kaupa",
       "note": "Viimased 12 kuud, ilma käibemaksuta, iga valuuta eraldi. Paddle'i kaudu tehtud makseid veel ei arvestata.",
       "month": "Kuu",
-      "card": "Kaart (Stripe)",
+      "card": "Kaart",
       "transfer": "Pangaülekanne",
       "payments": "Maksed",
       "amount": "Summa",

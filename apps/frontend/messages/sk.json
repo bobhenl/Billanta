@@ -19039,7 +19039,7 @@
       "note": "Posledných 12 mesiacov, bez DPH, každá mena zvlášť. Platby cez Paddle zatiaľ nie sú zahrnuté.",
       "month": "Mesiac",
       "currency": "Mena",
-      "card": "Karta (Stripe)",
+      "card": "Karta",
       "transfer": "Prevod",
       "payments": "Platieb",
       "amount": "Suma",

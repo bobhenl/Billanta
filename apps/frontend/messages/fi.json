@@ -18931,7 +18931,7 @@
       "note": "Viimeiset 12 kuukautta ilman ALV:tä, jokainen valuutta erikseen. Paddlen kautta tulleet maksut eivät ole vielä mukana.",
       "month": "Kuukausi",
       "currency": "Valuutta",
-      "card": "Kortti (Stripe)",
+      "card": "Kortti",
       "transfer": "Tilisiirto",
       "payments": "Maksut",
       "amount": "Summa",

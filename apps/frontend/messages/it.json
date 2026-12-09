@@ -18056,7 +18056,7 @@
       "note": "Ultimi 12 mesi, IVA esclusa, ogni valuta a parte. I pagamenti tramite Paddle non sono ancora inclusi.",
       "month": "Mese",
       "currency": "Valuta",
-      "card": "Carta (Stripe)",
+      "card": "Carta",
       "transfer": "Bonifico",
       "payments": "Pagamenti",
       "amount": "Importo",

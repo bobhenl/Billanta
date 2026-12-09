@@ -18056,7 +18056,7 @@
       "note": "Últimos 12 meses, sin IVA, cada moneda por separado. Los pagos por Paddle aún no están incluidos.",
       "month": "Mes",
       "currency": "Moneda",
-      "card": "Tarjeta (Stripe)",
+      "card": "Tarjeta",
       "transfer": "Transferencia",
       "payments": "Pagos",
       "amount": "Importe",

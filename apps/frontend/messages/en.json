@@ -19037,7 +19037,7 @@
       "note": "Last 12 months, net of VAT, each currency separately. Payments through Paddle are not included yet.",
       "month": "Month",
       "currency": "Currency",
-      "card": "Card (Stripe)",
+      "card": "Card",
       "transfer": "Bank transfer",
       "payments": "Payments",
       "amount": "Amount",

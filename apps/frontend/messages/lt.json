@@ -18894,7 +18894,7 @@
       "note": "Pastarieji 12 mėnesių, be PVM, kiekviena valiuta atskirai. Mokėjimai per Paddle kol kas neįtraukti.",
       "month": "Mėnuo",
       "currency": "Valiuta",
-      "card": "Kortelė (Stripe)",
+      "card": "Kortelė",
       "transfer": "Banko pervedimas",
       "payments": "Mokėjimai",
       "amount": "Suma",

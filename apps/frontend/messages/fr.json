@@ -18056,7 +18056,7 @@
       "note": "Les 12 derniers mois, hors TVA, chaque devise à part. Les paiements via Paddle ne sont pas encore inclus.",
       "month": "Mois",
       "currency": "Devise",
-      "card": "Carte (Stripe)",
+      "card": "Carte",
       "transfer": "Virement",
       "payments": "Paiements",
       "amount": "Montant",

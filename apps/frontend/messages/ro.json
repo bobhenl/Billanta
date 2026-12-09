@@ -18056,7 +18056,7 @@
       "note": "Ultimele 12 luni, fără TVA, fiecare monedă separat. Plățile prin Paddle nu sunt încă incluse.",
       "month": "Luna",
       "currency": "Moneda",
-      "card": "Card (Stripe)",
+      "card": "Card",
       "transfer": "Transfer bancar",
       "payments": "Plăți",
       "amount": "Suma",

@@ -19037,7 +19037,7 @@
       "note": "Posledních 12 měsíců, bez DPH, každá měna zvlášť. Platby přes Paddle zatím nejsou zahrnuty.",
       "month": "Měsíc",
       "currency": "Měna",
-      "card": "Karta (Stripe)",
+      "card": "Karta",
       "transfer": "Převod",
       "payments": "Plateb",
       "amount": "Částka",

@@ -18931,7 +18931,7 @@
       "note": "Seneste 12 måneder, uden moms, hver valuta for sig. Betalinger via Paddle er endnu ikke medregnet.",
       "month": "Måned",
       "currency": "Valuta",
-      "card": "Kort (Stripe)",
+      "card": "Kort",
       "transfer": "Bankoverførsel",
       "payments": "Betalinger",
       "amount": "Beløb",

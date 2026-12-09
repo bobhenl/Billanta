@@ -18056,7 +18056,7 @@
       "note": "Ostatnie 12 miesięcy, bez VAT, każda waluta osobno. Płatności przez Paddle nie są jeszcze uwzględnione.",
       "month": "Miesiąc",
       "currency": "Waluta",
-      "card": "Karta (Stripe)",
+      "card": "Karta",
       "transfer": "Przelew",
       "payments": "Płatności",
       "amount": "Kwota",

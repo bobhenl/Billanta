@@ -18708,7 +18708,7 @@
       "note": "直近 12 か月、VAT 抜き、通貨別。Paddle 経由の支払いはまだ含まれていません。",
       "month": "月",
       "currency": "通貨",
-      "card": "カード（Stripe）",
+      "card": "カード",
       "transfer": "銀行振込",
       "payments": "支払い件数",
       "amount": "金額",

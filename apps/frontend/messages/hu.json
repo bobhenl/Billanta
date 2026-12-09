@@ -18056,7 +18056,7 @@
       "note": "Az utolsó 12 hónap, ÁFA nélkül, minden pénznem külön. A Paddle-en át érkezett fizetések még nincsenek benne.",
       "month": "Hónap",
       "currency": "Pénznem",
-      "card": "Kártya (Stripe)",
+      "card": "Kártya",
       "transfer": "Átutalás",
       "payments": "Fizetések",
       "amount": "Összeg",
