@@ -75,6 +75,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const faqKeys = homeFaqKeys(defaultCountry);
   // Built from the countries open at run time; the accordion gets the same string.
   const faqAnswers = { countries: homeCountriesAnswer(locale, t.raw('faq.items.countries') as CountriesAnswerText) };
+  const faqAnswersAbroad = { countries: homeCountriesAnswer(locale, t.raw('faq.items.countries') as CountriesAnswerText, true) };
   // The comparison teaser's Billanta entry price, as on /compare.
   const entryPrice = compareEntryPrice(locale);
   const TEASER_ROWS = rowsFor(locale).filter((r) => (TEASER_ROW_KEYS as readonly string[]).includes(r.key));
@@ -243,7 +244,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="faq" className="scroll-mt-16 border-b border-border py-12 sm:py-16">
         <div className="container max-w-3xl">
           <SectionHeading title={t('faq.title')} />
-          <HomeFaq facts={facts} defaultCountry={defaultCountry} answers={faqAnswers} className="mt-8" />
+          <HomeFaq facts={facts} defaultCountry={defaultCountry} answers={faqAnswers} answersAbroad={faqAnswersAbroad} className="mt-8" />
         </div>
       </section>
 

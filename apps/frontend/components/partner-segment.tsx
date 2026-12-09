@@ -3,8 +3,11 @@ import { ArrowRight, Check } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { AudienceHero, ClosingCta, SectionTitle } from '@/components/audience-page';
 import { FaqList, IconCards, faqLd } from '@/components/segment-page';
+import { ByCountry } from '@/components/feature-country';
 import { Link } from '@/i18n/navigation';
 import type { DemoAudienceKey } from '@/lib/demo-audiences';
+import { isHomeCountry } from '@/lib/marketing-copy';
+import { pricingCountries } from '@/lib/pricing-caps';
 import { REFERRAL_REWARDS } from '@/lib/referral';
 import { breadcrumbLd, jsonLd } from '@/lib/seo';
 import { CONTACT_EMAIL, SITE_NAME } from '@/lib/site';
@@ -62,6 +65,10 @@ export async function PartnerContactCta({ subject, title, body }: { subject: str
  * FAQ (mirrored in FAQPage data) and contact. `demo: false` for pages that
  * only invite a conversation (banks); `demoLocale` opens the demo in another
  * language (the expats page always opens it in English).
+ *
+ * `partnerSegments.<key>.abroad` may replace the lead and single FAQ answers
+ * (`faq: { "<index>": "answer" }`) for visitors outside Czechia and Slovakia.
+ * The FAQPage data quotes the variant of the locale's default country.
  */
 export async function PartnerSegmentPage({
   locale,
@@ -84,6 +91,13 @@ export async function PartnerSegmentPage({
   const tc = await getTranslations('partnerSegments.common');
   const path = `/for-${segment}`;
   const faq = t.raw('faq') as { q: string; a: string }[];
+  const abroad = (t.has('abroad') ? t.raw('abroad') : {}) as { lead?: string; faq?: Record<string, string> };
+  const { defaultCountry } = pricingCountries(locale);
+  const faqAbroad = faq.map((f, i) => ({ ...f, a: abroad.faq?.[i] ?? f.a }));
+  const faqShown = faq.map((f, i) => {
+    const other = abroad.faq?.[i];
+    return other ? { ...f, a: <ByCountry defaultCountry={defaultCountry} home={f.a} abroad={other} /> } : f;
+  });
   const mailto = mailtoHref(t('mailSubject'));
   const audience: DemoAudienceKey = segment;
   const demoHref = { pathname: '/demo', query: { for: audience } };
@@ -98,12 +112,12 @@ export async function PartnerSegmentPage({
             [tc('hubCrumb'), '/for-partners'],
             [t('title'), path]
           ]),
-          faqLd(faq)
+          faqLd(isHomeCountry(defaultCountry) ? faq : faqAbroad)
         ])}
       />
       <AudienceHero
         title={t('title')}
-        lead={t('lead')}
+        lead={abroad.lead ? <ByCountry defaultCountry={defaultCountry} home={t('lead')} abroad={abroad.lead} /> : t('lead')}
         primary={mailto ? { href: mailto, label: tc('contact') } : { href: '/about', label: tc('contact') }}
         secondary={demo ? { href: demoHref, label: t('demoButton'), locale: demoLocale } : null}
       />
@@ -121,7 +135,7 @@ export async function PartnerSegmentPage({
 
       {how && <PartnerHowItWorks className="mt-12" />}
 
-      <FaqList title={tc('faqTitle')} faq={faq} />
+      <FaqList title={tc('faqTitle')} faq={faqShown} />
 
       <PartnerContactCta subject={t('mailSubject')} title={t('contactTitle')} body={t('contactBody')} />
 

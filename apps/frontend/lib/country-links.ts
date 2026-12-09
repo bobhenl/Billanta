@@ -2,8 +2,9 @@ import { getTranslations } from 'next-intl/server';
 import { countryPack } from '@faktur/cz-compliance';
 import { countryToolGroups, getRateSource, type CountryToolLink } from '@/lib/country-tools';
 import { cryptoCountryPath, isCryptoCountryLive } from '@/lib/crypto-tax';
-import { landingCountries } from '@/lib/open-countries';
-import { countryInText } from '@/lib/tool-countries';
+import { intlLocale } from '@/i18n/locales';
+import { isOpenPackCountry, landingCountries } from '@/lib/open-countries';
+import { countryInText, countryName } from '@/lib/tool-countries';
 
 /**
  * Server-only. Every public page about one pack country, for the "More
@@ -67,4 +68,26 @@ export async function labelledCountryLinks(code: string, locale: string): Promis
     }
   };
   return links.map((l) => ({ href: l.href, label: label(l) ?? '' }));
+}
+
+/** The visitor's own country for the resource hubs; see `countryResourcesFor`. */
+export interface CountryResourcesData {
+  country: string | null;
+  name: string | null;
+  inText: string | null;
+  links: LabelledCountryLink[];
+}
+
+/**
+ * The visitor's own country for the resource hubs, the Resources menu and the
+ * section tabs (components/country-resources.tsx): its name, the name as it
+ * reads after a preposition, and its pages. Empty for CZ, SK and any country
+ * this deployment does not serve. The marketing layout renders it into the
+ * first HTML; /api/public/country-resources serves it after a pick in the
+ * browser.
+ */
+export async function countryResourcesFor(code: string | null, locale: string): Promise<CountryResourcesData> {
+  if (code == null || !isOpenPackCountry(code)) return { country: null, name: null, inText: null, links: [] };
+  const name = countryName(code, intlLocale(locale));
+  return { country: code, name, inText: countryInText(code, locale, name), links: await labelledCountryLinks(code, locale) };
 }

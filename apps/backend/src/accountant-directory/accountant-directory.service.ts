@@ -5,7 +5,7 @@ import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
 import { EmailService } from "../email/email.service";
 import { siteUrl } from "../invoices/brand-credit";
-import { filterListings, toPublicListing, type ListingValues, type PublicListing, type PublicListingRow } from "./listing";
+import { filterListings, listingEligible, listingForCountry, toPublicListing, type ListingValues, type PublicListing, type PublicListingRow } from "./listing";
 import { reviewMail, reviewMailLanguage, type ReviewSubject } from "./review-mail";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
@@ -44,14 +44,15 @@ export class AccountantDirectoryService {
   ) {}
 
   async own(db: TenantDb, tenantId: string) {
-    const [tenant] = await db.select({ ico: schema.tenants.ico }).from(schema.tenants).where(eq(schema.tenants.id, tenantId));
+    const [tenant] = await db.select({ ico: schema.tenants.ico, country: schema.tenants.country }).from(schema.tenants).where(eq(schema.tenants.id, tenantId));
     const [listing] = await db.select(LISTING_COLUMNS).from(schema.accountantListings).where(eq(schema.accountantListings.tenantId, tenantId));
     const [partner] = await db
       .select({ status: schema.accountantPartnerRequests.status, reviewNote: schema.accountantPartnerRequests.reviewNote })
       .from(schema.accountantPartnerRequests)
       .where(eq(schema.accountantPartnerRequests.tenantId, tenantId));
     return {
-      eligible: Boolean(tenant?.ico),
+      eligible: listingEligible({ country: tenant?.country ?? null, ico: tenant?.ico ?? null }),
+      country: tenant?.country ?? null,
       listing: listing ?? null,
       partnerStatus: (partner?.status ?? "none") as "none" | "pending" | "approved" | "rejected",
       partnerNote: partner?.status === "rejected" ? (partner.reviewNote ?? null) : null,
@@ -59,12 +60,17 @@ export class AccountantDirectoryService {
   }
 
   async save(db: TenantDb, tenantId: string, values: ListingValues) {
-    const [tenant] = await db.select({ ico: schema.tenants.ico }).from(schema.tenants).where(eq(schema.tenants.id, tenantId));
+    const [tenant] = await db
+      .select({ ico: schema.tenants.ico, country: schema.tenants.country })
+      .from(schema.tenants)
+      .where(eq(schema.tenants.id, tenantId));
     // The directory lists businesses, and every listing is reviewed by staff,
-    // so an IČO is all it takes to submit one. The partner tier is separate
-    // and needs an approved listing (review_accountant_partner, 0079).
-    if (!tenant?.ico) throw new BadRequestException("ico_required");
-    const row = { ...values, status: "pending" as const, reviewNote: null, reviewedAt: null, updatedAt: new Date() };
+    // so a Czech or Slovak IČO (nothing more abroad) is all it takes to submit
+    // one. The partner tier is separate and needs an approved listing
+    // (review_accountant_partner, 0079).
+    const checked = listingForCountry(values, { country: tenant?.country ?? null, ico: tenant?.ico ?? null });
+    if (!checked.ok) throw new BadRequestException(checked.error);
+    const row = { ...checked.values, status: "pending" as const, reviewNote: null, reviewedAt: null, updatedAt: new Date() };
     const [saved] = await db
       .insert(schema.accountantListings)
       .values({ tenantId, ...row })
@@ -93,7 +99,7 @@ export class AccountantDirectoryService {
   }
 
   /** Approved listings, filtered. A one-minute memo keeps a crawl of filter links off the database. */
-  async listPublic(filter: { region?: string; service?: string }): Promise<PublicListing[]> {
+  async listPublic(filter: { region?: string; service?: string; country?: string }): Promise<PublicListing[]> {
     if (!this.cache || Date.now() - this.cache.at > 60_000) {
       const rows = await this.dbService.db.execute<PublicListingRow>(sql`SELECT * FROM public_accountant_listings()`);
       this.cache = { at: Date.now(), rows: [...rows].map(toPublicListing) };

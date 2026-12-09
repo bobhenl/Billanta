@@ -80,8 +80,13 @@ export function countryInText(code: string, locale: string, name: string = count
   return locale === 'en' && EN_WITH_ARTICLE.has(code.toUpperCase()) ? `the ${name}` : name;
 }
 
-/** Codes in the order a picker shows them: CZ and SK first, the rest by their name in `locale`. */
-export function sortCountries(codes: readonly string[], locale: string): string[] {
+/**
+ * Codes in the order a picker shows them: CZ and SK first, the rest by their
+ * name in `locale`. With `homeFirst` false all by name, for the pages about
+ * another country, which should not lead with Czechia and Slovakia.
+ */
+export function sortCountries(codes: readonly string[], locale: string, homeFirst = true): string[] {
+  if (!homeFirst) return [...codes].sort((a, b) => countryName(a, locale).localeCompare(countryName(b, locale), locale));
   const legacy = codes.filter((c) => isLegacyCountry(c));
   const rest = codes
     .filter((c) => !isLegacyCountry(c))
@@ -105,7 +110,7 @@ export interface CountryOption {
 export function countryOptions(tool: CountryTool, locale: string, onOriginalPage: boolean): CountryOption[] {
   const packs = toolCountries(tool);
   if (packs.length === 0) return [];
-  return sortCountries(['CZ', 'SK', ...packs], locale).map((code) => ({
+  return sortCountries(['CZ', 'SK', ...packs], locale, onOriginalPage).map((code) => ({
     code,
     label: countryName(code, locale),
     href: isLegacyCountry(code) ? (onOriginalPage ? null : `/calculators/${tool}?country=${code.toLowerCase()}`) : countryToolPath(tool, code)

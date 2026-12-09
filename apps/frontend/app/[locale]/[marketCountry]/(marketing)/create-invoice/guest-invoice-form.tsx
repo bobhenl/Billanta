@@ -160,6 +160,12 @@ export function GuestInvoiceForm({
   const { open: packCountries, loaded: packsLoaded } = useOpenCountries(openCountries);
   // The site's country (the header pick, else the CDN country); applied once the open packs are known.
   const siteCountry = useMarketingCountry(locale === 'sk' ? 'SK' : 'CZ').chosen;
+  // CZ and SK first, the rest by name in the page's language. The names come from the server, so the order hydrates too.
+  const countryOptions = useMemo(() => {
+    const collator = new Intl.Collator(intlLocale(locale));
+    const name = (c: string) => countryNames?.[c] ?? regionNames.of(c) ?? c;
+    return ['CZ', 'SK', ...[...packCountries].sort((a, b) => collator.compare(name(a), name(b)))];
+  }, [packCountries, countryNames, regionNames, locale]);
   const [currency, setCurrency] = useState(locale === 'sk' ? 'EUR' : 'CZK');
   const [paymentMethod, setPaymentMethod] = useState('bank_transfer');
   const [paymentLabel, setPaymentLabel] = useState('');
@@ -435,26 +441,26 @@ export function GuestInvoiceForm({
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">{t('setup.lead')}</p>
         {/* First the country: it decides the currency, the tax question below, the ID labels and the payment details. */}
-        <p className="mt-5 text-sm font-semibold">{t('setup.q0')}</p>
-        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('setup.q0')}>
-          {['CZ', 'SK', ...packCountries].map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => {
-                countryTouched.current = true;
-                changeCountry(c);
-                writePublicCountry(c);
-              }}
-              aria-pressed={sellerCountry === c}
-              className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                sellerCountry === c ? 'border-primary bg-accent/60' : 'border-border hover:border-primary hover:bg-accent/60'
-              }`}
-            >
+        {/* One select, not a button per country: with every pack open the buttons were a wall, worse on a phone. */}
+        <label htmlFor="guest-setup-country" className="mt-5 block text-sm font-semibold">
+          {t('setup.q0')}
+        </label>
+        <select
+          id="guest-setup-country"
+          className={`${inputClass} mt-2 sm:max-w-xs`}
+          value={sellerCountry}
+          onChange={(e) => {
+            countryTouched.current = true;
+            changeCountry(e.target.value);
+            writePublicCountry(e.target.value);
+          }}
+        >
+          {countryOptions.map((c) => (
+            <option key={c} value={c}>
               {countryName(c)}
-            </button>
+            </option>
           ))}
-        </div>
+        </select>
         <p className="mt-5 text-sm font-semibold">{t('setup.q1')}</p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {useCases.map(({ id, icon: Icon }) => (
@@ -753,7 +759,7 @@ export function GuestInvoiceForm({
                     writePublicCountry(e.target.value);
                   }}
                 >
-                  {['CZ', 'SK', ...packCountries].map((c) => (
+                  {countryOptions.map((c) => (
                     <option key={c} value={c}>
                       {countryName(c)}
                     </option>

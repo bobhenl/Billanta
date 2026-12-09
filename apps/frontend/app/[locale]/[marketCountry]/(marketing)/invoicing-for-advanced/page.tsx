@@ -34,7 +34,11 @@ const TOPICS = [
   { icon: FileText, key: 'isdoc', href: '/features/isdoc' }
 ] as const;
 
-/** FAQ items by index: the ČNB exchange rate and the Czech control statement. */
+/** Topic bodies with Czech terms (EPO, ČNB, DUZP, DIČ) and their general text under `countryAware.advanced`. */
+const OTHER_BODIES = { vat: 'vat', foreign: 'foreign', reverseCharge: 'reverseCharge' } as const;
+
+/** FAQ items by index: reverse charge (DIČ, Czech domestic cases), the ČNB exchange rate and the Czech control statement. */
+const REVERSE_CHARGE_FAQ = 0;
 const FOREIGN_CURRENCY_FAQ = 1;
 const CONTROL_STATEMENT_FAQ = 2;
 
@@ -57,8 +61,8 @@ export default async function AdvancedPage({ params }: { params: Promise<{ local
     TOPICS.filter(({ key }) => !(other && key === 'isdoc')).map(({ icon, key, href }) => ({
       icon,
       href,
-      title: t(`topics.${key}.title`),
-      body: other && key === 'vat' ? ta('vat') : t(`topics.${key}.body`)
+      title: other && key === 'vat' ? ta('vatTitle') : t(`topics.${key}.title`),
+      body: other && key in OTHER_BODIES ? ta(OTHER_BODIES[key as keyof typeof OTHER_BODIES]) : t(`topics.${key}.body`)
     }));
 
   return (
@@ -73,7 +77,7 @@ export default async function AdvancedPage({ params }: { params: Promise<{ local
           faqLd(faq)
         ])}
       />
-      <PageIntro eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')}>
+      <PageIntro eyebrow={t('eyebrow')} title={t('title')} lead={<CzSk otherwise={ta('lead')}>{t('lead')}</CzSk>}>
         <Link href="/signup" className={cn(buttonClass.primary, 'px-6 py-3')}>
           {tc('signup')}
         </Link>
@@ -131,7 +135,7 @@ export default async function AdvancedPage({ params }: { params: Promise<{ local
         otherwise={
           <FaqList
             title={tc('faqTitle')}
-            faq={faq.filter((_, i) => i !== CONTROL_STATEMENT_FAQ).map((x, i) => (i === FOREIGN_CURRENCY_FAQ ? { ...x, a: ta('foreignCurrency') } : x))}
+            faq={faq.filter((_, i) => i !== CONTROL_STATEMENT_FAQ).map((x, i) => (i === FOREIGN_CURRENCY_FAQ ? { ...x, a: ta('foreignCurrency') } : i === REVERSE_CHARGE_FAQ ? { ...x, a: ta('reverseChargeFaq') } : x))}
           />
         }
       >

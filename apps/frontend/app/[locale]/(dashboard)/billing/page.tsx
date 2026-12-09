@@ -4,10 +4,15 @@ import { auth } from '@/auth';
 import { Link, redirect } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { InfoHint } from '@/components/info-hint';
+import { PlanComparisonTable } from '@/components/plan-comparison-table';
+import { intlLocale } from '@/i18n/locales';
 import { backendMessage } from '@/lib/action-error';
 import { apiFetch, NotSignedInError } from '@/lib/api-client';
 import { CARD_TRIAL_DAYS, type PaidPlanKey } from '@/lib/plan';
-import { isPackKey, isRecurringAddonKey } from '@/lib/plans';
+import { compareCopy } from '@/lib/plan-comparison';
+import { isPackKey, isRecurringAddonKey, PLANS } from '@/lib/plans';
+import { pricingCaps, pricingCountries } from '@/lib/pricing-caps';
+import { comparisonGroupsFor, standardsLine } from '@/lib/pricing-country';
 import { canManage, fetchMyRole } from '@/lib/tenant';
 import { AddonsPanel, type AddonsStatus } from './addons-panel';
 import { BillingPanel, type BillingStatus } from './billing-panel';
@@ -102,7 +107,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
       {pack === 'canceled' && <Banner tone="info" title={t('addons.packCanceled')} className="mt-4" />}
       {/* Paid plans and add-ons are sold to businesses; say what is missing before a purchase fails. */}
       {status.buyer && status.buyer !== 'ok' && status.buyer !== 'needs_vies' && (
-        <Banner tone="info" title={t.has(`buyer.${status.buyer}`) ? t(`buyer.${status.buyer}`) : t('buyer.business_ico_required')} className="mt-4">
+        <Banner tone="info" title={t.has(`buyer.${status.buyer}`) ? t(`buyer.${status.buyer}`) : t('buyer.business_tax_id_required')} className="mt-4">
           <Link href="/settings/company" className="font-medium underline underline-offset-2 hover:no-underline">
             {t('buyer.link')}
           </Link>
@@ -112,9 +117,35 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
       {trialCard && !trialCard.ok && (
         <Banner tone="err" title={t.has(`trialCard.errors.${trialCard.error}`) ? t(`trialCard.errors.${trialCard.error}`) : t('trialCard.errors.generic')} className="mt-4" />
       )}
-      <BillingPanel status={status} locale={locale} readOnly={!canManage(role)} highlights={highlights} />
+      <BillingPanel
+        status={status}
+        locale={locale}
+        readOnly={!canManage(role)}
+        highlights={highlights}
+        comparison={await planComparison(locale, status.country ?? pricingCountries(locale).defaultCountry)}
+      />
       {addons && <AddonsPanel status={addons} locale={locale} readOnly={!canManage(role)} focus={focus} />}
       {promo && <PromoCodeCard redemption={promo.redemption} readOnly={!canManage(role)} />}
     </div>
+  );
+}
+
+/**
+ * The full plan table of /pricing, with the rows true for the company's
+ * registered country, so "compare plans" opens in place under the picker.
+ */
+async function planComparison(locale: string, country: string) {
+  const t = await getTranslations('pricing');
+  const caps = pricingCaps(country);
+  const copy = compareCopy(t, locale);
+  const countryName = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(country.toUpperCase()) ?? country;
+  const standards = standardsLine(caps, t.raw('standards') as Record<string, string>, intlLocale(locale));
+  return (
+    <PlanComparisonTable
+      copy={copy}
+      groups={comparisonGroupsFor(copy.groups, caps, { countryName, standards })}
+      plans={PLANS.map((plan) => ({ key: plan.key, name: t(`plans.${plan.key}.name`), popular: plan.popular }))}
+      addonsHref="#addons"
+    />
   );
 }

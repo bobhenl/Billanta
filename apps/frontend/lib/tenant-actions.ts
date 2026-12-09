@@ -2,11 +2,11 @@
 
 import { cookies, headers, type UnsafeUnwrappedCookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
-import { ACTIVE_TENANT_COOKIE, ApiError, apiFetch, fetchMyCompanies, type CurrentTenant } from './api-client';
+import { ACTIVE_TENANT_COOKIE, ApiError, apiFetch, apiFetchAs, fetchMyCompanies, type CurrentTenant } from './api-client';
 import { clientIp } from './client-ip';
 import { TOS_VERSION } from './tos';
 
-export type TenantActionResult = { ok: true; id: string } | { ok: false; error: string };
+export type TenantActionResult = { ok: true; id: string; countryNotSet?: boolean } | { ok: false; error: string };
 
 const ONE_YEAR_S = 60 * 60 * 24 * 365;
 
@@ -29,8 +29,12 @@ export async function switchTenant(id: string): Promise<TenantActionResult> {
   return { ok: true, id };
 }
 
-/** Creates another company owned by the signed-in user and switches to it. */
-export async function createTenant(companyName: string, tosAccepted: boolean): Promise<TenantActionResult> {
+/**
+ * Creates another company owned by the signed-in user and switches to it.
+ * `country` is its tax country: the backend creates every company as Czech,
+ * so any other choice is set right after, as onboarding does.
+ */
+export async function createTenant(companyName: string, tosAccepted: boolean, country?: string): Promise<TenantActionResult> {
   const name = companyName.trim();
   if (!name) return { ok: false, error: 'name_required' };
   if (name.length > 200) return { ok: false, error: 'name_too_long' };
@@ -47,6 +51,19 @@ export async function createTenant(companyName: string, tosAccepted: boolean): P
     });
     rememberActive(created.id);
     revalidatePath('/', 'layout');
+    const wanted = country?.trim().toUpperCase();
+    if (wanted && wanted !== 'CZ') {
+      try {
+        await apiFetchAs(created.id, '/api/v1/tenants/me', {
+          method: 'PATCH',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ country: wanted })
+        });
+      } catch {
+        // The company exists; the welcome screen asks for the country again.
+        return { ok: true, id: created.id, countryNotSet: true };
+      }
+    }
     return { ok: true, id: created.id };
   } catch (error) {
     if (error instanceof ApiError && error.status === 400 && error.body.includes('tenant_limit')) {

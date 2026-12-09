@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Coins, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { vaultCopyKey } from '@/lib/country-ui';
 import { generateDocumentKey, unwrapDocumentKey, type VaultKey } from '@faktur/cz-compliance';
 import { Modal } from '@/components/modal';
 import { toast } from '@/components/toaster';
@@ -31,7 +32,7 @@ async function keyFor(key: VaultKey, doc: PlainAmountsDocument) {
  * while its amounts are still plain and it is not locked. What was paid
  * goes along as one sealed payment of the document.
  */
-export function SealAmountsButton() {
+export function SealAmountsButton({ country = 'CZ' }: { country?: string }) {
   const t = useTranslations('vault.sealAmounts');
   const router = useRouter();
   const { vault, requestUnlock } = useVault();
@@ -94,7 +95,7 @@ export function SealAmountsButton() {
         <div className="space-y-2">
           <p className="text-muted-foreground">{t('what')}</p>
           <p className="text-muted-foreground">{t('keeps')}</p>
-          <p className="text-muted-foreground">{t('loses')}</p>
+          <p className="text-muted-foreground">{t(vaultCopyKey('loses', country))}</p>
           <p className="text-xs text-muted-foreground">{t('resumable')}</p>
         </div>
       </Modal>

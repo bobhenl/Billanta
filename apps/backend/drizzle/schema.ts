@@ -2270,6 +2270,8 @@ export const blogPosts = pgTable("blog_posts", {
   locale: varchar("locale", { length: 2 }).$type<"cs" | "sk" | "en">().notNull(),
   slug: varchar("slug", { length: 100 }).notNull(),
   translationKey: varchar("translation_key", { length: 100 }).notNull(),
+  /** ISO code of the country the post is about; null = every country (/blog lists the visitor's first). */
+  country: varchar("country", { length: 2 }),
   title: text("title").notNull(),
   description: text("description").notNull(),
   /** Restricted markdown: `## ` headings, `- ` lists, **bold**, [links](https://…). */
@@ -2308,14 +2310,16 @@ export const blogAutopublish = pgTable("blog_autopublish", {
 // shown, when given, when confirmed, when withdrawn). Issues are mailed
 // only through enqueue_newsletter_email, which checks the opt-in itself.
 // ---------------------------------------------------------------------------
-export const NEWSLETTER_TOPICS = ["tax_rates", "limits", "deadlines", "sk_einvoicing"] as const;
+/** `einvoicing` = the e-invoicing mandate of a pack country; CZ / SK subscribers keep the first four. */
+export const NEWSLETTER_TOPICS = ["tax_rates", "limits", "deadlines", "sk_einvoicing", "einvoicing"] as const;
 export type NewsletterTopic = (typeof NEWSLETTER_TOPICS)[number];
 
 export const newsletterSubscribers = pgTable("newsletter_subscribers", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: varchar("email", { length: 320 }).notNull(),
   locale: varchar("locale", { length: 2 }).$type<"cs" | "sk" | "en">().notNull().default("cs"),
-  country: varchar("country", { length: 2 }).$type<"CZ" | "SK">().notNull().default("CZ"),
+  /** CZ, SK or an open pack country (0156_newsletter_any_country). */
+  country: varchar("country", { length: 2 }).notNull().default("CZ"),
   topics: text("topics").array().$type<NewsletterTopic[]>().notNull().default(sql`'{}'`),
   status: varchar("status", { length: 16 }).$type<"pending" | "confirmed" | "unsubscribed">().notNull().default("pending"),
   /** Where the form was: blog, guides, calculators, sk_einvoicing, settings. */
@@ -2336,8 +2340,8 @@ export const newsletterSubscribers = pgTable("newsletter_subscribers", {
 export const newsletterIssues = pgTable("newsletter_issues", {
   id: uuid("id").primaryKey().defaultRandom(),
   locale: varchar("locale", { length: 2 }).$type<"cs" | "sk" | "en">().notNull().default("cs"),
-  /** Null = subscribers from both countries. */
-  country: varchar("country", { length: 2 }).$type<"CZ" | "SK">(),
+  /** Null = subscribers from every country. */
+  country: varchar("country", { length: 2 }),
   /** Goes to subscribers who chose at least one of these. */
   topics: text("topics").array().$type<NewsletterTopic[]>().notNull().default(sql`'{}'`),
   subject: varchar("subject", { length: 200 }).notNull(),

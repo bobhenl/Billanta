@@ -19,6 +19,7 @@ import {
 } from '@/lib/crypto-tax';
 import { guideArticleLd } from '@/lib/public-tool-meta';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
+import { isLegacyCountry } from '@faktur/cz-compliance';
 import { countryName } from '@/lib/tool-countries';
 
 type Params = { locale: string; country: string };
@@ -78,7 +79,8 @@ export default async function CryptoTaxCountryPage({ params }: { params: Promise
     [country, path]
   ];
   const updated = format.dateTime(new Date(`${c.checked}T12:00:00Z`), { dateStyle: 'long', timeZone: 'Europe/Prague' });
-  const others = liveCryptoCountries(locale).filter((o) => o.code !== c.code);
+  // On another country's page every country by name, CZ and SK among them.
+  const others = liveCryptoCountries(locale, isLegacyCountry(c.code)).filter((o) => o.code !== c.code);
 
   return (
     <article className="container py-6 sm:py-12">
@@ -147,7 +149,8 @@ export default async function CryptoTaxCountryPage({ params }: { params: Promise
           <h2 id="crypto-countries" className="text-xl font-semibold">
             {t('country.otherCountries')}
           </h2>
-          <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
+          {/* data-country-picker: every country by name, which scripts/sweep-home-market-text.mjs skips. */}
+          <ul data-country-picker className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
             {others.map((o) => (
               <li key={o.code}>
                 <Link href={cryptoCountryPath(o.code)} className="text-primary hover:underline">

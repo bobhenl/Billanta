@@ -10,7 +10,9 @@ import { SiteBanner } from '@/components/site-banner';
 import { AttributionCookie } from '@/components/signup-attribution';
 import { Umami } from '@/components/umami';
 import { intlLocale } from '@/i18n/locales';
+import { countryResourcesFor } from '@/lib/country-links';
 import { sortByName } from '@/lib/marketing-country';
+import { isHomeMarket } from '@/lib/resource-scope';
 import { pricingCountries } from '@/lib/pricing-caps';
 
 /**
@@ -39,9 +41,11 @@ export default async function MarketingLayout({
   const { countries } = pricingCountries(locale);
   const display = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' });
   const names = Object.fromEntries(countries.map((c) => [c, display.of(c) ?? c]));
+  // The pages about a visitor's own country, so the hubs, menus and section tabs list them in the first HTML.
+  const resources = isHomeMarket(marketCountry) ? null : await countryResourcesFor(marketCountry, locale);
   // The country context wraps everything, so the header picker and the page copy switch together.
   return (
-    <MarketingCountryProvider initialCountry={marketCountry} initialCountries={sortByName(countries, names, locale)} names={names}>
+    <MarketingCountryProvider initialCountry={marketCountry} initialCountries={sortByName(countries, names, locale)} names={names} resources={resources}>
       <div className="flex min-h-screen flex-col">
         <MarketingNavbar />
         {/* Empty until the browser has fetched an active banner, so the static HTML never carries one. */}

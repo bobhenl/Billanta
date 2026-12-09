@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, useTransition, type ReactNode } from 'react';
+import { isLegacyCountry } from '@faktur/cz-compliance';
+import { vaultCopyKey } from '@/lib/country-ui';
 import {
   Ban,
   BellRing,
@@ -262,7 +264,7 @@ export function InvoiceActions({
         toast({ text: sentText(data), tone: 'ok' });
         afterSend();
       } catch (error) {
-        if (error instanceof DocumentError && error.message === 'pass_files_waiting') toast({ text: tVault('passFilesWaiting'), tone: 'err' });
+        if (error instanceof DocumentError && error.message === 'pass_files_waiting') toast({ text: tVault(vaultCopyKey('passFilesWaiting', taxCountry ?? 'CZ')), tone: 'err' });
         else sealedError(error);
       }
     });
@@ -413,7 +415,7 @@ export function InvoiceActions({
                 </a>
                 )}
                 {(documentType === 'invoice' || documentType === 'credit_note') && (
-                  <a href={`/api/files/invoices/${id}/ubl`} title={t('actions.ublHint')} className={menuItem}>
+                  <a href={`/api/files/invoices/${id}/ubl`} title={t(isLegacyCountry(taxCountry ?? 'CZ') ? 'actions.ublHint' : 'actions.ublHintGeneric')} className={menuItem}>
                     <FileCode2 className="h-4 w-4" />
                     UBL
                   </a>
@@ -646,9 +648,9 @@ export function InvoiceActions({
           <>
             <label className="mt-3 flex items-start gap-2 text-sm">
               <input type="checkbox" className="mt-0.5 h-4 w-4 accent-primary" checked={attachSealed} onChange={(e) => setAttachSealed(e.target.checked)} />
-              <span>{tVault('attachOnce')}</span>
+              <span>{tVault(vaultCopyKey('attachOnce', taxCountry ?? 'CZ'))}</span>
             </label>
-            <p className="mt-2 text-xs text-muted-foreground">{attachSealed ? tVault('attachOnceHint') : tVault('sendHint')}</p>
+            <p className="mt-2 text-xs text-muted-foreground">{tVault(vaultCopyKey(attachSealed ? 'attachOnceHint' : 'sendHint', taxCountry ?? 'CZ'))}</p>
           </>
         )}
         {encryptedAttachments.length > 0 && (

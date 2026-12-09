@@ -11,6 +11,13 @@ export function openCountries(): { code: string; active: boolean }[] {
   return onboardingCountries(parseCountryList(process.env.EXTRA_COUNTRIES), parseCountryList(process.env.COMING_SOON_COUNTRIES));
 }
 
+/** Every country a company can be set up in right now: CZ, SK and the open packs (the newsletter and "add a company" lists). */
+export function selectableCountries(): string[] {
+  return openCountries()
+    .filter((c) => c.active)
+    .map((c) => c.code);
+}
+
 /** The open pack countries (CZ and SK left out): what the public samples and the demo may offer. */
 export function openPackCountries(): string[] {
   return openCountries()

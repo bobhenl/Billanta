@@ -17,6 +17,8 @@ export interface AdminBlogListItem {
   locale: 'cs' | 'sk' | 'en';
   slug: string;
   translationKey: string;
+  /** ISO code of the country the post is about; null = every country. */
+  country: string | null;
   title: string;
   kind: BlogKind;
   status: BlogStatus;
@@ -52,6 +54,7 @@ export interface AdminBlogPostInput {
   locale: string;
   slug: string;
   translation_key?: string;
+  country?: string | null;
   title: string;
   description: string;
   body: string;

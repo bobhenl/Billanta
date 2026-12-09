@@ -8,7 +8,8 @@ import { SettingsHeader } from '@/components/settings-header';
 import { QrLinkPanel } from '@/components/share-qr';
 import { apiFetch, NotSignedInError } from '@/lib/api-client';
 import { SITE_URL } from '@/lib/site';
-import { canManage, fetchMyRole } from '@/lib/tenant';
+import { countryFeatures } from '@faktur/cz-compliance';
+import { canManage, fetchMyRole, fetchTaxCountry } from '@/lib/tenant';
 import { ReferralsPanel, type ReferralOverview } from './referrals-panel';
 import { settingsGate } from '@/components/settings-gate';
 
@@ -27,8 +28,9 @@ export default async function ReferralsPage() {
 
   let overview: ReferralOverview;
   let role: string | null;
+  let country: string;
   try {
-    [overview, role] = await Promise.all([apiFetch<ReferralOverview>('/api/v1/referrals'), fetchMyRole()]);
+    [overview, role, country] = await Promise.all([apiFetch<ReferralOverview>('/api/v1/referrals'), fetchMyRole(), fetchTaxCountry()]);
   } catch (error) {
     if (error instanceof NotSignedInError) redirect({ href: '/login', locale });
     return <Banner tone="err" title={t('loadError')} className="mt-6" />;
@@ -39,7 +41,7 @@ export default async function ReferralsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <SettingsHeader title={t('title')} />
-      <ReferralsPanel overview={overview} link={link} readOnly={!canManage(role)} />
+      <ReferralsPanel overview={overview} link={link} readOnly={!canManage(role)} country={country} />
       <section className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5">
         <h2 className="font-bold">{t('invited.title')}</h2>
         {overview.invited.length === 0 ? (
@@ -114,6 +116,7 @@ export default async function ReferralsPage() {
           />
         </div>
       </details>
+      {countryFeatures(country).accountantDirectory && (
       <p className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5 text-sm">
         <Calculator className="mr-1.5 inline h-4 w-4 align-[-2px] text-primary" aria-hidden="true" />
         {t('profileLink.body')}{' '}
@@ -121,6 +124,7 @@ export default async function ReferralsPage() {
           {t('profileLink.cta')}
         </Link>
       </p>
+      )}
     </div>
   );
 }

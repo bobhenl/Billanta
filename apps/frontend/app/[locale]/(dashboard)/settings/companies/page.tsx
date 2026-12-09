@@ -4,6 +4,9 @@ import { redirect } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { NotSignedInError, fetchMyCompanies, type CurrentTenant } from '@/lib/api-client';
+import { isLegacyCountry } from '@faktur/cz-compliance';
+import { fetchTaxCountry } from '@/lib/tenant';
+import { selectableCountries } from '@/lib/open-countries';
 import { CompaniesManager } from './companies-manager';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,10 +27,18 @@ export default async function CompaniesPage() {
     return <Banner tone="err" title={t('loadError')} className="mt-6" />;
   }
 
+  // A new company starts in the active one's country; "živnosti" is a Czech / Slovak word.
+  const country = await fetchTaxCountry();
+  const countries = selectableCountries();
   return (
     <div className="mx-auto max-w-3xl">
-      <SettingsHeader title={t('title')} />
-      <CompaniesManager companies={data.tenants} activeId={data.active.id} />
+      <SettingsHeader title={t(isLegacyCountry(country) ? 'title' : 'titleGeneric')} />
+      <CompaniesManager
+        companies={data.tenants}
+        activeId={data.active.id}
+        country={countries.includes(country) ? country : 'CZ'}
+        countries={countries}
+      />
     </div>
   );
 }

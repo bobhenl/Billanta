@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { Check, Copy, Download, Fingerprint, KeyRound, Loader2, Lock, LockKeyhole, LockOpen, ShieldAlert, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import {
@@ -35,12 +35,35 @@ import type { EnabledVault, VaultStatus } from '@/lib/vault/types';
 import { unlockErrorKey, unlockVault } from '@/lib/vault/unlock';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
+import { vaultCopyKey } from '@/lib/country-ui';
 
 const MIN_PASSWORD = 10;
 
-export function ConfidentialManager({ status, role, user }: { status: VaultStatus; role: string | null; user: { id: string; name: string } }) {
-  if (status.enabled) return <EnabledView vault={status} role={role} user={user} />;
-  return status.planAllowed === false ? <PlanRequired /> : <EnableWizard owner={role === 'owner'} />;
+/** The company's tax country, for the texts that name ISDOC and the Czech / Slovak exports. */
+const CountryContext = createContext('CZ');
+
+export function ConfidentialManager({
+  status,
+  role,
+  user,
+  country = 'CZ'
+}: {
+  status: VaultStatus;
+  role: string | null;
+  user: { id: string; name: string };
+  country?: string;
+}) {
+  return (
+    <CountryContext.Provider value={country}>
+      {status.enabled ? (
+        <EnabledView vault={status} role={role} user={user} />
+      ) : status.planAllowed === false ? (
+        <PlanRequired />
+      ) : (
+        <EnableWizard owner={role === 'owner'} />
+      )}
+    </CountryContext.Provider>
+  );
 }
 
 /** Free/Start: what the mode does and what it costs in features, with an upgrade link instead of the switch. */
@@ -74,13 +97,19 @@ function PlanRequired() {
 /** The categories with what each one switches off; planned ones are visible but can't be picked yet. */
 function CategoryList({ selected, onToggle }: { selected: VaultCategory[]; onToggle?: (id: VaultCategory) => void }) {
   const t = useTranslations('vault.categories');
+  const country = useContext(CountryContext);
+  // A list with a `…Generic` twin (ISDOC, Pohoda, ARES, Czech tax forms) reads it outside CZ / SK.
+  const list = (key: string) => {
+    const local = vaultCopyKey(key, country);
+    return t.has(local) ? (t.raw(local) as string[]) : t.has(key) ? (t.raw(key) as string[]) : [];
+  };
   return (
     <ul className="space-y-2">
       {VAULT_CATEGORIES.map((category) => {
         const on = selected.includes(category.id);
-        const loses = t.raw(`${category.id}.loses`) as string[];
+        const loses = list(`${category.id}.loses`);
         // What keeps working, only differently (made in the browser, sent on an explicit click).
-        const changes = t.has(`${category.id}.changes`) ? (t.raw(`${category.id}.changes`) as string[]) : [];
+        const changes = list(`${category.id}.changes`);
         const how = t.has(`${category.id}.how`) ? (t.raw(`${category.id}.how`) as string[]) : [];
         return (
           <li key={category.id} className={cn('rounded-xl border p-3', on ? 'border-primary/40 bg-accent/30' : 'border-border bg-card', !category.available && 'opacity-80')}>
@@ -363,6 +392,7 @@ function EnabledView({ vault, role, user }: { vault: EnabledVault; role: string 
   const t = useTranslations('vault.settings');
   const tPlan = useTranslations('vault.plan');
   const router = useRouter();
+  const country = useContext(CountryContext);
   const { key, tenantId, requestUnlock, lock } = useVault();
   const manager = role === 'owner' || role === 'admin';
   const [prf, setPrf] = useState(false);
@@ -434,10 +464,10 @@ function EnabledView({ vault, role, user }: { vault: EnabledVault; role: string 
           </Banner>
         ) : (
           <div className="flex flex-wrap gap-2">
-            <SealButton scope={{ kind: 'company' }} />
+            <SealButton scope={{ kind: 'company' }} country={country} />
             <SealAttachmentsButton />
-            <SealContactsButton />
-            <SealAmountsButton />
+            <SealContactsButton country={country} />
+            <SealAmountsButton country={country} />
           </div>
         )}
         {/* Below Plus the default can still be switched off, never on. */}
