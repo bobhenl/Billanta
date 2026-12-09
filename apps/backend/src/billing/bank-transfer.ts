@@ -1,4 +1,4 @@
-import { generateSpaydString } from "@faktur/cz-compliance";
+import { generateSpaydString, isLegacyCountry } from "@faktur/cz-compliance";
 import { addonPeriodPriceMinor, addonUnitPriceMinor, periodPriceMinor, type PackKey, type PaidPlan, type RecurringAddonKey } from "./plans";
 
 /**
@@ -43,6 +43,15 @@ export function platformBillingEntity(env: Record<string, string | undefined> = 
     vatRate: Number.isInteger(vat) && vat >= 0 && vat <= 30 ? vat : 0,
     dueDays: Number.isInteger(due) && due >= 1 && due <= 60 ? due : 14,
   };
+}
+
+/**
+ * Paying by transfer against a koruna proforma is a Czech and Slovak habit
+ * (QR Platba, a domestic account). Companies registered anywhere else pay by
+ * card and never see the option or its surcharge.
+ */
+export function bankTransferOffered(country: string | null | undefined): boolean {
+  return isLegacyCountry(country);
 }
 
 /**

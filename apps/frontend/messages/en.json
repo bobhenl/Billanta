@@ -4490,7 +4490,12 @@
         "transfer": "Issue a proforma for {plan}"
       },
       "compare": "Compare plans",
-      "priceMissing": "This plan isn't offered in this currency and period yet. Try another period or currency."
+      "priceMissing": "This plan isn't offered in this currency and period yet. Try another period or currency.",
+      "yearlySave": "save {percent}%",
+      "yearlySaveUpTo": "save up to {percent}%",
+      "savePerYear": "You save {amount} a year",
+      "insteadOf": "instead of {price}",
+      "compareHide": "Hide comparison"
     },
     "terms": {
       "renewYearly": "The subscription renews automatically every year at the same price until you cancel it.",
@@ -4501,7 +4506,8 @@
       "transferMonthly": "By bank transfer you pay a month ahead, {percent} % more than by card. Nothing renews by itself: 14 and 3 days before the end we e-mail you a new proforma with a QR code.",
       "transferCzkOnly": "Bank transfer is available in CZK only.",
       "vat": "Prices exclude VAT.",
-      "once": "A one-off payment doesn't renew. We send a reminder before the period ends, and you can pay again then."
+      "once": "A one-off payment doesn't renew. We send a reminder before the period ends, and you can pay again then.",
+      "vatPack": "Prices exclude tax."
     },
     "transfer": {
       "title": "Bank transfer payments",
@@ -4556,7 +4562,8 @@
       "price_not_configured": "This item can't be bought by card yet. Try again later or pay by bank transfer.",
       "invalid_quantity": "Choose a quantity from 1 to 20.",
       "once_not_offered": "One-off card payments aren't offered yet.",
-      "currency_not_offered": "This item isn't offered in this currency yet."
+      "currency_not_offered": "This item isn't offered in this currency yet.",
+      "bank_transfer_not_offered": "Bank transfer isn't offered to companies in your country. Please pay by card."
     },
     "portalHint": "In the payment portal you can change your card or billing details and download invoices.",
     "sub": {
@@ -4672,13 +4679,19 @@
         "transfer": "By transfer we issue a proforma, {percent} % more than by card. Packs are credited once the payment arrives.",
         "transferCzkOnly": "Bank transfer is in CZK only.",
         "business": "Packs and add-ons are sold to businesses with an IČO or an EU VAT ID.",
-        "vat": "Prices exclude VAT."
+        "vat": "Prices exclude VAT.",
+        "businessPack": "Packs and add-ons are sold to businesses only: in the EU with a valid VAT ID, elsewhere with the company's registration or tax number.",
+        "vatPack": "Prices exclude tax."
       },
       "heldTitle": "Your packs",
       "heldLeft": "{left} of {units} left, bought {date}",
       "packSuccess": "Payment received. The pack will be credited in a moment.",
       "packCanceled": "The pack payment was canceled. Nothing was charged.",
-      "currency": "Currency"
+      "currency": "Currency",
+      "cardTrial": "You can add more by card once the trial ends and the subscription is paid for the first time.",
+      "cardNotPriced": "This add-on isn't offered by card in {currency} yet.",
+      "cardNeedsPlan": "An add-on by card is billed with your plan's subscription, so you need a plan paid by card first.",
+      "cardPickPlan": "Choose a plan"
     },
     "portalHintPaddle": "In the Paddle portal you can change your card or billing details and download invoices."
   },
@@ -5395,7 +5408,6 @@
     "metaDescription": "Billanta pricing: Free with 10 documents a month, Start from {start}, Plus with AI from {plus} and Business for teams. No card needed, prices excl. VAT.",
     "yearly": "Yearly",
     "monthly": "Monthly",
-    "yearlySave": "2 months free",
     "currency": "Currency",
     "period": "Billing",
     "perMonth": "/ month",
@@ -5606,7 +5618,9 @@
         "packs": "Packs don't expire and are used only after the plan's monthly limit runs out.",
         "recurring": "Monthly add-ons are paid while you use them, and you can cancel them any time.",
         "payment": "By card you pay once or with your subscription. By bank transfer against a proforma in Czech koruna, {percent} % more.",
-        "business": "Paid plans and add-ons are sold to businesses with an IČO or an EU VAT ID. Prices exclude VAT."
+        "business": "Paid plans and add-ons are sold to businesses with an IČO or an EU VAT ID. Prices exclude VAT.",
+        "paymentCard": "By card you pay once or with your subscription.",
+        "businessPack": "Paid plans and add-ons are sold to businesses only: in the EU with a valid VAT ID, elsewhere with the company's registration or tax number. Prices exclude tax."
       },
       "packs": {
         "documents": {
@@ -5665,7 +5679,13 @@
       "documents": "Then {price} for every 10 more",
       "ai_credits": "50 more for {price}",
       "api_requests": "10,000 more for {price}"
-    }
+    },
+    "yearlySavePercent": "save {percent}%",
+    "yearlySaveUpTo": "save up to {percent}%",
+    "savePerYear": "You save {amount} a year",
+    "insteadOf": "instead of {price}",
+    "trialNotePack": "{days, plural, one {# day} other {# days}} of {plan} free, once per company. Then the company moves to Free by itself and the data stays.",
+    "vatNotePack": "Prices exclude tax. Change or cancel your plan any time."
   },
   "cookies": {
     "banner": {

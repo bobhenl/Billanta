@@ -4,7 +4,7 @@ import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type Stripe from "stripe";
 import * as schema from "../../drizzle/schema";
 import { addonHoldings, syncCardAddons } from "./addons.repository";
-import { addonProformaAmounts, platformBillingEntity, type ProformaMonths } from "./bank-transfer";
+import { addonProformaAmounts, bankTransferOffered, platformBillingEntity, type ProformaMonths } from "./bank-transfer";
 import { assertBusinessBuyer, businessBuyerStatus, type BuyerEvidence } from "./business-buyer";
 import { checkoutNoticeParams, recordBuyerCheck, stripeInvoiceSettings } from "./buyer-evidence";
 import { planSummary } from "./plan-access";
@@ -96,6 +96,8 @@ export class AddonsService {
     const terms = checkoutTerms(t.country);
     return {
       plan: summary.plan,
+      // The registered country, so the page words the buyer terms for it.
+      country: t.country,
       prices: addonPriceListFor(terms.currencies),
       currencies: terms.currencies,
       defaultCurrency: terms.defaultCurrency,
@@ -107,11 +109,12 @@ export class AddonsService {
         // A Paddle subscription takes add-ons whatever BILLING_PROVIDER says now, like its portal and cancel.
         enabled: this.subscriptions.cardConfigured || Boolean(onCard && t.paddleSubscriptionId),
         // Card add-ons ride on the plan's subscription, in its currency and interval.
-        subscription: onCard ? { currency: t.subscriptionCurrency, interval: t.subscriptionInterval } : null,
+        // `status`: a trialing one takes no extra units until it is paid (addon_needs_active_subscription).
+        subscription: onCard ? { currency: t.subscriptionCurrency, interval: t.subscriptionInterval, status: t.subscriptionStatus } : null,
         // Configured Paddle keys (pack.*, addon.*); null with Stripe, which prices everything itself.
         priceKeys: this.subscriptions.cardPriceKeys(terms.tier),
       },
-      bankTransfer: payee
+      bankTransfer: payee && bankTransferOffered(t.country)
         ? {
             enabled: true,
             vatRate: payee.vatRate,
@@ -136,6 +139,13 @@ export class AddonsService {
     if (!fits) throw new ConflictException(item.kind === "pack" ? "pack_not_on_plan" : "addon_not_on_plan");
     const evidence = await assertBusinessBuyer(t);
     return { t, evidence };
+  }
+
+  /** `buyer` for a proforma, which only Czech and Slovak companies get. */
+  private async transferBuyer(db: TenantDb, tenantId: string, item: { kind: "pack"; key: PackKey } | { kind: "addon"; key: RecurringAddonKey }) {
+    const t = await this.subscriptions.tenant(db, tenantId);
+    if (!bankTransferOffered(t.country)) throw new BadRequestException("bank_transfer_not_offered");
+    return this.buyer(db, tenantId, item);
   }
 
   /** Stripe Checkout in payment mode; the webhook credits the pack once it is paid. */
@@ -225,7 +235,7 @@ export class AddonsService {
   async packTransfer(db: TenantDb, tenantId: string, userId: string | undefined, pack: PackKey, quantity: number) {
     const payee = platformBillingEntity();
     if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
-    const { evidence } = await this.buyer(db, tenantId, { kind: "pack", key: pack });
+    const { evidence } = await this.transferBuyer(db, tenantId, { kind: "pack", key: pack });
     const amounts = addonProformaAmounts({ kind: "pack", key: pack }, quantity, payee.vatRate);
     const number = await this.subscriptions.issueProforma(db, tenantId, userId, {
       kind: "pack",
@@ -243,7 +253,7 @@ export class AddonsService {
   async addonTransfer(db: TenantDb, tenantId: string, userId: string | undefined, addon: RecurringAddonKey, quantity: number, months: ProformaMonths) {
     const payee = platformBillingEntity();
     if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
-    const { evidence } = await this.buyer(db, tenantId, { kind: "addon", key: addon });
+    const { evidence } = await this.transferBuyer(db, tenantId, { kind: "addon", key: addon });
     const amounts = addonProformaAmounts({ kind: "addon", key: addon, months }, quantity, payee.vatRate);
     const number = await this.subscriptions.issueProforma(db, tenantId, userId, {
       kind: "addon",

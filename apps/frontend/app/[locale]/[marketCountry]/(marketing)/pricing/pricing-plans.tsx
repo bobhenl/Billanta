@@ -1,26 +1,29 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, Gift, Minus, MoveHorizontal } from 'lucide-react';
+import { Check, ChevronDown, Gift } from 'lucide-react';
 import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
+import { yearlySaving, yearlySavingAmount } from '@/lib/billing-offer';
 import { PACKS, transferPrice, type PackKey, type Plan } from '@/lib/plans';
 import {
   addonApplies,
   addonCurrencyFor,
+  comparisonGroupsFor,
   initialCurrency,
-  compareRowApplies,
   currencyOptions,
   packTaxVariant,
   planLines,
   planPrice,
-  standardsOf,
+  standardsLine,
+  type CompareCopy,
   type PricingCaps,
   type PricingCurrency
 } from '@/lib/pricing-country';
 import { useMarketingCountry } from '@/components/marketing-country';
+import { PlanComparisonTable } from '@/components/plan-comparison-table';
 import { PricingAddons, type AddonsCopy } from './pricing-addons';
 
 /** The card names the five things that decide a plan; the table below has the rest. */
@@ -29,23 +32,7 @@ const CARD_FEATURES = 5;
 /** `features` by line id (PLAN_LINES in lib/pricing-country.ts). */
 export type PlanCopy = { name: string; tagline: string; cta: string; features: Record<string, string> };
 
-/** The pinned feature column of the comparison table; the edge line shows what scrolls under it. */
-const STICKY = 'sticky left-0 z-[1] w-36 min-w-[9rem] shadow-[1px_0_0_hsl(var(--border))] sm:w-auto';
-
-/** The comparison table, resolved on the server. */
-export type CompareCopy = {
-  title: string;
-  feature: string;
-  yes: string;
-  no: string;
-  /** Phone-only hint that the table scrolls sideways. */
-  swipe: string;
-  /**
-   * `key`: the COMPARISON row, filtered per country in the browser. `hint`: a
-   * pack or add-on raises this row's limit; links to the add-ons section.
-   */
-  groups: { label: string; rows: { key: string; label: string; cells: (string | boolean)[]; hint?: string }[] }[];
-};
+export type { CompareCopy };
 
 type Labels = {
   country: string;
@@ -58,7 +45,13 @@ type Labels = {
   notOnSale: string;
   yearly: string;
   monthly: string;
+  /** Badge on the yearly switch, `{percent}` filled from the shown prices; `yearlySaveUpTo` when plans save different amounts. */
   yearlySave: string;
+  yearlySaveUpTo: string;
+  /** Under a yearly price: `{amount}` saved a year against paying monthly. */
+  savePerYear: string;
+  /** Screen-reader text for the struck-through monthly price, `{price}` still in. */
+  insteadOf: string;
   period: string;
   currency: string;
   perMonth: string;
@@ -70,6 +63,8 @@ type Labels = {
   /** What Free includes and what it lets you try once. */
   limitsNote: string;
   aiCreditNote: string;
+  /** `notes` for a company outside Czechia and Slovakia. */
+  notesPack: string[];
   /** Further one-line notes under the cards (trial terms, VAT). */
   notes: string[];
   /** Contains `{price}`, replaced with the per-month bank-transfer price. */
@@ -159,9 +154,13 @@ export function PricingPlans({
   const symbol = (code: string) =>
     code === 'CZK' ? 'Kč' : code === 'EUR' ? '€' : (new Intl.NumberFormat(locale, { style: 'currency', currency: code }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? code);
 
-  const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase(intlLocale(locale)) + text.slice(1);
   const fill = (text: string) => text.replace('{country}', countryName).replace('{form}', c.returnForm ?? '');
-  const standards = capitalize(new Intl.ListFormat(intlLocale(locale), { type: 'conjunction' }).format(standardsOf(c).map((k) => labels.standards[k] ?? k)));
+  const standards = standardsLine(c, labels.standards, intlLocale(locale));
+  // From the prices on screen, so the badge matches the currency and tier shown.
+  const saving = yearlySaving(plans.map((plan) => planPrice(plan, currency, c.tier)));
+  const savingBadge = saving ? (saving.upTo ? labels.yearlySaveUpTo : labels.yearlySave).replace('{percent}', String(saving.percent)) : undefined;
+  // Bank transfer (koruna proformas) is for Czech and Slovak companies only.
+  const transferLine = c.legacy && currency === 'CZK';
   const lineText = (text: PlanCopy, id: string) => {
     if (id === 'standards') return standards;
     if (id === 'packTax') {
@@ -177,16 +176,14 @@ export function PricingPlans({
     if (!key || (currency !== 'CZK' && currency !== 'EUR')) return null;
     return (PACKS[key].plans as readonly string[]).includes(planKey) && addonApplies(key, c) ? key : null;
   };
-  const groups = comparison.groups
-    .map((group) => ({
-      ...group,
-      rows: group.rows.filter((row) => compareRowApplies(row.key, c)).map((row) => ({ ...row, label: row.key === 'standards' ? standards : fill(row.label) }))
-    }))
-    .filter((group) => group.rows.length > 0);
+  const groups = comparisonGroupsFor(comparison.groups, c, { countryName, standards });
   const shownAddons: AddonsCopy = {
     ...addons,
     packs: addons.packs.filter((item) => addonApplies(item.key, c)),
-    recurring: addons.recurring.filter((item) => addonApplies(item.key, c))
+    recurring: addons.recurring.filter((item) => addonApplies(item.key, c)),
+    // Transfer, its surcharge and the IČO are for Czech and Slovak companies only.
+    transferPrice: c.legacy ? addons.transferPrice : '',
+    notes: c.legacy ? addons.notes : addons.notesPack
   };
 
   return (
@@ -215,7 +212,7 @@ export function PricingPlans({
           value={yearly ? 'y' : 'm'}
           onChange={(v) => setYearly(v === 'y')}
           options={[
-            { value: 'y', label: labels.yearly, badge: labels.yearlySave },
+            { value: 'y', label: labels.yearly, badge: savingBadge },
             { value: 'm', label: labels.monthly }
           ]}
         />
@@ -236,6 +233,7 @@ export function PricingPlans({
           const price = planPrice(plan, currency, c.tier);
           const shown = yearly ? price.yearly : price.monthly;
           const free = price.monthly === 0;
+          const saved = yearly ? yearlySavingAmount(price) : 0;
           return (
             <article
               key={plan.key}
@@ -251,19 +249,30 @@ export function PricingPlans({
               )}
               <h2 className="text-base font-bold">{text.name}</h2>
               <p className="mt-0.5 text-xs text-muted-foreground">{text.tagline}</p>
-              <p className="mt-4 flex items-baseline gap-1">
+              <p className="mt-4 flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
                 <span className="text-3xl font-extrabold tracking-tight">{money(shown)}</span>
+                {saved > 0 && (
+                  <s className="text-base font-semibold text-muted-foreground">
+                    <span className="sr-only">{labels.insteadOf.replace('{price}', money(price.monthly))}</span>
+                    <span aria-hidden="true">{money(price.monthly)}</span>
+                  </s>
+                )}
                 <span className="text-sm text-muted-foreground">{free ? labels.forever : labels.perMonth}</span>
               </p>
               {/* Empty lines keep the prices of side-by-side cards level; a phone stacks them, so they need no room there. */}
               <p className={cn('mt-0.5 h-4 text-xs text-muted-foreground', free && 'hidden sm:block')}>
                 {free ? '' : yearly ? labels.billedYearly.replace('{total}', money(price.yearly * 12)) : labels.billedMonthly}
               </p>
-              {/* The headline is the card price; transfer is CZK-only, so the
-                  dearer line only shows next to koruna prices. */}
-              <p className={cn('mt-0.5 h-4 text-xs text-muted-foreground', (free || currency !== 'CZK') && 'hidden sm:block')}>
-                {free || currency !== 'CZK' ? '' : labels.transferPrice.replace('{price}', money(transferPrice(shown, 'CZK')))}
+              <p className={cn('mt-0.5 h-4 text-xs font-semibold text-success', !saved && 'hidden sm:block')}>
+                {saved > 0 ? labels.savePerYear.replace('{amount}', money(saved)) : ''}
               </p>
+              {/* The headline is the card price; transfer is for Czech and Slovak
+                  companies in koruna only, so the dearer line shows only there. */}
+              {c.legacy && (
+                <p className={cn('mt-0.5 h-4 text-xs text-muted-foreground', (free || !transferLine) && 'hidden sm:block')}>
+                  {free || !transferLine ? '' : labels.transferPrice.replace('{price}', money(transferPrice(shown, 'CZK')))}
+                </p>
+              )}
               <ul className="mt-4 flex-1 space-y-1.5 text-sm">
                 {planLines(plan.key, c)
                   .slice(0, CARD_FEATURES)
@@ -299,7 +308,7 @@ export function PricingPlans({
       </div>
 
       <ul className="mt-4 max-w-3xl space-y-1 text-sm text-muted-foreground">
-        {[...(c.paidOnSale ? [] : [labels.notOnSale]), c.legacy ? labels.limitsNote : labels.limitsNotePack, labels.aiCreditNote, ...labels.notes].map((note) => (
+        {[...(c.paidOnSale ? [] : [labels.notOnSale]), c.legacy ? labels.limitsNote : labels.limitsNotePack, labels.aiCreditNote, ...(c.legacy ? labels.notes : labels.notesPack)].map((note) => (
           <li key={note}>{note}</li>
         ))}
       </ul>
@@ -311,72 +320,7 @@ export function PricingPlans({
           {comparison.title}
           <ChevronDown className="h-5 w-5 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
-        {/* Scrolls sideways on its own on a phone; the feature column stays put
-            (narrower there, so more than one plan fits beside it) and a fade on the right
-            edge plus a hint say there is more. */}
-        <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground md:hidden">
-          <MoveHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          {comparison.swipe}
-        </p>
-        <div className="relative mt-2 md:mt-4">
-          <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th scope="col" className={cn(STICKY, 'bg-card px-4 py-3 text-left font-semibold')}>
-                    {comparison.feature}
-                  </th>
-                  {plans.map((plan) => (
-                    <th
-                      key={plan.key}
-                      scope="col"
-                      className={cn('px-3 py-3 text-center font-bold', plan.popular && 'text-primary')}
-                    >
-                      {copy[plan.key]?.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              {groups.map((group) => (
-                <tbody key={group.label}>
-                  <tr className="bg-muted/50">
-                    <th
-                      scope="colgroup"
-                      colSpan={plans.length + 1}
-                      className="sticky left-0 px-4 py-2 text-left text-xs font-bold uppercase tracking-wide text-muted-foreground"
-                    >
-                      {group.label}
-                    </th>
-                  </tr>
-                  {group.rows.map((row) => (
-                    <tr key={row.key} className="border-t border-border/60">
-                      <th scope="row" className={cn(STICKY, 'bg-card px-4 py-2.5 text-left font-normal')}>
-                        {row.label}
-                        {row.hint && (
-                          <a href="#addons" className="block text-xs text-primary hover:underline">
-                            {row.hint}
-                          </a>
-                        )}
-                      </th>
-                      {row.cells.map((cell, i) => (
-                        <td key={i} className={cn('px-3 py-2.5 text-center', plans[i]?.popular && 'bg-primary/[0.04]')}>
-                          {cell === true ? (
-                            <Check className="mx-auto h-4 w-4 text-primary" aria-label={comparison.yes} />
-                          ) : cell === false ? (
-                            <Minus className="mx-auto h-4 w-4 text-muted-foreground/50" aria-label={comparison.no} />
-                          ) : (
-                            <span className="text-xs font-medium sm:text-sm">{cell}</span>
-                          )}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              ))}
-            </table>
-          </div>
-          <div className="pointer-events-none absolute inset-y-px right-px w-10 rounded-r-2xl bg-gradient-to-l from-card to-transparent md:hidden" aria-hidden="true" />
-        </div>
+        <PlanComparisonTable copy={comparison} groups={groups} plans={plans.map((plan) => ({ key: plan.key, name: copy[plan.key]?.name ?? plan.key, popular: plan.popular }))} />
       </details>
 
       <PricingAddons

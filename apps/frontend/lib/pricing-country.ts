@@ -187,6 +187,42 @@ export const COMPARE_ROW_WHEN: Partial<Record<string, Rule>> = {
 
 export const compareRowApplies = (row: string, caps: PricingCaps): boolean => COMPARE_ROW_WHEN[row]?.(caps) ?? true;
 
+/** The comparison table, translated on the server (compareCopy in lib/plan-comparison.ts). */
+export type CompareCopy = {
+  title: string;
+  feature: string;
+  yes: string;
+  no: string;
+  /** Phone-only hint that the table scrolls sideways. */
+  swipe: string;
+  /**
+   * `key`: the COMPARISON row, filtered per country. `hint`: a pack or
+   * add-on raises this row's limit; links to the add-ons section.
+   */
+  groups: { label: string; rows: { key: string; label: string; cells: (string | boolean)[]; hint?: string }[] }[];
+};
+
+/** "UBL, XRechnung and EPC QR codes": the pack's standards as one capitalised line. */
+export function standardsLine(c: PricingCaps, labels: Record<string, string>, intlTag: string): string {
+  const text = new Intl.ListFormat(intlTag, { type: 'conjunction' }).format(standardsOf(c).map((k) => labels[k] ?? k));
+  return text.charAt(0).toLocaleUpperCase(intlTag) + text.slice(1);
+}
+
+/** The groups and rows true for a company in the country of `c`, with `{country}` and `{form}` filled in. */
+export function comparisonGroupsFor(
+  groups: CompareCopy['groups'],
+  c: PricingCaps,
+  opts: { countryName: string; standards: string }
+): CompareCopy['groups'] {
+  const fill = (text: string) => text.replace('{country}', opts.countryName).replace('{form}', c.returnForm ?? '');
+  return groups
+    .map((group) => ({
+      ...group,
+      rows: group.rows.filter((row) => compareRowApplies(row.key, c)).map((row) => ({ ...row, label: row.key === 'standards' ? opts.standards : fill(row.label) }))
+    }))
+    .filter((group) => group.rows.length > 0);
+}
+
 /** Packs and add-ons that only make sense where the feature they top up exists. */
 const ADDON_WHEN: Partial<Record<PackKey | RecurringAddonKey, Rule>> = {
   vat_filings: legacy,

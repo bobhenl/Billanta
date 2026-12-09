@@ -186,6 +186,20 @@ describe("packs", () => {
     expect(item.amountMinor).toBeGreaterThan(3 * 4900);
     expect(item.totalMinor).toBe(Number(item.amountMinor) + Math.round((Number(item.amountMinor) * 21) / 100));
   });
+
+  it("offers transfers to Czech and Slovak companies only", async () => {
+    const german = { ...PLUS_ON_CARD, country: "DE", ico: null, dic: "DE123456789" };
+    const de = setup(german);
+    await expect(de.service.packTransfer(db, "tenant-1", "user-1", "documents", 1)).rejects.toThrow("bank_transfer_not_offered");
+    await expect(de.service.addonTransfer(db, "tenant-1", "user-1", "extra_user", 1, 1)).rejects.toThrow("bank_transfer_not_offered");
+    expect(de.subscriptions.issueProforma).not.toHaveBeenCalled();
+    expect((await de.service.status(db, "tenant-1")).bankTransfer).toEqual({ enabled: false });
+
+    const sk = setup({ ...PLUS_ON_CARD, country: "SK", ico: "35757442" });
+    expect((await sk.service.status(db, "tenant-1")).bankTransfer).toMatchObject({ enabled: true });
+    await sk.service.addonTransfer(db, "tenant-1", "user-1", "extra_user", 1, 1);
+    expect(sk.subscriptions.issueProforma).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("on Paddle", () => {
