@@ -97,6 +97,77 @@ export function validRedirectUri(raw: string): boolean {
   return url.protocol === "http:" && (url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]");
 }
 
+/**
+ * Schemes a browser must never be sent to, whatever an app registered:
+ * they run code or read local data instead of opening an app.
+ */
+const FORBIDDEN_SCHEMES = new Set(["javascript:", "data:", "vbscript:", "file:", "blob:", "about:", "filesystem:", "ws:", "wss:", "ftp:", "http:"]);
+
+/**
+ * A redirect URI an AI assistant may register for itself (RFC 7591): what
+ * `validRedirectUri` allows, plus a desktop app's own scheme such as
+ * `cursor://...` (RFC 8252 §7.1). Plain http stays loopback-only.
+ */
+export function validDynamicRedirectUri(raw: string): boolean {
+  if (validRedirectUri(raw)) return true;
+  if (raw.length > 500) return false;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (url.hash || url.username || url.password) return false;
+  return /^[a-z][a-z0-9+.-]*:$/.test(url.protocol) && !FORBIDDEN_SCHEMES.has(url.protocol);
+}
+
+export type DynamicRegistration = {
+  name: string;
+  homepageUrl: string | null;
+  redirectUris: string[];
+  confidential: boolean;
+  authMethod: "none" | "client_secret_post" | "client_secret_basic";
+};
+
+/**
+ * Checks an RFC 7591 registration request. Only what this server does is
+ * accepted: the code flow with refresh tokens, and read/write at most.
+ * Returns the RFC 7591 §3.2.2 error otherwise.
+ */
+export function parseRegistration(body: unknown): DynamicRegistration | { error: string; error_description: string } {
+  const b = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
+  const bad = (error: string, error_description: string) => ({ error, error_description });
+  const uris = b.redirect_uris;
+  if (!Array.isArray(uris) || uris.length === 0 || uris.length > 10) return bad("invalid_redirect_uri", "redirect_uris: 1 to 10 are required");
+  if (!uris.every((u) => typeof u === "string" && validDynamicRedirectUri(u))) {
+    return bad("invalid_redirect_uri", "Each redirect URI must be https, http on the loopback address, or an app's own scheme");
+  }
+  const method = b.token_endpoint_auth_method ?? "none";
+  if (method !== "none" && method !== "client_secret_post" && method !== "client_secret_basic") {
+    return bad("invalid_client_metadata", "token_endpoint_auth_method must be none, client_secret_post or client_secret_basic");
+  }
+  const grantTypes = b.grant_types ?? ["authorization_code"];
+  if (!Array.isArray(grantTypes) || !grantTypes.every((g) => g === "authorization_code" || g === "refresh_token")) {
+    return bad("invalid_client_metadata", "Only authorization_code and refresh_token are supported");
+  }
+  const responseTypes = b.response_types ?? ["code"];
+  if (!Array.isArray(responseTypes) || !responseTypes.every((r) => r === "code")) {
+    return bad("invalid_client_metadata", "Only response_type code is supported");
+  }
+  if (b.scope !== undefined && (typeof b.scope !== "string" || !parseScopes(b.scope, ["read", "write"]))) {
+    return bad("invalid_client_metadata", "scope may be read and write");
+  }
+  const rawName = typeof b.client_name === "string" ? b.client_name.replace(/[\u0000-\u001f\u007f]/g, "").trim() : "";
+  const homepage = typeof b.client_uri === "string" && b.client_uri.length <= 500 && /^https:\/\//.test(b.client_uri) ? b.client_uri : null;
+  return {
+    name: (rawName || "MCP client").slice(0, 100),
+    homepageUrl: homepage,
+    redirectUris: [...new Set(uris as string[])],
+    confidential: method !== "none",
+    authMethod: method,
+  };
+}
+
 /** Where the browser goes back to, with the result as query parameters. */
 export function redirectWith(redirectUri: string, params: Record<string, string | undefined>): string {
   const url = new URL(redirectUri);

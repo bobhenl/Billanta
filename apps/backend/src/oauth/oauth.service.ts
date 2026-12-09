@@ -19,7 +19,19 @@ import {
   sameSecret,
   sha256Hex,
   validCodeChallenge,
+  type DynamicRegistration,
 } from "./oauth.util";
+import { resourceAllowed } from "../mcp/mcp-auth";
+
+/** What the consent screen names as the place the browser returns to: a host, or an app's own scheme. */
+function redirectTarget(redirectUri: string): string {
+  try {
+    const url = new URL(redirectUri);
+    return url.host || url.protocol.replace(/:$/, "");
+  } catch {
+    return redirectUri;
+  }
+}
 
 type Db = PostgresJsDatabase<typeof schema>;
 type ClientRow = typeof schema.oauthClients.$inferSelect;
@@ -47,6 +59,7 @@ export interface TokenRequest {
   code_verifier?: unknown;
   refresh_token?: unknown;
   scope?: unknown;
+  resource?: unknown;
 }
 
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
@@ -137,6 +150,45 @@ export class OAuthService {
     return { id, clientSecret: secret };
   }
 
+  /**
+   * RFC 7591 dynamic client registration, for AI assistants that connect to
+   * the MCP endpoint (MCP authorization spec). Anyone may register, so what
+   * they get is deliberately small: read/write at most, tokens that only work
+   * on MCP (find_active_oauth_access_token_by_hash), and nothing until an
+   * owner or admin says yes on the consent screen.
+   */
+  async registerDynamicClient(reg: DynamicRegistration) {
+    const clientId = randomToken(OAUTH_PREFIX.clientId, 12);
+    const secret = reg.confidential ? randomToken(OAUTH_PREFIX.clientSecret) : null;
+    const [row] = await this.dbService.db
+      .insert(schema.oauthClients)
+      .values({
+        clientId,
+        name: reg.name,
+        homepageUrl: reg.homepageUrl,
+        redirectUris: reg.redirectUris,
+        confidential: reg.confidential,
+        secretHash: secret ? sha256Hex(secret) : null,
+        secretPrefix: secret ? secret.slice(0, 10) : null,
+        allowedScopes: ["read", "write"],
+        dynamic: true,
+        createdByUserId: null,
+      })
+      .returning({ createdAt: schema.oauthClients.createdAt });
+    return {
+      client_id: clientId,
+      ...(secret ? { client_secret: secret, client_secret_expires_at: 0 } : {}),
+      client_id_issued_at: Math.floor(row.createdAt.getTime() / 1000),
+      client_name: reg.name,
+      ...(reg.homepageUrl ? { client_uri: reg.homepageUrl } : {}),
+      redirect_uris: reg.redirectUris,
+      token_endpoint_auth_method: reg.authMethod,
+      grant_types: ["authorization_code", "refresh_token"],
+      response_types: ["code"],
+      scope: "read write",
+    };
+  }
+
   private async clientByPublicId(db: Db, clientId: string): Promise<ClientRow | null> {
     const [client] = await db.select().from(schema.oauthClients).where(eq(schema.oauthClients.clientId, clientId)).limit(1);
     return client && !client.disabledAt ? client : null;
@@ -150,7 +202,16 @@ export class OAuthService {
     if (!client) throw new NotFoundException("oauth_client_not_found");
     if (!client.redirectUris.includes(redirectUri)) throw new BadRequestException("invalid_redirect_uri");
     const scopes = parseScopes(scope, client.allowedScopes);
-    return { name: client.name, homepageUrl: client.homepageUrl, scopes, scopeValid: scopes !== null };
+    return {
+      name: client.name,
+      homepageUrl: client.homepageUrl,
+      scopes,
+      scopeValid: scopes !== null,
+      // A self-registered assistant: the name is whatever it chose, so the screen
+      // also shows where the browser goes back to, which it can't fake.
+      dynamic: client.dynamic,
+      redirectTarget: redirectTarget(redirectUri),
+    };
   }
 
   /**
@@ -167,6 +228,7 @@ export class OAuthService {
     const back = (params: Record<string, string>) => ({ redirect: redirectWith(dto.redirect_uri, { ...params, state: dto.state }) });
 
     if (dto.decision === "deny") return back({ error: "access_denied" });
+    if (!resourceAllowed(dto.resource)) return back({ error: "invalid_target" });
     const scopes = parseScopes(dto.scope, client.allowedScopes);
     if (!scopes) return back({ error: "invalid_scope" });
     if (!validCodeChallenge(dto.code_challenge, dto.code_challenge_method)) {
@@ -226,6 +288,7 @@ export class OAuthService {
 
   async token(client: ClientRow, body: TokenRequest): Promise<TokenResponse> {
     const grantType = str(body.grant_type);
+    if (!resourceAllowed(str(body.resource))) throw new OAuthError("invalid_target");
     if (grantType === "authorization_code") return this.exchangeCode(client, body);
     if (grantType === "refresh_token") return this.refresh(client, body);
     throw new OAuthError("unsupported_grant_type");
@@ -365,6 +428,9 @@ export class OAuthService {
         updatedAt: schema.oauthGrants.updatedAt,
         lastUsedAt: schema.oauthGrants.lastUsedAt,
         appDisabled: sql<boolean>`${schema.oauthClients.disabledAt} IS NOT NULL`,
+        // AI assistants are listed in Settings → Integrations → AI assistant, the rest under Apps.
+        assistant: schema.oauthClients.dynamic,
+        grantedByUserId: schema.oauthGrants.grantedByUserId,
       })
       .from(schema.oauthGrants)
       .innerJoin(schema.oauthClients, eq(schema.oauthClients.id, schema.oauthGrants.clientId))

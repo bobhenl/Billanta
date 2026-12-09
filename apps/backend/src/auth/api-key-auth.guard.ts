@@ -8,6 +8,7 @@ import {
 import type { Request } from "express";
 import { apiKeyAllowsMethod } from "../api-keys/api-key.util";
 import { ApiKeysService } from "../api-keys/api-keys.service";
+import { isMcpPath } from "../api-keys/api-key-or-jwt-tenant-context.middleware";
 import type { AuthenticatedUser } from "../tenancy/tenant-context.middleware";
 
 type ApiKeyScopedRequest = Request & { user?: AuthenticatedUser };
@@ -89,7 +90,7 @@ export class ApiKeyAuthGuard implements CanActivate {
       throw new UnauthorizedException("Missing bearer token");
     }
 
-    const result = await this.apiKeysService.validateKey(rawKey);
+    const result = await this.apiKeysService.validateKey(rawKey, { mcp: isMcpPath(req.originalUrl ?? req.url ?? "") });
     if (!result) {
       // Unknown and revoked keys are indistinguishable here on purpose —
       // see find_active_api_key_by_hash's doc comment in rls-policies.sql.

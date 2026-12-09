@@ -2522,14 +2522,19 @@ CREATE POLICY tenant_isolation ON order_invoices
 -- hardening as find_active_api_key_by_hash: an exact hash match, ids and
 -- scopes only; expired, revoked, disconnected and disabled-app tokens all
 -- look like unknown ones.
-CREATE OR REPLACE FUNCTION find_active_oauth_access_token_by_hash(p_token_hash text)
-RETURNS TABLE (id uuid, tenant_id uuid, grant_id uuid, client_id uuid, scopes text[])
+-- An AI assistant (a self-registered app, migration 0160) gets `mcp_only`, and
+-- its token also dies once the person who connected it is no longer an owner
+-- or admin of the company: the token stands for that person's consent.
+-- The return type changed in 0160, which CREATE OR REPLACE can't do.
+DROP FUNCTION IF EXISTS find_active_oauth_access_token_by_hash(text);
+CREATE FUNCTION find_active_oauth_access_token_by_hash(p_token_hash text)
+RETURNS TABLE (id uuid, tenant_id uuid, grant_id uuid, client_id uuid, scopes text[], mcp_only boolean)
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
 SET search_path = public
 AS $$
-  SELECT t.id, t.tenant_id, t.grant_id, g.client_id, t.scopes
+  SELECT t.id, t.tenant_id, t.grant_id, g.client_id, t.scopes, c.dynamic
   FROM oauth_tokens t
   JOIN oauth_grants g ON g.id = t.grant_id
   JOIN oauth_clients c ON c.id = g.client_id
@@ -2539,6 +2544,15 @@ AS $$
     AND t.expires_at > now()
     AND g.revoked_at IS NULL
     AND c.disabled_at IS NULL
+    AND (
+      NOT c.dynamic
+      OR EXISTS (
+        SELECT 1 FROM tenant_memberships m
+        WHERE m.tenant_id = t.tenant_id
+          AND m.user_id = g.granted_by_user_id
+          AND m.role IN ('owner', 'admin')
+      )
+    )
   LIMIT 1;
 $$;
 REVOKE ALL ON FUNCTION find_active_oauth_access_token_by_hash(text) FROM PUBLIC;

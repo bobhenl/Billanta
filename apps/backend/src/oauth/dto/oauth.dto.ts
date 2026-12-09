@@ -38,6 +38,8 @@ export const authorizeSchema = z.object({
   state: z.string().max(500).optional(),
   code_challenge: z.string().max(128).optional(),
   code_challenge_method: z.string().max(10).optional(),
+  // RFC 8707: the server the token is for. Only the MCP endpoint is accepted (src/mcp/mcp-auth.ts).
+  resource: z.string().max(500).optional(),
   decision: z.enum(["allow", "deny"]),
 });
 export class AuthorizeDto extends createZodDto(authorizeSchema) {}

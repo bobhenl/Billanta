@@ -21,6 +21,8 @@ export interface ValidatedApiKey {
   scopes: string[];
   /** Set for an OAuth access token: the app (`oauth_clients.id`) it was issued to. */
   oauthClientId?: string;
+  /** An AI assistant's token (a self-registered app): valid on the MCP endpoint only. */
+  mcpOnly?: boolean;
 }
 
 /**
@@ -130,16 +132,20 @@ export class ApiKeysService {
    * (`ApiKeyAuthGuard`, `ApiKeyOrJwtTenantContextMiddleware`) decide how to
    * reject.
    */
-  async validateKey(rawKey: string): Promise<ValidatedApiKey | null> {
+  async validateKey(rawKey: string, where: { mcp?: boolean } = {}): Promise<ValidatedApiKey | null> {
     const keyHash = hashApiKey(rawKey);
     if (rawKey.startsWith(OAUTH_ACCESS_TOKEN_PREFIX)) {
       // Same hardening, its own function (rls-policies.sql): the token, its
       // grant and its app must all still be live.
-      const tokens = await this.dbService.db.execute<{ tenant_id: string; grant_id: string; client_id: string; scopes: string[] | null }>(
+      const tokens = await this.dbService.db.execute<{ tenant_id: string; grant_id: string; client_id: string; scopes: string[] | null; mcp_only: boolean | null }>(
         sql`SELECT * FROM find_active_oauth_access_token_by_hash(${keyHash})`,
       );
       const token = tokens[0];
-      return token ? { apiKeyId: token.grant_id, tenantId: token.tenant_id, scopes: token.scopes ?? [], oauthClientId: token.client_id } : null;
+      if (!token) return null;
+      // An assistant got its token for the MCP endpoint (its audience); anywhere else it is unknown.
+      // The default is "not MCP", so a caller that forgets to say refuses rather than lets it in.
+      if (token.mcp_only && !where.mcp) return null;
+      return { apiKeyId: token.grant_id, tenantId: token.tenant_id, scopes: token.scopes ?? [], oauthClientId: token.client_id, mcpOnly: !!token.mcp_only };
     }
     const rows = await this.dbService.db.execute<{ id: string; tenant_id: string; scopes: string[] | null }>(
       sql`SELECT * FROM find_active_api_key_by_hash(${keyHash})`,

@@ -9,7 +9,13 @@ import { ExpensesService } from "../expenses/expenses.service";
 import { InvoiceTemplatesService } from "../invoice-templates/invoice-templates.service";
 import { InvoicesService } from "../invoices/invoices.service";
 import { TenantsService } from "../tenants/tenants.service";
+import { eq } from "drizzle-orm";
+import * as schema from "../../drizzle/schema";
+import { AuditService } from "../audit/audit.service";
+import { IntegrationsService } from "../integrations/integrations.service";
+import { assistantPrefsOf } from "./assistant-abilities";
 import { handleMessage, MCP_PROTOCOL_VERSIONS, RPC, type JsonRpcRequest, type JsonRpcResponse } from "./mcp-protocol";
+import { mcpChallenge } from "./mcp-auth";
 import type { McpContext, McpServices } from "./mcp-tools";
 
 /**
@@ -34,8 +40,10 @@ export class McpController {
     bank: BankReconciliationService,
     templates: InvoiceTemplatesService,
     dashboard: DashboardService,
+    integrations: IntegrationsService,
+    audit: AuditService,
   ) {
-    this.services = { tenants, invoices, contacts, expenses, bank, templates, dashboard };
+    this.services = { tenants, invoices, contacts, expenses, bank, templates, dashboard, integrations, audit };
   }
 
   @Post()
@@ -47,7 +55,8 @@ export class McpController {
   ): Promise<void> {
     // Dashboard sessions and the AI service have their own APIs; this one is for keys only.
     if (!req.user?.apiKey || !req.tenantDb) {
-      res.status(401).json({ error: "api_key_required", message: "Use a Billanta API key: Authorization: Bearer sk_live_..." });
+      res.setHeader("WWW-Authenticate", mcpChallenge());
+      res.status(401).json({ error: "api_key_required", message: "Sign in over OAuth, or use a Billanta API key: Authorization: Bearer sk_live_..." });
       return;
     }
     if (version !== undefined && !(MCP_PROTOCOL_VERSIONS as readonly string[]).includes(version)) {
@@ -55,7 +64,13 @@ export class McpController {
       return;
     }
 
-    const ctx: McpContext = { db: req.tenantDb, user: req.user, services: this.services };
+    // Read per request, so an owner switching an ability off stops every connected assistant at once.
+    const [tenant] = await req.tenantDb
+      .select({ assistantPrefs: schema.tenants.assistantPrefs })
+      .from(schema.tenants)
+      .where(eq(schema.tenants.id, req.user.tenantId))
+      .limit(1);
+    const ctx: McpContext = { db: req.tenantDb, user: req.user, services: this.services, prefs: assistantPrefsOf(tenant?.assistantPrefs) };
     const batch = Array.isArray(body);
     const messages = (batch ? body : [body]) as JsonRpcRequest[];
     if (messages.length === 0) {

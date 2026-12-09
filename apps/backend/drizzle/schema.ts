@@ -318,6 +318,9 @@ export const tenants = pgTable("tenants", {
   // Outgoing webhooks (Discord, Slack, or plain JSON) fired on the same events
   // as member notifications — see `integrations/webhooks.ts`.
   webhooks: jsonb("webhooks").notNull().default([]),
+  // What AI assistants may do beyond the safe default (0160): { abilities: string[], contactIds: string[] | null }.
+  // Owners and admins change it in Settings → Integrations → AI assistant; see src/mcp/assistant-abilities.ts.
+  assistantPrefs: jsonb("assistant_prefs").notNull().default({}),
   // Own number pattern per document type ({"invoice": "{N}/{MM}/{YYYY}"});
   // null or a missing type = built-in `{series}{YYYY}-{NNNN}` (`tenants/number-formats.ts`).
   numberFormats: jsonb("number_formats"),
@@ -3092,6 +3095,8 @@ export const oauthClients = pgTable(
     secretHash: text("secret_hash"),
     secretPrefix: varchar("secret_prefix", { length: 16 }),
     allowedScopes: text("allowed_scopes").array().notNull().default(sql`'{read,write}'::text[]`),
+    // Registered itself over RFC 7591 (an AI assistant): its tokens work on the MCP endpoint only (0160).
+    dynamic: boolean("dynamic").notNull().default(false),
     createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
