@@ -85,6 +85,22 @@ export async function assertContactsCategory(db: PostgresJsDatabase<typeof schem
   if (!vault?.categories.includes("contacts")) throw new ForbiddenException("vault_category_off");
 }
 
+/**
+ * A customer's name for a notification (bell, e-mail, webhook): none when the
+ * company encrypts contacts, since the name would sit there in plain text
+ * next to a contact that is sealed.
+ */
+export async function nameForNotice(db: PostgresJsDatabase<typeof schema>, tenantId: string, name: string | null | undefined): Promise<string | null> {
+  const plain = plainName(name);
+  if (!plain) return null;
+  const [vault] = await db
+    .select({ categories: schema.tenantVaults.categories })
+    .from(schema.tenantVaults)
+    .where(eq(schema.tenantVaults.tenantId, tenantId))
+    .limit(1);
+  return vault?.categories.includes("contacts") ? null : plain;
+}
+
 /** The buyer's printed texts (snapshot laid over the contact), for `assertServerReadable`. */
 export function buyerTexts(
   buyer: { legalName?: string | null; addressStreet?: string | null; addressCity?: string | null; addressPostalCode?: string | null } | null | undefined,

@@ -23,6 +23,8 @@ export interface PublicAccountant {
   contactEmail: string | null;
   website: string | null;
   profileSlug: string | null;
+  /** The company's country (ISO code); the page lists the visitor's country by default. */
+  country: string;
 }
 
 export const isRegion = (v: string | undefined): v is ListingRegion => (LISTING_REGIONS as readonly string[]).includes(v ?? '');
@@ -41,7 +43,10 @@ export async function fetchAccountants(filter: { region?: ListingRegion; service
       next: { revalidate: 300 },
       signal: AbortSignal.timeout(3000)
     });
-    return res.ok ? ((await res.json()) as PublicAccountant[]) : [];
+    if (!res.ok) return [];
+    const rows = (await res.json()) as PublicAccountant[];
+    // A backend from before the country column: every listing then was Czech or Slovak.
+    return Array.isArray(rows) ? rows.map((a) => ({ ...a, country: a.country ?? 'CZ' })) : [];
   } catch {
     return [];
   }

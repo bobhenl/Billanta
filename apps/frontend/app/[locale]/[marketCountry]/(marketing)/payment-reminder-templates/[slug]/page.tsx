@@ -6,7 +6,7 @@ import { GuideSection } from '@/components/public-tools/guide-page';
 import { LawLink } from '@/components/public-tools/invoice-template';
 import { CzOnlyNotice, RelatedTools, ToolHeader } from '@/components/public-tools/parts';
 import { AutoRemindersBox, ReminderTabs, reminderMetadata } from '@/components/public-tools/payment-reminder';
-import { ReminderGenerator } from '@/components/public-tools/reminder-generator';
+import { PreActionElsewhere, ReminderGenerator } from '@/components/public-tools/reminder-generator';
 import { CountryOnly } from '@/components/marketing-country-gate';
 import { templateLawCountry } from '@/lib/marketing-copy';
 import { getReminder, isPublishedIn, REMINDERS } from '@/lib/public-tools';
@@ -22,6 +22,7 @@ import { SITE_NAME } from '@/lib/site';
  */
 type Params = { locale: string; slug: string };
 type Field = { name: string; text: string; rule?: string };
+const CZ_SK = ['CZ', 'SK'];
 
 // No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
 // answer every prerendered slug with a cached 404. Unknown slugs hit notFound() below.
@@ -57,6 +58,58 @@ export default async function PaymentReminderPage({ params }: { params: Promise<
   const pill = 'text-sm hover:text-primary hover:underline';
   const tc = await getTranslations('countryAware.reminders');
   const law = templateLawCountry(locale);
+  // The pre-action notice is a Czech court rule; the other two letters exist everywhere,
+  // but a visitor from a pack country reads them without the Czech / Slovak statutory figures.
+  const isPreAction = x.key === 'preAction';
+  const neutralKey = x.key === 'preAction' ? null : x.key;
+  const czSkOnly = (node: React.ReactNode) =>
+    isPreAction ? (
+      <CountryOnly countries={CZ_SK} defaultCountry={law}>
+        {node}
+      </CountryOnly>
+    ) : (
+      node
+    );
+  const texts = (when: string[], fields: Field[], pitfalls: string[], withRules: boolean) => (
+    <>
+      <GuideSection title={t('common.whenTitle')}>
+        {when.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </GuideSection>
+      <GuideSection title={t('common.fieldsTitle')}>
+        <p className="text-muted-foreground">{t('common.fieldsLead')}</p>
+        <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+          {fields.map((f) => (
+            <li key={f.name} className="p-4">
+              <p className="font-semibold">{f.name}</p>
+              <p className="mt-1 text-muted-foreground">{f.text}</p>
+              {withRules && f.rule && (
+                <CountryOnly countries={[law]} defaultCountry={law}>
+                  <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                    {f.rule.split(',').map((rule) => (
+                      <LawLink key={rule} rule={rule.trim()} />
+                    ))}
+                  </p>
+                </CountryOnly>
+              )}
+            </li>
+          ))}
+        </ul>
+      </GuideSection>
+      <GuideSection title={t('common.pitfallsTitle')}>
+        <ul className="list-disc space-y-1.5 pl-5">
+          {pitfalls.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      </GuideSection>
+    </>
+  );
+  const ownTexts = texts(when, fields, pitfalls, true);
+  const neutralTexts = neutralKey
+    ? texts(tc.raw(`items.${neutralKey}.when`) as string[], tc.raw(`items.${neutralKey}.fields`) as Field[], tc.raw(`items.${neutralKey}.pitfalls`) as string[], false)
+    : null;
 
   return (
     <article className="container py-12 sm:py-16">
@@ -72,51 +125,35 @@ export default async function PaymentReminderPage({ params }: { params: Promise<
         ])}
       />
       <ReminderTabs current={slug} />
-      <ToolHeader hubHref="/payment-reminder-templates" hubLabel={t('indexName')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={t(`${k}.lead`)} icon={x.icon} />
+      {isPreAction ? (
+        // A Czech court rule: a visitor from a pack country gets a pointer to the payment demand instead.
+        <CountryOnly countries={CZ_SK} defaultCountry={law} otherwise={<PreActionElsewhere law={law} name={t(`${k}.name`)} demandName={t('items.demand.name')} />}>
+          <ToolHeader hubHref="/payment-reminder-templates" hubLabel={t('indexName')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={t(`${k}.lead`)} icon={x.icon} />
+        </CountryOnly>
+      ) : (
+        <ToolHeader hubHref="/payment-reminder-templates" hubLabel={t('indexName')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={t(`${k}.lead`)} icon={x.icon} />
+      )}
 
+      {czSkOnly(
       <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start">
         <div className="min-w-0 lg:order-2">
           <ReminderGenerator kinds={letters.map((r) => r.key)} initialKind={x.key} />
         </div>
 
         <div className="min-w-0 space-y-10 lg:order-1">
-          <GuideSection title={t('common.whenTitle')}>
-            {when.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </GuideSection>
-          <GuideSection title={t('common.fieldsTitle')}>
-            <p className="text-muted-foreground">{t('common.fieldsLead')}</p>
-            <ul className="divide-y divide-border rounded-xl border border-border bg-card">
-              {fields.map((f) => (
-                <li key={f.name} className="p-4">
-                  <p className="font-semibold">{f.name}</p>
-                  <p className="mt-1 text-muted-foreground">{f.text}</p>
-                  {f.rule && (
-                    <CountryOnly countries={[law]} defaultCountry={law}>
-                      <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                        {f.rule.split(',').map((rule) => (
-                          <LawLink key={rule} rule={rule.trim()} />
-                        ))}
-                      </p>
-                    </CountryOnly>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </GuideSection>
-          <GuideSection title={t('common.pitfallsTitle')}>
-            <ul className="list-disc space-y-1.5 pl-5">
-              {pitfalls.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-          </GuideSection>
+          {neutralTexts ? (
+            <CountryOnly countries={CZ_SK} defaultCountry={law} otherwise={neutralTexts}>
+              {ownTexts}
+            </CountryOnly>
+          ) : (
+            ownTexts
+          )}
           <CountryOnly countries={[law]} defaultCountry={law} otherwise={<p className="text-xs text-muted-foreground">{tc('rulesNote')}</p>}>
             <p className="text-xs text-muted-foreground">{t('common.rulesNote')}</p>
           </CountryOnly>
         </div>
       </div>
+      )}
 
       <div className="mt-12">
         <AutoRemindersBox />
@@ -125,13 +162,22 @@ export default async function PaymentReminderPage({ params }: { params: Promise<
       <nav aria-label={t('common.otherTitle')} className="mt-12 border-t border-border pt-8">
         <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('common.otherTitle')}</h2>
         <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-          {others.map((r) => (
-            <li key={r.slug}>
-              <Link href={`/payment-reminder-templates/${r.slug}`} className={pill}>
-                {t(`items.${r.key}.name`)}
-              </Link>
-            </li>
-          ))}
+          {others.map((r) => {
+            const item = (
+              <li key={r.slug}>
+                <Link href={`/payment-reminder-templates/${r.slug}`} className={pill}>
+                  {t(`items.${r.key}.name`)}
+                </Link>
+              </li>
+            );
+            return r.key === 'preAction' ? (
+              <CountryOnly key={r.slug} countries={CZ_SK} defaultCountry={law}>
+                {item}
+              </CountryOnly>
+            ) : (
+              item
+            );
+          })}
           <li>
             <Link href="/invoice-templates" className={pill}>
               {t('common.invoiceTemplates')}

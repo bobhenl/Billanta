@@ -107,7 +107,7 @@ export function MigrationWizard({
   return (
     <div className="mt-5 space-y-5">
       <section className={card}>
-        <StepTitle n={1} title={t('step1.title')} hint={t('step1.hint')} />
+        <StepTitle n={1} title={t('step1.title')} hint={t(isLegacyCountry(country) ? 'step1.hint' : 'step1.hintGeneric')} />
         <div className="mt-3 flex flex-wrap gap-2" role="tablist">
           {sources.map((s) => (
             <button
@@ -613,7 +613,7 @@ function InvoicesStep({ readOnly, source, idTerms }: { readOnly: boolean; source
               </Link>
             </p>
           )}
-          {result.sellerUpdate && !readOnly && <SellerUpdateOffer update={result.sellerUpdate} date={date} />}
+          {result.sellerUpdate && !readOnly && <SellerUpdateOffer update={result.sellerUpdate} date={date} idTerms={idTerms} />}
           <Skipped rows={result.skipped} />
         </div>
       )}
@@ -622,7 +622,7 @@ function InvoicesStep({ readOnly, source, idTerms }: { readOnly: boolean; source
 }
 
 /** The newest imported invoice shows other supplier details: offer them for the profile, applied only on click. */
-function SellerUpdateOffer({ update, date }: { update: SellerUpdate; date: (iso: string) => string }) {
+function SellerUpdateOffer({ update, date, idTerms }: { update: SellerUpdate; date: (iso: string) => string; idTerms: IdTerms }) {
   const t = useTranslations('settings.import.step3.sellerUpdate');
   const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle');
   const apply = async () => {
@@ -642,7 +642,7 @@ function SellerUpdateOffer({ update, date }: { update: SellerUpdate; date: (iso:
       <dl className="mt-2 space-y-1">
         {update.changes.map((c) => (
           <div key={c.field} className="grid gap-x-3 sm:grid-cols-[8rem_1fr]">
-            <dt className="text-muted-foreground">{t(`fields.${c.field}`)}</dt>
+            <dt className="text-muted-foreground">{idTerms && c.field === 'dic' ? idTerms.dic : t(`fields.${c.field}`)}</dt>
             <dd className="break-words">
               <span className="text-muted-foreground line-through">{c.from ?? t('empty')}</span> <ArrowRight className="inline h-3.5 w-3.5" /> {c.to}
             </dd>

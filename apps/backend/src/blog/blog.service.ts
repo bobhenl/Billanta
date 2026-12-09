@@ -5,6 +5,7 @@ import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
 import { AUTO_PUBLISH_KINDS, type AutoPublishKind } from "./blog-autopublish";
 import { blogWarnings } from "./blog-checks";
+import { blogCountry, defaultBlogCountry } from "./blog-country";
 
 export const BLOG_LOCALES = ["cs", "sk", "en"] as const;
 export type BlogLocale = (typeof BLOG_LOCALES)[number];
@@ -32,6 +33,8 @@ export const blogPostSchema = z.object({
   locale: z.enum(BLOG_LOCALES),
   slug: blogSlug,
   translation_key: blogSlug.optional(),
+  /** Left out on create: taken from the locale (defaultBlogCountry). */
+  country: blogCountry.optional(),
   title: z.string().trim().min(1).max(200),
   description: z.string().trim().min(1).max(500),
   body: z.string().trim().min(1).max(50_000),
@@ -46,6 +49,7 @@ const listColumns = {
   locale: schema.blogPosts.locale,
   slug: schema.blogPosts.slug,
   translationKey: schema.blogPosts.translationKey,
+  country: schema.blogPosts.country,
   title: schema.blogPosts.title,
   kind: schema.blogPosts.kind,
   status: schema.blogPosts.status,
@@ -78,6 +82,7 @@ export class BlogService {
         title: schema.blogPosts.title,
         description: schema.blogPosts.description,
         kind: schema.blogPosts.kind,
+        country: schema.blogPosts.country,
         publishedAt: schema.blogPosts.publishedAt,
       })
       .from(schema.blogPosts)
@@ -93,6 +98,7 @@ export class BlogService {
         locale: schema.blogPosts.locale,
         slug: schema.blogPosts.slug,
         translationKey: schema.blogPosts.translationKey,
+        country: schema.blogPosts.country,
         updatedAt: schema.blogPosts.updatedAt,
       })
       .from(schema.blogPosts)
@@ -104,6 +110,7 @@ export class BlogService {
       .select({
         slug: schema.blogPosts.slug,
         translationKey: schema.blogPosts.translationKey,
+        country: schema.blogPosts.country,
         title: schema.blogPosts.title,
         description: schema.blogPosts.description,
         body: schema.blogPosts.body,
@@ -145,6 +152,7 @@ export class BlogService {
       locale: input.locale,
       slug: input.slug,
       translationKey: input.translation_key ?? input.slug,
+      country: input.country !== undefined ? input.country : defaultBlogCountry(input.locale),
       title: input.title,
       description: input.description,
       body: input.body,
@@ -179,6 +187,7 @@ export class BlogService {
           ...(input.locale !== undefined && { locale: input.locale }),
           ...(input.slug !== undefined && { slug: input.slug }),
           ...(input.translation_key !== undefined && { translationKey: input.translation_key }),
+          ...(input.country !== undefined && { country: input.country }),
           warnings: blogWarnings(next),
           updatedAt: new Date(),
         })

@@ -9,7 +9,18 @@ import { intlLocale } from '@/i18n/locales';
 import { useOpenCountries } from '@/lib/use-open-countries';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { buttonClass } from '@/lib/ui-classes';
+import { packTaxIdLabel } from '@/lib/pack-labels';
 import { cn } from '@/lib/utils';
+import { taxValues, type TaxPhrases } from '@/lib/tax-names';
+
+/** The tax's name in every case the countrySample texts use, in the page language (lib/tax-names.ts). */
+function useTaxValues(sample: CountryInvoiceSample) {
+  const t = useTranslations('countrySample');
+  const phrases = useTranslations().raw('taxNames') as TaxPhrases;
+  const locale = useLocale();
+  // The language the sample itself is built in.
+  return taxValues(sample.country, locale === 'cs' || locale === 'sk' ? locale : 'en', phrases, t('taxFallback'));
+}
 
 const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
@@ -88,7 +99,7 @@ export function CountryInvoiceDetails({ country, today, sample: given }: { count
   return (
     <>
       <SampleSheet sample={sample} today={today} countryName={countryName} />
-      <Rules sample={sample} countryName={countryName} />
+      <CountryRules sample={sample} countryName={countryName} />
       <Link href={`/create-invoice?country=${country}`} className={cn(buttonClass.primary, 'mt-6 px-5 py-2.5')}>
         {t('cta', { country: countryName })}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -98,7 +109,30 @@ export function CountryInvoiceDetails({ country, today, sample: given }: { count
   );
 }
 
-function SampleSheet({ sample, today, countryName }: { sample: CountryInvoiceSample; today: string; countryName: string }) {
+/**
+ * The sheet itself. The template pages (country-templates.tsx) pass their own
+ * title, notes printed under the totals, the customer's country when it is
+ * abroad, and `noTax` for a document that leaves the tax out on purpose.
+ */
+export function SampleSheet({
+  sample,
+  today,
+  countryName,
+  title,
+  notes = [],
+  noTax = false,
+  customerCountry,
+  className = 'mt-5'
+}: {
+  sample: CountryInvoiceSample;
+  today: string;
+  countryName: string;
+  title?: string | null;
+  notes?: readonly string[];
+  noTax?: boolean;
+  customerCountry?: string;
+  className?: string;
+}) {
   const t = useTranslations('countrySample');
   // Dates and amounts in the country's own format, whatever the page language.
   const money = new Intl.NumberFormat(sample.formatLocale, { style: 'currency', currency: sample.currency, minimumFractionDigits: sample.minorUnits, maximumFractionDigits: sample.minorUnits });
@@ -109,15 +143,19 @@ function SampleSheet({ sample, today, countryName }: { sample: CountryInvoiceSam
   const rows = sample.lines.map((l) => ({ ...l, base: round(l.quantity * l.unitPrice) }));
   const base = round(rows.reduce((s, r) => s + r.base, 0));
   const tax = round(rows.reduce((s, r) => s + (r.taxRate ? round((r.base * r.taxRate) / 100) : 0), 0));
-  const taxName = sample.taxName ?? t('taxFallback');
-  const ids = sample.taxIds.filter((x) => x.kind !== 'other' || x.requiredOnInvoice);
+  const taxes = useTaxValues(sample);
+  // sample.taxIds follows pack.taxIds one to one; the label is ours, in the page language, with the local name.
+  const specs = countryPack(sample.country)?.taxIds ?? [];
+  const ids = sample.taxIds
+    .map((x, i) => ({ ...x, label: specs[i] ? packTaxIdLabel(t, sample.country, specs[i], taxes) : x.label }))
+    .filter((x) => x.kind !== 'other' || x.requiredOnInvoice);
 
   return (
-    <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card p-4 text-sm shadow-sm sm:p-6">
+    <div className={cn('overflow-hidden rounded-xl', className, 'border border-border bg-card p-4 text-sm shadow-sm sm:p-6')}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-lg font-bold">{sample.title ?? t('docTitle')}</p>
+        <p className="text-lg font-bold">{title ?? sample.title ?? t('docTitle')}</p>
         <p className="text-muted-foreground">
-          {t('number')}: <span className="font-mono text-foreground">{`${today.slice(0, 4)}-0042`}</span>
+          {t('number')}: <span className="tabular-nums text-foreground">{`${today.slice(0, 4)}-0042`}</span>
         </p>
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -130,7 +168,7 @@ function SampleSheet({ sample, today, countryName }: { sample: CountryInvoiceSam
           </p>
           {ids.map((x) => (
             <p key={x.label} className="text-muted-foreground">
-              {x.label}: <span className="font-mono text-foreground">{x.value}</span>
+              {x.label}: <span className="tabular-nums text-foreground">{x.value}</span>
             </p>
           ))}
         </div>
@@ -140,6 +178,7 @@ function SampleSheet({ sample, today, countryName }: { sample: CountryInvoiceSam
           <p>{sample.customer.street}</p>
           <p>
             {sample.customer.postalCode} {sample.customer.city}
+            {customerCountry && `, ${customerCountry}`}
           </p>
           <p className="mt-3 text-muted-foreground">
             {t('issueDate')}: <span className="text-foreground">{day(today)}</span>
@@ -156,7 +195,7 @@ function SampleSheet({ sample, today, countryName }: { sample: CountryInvoiceSam
               <th className="py-2 pr-2 font-medium">{t('description')}</th>
               <th className="py-2 pr-2 text-right font-medium">{t('quantity')}</th>
               <th className="py-2 pr-2 text-right font-medium">{t('unitPrice')}</th>
-              {sample.standardRate != null && <th className="py-2 pr-2 text-right font-medium">{taxName}</th>}
+              {sample.standardRate != null && <th className="py-2 pr-2 text-right font-medium">{taxes.Tax}</th>}
               <th className="py-2 text-right font-medium">{t('amount')}</th>
             </tr>
           </thead>
@@ -177,11 +216,11 @@ function SampleSheet({ sample, today, countryName }: { sample: CountryInvoiceSam
         {sample.standardRate != null && (
           <>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">{t('subtotal', { tax: taxName })}</dt>
+              <dt className="text-muted-foreground">{t('subtotal', taxes)}</dt>
               <dd className="tabular-nums">{money.format(base)}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">{t('taxAmount', { tax: taxName, rate: sample.standardRate })}</dt>
+              <dt className="text-muted-foreground">{t('taxAmount', { ...taxes, rate: sample.standardRate })}</dt>
               <dd className="tabular-nums">{money.format(tax)}</dd>
             </div>
           </>
@@ -191,19 +230,24 @@ function SampleSheet({ sample, today, countryName }: { sample: CountryInvoiceSam
           <dd className="tabular-nums">{money.format(base + tax)}</dd>
         </div>
       </dl>
-      {sample.standardRate == null && <p className="mt-3 text-xs text-muted-foreground">{t('noRate', { country: countryName })}</p>}
+      {notes.map((n) => (
+        <p key={n} className="mt-3 text-xs text-muted-foreground">
+          {n}
+        </p>
+      ))}
+      {sample.standardRate == null && !noTax && <p className="mt-3 text-xs text-muted-foreground">{t('noRate', { country: countryName })}</p>}
       <p className="mt-4 text-muted-foreground">
         {t('payTo')}:{' '}
-        <span className="font-mono text-foreground">{sample.supplierIban ? formatIban(sample.supplierIban) : sample.supplierAccount}</span>
+        <span className="tabular-nums text-foreground">{sample.supplierIban ? formatIban(sample.supplierIban) : sample.supplierAccount}</span>
       </p>
     </div>
   );
 }
 
-function Rules({ sample, countryName, className = 'mt-6' }: { sample: CountryInvoiceSample; countryName: string; className?: string }) {
+export function CountryRules({ sample, countryName, className = 'mt-6' }: { sample: CountryInvoiceSample; countryName: string; className?: string }) {
   const t = useTranslations('countrySample');
   const locale = useLocale();
-  const taxName = sample.taxName ?? t('taxFallback');
+  const taxes = useTaxValues(sample);
   const amount = (v: { amount: number; currency: string }) => new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency: v.currency, maximumFractionDigits: 0 }).format(v.amount);
   // One line per field: a requirement listed twice (always, and again for B2B) shows the unconditional one.
   const seen = new Set<string>();
@@ -216,8 +260,8 @@ function Rules({ sample, countryName, className = 'mt-6' }: { sample: CountryInv
           <li key={r.field} className="flex gap-2">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
             <span>
-              {t(`fields.${r.field}`, { tax: taxName })}
-              {r.when && <span className="text-muted-foreground"> ({t(`when.${r.when}`, { tax: taxName })})</span>}
+              {t(`fields.${r.field}`, taxes)}
+              {r.when && <span className="text-muted-foreground"> ({t(`when.${r.when}`, taxes)})</span>}
             </span>
           </li>
         ))}
@@ -226,8 +270,8 @@ function Rules({ sample, countryName, className = 'mt-6' }: { sample: CountryInv
         <li>{t(sample.gaplessNumbering ? 'gapless' : 'unique')}</li>
         <li>{t('retention', { years: sample.retentionYears })}</li>
         {sample.simplifiedThreshold && <li>{t('simplified', { amount: amount(sample.simplifiedThreshold) })}</li>}
-        {sample.smallBusiness && <li>{t('smallBusiness', { amount: amount({ amount: sample.smallBusiness.threshold, currency: sample.smallBusiness.currency }), tax: taxName })}</li>}
-        {sample.homeCurrencyTaxRequired && <li>{t('homeCurrency', { tax: taxName, currency: sample.currency })}</li>}
+        {sample.smallBusiness && <li>{t('smallBusiness', { amount: amount({ amount: sample.smallBusiness.threshold, currency: sample.smallBusiness.currency }), ...taxes })}</li>}
+        {sample.homeCurrencyTaxRequired && <li>{t('homeCurrency', { ...taxes, currency: sample.currency })}</li>}
       </ul>
     </div>
   );
@@ -239,10 +283,11 @@ function Rules({ sample, countryName, className = 'mt-6' }: { sample: CountryInv
  * Nothing for CZ and SK, which those pages describe themselves, nor before
  * the browser's clock sets the day the rules are read for.
  */
-export function VisitorCountryRules({ defaultCountry, className }: { defaultCountry: string; className?: string }) {
+export function VisitorCountryRules({ defaultCountry, today: serverToday, className }: { defaultCountry: string; today?: string; className?: string }) {
   const { country } = useMarketingCountry(defaultCountry);
   const locale = useLocale();
-  const [today, setToday] = useState<string | null>(null);
+  // The server's day, when given, puts the rules in the first HTML; the browser's clock then takes over.
+  const [today, setToday] = useState<string | null>(serverToday ?? null);
   useEffect(() => setToday(isoDay(new Date())), []);
   const lang = locale === 'cs' || locale === 'sk' ? locale : 'en';
   const sample = useMemo(() => (today ? countryInvoiceSample(country, today, lang) : null), [country, today, lang]);
@@ -250,7 +295,7 @@ export function VisitorCountryRules({ defaultCountry, className }: { defaultCoun
   const countryName = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(country) ?? country;
   return (
     <div className={cn('rounded-xl border border-border bg-card p-5', className)}>
-      <Rules sample={sample} countryName={countryName} className="mt-0" />
+      <CountryRules sample={sample} countryName={countryName} className="mt-0" />
     </div>
   );
 }

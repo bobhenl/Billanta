@@ -5,7 +5,7 @@ import { redirect } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { apiFetch, NotSignedInError } from '@/lib/api-client';
-import { fetchMyRole } from '@/lib/tenant';
+import { fetchMyRole, fetchTaxCountry } from '@/lib/tenant';
 import type { VaultStatus } from '@/lib/vault/types';
 import { ConfidentialManager } from './confidential-manager';
 
@@ -35,7 +35,7 @@ export default async function ConfidentialSettingsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <SettingsHeader title={t('title')} description={t('description')} />
-      <ConfidentialManager status={status} role={role} user={{ id: session?.user?.id ?? '', name: session?.user?.email ?? '' }} />
+      <ConfidentialManager status={status} role={role} user={{ id: session?.user?.id ?? '', name: session?.user?.email ?? '' }} country={await fetchTaxCountry()} />
     </div>
   );
 }

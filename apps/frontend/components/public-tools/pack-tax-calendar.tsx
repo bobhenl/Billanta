@@ -13,6 +13,8 @@ export interface CalendarRow {
   /** The title is the pack's English one (no translation in the pack). */
   titleLang: string;
   appliesTo?: string;
+  /** Language of appliesTo; English when the pack note had no translation. */
+  appliesToLang?: string;
 }
 
 /**
@@ -55,7 +57,7 @@ export function PackTaxCalendar({ code, years, countries }: { code: string; year
                           <span lang={r.titleLang}>{r.title}</span>
                           {r.date === next && <span className="ml-2 text-xs font-semibold text-primary">{t('next')}</span>}
                           {r.appliesTo && (
-                            <span lang="en" className="block text-xs text-muted-foreground">
+                            <span lang={r.appliesToLang ?? 'en'} className="block text-xs text-muted-foreground">
                               {r.appliesTo}
                             </span>
                           )}

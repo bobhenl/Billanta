@@ -16,9 +16,9 @@ export class PublicDirectoryController {
 
   @Get()
   @Header("Cache-Control", PUBLIC_LIST)
-  @ApiOperation({ summary: "Profiles listed in the directory (`?trade=it`, `?town=brno`)" })
-  list(@Ip() ip: string, @Req() req: Request, @Query("trade") trade?: string, @Query("town") town?: string) {
+  @ApiOperation({ summary: "Profiles listed in the directory (`?trade=it`, `?town=brno`, `?country=DE`)" })
+  list(@Ip() ip: string, @Req() req: Request, @Query("trade") trade?: string, @Query("town") town?: string, @Query("country") country?: string) {
     if (!this.limiter.hit(visitorIp(ip, req))) throw new HttpException({ error: "rate_limited" }, HttpStatus.TOO_MANY_REQUESTS);
-    return this.directory.list({ trade, town });
+    return this.directory.list({ trade, town, country });
   }
 }

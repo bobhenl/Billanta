@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { CountryOnly } from '@/components/marketing-country-gate';
 import { ClosingCta } from '@/components/audience-page';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
@@ -20,11 +22,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * feature: in-app dictation, plus Telegram/WhatsApp once CHAT_BOTS_LIVE is on), who it's for, and a
  * short "why we built this" narrative.
  */
-export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export default async function AboutPage({ params }: { params: Promise<{ locale: string; marketCountry: string }> }) {
+  const { locale, marketCountry } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('about');
   const tCta = await getTranslations('marketing.finalCta');
+  // Outside Czechia and Slovakia the copy leaves out ARES, ISDOC, IČO and OSVČ; the metadata and JSON-LD keep the full text.
+  const ta = await getTranslations('countryAware.about');
+  const CzSk = ({ k }: { k: 'lead' | 'whatBody' | 'whoBody' | 'whyBody' }): ReactNode => (
+    <CountryOnly countries={['CZ', 'SK']} defaultCountry={marketCountry} otherwise={ta(k)}>
+      {t(k)}
+    </CountryOnly>
+  );
 
   return (
     <div className="container max-w-2xl py-12 sm:py-16">
@@ -42,22 +51,22 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         ])}
       />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
-      <p className="mt-3 text-muted-foreground sm:text-lg">{t('lead')}</p>
+      <p className="mt-3 text-muted-foreground sm:text-lg"><CzSk k="lead" /></p>
 
       <div className="mt-10 space-y-8">
         <section>
           <h2 className="text-lg font-bold">{t('whatTitle')}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('whatBody')}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><CzSk k="whatBody" /></p>
         </section>
 
         <section>
           <h2 className="text-lg font-bold">{t('whoTitle')}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('whoBody')}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><CzSk k="whoBody" /></p>
         </section>
 
         <section>
           <h2 className="text-lg font-bold">{t('whyTitle')}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('whyBody')}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><CzSk k="whyBody" /></p>
         </section>
       </div>
 

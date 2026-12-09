@@ -8,6 +8,7 @@ import { SITE_URL } from './site';
 import { landingCountries } from './open-countries';
 import { formatPlanPrice } from './plans';
 import { pricingCaps } from './pricing-caps';
+import { taxValues, type TaxPhrases } from './tax-names';
 import { fromPrice } from './pricing-country';
 import { countryInText, countryName } from './tool-countries';
 
@@ -45,12 +46,13 @@ export const countryLookupRegistry = (code: string): string => registryForCountr
 export const countryComparePath = (code: string): string | null => (hasMarket(code) ? `/compare/${code.toLowerCase()}` : null);
 
 /**
- * The parameters of `countryLanding.metaTitle` / `metaDescription`. `tax`
- * falls back to `taxFallback` (countrySample.taxFallback) for a pack with
- * no tax name, like the page; `descriptionKey` is the snippet to use. Null
- * for a country without a page.
+ * The parameters of `countryLanding.metaTitle` / `metaDescription`. The tax
+ * comes in every case the sentences need (lib/tax-names.ts; `phrases` is
+ * `taxNames` of the messages) and falls back to `taxFallback`
+ * (countrySample.taxFallback) for a pack with no tax, like the page;
+ * `descriptionKey` is the snippet to use. Null for a country without a page.
  */
-export function countryHomeMetaVars(code: string, locale: string, taxFallback: string, today = new Date().toISOString().slice(0, 10)) {
+export function countryHomeMetaVars(code: string, locale: string, phrases: TaxPhrases, taxFallback: string, today = new Date().toISOString().slice(0, 10)) {
   if (!landingCountries().includes(code)) return null;
   const sample = countryInvoiceSample(code, today, contentLang(locale));
   if (!sample || !countryPack(code)) return null;
@@ -58,7 +60,7 @@ export function countryHomeMetaVars(code: string, locale: string, taxFallback: s
   const { onSale, price } = countryHomePrice(code, locale);
   // The snippet quotes the price only where checkout sells paid plans, as the page's price section does.
   const descriptionKey = onSale ? ('metaDescription' as const) : ('metaDescriptionFree' as const);
-  return { vars: { country: countryInText(code, locale, name), name, tax: sample.taxName ?? taxFallback, currency: sample.currency, price }, descriptionKey };
+  return { vars: { country: countryInText(code, locale, name), name, ...taxValues(code, locale, phrases, taxFallback), currency: sample.currency, price }, descriptionKey };
 }
 
 /**

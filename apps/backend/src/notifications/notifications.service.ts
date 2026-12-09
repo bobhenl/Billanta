@@ -1,6 +1,6 @@
 import { dispatchWebhooks } from "../integrations/webhooks";
 import { Injectable, Logger } from "@nestjs/common";
-import { and, count, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, count, desc, eq, inArray, isNull, notInArray } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type { TransactionSql } from "postgres";
 import * as schema from "../../drizzle/schema";
@@ -14,6 +14,7 @@ import { emailTypesView, type EmailTypeInfo } from "../email/email-types";
 import { EmailService, type BillingNoticeDetail, type EmailAttachment } from "../email/email.service";
 import {
   NOTIFICATION_EVENTS,
+  eventsHiddenFor,
   mergeNotificationPrefs,
   notificationPrefsOf,
   type NotificationEvent,
@@ -22,6 +23,27 @@ import {
 import type { EmailPrefsPatch } from "./email-prefs.schema";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
+
+/** The signed-in member reading their bell: `req.user` has all three. */
+export interface NotificationViewer {
+  id: string;
+  role?: string;
+  permissions?: unknown;
+}
+
+/** Members who get an event: they can see the linked record and their role reads its area. */
+export function recipientsOf<T extends { userId: string; role: string | null; permissions: unknown }>(
+  members: T[],
+  kind: NotificationEvent,
+  notSeeing: ReadonlySet<string>,
+): T[] {
+  return members.filter((m) => !notSeeing.has(m.userId) && !eventsHiddenFor(m.role, m.permissions).includes(kind));
+}
+
+const hiddenKinds = (viewer: NotificationViewer) => {
+  const hidden = eventsHiddenFor(viewer.role, viewer.permissions);
+  return hidden.length ? [notInArray(schema.notifications.kind, hidden)] : [];
+};
 
 /** A link to one client, invoice or expense, which some members may not be allowed to see. */
 export const linksToRecord = (link: string | null | undefined): link is string =>
@@ -111,6 +133,7 @@ export class NotificationsService {
           userId: schema.tenantMemberships.userId,
           prefs: schema.tenantMemberships.notificationPrefs,
           role: schema.tenantMemberships.role,
+          permissions: schema.tenantMemberships.permissions,
           email: schema.users.email,
         })
         .from(schema.tenantMemberships)
@@ -126,8 +149,7 @@ export class NotificationsService {
       const plan = await loadPlanSummary(db, tenantId);
       webhooksOn = !plan || planAllows(plan, "webhooks");
       const rows: (typeof schema.notifications.$inferInsert)[] = [];
-      for (const m of members) {
-        if (notSeeing.has(m.userId)) continue;
+      for (const m of recipientsOf(members, kind, notSeeing)) {
         const prefs = notificationPrefsOf(m.prefs, m.role);
         const channels = prefs.events[kind];
         if (channels.app) {
@@ -279,20 +301,28 @@ export class NotificationsService {
     return members.length;
   }
 
-  async list(db: TenantDb, userId: string, limit = 30) {
+  /**
+   * The member's own rows, minus events of areas their role has lost access
+   * to since (delivery already skips them, this covers older rows).
+   */
+  listQuery(db: TenantDb, viewer: NotificationViewer, limit = 30) {
     return db
       .select()
       .from(schema.notifications)
-      .where(eq(schema.notifications.userId, userId))
+      .where(and(eq(schema.notifications.userId, viewer.id), ...hiddenKinds(viewer)))
       .orderBy(desc(schema.notifications.createdAt))
       .limit(Math.min(Math.max(limit, 1), 100));
   }
 
-  async unreadCount(db: TenantDb, userId: string) {
+  async list(db: TenantDb, viewer: NotificationViewer, limit = 30) {
+    return this.listQuery(db, viewer, limit);
+  }
+
+  async unreadCount(db: TenantDb, viewer: NotificationViewer) {
     const [{ n }] = await db
       .select({ n: count() })
       .from(schema.notifications)
-      .where(and(eq(schema.notifications.userId, userId), isNull(schema.notifications.readAt)));
+      .where(and(eq(schema.notifications.userId, viewer.id), isNull(schema.notifications.readAt), ...hiddenKinds(viewer)));
     return { unread: n };
   }
 

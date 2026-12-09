@@ -54,6 +54,7 @@ export const IE: CountryPack = {
     {
       kind: 'company',
       label: { en: 'CRO number', ga: 'Uimhir CRO' },
+      term: 'register',
       example: '123456',
       normalize: normalizeCroNumber,
       validate: isValidCroNumber,

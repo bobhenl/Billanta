@@ -27,7 +27,7 @@ const DAY = '2026-12-09';
 const fill = (s: string, v: Record<string, unknown>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? `{${k}}`));
 const meta = (code: string, locale: string) => {
   const t = msgs[locale].countryLanding;
-  const meta = m.countryHomeMetaVars(code, locale, msgs[locale].countrySample.taxFallback, DAY);
+  const meta = m.countryHomeMetaVars(code, locale, msgs[locale].taxNames, msgs[locale].countrySample.taxFallback, DAY);
   assert.ok(meta, `${code} has a page`);
   const v = meta.vars;
   return { title: fill(t.metaTitle, v), description: fill(t[meta.descriptionKey], v), v };
@@ -44,7 +44,10 @@ describe('country home facts', () => {
     const us = meta('US', 'en').v;
     const de = meta('DE', 'en').v;
     const jp = meta('JP', 'en').v;
-    assert.deepEqual([us.tax, de.tax, jp.tax], ['Sales tax', 'VAT (Umsatzsteuer)', 'Consumption tax']);
+    assert.deepEqual([us.tax, de.tax, jp.tax], ['sales tax', 'VAT (Umsatzsteuer)', 'consumption tax']);
+    // Czech and Slovak sentences get the declined local name, never the English one alone.
+    assert.ok(meta('US', 'cs').description.includes('sazbami daně z prodeje (sales tax)'), meta('US', 'cs').description);
+    assert.ok(meta('JP', 'sk').description.includes('sadzbami dane zo spotreby (consumption tax)'), meta('JP', 'sk').description);
     assert.deepEqual([us.currency, de.currency, jp.currency], ['USD', 'EUR', 'JPY']);
     assert.deepEqual(['US', 'DE', 'JP'].map(m.countryLookupRegistry), ['US', 'DE', 'JP']);
     const price = ['US', 'DE', 'JP'].map((c) => m.countryHomePrice(c, 'en'));

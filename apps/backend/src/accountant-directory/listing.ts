@@ -1,7 +1,9 @@
+import { isLegacyCountry } from "@faktur/cz-compliance";
 import { z } from "zod";
 
 /**
- * Regions are ISO 3166-2 codes: the 14 Czech and 8 Slovak kraje. Codes, not
+ * Regions are ISO 3166-2 codes: the 14 Czech and 8 Slovak kraje (a company
+ * from another country lists without regions, see listingForCountry). Codes, not
  * names, so the page translates them and a filter link is the same in
  * every locale.
  */
@@ -65,11 +67,32 @@ export const saveListingSchema = z
       .nullish(),
     website,
   })
-  .refine((v) => v.regions.length > 0 || v.remote, { message: "region_required", path: ["regions"] })
   .refine((v) => Boolean(v.contactEmail || v.website), { message: "contact_required", path: ["contactEmail"] });
 
 export type SaveListingInput = z.input<typeof saveListingSchema>;
 export type ListingValues = z.output<typeof saveListingSchema>;
+
+type ListingCompany = { country: string | null; ico: string | null };
+
+/**
+ * The checks that depend on the company's country. Czech and Slovak firms
+ * need an IČO (staff check it in the register) and a kraj or remote work,
+ * as before. Anywhere else there is no register we read and no regions to
+ * pick, so neither is asked; staff still review every listing, and the
+ * regions are cleared so a foreign firm is never filed under a Czech kraj.
+ */
+export function listingForCountry(
+  values: ListingValues,
+  company: ListingCompany,
+): { ok: true; values: ListingValues } | { ok: false; error: "ico_required" | "region_required" } {
+  if (!isLegacyCountry(company.country)) return { ok: true, values: { ...values, regions: [] } };
+  if (!company.ico) return { ok: false, error: "ico_required" };
+  if (values.regions.length === 0 && !values.remote) return { ok: false, error: "region_required" };
+  return { ok: true, values };
+}
+
+/** Whether the company may submit a listing at all (the IČO rule above), for the settings page. */
+export const listingEligible = (company: ListingCompany): boolean => !isLegacyCountry(company.country) || Boolean(company.ico);
 
 export type PublicListingRow = {
   id: string;
@@ -83,6 +106,8 @@ export type PublicListingRow = {
   contact_email: string | null;
   website: string | null;
   profile_slug: string | null;
+  /** The company's tax country (migration 0158). */
+  country: string | null;
 };
 
 export interface PublicListing {
@@ -97,6 +122,8 @@ export interface PublicListing {
   contactEmail: string | null;
   website: string | null;
   profileSlug: string | null;
+  /** The company's country; the public page lists the visitor's country by default. */
+  country: string;
 }
 
 const known = <T extends string>(all: readonly T[], values: string[] | null): T[] => (values ?? []).filter((v): v is T => (all as readonly string[]).includes(v));
@@ -114,6 +141,8 @@ export function toPublicListing(row: PublicListingRow): PublicListing {
     contactEmail: row.contact_email,
     website: row.website,
     profileSlug: row.profile_slug,
+    // Before 0158 the function had no country column; every listing then was Czech or Slovak.
+    country: (row.country ?? "CZ").trim().toUpperCase(),
   };
 }
 
@@ -123,10 +152,15 @@ export function toPublicListing(row: PublicListingRow): PublicListing {
  * accountant matches every region of its own country: "online, celá ČR"
  * serves a client in Brno as well as one in Prague.
  */
-export function filterListings(listings: PublicListing[], filter: { region?: string; service?: string }): PublicListing[] {
+export function filterListings(
+  listings: PublicListing[],
+  filter: { region?: string; service?: string; country?: string },
+): PublicListing[] {
   const region = (LISTING_REGIONS as readonly string[]).includes(filter.region ?? "") ? (filter.region as ListingRegion) : undefined;
   const service = (LISTING_SERVICES as readonly string[]).includes(filter.service ?? "") ? (filter.service as ListingService) : undefined;
+  const listedIn = /^[A-Za-z]{2}$/.test(filter.country ?? "") ? filter.country!.toUpperCase() : undefined;
   return listings.filter((l) => {
+    if (listedIn && l.country !== listedIn) return false;
     if (service && !l.services.includes(service)) return false;
     if (!region) return true;
     if (l.regions.includes(region)) return true;

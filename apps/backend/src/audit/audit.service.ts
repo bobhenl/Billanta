@@ -1,7 +1,8 @@
 import { Injectable } from "@nestjs/common";
-import { and, desc, eq, gte, lt } from "drizzle-orm";
+import { and, desc, eq, gte, lt, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
+import { REDACTABLE_TYPES, auditAreaFilter, confidentialChanges, confidentialLabel, entryForViewer, type AuditViewer } from "./audit-visibility";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
@@ -30,15 +31,30 @@ const comparable = (v: unknown) => (v instanceof Date ? v.toISOString() : v === 
 @Injectable()
 export class AuditService {
   async record(db: TenantDb, tenantId: string, entry: AuditEntry) {
+    // Důvěrný režim: an encrypted value is logged only as "changed", and once a
+    // record is encrypted its earlier entries lose their plain values too.
+    const { changes, sealing } = confidentialChanges(entry.changes ?? []);
+    if ((sealing || entry.action === "sealed") && entry.entityId && REDACTABLE_TYPES.has(entry.entityType)) {
+      await this.redactHistory(db, entry.entityType, entry.entityId);
+    }
     await db.insert(schema.auditLog).values({
       tenantId,
       entityType: entry.entityType,
       entityId: entry.entityId ?? null,
-      entityLabel: entry.entityLabel?.slice(0, 200) ?? null,
+      entityLabel: confidentialLabel(entry.entityLabel)?.slice(0, 200) ?? null,
       action: entry.action,
-      changes: entry.changes ?? [],
+      changes,
       reason: entry.reason?.trim().slice(0, 1000) || null,
     });
+  }
+
+  /**
+   * Blanks the values (old → new) and an encrypted label in every earlier
+   * entry of one record, through audit_redact_entity: the table is
+   * append-only for the app role. What happened, who and when stay.
+   */
+  async redactHistory(db: TenantDb, entityType: string, entityId: string) {
+    await db.execute(sql`SELECT audit_redact_entity(${entityType}, ${entityId}::uuid)`);
   }
 
   /** The fields of `after` that differ from `before` (only keys present in `after`, minus `skip`). */
@@ -52,10 +68,28 @@ export class AuditService {
     return changes;
   }
 
+  /**
+   * `viewer` is the member reading: on top of the member_visibility policy
+   * (records they can't see), entries of areas their role has no access to
+   * are left out in the query, and bank details without bank access.
+   */
   async list(
     db: TenantDb,
     tenantId: string,
     opts: { entityType?: string; entityId?: string; limit?: number; before?: string; userId?: string; from?: string; to?: string; action?: string },
+    viewer: AuditViewer,
+  ) {
+    const limit = Math.min(Math.max(opts.limit ?? 50, 1), 200);
+    const rows = await this.listQuery(db, tenantId, opts, viewer);
+    return { items: rows.slice(0, limit).map((r) => entryForViewer(r, viewer)), hasMore: rows.length > limit };
+  }
+
+  /** The query behind `list`, one row past the page to tell whether there is more. */
+  listQuery(
+    db: TenantDb,
+    tenantId: string,
+    opts: { entityType?: string; entityId?: string; limit?: number; before?: string; userId?: string; from?: string; to?: string; action?: string },
+    viewer: AuditViewer,
   ) {
     const limit = Math.min(Math.max(opts.limit ?? 50, 1), 200);
     const conditions = [eq(schema.auditLog.tenantId, tenantId)];
@@ -64,11 +98,13 @@ export class AuditService {
     if (opts.before && !Number.isNaN(Date.parse(opts.before))) conditions.push(lt(schema.auditLog.createdAt, new Date(opts.before)));
     if (opts.action) conditions.push(eq(schema.auditLog.action, opts.action));
     if (opts.userId) conditions.push(eq(schema.auditLog.userId, opts.userId));
+    const areas = auditAreaFilter(viewer);
+    if (areas) conditions.push(areas);
     // Whole days: `to` includes the day itself.
     const day = /^\d{4}-\d{2}-\d{2}$/;
     if (opts.from && day.test(opts.from)) conditions.push(gte(schema.auditLog.createdAt, new Date(`${opts.from}T00:00:00Z`)));
     if (opts.to && day.test(opts.to)) conditions.push(lt(schema.auditLog.createdAt, new Date(Date.parse(`${opts.to}T00:00:00Z`) + 86_400_000)));
-    const rows = await db
+    return db
       .select({
         id: schema.auditLog.id,
         entityType: schema.auditLog.entityType,
@@ -87,6 +123,5 @@ export class AuditService {
       .where(and(...conditions))
       .orderBy(desc(schema.auditLog.createdAt))
       .limit(limit + 1);
-    return { items: rows.slice(0, limit), hasMore: rows.length > limit };
   }
 }

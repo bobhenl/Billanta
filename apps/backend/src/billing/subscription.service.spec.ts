@@ -75,7 +75,7 @@ describe("SubscriptionService bank transfer", () => {
 
   it("shows the monthly and the yearly transfer amounts", async () => {
     const { db } = fakeDb([]);
-    const tenant = { id: "tenant-1", plan: "free", stripeCustomerId: null, subscriptionInterval: null };
+    const tenant = { id: "tenant-1", country: "CZ", plan: "free", stripeCustomerId: null, subscriptionInterval: null };
     vi.spyOn(SubscriptionService.prototype as never, "tenant").mockResolvedValue(tenant as never);
     const s = await service().status(db as never, "tenant-1");
     expect(s.bankTransfer).toMatchObject({
@@ -382,7 +382,7 @@ describe("SubscriptionService country price tiers", () => {
     expect(sk.stripe.subscriptions.retrieve).not.toHaveBeenCalled();
   });
 
-  it("does not let a locked company pay by koruna transfer, but renews a period already bought", async () => {
+  it("offers a koruna transfer to Czech and Slovak companies only, but renews a period already bought", async () => {
     vi.stubEnv("PLATFORM_BILLING_NAME", "Billanta s.r.o.");
     vi.stubEnv("PLATFORM_BILLING_ICO", "12345678");
     vi.stubEnv("PLATFORM_BILLING_IBAN", "CZ6508000000192000145399");
@@ -391,7 +391,7 @@ describe("SubscriptionService country price tiers", () => {
     const us = company("US");
     const usDb = fakeDb([{ pending: 0, seq: "46" }]);
     await expect(us.service.requestProforma(usDb.db as never, "tenant-1", "user-1", "plus", 1)).rejects.toMatchObject({
-      message: "currency_not_offered",
+      message: "bank_transfer_not_offered",
     });
     expect(usDb.inserted).toEqual([]);
     expect((await us.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toEqual({ enabled: false });
@@ -399,10 +399,20 @@ describe("SubscriptionService country price tiers", () => {
     expect(usDb.inserted).toEqual([expect.objectContaining({ plan: "plus", currency: "CZK" })]);
 
     vi.restoreAllMocks();
+    // An EU company could pay in koruna by card, but not by transfer.
     const de = company("DE");
     const deDb = fakeDb([{ pending: 0, seq: "47" }]);
-    await de.service.requestProforma(deDb.db as never, "tenant-1", "user-1", "plus", 1);
-    expect(deDb.inserted).toEqual([expect.objectContaining({ plan: "plus", currency: "CZK" })]);
-    expect((await de.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toMatchObject({ enabled: true });
+    await expect(de.service.requestProforma(deDb.db as never, "tenant-1", "user-1", "plus", 1)).rejects.toMatchObject({
+      message: "bank_transfer_not_offered",
+    });
+    expect(deDb.inserted).toEqual([]);
+    expect((await de.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toEqual({ enabled: false });
+
+    vi.restoreAllMocks();
+    const sk = company("SK");
+    const skDb = fakeDb([{ pending: 0, seq: "48" }]);
+    await sk.service.requestProforma(skDb.db as never, "tenant-1", "user-1", "plus", 1);
+    expect(skDb.inserted).toEqual([expect.objectContaining({ plan: "plus", currency: "CZK" })]);
+    expect((await sk.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toMatchObject({ enabled: true });
   });
 });

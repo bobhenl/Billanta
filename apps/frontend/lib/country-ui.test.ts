@@ -1,5 +1,6 @@
 // Run with `pnpm --filter @faktur/frontend test` (node --test, scripts/test-alias.mjs).
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   bankProvidersFor,
@@ -9,9 +10,14 @@ import {
   importTemplateCsv,
   invoiceCountryFilters,
   partyIdLabel,
+  exampleDomain,
+  namePlaceholderParts,
   payoutPlatformsFor,
-  psd2DefaultCountry
+  psd2DefaultCountry,
+  referralCopyKey,
+  vaultCopyKey
 } from '@/lib/country-ui';
+import { moduleCopyKey } from '@/lib/business-presets';
 import { hasSlowRegistryPart } from '@/lib/company-lookup';
 
 const generic = { ico: 'Company ID', dic: 'VAT ID' };
@@ -142,5 +148,86 @@ describe('hasSlowRegistryPart', () => {
     assert.equal(hasSlowRegistryPart('kofola', 'auto'), true);
     assert.equal(hasSlowRegistryPart('Murphy Holdings', 'EU'), false);
     assert.equal(hasSlowRegistryPart('Toyota', 'WORLD'), false);
+  });
+});
+
+describe('exampleDomain', () => {
+  it('keeps example.cz at home and uses example.com elsewhere', () => {
+    assert.equal(exampleDomain('CZ'), 'example.cz');
+    assert.equal(exampleDomain('SK'), 'example.cz');
+    assert.equal(exampleDomain('DE'), 'example.com');
+    assert.equal(exampleDomain('US'), 'example.com');
+  });
+});
+
+describe('namePlaceholderParts', () => {
+  it('leaves CZ / SK to their own wording', () => {
+    assert.equal(namePlaceholderParts('CZ'), null);
+    assert.equal(namePlaceholderParts('sk'), null);
+  });
+  it('uses local invented names with the local legal form', () => {
+    assert.deepEqual(namePlaceholderParts('DE'), { person: 'Jonas Weber', company: 'Birkenfeld Webdesign GmbH' });
+    assert.deepEqual(namePlaceholderParts('us'), { person: 'Emily Carter', company: 'Maple Ridge Studio LLC' });
+    assert.ok(!/s\.r\.o\./.test(namePlaceholderParts('GB')!.company));
+  });
+});
+
+const messages = Object.fromEntries(['cs', 'sk', 'en'].map((l) => [l, JSON.parse(readFileSync(new URL(`../messages/${l}.json`, import.meta.url), 'utf8'))]));
+const message = (lang: string, path: string): unknown => path.split('.').reduce<any>((o, p) => o?.[p], messages[lang]);
+
+describe('vaultCopyKey', () => {
+  it('keeps the ISDOC texts where ISDOC exists', () => {
+    assert.equal(vaultCopyKey('attachOnce', 'CZ'), 'attachOnce');
+    assert.equal(vaultCopyKey('loses', 'sk'), 'loses');
+  });
+  it('reads the generic text elsewhere', () => {
+    assert.equal(vaultCopyKey('attachOnce', 'DE'), 'attachOnceGeneric');
+    assert.equal(vaultCopyKey('texts.loses', 'US'), 'texts.losesGeneric');
+  });
+  it('has a generic twin without ISDOC, Pohoda or ARES in every language', () => {
+    const keys = [
+      'seal.loses', 'editor.sealOnHint', 'actions.sendHint', 'actions.passFilesWaiting', 'actions.attachOnce', 'actions.attachOnceHint',
+      'sealContacts.loses', 'sealAmounts.loses', 'categories.texts.loses', 'categories.texts.changes', 'categories.contacts.loses', 'categories.amounts.changes'
+    ];
+    for (const lang of ['cs', 'sk', 'en']) {
+      for (const key of keys) {
+        const generic = message(lang, `vault.${vaultCopyKey(key, 'DE')}`);
+        assert.ok(generic, `${lang} vault.${key}Generic`);
+        assert.doesNotMatch(JSON.stringify(generic), /ISDOC|Pohoda|Money|ARES|ČSSZ|paušál|flat-rate/, `${lang} ${key}`);
+        assert.equal(Array.isArray(generic), Array.isArray(message(lang, `vault.${key}`)), `${lang} ${key} shape`);
+      }
+    }
+  });
+});
+
+describe('referralCopyKey', () => {
+  it('keeps "1 credit = 1 Kč" for CZ / SK and swaps it elsewhere', () => {
+    assert.equal(referralCopyKey('link.body', 'CZ'), 'link.body');
+    assert.equal(referralCopyKey('body', 'SK'), 'body');
+    assert.equal(referralCopyKey('link.body', 'DE'), 'link.bodyGeneric');
+    for (const lang of ['cs', 'sk', 'en']) {
+      for (const key of ['link.body', 'nudge.body']) {
+        const generic = message(lang, `referrals.${key}Generic`);
+        assert.equal(typeof generic, 'string', `${lang} ${key}`);
+        assert.doesNotMatch(generic as string, /Kč|CZK|korun/, `${lang} ${key}`);
+      }
+    }
+  });
+});
+
+describe('moduleCopyKey', () => {
+  it('keeps every Czech / Slovak text', () => {
+    assert.equal(moduleCopyKey('presets.flatTax', 'title', 'CZ'), 'presets.flatTax.title');
+    assert.equal(moduleCopyKey('items.reports', 'description', 'SK'), 'items.reports.description');
+  });
+  it('swaps paušalista, živnostník and Pohoda / Money S3 elsewhere', () => {
+    assert.equal(moduleCopyKey('presets.flatTax', 'title', 'DE'), 'presets.flatTax.titleGeneric');
+    assert.equal(moduleCopyKey('presets.tradesman', 'title', 'DE'), 'presets.tradesman.titleGeneric');
+    assert.equal(moduleCopyKey('presets.withAccountant', 'description', 'US'), 'presets.withAccountant.descriptionGeneric');
+    assert.equal(moduleCopyKey('items.reports', 'description', 'AU'), 'items.reports.descriptionGeneric');
+  });
+  it('leaves neutral texts alone', () => {
+    assert.equal(moduleCopyKey('presets.flatTax', 'description', 'DE'), 'presets.flatTax.description');
+    assert.equal(moduleCopyKey('items.bank', 'description', 'DE'), 'items.bank.description');
   });
 });

@@ -4,7 +4,7 @@ import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { AuditService } from "./audit.service";
 
-/** Every member can read the company's change history. */
+/** Every member can read the company's change history, as far as their role and the records they see reach (AuditService.list). */
 @ApiTags("audit-log")
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
@@ -35,6 +35,6 @@ export class AuditController {
       from,
       to,
       action: action?.slice(0, 40),
-    });
+    }, req.user!);
   }
 }

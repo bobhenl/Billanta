@@ -10,8 +10,12 @@ export interface DirectoryListing {
   name: string;
   tagline: string | null;
   trade: DirectoryTrade;
-  /** Municipality slug (data/municipalities.json), picked by the owner from the company address. */
-  town: string;
+  /**
+   * Municipality slug (data/municipalities.json), picked by the owner from the
+   * company address. Null for a company outside Czechia and Slovakia, which
+   * has no town page and lists by country and trade only.
+   */
+  town: string | null;
   /** The address city, only when the profile shows the address. */
   city: string | null;
   country: string;
@@ -28,18 +32,22 @@ export const isThin = (listings: readonly unknown[]) => listings.length < MIN_IN
  * town pages) and filtered here. Five minutes of cache, so a withdrawn
  * listing disappears within minutes. An unreachable backend means an empty
  * directory, never an error page. Listings whose town is not a known
- * municipality are dropped: they would have no page to belong to.
+ * municipality are dropped (they would have no page to belong to); a
+ * listing without a town is a company from elsewhere and stays.
  */
 export async function fetchDirectory(): Promise<DirectoryListing[]> {
   try {
     const res = await fetch(`${BACKEND_URL}/api/v1/public/directory`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(3000) });
     if (!res.ok) return [];
     const rows = (await res.json()) as DirectoryListing[];
-    return Array.isArray(rows) ? rows.filter((l) => getMunicipalityBySlug(l.town)) : [];
+    return Array.isArray(rows) ? rows.filter(hasKnownTown) : [];
   } catch {
     return [];
   }
 }
+
+/** A listing with no town, or with a town that has a page. */
+export const hasKnownTown = (l: Pick<DirectoryListing, 'town'>): boolean => l.town === null || Boolean(getMunicipalityBySlug(l.town));
 
 export async function listingsForTown(m: Municipality): Promise<DirectoryListing[]> {
   return (await fetchDirectory()).filter((l) => l.town === m.slug);
@@ -48,7 +56,7 @@ export async function listingsForTown(m: Municipality): Promise<DirectoryListing
 /** Towns with at least one listing, most listings first, with the counts. */
 export function townsOf(listings: readonly DirectoryListing[]): { municipality: Municipality; count: number }[] {
   const counts = new Map<string, number>();
-  for (const l of listings) counts.set(l.town, (counts.get(l.town) ?? 0) + 1);
+  for (const l of listings) if (l.town) counts.set(l.town, (counts.get(l.town) ?? 0) + 1);
   return [...counts]
     .map(([slug, count]) => ({ municipality: getMunicipalityBySlug(slug)!, count }))
     .filter((t) => t.municipality)
