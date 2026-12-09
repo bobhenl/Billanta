@@ -19527,9 +19527,9 @@
         "buyer": "A typo in the name, address or VAT number delays payment. Copy the details from the customer's own documents.",
         "dates": "A VAT-registered business needs the right supply date and must issue the invoice on time. The deadline depends on the country."
       },
-      "contentLead": "A business that is not registered for {tax} usually needs fewer details on its invoices. Billanta checks against your settings that nothing is missing.",
-      "vatShownTitle": "{tax} on an invoice without registration",
-      "vatShownBody": "If you are not registered for {tax}, leave it off the invoice. Charge it anyway and you may have to pay it to the tax office."
+      "contentLead": "A business that is not registered for {tax, select, none {tax} other {{tax}}} usually needs fewer details on its invoices. Billanta checks against your settings that nothing is missing.",
+      "vatShownTitle": "{tax, select, none {Tax} other {{tax}}} on an invoice without registration",
+      "vatShownBody": "If you are not registered for {tax, select, none {tax} other {{tax}}}, leave it off the invoice. If you charge it anyway, you may have to pay it to the tax office."
     },
     "beginners": {
       "topics": {
@@ -19538,10 +19538,10 @@
       },
       "vatLead": "Whether you charge VAT, and from what turnover, depends on your country. Below are the rules for your invoices.",
       "setup": "Business name, address, tax number, bank account and number series. It takes a few minutes.",
-      "lead": "The basics for freelancers and sole traders who are not registered for {tax}: the first customer, numbering, payments, reminders and when you have to register.",
-      "nonVatTitle": "Not registered for {tax}",
+      "lead": "The basics for freelancers and sole traders who are not registered for {tax, select, none {tax} other {{tax}}}: the first customer, numbering, payments, reminders and when you have to register.",
+      "nonVatTitle": "Not registered for {tax, select, none {tax} other {{tax}}}",
       "nonVatBody": "You invoice without tax and leave it off the invoice. Some countries ask for a short note saying why; Billanta adds it where the law asks for one.",
-      "vatTitle": "When you have to register for {tax}",
+      "vatTitle": "When you have to register for {tax, select, none {tax} other {{tax}}}",
       "faqNote": {
         "q": "Do I have to say on the invoice that I do not charge tax?",
         "a": "It depends on your country. Where the law asks for a note, for example under a small business exemption, Billanta adds it to the invoice for you."
@@ -19553,7 +19553,9 @@
       "foreignCurrency": "Yes. Pick the currency on the invoice and the exchange rate for the supply date, which you can adjust by hand.",
       "lead": "For growing companies: tax on invoices, foreign customers, recurring invoices, payment matching, the API, several companies and team roles.",
       "vatTitle": "Tax on your invoices",
-      "foreign": "Invoices in other currencies, with the exchange rate for the supply date that you can adjust by hand. Invoices can be bilingual too."
+      "foreign": "Invoices in other currencies, with the exchange rate for the supply date that you can adjust by hand. Invoices can be bilingual too.",
+      "reverseCharge": "For some supplies and for business customers in another EU country the customer accounts for the tax. Billanta asks for their VAT number and adds the required wording.",
+      "reverseChargeFaq": "For a customer with a VAT number from another EU country it offers reverse charge and checks the number in VIES. For domestic cases your law knows, you switch it on for the invoice."
     },
     "search": {
       "reminder": "payment reminder",

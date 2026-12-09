@@ -19519,41 +19519,43 @@
     "firstInvoice": {
       "lead": "Co faktura obvykle obsahuje, jak ji krok za krokem vystavit a jakým chybám se vyhnout. Bez právnických výrazů.",
       "steps": {
-        "details": "Vyplňte název firmy, adresu a daňové číslo nebo DIČ, pokud ho máte. Přidejte bankovní účet.",
-        "customer": "Vyplňte jméno a adresu odběratele. U firmy přidejte její DIČ, pokud ho má.",
-        "dates": "Datum vystavení je dnešek, splatnost obvykle za 14 nebo 30 dní. Plátce DPH doplní datum plnění tam, kde to zákon vyžaduje."
+        "details": "Vyplňte název firmy, adresu a daňové číslo, pokud ho máte. Přidejte bankovní účet.",
+        "customer": "Vyplňte jméno a adresu odběratele. U firmy přidejte její daňové číslo, pokud ho má.",
+        "dates": "Datum vystavení je dnešek, splatnost obvykle za 14 nebo 30 dní. Kdo je registrovaný k dani, doplní datum plnění tam, kde to zákon vyžaduje."
       },
       "mistakes": {
-        "buyer": "Překlep ve jméně, adrese nebo DIČ zdrží platbu. Údaje opište z dokladů odběratele.",
-        "dates": "Plátce DPH potřebuje správné datum plnění a musí fakturu vystavit včas. Lhůta záleží na zemi."
+        "buyer": "Překlep ve jméně, adrese nebo daňovém čísle zdrží platbu. Údaje opište z dokladů odběratele.",
+        "dates": "Kdo je registrovaný k dani, potřebuje správné datum plnění a musí fakturu vystavit včas. Lhůta záleží na zemi."
       },
-      "contentLead": "Kdo není registrovaný k {tax}, potřebuje na faktuře obvykle méně údajů. Billanta podle vašeho nastavení hlídá, aby nic nechybělo.",
-      "vatShownTitle": "{tax} na faktuře bez registrace",
-      "vatShownBody": "Kdo není registrovaný k {tax}, daň na fakturu nepíše. Když ji tam přesto uvede, může ji muset odvést finančnímu úřadu."
+      "contentLead": "Kdo není registrovaný k dani{tax, select, none {} other { ({tax})}}, potřebuje na faktuře obvykle méně údajů. Billanta podle vašeho nastavení hlídá, aby nic nechybělo.",
+      "vatShownTitle": "Daň{tax, select, none {} other { ({tax})}} na faktuře bez registrace",
+      "vatShownBody": "Kdo není registrovaný k dani{tax, select, none {} other { ({tax})}}, daň na fakturu nepíše. Když ji tam přesto uvede, může ji muset odvést finančnímu úřadu."
     },
     "beginners": {
       "topics": {
         "payment": "Uveďte bankovní účet a jako referenci platby číslo faktury. Billanta platbu k faktuře sama přiřadí.",
         "tax": "Faktury jsou podkladem pro daňové přiznání. Schovávejte je spolu s výdaji za celý rok."
       },
-      "vatLead": "Jestli účtujete DPH a od jakého obratu, záleží na vaší zemi. Níže jsou pravidla pro vaše faktury.",
+      "vatLead": "Jestli na faktuře účtujete daň a od jakého obratu, záleží na vaší zemi. Níže jsou pravidla pro vaše faktury.",
       "setup": "Název firmy, adresa, daňové číslo, bankovní účet a číselná řada. Zabere to pár minut.",
-      "lead": "Základy pro podnikatele a freelancery, kteří nejsou registrovaní k {tax}: první zákazník, číslování, platby, upomínky a kdy se musíte registrovat.",
-      "nonVatTitle": "Bez registrace k {tax}",
+      "lead": "Základy pro podnikatele a freelancery, kteří nejsou registrovaní k dani{tax, select, none {} other { ({tax})}}: první zákazník, číslování, platby, upomínky a kdy se musíte registrovat.",
+      "nonVatTitle": "Bez registrace k dani{tax, select, none {} other { ({tax})}}",
       "nonVatBody": "Fakturujete bez daně a na faktuře ji neuvádíte. Některé země chtějí krátkou poznámku proč, Billanta ji doplní tam, kde to zákon žádá.",
-      "vatTitle": "Kdy se musíte registrovat k {tax}",
+      "vatTitle": "Kdy se musíte registrovat k dani{tax, select, none {} other { ({tax})}}",
       "faqNote": {
         "q": "Musím na faktuře uvést, že neúčtuji daň?",
         "a": "Záleží na zemi. Kde zákon poznámku vyžaduje, třeba u osvobození malých podniků, doplní ji Billanta na fakturu sama."
       }
     },
     "advanced": {
-      "vat": "Sazby, data plnění a součty podle sazeb pro přiznání k DPH.",
+      "vat": "Sazby, data plnění a součty podle sazeb pro daňové přiznání.",
       "switch": "Převeďte kontakty a vystavené faktury z exportu CSV. Číslování pokračuje tam, kde jste skončili.",
       "foreignCurrency": "Ano. Na faktuře zvolíte měnu a kurz ke dni plnění, který můžete upravit ručně.",
       "lead": "Pro rostoucí firmy: daň na fakturách, zahraniční zákazníci, opakované faktury, párování plateb, API, více firem a role v týmu.",
       "vatTitle": "Daň na fakturách",
-      "foreign": "Faktury v cizí měně s kurzem k datu plnění, který můžete ručně upravit. Faktura může být i dvojjazyčná."
+      "foreign": "Faktury v cizí měně s kurzem k datu plnění, který můžete ručně upravit. Faktura může být i dvojjazyčná.",
+      "reverseCharge": "U některých plnění a u firemních zákazníků z jiné země EU odvádí daň zákazník. Billanta vyžádá jeho daňové číslo a doplní povinnou větu.",
+      "reverseChargeFaq": "U zákazníka s daňovým číslem z jiné země EU ji nabídne a číslo ověří ve VIES. U domácích případů, které zná váš zákon, ji zapnete u faktury."
     },
     "search": {
       "reminder": "upomínka",
