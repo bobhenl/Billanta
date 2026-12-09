@@ -1685,7 +1685,7 @@
         "done": "Done",
         "download": "Download"
       },
-      "docsHint": "Use it as a bearer token: Authorization: Bearer <key>. Every endpoint is described on the developer page (/developers) and in the Swagger reference (/api/docs).",
+      "docsHint": "Use it as a bearer token: Authorization: Bearer <key>. Every endpoint, with its scope and examples, is in the API reference (/developers/api).",
       "loadError": "Could not load API keys.",
       "readOnly": "Only the owner or an admin can create and revoke keys.",
       "listTitle": "Your keys",
@@ -1698,7 +1698,7 @@
         "title": "How to use a key",
         "hint": "Only send the key from a server, never from a browser or mobile app where anyone could read it.",
         "description": "Send the key in the Authorization header as a bearer token. Example listing invoices:",
-        "docs": "API documentation (Swagger)"
+        "docs": "API reference"
       },
       "readOnlyBadge": "Read-only",
       "twoFactorRequired": "API keys can only be created with two-factor authentication.",
@@ -18076,11 +18076,11 @@
     }
   },
   "developers": {
-    "seoTitle": "Billanta for platforms: connect companies and invoice orders",
-    "title": "Billanta for platforms",
-    "lead": "Let the companies on your platform connect their Billanta account in a few clicks, then send each paid order and get the invoice back. OAuth 2.0 with PKCE, one endpoint for orders, safe to retry.",
+    "seoTitle": "Billanta API for developers: keys, OAuth, limits, webhooks",
+    "title": "Billanta API",
+    "lead": "Read and create invoice drafts, templates and time entries from your own code, connect an AI assistant over MCP, or let the companies on your platform connect their Billanta account and invoice their orders.",
     "cta": "Ask for an app",
-    "apiReference": "Full API reference",
+    "apiReference": "API reference",
     "register": {
       "title": "1. Register your app",
       "body": "Write to us with your app’s name, website and the exact redirect URIs (https, or http on localhost for development). We register the app and send you a client_id and, for server apps, a client_secret. The secret is shown once; we keep only its hash.",
@@ -18099,9 +18099,10 @@
     },
     "scopes": {
       "title": "Scopes",
-      "read": "read invoices, contacts and company settings.",
-      "write": "create and edit drafts and contacts. Includes read.",
-      "issueOrders": "issue invoices for orders through from-order. Includes write. It works only after the company switches order issuing on in its settings."
+      "read": "every GET endpoint: invoices, the exchange rate, invoice templates, projects and time entries.",
+      "write": "creating and editing drafts, marking invoices paid or unpaid, templates, projects, time entries and the AI endpoints. Includes read.",
+      "issueOrders": "issue invoices for orders through from-order. Includes write. It works only after the company switches order issuing on in its settings.",
+      "keys": "An API key has either read only or read and write access, picked when you create it. An OAuth app asks for scopes when a company connects it. Each endpoint in the API reference says which scope it needs."
     },
     "fromOrder": {
       "title": "3. Send an order: POST /api/v1/invoices/from-order",
@@ -18133,12 +18134,90 @@
     },
     "webhooks": {
       "title": "Webhooks",
-      "body": "A company can add webhooks in Settings → Integrations, for example for invoice_paid, and pick JSON as the format. Each request is a POST with this body. When the webhook has a secret, the X-Billanta-Signature header carries sha256= plus the HMAC-SHA256 of the raw body, so you can check it came from us."
+      "body": "A company adds webhooks in Settings → Integrations (Start plan and higher, up to 10) and picks Discord, Slack or JSON. A JSON webhook gets a POST with this body. The X-Billanta-Event header names the event, and when the webhook has a secret, X-Billanta-Signature carries sha256= plus the HMAC-SHA256 of the raw body, so you can check it came from us.",
+      "delivery": "Each event is sent once, with a 5 second timeout and no retries. Treat a webhook as a nudge and read the current state from the API.",
+      "events": "Events:"
     },
     "examples": {
       "title": "Examples",
       "node": "Node.js (18 or newer), using the built-in fetch:",
       "curl": "The same with curl:"
+    },
+    "toc": {
+      "label": "On this page",
+      "quickstart": "Quick start",
+      "auth": "Authentication",
+      "scopes": "Scopes",
+      "limits": "Limits and the API pack",
+      "errors": "Errors and lists",
+      "mcp": "MCP for AI assistants",
+      "webhooks": "Webhooks",
+      "openapi": "OpenAPI, Postman and SDKs",
+      "platforms": "Billanta for platforms (OAuth)",
+      "versioning": "Versions, changes and support"
+    },
+    "quickstart": {
+      "title": "Quick start",
+      "step1": "API keys come with the Start plan and higher. Switch on two-step sign-in first: Billanta asks for it before it creates a key.",
+      "step2": "In Settings → API keys, create a key and pick its access: read only, or read and write. The key (sk_live_…) is shown once, so store it right away.",
+      "step3": "Send it as a Bearer token. This call lists your invoices:",
+      "draft": "With a read and write key you can create a draft. Send an Idempotency-Key header and a retry returns the same draft instead of a second one:",
+      "review": "The draft waits in the dashboard. Issuing and sending an invoice is always a click by someone in your company, not an API call. The one exception is order invoices on a platform (below), which the company has to switch on itself."
+    },
+    "auth": {
+      "title": "Authentication",
+      "body": "Every request carries Authorization: Bearer followed by a token. There are two kinds of token:",
+      "key": "An API key (sk_live_…) belongs to one company. You create it in Settings → API keys. Whoever has the key acts for that company, so keep it on your server. It works until you revoke it.",
+      "oauth": "An OAuth access token (bat_…) is for platforms that connect many companies. See Billanta for platforms below.",
+      "cannot": "What a key cannot do over REST:",
+      "limits": {
+        "issue": "issue, send or cancel an invoice (except order invoices on a platform the company allowed);",
+        "delete": "delete invoices, edit an issued invoice, or create and change client links;",
+        "contacts": "work with contacts and expenses. AI assistants get those over MCP (below); they are not REST endpoints yet."
+      }
+    },
+    "limits": {
+      "title": "Limits and the API pack",
+      "body": "Every API request counts toward the company’s monthly allowance. Requests refused before they run, for a bad key or a read only key, do not count.",
+      "plan": "Plan",
+      "perMonth": "Requests a month",
+      "none": "No API access",
+      "pack": "Need more in a month? The API pack adds {units} requests for {price} without VAT. It stays until it is used up and is drawn on only after the plan’s own allowance runs out.",
+      "over": "Over the limit the API answers 429 with this body. plan is the cheapest plan with a higher allowance, and pack says a pack can be bought:",
+      "pricing": "Plans and packs are compared on the",
+      "pricingLink": "pricing page"
+    },
+    "errors": {
+      "title": "Errors and lists",
+      "body": "Errors are JSON with the HTTP status in statusCode, plus message and error. Where the API has a stable code, it is in message or error. Match on the code, not on the text.",
+      "unauthorized": "401: the token is missing, wrong, revoked or expired.",
+      "readOnly": "403 “This API key is read-only”: a read only key tried to change something.",
+      "notViaKey": "403 not_available_via_api_key: the action is for the dashboard only.",
+      "quota": "429 api_quota_exceeded: the monthly allowance is used up (see above).",
+      "validation": "400: the body did not pass validation; errors lists each field and what is wrong with it.",
+      "lists": "Lists are not paged yet: GET /api/v1/invoices returns all invoices, newest first, and time entries stop at 1,000. Filter on your side and don’t call more often than you need."
+    },
+    "mcp": {
+      "title": "MCP for AI assistants",
+      "body": "Billanta runs a remote MCP server at /api/v1/mcp. Connect Claude or another assistant that speaks MCP over HTTP, and with an API key it can look up and create contacts and expenses, read invoices and prepare invoice drafts. It never issues, sends or deletes anything. For Claude Code:",
+      "more": "Settings → API keys → MCP has the setup for other assistants, including a config for apps that only run local MCP servers."
+    },
+    "openapi": {
+      "title": "OpenAPI, Postman and SDKs",
+      "body": "The API is described in OpenAPI 3. The document lists only what a key can call. Import it into Postman, Insomnia or a client generator:",
+      "download": "Download OpenAPI",
+      "sdk": "There is no official SDK yet. The API is plain JSON over HTTPS, so fetch, curl or a client generated from the OpenAPI document is all you need.",
+      "console": "Try requests in the interactive console (Swagger UI)"
+    },
+    "platforms": {
+      "title": "Billanta for platforms",
+      "lead": "Let the companies on your platform connect their Billanta account in a few clicks, then send each paid order and get the invoice back. OAuth 2.0 with PKCE, one endpoint for orders, safe to retry."
+    },
+    "versioning": {
+      "title": "Versions, changes and support",
+      "body": "All endpoints are under /api/v1. New endpoints and new fields in responses are added to v1 as they come, so ignore fields you don’t know. We list notable changes in the changelog. Missing an endpoint or have a question? Write to us.",
+      "changelog": "Changelog",
+      "support": "Contact support"
     }
   },
   "adminOAuthClients": {
@@ -20058,5 +20137,27 @@
         "exportsAnswer": "CSV of invoices and expenses for any accounting software, and each invoice as a UBL e-invoice (EN 16931)."
       }
     }
+  },
+  "developersApi": {
+    "seoTitle": "Billanta API reference",
+    "title": "API reference",
+    "lead": "Every endpoint you can call with a Billanta API key or OAuth token: parameters, request bodies, scopes, errors and examples.",
+    "back": "Developers",
+    "download": "Download OpenAPI (JSON)",
+    "console": "Interactive console",
+    "specUrl": "OpenAPI document:",
+    "english": "Endpoint descriptions are in English.",
+    "unavailable": "The reference could not be loaded right now. Download the OpenAPI document above or try again in a moment.",
+    "endpoints": "Endpoints",
+    "overview": "Overview",
+    "webhooks": "Webhooks",
+    "scope": "Scope",
+    "parameters": "Parameters",
+    "body": "Request body",
+    "bodyFree": "Free-form body.",
+    "responses": "Responses",
+    "example": "Example",
+    "required": "required",
+    "optional": "optional"
   }
 }

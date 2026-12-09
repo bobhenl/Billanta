@@ -1,10 +1,12 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
-import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { SwaggerModule } from "@nestjs/swagger";
+import type { Request, Response } from "express";
 import { ZodValidationPipe } from "nestjs-zod";
 import { AppModule } from "./app.module";
 import { defaultNoStore } from "./common/cache-control";
 import { assertProductionSecrets } from "./common/production-secrets";
+import { buildFullDocument, buildPublicDocument, PUBLIC_SPEC_PATH } from "./openapi/public-openapi";
 
 async function bootstrap() {
   assertProductionSecrets();
@@ -32,18 +34,23 @@ async function bootstrap() {
   // alongside a separate Zod schema.
   app.useGlobalPipes(new ZodValidationPipe());
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle("Billanta API")
-    .setDescription(
-      "Billanta invoicing REST API. Send an API key from Settings → API keys as a bearer token " +
-        "(Authorization: Bearer <key>). A key reads data and, with write access, creates and edits drafts; " +
-        "issuing and sending stay in the dashboard.",
-    )
-    .setVersion("0.0.1")
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup("api/docs", app, document);
+  // Swagger UI and its JSON describe only what an API key can call (see
+  // public-openapi.ts for why the admin, webhook and internal routes are not
+  // published). /api/docs stays as the try-it console; the site renders the
+  // same spec at /<locale>/developers/api.
+  const publicDoc = buildPublicDocument(app);
+  SwaggerModule.setup("api/docs", app, publicDoc, { customSiteTitle: "Billanta API" });
+  app.getHttpAdapter().get(PUBLIC_SPEC_PATH, (_req: Request, res: Response) => {
+    // The same for everyone, and fetched cross-origin by API tools and the site.
+    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=3600");
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.json(publicDoc);
+  });
+  // Every route, for local development. Not mounted in production, and Caddy
+  // would not route this path to the API anyway.
+  if (process.env.NODE_ENV !== "production") {
+    SwaggerModule.setup("api/internal-docs", app, buildFullDocument(app));
+  }
 
   // Default 3000 matches what apps/ai-service's BACKEND_API_URL assumes
   // (see apps/ai-service/.env.example / app/config.py) — override via PORT.

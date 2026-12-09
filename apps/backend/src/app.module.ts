@@ -2,6 +2,7 @@ import { MiddlewareConsumer, Module, NestModule, RequestMethod } from "@nestjs/c
 import { APP_FILTER, APP_GUARD } from "@nestjs/core";
 import { ConfigModule } from "@nestjs/config";
 import { ScheduleModule } from "@nestjs/schedule";
+import { API_KEY_CONTROLLERS } from "./api-keys/api-key-controllers";
 import { ApiKeyOrJwtTenantContextMiddleware } from "./api-keys/api-key-or-jwt-tenant-context.middleware";
 import { ApiKeysModule } from "./api-keys/api-keys.module";
 import { ApiKeysController } from "./api-keys/api-keys.controller";
@@ -18,7 +19,6 @@ import { SubscriptionController } from "./billing/subscription.controller";
 import { ChannelLinksController } from "./channel-links/channel-links.controller";
 import { ChannelLinksModule } from "./channel-links/channel-links.module";
 import { ContactsController } from "./contacts/contacts.controller";
-import { AiController } from "./ai/ai.controller";
 import { AiModule } from "./ai/ai.module";
 import { ContactsModule } from "./contacts/contacts.module";
 import { DashboardController } from "./dashboard/dashboard.controller";
@@ -40,9 +40,7 @@ import { PaymentAuditController } from "./payment-audit/payment-audit.controller
 import { PaymentAuditModule } from "./payment-audit/payment-audit.module";
 import { AccountingController } from "./accounting/accounting.controller";
 import { AccountingModule } from "./accounting/accounting.module";
-import { InvoiceTemplatesController } from "./invoice-templates/invoice-templates.controller";
 import { InvoiceTemplatesModule } from "./invoice-templates/invoice-templates.module";
-import { TimeTrackingController } from "./time-tracking/time-tracking.controller";
 import { McpController } from "./mcp/mcp.controller";
 import { McpModule } from "./mcp/mcp.module";
 import { TimeTrackingModule } from "./time-tracking/time-tracking.module";
@@ -52,7 +50,6 @@ import { EetController } from "./eet/eet.controller";
 import { EetModule } from "./eet/eet.module";
 import { MarketplacesController } from "./marketplaces/marketplaces.controller";
 import { MarketplacesModule } from "./marketplaces/marketplaces.module";
-import { InvoicesController } from "./invoices/invoices.controller";
 import { InvoicesModule } from "./invoices/invoices.module";
 import { MeModule } from "./me/me.module";
 import { GuestInvoicesModule } from "./guest-invoices/guest-invoices.module";
@@ -357,6 +354,6 @@ export class AppModule implements NestModule {
     // McpController: the remote MCP endpoint takes API keys only (src/mcp/).
     consumer
       .apply(ApiKeyOrJwtTenantContextMiddleware)
-      .forRoutes(InvoicesController, AiController, InvoiceTemplatesController, TimeTrackingController, McpController);
+      .forRoutes(...API_KEY_CONTROLLERS, McpController);
   }
 }

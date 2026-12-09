@@ -1,4 +1,4 @@
-import { CallHandler, ExecutionContext, ForbiddenException, Injectable, NestInterceptor } from "@nestjs/common";
+import { CallHandler, ExecutionContext, ForbiddenException, Injectable, NestInterceptor, SetMetadata } from "@nestjs/common";
 import { map } from "rxjs";
 
 /**
@@ -11,6 +11,16 @@ import { map } from "rxjs";
 export function refuseApiKey(user: { apiKey?: boolean } | undefined) {
   if (user?.apiKey) throw new ForbiddenException({ error: "not_available_via_api_key" });
 }
+
+export const API_KEY_REFUSED = "billanta:api-key-refused";
+
+/**
+ * Marks a CombinedAuthGuard route whose handler always calls `refuseApiKey`,
+ * so the public API reference (src/openapi/public-openapi.ts) leaves it out.
+ * The refusal itself stays in the handler; api-key-limits.spec.ts checks
+ * that the two agree.
+ */
+export const ApiKeyRefused = () => SetMetadata(API_KEY_REFUSED, true);
 
 /** Client links (bearer secrets for the buyer) and sealed columns: a key has no use for them. */
 const SECRET_KEYS = new Set(["publicToken", "publicKey", "publicSlug", "portalToken", "buyerDetailsToken", "feedToken"]);

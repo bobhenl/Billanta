@@ -1,7 +1,7 @@
 import { ForbiddenException } from "@nestjs/common";
 import { lastValueFrom, of } from "rxjs";
 import { describe, expect, it, vi } from "vitest";
-import { ApiKeySecretsInterceptor, refuseApiKey, withoutSecrets } from "./api-key-limits";
+import { API_KEY_REFUSED, ApiKeySecretsInterceptor, refuseApiKey, withoutSecrets } from "./api-key-limits";
 import { InvoicesController } from "./invoices.controller";
 
 const KEY = { id: "key-1", email: "", tenantId: "t-1", role: "service", apiKey: true };
@@ -95,5 +95,17 @@ describe("ApiKeySecretsInterceptor", () => {
   it("withoutSecrets keeps primitives as they are", () => {
     expect(withoutSecrets(null)).toBeNull();
     expect(withoutSecrets("x")).toBe("x");
+  });
+});
+
+describe("@ApiKeyRefused", () => {
+  it("marks exactly the handlers that always refuse a key", () => {
+    const proto = InvoicesController.prototype as unknown as Record<string, () => unknown>;
+    const methods = Object.getOwnPropertyNames(proto).filter((name) => name !== "constructor");
+    // A refusal as its own statement, not inside an `if`.
+    const refusesAlways = methods.filter((name) => /^\s*refuseApiKey\(req\.user\);/m.test(String(proto[name])));
+    const marked = methods.filter((name) => Reflect.getMetadata(API_KEY_REFUSED, proto[name]));
+    expect(refusesAlways).toHaveLength(5);
+    expect(marked.sort()).toEqual(refusesAlways.sort());
   });
 });
