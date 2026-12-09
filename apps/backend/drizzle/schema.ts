@@ -19,6 +19,7 @@ import {
   bigint,
   boolean,
   char,
+  customType,
   date,
   index,
   integer,
@@ -182,6 +183,11 @@ export const backupDestinationTypeEnum = pgEnum("backup_destination_type", [
   "local",
   // The company's own server over SFTP (SQLite file per run, see `sftp.client.ts`).
   "sftp",
+  // OAuth app-folder storages and key-based ones (0162, see `storage/`).
+  "dropbox",
+  "onedrive",
+  "s3",
+  "github",
 ]);
 
 export const backupScheduleEnum = pgEnum("backup_schedule", ["daily", "weekly", "manual"]);
@@ -1752,6 +1758,13 @@ export const backupDestinations = pgTable("backup_destinations", {
   // company can decrypt) or a passphrase (AES-GCM encrypted like the secrets).
   encryptionRecipient: text("encryption_recipient"),
   encryptionPassphraseEncrypted: text("encryption_passphrase_encrypted"),
+  // json | sqlite | zip; null = the type's historical default (`backup-format.ts`).
+  format: text("format"),
+  // Keep only the newest N backup files at the target; null keeps everything.
+  retentionCount: integer("retention_count"),
+  // Non-secret provider settings: s3 {endpoint, region, bucket, prefix,
+  // pathStyle}, github {owner, repo}. Keys and tokens go to config_encrypted.
+  settings: jsonb("settings").$type<Record<string, unknown>>(),
   lastRunAt: timestamp("last_run_at", { withTimezone: true }),
   // e.g. "success", or an error message string when the last run failed —
   // see `backup_runs` below for the full per-run history/audit trail this
@@ -1759,6 +1772,31 @@ export const backupDestinations = pgTable("backup_destinations", {
   lastRunStatus: text("last_run_status"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
+
+// ---------------------------------------------------------------------------
+// backup_artifacts – a webhook destination's ZIP backup waiting to be
+// downloaded. The webhook gets only a signed notification with a short-lived
+// signed link (`download-token.util.ts`); the file stays here until the link
+// expires, then the hourly backup cron deletes it.
+// ---------------------------------------------------------------------------
+export const backupArtifacts = pgTable("backup_artifacts", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "cascade" }),
+  destinationId: uuid("destination_id")
+    .notNull()
+    .references(() => backupDestinations.id, { onDelete: "cascade" }),
+  filename: text("filename").notNull(),
+  contentType: text("content_type").notNull(),
+  content: bytea("content").notNull(),
+  sizeBytes: bigint("size_bytes", { mode: "number" }).notNull(),
+  sha256: text("sha256").notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 // ---------------------------------------------------------------------------

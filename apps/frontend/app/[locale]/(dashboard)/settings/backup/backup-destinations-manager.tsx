@@ -13,11 +13,69 @@ import {
   createBackupDestination,
   deleteBackupDestination,
   listBackupDestinations,
+  testBackupDestination,
   updateBackupDestination
 } from './actions';
 
-export type BackupDestinationType = 'google_drive' | 'webhook' | 'sftp' | 'local';
+export type BackupDestinationType = 'google_drive' | 'webhook' | 'sftp' | 'local' | 'dropbox' | 'onedrive' | 's3' | 'github';
 export type BackupSchedule = 'daily' | 'weekly' | 'manual';
+export type BackupFormat = 'json' | 'sqlite' | 'zip';
+/** `GET /api/v1/backup-destinations/providers`: OAuth apps configured on this deployment. */
+export type ProviderAvailability = Record<'google_drive' | 'dropbox' | 'onedrive', boolean>;
+
+export interface S3Input {
+  endpoint: string;
+  region: string;
+  bucket: string;
+  prefix: string;
+  pathStyle: boolean;
+  accessKeyId: string;
+  secretAccessKey: string;
+}
+
+export interface GitHubInput {
+  owner: string;
+  repo: string;
+  token: string;
+}
+
+/** Destinations that keep files and so can prune old ones. */
+const FILE_STORAGE_TYPES: readonly BackupDestinationType[] = ['google_drive', 'sftp', 'dropbox', 'onedrive', 's3', 'github'];
+const RETENTION_OPTIONS = [3, 7, 14, 30, 90, 365] as const;
+
+/** Mirrors the backend's `effectiveFormat`: rows without a choice keep what they always got. */
+function formatOf(d: BackupDestinationListItem): BackupFormat {
+  const allowed: readonly BackupFormat[] = d.type === 'webhook' ? ['json', 'zip'] : ['json', 'sqlite', 'zip'];
+  if (d.format && allowed.includes(d.format)) return d.format;
+  if (d.type === 'google_drive' || d.type === 'webhook') return 'json';
+  if (d.type === 'sftp' || d.type === 'local') return 'sqlite';
+  return 'zip';
+}
+
+/**
+ * Endpoints of the common S3-compatible services. `{region}` is filled from
+ * the region field; R2 needs the account id, so the user finishes that one.
+ */
+const S3_PRESETS = {
+  aws: { endpoint: 'https://s3.{region}.amazonaws.com', region: 'eu-central-1', pathStyle: false },
+  b2: { endpoint: 'https://s3.{region}.backblazeb2.com', region: 'eu-central-003', pathStyle: true },
+  r2: { endpoint: 'https://<account-id>.r2.cloudflarestorage.com', region: 'auto', pathStyle: true },
+  wasabi: { endpoint: 'https://s3.{region}.wasabisys.com', region: 'eu-central-1', pathStyle: true },
+  custom: { endpoint: 'https://', region: 'us-east-1', pathStyle: true }
+} as const;
+type S3Preset = keyof typeof S3_PRESETS;
+
+const presetEndpoint = (preset: S3Preset, region: string) => S3_PRESETS[preset].endpoint.replace('{region}', region || S3_PRESETS[preset].region);
+const emptyS3 = (preset: S3Preset = 'aws') => ({
+  preset,
+  endpoint: presetEndpoint(preset, S3_PRESETS[preset].region),
+  region: S3_PRESETS[preset].region as string,
+  bucket: '',
+  prefix: 'billanta',
+  pathStyle: S3_PRESETS[preset].pathStyle as boolean,
+  accessKeyId: '',
+  secretAccessKey: ''
+});
 
 export interface BackupDestinationListItem {
   id: string;
@@ -38,6 +96,12 @@ export interface BackupDestinationListItem {
   encryptionRecipient?: string | null;
   /** True when the files are encrypted with a passphrase (never sent back). */
   encryptionPassphrase?: boolean;
+  /** null: the type's default, see `formatOf`. */
+  format?: BackupFormat | null;
+  /** Keep the newest N backups; null keeps all. */
+  retentionCount?: number | null;
+  /** Non-secret target details (S3 endpoint and bucket, GitHub repo). */
+  settings?: Record<string, unknown> | null;
   lastRunAt: string | null;
   /** "success", or an error message string when the last run failed. */
   lastRunStatus: string | null;
@@ -91,12 +155,14 @@ function saveBlob(blob: Blob, filename: string): void {
 export function BackupDestinationsManager({
   initialDestinations,
   readOnly = false,
-  country = 'CZ'
+  country = 'CZ',
+  providers = { google_drive: true, dropbox: false, onedrive: false }
 }: {
   initialDestinations: BackupDestinationListItem[];
   readOnly?: boolean;
   /** The company's tax country, for the example host name. */
   country?: string;
+  providers?: ProviderAvailability;
 }) {
   const t = useTranslations('settings.backup');
   const locale = useLocale();
@@ -122,6 +188,19 @@ export function BackupDestinationsManager({
   const [encryptionMode, setEncryptionMode] = useState<EncryptionMode>('none');
   const [encryptionValue, setEncryptionValue] = useState('');
   const [savingEncryption, setSavingEncryption] = useState(false);
+  const [webhookFormat, setWebhookFormat] = useState<'json' | 'zip'>('json');
+  const [testingId, setTestingId] = useState<string | null>(null);
+  const [s3Open, setS3Open] = useState(false);
+  const [s3, setS3] = useState(emptyS3);
+  const [s3Schedule, setS3Schedule] = useState<BackupSchedule>('daily');
+  const [addingS3, setAddingS3] = useState(false);
+  const [githubOpen, setGithubOpen] = useState(false);
+  const [github, setGithub] = useState({ owner: '', repo: '', token: '', passphrase: '' });
+  const [addingGithub, setAddingGithub] = useState(false);
+
+  /** Backend codes with a translation get it; anything else (a provider's message) is shown as is. */
+  const errorText = (code: string) => (t.has(`errors.${code}`) ? t(`errors.${code}`) : code);
+  const fail = (code: string) => toast({ text: errorText(code), tone: 'err' });
 
   async function refresh() {
     const result = await listBackupDestinations();
@@ -131,7 +210,7 @@ export function BackupDestinationsManager({
   async function handleAddWebhook(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitting(true);
-    const result = await createBackupDestination({ type: 'webhook', webhookUrl, schedule: webhookSchedule });
+    const result = await createBackupDestination({ type: 'webhook', webhookUrl, schedule: webhookSchedule, format: webhookFormat });
     setSubmitting(false);
     if (!result.ok) {
       toast({ text: result.error === 'two_factor_required' ? t('twoFactorRequired') : result.error, tone: 'err' });
@@ -142,7 +221,68 @@ export function BackupDestinationsManager({
     setRevealedSecret(secret ?? null);
     setWebhookUrl('');
     setWebhookSchedule('weekly');
+    setWebhookFormat('json');
     setFormOpen(false);
+  }
+
+  async function handleAddS3(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setAddingS3(true);
+    const { preset: _preset, ...target } = s3;
+    const result = await createBackupDestination({
+      type: 's3',
+      schedule: s3Schedule,
+      retentionCount: 30,
+      s3: { ...target, endpoint: target.endpoint.trim(), bucket: target.bucket.trim(), accessKeyId: target.accessKeyId.trim() }
+    });
+    setAddingS3(false);
+    if (!result.ok) {
+      result.error === 'two_factor_required' ? toast({ text: t('twoFactorRequired'), tone: 'err' }) : fail(result.error);
+      return;
+    }
+    const { secret: _secret, ...destination } = result.data;
+    setDestinations((current) => [destination, ...current]);
+    setS3(emptyS3());
+    setS3Open(false);
+  }
+
+  async function handleAddGithub(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setAddingGithub(true);
+    const result = await createBackupDestination({
+      type: 'github',
+      schedule: 'daily',
+      retentionCount: 14,
+      github: { owner: github.owner.trim(), repo: github.repo.trim(), token: github.token.trim() },
+      encryption: { mode: 'passphrase', passphrase: github.passphrase }
+    });
+    setAddingGithub(false);
+    if (!result.ok) {
+      result.error === 'two_factor_required' ? toast({ text: t('twoFactorRequired'), tone: 'err' }) : fail(result.error);
+      return;
+    }
+    const { secret: _secret, ...destination } = result.data;
+    setDestinations((current) => [destination, ...current]);
+    setGithub({ owner: '', repo: '', token: '', passphrase: '' });
+    setGithubOpen(false);
+  }
+
+  async function handleTest(destination: BackupDestinationListItem) {
+    setTestingId(destination.id);
+    const result = await testBackupDestination(destination.id);
+    setTestingId(null);
+    if (!result.ok) return fail(result.error);
+    if (result.data.ok) toast(t('test.ok'));
+    else toast({ text: t('test.failed', { error: errorText(result.data.error) }), tone: 'err' });
+  }
+
+  async function patchDestination(destination: BackupDestinationListItem, patch: { format?: BackupFormat; retentionCount?: number | null }) {
+    const result = await updateBackupDestination(destination.id, patch);
+    if (!result.ok) {
+      result.error === 'two_factor_required' ? toast({ text: t('twoFactorRequired'), tone: 'err' }) : fail(result.error);
+      return;
+    }
+    setDestinations((current) => current.map((d) => (d.id === destination.id ? { ...d, ...patch } : d)));
   }
 
   async function handleAddSftp(event: FormEvent<HTMLFormElement>) {
@@ -190,7 +330,7 @@ export function BackupDestinationsManager({
     const result = await updateBackupDestination(encryptingId, { encryption });
     setSavingEncryption(false);
     if (!result.ok) {
-      toast({ text: result.error === 'two_factor_required' ? t('twoFactorRequired') : result.error, tone: 'err' });
+      result.error === 'two_factor_required' ? toast({ text: t('twoFactorRequired'), tone: 'err' }) : fail(result.error);
       return;
     }
     setDestinations((current) =>
@@ -209,9 +349,9 @@ export function BackupDestinationsManager({
     setEncryptionValue('');
   }
 
-  function handleConnectGoogleDrive() {
+  function handleConnect(provider: 'google-drive' | 'dropbox' | 'onedrive') {
     setConnecting(true);
-    window.location.href = `/api/backup-destinations/google-drive/authorize?locale=${encodeURIComponent(locale)}`;
+    window.location.href = `/api/backup-destinations/${provider}/authorize?locale=${encodeURIComponent(locale)}`;
   }
 
   /** `local` needs no config; the server locks its schedule to `manual`. */
@@ -291,7 +431,26 @@ export function BackupDestinationsManager({
     if (type === 'google_drive') return t('typeGoogleDrive');
     if (type === 'webhook') return t('typeWebhook');
     if (type === 'sftp') return t('typeSftp');
+    if (type === 'dropbox') return t('typeDropbox');
+    if (type === 'onedrive') return t('typeOneDrive');
+    if (type === 's3') return t('typeS3');
+    if (type === 'github') return t('typeGithub');
     return t('typeLocal');
+  }
+
+  /** Where the files go, for types that have something to show. */
+  function whereOf(d: BackupDestinationListItem): string | null {
+    const settings = d.settings ?? {};
+    if (d.type === 'webhook') return d.webhookUrl;
+    if (d.type === 'sftp' && d.sftpHost) {
+      return `${d.sftpUsername}@${d.sftpHost}${d.sftpPort && d.sftpPort !== 22 ? `:${d.sftpPort}` : ''}:${d.sftpPath || '~'}`;
+    }
+    if (d.type === 's3' && typeof settings.bucket === 'string') {
+      return `${settings.bucket}/${typeof settings.prefix === 'string' ? settings.prefix : ''} (${String(settings.endpoint ?? '')})`;
+    }
+    if (d.type === 'github' && typeof settings.repo === 'string') return `github.com/${String(settings.owner)}/${settings.repo} · Releases`;
+    if (d.type === 'dropbox' || d.type === 'onedrive') return t('appFolder');
+    return null;
   }
 
   function scheduleLabel(schedule: BackupSchedule) {
@@ -367,12 +526,11 @@ export function BackupDestinationsManager({
             {destinations.map((destination) => {
               const lastRunFailed = destination.lastRunStatus !== null && destination.lastRunStatus !== 'success';
               const encryption = encryptionModeOf(destination);
-              const where =
-                destination.type === 'webhook'
-                  ? destination.webhookUrl
-                  : destination.type === 'sftp' && destination.sftpHost
-                    ? `${destination.sftpUsername}@${destination.sftpHost}${destination.sftpPort && destination.sftpPort !== 22 ? `:${destination.sftpPort}` : ''}:${destination.sftpPath || '~'}`
-                    : null;
+              const where = whereOf(destination);
+              const format = formatOf(destination);
+              const keepsFiles = FILE_STORAGE_TYPES.includes(destination.type);
+              // A webhook gets the JSON in the body (nothing to encrypt) or a link to the ZIP file.
+              const canEncrypt = destination.type !== 'webhook' || format === 'zip';
               return (
                 <li key={destination.id} className="p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
@@ -405,6 +563,9 @@ export function BackupDestinationsManager({
                     {t('columns.lastRun')}: {destination.lastRunAt ? dateFormatter.format(new Date(destination.lastRunAt)) : t('neverRun')}
                     {encryption !== 'none' && ` · ${encryption === 'key' ? t('encryption.badgeKey') : t('encryption.badgePassphrase')}`}
                   </p>
+                  {lastRunFailed && (
+                    <p className="mt-0.5 line-clamp-2 break-words text-xs text-destructive">{destination.lastRunStatus}</p>
+                  )}
                   {destination.type === 'sftp' && (
                     <p className="mt-0.5 truncate text-xs text-muted-foreground" title={destination.sftpHostFingerprint ?? undefined}>
                       {destination.sftpHostFingerprint
@@ -425,6 +586,47 @@ export function BackupDestinationsManager({
                         {scheduleOptions}
                       </select>
                     )}
+                    {readOnly ? (
+                      <span className="text-sm text-muted-foreground">{t(`format.${format}`)}</span>
+                    ) : (
+                      <select
+                        aria-label={t('format.label')}
+                        value={format}
+                        onChange={(event) => patchDestination(destination, { format: event.target.value as BackupFormat })}
+                        className={cn(inputClass, 'h-9 w-auto py-1')}
+                      >
+                        {(destination.type === 'webhook' ? (['json', 'zip'] as const) : (['zip', 'json', 'sqlite'] as const)).map((f) => (
+                          <option key={f} value={f}>
+                            {t(`format.${f}`)}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                    {keepsFiles &&
+                      (readOnly ? (
+                        <span className="text-sm text-muted-foreground">
+                          {destination.retentionCount ? t('retention.keep', { n: destination.retentionCount }) : t('retention.all')}
+                        </span>
+                      ) : (
+                        <select
+                          aria-label={t('retention.label')}
+                          value={destination.retentionCount ?? ''}
+                          onChange={(event) =>
+                            patchDestination(destination, { retentionCount: event.target.value ? Number(event.target.value) : null })
+                          }
+                          className={cn(inputClass, 'h-9 w-auto py-1')}
+                        >
+                          <option value="">{t('retention.all')}</option>
+                          {/* Keep a value set over the API selectable even when it is not one of ours. */}
+                          {[...new Set([...RETENTION_OPTIONS, ...(destination.retentionCount ? [destination.retentionCount] : [])])]
+                            .sort((a, b) => a - b)
+                            .map((n) => (
+                              <option key={n} value={n}>
+                                {t('retention.keep', { n })}
+                              </option>
+                            ))}
+                        </select>
+                      ))}
                     {!readOnly && (
                       <>
                         <button
@@ -435,7 +637,12 @@ export function BackupDestinationsManager({
                         >
                           {runningId === destination.id ? t('runningNow') : t('runNow')}
                         </button>
-                        {(destination.type === 'sftp' || destination.type === 'google_drive') && (
+                        {destination.type !== 'local' && (
+                          <button type="button" onClick={() => handleTest(destination)} disabled={testingId === destination.id} className={linkButton}>
+                            {testingId === destination.id ? t('test.running') : t('test.button')}
+                          </button>
+                        )}
+                        {canEncrypt && (
                           <button type="button" onClick={() => openEncryption(destination)} className={linkButton}>
                             {t('encryption.button')}
                           </button>
@@ -460,6 +667,9 @@ export function BackupDestinationsManager({
                         </button>
                       </>
                     )}
+                    <a href="#restore" className={linkButton}>
+                      {t('restore.link')}
+                    </a>
                   </div>
                   {encryptingId === destination.id && !readOnly && (
                     <form onSubmit={handleSaveEncryption} className="mt-4 space-y-3 border-t border-border pt-4">
@@ -467,7 +677,8 @@ export function BackupDestinationsManager({
                         {t('encryption.title')}
                       </InfoHint>
                       <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                        {(['none', 'key', 'passphrase'] as const).map((mode) => (
+                        {/* GitHub always encrypts: a repository is one wrong click away from public. */}
+                        {(destination.type === 'github' ? (['key', 'passphrase'] as const) : (['none', 'key', 'passphrase'] as const)).map((mode) => (
                           <label key={mode} className="inline-flex items-center gap-2">
                             <input
                               type="radio"
@@ -541,11 +752,30 @@ export function BackupDestinationsManager({
             {/* Google Drive and the local download need no setup, so they lead. */}
             <li className="p-4 sm:p-5">
               <AddRow title={t('typeGoogleDrive')} description={t('connectGoogleDrive.description')}>
-                <button type="button" onClick={handleConnectGoogleDrive} disabled={connecting} className={buttonClass.secondary}>
-                  {connecting ? t('connectGoogleDrive.connecting') : t('connectGoogleDrive.button')}
-                </button>
+                {providers.google_drive ? (
+                  <button type="button" onClick={() => handleConnect('google-drive')} disabled={connecting} className={buttonClass.secondary}>
+                    {connecting ? t('connectGoogleDrive.connecting') : t('connectGoogleDrive.button')}
+                  </button>
+                ) : (
+                  <span className="text-sm text-muted-foreground">{t('unavailable')}</span>
+                )}
               </AddRow>
             </li>
+            {(['dropbox', 'onedrive'] as const).map((provider) => (
+              <li key={provider} className="p-4 sm:p-5">
+                <AddRow title={provider === 'dropbox' ? t('typeDropbox') : t('typeOneDrive')} description={t(`connectCloud.${provider}Description`)}>
+                  {providers[provider] ? (
+                    <button type="button" onClick={() => handleConnect(provider)} disabled={connecting} className={buttonClass.secondary}>
+                      {connecting ? t('connectCloud.connecting') : t('connectCloud.button')}
+                    </button>
+                  ) : (
+                    <span className="text-sm text-muted-foreground" title={t('unavailableHint')}>
+                      {t('unavailable')}
+                    </span>
+                  )}
+                </AddRow>
+              </li>
+            ))}
             <li className="p-4 sm:p-5">
               <AddRow title={t('typeLocal')} description={t('addLocal.description')}>
                 <button type="button" onClick={handleAddLocal} disabled={addingLocal} className={buttonClass.secondary}>
@@ -643,6 +873,211 @@ export function BackupDestinationsManager({
               )}
             </li>
             <li className="p-4 sm:p-5">
+              {s3Open ? (
+                <form onSubmit={handleAddS3} className="space-y-3">
+                  <InfoHint hint={t('addS3.hint')} rowClassName="font-bold">
+                    {t('addS3.title')}
+                  </InfoHint>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Field id="s3Preset" label={t('addS3.provider')}>
+                      <select
+                        id="s3Preset"
+                        value={s3.preset}
+                        onChange={(event) => {
+                          const preset = event.target.value as S3Preset;
+                          setS3({
+                            ...s3,
+                            preset,
+                            region: S3_PRESETS[preset].region as string,
+                            endpoint: presetEndpoint(preset, S3_PRESETS[preset].region),
+                            pathStyle: S3_PRESETS[preset].pathStyle
+                          });
+                        }}
+                        className={inputClass}
+                      >
+                        {(Object.keys(S3_PRESETS) as S3Preset[]).map((preset) => (
+                          <option key={preset} value={preset}>
+                            {t(`addS3.presets.${preset}`)}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <Field id="s3Region" label={t('addS3.region')}>
+                      <input
+                        id="s3Region"
+                        required
+                        spellCheck={false}
+                        value={s3.region}
+                        onChange={(event) => {
+                          const region = event.target.value.trim();
+                          const endpoint = s3.preset === 'custom' || s3.preset === 'r2' ? s3.endpoint : presetEndpoint(s3.preset, region);
+                          setS3({ ...s3, region, endpoint });
+                        }}
+                        className={inputClass}
+                      />
+                    </Field>
+                  </div>
+                  <Field id="s3Endpoint" label={t('addS3.endpoint')} hint={t('addS3.endpointHint')}>
+                    <input
+                      id="s3Endpoint"
+                      type="url"
+                      required
+                      spellCheck={false}
+                      value={s3.endpoint}
+                      onChange={(event) => setS3({ ...s3, endpoint: event.target.value })}
+                      className={cn(inputClass, 'font-mono')}
+                    />
+                  </Field>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Field id="s3Bucket" label={t('addS3.bucket')}>
+                      <input
+                        id="s3Bucket"
+                        required
+                        spellCheck={false}
+                        value={s3.bucket}
+                        onChange={(event) => setS3({ ...s3, bucket: event.target.value })}
+                        className={inputClass}
+                      />
+                    </Field>
+                    <Field id="s3Prefix" label={t('addS3.prefix')}>
+                      <input
+                        id="s3Prefix"
+                        spellCheck={false}
+                        value={s3.prefix}
+                        onChange={(event) => setS3({ ...s3, prefix: event.target.value })}
+                        className={inputClass}
+                      />
+                    </Field>
+                    <Field id="s3AccessKey" label={t('addS3.accessKeyId')}>
+                      <input
+                        id="s3AccessKey"
+                        required
+                        spellCheck={false}
+                        autoComplete="off"
+                        value={s3.accessKeyId}
+                        onChange={(event) => setS3({ ...s3, accessKeyId: event.target.value })}
+                        className={cn(inputClass, 'font-mono')}
+                      />
+                    </Field>
+                    <Field id="s3Secret" label={t('addS3.secretAccessKey')} hint={t('addS3.secretHint')}>
+                      <input
+                        id="s3Secret"
+                        type="password"
+                        required
+                        autoComplete="new-password"
+                        value={s3.secretAccessKey}
+                        onChange={(event) => setS3({ ...s3, secretAccessKey: event.target.value })}
+                        className={inputClass}
+                      />
+                    </Field>
+                    <Field id="s3Schedule" label={t('addWebhook.scheduleLabel')}>
+                      <select
+                        id="s3Schedule"
+                        value={s3Schedule}
+                        onChange={(event) => setS3Schedule(event.target.value as BackupSchedule)}
+                        className={inputClass}
+                      >
+                        {scheduleOptions}
+                      </select>
+                    </Field>
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-sm">
+                    <input type="checkbox" checked={s3.pathStyle} onChange={(event) => setS3({ ...s3, pathStyle: event.target.checked })} />
+                    {t('addS3.pathStyle')}
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" onClick={() => setS3Open(false)} disabled={addingS3} className={buttonClass.secondary}>
+                      {t('addWebhook.cancel')}
+                    </button>
+                    <button type="submit" disabled={addingS3 || !s3.bucket.trim() || !s3.accessKeyId.trim() || !s3.secretAccessKey} className={buttonClass.primary}>
+                      {addingS3 ? t('addWebhook.submitting') : t('addWebhook.submit')}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <AddRow title={t('typeS3')} description={t('addS3.description')}>
+                  <button type="button" onClick={() => setS3Open(true)} className={buttonClass.secondary}>
+                    {t('addS3.button')}
+                  </button>
+                </AddRow>
+              )}
+            </li>
+            <li className="p-4 sm:p-5">
+              {githubOpen ? (
+                <form onSubmit={handleAddGithub} className="space-y-3">
+                  <InfoHint hint={t('addGithub.why')} rowClassName="font-bold">
+                    {t('addGithub.title')}
+                  </InfoHint>
+                  <p className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-xs">{t('addGithub.privateWarning')}</p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Field id="githubOwner" label={t('addGithub.owner')}>
+                      <input
+                        id="githubOwner"
+                        required
+                        spellCheck={false}
+                        value={github.owner}
+                        onChange={(event) => setGithub({ ...github, owner: event.target.value })}
+                        className={inputClass}
+                      />
+                    </Field>
+                    <Field id="githubRepo" label={t('addGithub.repo')}>
+                      <input
+                        id="githubRepo"
+                        required
+                        spellCheck={false}
+                        value={github.repo}
+                        onChange={(event) => setGithub({ ...github, repo: event.target.value })}
+                        className={inputClass}
+                      />
+                    </Field>
+                  </div>
+                  <Field id="githubToken" label={t('addGithub.token')} hint={t('addGithub.tokenHint')}>
+                    <input
+                      id="githubToken"
+                      type="password"
+                      required
+                      minLength={20}
+                      autoComplete="off"
+                      placeholder="github_pat_…"
+                      value={github.token}
+                      onChange={(event) => setGithub({ ...github, token: event.target.value })}
+                      className={cn(inputClass, 'font-mono')}
+                    />
+                  </Field>
+                  <Field id="githubPassphrase" label={t('encryption.passphraseLabel')} hint={t('addGithub.passphraseHint')}>
+                    <input
+                      id="githubPassphrase"
+                      type="password"
+                      required
+                      minLength={12}
+                      autoComplete="new-password"
+                      value={github.passphrase}
+                      onChange={(event) => setGithub({ ...github, passphrase: event.target.value })}
+                      className={inputClass}
+                    />
+                  </Field>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" onClick={() => setGithubOpen(false)} disabled={addingGithub} className={buttonClass.secondary}>
+                      {t('addWebhook.cancel')}
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={addingGithub || !github.owner.trim() || !github.repo.trim() || github.token.trim().length < 20 || github.passphrase.length < 12}
+                      className={buttonClass.primary}
+                    >
+                      {addingGithub ? t('addWebhook.submitting') : t('addWebhook.submit')}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <AddRow title={t('typeGithub')} description={t('addGithub.description')}>
+                  <button type="button" onClick={() => setGithubOpen(true)} className={buttonClass.secondary}>
+                    {t('addGithub.button')}
+                  </button>
+                </AddRow>
+              )}
+            </li>
+            <li className="p-4 sm:p-5">
               {formOpen ? (
                 <form onSubmit={handleAddWebhook} className="space-y-3">
                   <p className="font-bold">{t('addWebhook.title')}</p>
@@ -671,6 +1106,17 @@ export function BackupDestinationsManager({
                       </select>
                     </Field>
                   </div>
+                  <Field id="webhookFormat" label={t('format.label')} hint={t('addWebhook.formatHint')}>
+                    <select
+                      id="webhookFormat"
+                      value={webhookFormat}
+                      onChange={(event) => setWebhookFormat(event.target.value as 'json' | 'zip')}
+                      className={inputClass}
+                    >
+                      <option value="json">{t('addWebhook.formatJson')}</option>
+                      <option value="zip">{t('addWebhook.formatZip')}</option>
+                    </select>
+                  </Field>
                   <div className="flex flex-wrap gap-2">
                     <button type="button" onClick={() => setFormOpen(false)} disabled={submitting} className={buttonClass.secondary}>
                       {t('addWebhook.cancel')}
@@ -691,6 +1137,21 @@ export function BackupDestinationsManager({
           </ul>
         </section>
       )}
+
+      {/* Linked from every destination ("How to restore"). */}
+      <section id="restore" className="scroll-mt-20 rounded-xl border border-border bg-card p-4 sm:p-5">
+        <h2 className="font-bold">{t('restore.title')}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{t('restore.intro')}</p>
+        <dl className="mt-3 space-y-3 text-sm">
+          {(['zip', 'json', 'sqlite', 'encrypted', 'webhook'] as const).map((key) => (
+            <div key={key}>
+              <dt className="font-semibold">{t(`restore.${key}Title`)}</dt>
+              <dd className="mt-0.5 text-muted-foreground">{t(`restore.${key}`)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3 text-xs text-muted-foreground">{t('restore.noImport')}</p>
+      </section>
     </div>
   );
 }

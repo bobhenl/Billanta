@@ -1774,7 +1774,10 @@
         "scheduleLabel": "Schedule",
         "cancel": "Cancel",
         "submit": "Add",
-        "submitting": "Adding…"
+        "submitting": "Adding…",
+        "formatHint": "With ZIP, the webhook gets a signed notification with a download link instead of the data itself.",
+        "formatJson": "JSON in the request body",
+        "formatZip": "ZIP via a download link (valid 24 hours)"
       },
       "reveal": {
         "title": "Webhook signing secret",
@@ -1833,7 +1836,106 @@
         "badgeKey": "Encrypted with key",
         "badgePassphrase": "Encrypted with passphrase"
       },
-      "twoFactorRequired": "Backup destinations can only be connected with two-factor authentication."
+      "twoFactorRequired": "Backup destinations can only be connected with two-factor authentication.",
+      "typeDropbox": "Dropbox",
+      "typeOneDrive": "OneDrive",
+      "typeS3": "S3-compatible storage",
+      "typeGithub": "GitHub (private repository)",
+      "appFolder": "App folder",
+      "unavailable": "Not available",
+      "unavailableHint": "This storage isn't set up on this server yet.",
+      "connectCloud": {
+        "button": "Connect",
+        "connecting": "Redirecting…",
+        "dropboxDescription": "To the Billanta app folder in your Dropbox. Billanta can't see the rest of your files.",
+        "onedriveDescription": "To the Billanta app folder in your OneDrive. Billanta can't see the rest of your files.",
+        "connectedDropbox": "Dropbox connected successfully.",
+        "connectedOnedrive": "OneDrive connected successfully.",
+        "errorBanner": "Connecting the storage failed or was cancelled. Please try again."
+      },
+      "format": {
+        "label": "Format",
+        "zip": "ZIP (data, CSV, PDFs, attachments)",
+        "json": "JSON (data only)",
+        "sqlite": "SQLite database"
+      },
+      "retention": {
+        "label": "Keep",
+        "all": "Keep all backups",
+        "keep": "Keep the last {n, plural, one {# backup} other {# backups}}"
+      },
+      "test": {
+        "button": "Test connection",
+        "running": "Testing…",
+        "ok": "Connection works.",
+        "failed": "Connection failed: {error}"
+      },
+      "addS3": {
+        "button": "Add bucket",
+        "title": "S3-compatible storage",
+        "description": "AWS S3, Backblaze B2, Cloudflare R2, Wasabi or your own endpoint.",
+        "hint": "Create an access key that can only write, read and delete objects in this one bucket. Billanta stores it encrypted.",
+        "provider": "Provider",
+        "presets": {
+          "aws": "Amazon S3",
+          "b2": "Backblaze B2",
+          "r2": "Cloudflare R2",
+          "wasabi": "Wasabi",
+          "custom": "Other (custom endpoint)"
+        },
+        "region": "Region",
+        "endpoint": "Endpoint",
+        "endpointHint": "Must start with https://. For Cloudflare R2, use the endpoint with your account ID.",
+        "bucket": "Bucket",
+        "prefix": "Folder in the bucket (optional)",
+        "accessKeyId": "Access key ID",
+        "secretAccessKey": "Secret access key",
+        "secretHint": "Stored encrypted, never shown again.",
+        "pathStyle": "Use path-style URLs (needed by some self-hosted storage, such as MinIO)"
+      },
+      "addGithub": {
+        "button": "Add repository",
+        "title": "GitHub (private repository)",
+        "description": "Encrypted backups as release files in your private repository.",
+        "why": "Backups go into Releases, not commits. A commit would stay in the repository history forever and hit GitHub's file size limit, while a release file can be up to 2 GB and deleting it really frees the space. Only the latest backups are kept.",
+        "privateWarning": "The repository must be private and have at least one commit. Billanta checks that it is private before every upload and stops if it isn't. Backups are always encrypted.",
+        "owner": "Owner (user or organization)",
+        "repo": "Repository",
+        "token": "Fine-grained access token",
+        "tokenHint": "Create it in GitHub › Settings › Developer settings › Fine-grained tokens, for this one repository only, with the Contents permission set to read and write.",
+        "passphraseHint": "At least 12 characters. Without it, the backups can't be opened – keep it somewhere safe."
+      },
+      "restore": {
+        "link": "How to restore",
+        "title": "How to restore a backup",
+        "intro": "Backups are files you keep. Here is what's inside and how to open them.",
+        "zipTitle": "ZIP",
+        "zip": "Unzip it. data.json holds all the data, the csv folder has tables for Excel, pdf has invoice PDFs and attachments has attached files. manifest.json lists every file, and README.txt explains the layout.",
+        "jsonTitle": "JSON",
+        "json": "One file with all invoices, contacts, expenses and settings. Any programmer or JSON viewer can read it.",
+        "sqliteTitle": "SQLite",
+        "sqlite": "A database file you can open in DB Browser for SQLite or with the sqlite3 command.",
+        "encryptedTitle": "Encrypted files (.age)",
+        "encrypted": "Decrypt them with the free age tool: age -d -i key.txt backup.zip.age > backup.zip for a key, or age -d backup.zip.age > backup.zip for a passphrase. For GitHub, first download the file from the repository's Releases page.",
+        "webhookTitle": "Webhook",
+        "webhook": "With ZIP, the notification has a link that works for 24 hours, the file size and its SHA-256. Check the signature in the X-Faktur-Signature header before you download.",
+        "noImport": "Billanta can't load a backup back into an account by itself yet. If you need to restore data, contact support."
+      },
+      "errors": {
+        "github_requires_encryption": "Backups to GitHub must be encrypted.",
+        "github_repo_not_private": "The GitHub repository isn't private. Backups were not uploaded.",
+        "github_token_read_only": "The GitHub token can't write to the repository. Give it the Contents read and write permission.",
+        "webhook_format_unsupported": "A webhook can receive JSON or ZIP only.",
+        "backup_format_unsupported": "This format isn't available for this destination.",
+        "encryption_needs_file_format": "Encryption for a webhook needs the ZIP format.",
+        "oauth_destination_use_authorize": "Connect this storage with the Connect button.",
+        "dropbox_unavailable": "Dropbox isn't set up on this server yet.",
+        "onedrive_unavailable": "OneDrive isn't set up on this server yet.",
+        "backup_zip_too_large": "The backup is too large for a ZIP file.",
+        "backup_zip_too_many_files": "The backup has too many files for a ZIP file.",
+        "backup_too_large_for_webhook": "The backup is too large to send in a webhook. Switch the webhook to ZIP.",
+        "backup_destination_not_configured": "This destination isn't configured yet."
+      }
     },
     "ai": {
       "title": "AI",

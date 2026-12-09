@@ -3,7 +3,15 @@
 import { revalidatePath } from 'next/cache';
 import { apiFetch } from '@/lib/api-client';
 import { backendMessage } from '@/lib/action-error';
-import type { BackupDestinationListItem, BackupEncryptionInput, BackupSchedule, SftpInput } from './backup-destinations-manager';
+import type {
+  BackupDestinationListItem,
+  BackupEncryptionInput,
+  BackupFormat,
+  BackupSchedule,
+  GitHubInput,
+  S3Input,
+  SftpInput
+} from './backup-destinations-manager';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -17,8 +25,10 @@ const PAGE = '/[locale]/(dashboard)/settings/backup';
  */
 export async function createBackupDestination(
   input:
-    | { type: 'webhook'; webhookUrl: string; schedule: BackupSchedule }
+    | { type: 'webhook'; webhookUrl: string; schedule: BackupSchedule; format?: BackupFormat }
     | { type: 'sftp'; sftp: SftpInput; schedule: BackupSchedule }
+    | { type: 's3'; s3: S3Input; schedule: BackupSchedule; retentionCount?: number | null }
+    | { type: 'github'; github: GitHubInput; schedule: BackupSchedule; encryption: BackupEncryptionInput; retentionCount?: number | null }
     | { type: 'local' }
 ): Promise<Result<BackupDestinationListItem & { secret?: string }>> {
   try {
@@ -40,10 +50,16 @@ export async function createBackupDestination(
   }
 }
 
-/** `PATCH /api/v1/backup-destinations/:id` – schedule / pause / file encryption. */
+/** `PATCH /api/v1/backup-destinations/:id` – schedule / pause / format / retention / file encryption. */
 export async function updateBackupDestination(
   id: string,
-  patch: { schedule?: BackupSchedule; isActive?: boolean; encryption?: BackupEncryptionInput }
+  patch: {
+    schedule?: BackupSchedule;
+    isActive?: boolean;
+    format?: BackupFormat;
+    retentionCount?: number | null;
+    encryption?: BackupEncryptionInput;
+  }
 ): Promise<Result<BackupDestinationListItem>> {
   try {
     const data = await apiFetch<BackupDestinationListItem>(`/api/v1/backup-destinations/${encodeURIComponent(id)}`, {
@@ -73,6 +89,19 @@ export async function deleteBackupDestination(id: string): Promise<Result<null>>
 export async function listBackupDestinations(): Promise<Result<BackupDestinationListItem[]>> {
   try {
     return { ok: true, data: await apiFetch<BackupDestinationListItem[]>('/api/v1/backup-destinations') };
+  } catch (error) {
+    return { ok: false, error: backendMessage(error) };
+  }
+}
+
+/** `POST /api/v1/backup-destinations/:id/test` – checks the connection; uploads nothing. */
+export async function testBackupDestination(id: string): Promise<Result<{ ok: true } | { ok: false; error: string }>> {
+  try {
+    const data = await apiFetch<{ ok: true } | { ok: false; error: string }>(
+      `/api/v1/backup-destinations/${encodeURIComponent(id)}/test`,
+      { method: 'POST' }
+    );
+    return { ok: true, data };
   } catch (error) {
     return { ok: false, error: backendMessage(error) };
   }

@@ -46,7 +46,8 @@ export function remoteFilePath(dir: string, filename: string): string {
  */
 @Injectable()
 export class SftpBackupClient {
-  async upload(target: SftpTarget, filename: string, content: Buffer): Promise<{ fingerprint: string }> {
+  /** Connects with host-key pinning; the caller must `end()` the client. */
+  private async open(target: SftpTarget): Promise<{ client: SftpClient; seen: string | null }> {
     // Connect to the address that passed the public check, not the name:
     // resolving twice would let a rebinding domain point the socket inward.
     let address: string;
@@ -76,13 +77,46 @@ export class SftpBackupClient {
       }
       throw new Error(`SFTP connection failed: ${(err as Error).message}`);
     }
+    return { client, seen };
+  }
+
+  private async session<T>(target: SftpTarget, work: (client: SftpClient, dir: string) => Promise<T>): Promise<{ result: T; fingerprint: string }> {
+    const { client, seen } = await this.open(target);
     try {
       const dir = target.path.trim().replace(/\/+$/, "");
-      if (dir && !(await client.exists(dir))) await client.mkdir(dir, true);
-      await client.put(content, remoteFilePath(dir, filename));
+      const result = await work(client, dir);
+      return { result, fingerprint: seen ?? target.fingerprint ?? "" };
     } finally {
       await client.end().catch(() => undefined);
     }
-    return { fingerprint: seen ?? target.fingerprint ?? "" };
+  }
+
+  async upload(target: SftpTarget, filename: string, content: Buffer): Promise<{ fingerprint: string }> {
+    const { fingerprint } = await this.session(target, async (client, dir) => {
+      if (dir && !(await client.exists(dir))) await client.mkdir(dir, true);
+      await client.put(content, remoteFilePath(dir, filename));
+    });
+    return { fingerprint };
+  }
+
+  /** Plain files in the backup folder (none when it does not exist yet). */
+  async list(target: SftpTarget): Promise<string[]> {
+    const { result } = await this.session(target, async (client, dir) => {
+      if (dir && !(await client.exists(dir))) return [];
+      return (await client.list(dir || ".")).filter((f) => f.type === "-").map((f) => f.name);
+    });
+    return result;
+  }
+
+  async remove(target: SftpTarget, filename: string): Promise<void> {
+    await this.session(target, (client, dir) => client.delete(remoteFilePath(dir, filename)));
+  }
+
+  /** Logs in and makes sure the folder exists or can be created; returns the host key to pin. */
+  async test(target: SftpTarget): Promise<{ fingerprint: string }> {
+    const { fingerprint } = await this.session(target, async (client, dir) => {
+      if (dir && !(await client.exists(dir))) await client.mkdir(dir, true);
+    });
+    return { fingerprint };
   }
 }

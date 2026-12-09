@@ -1,4 +1,18 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Req, Res, UseGuards } from "@nestjs/common";
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  NotFoundException,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Req,
+  Res,
+  UseGuards,
+} from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import type { Response } from "express";
@@ -12,6 +26,7 @@ import {
   GOOGLE_DRIVE_OAUTH_STATE_PURPOSE,
   GoogleDriveOAuthService,
 } from "./google-drive-oauth.service";
+import { CLOUD_OAUTH_STATE_PURPOSE, CloudOAuthService } from "./cloud-oauth.service";
 import { OwnerOnlyGuard } from "./owner-only.guard";
 
 /**
@@ -36,6 +51,7 @@ export class BackupDestinationsController {
     private readonly backupDestinationsService: BackupDestinationsService,
     private readonly googleDriveOAuthService: GoogleDriveOAuthService,
     private readonly jwtService: JwtService,
+    private readonly cloudOAuthService: CloudOAuthService,
   ) {}
 
   @Post()
@@ -91,6 +107,38 @@ export class BackupDestinationsController {
       { expiresIn: "10m" },
     );
     res.redirect(this.googleDriveOAuthService.buildAuthorizeUrl(state));
+  }
+
+  @Get("providers")
+  @ApiOperation({
+    summary: "Which OAuth backup destinations this deployment offers",
+    description: "false = the client id/secret env vars are missing; the dashboard shows the option as unavailable.",
+  })
+  providers() {
+    return this.backupDestinationsService.providers();
+  }
+
+  /** Same flow as Google Drive, app-folder scope only (see `CloudOAuthService`). */
+  @Get(":provider/authorize")
+  @UseGuards(TwoFactorGuard)
+  @ApiOperation({ summary: "Start the Dropbox or OneDrive OAuth consent flow for backup exports" })
+  authorizeCloud(@Req() req: TenantScopedRequest, @Param("provider") provider: string, @Res() res: Response): void {
+    if (provider !== "dropbox" && provider !== "onedrive") throw new NotFoundException();
+    if (!this.cloudOAuthService.clientFor(provider)) throw new BadRequestException(`${provider}_unavailable`);
+    const state = this.jwtService.sign(
+      { tenantId: req.user!.tenantId, purpose: CLOUD_OAUTH_STATE_PURPOSE[provider] },
+      { expiresIn: "10m" },
+    );
+    res.redirect(this.cloudOAuthService.buildAuthorizeUrl(provider, state));
+  }
+
+  @Post(":id/test")
+  @ApiOperation({
+    summary: "Test a backup destination's connection",
+    description: "Webhooks get a signed backup.test ping; storages check their credentials and folder. Nothing is uploaded.",
+  })
+  test(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string) {
+    return this.backupDestinationsService.test(req.tenantDb!, id);
   }
 
   @Patch(":id")
@@ -155,7 +203,7 @@ export class BackupDestinationsController {
 
     if (result.file) {
       res.set({
-        "Content-Type": "application/vnd.sqlite3",
+        "Content-Type": result.file.contentType,
         "Content-Disposition": `attachment; filename="${result.file.filename}"`,
       });
       res.send(result.file.buffer);

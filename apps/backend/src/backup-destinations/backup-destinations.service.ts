@@ -12,6 +12,8 @@ import { publicUrlProblem } from "../integrations/public-url";
 import { decryptSecret, encryptSecret } from "./encryption.util";
 import { generateSftpKeyPair, type SftpSecret } from "./sftp.client";
 import { ExportService, type LocalExportResult } from "./export.service";
+import { allowedFormats, type BackupDestinationType, type BackupFormat, effectiveFormat, OAUTH_TYPES, type OAuthBackupType } from "./backup-format";
+import { CloudOAuthService } from "./cloud-oauth.service";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
@@ -40,6 +42,10 @@ const PUBLIC_DESTINATION_COLUMNS = {
   sftpHostFingerprint: schema.backupDestinations.sftpHostFingerprint,
   encryptionRecipient: schema.backupDestinations.encryptionRecipient,
   encryptionPassphrase: sql<boolean>`(${schema.backupDestinations.encryptionPassphraseEncrypted} is not null)`.as("encryption_passphrase"),
+  format: schema.backupDestinations.format,
+  retentionCount: schema.backupDestinations.retentionCount,
+  // Non-secret only (bucket, endpoint, repo); keys and tokens stay in config_encrypted.
+  settings: schema.backupDestinations.settings,
   lastRunAt: schema.backupDestinations.lastRunAt,
   lastRunStatus: schema.backupDestinations.lastRunStatus,
   createdAt: schema.backupDestinations.createdAt,
@@ -68,7 +74,13 @@ export class BackupDestinationsService {
     private readonly config: ConfigService,
     private readonly dbService: DbService,
     private readonly exportService: ExportService,
+    private readonly cloudOAuth: CloudOAuthService,
   ) {}
+
+  /** Which OAuth destinations this deployment has client credentials for. */
+  providers() {
+    return this.cloudOAuth.availability();
+  }
 
   /**
    * Creates a `webhook` or `local` destination for real — see
@@ -90,13 +102,51 @@ export class BackupDestinationsService {
    * on the write path.
    */
   async create(tenantDb: TenantDb, tenantId: string, dto: CreateBackupDestinationDto) {
+    if ((OAUTH_TYPES as readonly string[]).includes(dto.type)) {
+      throw new BadRequestException({
+        error: "oauth_destination_use_authorize",
+        message: `${dto.type} destinations are connected via GET /api/v1/backup-destinations/<provider>/authorize – there is no OAuth refresh token to accept in a JSON body.`,
+      });
+    }
     if (dto.webhookUrl) await assertPublicWebhook(dto.webhookUrl);
-    if (dto.type === "google_drive") {
-      throw new BadRequestException(
-        "Google Drive destinations are connected via GET /api/v1/backup-destinations/" +
-          "google-drive/authorize, not this endpoint – there is no OAuth refresh token to " +
-          "accept in a plain JSON body here.",
-      );
+    if (dto.format) assertFormat(dto.type, dto.format);
+    const common = {
+      format: dto.format ?? null,
+      retentionCount: dto.retentionCount ?? null,
+      ...this.encryptionColumns(dto.encryption),
+    };
+
+    if (dto.type === "s3" && dto.s3) {
+      const { accessKeyId, secretAccessKey, ...settings } = dto.s3;
+      await assertPublicEndpoint(settings.endpoint);
+      const [row] = await tenantDb
+        .insert(schema.backupDestinations)
+        .values({
+          tenantId,
+          type: "s3",
+          schedule: dto.schedule,
+          settings,
+          configEncrypted: encryptSecret(JSON.stringify({ accessKeyId, secretAccessKey }), this.encryptionKey()),
+          ...common,
+        })
+        .returning(PUBLIC_DESTINATION_COLUMNS);
+      return row;
+    }
+
+    if (dto.type === "github" && dto.github) {
+      const { token, ...settings } = dto.github;
+      const [row] = await tenantDb
+        .insert(schema.backupDestinations)
+        .values({
+          tenantId,
+          type: "github",
+          schedule: dto.schedule,
+          settings,
+          configEncrypted: encryptSecret(JSON.stringify({ token }), this.encryptionKey()),
+          ...common,
+        })
+        .returning(PUBLIC_DESTINATION_COLUMNS);
+      return row;
     }
 
     if (dto.type === "sftp" && dto.sftp) {
@@ -116,6 +166,7 @@ export class BackupDestinationsService {
           sftpPath: dto.sftp.path,
           sftpPublicKey: keys?.publicKey ?? null,
           configEncrypted: encryptSecret(JSON.stringify(secret), this.encryptionKey()),
+          ...common,
         })
         .returning(PUBLIC_DESTINATION_COLUMNS);
       return row;
@@ -128,6 +179,7 @@ export class BackupDestinationsService {
           tenantId,
           type: "local",
           schedule: dto.schedule,
+          ...common,
         })
         .returning(PUBLIC_DESTINATION_COLUMNS);
 
@@ -145,6 +197,7 @@ export class BackupDestinationsService {
         schedule: dto.schedule,
         webhookUrl: dto.webhookUrl,
         configEncrypted,
+        ...common,
       })
       .returning(PUBLIC_DESTINATION_COLUMNS);
 
@@ -193,7 +246,8 @@ export class BackupDestinationsService {
       patch.webhookUrl = dto.webhookUrl;
     }
     if (dto.googleDriveFolderId !== undefined) patch.googleDriveFolderId = dto.googleDriveFolderId;
-    if (dto.sftp || dto.encryption) await this.patchSftpAndEncryption(tenantDb, id, dto, patch);
+    if (dto.retentionCount !== undefined) patch.retentionCount = dto.retentionCount;
+    if (dto.sftp || dto.encryption || dto.s3 || dto.github || dto.format) await this.patchTypeSpecific(tenantDb, id, dto, patch);
 
     const [row] = await tenantDb
       .update(schema.backupDestinations)
@@ -271,6 +325,21 @@ export class BackupDestinationsService {
     return { run, file: null };
   }
 
+  /** `POST /:id/test`: checks the target without building a backup. */
+  async test(tenantDb: TenantDb, destinationId: string) {
+    const [destination] = await tenantDb
+      .select()
+      .from(schema.backupDestinations)
+      .where(eq(schema.backupDestinations.id, destinationId))
+      .limit(1);
+    if (!destination) throw new NotFoundException("Backup destination not found");
+    return this.exportService.testDestination(tenantDb, destination);
+  }
+
+  async createOrReplaceGoogleDriveDestination(tenantId: string, refreshToken: string): Promise<void> {
+    return this.createOrReplaceOAuthDestination(tenantId, "google_drive", refreshToken);
+  }
+
   /**
    * Pre-tenant-context write — see this class's doc comment. Called only
    * from `GoogleDriveCallbackController` once `state` has been verified and
@@ -280,7 +349,7 @@ export class BackupDestinationsService {
    * creating a second, duplicate `google_drive` destination for the same
    * tenant.
    */
-  async createOrReplaceGoogleDriveDestination(tenantId: string, refreshToken: string): Promise<void> {
+  async createOrReplaceOAuthDestination(tenantId: string, type: OAuthBackupType, refreshToken: string): Promise<void> {
     const configEncrypted = encryptSecret(refreshToken, this.encryptionKey());
 
     await this.dbService.sql.begin(async (tx) => {
@@ -293,7 +362,7 @@ export class BackupDestinationsService {
         .where(
           and(
             eq(schema.backupDestinations.tenantId, tenantId),
-            eq(schema.backupDestinations.type, "google_drive"),
+            eq(schema.backupDestinations.type, type),
           ),
         )
         .limit(1);
@@ -304,17 +373,13 @@ export class BackupDestinationsService {
           .set({ configEncrypted, isActive: true, updatedAt: new Date() })
           .where(eq(schema.backupDestinations.id, existing.id));
       } else {
-        await db.insert(schema.backupDestinations).values({
-          tenantId,
-          type: "google_drive",
-          configEncrypted,
-        });
+        await db.insert(schema.backupDestinations).values({ tenantId, type, configEncrypted });
       }
     });
   }
 
-  /** sftp target and file encryption — only for destinations that upload files. */
-  private async patchSftpAndEncryption(
+  /** Settings that depend on the row's type: format, encryption, sftp, s3, github. */
+  private async patchTypeSpecific(
     tenantDb: TenantDb,
     id: string,
     dto: UpdateBackupDestinationDto,
@@ -323,13 +388,21 @@ export class BackupDestinationsService {
     const [existing] = await tenantDb.select().from(schema.backupDestinations).where(eq(schema.backupDestinations.id, id)).limit(1);
     if (!existing) throw new NotFoundException("Backup destination not found");
 
+    if (dto.format) {
+      assertFormat(existing.type, dto.format);
+      patch.format = dto.format;
+    }
+
     if (dto.encryption) {
-      if (existing.type !== "sftp" && existing.type !== "google_drive") {
-        throw new BadRequestException("Encryption is available for SFTP and Google Drive backups");
+      const format = effectiveFormat(existing.type, dto.format ?? existing.format);
+      // A webhook JSON body is signed, not a file: there is nothing to encrypt.
+      if (existing.type === "webhook" && format !== "zip") {
+        throw new BadRequestException({ error: "encryption_needs_file_format", message: "Encryption needs the ZIP format on a webhook" });
       }
-      patch.encryptionRecipient = dto.encryption.mode === "key" ? dto.encryption.recipient : null;
-      patch.encryptionPassphraseEncrypted =
-        dto.encryption.mode === "passphrase" ? encryptSecret(dto.encryption.passphrase, this.encryptionKey()) : null;
+      if (existing.type === "github" && dto.encryption.mode === "none") {
+        throw new BadRequestException({ error: "github_requires_encryption", message: "GitHub backups must stay encrypted" });
+      }
+      Object.assign(patch, this.encryptionColumns(dto.encryption));
     }
 
     if (dto.sftp) {
@@ -351,6 +424,36 @@ export class BackupDestinationsService {
         patch.configEncrypted = encryptSecret(JSON.stringify({ ...old, password: s.password }), this.encryptionKey());
       }
     }
+
+    if (dto.s3) {
+      if (existing.type !== "s3") throw new BadRequestException("Not an S3 destination");
+      const { accessKeyId, secretAccessKey, ...settings } = dto.s3;
+      if (settings.endpoint !== undefined) await assertPublicEndpoint(settings.endpoint);
+      patch.settings = { ...(existing.settings ?? {}), ...stripUndefined(settings) };
+      if (accessKeyId !== undefined || secretAccessKey !== undefined) {
+        patch.configEncrypted = this.mergeSecret(existing.configEncrypted, stripUndefined({ accessKeyId, secretAccessKey }));
+      }
+    }
+
+    if (dto.github) {
+      if (existing.type !== "github") throw new BadRequestException("Not a GitHub destination");
+      const { token, ...settings } = dto.github;
+      patch.settings = { ...(existing.settings ?? {}), ...stripUndefined(settings) };
+      if (token !== undefined) patch.configEncrypted = this.mergeSecret(existing.configEncrypted, { token });
+    }
+  }
+
+  private mergeSecret(stored: string | null, update: Record<string, unknown>): string {
+    const old = stored ? (JSON.parse(decryptSecret(stored, this.encryptionKey())) as Record<string, unknown>) : {};
+    return encryptSecret(JSON.stringify({ ...old, ...update }), this.encryptionKey());
+  }
+
+  private encryptionColumns(encryption: UpdateBackupDestinationDto["encryption"]) {
+    if (!encryption) return {};
+    return {
+      encryptionRecipient: encryption.mode === "key" ? encryption.recipient : null,
+      encryptionPassphraseEncrypted: encryption.mode === "passphrase" ? encryptSecret(encryption.passphrase, this.encryptionKey()) : null,
+    };
   }
 
   private encryptionKey(): string | undefined {
@@ -369,3 +472,18 @@ async function assertPublicWebhook(url: string): Promise<void> {
   const problem = await publicUrlProblem(url);
   if (problem) throw new BadRequestException({ error: problem, message: "Webhook URL must be a public https address" });
 }
+
+/** A tenant's S3 endpoint is reached from our server: public hosts only, like webhooks. */
+async function assertPublicEndpoint(url: string): Promise<void> {
+  const problem = await publicUrlProblem(url);
+  if (problem) throw new BadRequestException({ error: problem, message: "Storage endpoint must be a public https address" });
+}
+
+export function assertFormat(type: BackupDestinationType, format: BackupFormat): void {
+  if (!allowedFormats(type).includes(format)) {
+    throw new BadRequestException({ error: "backup_format_unsupported", message: `Format '${format}' is not available for ${type}` });
+  }
+}
+
+const stripUndefined = <T extends Record<string, unknown>>(o: T) =>
+  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as Partial<T>;

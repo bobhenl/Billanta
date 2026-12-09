@@ -102,6 +102,9 @@ export class BackupExportCron {
       // nothing meaningful — same tradeoff
       // `RecurringInvoiceGenerationService.generateForTenant` makes for
       // `recurring_invoice_templates`.
+      // Webhook ZIPs whose signed link has run out are of no use to anyone.
+      await this.exportService.deleteExpiredArtifacts(db, asOf);
+
       const destinations = await db.select().from(schema.backupDestinations);
       const due = destinations.filter((destination) => isBackupDue(destination, asOf));
 

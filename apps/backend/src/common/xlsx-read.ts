@@ -21,7 +21,7 @@ export const isXlsx = (buf: Buffer) => buf.length > 4 && buf[0] === 0x50 && buf[
 /** The old binary Excel format (OLE compound file), which this reader does not handle. */
 export const isLegacyXls = (buf: Buffer) => buf.length > 8 && buf[0] === 0xd0 && buf[1] === 0xcf && buf[2] === 0x11 && buf[3] === 0xe0;
 
-function unzip(buf: Buffer, wanted: (name: string) => boolean): Map<string, Buffer> {
+export function unzip(buf: Buffer, wanted: (name: string) => boolean): Map<string, Buffer> {
   // End of central directory: the last 22+ bytes, after an optional comment.
   let eocd = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65_557); i--) {
