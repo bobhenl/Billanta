@@ -2416,6 +2416,39 @@ CREATE POLICY member_visibility ON audit_log AS RESTRICTIVE FOR SELECT
     ELSE entity_id IS NULL OR entity_type NOT IN ('invoice', 'contact', 'expense') OR NOT app_row_hidden(entity_type, entity_id)
   END);
 
+-- Důvěrný režim: once a document, client or expense is encrypted, its
+-- earlier history must not keep the plain text (old → new values, a client's
+-- name as the label). audit_log is append-only for the app role, so this is
+-- the one way to change it: current tenant only, one record, and it only
+-- blanks values, keeping what happened, who and when (AuditService.record).
+-- The step-up proof is no record content and stays.
+CREATE OR REPLACE FUNCTION audit_redact_entity(p_entity_type text, p_entity_id uuid)
+RETURNS integer
+LANGUAGE sql
+VOLATILE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  WITH done AS (
+    UPDATE audit_log a SET
+      changes = coalesce((
+        SELECT jsonb_agg(CASE WHEN e.c->>'field' = 'stepUp' THEN e.c ELSE jsonb_build_object('field', e.c->'field', 'from', NULL, 'to', NULL) END ORDER BY e.n)
+        FROM jsonb_array_elements(a.changes) WITH ORDINALITY AS e(c, n)
+      ), '[]'::jsonb),
+      entity_label = CASE WHEN p_entity_type IN ('contact', 'expense') AND a.entity_label IS NOT NULL THEN '[Důvěrný obsah]' ELSE a.entity_label END
+    WHERE a.tenant_id = nullif(current_setting('app.current_tenant_id', true), '')::uuid
+      AND p_entity_type IN ('invoice', 'contact', 'expense')
+      AND a.entity_type = p_entity_type
+      AND a.entity_id = p_entity_id
+      AND jsonb_typeof(a.changes) = 'array'
+    RETURNING 1
+  )
+  SELECT count(*)::integer FROM done;
+$$;
+
+REVOKE ALL ON FUNCTION audit_redact_entity(text, uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION audit_redact_entity(text, uuid) TO faktur_app;
+
 DROP POLICY IF EXISTS member_visibility ON notifications;
 CREATE POLICY member_visibility ON notifications AS RESTRICTIVE FOR SELECT
   USING (CASE (SELECT app_view_mode())

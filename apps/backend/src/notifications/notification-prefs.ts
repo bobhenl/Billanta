@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { effectivePermissions, type PermissionArea } from "../tenancy/permissions";
 
 /**
  * Settings → Notifikace: which events reach a member and how. Stored per
@@ -31,6 +32,36 @@ export const NOTIFICATION_EVENTS = [
   "vat_filing_due",
 ] as const;
 export type NotificationEvent = (typeof NOTIFICATION_EVENTS)[number];
+
+/**
+ * The area a member needs at least "read" in to get an event, like the
+ * change history (src/audit/audit-visibility.ts): no invoice news for a
+ * member without invoices, no bank imports without bank access. Null: anyone.
+ */
+export const NOTIFICATION_AREAS: Record<NotificationEvent, PermissionArea | null> = {
+  invoice_paid: "invoices",
+  invoice_viewed: "invoices",
+  invoice_overdue: "invoices",
+  reminder_sent: "invoices",
+  invoice_sent: "invoices",
+  draft_ready: "invoices",
+  bank_import: "bank",
+  member_joined: null,
+  quote_response: "invoices",
+  buyer_details: "invoices",
+  profile_message: null,
+  bank_consent: "bank",
+  vat_filing_due: "reports",
+};
+
+/** Events the member's role has no access to. */
+export function eventsHiddenFor(role: string | null | undefined, overrides?: unknown): NotificationEvent[] {
+  const levels = effectivePermissions(role ?? "", overrides);
+  return NOTIFICATION_EVENTS.filter((e) => {
+    const area = NOTIFICATION_AREAS[e];
+    return area !== null && levels[area] === "none";
+  });
+}
 export const NOTIFICATION_CHANNELS = ["app", "email"] as const;
 export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number];
 

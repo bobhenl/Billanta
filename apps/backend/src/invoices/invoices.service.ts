@@ -38,12 +38,13 @@ import { withIdempotencyKey } from "../common/idempotency";
 import { unsupportedCurrencyChange } from "../common/invoice-currency";
 import { buildInvoiceEmail, EmailService, type EmailAttachment, type EmailCustomization, type SendInvoiceEmailParams } from "../email/email.service";
 import { documentIsSealed, sealedSendPlan } from "../vault/vault-email";
-import { emailIsSealed } from "../vault/sealed-contacts";
+import { emailIsSealed, nameForNotice } from "../vault/sealed-contacts";
 import { emailCustomizationOf, emailPrefsOf } from "../tenants/email-prefs";
 import { templateValues, templateVarsOf } from "../tenants/template-vars";
 import { InvoiceAttachmentsService } from "./invoice-attachments.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import { AuditService } from "../audit/audit.service";
+import { withoutAmounts } from "../audit/audit-visibility";
 import { aiDraftDocumentFields } from "../ai/ai-country-context";
 import { AiService, type InvoiceSuggestion } from "../ai/ai.service";
 import { EetService, type EetPaymentResult } from "../eet/eet.service";
@@ -368,7 +369,7 @@ export class InvoicesService {
   /** One line in the document's history (Settings → Historie změn). */
   private async log(
     db: TenantDb,
-    invoice: Pick<InvoiceRow, "id" | "tenantId" | "invoiceNumber" | "documentType">,
+    invoice: Pick<InvoiceRow, "id" | "tenantId" | "invoiceNumber" | "documentType"> & Partial<Pick<InvoiceRow, "encAmounts">>,
     action: string,
     changes?: { field: string; from: unknown; to: unknown }[],
     reason?: string | null,
@@ -379,7 +380,8 @@ export class InvoicesService {
       // The number only; the UI adds the translated document type.
       entityLabel: invoice.invoiceNumber ?? null,
       action,
-      changes,
+      // Sealed amounts are not in the history either, not even the plain ones from before sealing.
+      changes: amountsSealed(invoice) ? withoutAmounts(changes) : changes,
       reason,
     });
   }
@@ -1777,7 +1779,8 @@ export class InvoicesService {
       );
     }
 
-    this.ping(invoice, "draft_ready", (l) => draftNotice(l, "review", dto.extracted_data.counterparty_name_raw));
+    const customer = await nameForNotice(db, tenantId, dto.extracted_data.counterparty_name_raw);
+    this.ping(invoice, "draft_ready", (l) => draftNotice(l, "review", customer));
     return invoice;
   }
 
@@ -1877,7 +1880,8 @@ export class InvoicesService {
       vatRate: null,
       sortOrder: 0,
     });
-    this.ping(invoice, "draft_ready", (l) => draftNotice(l, "paypal", payment.payerName));
+    const payer = await nameForNotice(db, tenantId, payment.payerName);
+    this.ping(invoice, "draft_ready", (l) => draftNotice(l, "paypal", payer));
     return invoice;
   }
 
@@ -1969,7 +1973,8 @@ export class InvoicesService {
         })),
       );
     }
-    this.ping(invoice, "draft_ready", (l) => draftNotice(l, "review", suggestion.customer.name));
+    const customer = await nameForNotice(db, tenantId, suggestion.customer.name);
+    this.ping(invoice, "draft_ready", (l) => draftNotice(l, "review", customer));
     return invoice;
   }
 

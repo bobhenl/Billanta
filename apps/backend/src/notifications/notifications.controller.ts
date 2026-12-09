@@ -21,13 +21,13 @@ export class NotificationsController {
   @Get()
   @ApiOperation({ summary: "Latest notifications (newest first)" })
   list(@Req() req: TenantScopedRequest, @Query("limit") limit?: string) {
-    return this.notificationsService.list(req.tenantDb!, req.user!.id, Number(limit) || 30);
+    return this.notificationsService.list(req.tenantDb!, req.user!, Number(limit) || 30);
   }
 
   @Get("unread-count")
   @ApiOperation({ summary: "Number of unread notifications, for the bell badge" })
   unread(@Req() req: TenantScopedRequest) {
-    return this.notificationsService.unreadCount(req.tenantDb!, req.user!.id);
+    return this.notificationsService.unreadCount(req.tenantDb!, req.user!);
   }
 
   @Post("read")
