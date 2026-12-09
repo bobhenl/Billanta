@@ -18527,7 +18527,15 @@
     "homeCurrency": "Na faktúre v cudzej mene uveďte {tax} aj v {currency}.",
     "cta": "Vystaviť faktúru pre krajinu {country}",
     "disclaimer": "Pravidlá sú zhrnutie overené k {date}. Nejde o daňové poradenstvo.",
-    "more": "Viac o fakturácii v krajine {country}"
+    "more": "Viac o fakturácii v krajine {country}",
+    "idTerms": {
+      "company": "Identifikačné číslo organizácie",
+      "register": "Číslo v obchodnom registri",
+      "vat": "Číslo pre {tax}",
+      "tax": "Daňové číslo",
+      "provincial_tax": "Číslo pre provinčnú daň",
+      "branch": "Sídlo alebo pobočka"
+    }
   },
   "countryLanding": {
     "metaTitle": "Fakturačný program pre krajinu {country}: {tax} a náležitosti faktúry",
@@ -20073,6 +20081,221 @@
       "accountants": {
         "exports": "CSV faktúr a výdavkov a e-faktúry UBL stiahnete bez prepisovania.",
         "exportsAnswer": "CSV faktúr a výdavkov pre akýkoľvek účtovný program a každú faktúru ako e-faktúru UBL (EN 16931)."
+      }
+    }
+  },
+  "packDeadlines": {
+    "year": "za rok {year}",
+    "taxWord": {
+      "vat": "DPH",
+      "sales_tax": "sales tax"
+    },
+    "forms": {
+      "vat_return": "Daňové priznanie k {tax}",
+      "vat_return_payment": "Daňové priznanie a platba {tax}",
+      "vat_advance_return": "Priebežné daňové priznanie k {tax}",
+      "vat_payment": "Platba {tax}",
+      "vat_prepayment": "Preddavok na {tax}",
+      "vat_special_prepayment": "Mimoriadny preddavok na {tax}",
+      "vat_annual_summary": "Ročný súhrn obratov pre {tax}",
+      "ec_sales_list": "Súhrnný výkaz",
+      "invoice_register": "Evidencia vydaných a prijatých faktúr",
+      "income_tax_prepayment": "Preddavok na daň z príjmov",
+      "income_tax_return": "Daňové priznanie k dani z príjmov",
+      "income_tax_payment": "Doplatok dane z príjmov",
+      "income_tax_return_payment": "Daňové priznanie a doplatok dane z príjmov",
+      "income_tax_update": "Priebežné hlásenie príjmov",
+      "income_tax_registration": "Registrácia na daň z príjmov",
+      "annual_tax_returns": "Ročné daňové priznania",
+      "corporate_tax_return": "Daňové priznanie k dani z príjmov právnických osôb",
+      "corporate_and_vat_return": "Daňové priznanie k dani z príjmov právnických osôb a k {tax}",
+      "partnership_return": "Daňové priznanie osobnej spoločnosti",
+      "employer_return": "Hlásenie zamestnávateľa o daniach zo mzdy",
+      "wage_statements": "Potvrdenia o mzde pre zamestnancov a úrad",
+      "contractor_payments": "Hlásenie platieb nezávislým dodávateľom"
+    },
+    "frequency": {
+      "monthly": "mesačne",
+      "bimonthly": "raz za dva mesiace",
+      "quarterly": "štvrťročne",
+      "half_yearly": "polročne",
+      "annual": "ročne"
+    },
+    "variants": {
+      "effective_method": "efektívna metóda (predvolená)",
+      "flat_rate_method": "metóda paušálnej sadzby",
+      "permanent_extension": "s trvalým predĺžením lehoty",
+      "without_adviser": "bez daňového poradcu",
+      "efiling": "elektronicky",
+      "paper": "v listinnej podobe",
+      "annual_filers": "platitelia s ročným obdobím",
+      "eu_trade": "s obchodom v EÚ",
+      "self_employed": "podnikajúce fyzické osoby",
+      "standard_option": "štandardná metóda",
+      "second_instalment": "druhý preddavok",
+      "march_year_end": "hospodársky rok končiaci v marci",
+      "december_year_end": "hospodársky rok končiaci v decembri",
+      "final_1": "konečné za 1. obdobie",
+      "final_2": "konečné za 2. obdobie",
+      "preliminary_1": "predbežné za 1. obdobie",
+      "preliminary_2": "predbežné za 2. obdobie"
+    },
+    "notes": {
+      "at": {
+        "vat_return_monthly": "mesační platitelia (obrat za minulý rok nad 100 000 EUR)",
+        "vat_return_quarterly": "štvrťroční platitelia (obrat za minulý rok do 100 000 EUR)",
+        "ec_sales_list": "mesační platitelia s dodaním iným firmám v EÚ",
+        "ec_sales_list_quarterly": "štvrťroční platitelia s dodaním iným firmám v EÚ",
+        "income_tax_prepayment": "keď daňový úrad určil preddavky"
+      },
+      "au": {
+        "bas_monthly": "firmy, ktoré hlásia GST mesačne (povinne od obratu 20 miliónov AUD)",
+        "bas_quarterly": "firmy, ktoré hlásia GST štvrťročne",
+        "payg_instalment_annual": "daňovníci, ktorým úrad ATO povolil platiť preddavky raz ročne",
+        "income_tax_return": "podnikatelia a fyzické osoby, ktoré podávajú priznanie bez registrovaného daňového poradcu",
+        "income_tax_payment": "fyzické osoby, ktoré podali priznanie samy do 31. októbra a majú daň doplatiť"
+      },
+      "ca": {
+        "gst_hst_instalment": "platitelia s ročným obdobím a hospodárskym rokom do 31. decembra, ktorí musia platiť preddavky",
+        "gst_hst_monthly": "mesační platitelia GST/HST",
+        "gst_hst_quarterly": "štvrťroční platitelia GST/HST s kalendárnymi štvrťrokmi",
+        "income_tax_instalment": "fyzické osoby s daňou na doplatenie nad 3 000 CAD (v Québecu 1 800 CAD) tento rok a v jednom z dvoch predchádzajúcich rokov",
+        "gst_hst_annual_payment": "podnikajúce fyzické osoby s hospodárskym rokom do 31. decembra a ročným podaním GST/HST",
+        "income_tax_balance": "fyzické osoby vrátane podnikateľov; kto nepodniká, podáva do tohto dňa aj priznanie",
+        "gst_hst_annual_return": "podnikajúce fyzické osoby s hospodárskym rokom do 31. decembra a ročným podaním GST/HST",
+        "t1_return_self_employed": "podnikajúce fyzické osoby a ich manželia alebo partneri"
+      },
+      "cy": {
+        "vat_return": "platitelia DPH s kalendárnymi štvrťrokmi, za predchádzajúci štvrťrok",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ (za predchádzajúci mesiac)",
+        "provisional_tax": "podnikajúce fyzické osoby a firmy so zdaniteľným príjmom"
+      },
+      "de": {
+        "vat_return_monthly": "mesační platitelia (DPH za minulý rok nad 9 000 EUR)",
+        "vat_return_monthly_extended": "mesační platitelia s trvalým predĺžením lehoty: priznanie za predminulý mesiac",
+        "vat_return_quarterly": "štvrťroční platitelia (DPH za minulý rok do 9 000 EUR)",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ",
+        "ec_sales_list_quarterly": "dodanie tovaru do EÚ najviac 50 000 EUR za štvrťrok",
+        "vat_return_quarterly_extended": "štvrťroční platitelia s trvalým predĺžením lehoty (bez mimoriadneho preddavku)",
+        "vat_special_prepayment": "mesační platitelia s trvalým predĺžením lehoty o mesiac (§ 47 UStDV)",
+        "income_tax_prepayment": "keď daňový úrad určil preddavky"
+      },
+      "dk": {
+        "b_tax": "podnikajúce fyzické osoby, ktoré platia B-skat",
+        "vat_return_monthly": "platitelia s obratom nad 50 miliónov DKK",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ",
+        "vat_return_quarterly": "platitelia s obratom 5 až 50 miliónov DKK a nové firmy",
+        "vat_return_half_yearly": "platitelia s obratom pod 5 miliónov DKK"
+      },
+      "ee": {
+        "vat_return_monthly": "všetci platitelia DPH (za predchádzajúci mesiac)",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ"
+      },
+      "fi": {
+        "vat_return_monthly": "mesační platitelia (za mesiac pred dvoma mesiacmi)",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ",
+        "vat_return_quarterly": "štvrťroční platitelia s obratom do 100 000 EUR",
+        "vat_return_annual": "platitelia s ročným obdobím a obratom do 30 000 EUR"
+      },
+      "gb": {
+        "vat_monthly": "platitelia DPH s mesačným priznaním",
+        "vat_quarterly_feb": "platitelia DPH so štvrťrokmi končiacimi vo februári, máji, auguste a novembri",
+        "self_assessment": "podnikatelia, spoločníci a ďalší daňovníci v Self Assessment; zároveň prvý preddavok",
+        "vat_quarterly": "platitelia DPH so štvrťrokmi končiacimi v marci, júni, septembri a decembri",
+        "vat_quarterly_jan": "platitelia DPH so štvrťrokmi končiacimi v januári, apríli, júli a októbri",
+        "self_assessment_poa": "daňovníci, ktorí platia preddavky",
+        "mtd_itsa_update": "podnikatelia a prenajímatelia v Making Tax Digital (od apríla 2026 s príjmami nad 50 000 GBP)",
+        "self_assessment_register": "tí, ktorí v minulom daňovom roku začali podnikať",
+        "self_assessment_paper": "daňovníci, ktorí podávajú v listinnej podobe"
+      },
+      "hk": {
+        "individual_return": "podnikatelia s listinným priznaním; presný dátum je na tlačive, ktoré vám úrad IRD pošle"
+      },
+      "ie": {
+        "vat_rtd": "platitelia DPH s účtovným rokom končiacim 31. decembra",
+        "vat3_bimonthly": "platitelia s dvojmesačným obdobím, ktorí podávajú a platia cez ROS (v listinnej podobe do 19.)",
+        "vat3_monthly": "mesační platitelia, ktorí podávajú a platia cez ROS",
+        "income_tax": "podnikajúce fyzické osoby, priznanie s doplatkom a preddavkom na ďalší rok; cez ROS zvyčajne o pár týždňov neskôr"
+      },
+      "jp": {
+        "income_tax_individual": "fyzické osoby, za predchádzajúci kalendárny rok",
+        "consumption_tax_individual": "podnikajúce fyzické osoby, ktoré sú platiteľmi, za predchádzajúci kalendárny rok",
+        "corporate_tax_march_fy": "firmy s hospodárskym rokom končiacim 31. marca"
+      },
+      "kr": {
+        "vat_final_2": "bežní platitelia, júl až december minulého roka",
+        "corporate_tax_dec_fy": "firmy s hospodárskym rokom končiacim v decembri",
+        "vat_preliminary_1": "firmy, január až marec",
+        "income_tax_individual": "fyzické osoby, príjmy za minulý rok",
+        "vat_final_1": "bežní platitelia, január až jún",
+        "vat_preliminary_2": "firmy, júl až september"
+      },
+      "lt": {
+        "isaf": "všetci platitelia DPH (za predchádzajúci mesiac)",
+        "vat_return_monthly": "platitelia DPH (za predchádzajúci mesiac)",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ"
+      },
+      "lu": {
+        "vat_return_monthly": "mesační platitelia (obrat nad 620 000 EUR), za predchádzajúci mesiac",
+        "vat_return_quarterly": "štvrťroční platitelia (obrat 112 000 až 620 000 EUR), za predchádzajúci štvrťrok",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ, mesačne, alebo štvrťročne pri dodaní tovaru pod 50 000 EUR",
+        "vat_return_annual_only": "platitelia len s ročným priznaním (obrat pod 112 000 EUR), za predchádzajúci rok",
+        "vat_return_annual": "mesační a štvrťroční platitelia, za predchádzajúci rok"
+      },
+      "lv": {
+        "vat_return_monthly": "mesační platitelia (za predchádzajúci mesiac)",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ",
+        "vat_return_quarterly": "štvrťroční platitelia (za predchádzajúci štvrťrok)",
+        "vat_payment_monthly": "mesační platitelia (za predchádzajúci mesiac)",
+        "vat_payment_quarterly": "štvrťroční platitelia (za predchádzajúci štvrťrok)"
+      },
+      "mt": {
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ (za predchádzajúci mesiac)",
+        "vat_return": "platitelia registrovaní podľa článku 10 s kalendárnymi štvrťrokmi",
+        "article_11_declaration": "malé podniky registrované podľa článku 11, za predchádzajúci rok",
+        "provisional_tax": "podnikajúce fyzické osoby"
+      },
+      "nl": {
+        "vat_return_quarterly": "štvrťroční platitelia (predvolené), za predchádzajúci štvrťrok",
+        "ec_sales_list_quarterly": "dodanie tovaru do EÚ najviac 50 000 EUR za štvrťrok",
+        "vat_return_monthly": "mesační platitelia, za predchádzajúci mesiac",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ",
+        "income_tax_return": "podnikatelia (zzp), za predchádzajúci rok; s odkladom neskôr"
+      },
+      "nz": {
+        "gst_monthly": "mesační platitelia GST",
+        "gst_two_monthly": "platitelia GST s dvojmesačným obdobím končiacim v nepárnych mesiacoch (január, marec …)",
+        "provisional_tax": "daňovníci s daňou nad 5 000 NZD a koncom roka 31. marca; platitelia GST s polročným obdobím platia len 28. októbra a 7. mája",
+        "gst_two_monthly_even": "platitelia GST s dvojmesačným obdobím končiacim v párnych mesiacoch (február, apríl …)",
+        "terminal_tax": "daňovníci bez daňového poradcu, koniec roka 31. marca",
+        "gst_six_monthly": "platitelia GST s polročným obdobím končiacim 31. marca a 30. septembra",
+        "income_tax_return": "podnikajúce fyzické osoby bez daňového poradcu, koniec roka 31. marca"
+      },
+      "se": {
+        "vat_return_monthly": "mesační platitelia s obratom do 40 miliónov SEK",
+        "preliminary_tax": "firmy s F-skatt",
+        "ec_sales_list": "firmy s dodaním iným firmám v EÚ, elektronicky (v listinnej podobe do 20.)",
+        "vat_return_quarterly": "štvrťroční platitelia s obratom do 40 miliónov SEK",
+        "vat_return_annual_eu": "platitelia s ročným obdobím (obrat do 1 milióna SEK) s obchodom v EÚ",
+        "vat_return_annual": "platitelia s ročným obdobím (obrat do 1 milióna SEK) bez obchodu v EÚ"
+      },
+      "sg": {
+        "gst_f5_quarterly": "platitelia GST s kalendárnymi štvrťrokmi",
+        "form_b": "podnikajúce fyzické osoby a spoločníci (možno požiadať o odklad až o 14 dní)"
+      },
+      "th": {
+        "vat_return": "platitelia DPH, za predchádzajúci mesiac",
+        "vat_return_efiling": "platitelia DPH, ktorí podávajú online, za predchádzajúci mesiac",
+        "income_tax_individual": "fyzické osoby, za predchádzajúci kalendárny rok",
+        "income_tax_individual_efiling": "fyzické osoby, ktoré podávajú online, za predchádzajúci kalendárny rok"
+      },
+      "us": {
+        "estimated_tax": "podnikatelia a ďalší, ktorí očakávajú daň na doplatenie 1 000 USD a viac",
+        "form_1099_nec": "firmy, ktoré nezávislému dodávateľovi zaplatili 600 USD a viac (2 000 USD pri platbách od roku 2026)",
+        "form_941": "zamestnávatelia, ktorí zrážajú daň z príjmov, Social Security alebo Medicare",
+        "form_w2": "zamestnávatelia",
+        "partnership_s_corp_return": "osobné spoločnosti, LLC s viacerými členmi a S-korporácie s kalendárnym rokom",
+        "income_tax_return": "daňovníci s kalendárnym rokom vrátane podnikateľov a LLC s jedným členom"
       }
     }
   }

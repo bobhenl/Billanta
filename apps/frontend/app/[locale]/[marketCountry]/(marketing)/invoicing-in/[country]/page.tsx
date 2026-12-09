@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { countryDeadlineList, countryInvoiceSample, countryPack, localized, type CountryInvoiceSample, type CountryPack } from '@faktur/cz-compliance';
+import { countryDeadlineList, countryInvoiceSample, countryPack, type CountryInvoiceSample, type CountryPack } from '@faktur/cz-compliance';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CountryCities } from '@/components/public-tools/country-cities';
 import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
@@ -12,6 +12,7 @@ import { UsSalesTaxSection } from '@/components/public-tools/us-sales-tax';
 import { Link } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
 import { landingPath } from '@/lib/country-links';
+import { nativeText, packDeadlineText, packTaxIdLabel, packTaxName } from '@/lib/pack-labels';
 import { countryComparePath, countryHomeMetaVars, countryHomePrice, countryLookupRegistry } from '@/lib/country-home';
 import { demoEnabled } from '@/lib/demo';
 import { landingCountries } from '@/lib/open-countries';
@@ -69,9 +70,9 @@ const contentLang = (locale: string) => (locale === 'cs' || locale === 'sk' ? lo
  * United States"): every countryLanding string puts it after a preposition.
  * `name` is the bare name, for where it stands alone (the breadcrumb).
  */
-function texts(sample: CountryInvoiceSample, locale: string, fallbackTax: string) {
+function texts(sample: CountryInvoiceSample, locale: string, tax: string) {
   const name = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sample.country) ?? sample.country;
-  return { country: countryInText(sample.country, locale, name), name, tax: sample.taxName ?? fallbackTax, currency: sample.currency };
+  return { country: countryInText(sample.country, locale, name), name, tax, currency: sample.currency };
 }
 
 /** Text the pack gives in the country's language and English: the own one first, the English one in brackets when it differs. */
@@ -108,12 +109,14 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
   const ts = await getTranslations('countrySample');
   const tHub = await getTranslations('countryHub');
   const tRegistry = await getTranslations('registry');
+  const tDeadlines = await getTranslations('packDeadlines');
   const today = isoToday();
   const sample = countryInvoiceSample(code, today, contentLang(locale));
   const pack = countryPack(code);
   // landingCountries() only lets in countries with a pack, so this is a type guard, not a second gate.
   if (!sample || !pack) notFound();
-  const v = texts(sample, locale, ts('taxFallback'));
+  // The tax in the page language ("DPH (MWST)"), not the pack's English name.
+  const v = texts(sample, locale, sample.taxKind === 'none' ? ts('taxFallback') : packTaxName(tDeadlines, code));
   const path = `/invoicing-in/${segment}`;
   const title = t('title', v);
 
@@ -125,7 +128,7 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
       : sample.rates.length
         ? sample.rates.map((r) => `${new Intl.NumberFormat(intlLocale(locale)).format(r)} %`).join(', ')
         : t('noNationalRate');
-  const ids = sample.taxIds.map((x) => x.label);
+  const ids = pack.taxIds.map((spec) => packTaxIdLabel(ts, tDeadlines, code, spec));
   const dateExample = new Intl.DateTimeFormat(sample.formatLocale, { dateStyle: 'short' }).format(new Date(`${today}T12:00:00`));
   const day = (iso: string, style: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale(locale), { ...style, timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
   const languages = new Intl.DisplayNames([intlLocale(locale)], { type: 'language' });
@@ -214,15 +217,15 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
           <h2 className="mt-12 text-xl font-bold tracking-tight">{t('deadlinesTitle', v)}</h2>
           <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card text-sm">
             {deadlines.map((d) => {
-              const own = d.title[locale];
+              const text = packDeadlineText(tDeadlines, locale, code, d);
               return (
                 <li key={`${d.date}-${d.kind}`} className="grid gap-1 px-4 py-3 sm:grid-cols-3">
                   <time dateTime={d.date} className="font-medium tabular-nums">
                     {day(d.date, { dateStyle: 'long' })}
                   </time>
-                  <span className="sm:col-span-2" lang={own ? locale : 'en'}>
-                    {own ?? d.title.en}
-                    {d.appliesTo && <span className="text-muted-foreground"> ({typeof d.appliesTo === 'string' ? d.appliesTo : localized(d.appliesTo, locale)})</span>}
+                  <span className="sm:col-span-2" lang={text.translated || d.title[locale] ? undefined : 'en'}>
+                    {text.title}
+                    {text.note && <span className="block text-muted-foreground">{text.note}</span>}
                   </span>
                 </li>
               );
@@ -309,7 +312,6 @@ type Vars = { country: string; name: string; tax: string; currency: string };
 async function TaxIds({ pack, locale, v }: { pack: CountryPack; locale: string; v: Vars }) {
   if (pack.taxIds.length === 0) return null;
   const t = await getTranslations('countryLanding');
-  const lang = contentLang(locale);
   return (
     <section>
       <h2 className="mt-12 text-xl font-bold tracking-tight">{t('idsTitle', v)}</h2>
@@ -330,10 +332,10 @@ async function TaxIds({ pack, locale, v }: { pack: CountryPack; locale: string; 
                 <td className="py-2 pr-4 font-medium">
                   {spec.source ? (
                     <a href={spec.source.url} target="_blank" rel="noopener" className="text-primary hover:underline" title={spec.source.title}>
-                      {localized(spec.label, lang)}
+                      {nativeText(spec.label, pack.locales)}
                     </a>
                   ) : (
-                    localized(spec.label, lang)
+                    nativeText(spec.label, pack.locales)
                   )}
                 </td>
                 <td className="py-2 pr-4">{t(`idKind.${spec.kind}`, v)}</td>

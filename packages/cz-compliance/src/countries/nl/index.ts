@@ -39,6 +39,7 @@ export const NL: CountryPack = {
     {
       kind: 'company',
       label: { nl: 'KvK-nummer', en: 'Chamber of Commerce number (KvK)' },
+      term: 'register',
       example: '12345678',
       normalize: normalizeKvk,
       validate: validateKvk,

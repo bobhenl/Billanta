@@ -55,6 +55,7 @@ const LI_TAX_IDS: readonly TaxIdSpec[] = [
   {
     kind: 'company',
     label: { de: 'Handelsregisternummer', en: 'Commercial register number' },
+    term: 'register',
     example: 'FL-0002.123.456-7',
     normalize: (v) => {
       const c = compact(v);

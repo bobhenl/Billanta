@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { countryDeadlineList, countryPack, countryToolIndexable, localized } from '@faktur/cz-compliance';
+import { countryDeadlineList, countryPack, countryToolIndexable } from '@faktur/cz-compliance';
 import { CountryToolShell, countryToolMetadata, resolveToolCountry } from '@/components/public-tools/country-tool-parts';
 import { PackTaxCalendar, type CalendarRow } from '@/components/public-tools/pack-tax-calendar';
+import { packDeadlineText } from '@/lib/pack-labels';
 import { countryName, countryOptions, toolToday } from '@/lib/tool-countries';
 
 const TOOL = 'tax-calendar';
@@ -36,16 +37,17 @@ export default async function CountryTaxCalendarPage({ params }: { params: Promi
   const code = resolveToolCountry(TOOL, locale, param);
   const { country, title, description } = await texts(locale, code);
   const t = await getTranslations('tools.countryTools.calendar');
+  const tDeadlines = await getTranslations('packDeadlines');
   const y = year();
   const years = [y, y + 1].map((yr) => ({
     year: yr,
     rows: (countryDeadlineList(code, yr) ?? []).map(
-      (d): CalendarRow => ({
-        date: d.date,
-        title: d.title[locale] ?? d.title.en,
-        titleLang: d.title[locale] ? locale : 'en',
-        ...(d.appliesTo ? { appliesTo: typeof d.appliesTo === 'string' ? d.appliesTo : localized(d.appliesTo, locale) } : {})
-      })
+      (d): CalendarRow => {
+        // A structured label reads in the page language; a kind without one keeps the pack's own title.
+        const text = packDeadlineText(tDeadlines, locale, code, d);
+        const lang = text.translated || d.title[locale] ? locale : 'en';
+        return { date: d.date, title: text.title, titleLang: lang, ...(text.note ? { appliesTo: text.note, appliesToLang: lang } : {}) };
+      }
     )
   }));
   const pack = countryPack(code)!;

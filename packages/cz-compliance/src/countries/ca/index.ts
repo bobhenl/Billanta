@@ -140,6 +140,7 @@ export const CA: CountryPack = {
       // Québec only; the contract has no per-subdivision tax ID yet.
       kind: 'other',
       label: { en: 'QST No.', fr: 'No de TVQ' },
+      term: 'provincial_tax',
       example: '1234567890TQ0001',
       normalize: normalizeCaId,
       validate: validateQstNumber,

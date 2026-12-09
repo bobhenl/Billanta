@@ -62,6 +62,7 @@ export const AT_TAX_IDS: readonly TaxIdSpec[] = [
   {
     kind: 'company',
     label: { de: 'Firmenbuchnummer', en: 'Company register number (FN)' },
+    term: 'register',
     example: 'FN 123456a',
     normalize: (v) => v.replace(/\s/g, '').replace(/^fn/i, 'FN').replace(/^(\d)/, 'FN$1'),
     validate: isValidFirmenbuchnummer,

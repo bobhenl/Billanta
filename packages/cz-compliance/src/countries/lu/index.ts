@@ -39,6 +39,7 @@ export const LU: CountryPack = {
     {
       kind: 'company',
       label: { fr: 'Numéro RCS', de: 'RCS-Nummer', en: 'Trade register number (RCS)' },
+      term: 'register',
       example: 'B12345',
       normalize: normalizeLuRcs,
       validate: validateLuRcs,

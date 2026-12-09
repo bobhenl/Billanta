@@ -183,6 +183,7 @@ export const AU: CountryPack = {
     {
       kind: 'other',
       label: { en: 'ACN' },
+      term: 'register',
       // ASIC's published example.
       example: '004 085 616',
       normalize: normalizeAcn,
