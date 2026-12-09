@@ -19512,7 +19512,99 @@
     "reminders": {
       "indexLead": "Letters for an overdue invoice, from a friendly reminder to a firm demand for payment. The generator below fills them in for you – copy the text into an email or download a PDF. No sign-up.",
       "rulesNote": "The letters are general and not legal advice. Late-payment interest, fees and deadlines differ by country, so check your local rules before you rely on them.",
-      "accountPh": "IBAN"
+      "accountPh": "IBAN",
+      "creditorPh": "Your name or company",
+      "debtorPh": "Customer's company name",
+      "items": {
+        "reminder": {
+          "when": [
+            "Send a reminder a few days after the due date, typically 3 to 7 days. The first letter is mainly a nudge that the invoice exists.",
+            "A reminder usually needs no special form. An email is enough unless your contract says otherwise."
+          ],
+          "fields": [
+            {
+              "name": "Invoice number, amount and due date",
+              "text": "So the customer can find and match the payment easily."
+            },
+            {
+              "name": "A note that the payment is late",
+              "text": "In the first reminder a factual mention is enough."
+            },
+            {
+              "name": "New deadline and payment details",
+              "text": "A specific date and the account number, ideally with the invoice number as the payment reference."
+            },
+            {
+              "name": "A request to get in touch if already paid",
+              "text": "Payments and reminders cross in the post. A polite line avoids a pointless argument."
+            }
+          ],
+          "pitfalls": [
+            "Check your bank statement before sending. A reminder for a paid invoice hurts the relationship.",
+            "Keep it factual and free of threats. The firmer tone belongs in the demand for payment.",
+            "A new deadline in a reminder does not move the original due date."
+          ]
+        },
+        "demand": {
+          "when": [
+            "Send a demand for payment when the reminder didn't work, usually 2 to 4 weeks after the due date.",
+            "It tells the debtor that on top of the amount owed you may claim late-payment interest and recovery costs, where your contract or the law of your country allows them."
+          ],
+          "fields": [
+            {
+              "name": "Amount owed and the invoice",
+              "text": "Invoice number, amount and the due date that was missed."
+            },
+            {
+              "name": "Late-payment interest",
+              "text": "Whether you can claim interest, and at what rate, depends on your contract and the law of your country. Check both before you name a figure."
+            },
+            {
+              "name": "Costs of recovering the debt",
+              "text": "Some countries let a business claim a fixed recovery fee from another business. Claim it only where the law allows it."
+            },
+            {
+              "name": "New deadline and payment details",
+              "text": "A specific date by which the payment must arrive, and where to send it."
+            }
+          ],
+          "pitfalls": [
+            "Where interest applies, it usually runs from the day after the due date, not from the date of the reminder.",
+            "If your contract sets its own interest rate or a penalty, refer to the contract.",
+            "Fees the law allows between businesses usually cannot be claimed from consumers."
+          ]
+        }
+      },
+      "letter": {
+        "reminderFirm": {
+          "greeting": "Hello,",
+          "body": [
+            "invoice no. {invoice} for {amount} was due on {due} and remains unpaid. The payment has been overdue since {dayAfter}.",
+            "We ask you to pay {pay} by {deadline} at the latest.",
+            "If the payment doesn't arrive by then, we will claim late-payment interest where the law or our agreement allows it."
+          ]
+        },
+        "demandPolite": {
+          "greeting": "Hello,",
+          "body": [
+            "despite our reminder, we still haven't received payment of invoice no. {invoice} for {amount}, due on {due}.",
+            "We therefore ask you to pay {pay} by {deadline} at the latest.",
+            "Please note that the payment has been overdue since {dayAfter} and that, on top of the amount owed, we may claim late-payment interest where the law or our agreement allows it.",
+            "If you are having trouble paying, please get in touch. We are happy to agree on a solution."
+          ]
+        },
+        "demandFirm": {
+          "greeting": "Hello,",
+          "body": [
+            "we demand payment of invoice no. {invoice} for {amount}, which was due on {due}. The payment has been overdue since {dayAfter}.",
+            "Pay the amount owed {pay} by {deadline} at the latest.",
+            "On top of the amount owed, we claim late-payment interest and the costs of recovering the debt, to the extent the law or our agreement allows.",
+            "If the payment doesn't arrive by then, we will pass the debt on for collection."
+          ]
+        }
+      },
+      "preActionTitle": "{name}: a letter under Czech law",
+      "preActionText": "A pre-action notice is a step that Czech civil procedure requires before a lawsuit. In {country} the rules before going to court are different. For a firm last letter, use the demand for payment."
     },
     "firstInvoice": {
       "lead": "What an invoice usually contains, how to issue one step by step, and which mistakes to avoid. No legal jargon.",
@@ -20068,5 +20160,40 @@
         "exportsAnswer": "CSV of invoices and expenses for any accounting software, and each invoice as a UBL e-invoice (EN 16931)."
       }
     }
+  },
+  "countryTemplates": {
+    "hubTitle": "Invoice templates for {country}",
+    "hubLead": "The documents a business in {country} issues most often, each with a sample in the local currency and tax. Every template opens in the free invoice editor.",
+    "names": {
+      "titled": "{title}",
+      "registered": "Invoice with {tax}",
+      "unregistered": "Invoice without {tax}",
+      "plain": "Invoice",
+      "proforma": "Proforma invoice",
+      "creditNote": "Credit note",
+      "euReverseCharge": "Reverse charge invoice (EU)"
+    },
+    "leads": {
+      "registered": "For a business registered for {tax}: the {tax} rate and amount on the invoice.",
+      "unregistered": "For a business that is not registered for {tax}: no {tax} on the invoice.",
+      "plain": "{country} has no general consumption tax, so the invoice shows the price only.",
+      "proforma": "A request for payment before you deliver. It is not an invoice for tax purposes.",
+      "creditNote": "Reduces or cancels an invoice you already issued, e.g. after a discount or a return.",
+      "euReverseCharge": "A service to a business in another EU country: no {tax} on the invoice, the customer accounts for it."
+    },
+    "when": {
+      "registered": "Use it once your business is registered for {tax} in {country}. Show the rate on each line, the {tax} total and your {tax} number.",
+      "unregistered": "Use it while your business is not registered for {tax}, for example below the registration threshold. Charge no {tax} and add the note the law requires, if there is one.",
+      "plain": "Use it for any sale. The invoice needs no tax line.",
+      "proforma": "Send it when you want to be paid before the work or the delivery. Once the money arrives, issue the invoice for it. A proforma does not replace it.",
+      "creditNote": "Issue it when an invoice was too high or a sale was cancelled. It refers to the original invoice and shows the amount taken back as a negative number.",
+      "euReverseCharge": "Use it for services to a business registered for {tax} in another EU country. You charge no {tax}, the invoice shows both {tax} numbers and the reverse charge note, and the customer accounts for the tax in their country."
+    },
+    "proformaNote": "Proforma – not an invoice for tax purposes. The invoice follows once paid.",
+    "creditNoteNote": "Corrects invoice {ref}: price reduced as agreed.",
+    "unregisteredNote": "Not registered for {tax}.",
+    "noticeTitle": "{name}: a template for Czechia and Slovakia",
+    "noticeText": "This template follows Czech and Slovak tax law and has no counterpart in {country}. The templates for {country} are on the overview.",
+    "noticeCta": "Invoice templates for {country}"
   }
 }

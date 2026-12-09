@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { ArrowRight, BellRing } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { CountryOnly } from '@/components/marketing-country-gate';
 import { ToolTabsStrip } from '@/components/public-tools/tool-tabs-strip';
 import { getReminder, isPublishedIn, REMINDERS } from '@/lib/public-tools';
+import { templateLawCountry } from '@/lib/marketing-copy';
 import { toolPageMetadata } from '@/lib/public-tool-meta';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
@@ -26,6 +28,8 @@ export function reminderMetadata(slug: string, locale: string): Promise<Metadata
   });
 }
 
+const CZ_SK = ['CZ', 'SK'];
+
 /** Row of the reminder templates published in this language; scrolls sideways inside its own box on a phone. */
 export async function ReminderTabs({ current }: { current?: string }) {
   const t = await getTranslations('paymentReminders');
@@ -35,26 +39,38 @@ export async function ReminderTabs({ current }: { current?: string }) {
     ...REMINDERS.filter((x) => isPublishedIn(x, locale)).map((x) => ({
       href: `/payment-reminder-templates/${x.slug}`,
       label: t(`items.${x.key}.name`),
-      active: x.slug === current
+      active: x.slug === current,
+      czSkOnly: x.key === 'preAction'
     }))
   ];
+  const law = templateLawCountry(locale);
   return (
     <ToolTabsStrip storageKey="payment-reminders" label={t('indexName')} className="mb-8 max-w-full overflow-x-auto overscroll-x-contain [scrollbar-width:thin]">
       <ul className="flex w-max gap-1 rounded-xl border border-border bg-card p-1">
-        {tabs.map((tab) => (
-          <li key={tab.href}>
-            <Link
-              href={tab.href}
-              aria-current={tab.active ? 'page' : undefined}
-              className={cn(
-                'block whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
-                tab.active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
-              )}
-            >
-              {tab.label}
-            </Link>
-          </li>
-        ))}
+        {tabs.map((tab) => {
+          const item = (
+            <li key={tab.href}>
+              <Link
+                href={tab.href}
+                aria-current={tab.active ? 'page' : undefined}
+                className={cn(
+                  'block whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
+                  tab.active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                )}
+              >
+                {tab.label}
+              </Link>
+            </li>
+          );
+          // The pre-action notice is a Czech court rule: a visitor from a pack country does not get its tab.
+          return 'czSkOnly' in tab && tab.czSkOnly ? (
+            <CountryOnly key={tab.href} countries={CZ_SK} defaultCountry={law}>
+              {item}
+            </CountryOnly>
+          ) : (
+            item
+          );
+        })}
       </ul>
     </ToolTabsStrip>
   );

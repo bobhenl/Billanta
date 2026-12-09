@@ -19512,7 +19512,99 @@
     "reminders": {
       "indexLead": "Dopisy pro fakturu po splatnosti, od přátelské upomínky po důraznou výzvu k úhradě. Generátor níže je za vás vyplní – text zkopírujete do e-mailu, nebo si stáhnete PDF. Bez registrace.",
       "rulesNote": "Dopisy jsou obecné a nenahrazují právní radu. Úrok z prodlení, poplatky i lhůty se v každé zemi liší, proto si před použitím ověřte místní pravidla.",
-      "accountPh": "IBAN"
+      "accountPh": "IBAN",
+      "creditorPh": "Vaše jméno nebo firma",
+      "debtorPh": "Název firmy odběratele",
+      "items": {
+        "reminder": {
+          "when": [
+            "Upomínku pošlete pár dní po splatnosti, typicky po 3 až 7 dnech. První dopis má hlavně připomenout, že faktura existuje.",
+            "Upomínka obvykle nepotřebuje žádnou zvláštní formu. Stačí e-mail, pokud ze smlouvy nevyplývá něco jiného."
+          ],
+          "fields": [
+            {
+              "name": "Číslo faktury, částka a datum splatnosti",
+              "text": "Aby odběratel platbu snadno dohledal a spároval."
+            },
+            {
+              "name": "Upozornění, že platba je po splatnosti",
+              "text": "V první upomínce to stačí zmínit věcně."
+            },
+            {
+              "name": "Nová lhůta a platební údaje",
+              "text": "Konkrétní datum a číslo účtu, ideálně s číslem faktury jako referencí platby."
+            },
+            {
+              "name": "Prosba ozvat se, pokud už je zaplaceno",
+              "text": "Platby se míjejí s upomínkami. Zdvořilá věta předejde zbytečné hádce."
+            }
+          ],
+          "pitfalls": [
+            "Než upomínku pošlete, zkontrolujte výpis z účtu. Upomínka na zaplacenou fakturu kazí vztah s klientem.",
+            "Pište věcně a bez výhrůžek. Na důraznější tón je čas ve výzvě k úhradě.",
+            "Nová lhůta v upomínce neposouvá původní datum splatnosti."
+          ]
+        },
+        "demand": {
+          "when": [
+            "Výzvu k úhradě pošlete, když upomínka nezabrala, obvykle 2 až 4 týdny po splatnosti.",
+            "Upozorní dlužníka, že kromě dlužné částky můžete požadovat úrok z prodlení a náklady na vymáhání, pokud to umožňuje smlouva nebo právo vaší země."
+          ],
+          "fields": [
+            {
+              "name": "Dlužná částka a faktura",
+              "text": "Číslo faktury, částka a zmeškané datum splatnosti."
+            },
+            {
+              "name": "Úrok z prodlení",
+              "text": "Zda a v jaké výši můžete úrok požadovat, záleží na smlouvě a na právu vaší země. Než uvedete konkrétní číslo, ověřte obojí."
+            },
+            {
+              "name": "Náklady na vymáhání pohledávky",
+              "text": "Některé země dovolují firmě požadovat po jiné firmě paušální náhradu nákladů. Požadujte ji jen tam, kde to zákon umožňuje."
+            },
+            {
+              "name": "Nová lhůta a platební údaje",
+              "text": "Konkrétní datum, do kdy má platba dorazit, a kam."
+            }
+          ],
+          "pitfalls": [
+            "Pokud úrok běží, obvykle se počítá ode dne po splatnosti, ne od data upomínky.",
+            "Pokud máte ve smlouvě vlastní úrok nebo pokutu, odkažte na smlouvu.",
+            "Poplatky, které zákon dovoluje mezi firmami, po spotřebitelích obvykle požadovat nelze."
+          ]
+        }
+      },
+      "letter": {
+        "reminderFirm": {
+          "greeting": "Dobrý den,",
+          "body": [
+            "faktura č. {invoice} na částku {amount} byla splatná {due} a dosud nebyla uhrazena. Platba je po splatnosti od {dayAfter}.",
+            "Žádáme vás o úhradu {pay} nejpozději do {deadline}.",
+            "Pokud platba do této lhůty nedorazí, budeme požadovat úrok z prodlení, pokud to umožňuje zákon nebo naše dohoda."
+          ]
+        },
+        "demandPolite": {
+          "greeting": "Dobrý den,",
+          "body": [
+            "ani po upomínce jsme zatím neobdrželi platbu faktury č. {invoice} na částku {amount}, splatné {due}.",
+            "Vyzýváme vás proto k úhradě {pay} nejpozději do {deadline}.",
+            "Upozorňujeme, že platba je po splatnosti od {dayAfter} a vedle dlužné částky můžeme požadovat úrok z prodlení, pokud to umožňuje zákon nebo naše dohoda.",
+            "Pokud máte s úhradou potíže, ozvěte se nám prosím. Rádi se domluvíme na řešení."
+          ]
+        },
+        "demandFirm": {
+          "greeting": "Dobrý den,",
+          "body": [
+            "vyzýváme vás k úhradě faktury č. {invoice} na částku {amount}, která byla splatná {due}. Platba je po splatnosti od {dayAfter}.",
+            "Dlužnou částku uhraďte {pay} nejpozději do {deadline}.",
+            "Vedle dlužné částky požadujeme úrok z prodlení a náhradu nákladů na vymáhání pohledávky v rozsahu, který umožňuje zákon nebo naše dohoda.",
+            "Pokud platba do této lhůty nedorazí, předáme pohledávku k vymáhání."
+          ]
+        }
+      },
+      "preActionTitle": "{name}: dopis podle českého práva",
+      "preActionText": "Předžalobní výzva je krok, který před podáním žaloby vyžaduje český občanský soudní řád. V zemi {country} platí před soudem jiná pravidla. Jako důrazný poslední dopis použijte výzvu k úhradě."
     },
     "firstInvoice": {
       "lead": "Co faktura obvykle obsahuje, jak ji krok za krokem vystavit a jakým chybám se vyhnout. Bez právnických výrazů.",
@@ -20068,5 +20160,40 @@
         "exportsAnswer": "CSV faktur a výdajů pro jakýkoli účetní program a každou fakturu jako e-fakturu UBL (EN 16931)."
       }
     }
+  },
+  "countryTemplates": {
+    "hubTitle": "Vzory faktur pro zemi {country}",
+    "hubLead": "Doklady, které firma v zemi {country} vystavuje nejčastěji, každý s ukázkou v místní měně a dani. Každý vzor otevřete v bezplatném editoru faktur.",
+    "names": {
+      "titled": "{title}",
+      "registered": "Faktura s {tax}",
+      "unregistered": "Faktura bez {tax}",
+      "plain": "Faktura",
+      "proforma": "Proforma faktura",
+      "creditNote": "Dobropis",
+      "euReverseCharge": "Faktura v režimu reverse charge (EU)"
+    },
+    "leads": {
+      "registered": "Pro firmu registrovanou k {tax}: sazba a částka {tax} na faktuře.",
+      "unregistered": "Pro firmu, která není registrovaná k {tax}: faktura bez {tax}.",
+      "plain": "Země {country} nemá všeobecnou daň ze spotřeby, faktura proto uvádí jen cenu.",
+      "proforma": "Výzva k platbě předem, před dodáním. Nejde o fakturu pro daňové účely.",
+      "creditNote": "Snižuje nebo ruší už vystavenou fakturu, třeba po slevě nebo vrácení zboží.",
+      "euReverseCharge": "Služba firmě v jiné zemi EU: faktura bez {tax}, daň přizná odběratel."
+    },
+    "when": {
+      "registered": "Použijte ji, jakmile je vaše firma v zemi {country} registrovaná k {tax}. Uveďte sazbu u každé položky, celkovou částku {tax} a své registrační číslo k {tax}.",
+      "unregistered": "Použijte ji, dokud vaše firma není registrovaná k {tax}, například pod hranicí obratu pro registraci. Neúčtujte {tax} a připište poznámku, kterou zákon vyžaduje, pokud nějakou vyžaduje.",
+      "plain": "Použijte ji pro jakýkoli prodej. Řádek s daní faktura nepotřebuje.",
+      "proforma": "Pošlete ji, když chcete platbu předem, před prací nebo dodáním. Po přijetí platby vystavte fakturu, proforma ji nenahrazuje.",
+      "creditNote": "Vystavte ho, když byla faktura vyšší, než měla být, nebo se prodej zrušil. Odkazuje na původní fakturu a vrácenou částku uvádí záporně.",
+      "euReverseCharge": "Použijte ji u služeb pro firmu registrovanou k {tax} v jiné zemi EU. Neúčtujete {tax}, faktura uvádí obě registrační čísla a poznámku o přenesení daňové povinnosti a daň přizná odběratel ve své zemi."
+    },
+    "proformaNote": "Proforma – nejde o fakturu pro daňové účely. Fakturu vystavíme po zaplacení.",
+    "creditNoteNote": "Opravuje fakturu {ref}: sleva podle dohody.",
+    "unregisteredNote": "Neregistrováno k {tax}.",
+    "noticeTitle": "{name}: vzor pro Česko a Slovensko",
+    "noticeText": "Tento vzor vychází z českých a slovenských daňových předpisů a v zemi {country} nemá obdobu. Vzory pro zemi {country} najdete v přehledu.",
+    "noticeCta": "Vzory faktur pro zemi {country}"
   }
 }
