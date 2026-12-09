@@ -18,7 +18,8 @@ export interface DirectoryListing {
   name: string;
   tagline: string | null;
   trade: DirectoryTrade;
-  town: string;
+  /** Czech or Slovak municipality slug (the town pages); null for a company elsewhere (0158). */
+  town: string | null;
   /** The address city, only when the owner shows the address on the profile. */
   city: string | null;
   country: string;
@@ -27,11 +28,11 @@ export interface DirectoryListing {
 
 const isTrade = (v: string | null | undefined): v is DirectoryTrade => (DIRECTORY_TRADES as readonly string[]).includes(v ?? "");
 
-/** Drops rows a hand-edited jsonb could still slip past the SQL (bad slug, unknown trade). */
+/** Drops rows a hand-edited jsonb could still slip past the SQL (bad slug, town or trade). */
 export function toDirectoryListing(row: DirectoryRow): DirectoryListing | null {
   const slug = row.slug?.toLowerCase() ?? "";
-  const town = row.town?.toLowerCase() ?? "";
-  if (!SLUG_PATTERN.test(slug) || !TOWN_SLUG_PATTERN.test(town) || !isTrade(row.trade)) return null;
+  const town = row.town?.toLowerCase() || null;
+  if (!SLUG_PATTERN.test(slug) || (town !== null && !TOWN_SLUG_PATTERN.test(town)) || !isTrade(row.trade)) return null;
   return {
     slug,
     name: row.company_name,
@@ -39,20 +40,25 @@ export function toDirectoryListing(row: DirectoryRow): DirectoryListing | null {
     trade: row.trade,
     town,
     city: row.city?.trim() || null,
-    country: row.country,
+    country: (row.country ?? "").trim().toUpperCase(),
     hasLogo: row.has_logo,
   };
 }
 
 /**
- * `?trade=` and `?town=`. Unlike the accountant filters, an unknown value
- * matches nothing: a directory page for a trade or town that doesn't exist
- * must come out empty (and noindex), not list everyone.
+ * `?trade=`, `?town=` and `?country=`. Unlike the accountant filters, an
+ * unknown value matches nothing: a directory page for a trade, town or
+ * country that doesn't exist must come out empty (and noindex), not list everyone.
  */
-export function filterDirectory(listings: DirectoryListing[], filter: { trade?: string; town?: string }): DirectoryListing[] {
+export function filterDirectory(
+  listings: DirectoryListing[],
+  filter: { trade?: string; town?: string; country?: string },
+): DirectoryListing[] {
   const trade = filter.trade?.trim().toLowerCase();
   const town = filter.town?.trim().toLowerCase();
+  const country = filter.country?.trim().toUpperCase();
   if (trade && !isTrade(trade)) return [];
   if (town && !TOWN_SLUG_PATTERN.test(town)) return [];
-  return listings.filter((l) => (!trade || l.trade === trade) && (!town || l.town === town));
+  if (country && !/^[A-Z]{2}$/.test(country)) return [];
+  return listings.filter((l) => (!trade || l.trade === trade) && (!town || l.town === town) && (!country || l.country === country));
 }

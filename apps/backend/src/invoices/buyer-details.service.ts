@@ -151,6 +151,7 @@ export class BuyerDetailsService {
     const [tenant] = await db
       .select({
         companyName: schema.tenants.companyName,
+        country: schema.tenants.country,
         email: schema.tenants.email,
         publicProfile: schema.tenants.publicProfile,
         invoiceFormPrefs: schema.tenants.invoiceFormPrefs,
@@ -175,6 +176,7 @@ export class BuyerDetailsService {
           url: buyerDetailsUrlOf(link, language),
           replyTo: tenant?.email ?? null,
           language,
+          sellerCountry: tenant?.country ?? null,
         },
         { tenantId, db },
       );

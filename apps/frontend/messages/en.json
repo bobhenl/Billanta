@@ -306,7 +306,9 @@
           "aOpen": "Yes. Companies from {countries} can sign up too. Invoices use your country’s tax IDs, VAT rates and language (or English), and you see your country’s tax calendar. Recurring invoices, reminders, payment matching, the client portal and the API work the same everywhere.",
           "aXrechnung": "German companies can download XRechnung files.",
           "aReturns": "In {countries} you see the figures for your return.",
-          "aOnly": "ISDOC, the Czech and Slovak tax forms and the Pohoda and Money S3 exports are for Czech and Slovak companies only."
+          "aOnly": "ISDOC, the Czech and Slovak tax forms and the Pohoda and Money S3 exports are for Czech and Slovak companies only.",
+          "qAbroad": "Which countries can I use Billanta in?",
+          "aOpenAbroad": "Companies from {countries} can sign up. Invoices use your country’s tax IDs, VAT rates and language (or English), and you see your country’s tax calendar. Recurring invoices, reminders, payment matching, the client portal and the API work the same everywhere."
         },
         "isdoc": {
           "q": "What is ISDOC and why do I need it?",
@@ -988,7 +990,8 @@
       "dicLabel": "VAT ID",
       "reverseChargeLabelGeneric": "Reverse charge",
       "reverseChargeHintGeneric": "Enter the amount without VAT. You declare and deduct the VAT yourself in your VAT return.",
-      "reverseChargeRequiredHintGeneric": "For reverse charge, keep the supplier's VAT ID and the document number."
+      "reverseChargeRequiredHintGeneric": "For reverse charge, keep the supplier's VAT ID and the document number.",
+      "dicLabelGeneric": "VAT ID"
     },
     "noTenant": "Set up your company first.",
     "loadError": "Could not load expenses",
@@ -1918,7 +1921,8 @@
         },
         "company": {
           "title": "Business details",
-          "description": "Address, company ID, bank account"
+          "description": "Address, company ID, bank account",
+          "descriptionGeneric": "Address, company IDs, bank account"
         },
         "team": {
           "title": "Team",
@@ -1987,7 +1991,8 @@
         },
         "companies": {
           "title": "My businesses",
-          "description": "Switch between businesses"
+          "description": "Switch between businesses",
+          "titleGeneric": "My businesses"
         },
         "activity": {
           "title": "Activity log",
@@ -2023,7 +2028,8 @@
         },
         "payoutImports": {
           "title": "Platform payouts",
-          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…",
+          "descriptionGeneric": "Tebex, BuiltByBit, Paddle, Gumroad…"
         },
         "connectedApps": {
           "title": "Connected apps",
@@ -2462,7 +2468,8 @@
         "refused": "Only the company owner can change this.",
         "summaryOwn": "only own: {list}",
         "summaryEditOwn": "edits only own: {list}"
-      }
+      },
+      "emailExampleUser": "accountant"
     },
     "exports": {
       "title": "Accountant exports",
@@ -2974,15 +2981,18 @@
         },
         "flatTax": {
           "title": "Flat-tax freelancer",
-          "description": "No expense tracking, with bank payment matching and quotes."
+          "description": "No expense tracking, with bank payment matching and quotes.",
+          "titleGeneric": "Freelancer"
         },
         "tradesman": {
           "title": "Sole trader with expenses",
-          "description": "Invoices, expenses and receipts, bank and quotes."
+          "description": "Invoices, expenses and receipts, bank and quotes.",
+          "titleGeneric": "Sole trader with expenses"
         },
         "withAccountant": {
           "title": "Company with an accountant",
-          "description": "Everything including exports for the accountant (Pohoda, Money S3, CSV)."
+          "description": "Everything including exports for the accountant (Pohoda, Money S3, CSV).",
+          "descriptionGeneric": "Everything including exports for your accountant (CSV)."
         },
         "eshop": {
           "title": "E-shop",
@@ -3005,7 +3015,8 @@
         },
         "reports": {
           "title": "Accountant exports",
-          "description": "CSV, Pohoda and Money S3 XML per month, quarter or year."
+          "description": "CSV, Pohoda and Money S3 XML per month, quarter or year.",
+          "descriptionGeneric": "CSV exports for your accountant per month, quarter or year."
         },
         "ai": {
           "title": "AI assistant",
@@ -3497,7 +3508,8 @@
           "eshop": "E-shops and retail",
           "cleaning": "Cleaning and maintenance",
           "other": "Other services"
-        }
+        },
+        "byCountry": "Your company is listed under its country and trade. Town pages exist for Czechia and Slovakia only."
       }
     },
     "import": {
@@ -3507,7 +3519,8 @@
       "template": "Download CSV template",
       "step1": {
         "title": "Export from the old system",
-        "hint": "A plain CSV file is enough (semicolon, comma or tab separated, UTF-8 or Windows-1250). Column names are recognised automatically: Czech, Slovak and English."
+        "hint": "A plain CSV file is enough (semicolon, comma or tab separated, UTF-8 or Windows-1250). Column names are recognised automatically: Czech, Slovak and English.",
+        "hintGeneric": "A plain CSV file in UTF-8 is enough (semicolon, comma or tab separated). Column names are recognised automatically: English, Czech and Slovak."
       },
       "sources": {
         "fakturoid": {
@@ -3814,7 +3827,12 @@
         "submit": "Create company",
         "creating": "Creating…",
         "nameHint": "For a sole trader, your own name is enough.",
-        "buySlots": "Add 10 more company slots"
+        "buySlots": "Add 10 more company slots",
+        "titleGeneric": "Add another business",
+        "namePlaceholderGeneric": "{person} or {company}",
+        "nameHintGeneric": "Self-employed? Your own name is enough.",
+        "countryLabel": "Country of registration",
+        "countryHint": "It sets taxes, currency and registers. It can't change after the first issued invoice."
       },
       "errors": {
         "generic": "Something went wrong. Please try again.",
@@ -3823,7 +3841,8 @@
         "name_too_long": "The name is too long.",
         "tos_required": "Please accept the terms.",
         "tenant_limit": "You have reached the limit of {max} owned companies."
-      }
+      },
+      "titleGeneric": "My businesses"
     },
     "numbering": {
       "title": "Document numbering",
@@ -4420,7 +4439,8 @@
         "hint": "The company register searched first when you add a customer. It applies to everyone in the company, in place of what each browser remembers.",
         "auto": "Automatic (by your country)"
       }
-    }
+    },
+    "notAvailableIn": "This part isn't available for companies in {country}."
   },
   "billing": {
     "title": "Plan and billing",
@@ -4490,7 +4510,12 @@
         "transfer": "Issue a proforma for {plan}"
       },
       "compare": "Compare plans",
-      "priceMissing": "This plan isn't offered in this currency and period yet. Try another period or currency."
+      "priceMissing": "This plan isn't offered in this currency and period yet. Try another period or currency.",
+      "yearlySave": "save {percent}%",
+      "yearlySaveUpTo": "save up to {percent}%",
+      "savePerYear": "You save {amount} a year",
+      "insteadOf": "instead of {price}",
+      "compareHide": "Hide comparison"
     },
     "terms": {
       "renewYearly": "The subscription renews automatically every year at the same price until you cancel it.",
@@ -4501,7 +4526,8 @@
       "transferMonthly": "By bank transfer you pay a month ahead, {percent} % more than by card. Nothing renews by itself: 14 and 3 days before the end we e-mail you a new proforma with a QR code.",
       "transferCzkOnly": "Bank transfer is available in CZK only.",
       "vat": "Prices exclude VAT.",
-      "once": "A one-off payment doesn't renew. We send a reminder before the period ends, and you can pay again then."
+      "once": "A one-off payment doesn't renew. We send a reminder before the period ends, and you can pay again then.",
+      "vatPack": "Prices exclude tax."
     },
     "transfer": {
       "title": "Bank transfer payments",
@@ -4556,7 +4582,8 @@
       "price_not_configured": "This item can't be bought by card yet. Try again later or pay by bank transfer.",
       "invalid_quantity": "Choose a quantity from 1 to 20.",
       "once_not_offered": "One-off card payments aren't offered yet.",
-      "currency_not_offered": "This item isn't offered in this currency yet."
+      "currency_not_offered": "This item isn't offered in this currency yet.",
+      "bank_transfer_not_offered": "Bank transfer isn't offered to companies in your country. Please pay by card."
     },
     "portalHint": "In the payment portal you can change your card or billing details and download invoices.",
     "sub": {
@@ -4672,13 +4699,19 @@
         "transfer": "By transfer we issue a proforma, {percent} % more than by card. Packs are credited once the payment arrives.",
         "transferCzkOnly": "Bank transfer is in CZK only.",
         "business": "Packs and add-ons are sold to businesses with an IČO or an EU VAT ID.",
-        "vat": "Prices exclude VAT."
+        "vat": "Prices exclude VAT.",
+        "businessPack": "Packs and add-ons are sold to businesses only: in the EU with a valid VAT ID, elsewhere with the company's registration or tax number.",
+        "vatPack": "Prices exclude tax."
       },
       "heldTitle": "Your packs",
       "heldLeft": "{left} of {units} left, bought {date}",
       "packSuccess": "Payment received. The pack will be credited in a moment.",
       "packCanceled": "The pack payment was canceled. Nothing was charged.",
-      "currency": "Currency"
+      "currency": "Currency",
+      "cardTrial": "You can add more by card once the trial ends and the subscription is paid for the first time.",
+      "cardNotPriced": "This add-on isn't offered by card in {currency} yet.",
+      "cardNeedsPlan": "An add-on by card is billed with your plan's subscription, so you need a plan paid by card first.",
+      "cardPickPlan": "Choose a plan"
     },
     "portalHintPaddle": "In the Paddle portal you can change your card or billing details and download invoices."
   },
@@ -4703,7 +4736,9 @@
       "aboutYouLegend": "About you (optional)",
       "managesClientsLabel": "I keep the books for clients",
       "isTeacherLabel": "I am a teacher",
-      "trialNote": "{days, plural, one {# day} other {# days}} of {plan} free, no card. It starts once you enter your company ID (IČO), then you carry on with the Free plan."
+      "trialNote": "{days, plural, one {# day} other {# days}} of {plan} free, no card. It starts once you enter your company ID (IČO), then you carry on with the Free plan.",
+      "companyNamePlaceholderGeneric": "{person} or {company}",
+      "companyNameHintGeneric": "Self-employed? Your own name is enough. You add your company IDs and billing details in the next step."
     },
     "login": {
       "title": "Log in",
@@ -5395,7 +5430,6 @@
     "metaDescription": "Billanta pricing: Free with 10 documents a month, Start from {start}, Plus with AI from {plus} and Business for teams. No card needed, prices excl. VAT.",
     "yearly": "Yearly",
     "monthly": "Monthly",
-    "yearlySave": "2 months free",
     "currency": "Currency",
     "period": "Billing",
     "perMonth": "/ month",
@@ -5423,6 +5457,7 @@
       "start": {
         "name": "Start",
         "tagline": "For freelancers who invoice regularly",
+        "taglinePack": "For freelancers who invoice regularly",
         "cta": "Choose Start",
         "features": {
           "unlimited": "Unlimited documents",
@@ -5561,7 +5596,9 @@
         },
         {
           "q": "Do the prices include VAT?",
-          "a": "No, all prices are shown excluding VAT."
+          "qOther": "Do the prices include tax?",
+          "a": "No, all prices are shown excluding VAT.",
+          "aOther": "No, all prices are shown excluding tax."
         },
         {
           "q": "Can I change or cancel my plan at any time?",
@@ -5606,7 +5643,9 @@
         "packs": "Packs don't expire and are used only after the plan's monthly limit runs out.",
         "recurring": "Monthly add-ons are paid while you use them, and you can cancel them any time.",
         "payment": "By card you pay once or with your subscription. By bank transfer against a proforma in Czech koruna, {percent} % more.",
-        "business": "Paid plans and add-ons are sold to businesses with an IČO or an EU VAT ID. Prices exclude VAT."
+        "business": "Paid plans and add-ons are sold to businesses with an IČO or an EU VAT ID. Prices exclude VAT.",
+        "paymentCard": "By card you pay once or with your subscription.",
+        "businessPack": "Paid plans and add-ons are sold to businesses only: in the EU with a valid VAT ID, elsewhere with the company's registration or tax number. Prices exclude tax."
       },
       "packs": {
         "documents": {
@@ -5665,7 +5704,13 @@
       "documents": "Then {price} for every 10 more",
       "ai_credits": "50 more for {price}",
       "api_requests": "10,000 more for {price}"
-    }
+    },
+    "yearlySavePercent": "save {percent}%",
+    "yearlySaveUpTo": "save up to {percent}%",
+    "savePerYear": "You save {amount} a year",
+    "insteadOf": "instead of {price}",
+    "trialNotePack": "{days, plural, one {# day} other {# days}} of {plan} free, once per company. Then the company moves to Free by itself and the data stays.",
+    "vatNotePack": "Prices exclude tax. Change or cancel your plan any time."
   },
   "cookies": {
     "banner": {
@@ -6214,7 +6259,8 @@
       "previewPdf": "PDF preview (draft, without number and payment QR)",
       "ksefHint": "The invoice as an FA(3) file. Upload it yourself in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta does not send it to KSeF.",
       "hybridPdfHint": "The invoice PDF with the e-invoice XML (EN 16931) inside. A German customer accepts it as an e-invoice and reads the data automatically. XRECHNUNG profile for public buyers with a Leitweg-ID.",
-      "makeRecurring": "Make recurring"
+      "makeRecurring": "Make recurring",
+      "ublHintGeneric": "Also as a UBL e-invoice file (Peppol BIS 3.0). Sending over the Peppol network is in the works."
     },
     "confirm": {
       "back": "Back",
@@ -6468,7 +6514,8 @@
         "precedingMissing": "the credit note does not reference the original invoice it corrects"
       },
       "sealedTitle": "This document can’t be sent over Peppol",
-      "sealed": "It contains data encrypted in your browser. The law requires the sent e-invoice (XML) to stay archived on the server in readable form, which isn’t possible for an encrypted document. Send it by email or link; only documents without encrypted data go over Peppol."
+      "sealed": "It contains data encrypted in your browser. The law requires the sent e-invoice (XML) to stay archived on the server in readable form, which isn’t possible for an encrypted document. Send it by email or link; only documents without encrypted data go over Peppol.",
+      "introGeneric": "You may want to send this as a UBL e-invoice over the Peppol network. An access point would reject or flag it because of:"
     },
     "requirements": {
       "title": "Fill in the mandatory details before issuing",
@@ -10014,7 +10061,8 @@
       "toc": "Contents",
       "langOnlyTitle": "This guide is not written in this language yet",
       "langOnlyText": "“{name}” has not been written in this language yet. You can read it in English.",
-      "langOnlyEn": "Open the English version"
+      "langOnlyEn": "Open the English version",
+      "invoiceCtaTextAbroad": "Issue an invoice with the right due date and your customer's details, no account needed. With a Billanta account your invoices are saved, payments are tracked and your accountant gets the records."
     },
     "calculators": {
       "indexTitle": "Calculators and tools for businesses",
@@ -10313,7 +10361,9 @@
             "Names are searched in ARES and RPO. For companies from other countries, pick their register.",
             "In Billanta the customer is filled in from the IČO or VAT number right on the invoice."
           ],
-          "howTitle": "How it works"
+          "howTitle": "How it works",
+          "nameAbroad": "Company lookup by VAT number or name",
+          "descriptionAbroad": "Check a VAT number in the EU VIES register or find a company by name in a business register, before you invoice it."
         },
         "iban": {
           "name": "Account number to IBAN",
@@ -10370,7 +10420,8 @@
             "Holidays are worked out for each year, Good Friday and Easter Monday included.",
             "Between businesses, Czech and Slovak law allow a term over 60 days only when it is expressly agreed and not grossly unfair to the creditor."
           ],
-          "howTitle": "How it works"
+          "howTitle": "How it works",
+          "descriptionAbroad": "Work out an invoice due date from the issue date and the payment term, with weekends and public holidays flagged."
         },
         "szco": {
           "name": "Slovak sole trader tax",
@@ -10726,7 +10777,7 @@
         }
       },
       "abroad": {
-        "section": "Czech and Slovak calculators"
+        "section": "Rules in other countries"
       }
     },
     "guides": {
@@ -11705,8 +11756,9 @@
       },
       "abroad": {
         "title": "Guides",
-        "lead": "Guides for a business anywhere come first, the ones about Czech and Slovak rules below.",
-        "section": "Czech and Slovak guides"
+        "lead": "Guides for a business in {country} and for a business anywhere.",
+        "section": "Rules in other countries",
+        "leadNeutral": "Guides that work for a business anywhere."
       }
     },
     "invoiceChecklist": {
@@ -12157,7 +12209,8 @@
       "body": "A new company gets {welcome} credits right after signing up. You get as many credits as it pays in CZK for its first plan payment, up to {reward}. We add them after the second monthly payment, or 30 days after a yearly payment. 1 credit = 1 CZK.",
       "copy": "Copy",
       "copied": "Copied",
-      "code": "Code: {code}"
+      "code": "Code: {code}",
+      "bodyGeneric": "A new company gets {welcome} credits right after signing up. You get credits for its first plan payment, up to {reward} – that is one month of the Plus plan. We add them after the second monthly payment, or 30 days after a yearly payment. Credits pay the Start, Plus or Business plan."
     },
     "stats": {
       "balance": "Balance",
@@ -12223,7 +12276,8 @@
       "copy": "Copy link",
       "copied": "Copied",
       "more": "How referrals work",
-      "dismiss": "Hide"
+      "dismiss": "Hide",
+      "bodyGeneric": "Send the link to someone who runs a business. They get {welcome, plural, one {# credit} other {# credits}} when they sign up, and you get up to {reward, plural, one {# credit} other {# credits}} once they start paying for a plan. {reward} credits pay a month of the Plus plan."
     },
     "qr": {
       "title": "A QR code with your link",
@@ -12398,8 +12452,16 @@
     "aiReviewed": "This article was drafted with the help of AI and reviewed by a person before publishing. If you spot a mistake, <contact>let us know</contact>.",
     "toc": "Contents",
     "abroad": {
-      "lead": "Our articles cover Czech and Slovak deadlines and rules. Other countries have their own.",
+      "lead": "Articles on invoicing, taxes and deadlines. The ones for your country and the ones that hold everywhere come first.",
       "section": "Czech and Slovak articles"
+    },
+    "postCountryNote": "This article describes the rules in {country}.",
+    "countries": {
+      "other": "Articles for other countries",
+      "noneForYou": "No articles about {country} yet. Articles for other countries are listed below.",
+      "general": "For every country",
+      "pageTitle": "Blog: {country}",
+      "pageLead": "Articles on invoicing, taxes and deadlines in {country}."
     }
   },
   "adminBlog": {
@@ -12444,7 +12506,10 @@
       "sources": "Sources",
       "sourcesPlaceholder": "Title | https://…  (one per line)",
       "facts": "Facts",
-      "factsHint": "Material for the checks: every number in the text must appear here or in a source title. Empty = numbers not checked."
+      "factsHint": "Material for the checks: every number in the text must appear here or in a source title. Empty = numbers not checked.",
+      "country": "Country",
+      "countryPlaceholder": "CZ, DE, US…",
+      "countryHint": "The country whose rules the article describes. Leave empty for an article that holds everywhere."
     },
     "warningsTitle": "The checks found problems",
     "warningsAfterSave": "Warnings are recomputed when you save.",
@@ -12501,7 +12566,8 @@
       "allWritten": "Every topic of this type already has a post in that language.",
       "published": "The post passed every check and is live.",
       "badge": "auto"
-    }
+    },
+    "countryAll": "all countries"
   },
   "unsubscribe": {
     "title": "Unsubscribe",
@@ -12672,6 +12738,11 @@
         "ico_required": "Add your company ID in Settings → Company first.",
         "generic": "Could not send the request. Please try again."
       }
+    },
+    "abroad": {
+      "lead": "Accountants and bookkeeping firms that work with Billanta. Pick a service and contact them directly.",
+      "empty": "No accountant from {country} is listed yet. Are you an accountant there? Be the first.",
+      "emptyCta": "Get listed as an accountant"
     }
   },
   "companyLookup": {
@@ -13631,7 +13702,15 @@
         "Or flat-rate expenses as a percentage of income, with an estimate of tax and insurance in the app.",
         "In Slovakia, flat-rate expenses and an estimate of tax and contributions for the self-employed.",
         "Always check your own situation with an accountant, who can see your invoicing data straight from Billanta."
-      ]
+      ],
+      "abroad": {
+        "title": "Know where you stand against the limits",
+        "body": "Billanta shows how much you have invoiced this year, so you can see when you get close to a VAT or tax limit in your country.",
+        "points": [
+          "Which tax regime suits you depends on your country’s rules.",
+          "Always check your own situation with an accountant, who can see your invoicing data straight from Billanta."
+        ]
+      }
     },
     "linksTitle": "Read on",
     "links": {
@@ -13670,7 +13749,13 @@
         "q": "How do I get a promo code for my followers?",
         "a": "Write to us. We issue the codes ourselves once we agree on the terms, and then you just share them, for example as a QR code from this page."
       }
-    ]
+    ],
+    "faqAbroad": {
+      "1": {
+        "q": "Can I invoice a foreign agency in another currency?",
+        "a": "Yes, if you agree on it. You pick the currency on each invoice. Ask your accountant which exchange rate your country’s rules want for tax."
+      }
+    }
   },
   "events": {
     "seoTitle": "Billanta for meetups, coworkings and communities",
@@ -13895,7 +13980,10 @@
       ],
       "mailSubject": "Billanta for our course",
       "contactTitle": "Get a code for your next course",
-      "contactBody": "Tell us when the course starts and how many participants it has. We send the code, a poster and the lessons ahead of the first session."
+      "contactBody": "Tell us when the course starts and how many participants it has. We send the code, a poster and the lessons ahead of the first session.",
+      "abroad": {
+        "lead": "For retraining courses, start-up programmes and incubators. Participants issue their first invoice during the course, free of charge, with a code you hand out in the first session."
+      }
     },
     "coworkings": {
       "eyebrow": "For coworkings",
@@ -14198,7 +14286,12 @@
       ],
       "mailSubject": "Billanta for our hosting customers",
       "contactTitle": "Get a code for your customers",
-      "contactBody": "Tell us about your hosting and your customers. We will send a code, a QR code and a short text you can use."
+      "contactBody": "Tell us about your hosting and your customers. We will send a code, a QR code and a short text you can use.",
+      "abroad": {
+        "faq": {
+          "0": "No. Any game server, web or VPS host whose customers run a business is welcome."
+        }
+      }
     },
     "sellers": {
       "eyebrow": "For e-commerce platforms",
@@ -14260,7 +14353,13 @@
       ],
       "mailSubject": "Billanta for our merchants",
       "contactTitle": "Get a code for your merchants",
-      "contactBody": "Tell us about your platform and your merchants. We will send a code, a QR code and a short text you can use."
+      "contactBody": "Tell us about your platform and your merchants. We will send a code, a QR code and a short text you can use.",
+      "abroad": {
+        "faq": {
+          "0": "For e-shop platforms, marketplaces, payment gateways, e-commerce agencies and anyone else who works with merchants."
+        },
+        "selling": "Selling abroad means invoices in foreign currencies and the right exchange rate for VAT."
+      }
     }
   },
   "adminPosters": {
@@ -14629,15 +14728,16 @@
       "pages": {
         "first": {
           "title": "Your first invoice",
-          "body": "What an invoice must contain in Czechia and Slovakia, and how to issue one step by step."
+          "body": "What an invoice must contain and how to issue one step by step.",
+          "bodyAbroad": "What an invoice must contain and how to issue one step by step."
         },
         "beginners": {
           "title": "Invoicing for beginners",
-          "body": "Not a VAT payer, the first customer, numbering, payments and reminders."
+          "body": "Invoicing without tax registration, the first customer, numbering, payments and reminders."
         },
         "advanced": {
           "title": "Invoicing for advanced users",
-          "body": "VAT payers, reverse charge, foreign customers, recurring invoices and the API."
+          "body": "Tax on invoices, foreign customers, recurring invoices and the API."
         },
         "schools": {
           "title": "For schools",
@@ -15177,7 +15277,11 @@
         },
         "contacts": {
           "title": "Contacts from the register",
-          "body": "Add a new customer by IČO and the details load from the business register. No retyping."
+          "body": "Add a new customer by IČO and the details load from the business register. No retyping.",
+          "abroad": {
+            "title": "Contacts you enter once",
+            "body": "Add a customer once and their details fill in on every next invoice. No retyping."
+          }
         },
         "tailored": {
           "title": "An app that fits your role",
@@ -15446,7 +15550,8 @@
         "tax_rates": "Tax and VAT rates",
         "limits": "Limits (VAT, flat tax, cash)",
         "deadlines": "Tax deadlines",
-        "sk_einvoicing": "Slovak e-invoicing 2027"
+        "sk_einvoicing": "Slovak e-invoicing 2027",
+        "einvoicing": "E-invoicing outside Czechia and Slovakia"
       },
       "consent": "I agree to receive Billanta e-mail updates about changes to taxes, limits, deadlines and e-invoicing at this address. I can withdraw this consent at any time with the link in every e-mail.",
       "privacy": "Processing is described in the <link>Privacy Policy</link>. The subscription starts only after you confirm it from the e-mail.",
@@ -15489,6 +15594,14 @@
         "consent_required": "Consent is needed to subscribe.",
         "user_not_found": "Account not found.",
         "failed": "Saving failed."
+      },
+      "hintGeneric": "A short e-mail when tax rates, thresholds, tax deadlines or e-invoicing rules change in your country. It is a commercial communication, so it is sent only with your consent.",
+      "topicsPack": {
+        "tax_rates": "{tax} rates",
+        "limits": "{tax} registration thresholds",
+        "deadlines": "Tax deadlines",
+        "einvoicing": "E-invoicing rules ({country})",
+        "sk_einvoicing": "Slovak e-invoicing 2027"
       }
     }
   },
@@ -15891,6 +16004,11 @@
       "eshop": "Small e-shops and stores – from handmade goods to specialist products.",
       "cleaning": "Cleaning companies, home and garden maintenance, window cleaning and other services around the house.",
       "other": "Other sole traders and companies that do not fit the other trades."
+    },
+    "abroad": {
+      "lead": "Companies and freelancers that invoice with {site} and chose to be listed. Browse by country and trade.",
+      "empty": "No company from {country} is listed yet. Invoicing with Billanta? Be the first: switch on your directory listing in Settings → Public profile.",
+      "emptyTrade": "Nobody from {country} is listed in this trade yet. Invoicing with Billanta? Switch on your directory listing."
     }
   },
   "invoiceTemplates": {
@@ -17291,7 +17409,8 @@
       "locked": "Locked documents are skipped.",
       "done": "{n, plural, one {# document encrypted} other {# documents encrypted}}.",
       "nothing": "There was nothing to encrypt.",
-      "failed": "Encryption failed. Documents already encrypted stay encrypted."
+      "failed": "Encryption failed. Documents already encrypted stay encrypted.",
+      "losesGeneric": "For encrypted documents only your browser creates the PDF and UBL. The server attaches them to an email only when the file from your browser passes through it once, and it does not store it. Text search runs only in your browser after unlock."
     },
     "editor": {
       "lockedTitle": "This document is encrypted",
@@ -17304,7 +17423,8 @@
       "sealOffHint": "The document is saved without encryption, as before.",
       "aiConsent": "Send this text to AI – it goes to the server and the AI provider once and is not stored",
       "aiConsentHint": "The server does not store or log the text. Whatever AI returns is encrypted in your browser when you save. The consent covers this one run only.",
-      "amountsPartlyPaid": "Encrypted amounts can't be saved with a partial payment. Clear the paid amount and mark the document as paid once it is paid."
+      "amountsPartlyPaid": "Encrypted amounts can't be saved with a partial payment. Clear the paid amount and mark the document as paid once it is paid.",
+      "sealOnHintGeneric": "Only you and members with the key will see line descriptions and notes. Your browser creates the PDF and UBL; item suggestions are matched in your browser only."
     },
     "actions": {
       "blocked": "The encrypted texts could not be opened. Unlock the vault with the right key and try again.",
@@ -17323,7 +17443,11 @@
       "isdocLocal": "Your browser creates the ISDOC, the server never sees the encrypted texts.",
       "attachOnce": "Attach PDF/ISDOC – the file passes through the server once to be sent and is not stored",
       "attachOnceHint": "Your browser creates the PDF and ISDOC. The server passes them to the customer in this one email and does not store or log them.",
-      "ublLocal": "Your browser creates the UBL, the server never sees the encrypted texts."
+      "ublLocal": "Your browser creates the UBL, the server never sees the encrypted texts.",
+      "sendHintGeneric": "This document is encrypted, so the server cannot make the PDF itself. Depending on your Confidential mode settings, the link goes now and the PDF from your browser, or only the link goes.",
+      "passFilesWaitingGeneric": "This document waits for a browser to make the PDF, and the attachments must not wait on the server. Also tick Attach PDF to send everything at once, or send the email without them.",
+      "attachOnceGeneric": "Attach PDF – the file passes through the server once to be sent and is not stored",
+      "attachOnceHintGeneric": "Your browser creates the PDF. The server passes it to the customer in this one email and does not store or log it."
     },
     "categories": {
       "recommended": "Recommended",
@@ -17342,6 +17466,17 @@
         "changes": [
           "Your browser creates the PDF, ISDOC and UBL",
           "PDF/ISDOC email attachment: your browser creates the file, it passes through the server once and is not stored"
+        ],
+        "losesGeneric": [
+          "Sending over Peppol: a document with encrypted text can’t go over Peppol, because the law requires the sent XML to stay archived on the server in readable form",
+          "Text search and item suggestions on the server (your browser handles them after unlock)",
+          "AI prefill without an explicit click (the text passes the server to AI once, only when you confirm, and is not stored)",
+          "Public link: your client sees the full text only through the link with the key from the document detail. A link without the key (e.g. from an automatic reminder) shows it only on a device where the client opened the full link before",
+          "Readable texts in the server’s CSV exports (they show “[Důvěrný obsah]”; your browser builds the export with decrypted texts)"
+        ],
+        "changesGeneric": [
+          "Your browser creates the PDF and UBL",
+          "PDF email attachment: your browser creates the file, it passes through the server once and is not stored"
         ]
       },
       "attachments": {
@@ -17377,6 +17512,14 @@
           "The customer copied onto each document and its contact person are encrypted the same way.",
           "Company ID, VAT ID and country stay readable for registers, the VAT check and the QR payment. The email stays readable unless you encrypt it on the contact.",
           "Older contacts stay readable until you encrypt them with Encrypt existing contacts."
+        ],
+        "losesGeneric": [
+          "Contact search and suggestions run only in your browser",
+          "Bank payment matching by payer name does not see encrypted names (matching by variable symbol still works)",
+          "Encrypted contact email: the server sends nothing to it, so you send the invoice from your own mailbox or by link",
+          "The server cannot create the PDF of a document with an encrypted customer",
+          "Reminders contain only the document number, amount and link",
+          "Sending over Peppol: a document with an encrypted customer can’t go over Peppol (the sent XML must stay archived on the server in readable form)"
         ]
       },
       "amounts": {
@@ -17404,6 +17547,12 @@
           "Accountant exports (CSV, Pohoda, Money S3), VAT returns and reports, the tax-return basis, the year summary, the income tax return and the ČSSZ and health insurance overviews are built by your browser once you unlock the vault. A document it cannot open stops the file",
           "The dashboard and the period report add the sealed documents while the vault is unlocked",
           "Net income and the flat-rate tax calculator's prefill are computed by your browser once you unlock the vault",
+          "Recurring invoices copy the encrypted amounts unchanged"
+        ],
+        "changesGeneric": [
+          "PDF, UBL and the QR payment are made by your browser, and on the client link by the client's browser",
+          "CSV exports and VAT reports are built by your browser once you unlock the vault. A document it cannot open stops the file",
+          "The dashboard and the period report add the sealed documents while the vault is unlocked",
           "Recurring invoices copy the encrypted amounts unchanged"
         ]
       },
@@ -17670,7 +17819,8 @@
       "progress": "Encrypting… {n}",
       "done": "{n, plural, one {# contact encrypted} other {# contacts encrypted}}.",
       "nothing": "There was nothing to encrypt.",
-      "failed": "Encryption failed. Contacts already encrypted stay encrypted."
+      "failed": "Encryption failed. Contacts already encrypted stay encrypted.",
+      "losesGeneric": "Contact search then runs only in your browser, and the server can no longer create the PDF for these customers."
     },
     "emailSealed": "The customer’s email is encrypted, so the server sends nothing to it. Send the invoice from your own mailbox or copy the client link.",
     "sealAmounts": {
@@ -17685,7 +17835,8 @@
       "progress": "Encrypting… {n}",
       "done": "{n, plural, one {Encrypted the amounts of # document} other {Encrypted the amounts of # documents}}.",
       "nothing": "Nothing to encrypt.",
-      "failed": "Encryption failed. Documents already encrypted stay encrypted."
+      "failed": "Encryption failed. Documents already encrypted stay encrypted.",
+      "losesGeneric": "The server then won’t create PDFs or exports for these documents; your browser builds them once you unlock the vault. A paid document stays paid."
     },
     "amounts": {
       "paidSealed": "The document's amounts are encrypted, so this records a payment in full. Add a partial payment or a fee under Payments on the document page.",
@@ -18542,7 +18693,7 @@
     "unitPrice": "Unit price",
     "amount": "Amount",
     "subtotal": "Total excl. {tax}",
-    "taxAmount": "{tax} {rate}%",
+    "taxAmount": "{Tax} {rate}%",
     "total": "Total due",
     "taxFallback": "tax",
     "noRate": "{country} has no single national rate, so the sample shows no tax. The rate depends on the state or region.",
@@ -18569,10 +18720,10 @@
       "line_description": "Description of the goods or services",
       "line_quantity": "Quantity",
       "line_unit_price": "Unit price",
-      "tax_rate_per_line": "{tax} rate on each line",
-      "tax_amount_per_rate": "{tax} amount for each rate",
+      "tax_rate_per_line": "{Tax} rate on each line",
+      "tax_amount_per_rate": "{Tax} amount for each rate",
       "total_with_tax": "Total including {tax}",
-      "tax_in_local_currency": "{tax} in the local currency",
+      "tax_in_local_currency": "{Tax} in the local currency",
       "document_title": "Document title (e.g. \"Tax invoice\")"
     },
     "when": {
@@ -18589,7 +18740,15 @@
     "homeCurrency": "On an invoice in another currency, show the {tax} in {currency} too.",
     "cta": "Create an invoice for {country}",
     "disclaimer": "The rules are a summary checked on {date}. They are not tax advice.",
-    "more": "More about invoicing in {country}"
+    "more": "More about invoicing in {country}",
+    "idTerms": {
+      "company": "Company ID",
+      "register": "Register number",
+      "vat": "{Tax} number",
+      "tax": "Tax number",
+      "provincial_tax": "Provincial tax number",
+      "branch": "Head office or branch"
+    }
   },
   "countryLanding": {
     "metaTitle": "Invoicing software for {country}: {tax} and invoice rules",
@@ -18598,11 +18757,11 @@
     "lead": "A summary of the invoice rules in {country}: the currency, {tax} rates, the numbers a business uses and what every invoice must show. Below is a sample invoice with made-up details.",
     "glanceTitle": "At a glance",
     "currency": "Currency",
-    "taxRates": "{tax} rates",
+    "taxRates": "{Tax} rates",
     "noNationalRate": "No nationwide rate, the state or region sets it",
     "noTax": "No VAT or sales tax",
     "ids": "Business and tax numbers",
-    "registration": "{tax} registration limit",
+    "registration": "{Tax} registration limit",
     "dateFormat": "Date format",
     "einvoicingTitle": "E-invoicing",
     "einvoicingFrom": "{scope}: {model}, from {from}",
@@ -18749,7 +18908,9 @@
     "checked": "Figures and sources last checked on {date}.",
     "index": {
       "title": "Tools by country",
-      "lead": "Rules differ from country to country. These tools each follow one country's law or one central bank's rate list, and say which one at the top of the page."
+      "lead": "Rules differ from country to country. These tools each follow one country's law or one central bank's rate list, and say which one at the top of the page.",
+      "country": "Country",
+      "choose": "Pick a country"
     },
     "rates": {
       "name": "{bank} exchange rates",
@@ -19564,13 +19725,6 @@
     "guidesHint": "Crypto tax by country"
   },
   "countryAware": {
-    "accountants": {
-      "lead": "Accountants and bookkeeping firms that work with Billanta. So far they are all based in Czechia and Slovakia; many of them also work remotely. Pick a service and contact them directly."
-    },
-    "directory": {
-      "otherTitle": "Only Czech and Slovak companies for now",
-      "otherBody": "The directory lists companies registered in Czechia and Slovakia. You can still invoice from Billanta in your country – the directory will follow once it opens for more countries."
-    },
     "templates": {
       "legacyTitle": "Invoice templates for {country}",
       "legacyLead": "The templates on this page follow the law of another country. The version for {country} is in the matching language.",
@@ -19581,7 +19735,99 @@
     "reminders": {
       "indexLead": "Letters for an overdue invoice, from a friendly reminder to a firm demand for payment. The generator below fills them in for you – copy the text into an email or download a PDF. No sign-up.",
       "rulesNote": "The letters are general and not legal advice. Late-payment interest, fees and deadlines differ by country, so check your local rules before you rely on them.",
-      "accountPh": "IBAN"
+      "accountPh": "IBAN",
+      "creditorPh": "Your name or company",
+      "debtorPh": "Customer's company name",
+      "items": {
+        "reminder": {
+          "when": [
+            "Send a reminder a few days after the due date, typically 3 to 7 days. The first letter is mainly a nudge that the invoice exists.",
+            "A reminder usually needs no special form. An email is enough unless your contract says otherwise."
+          ],
+          "fields": [
+            {
+              "name": "Invoice number, amount and due date",
+              "text": "So the customer can find and match the payment easily."
+            },
+            {
+              "name": "A note that the payment is late",
+              "text": "In the first reminder a factual mention is enough."
+            },
+            {
+              "name": "New deadline and payment details",
+              "text": "A specific date and the account number, ideally with the invoice number as the payment reference."
+            },
+            {
+              "name": "A request to get in touch if already paid",
+              "text": "Payments and reminders cross in the post. A polite line avoids a pointless argument."
+            }
+          ],
+          "pitfalls": [
+            "Check your bank statement before sending. A reminder for a paid invoice hurts the relationship.",
+            "Keep it factual and free of threats. The firmer tone belongs in the demand for payment.",
+            "A new deadline in a reminder does not move the original due date."
+          ]
+        },
+        "demand": {
+          "when": [
+            "Send a demand for payment when the reminder didn't work, usually 2 to 4 weeks after the due date.",
+            "It tells the debtor that on top of the amount owed you may claim late-payment interest and recovery costs, where your contract or the law of your country allows them."
+          ],
+          "fields": [
+            {
+              "name": "Amount owed and the invoice",
+              "text": "Invoice number, amount and the due date that was missed."
+            },
+            {
+              "name": "Late-payment interest",
+              "text": "Whether you can claim interest, and at what rate, depends on your contract and the law of your country. Check both before you name a figure."
+            },
+            {
+              "name": "Costs of recovering the debt",
+              "text": "Some countries let a business claim a fixed recovery fee from another business. Claim it only where the law allows it."
+            },
+            {
+              "name": "New deadline and payment details",
+              "text": "A specific date by which the payment must arrive, and where to send it."
+            }
+          ],
+          "pitfalls": [
+            "Where interest applies, it usually runs from the day after the due date, not from the date of the reminder.",
+            "If your contract sets its own interest rate or a penalty, refer to the contract.",
+            "Fees the law allows between businesses usually cannot be claimed from consumers."
+          ]
+        }
+      },
+      "letter": {
+        "reminderFirm": {
+          "greeting": "Hello,",
+          "body": [
+            "invoice no. {invoice} for {amount} was due on {due} and remains unpaid. The payment has been overdue since {dayAfter}.",
+            "We ask you to pay {pay} by {deadline} at the latest.",
+            "If the payment doesn't arrive by then, we will claim late-payment interest where the law or our agreement allows it."
+          ]
+        },
+        "demandPolite": {
+          "greeting": "Hello,",
+          "body": [
+            "despite our reminder, we still haven't received payment of invoice no. {invoice} for {amount}, due on {due}.",
+            "We therefore ask you to pay {pay} by {deadline} at the latest.",
+            "Please note that the payment has been overdue since {dayAfter} and that, on top of the amount owed, we may claim late-payment interest where the law or our agreement allows it.",
+            "If you are having trouble paying, please get in touch. We are happy to agree on a solution."
+          ]
+        },
+        "demandFirm": {
+          "greeting": "Hello,",
+          "body": [
+            "we demand payment of invoice no. {invoice} for {amount}, which was due on {due}. The payment has been overdue since {dayAfter}.",
+            "Pay the amount owed {pay} by {deadline} at the latest.",
+            "On top of the amount owed, we claim late-payment interest and the costs of recovering the debt, to the extent the law or our agreement allows.",
+            "If the payment doesn't arrive by then, we will pass the debt on for collection."
+          ]
+        }
+      },
+      "preActionTitle": "{name}: a letter under Czech law",
+      "preActionText": "A pre-action notice is a step that Czech civil procedure requires before a lawsuit. In {country} the rules before going to court are different. For a firm last letter, use the demand for payment."
     },
     "firstInvoice": {
       "lead": "What an invoice usually contains, how to issue one step by step, and which mistakes to avoid. No legal jargon.",
@@ -19593,7 +19839,10 @@
       "mistakes": {
         "buyer": "A typo in the name, address or VAT number delays payment. Copy the details from the customer's own documents.",
         "dates": "A VAT-registered business needs the right supply date and must issue the invoice on time. The deadline depends on the country."
-      }
+      },
+      "contentLead": "A business that is not registered for {tax, select, none {tax} other {{tax}}} usually needs fewer details on its invoices. Billanta checks against your settings that nothing is missing.",
+      "vatShownTitle": "{tax, select, none {Tax} other {{tax}}} on an invoice without registration",
+      "vatShownBody": "If you are not registered for {tax, select, none {tax} other {{tax}}}, leave it off the invoice. If you charge it anyway, you may have to pay it to the tax office."
     },
     "beginners": {
       "topics": {
@@ -19601,16 +19850,35 @@
         "tax": "Your invoices are the basis of your tax return. Keep them together with your expenses for the whole year."
       },
       "vatLead": "Whether you charge VAT, and from what turnover, depends on your country. Below are the rules for your invoices.",
-      "setup": "Business name, address, tax number, bank account and number series. It takes a few minutes."
+      "setup": "Business name, address, tax number, bank account and number series. It takes a few minutes.",
+      "lead": "The basics for freelancers and sole traders who are not registered for {tax, select, none {tax} other {{tax}}}: the first customer, numbering, payments, reminders and when you have to register.",
+      "nonVatTitle": "Not registered for {tax, select, none {tax} other {{tax}}}",
+      "nonVatBody": "You invoice without tax and leave it off the invoice. Some countries ask for a short note saying why; Billanta adds it where the law asks for one.",
+      "vatTitle": "When you have to register for {tax, select, none {tax} other {{tax}}}",
+      "faqNote": {
+        "q": "Do I have to say on the invoice that I do not charge tax?",
+        "a": "It depends on your country. Where the law asks for a note, for example under a small business exemption, Billanta adds it to the invoice for you."
+      }
     },
     "advanced": {
       "vat": "Rates, supply dates and totals by rate for your VAT return.",
       "switch": "Bring contacts and issued invoices over from a CSV export. Numbering carries on where you left off.",
-      "foreignCurrency": "Yes. Pick the currency on the invoice and the exchange rate for the supply date, which you can adjust by hand."
+      "foreignCurrency": "Yes. Pick the currency on the invoice and the exchange rate for the supply date, which you can adjust by hand.",
+      "lead": "For growing companies: tax on invoices, foreign customers, recurring invoices, payment matching, the API, several companies and team roles.",
+      "vatTitle": "Tax on your invoices",
+      "foreign": "Invoices in other currencies, with the exchange rate for the supply date that you can adjust by hand. Invoices can be bilingual too.",
+      "reverseCharge": "For some supplies and for business customers in another EU country the customer accounts for the tax. Billanta asks for their VAT number and adds the required wording.",
+      "reverseChargeFaq": "For a customer with a VAT number from another EU country it offers reverse charge and checks the number in VIES. For domestic cases your law knows, you switch it on for the invoice."
     },
     "search": {
       "reminder": "payment reminder",
       "recurring": "recurring invoice"
+    },
+    "about": {
+      "lead": "Billanta is an online invoicing tool for freelancers and small businesses. It started in Central Europe and is now open to companies from 20 more countries.",
+      "whatBody": "Billanta issues invoices with your country's tax rates and tax IDs, keeps your numbering consistent, matches bank payments and reminds customers who have not paid. You can also dictate an invoice in the app: AI prepares a draft, and it is issued only once you confirm it.",
+      "whoBody": "We build it for freelancers and small businesses who do their own invoicing between client meetings, not for a finance department with its own IT.",
+      "whyBody": "Invoicing always took us longer than it should: copying customer details by hand, tracking invoice numbers, opening a laptop for one line item. We wanted a tool that does that for us and leaves us one job: checking the invoice is right."
     }
   },
   "featureCountry": {
@@ -20134,7 +20402,283 @@
     "pages": {
       "accountants": {
         "exports": "Invoice and expense CSV and UBL e-invoices, without retyping anything.",
-        "exportsAnswer": "CSV of invoices and expenses for any accounting software, and each invoice as a UBL e-invoice (EN 16931)."
+        "exportsAnswer": "CSV of invoices and expenses for any accounting software, and each invoice as a UBL e-invoice (EN 16931).",
+        "directory": "Once we approve your listing in Accountant profile, your firm appears in the accountant directory for your country.",
+        "program": "In Settings → Accountant profile, fill in your directory listing. We review each one by hand, then businesses find you in the accountant directory.",
+        "directoryLink": "Browse the accountant directory",
+        "faq": {
+          "1": "Yes. A tax adviser joins a client’s company the same way an accountant does, with the accountant role, and gets the same exports and reports. The partner programme and the directory listing work the same way.",
+          "4": {
+            "q": "How do I get into the accountant directory?",
+            "a": "In Settings → Accountant profile, fill in your directory listing and send it. We review every listing by hand. Once approved, your firm shows up in the accountant directory for your country."
+          }
+        }
+      }
+    }
+  },
+  "directoryCountry": {
+    "label": "Countries",
+    "home": "{cz} and {sk}",
+    "showing": "Showing:",
+    "others": "Other countries"
+  },
+  "countryTemplates": {
+    "hubTitle": "Invoice templates for {country}",
+    "hubLead": "The documents a business in {country} issues most often, each with a sample in the local currency and tax. Every template opens in the free invoice editor.",
+    "names": {
+      "titled": "{title}",
+      "registered": "Invoice with {tax}",
+      "unregistered": "Invoice without {tax}",
+      "plain": "Invoice",
+      "proforma": "Proforma invoice",
+      "creditNote": "Credit note",
+      "euReverseCharge": "Reverse charge invoice (EU)"
+    },
+    "leads": {
+      "registered": "For a business registered for {tax}: the {tax} rate and amount on the invoice.",
+      "unregistered": "For a business that is not registered for {tax}: no {tax} on the invoice.",
+      "plain": "{country} has no general consumption tax, so the invoice shows the price only.",
+      "proforma": "A request for payment before you deliver. It is not an invoice for tax purposes.",
+      "creditNote": "Reduces or cancels an invoice you already issued, e.g. after a discount or a return.",
+      "euReverseCharge": "A service to a business in another EU country: no {tax} on the invoice, the customer accounts for it."
+    },
+    "when": {
+      "registered": "Use it once your business is registered for {tax} in {country}. Show the rate on each line, the {tax} total and your {tax} number.",
+      "unregistered": "Use it while your business is not registered for {tax}, for example below the registration threshold. Charge no {tax} and add the note the law requires, if there is one.",
+      "plain": "Use it for any sale. The invoice needs no tax line.",
+      "proforma": "Send it when you want to be paid before the work or the delivery. Once the money arrives, issue the invoice for it. A proforma does not replace it.",
+      "creditNote": "Issue it when an invoice was too high or a sale was cancelled. It refers to the original invoice and shows the amount taken back as a negative number.",
+      "euReverseCharge": "Use it for services to a business registered for {tax} in another EU country. You charge no {tax}, the invoice shows both {tax} numbers and the reverse charge note, and the customer accounts for the tax in their country."
+    },
+    "proformaNote": "Proforma – not an invoice for tax purposes. The invoice follows once paid.",
+    "creditNoteNote": "Corrects invoice {ref}: price reduced as agreed.",
+    "unregisteredNote": "Not registered for {tax}.",
+    "noticeTitle": "{name}: a template for Czechia and Slovakia",
+    "noticeText": "This template follows Czech and Slovak tax law and has no counterpart in {country}. The templates for {country} are on the overview.",
+    "noticeCta": "Invoice templates for {country}"
+  },
+  "taxNames": {
+    "salesTax": {
+      "nom": "sales tax",
+      "gen": "sales tax",
+      "dat": "sales tax",
+      "ins": "sales tax"
+    },
+    "consumptionTax": {
+      "nom": "consumption tax",
+      "gen": "consumption tax",
+      "dat": "consumption tax",
+      "ins": "consumption tax"
+    }
+  },
+  "packDeadlines": {
+    "year": "for {year}",
+    "forms": {
+      "vat_return": "{Tax} return",
+      "vat_return_payment": "{Tax} return and payment",
+      "vat_advance_return": "{Tax} advance return",
+      "vat_payment": "{Tax} payment",
+      "vat_prepayment": "{Tax} instalment",
+      "vat_special_prepayment": "Special {tax} prepayment",
+      "vat_annual_summary": "Annual {tax} summary",
+      "ec_sales_list": "EC sales list",
+      "invoice_register": "Invoice register",
+      "income_tax_prepayment": "Income tax prepayment",
+      "income_tax_return": "Income tax return",
+      "income_tax_payment": "Income tax payment",
+      "income_tax_return_payment": "Income tax return and payment",
+      "income_tax_update": "Income update",
+      "income_tax_registration": "Income tax registration",
+      "annual_tax_returns": "Annual tax returns",
+      "corporate_tax_return": "Corporation tax return",
+      "corporate_and_vat_return": "Corporation tax and {tax} returns",
+      "partnership_return": "Partnership return",
+      "employer_return": "Employer payroll tax return",
+      "wage_statements": "Wage statements for employees and the authority",
+      "contractor_payments": "Report of payments to contractors"
+    },
+    "frequency": {
+      "monthly": "monthly",
+      "bimonthly": "every two months",
+      "quarterly": "quarterly",
+      "half_yearly": "half-yearly",
+      "annual": "yearly"
+    },
+    "variants": {
+      "effective_method": "effective method (default)",
+      "flat_rate_method": "net tax rate method",
+      "permanent_extension": "permanent extension",
+      "without_adviser": "without a tax adviser",
+      "efiling": "e-filing",
+      "paper": "on paper",
+      "annual_filers": "annual filers",
+      "eu_trade": "with EU trade",
+      "self_employed": "self-employed",
+      "standard_option": "standard option",
+      "second_instalment": "second payment on account",
+      "march_year_end": "March year end",
+      "december_year_end": "December year end",
+      "final_1": "final, 1st period",
+      "final_2": "final, 2nd period",
+      "preliminary_1": "preliminary, 1st period",
+      "preliminary_2": "preliminary, 2nd period"
+    },
+    "notes": {
+      "at": {
+        "vat_return_monthly": "monthly filers (prior-year turnover over EUR 100,000)",
+        "vat_return_quarterly": "quarterly filers (prior-year turnover up to EUR 100,000)",
+        "ec_sales_list": "monthly filers with intra-EU B2B supplies",
+        "ec_sales_list_quarterly": "quarterly filers with intra-EU B2B supplies",
+        "income_tax_prepayment": "when the tax office has set prepayments"
+      },
+      "au": {
+        "bas_monthly": "businesses that report GST monthly (required from AUD 20 million GST turnover)",
+        "bas_quarterly": "businesses that report GST quarterly",
+        "payg_instalment_annual": "taxpayers the ATO allows to pay PAYG instalments once a year",
+        "income_tax_return": "sole traders and individuals who lodge without a registered tax agent",
+        "income_tax_payment": "individuals who lodged their own return by 31 October and owe tax"
+      },
+      "ca": {
+        "gst_hst_instalment": "annual filers with a 31 December fiscal year-end who must pay instalments",
+        "gst_hst_monthly": "monthly GST/HST filers",
+        "gst_hst_quarterly": "quarterly GST/HST filers on calendar quarters",
+        "income_tax_instalment": "individuals whose net tax owing is over CAD 3,000 (CAD 1,800 in Québec) this year and in one of the two years before",
+        "gst_hst_annual_payment": "individuals with business income, a 31 December fiscal year-end and annual GST/HST filing",
+        "income_tax_balance": "individuals, including the self-employed; those who are not self-employed also file the return by this date",
+        "gst_hst_annual_return": "individuals with business income, a 31 December fiscal year-end and annual GST/HST filing",
+        "t1_return_self_employed": "self-employed individuals and their spouse or common-law partner"
+      },
+      "cy": {
+        "vat_return": "VAT-registered businesses on calendar quarters, for the previous quarter",
+        "ec_sales_list": "businesses with intra-EU B2B supplies (previous month)",
+        "provisional_tax": "self-employed persons and companies with taxable income"
+      },
+      "de": {
+        "vat_return_monthly": "monthly filers (prior-year VAT over EUR 9,000)",
+        "vat_return_monthly_extended": "monthly filers with a permanent extension: the return for the month before last",
+        "vat_return_quarterly": "quarterly filers (prior-year VAT up to EUR 9,000)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "ec_sales_list_quarterly": "intra-EU supplies of goods up to EUR 50,000 per quarter",
+        "vat_return_quarterly_extended": "quarterly filers with a permanent extension (no special prepayment)",
+        "vat_special_prepayment": "monthly filers with a permanent one-month extension (§ 47 UStDV)",
+        "income_tax_prepayment": "when the tax office has set prepayments"
+      },
+      "dk": {
+        "b_tax": "self-employed persons paying B-skat",
+        "vat_return_monthly": "VAT filers with turnover above DKK 50 million",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "vat_return_quarterly": "VAT filers with turnover DKK 5–50 million, and new businesses",
+        "vat_return_half_yearly": "VAT filers with turnover below DKK 5 million"
+      },
+      "ee": {
+        "vat_return_monthly": "all VAT-registered businesses (previous month)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies"
+      },
+      "fi": {
+        "vat_return_monthly": "monthly VAT filers (period two months earlier)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "vat_return_quarterly": "quarterly filers, turnover up to EUR 100,000",
+        "vat_return_annual": "annual filers, turnover up to EUR 30,000"
+      },
+      "gb": {
+        "vat_monthly": "VAT-registered businesses with monthly VAT returns",
+        "vat_quarterly_feb": "VAT-registered businesses with quarters ending February, May, August and November",
+        "self_assessment": "sole traders, partners and others in Self Assessment; also the first payment on account",
+        "vat_quarterly": "VAT-registered businesses with quarters ending March, June, September and December",
+        "vat_quarterly_jan": "VAT-registered businesses with quarters ending January, April, July and October",
+        "self_assessment_poa": "taxpayers who make payments on account",
+        "mtd_itsa_update": "sole traders and landlords in Making Tax Digital for Income Tax (from April 2026, qualifying income over GBP 50,000)",
+        "self_assessment_register": "people who started working for themselves in the last tax year",
+        "self_assessment_paper": "taxpayers who file on paper"
+      },
+      "hk": {
+        "individual_return": "sole proprietors filing on paper; the exact date is on the return the IRD sends you"
+      },
+      "ie": {
+        "vat_rtd": "VAT-registered businesses whose accounting year ends on 31 December",
+        "vat3_bimonthly": "bi-monthly VAT filers who file and pay on ROS (paper filers: the 19th)",
+        "vat3_monthly": "monthly VAT filers who file and pay on ROS",
+        "income_tax": "self-employed individuals, return with the balance and preliminary tax; ROS pay and file usually allows a few more weeks"
+      },
+      "jp": {
+        "income_tax_individual": "individuals, previous calendar year",
+        "consumption_tax_individual": "taxable sole proprietors, previous calendar year",
+        "corporate_tax_march_fy": "corporations with a fiscal year ending 31 March"
+      },
+      "kr": {
+        "vat_final_2": "general taxpayers, July–December of last year",
+        "corporate_tax_dec_fy": "corporations with a December year end",
+        "vat_preliminary_1": "corporations, January–March",
+        "income_tax_individual": "individuals, last year’s income",
+        "vat_final_1": "general taxpayers, January–June",
+        "vat_preliminary_2": "corporations, July–September"
+      },
+      "lt": {
+        "isaf": "all VAT payers (previous month)",
+        "vat_return_monthly": "VAT payers (previous month)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies"
+      },
+      "lu": {
+        "vat_return_monthly": "monthly filers (turnover over EUR 620,000), for the previous month",
+        "vat_return_quarterly": "quarterly filers (turnover EUR 112,000–620,000), for the previous quarter",
+        "ec_sales_list": "businesses with intra-EU B2B supplies, monthly, or quarterly below EUR 50,000 of goods",
+        "vat_return_annual_only": "annual-only filers (turnover below EUR 112,000), for the previous year",
+        "vat_return_annual": "monthly and quarterly filers, for the previous year"
+      },
+      "lv": {
+        "vat_return_monthly": "monthly filers (previous month)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "vat_return_quarterly": "quarterly filers (previous quarter)",
+        "vat_payment_monthly": "monthly filers (previous month)",
+        "vat_payment_quarterly": "quarterly filers (previous quarter)"
+      },
+      "mt": {
+        "ec_sales_list": "businesses with intra-EU B2B supplies (previous month)",
+        "vat_return": "Article 10 registrants with calendar-quarter tax periods",
+        "article_11_declaration": "Article 11 small undertakings, for the previous year",
+        "provisional_tax": "self-employed persons"
+      },
+      "nl": {
+        "vat_return_quarterly": "quarterly VAT filers (the default), for the previous quarter",
+        "ec_sales_list_quarterly": "intra-EU supplies of goods up to EUR 50,000 per quarter",
+        "vat_return_monthly": "monthly VAT filers, for the previous month",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "income_tax_return": "sole traders (zzp), for the previous year; later with an extension"
+      },
+      "nz": {
+        "gst_monthly": "monthly GST filers",
+        "gst_two_monthly": "two-monthly GST filers with periods ending in odd months (January, March …)",
+        "provisional_tax": "people with residual income tax over NZD 5,000 and a 31 March balance date; six-monthly GST filers pay only on 28 October and 7 May",
+        "gst_two_monthly_even": "two-monthly GST filers with periods ending in even months (February, April …)",
+        "terminal_tax": "taxpayers without a tax agent, 31 March balance date",
+        "gst_six_monthly": "six-monthly GST filers with periods ending 31 March and 30 September",
+        "income_tax_return": "self-employed people without a tax agent, 31 March balance date"
+      },
+      "se": {
+        "vat_return_monthly": "monthly VAT filers with turnover up to SEK 40 million",
+        "preliminary_tax": "businesses with F-skatt",
+        "ec_sales_list": "businesses with intra-EU B2B supplies, filed electronically (the 20th on paper)",
+        "vat_return_quarterly": "quarterly VAT filers with turnover up to SEK 40 million",
+        "vat_return_annual_eu": "annual VAT filers (turnover up to SEK 1 million) with EU trade",
+        "vat_return_annual": "annual VAT filers (turnover up to SEK 1 million) without EU trade"
+      },
+      "sg": {
+        "gst_f5_quarterly": "GST-registered businesses with calendar-quarter accounting periods",
+        "form_b": "self-employed persons and partners (an extension of up to 14 days can be requested)"
+      },
+      "th": {
+        "vat_return": "VAT-registered businesses, previous month",
+        "vat_return_efiling": "VAT-registered businesses filing online, previous month",
+        "income_tax_individual": "individuals, previous calendar year",
+        "income_tax_individual_efiling": "individuals filing online, previous calendar year"
+      },
+      "us": {
+        "estimated_tax": "sole proprietors and others who expect to owe USD 1,000 or more",
+        "form_1099_nec": "businesses that paid an independent contractor USD 600 or more (USD 2,000 for payments from 2026)",
+        "form_941": "employers who withhold income tax, Social Security or Medicare tax",
+        "form_w2": "employers",
+        "partnership_s_corp_return": "calendar-year partnerships, multi-member LLCs and S corporations",
+        "income_tax_return": "calendar-year filers, including sole proprietors and single-member LLCs"
       }
     }
   },

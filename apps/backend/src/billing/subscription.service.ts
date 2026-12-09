@@ -15,7 +15,7 @@ import * as schema from "../../drizzle/schema";
 import { platformInvoiceNote, platformVatTreatment } from "@faktur/cz-compliance";
 import { assertBusinessBuyer, businessBuyerStatus, type BuyerEvidence } from "./business-buyer";
 import { checkoutNoticeParams, invoiceLang, recordBuyerCheck, syncStripeCustomer } from "./buyer-evidence";
-import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd, type ProformaMonths } from "./bank-transfer";
+import { bankTransferOffered, platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd, type ProformaMonths } from "./bank-transfer";
 import { planSummary } from "./plan-access";
 import {
   LEGACY_EUR_HIGH_TIER_COUNTRIES,
@@ -156,6 +156,8 @@ export class SubscriptionService {
     const terms = checkoutTerms(t.country);
     return {
       plan,
+      // The registered country: the plan comparison shows the rows true there.
+      country: t.country,
       subscriptionInterval: t.subscriptionInterval,
       // Only while it is the company's live plan; a canceled one has nothing to manage.
       subscription: live
@@ -186,8 +188,8 @@ export class SubscriptionService {
       // "ok", "needs_vies" (checked at purchase) or what to fill in before buying.
       buyer: businessBuyerStatus(t),
       trialOffer: this.trialOffer(t, plan.source),
-      // Proformas are koruna only, which a company locked to another currency does not buy in.
-      bankTransfer: payee && offeredCheckoutCurrency("CZK", t.country)
+      // Proformas are koruna only, for Czech and Slovak companies only.
+      bankTransfer: payee && bankTransferOffered(t.country) && offeredCheckoutCurrency("CZK", t.country)
         ? {
             enabled: true,
             vatRate: payee.vatRate,
@@ -651,6 +653,7 @@ export class SubscriptionService {
     let evidence = null;
     if (!opts.renewal) {
       const t = await this.tenant(db, tenantId);
+      if (!bankTransferOffered(t.country)) throw new BadRequestException("bank_transfer_not_offered");
       // Proformas are in koruna only, so for a company locked to its country's list a transfer would step around it.
       if (!offeredCheckoutCurrency("CZK", t.country)) throw new BadRequestException("currency_not_offered");
       evidence = await assertBusinessBuyer(t);

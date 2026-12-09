@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
+import { ByVisitorMarket } from '@/components/country-resources';
 import { Link } from '@/i18n/navigation';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { CALCULATORS, GUIDES, isPublishedIn } from '@/lib/public-tools';
@@ -26,7 +27,7 @@ export function PageIntro({ eyebrow, title, lead, children }: { eyebrow: string;
   );
 }
 
-export function NumberedSteps({ steps, className }: { steps: { title: string; body: string }[]; className?: string }) {
+export function NumberedSteps({ steps, className }: { steps: { title: string; body: React.ReactNode }[]; className?: string }) {
   return (
     <ol className={cn('mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3', className)}>
       {steps.map(({ title, body }, i) => (
@@ -128,19 +129,19 @@ export async function ToolLinks({
   );
 }
 
-/** "Where to next" between the level and role pages. */
-export function NextPages({ title, items }: { title: string; items: { href: string; title: string; body: React.ReactNode }[] }) {
+/** "Where to next" between the level and role pages. `bodyAbroad` replaces a body about Czech and Slovak rules for a visitor from elsewhere. */
+export function NextPages({ title, items }: { title: string; items: { href: string; title: string; body: React.ReactNode; bodyAbroad?: string }[] }) {
   return (
     <>
       <h2 className="mt-12 text-xl font-bold tracking-tight">{title}</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        {items.map(({ href, title: itemTitle, body }) => (
+        {items.map(({ href, title: itemTitle, body, bodyAbroad }) => (
           <Link key={href} href={href} className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40">
             <p className="flex items-center justify-between gap-2 font-bold">
               {itemTitle}
               <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">{body}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{bodyAbroad ? <ByVisitorMarket home={body} abroad={bodyAbroad} /> : body}</p>
           </Link>
         ))}
       </div>

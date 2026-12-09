@@ -54,7 +54,7 @@ export default async function DashboardHomePage() {
   let time: TimeSummary | null = null;
   let stats: PeriodStats | null = null;
   let usage: Usage | null = null;
-  let referral: { code: string; link: string; welcome: number; reward: number } | null = null;
+  let referral: { code: string; link: string; welcome: number; reward: number; country: string } | null = null;
   let abilities = FULL_ABILITIES;
   let taxReturnYear: number | null = null;
   let taxMarks: TaxDeadlineMarks | null = null;
@@ -99,7 +99,7 @@ export default async function DashboardHomePage() {
       const overview = await apiFetch<{ code: string; program: keyof typeof REFERRAL_REWARDS; stats: { invited: number } }>('/api/v1/referrals').catch(() => null);
       if (overview && overview.stats.invited === 0) {
         const rewards = REFERRAL_REWARDS[overview.program] ?? REFERRAL_REWARDS.friend;
-        referral = { code: overview.code, link: `${SITE_URL}/${locale}/signup?ref=${overview.code}`, ...rewards };
+        referral = { code: overview.code, link: `${SITE_URL}/${locale}/signup?ref=${overview.code}`, ...rewards, country };
       }
     }
     // January to March: the "Podklady pro daňové přiznání" card, only when

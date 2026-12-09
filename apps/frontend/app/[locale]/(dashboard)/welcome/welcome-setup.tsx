@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { InfoHint } from '@/components/info-hint';
 import { toast } from '@/components/toaster';
-import { BUSINESS_PRESETS, presetForModules, TOGGLEABLE_MODULES, type ModuleSet, type ToggleableModule } from '@/lib/business-presets';
+import { BUSINESS_PRESETS, moduleCopyKey, presetForModules, TOGGLEABLE_MODULES, type ModuleSet, type ToggleableModule } from '@/lib/business-presets';
 import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker';
 import { Typeahead } from '@/components/typeahead';
 import { fetchContactSearch } from '@/components/company-lookup';
@@ -14,7 +14,7 @@ import { hasSlowRegistryPart, registryForCountry, type RegistryPart } from '@/li
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 import { partyIdLabel } from '@/lib/country-ui';
-import { isLegacyCountry } from '@faktur/cz-compliance';
+import { countryFeatures, isLegacyCountry } from '@faktur/cz-compliance';
 import { forgetGuestInvoices, readGuestInvoices, type GuestInvoiceBody } from '@/lib/guest-invoices';
 import type { AresPrefill } from '../invoices/new/types';
 import { updateCompany, updateModules } from '../settings/actions';
@@ -60,7 +60,6 @@ export function WelcomeSetup({
   /** Ticked "Spravuji účetnictví pro klienty" at sign-up: land on the accountant profile, not the dashboard. */
   managesClients?: boolean;
 }) {
-  const nextPage = managesClients ? '/settings/accountant-profile' : '/dashboard';
   const t = useTranslations('welcome');
   const tm = useTranslations('settings.modules');
   const tLookup = useTranslations('companyLookup');
@@ -68,6 +67,8 @@ export function WelcomeSetup({
   const locale = useLocale();
   const router = useRouter();
   const [country, setCountry] = useState(suggestedCountry ?? company.country);
+  // The accountant directory lists Czech and Slovak accountants only.
+  const nextPage = managesClients && countryFeatures(country).accountantDirectory ? '/settings/accountant-profile' : '/dashboard';
   const regionName = useMemo(() => {
     const names = new Intl.DisplayNames([locale], { type: 'region' });
     return (code: string) => names.of(code) ?? code;
@@ -318,8 +319,8 @@ export function WelcomeSetup({
                 preset === p.key ? 'border-primary bg-primary/5' : 'border-border hover:bg-accent/50'
               )}
             >
-              <span className="block text-sm font-semibold">{tm(`presets.${p.key}.title`)}</span>
-              <span className="block text-xs text-muted-foreground">{tm(`presets.${p.key}.description`)}</span>
+              <span className="block text-sm font-semibold">{tm(moduleCopyKey(`presets.${p.key}`, 'title', country))}</span>
+              <span className="block text-xs text-muted-foreground">{tm(moduleCopyKey(`presets.${p.key}`, 'description', country))}</span>
             </button>
           ))}
         </div>
@@ -337,7 +338,7 @@ export function WelcomeSetup({
                   key={m}
                   type="button"
                   aria-pressed={on}
-                  title={tm(`items.${m}.description`)}
+                  title={tm(moduleCopyKey(`items.${m}`, 'description', country))}
                   onClick={() => setModules({ ...modules, [m]: !on })}
                   className={choice(on)}
                 >

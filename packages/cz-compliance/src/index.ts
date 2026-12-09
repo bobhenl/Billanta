@@ -22,6 +22,7 @@ export * from './qr-faktura.js';
 export * from './tax-deadlines.js';
 export * from './tax-deadline-marks.js';
 export * from './pack-tax-deadlines.js';
+export * from './pack-deadline-labels.js';
 export * from './foreign-registries.js';
 export * from './company-registers.js';
 export * from './number-format.js';

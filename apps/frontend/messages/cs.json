@@ -306,7 +306,9 @@
           "aOpen": "Ano. Zaregistrovat se mohou i firmy z těchto zemí: {countries}. Faktury mají daňová čísla, sazby DPH a jazyk dané země (nebo angličtinu) a v aplikaci je daňový kalendář té země. Opakované faktury, upomínky, párování plateb, klientský portál i API fungují všude stejně.",
           "aXrechnung": "Německé firmy si stáhnou soubor XRechnung.",
           "aReturns": "Čísla pro své přiznání uvidíte v těchto zemích: {countries}.",
-          "aOnly": "ISDOC, české a slovenské daňové formuláře a exporty do Pohody a Money S3 jsou jen pro české a slovenské firmy."
+          "aOnly": "ISDOC, české a slovenské daňové formuláře a exporty do Pohody a Money S3 jsou jen pro české a slovenské firmy.",
+          "qAbroad": "V kterých zemích můžu Billantu používat?",
+          "aOpenAbroad": "Zaregistrovat se mohou firmy z těchto zemí: {countries}. Faktury mají daňová čísla, sazby DPH a jazyk vaší země (nebo angličtinu) a vidíte daňový kalendář své země. Opakované faktury, upomínky, párování plateb, klientský portál a API fungují všude stejně."
         },
         "isdoc": {
           "q": "Co je ISDOC a proč ho potřebuji?",
@@ -988,7 +990,8 @@
       "dicLabel": "DIČ",
       "reverseChargeLabelGeneric": "Přenesená daňová povinnost",
       "reverseChargeHintGeneric": "Zadejte částku bez DPH. Daň přiznáte i odečtete sami v přiznání k DPH své země.",
-      "reverseChargeRequiredHintGeneric": "U přenesené daňové povinnosti si uložte DIČ dodavatele a číslo dokladu."
+      "reverseChargeRequiredHintGeneric": "U přenesené daňové povinnosti si uložte DIČ dodavatele a číslo dokladu.",
+      "dicLabelGeneric": "DIČ (VAT ID)"
     },
     "noTenant": "Nejdřív je potřeba založit firmu.",
     "loadError": "Výdaje se nepodařilo načíst",
@@ -1918,7 +1921,8 @@
         },
         "company": {
           "title": "Fakturační údaje",
-          "description": "Adresa, IČO, bankovní účet"
+          "description": "Adresa, IČO, bankovní účet",
+          "descriptionGeneric": "Adresa, identifikační čísla, bankovní účet"
         },
         "team": {
           "title": "Tým",
@@ -1987,7 +1991,8 @@
         },
         "companies": {
           "title": "Moje firmy a živnosti",
-          "description": "Přepínání mezi firmami"
+          "description": "Přepínání mezi firmami",
+          "titleGeneric": "Moje firmy"
         },
         "activity": {
           "title": "Historie změn",
@@ -2023,7 +2028,8 @@
         },
         "payoutImports": {
           "title": "Výplaty z platforem",
-          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…",
+          "descriptionGeneric": "Tebex, BuiltByBit, Paddle, Gumroad…"
         },
         "connectedApps": {
           "title": "Propojené aplikace",
@@ -2462,7 +2468,8 @@
         "refused": "Tohle může změnit jen vlastník firmy.",
         "summaryOwn": "jen své: {list}",
         "summaryEditOwn": "upravuje jen své: {list}"
-      }
+      },
+      "emailExampleUser": "ucetni"
     },
     "exports": {
       "title": "Exporty pro účetní",
@@ -2974,15 +2981,18 @@
         },
         "flatTax": {
           "title": "Paušalista / freelancer",
-          "description": "Bez evidence výdajů, s kontrolou plateb v bance a nabídkami."
+          "description": "Bez evidence výdajů, s kontrolou plateb v bance a nabídkami.",
+          "titleGeneric": "Freelancer"
         },
         "tradesman": {
           "title": "Živnostník s výdaji",
-          "description": "Faktury, výdaje a účtenky, banka i cenové nabídky."
+          "description": "Faktury, výdaje a účtenky, banka i cenové nabídky.",
+          "titleGeneric": "Podnikatel s výdaji"
         },
         "withAccountant": {
           "title": "Firma s účetní",
-          "description": "Všechno včetně exportů pro účetní (Pohoda, Money S3, CSV)."
+          "description": "Všechno včetně exportů pro účetní (Pohoda, Money S3, CSV).",
+          "descriptionGeneric": "Všechno včetně exportů pro účetní (CSV)."
         },
         "eshop": {
           "title": "E-shop",
@@ -3005,7 +3015,8 @@
         },
         "reports": {
           "title": "Exporty pro účetní",
-          "description": "CSV a XML pro Pohodu a Money S3 za měsíc, kvartál nebo rok."
+          "description": "CSV a XML pro Pohodu a Money S3 za měsíc, kvartál nebo rok.",
+          "descriptionGeneric": "Exporty CSV pro účetní za měsíc, kvartál nebo rok."
         },
         "ai": {
           "title": "AI asistent",
@@ -3497,7 +3508,8 @@
           "eshop": "E-shopy a obchod",
           "cleaning": "Úklid a údržba",
           "other": "Ostatní služby"
-        }
+        },
+        "byCountry": "Vaše firma se v katalogu zobrazí podle země a oboru. Stránky obcí máme jen pro Česko a Slovensko."
       }
     },
     "import": {
@@ -3507,7 +3519,8 @@
       "template": "Stáhnout šablonu CSV",
       "step1": {
         "title": "Export ze starého systému",
-        "hint": "Stačí obyčejný CSV soubor (oddělený středníkem, čárkou nebo tabulátorem, v UTF-8 i Windows-1250). Názvy sloupců poznáme samy: české, slovenské i anglické."
+        "hint": "Stačí obyčejný CSV soubor (oddělený středníkem, čárkou nebo tabulátorem, v UTF-8 i Windows-1250). Názvy sloupců poznáme samy: české, slovenské i anglické.",
+        "hintGeneric": "Stačí obyčejný CSV soubor v UTF-8 (oddělený středníkem, čárkou nebo tabulátorem). Názvy sloupců poznáme samy: anglické, české i slovenské."
       },
       "sources": {
         "fakturoid": {
@@ -3814,7 +3827,12 @@
         "submit": "Založit firmu",
         "creating": "Zakládám…",
         "nameHint": "U živnosti (OSVČ) stačí vaše jméno a příjmení.",
-        "buySlots": "Přikoupit 10 dalších firem"
+        "buySlots": "Přikoupit 10 dalších firem",
+        "titleGeneric": "Přidat další firmu",
+        "namePlaceholderGeneric": "{person} nebo {company}",
+        "nameHintGeneric": "Podnikáte sami na sebe? Stačí vaše jméno a příjmení.",
+        "countryLabel": "Země sídla",
+        "countryHint": "Podle ní nastavíme daně, měnu a registry. Po vystavení první faktury ji už nezměníte."
       },
       "errors": {
         "generic": "Něco se pokazilo. Zkuste to prosím znovu.",
@@ -3823,7 +3841,8 @@
         "name_too_long": "Název je příliš dlouhý.",
         "tos_required": "Je potřeba souhlasit s podmínkami.",
         "tenant_limit": "Dosáhli jste limitu {max} vlastních firem."
-      }
+      },
+      "titleGeneric": "Moje firmy"
     },
     "numbering": {
       "title": "Číslování dokladů",
@@ -4420,7 +4439,8 @@
         "hint": "Rejstřík, ve kterém se hledá jako první, když přidáváte odběratele. Platí pro všechny ve firmě místo toho, co si pamatuje každý prohlížeč.",
         "auto": "Automaticky (podle země)"
       }
-    }
+    },
+    "notAvailableIn": "Tato část není pro firmy ze země {country} k dispozici."
   },
   "billing": {
     "title": "Tarif a platby",
@@ -4490,7 +4510,12 @@
         "transfer": "Vystavit zálohovou fakturu na {plan}"
       },
       "compare": "Porovnat tarify",
-      "priceMissing": "Tento tarif v této měně a období zatím nenabízíme. Zkuste jiné období nebo měnu."
+      "priceMissing": "Tento tarif v této měně a období zatím nenabízíme. Zkuste jiné období nebo měnu.",
+      "yearlySave": "−{percent} %",
+      "yearlySaveUpTo": "až −{percent} %",
+      "savePerYear": "Ušetříte {amount} ročně",
+      "insteadOf": "místo {price}",
+      "compareHide": "Skrýt porovnání"
     },
     "terms": {
       "renewYearly": "Předplatné se obnovuje automaticky každý rok za stejnou cenu, dokud ho nezrušíte.",
@@ -4501,7 +4526,8 @@
       "transferMonthly": "Převodem platíte měsíc dopředu, o {percent} % dráž než kartou. Nic se samo neobnovuje: 14 a 3 dny před koncem vám pošleme e-mail s novou zálohovou fakturou a QR kódem.",
       "transferCzkOnly": "Převodem jde platit jen v korunách.",
       "vat": "Ceny jsou bez DPH.",
-      "once": "Jednorázová platba se sama neobnovuje. Před koncem období vám pošleme připomínku a pak můžete zaplatit znovu."
+      "once": "Jednorázová platba se sama neobnovuje. Před koncem období vám pošleme připomínku a pak můžete zaplatit znovu.",
+      "vatPack": "Ceny jsou bez daně."
     },
     "transfer": {
       "title": "Platby převodem",
@@ -4556,7 +4582,8 @@
       "price_not_configured": "Tato položka se zatím kartou koupit nedá. Zkuste to později nebo zvolte platbu převodem.",
       "invalid_quantity": "Zvolte počet od 1 do 20.",
       "once_not_offered": "Jednorázovou platbu kartou zatím nenabízíme.",
-      "currency_not_offered": "V této měně tuto položku zatím nenabízíme."
+      "currency_not_offered": "V této měně tuto položku zatím nenabízíme.",
+      "bank_transfer_not_offered": "Platbu převodem pro firmy z vaší země nenabízíme. Zaplaťte prosím kartou."
     },
     "portalHint": "V platebním portálu změníte kartu nebo fakturační údaje a stáhnete faktury.",
     "sub": {
@@ -4672,13 +4699,19 @@
         "transfer": "Převodem vystavíme zálohovou fakturu, o {percent} % dráž než kartou. Balíčky připíšeme, jakmile platba dorazí.",
         "transferCzkOnly": "Převodem jde platit jen v korunách.",
         "business": "Balíčky a doplňky prodáváme firmám a podnikatelům s IČO nebo evropským DIČ.",
-        "vat": "Ceny jsou bez DPH."
+        "vat": "Ceny jsou bez DPH.",
+        "businessPack": "Balíčky a doplňky prodáváme jen firmám a podnikatelům: v EU s platným identifikačním číslem pro VAT, jinde s registračním nebo daňovým číslem firmy.",
+        "vatPack": "Ceny jsou bez daně."
       },
       "heldTitle": "Vaše balíčky",
       "heldLeft": "zbývá {left} z {units}, koupeno {date}",
       "packSuccess": "Platba proběhla. Balíček připíšeme během chvilky.",
       "packCanceled": "Platba balíčku byla zrušená. Nic jsme nestrhli.",
-      "currency": "Měna"
+      "currency": "Měna",
+      "cardTrial": "Další kusy kartou přidáte, až skončí zkušební období a předplatné se poprvé zaplatí.",
+      "cardNotPriced": "Kartou tento doplněk v {currency} zatím nenabízíme.",
+      "cardNeedsPlan": "Kartou se doplněk platí spolu s předplatným tarifu, takže nejdřív potřebujete tarif předplacený kartou.",
+      "cardPickPlan": "Vybrat tarif"
     },
     "portalHintPaddle": "V portálu Paddle změníte kartu nebo fakturační údaje a stáhnete faktury."
   },
@@ -4703,7 +4736,9 @@
       "aboutYouLegend": "O vás (nepovinné)",
       "managesClientsLabel": "Spravuji účetnictví pro klienty",
       "isTeacherLabel": "Jsem učitel/ka",
-      "trialNote": "{days, plural, one {# den} few {# dny} other {# dní}} {plan} zdarma, bez karty. Začne, až vyplníte IČO, a pak pokračujete na tarifu Zdarma."
+      "trialNote": "{days, plural, one {# den} few {# dny} other {# dní}} {plan} zdarma, bez karty. Začne, až vyplníte IČO, a pak pokračujete na tarifu Zdarma.",
+      "companyNamePlaceholderGeneric": "{person} nebo {company}",
+      "companyNameHintGeneric": "Podnikáte sami na sebe? Stačí vaše jméno a příjmení. Identifikační čísla a fakturační údaje doplníte v dalším kroku."
     },
     "login": {
       "title": "Přihlásit se",
@@ -5395,7 +5430,6 @@
     "metaDescription": "Ceník Billanty: Zdarma s 10 doklady měsíčně, Start od {start}, Plus s AI od {plus} a Firma pro týmy. Bez platební karty, ceny bez DPH.",
     "yearly": "Ročně",
     "monthly": "Měsíčně",
-    "yearlySave": "2 měsíce zdarma",
     "currency": "Měna",
     "period": "Platba",
     "perMonth": "/ měsíc",
@@ -5423,6 +5457,7 @@
       "start": {
         "name": "Start",
         "tagline": "Pro OSVČ, které fakturují pravidelně",
+        "taglinePack": "Pro podnikatele, kteří fakturují pravidelně",
         "cta": "Vybrat Start",
         "features": {
           "unlimited": "Neomezeně dokladů",
@@ -5561,7 +5596,9 @@
         },
         {
           "q": "Jsou ceny včetně DPH?",
-          "a": "Ne, všechny ceny jsou uvedené bez DPH."
+          "qOther": "Jsou ceny včetně daně?",
+          "a": "Ne, všechny ceny jsou uvedené bez DPH.",
+          "aOther": "Ne, všechny ceny jsou uvedené bez daně."
         },
         {
           "q": "Můžu tarif kdykoli změnit nebo zrušit?",
@@ -5606,7 +5643,9 @@
         "packs": "Balíčky nepropadají a čerpají se až po vyčerpání měsíčního limitu tarifu.",
         "recurring": "Měsíční doplňky platíte, dokud je používáte, a kdykoli je zrušíte.",
         "payment": "Kartou je platíte jednorázově nebo spolu s předplatným. Převodem proti zálohové faktuře v korunách, o {percent} % dráž.",
-        "business": "Placené tarify a doplňky prodáváme firmám a podnikatelům s IČO nebo evropským DIČ. Ceny jsou bez DPH."
+        "business": "Placené tarify a doplňky prodáváme firmám a podnikatelům s IČO nebo evropským DIČ. Ceny jsou bez DPH.",
+        "paymentCard": "Kartou je platíte jednorázově nebo spolu s předplatným.",
+        "businessPack": "Placené tarify a doplňky prodáváme jen firmám a podnikatelům: v EU s platným identifikačním číslem pro VAT, jinde s registračním nebo daňovým číslem firmy. Ceny jsou bez daně."
       },
       "packs": {
         "documents": {
@@ -5665,7 +5704,13 @@
       "documents": "Pak {price} za každých dalších 10",
       "ai_credits": "Dalších 50 za {price}",
       "api_requests": "Dalších 10 000 za {price}"
-    }
+    },
+    "yearlySavePercent": "−{percent} %",
+    "yearlySaveUpTo": "až −{percent} %",
+    "savePerYear": "Ušetříte {amount} ročně",
+    "insteadOf": "místo {price}",
+    "trialNotePack": "{days, plural, one {# den} few {# dny} other {# dní}} tarifu {plan} zdarma, jednou pro každou firmu. Pak firma sama přejde na Zdarma a data zůstanou.",
+    "vatNotePack": "Ceny jsou bez daně. Tarif můžete kdykoli změnit nebo zrušit."
   },
   "cookies": {
     "banner": {
@@ -6214,7 +6259,8 @@
       "previewPdf": "Náhled PDF (koncept, bez čísla a QR platby)",
       "ksefHint": "Soubor faktury ve struktuře FA(3). Nahrajete ho sami v Aplikaci Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodesílá.",
       "hybridPdfHint": "PDF faktury s vloženým XML e-faktury (EN 16931). Německý odběratel ho přijme jako e-fakturu a strojově si ho načte. Pro úřad s Leitweg-ID ve variantě XRECHNUNG.",
-      "makeRecurring": "Opakovat pravidelně"
+      "makeRecurring": "Opakovat pravidelně",
+      "ublHintGeneric": "Také jako soubor e-faktury UBL (Peppol BIS 3.0). Odesílání přes síť Peppol připravujeme."
     },
     "confirm": {
       "back": "Zpět",
@@ -6468,7 +6514,8 @@
         "precedingMissing": "dobropis neodkazuje na původní fakturu, kterou opravuje"
       },
       "sealedTitle": "Tento doklad přes Peppol neodejde",
-      "sealed": "Obsahuje údaje zašifrované ve vašem prohlížeči. Zákon vyžaduje, aby odeslaná e-faktura (XML) zůstala čitelně archivovaná na serveru, a to u zašifrovaného dokladu nejde. Pošlete ho e-mailem nebo odkazem; přes Peppol jde jen doklad bez zašifrovaných údajů."
+      "sealed": "Obsahuje údaje zašifrované ve vašem prohlížeči. Zákon vyžaduje, aby odeslaná e-faktura (XML) zůstala čitelně archivovaná na serveru, a to u zašifrovaného dokladu nejde. Pošlete ho e-mailem nebo odkazem; přes Peppol jde jen doklad bez zašifrovaných údajů.",
+      "introGeneric": "Doklad můžete chtít poslat jako e-fakturu UBL přes síť Peppol. Přístupový bod by ji odmítl nebo označil kvůli těmto bodům:"
     },
     "requirements": {
       "title": "Před vystavením doplňte povinné údaje",
@@ -10014,7 +10061,8 @@
       "toc": "Obsah",
       "langOnlyTitle": "Tento návod zatím v tomto jazyce není",
       "langOnlyText": "„{name}“ jsme v tomto jazyce zatím nenapsali. Můžete si ho přečíst v angličtině.",
-      "langOnlyEn": "Otevřít anglickou verzi"
+      "langOnlyEn": "Otevřít anglickou verzi",
+      "invoiceCtaTextAbroad": "Vystavte fakturu se správnou splatností a údaji odběratele bez registrace. S účtem v Billantě se vám faktury uloží, pohlídáte úhrady a pošlete podklady účetní."
     },
     "calculators": {
       "indexTitle": "Kalkulačky a nástroje pro podnikatele",
@@ -10313,7 +10361,9 @@
             "Podle názvu hledáme v ARES a RPO. Pro firmy z jiných zemí vyberte jejich registr.",
             "V Billantě se odběratel podle IČO nebo DIČ doplní sám přímo na faktuře."
           ],
-          "howTitle": "Jak to funguje"
+          "howTitle": "Jak to funguje",
+          "nameAbroad": "Vyhledání firmy podle daňového čísla nebo názvu",
+          "descriptionAbroad": "Ověřte DIČ v evropském registru VIES nebo najděte firmu podle názvu v obchodním rejstříku, než jí vystavíte fakturu."
         },
         "iban": {
           "name": "Převod čísla účtu na IBAN",
@@ -10370,7 +10420,8 @@
             "Svátky počítáme pro každý rok zvlášť, včetně Velkého pátku a Velikonočního pondělí.",
             "Mezi podnikateli lze splatnost delší než 60 dní sjednat jen výslovně a jen tehdy, když není vůči věřiteli hrubě nespravedlivá (§ 1963 občanského zákoníku)."
           ],
-          "howTitle": "Jak to funguje"
+          "howTitle": "Jak to funguje",
+          "descriptionAbroad": "Spočítejte splatnost faktury z data vystavení a lhůty, s vyznačenými víkendy a svátky."
         },
         "szco": {
           "name": "Daň a odvody SZČO (Slovensko)",
@@ -10726,7 +10777,7 @@
         }
       },
       "abroad": {
-        "section": "České a slovenské kalkulačky"
+        "section": "Pravidla v jiných zemích"
       }
     },
     "guides": {
@@ -11705,8 +11756,9 @@
       },
       "abroad": {
         "title": "Návody",
-        "lead": "Nahoře jsou návody pro podnikání kdekoli, níže ty o českých a slovenských pravidlech.",
-        "section": "České a slovenské návody"
+        "lead": "Návody pro podnikání v zemi {country} i kdekoli jinde.",
+        "section": "Pravidla v jiných zemích",
+        "leadNeutral": "Návody pro podnikání kdekoli."
       }
     },
     "invoiceChecklist": {
@@ -12157,7 +12209,8 @@
       "body": "Nová firma dostane {welcome} kreditů hned po registraci. Vy dostanete tolik kreditů, kolik korun zaplatí za první platbu tarifu, nejvýš {reward}. Kredity připíšeme po druhé měsíční platbě, u roční platby po 30 dnech. 1 kredit = 1 Kč.",
       "copy": "Kopírovat",
       "copied": "Zkopírováno",
-      "code": "Kód: {code}"
+      "code": "Kód: {code}",
+      "bodyGeneric": "Nová firma dostane {welcome} kreditů hned po registraci. Vy dostanete kredity za její první platbu tarifu, nejvýš {reward} – to je měsíc tarifu Plus. Kredity připíšeme po druhé měsíční platbě, u roční platby po 30 dnech. Kredity platí tarify Start, Plus nebo Business."
     },
     "stats": {
       "balance": "Zůstatek",
@@ -12223,7 +12276,8 @@
       "copy": "Zkopírovat odkaz",
       "copied": "Zkopírováno",
       "more": "Jak doporučení funguje",
-      "dismiss": "Skrýt"
+      "dismiss": "Skrýt",
+      "bodyGeneric": "Pošlete odkaz známému podnikateli. Po registraci dostane {welcome, plural, one {# kredit} few {# kredity} other {# kreditů}} a vy až {reward, plural, one {# kredit} few {# kredity} other {# kreditů}}, jakmile začne platit tarif. {reward} kreditů je měsíc tarifu Plus."
     },
     "qr": {
       "title": "QR kód s vaším odkazem",
@@ -12398,8 +12452,16 @@
     "aiReviewed": "Článek jsme připravili s pomocí umělé inteligence, před zveřejněním ho zkontroloval člověk. Pokud najdete chybu, <contact>napište nám</contact>.",
     "toc": "Obsah",
     "abroad": {
-      "lead": "Naše články se věnují českým a slovenským termínům a pravidlům. Jiné země mají vlastní.",
+      "lead": "Články o fakturaci, daních a termínech. Nejdřív ty pro vaši zemi a ty, které platí všude.",
       "section": "České a slovenské články"
+    },
+    "postCountryNote": "Článek popisuje pravidla, která platí v zemi {country}.",
+    "countries": {
+      "other": "Články pro další země",
+      "noneForYou": "Pro zemi {country} zatím články nemáme. Články pro další země najdete níže.",
+      "general": "Pro všechny země",
+      "pageTitle": "Blog: {country}",
+      "pageLead": "Články o fakturaci, daních a termínech pro zemi {country}."
     }
   },
   "adminBlog": {
@@ -12444,7 +12506,10 @@
       "sources": "Zdroje",
       "sourcesPlaceholder": "Název | https://…  (jeden na řádek)",
       "facts": "Fakta",
-      "factsHint": "Podklady pro kontrolu: každé číslo v textu musí být tady nebo v názvu zdroje. Prázdné = bez kontroly čísel."
+      "factsHint": "Podklady pro kontrolu: každé číslo v textu musí být tady nebo v názvu zdroje. Prázdné = bez kontroly čísel.",
+      "country": "Země",
+      "countryPlaceholder": "CZ, DE, US…",
+      "countryHint": "Země, jejíž pravidla článek popisuje. Prázdné pole znamená článek, který platí všude."
     },
     "warningsTitle": "Kontrola našla problémy",
     "warningsAfterSave": "Varování se přepočítají po uložení.",
@@ -12501,7 +12566,8 @@
       "allWritten": "Všechna témata tohoto typu už v tomto jazyce mají článek.",
       "published": "Článek prošel kontrolami a je zveřejněný.",
       "badge": "automaticky"
-    }
+    },
+    "countryAll": "všechny země"
   },
   "unsubscribe": {
     "title": "Odhlásit e-maily",
@@ -12672,6 +12738,11 @@
         "ico_required": "Nejdřív doplňte IČO firmy v Nastavení → Firma.",
         "generic": "Žádost se nepodařilo odeslat. Zkuste to prosím znovu."
       }
+    },
+    "abroad": {
+      "lead": "Účetní a účetní kanceláře, které pracují s Billantou. Vyberte službu a ozvěte se jim napřímo.",
+      "empty": "Pro zemi {country} tu zatím žádnou účetní nemáme. Jste tam účetní? Buďte první.",
+      "emptyCta": "Zapsat se jako účetní"
     }
   },
   "companyLookup": {
@@ -13631,7 +13702,15 @@
         "Nebo výdajový paušál procentem z příjmů a odhad daně a pojištění přímo v aplikaci.",
         "Na Slovensku paušálne výdavky a odhad dane a odvodov pro SZČO.",
         "Konkrétní situaci si vždy ověřte u účetní, rádi s ní fakturační data sdílíte přímo z Billanty."
-      ]
+      ],
+      "abroad": {
+        "title": "Mějte přehled o limitech",
+        "body": "Billanta ukazuje, kolik jste letos vyfakturovali, takže vidíte, kdy se blížíte k limitu pro DPH nebo daně ve vaší zemi.",
+        "points": [
+          "Jaký daňový režim se vám hodí, záleží na pravidlech vaší země.",
+          "Svou situaci si vždy ověřte s účetní, která vidí vaše fakturační data přímo v Billantě."
+        ]
+      }
     },
     "linksTitle": "K přečtení dál",
     "links": {
@@ -13670,7 +13749,13 @@
         "q": "Jak získám promo kód pro své sledující?",
         "a": "Napište nám. Kódy vydáváme sami, po domluvě na podmínkách, a pak už je stačí sdílet, třeba jako QR kód z této stránky."
       }
-    ]
+    ],
+    "faqAbroad": {
+      "1": {
+        "q": "Můžu zahraniční agentuře fakturovat v jiné měně?",
+        "a": "Ano, pokud se tak domluvíte. Měnu vybíráte u každé faktury. Jaký kurz chtějí pro daně pravidla vaší země, vám řekne účetní."
+      }
+    }
   },
   "events": {
     "seoTitle": "Billanta pro meetupy, coworkingy a komunity",
@@ -13895,7 +13980,10 @@
       ],
       "mailSubject": "Billanta pro náš kurz",
       "contactTitle": "Získejte kód pro další kurz",
-      "contactBody": "Napište nám, kdy kurz začíná a kolik má účastníků. Kód, plakát a lekce pošleme před první hodinou."
+      "contactBody": "Napište nám, kdy kurz začíná a kolik má účastníků. Kód, plakát a lekce pošleme před první hodinou.",
+      "abroad": {
+        "lead": "Pro rekvalifikační kurzy, programy pro začínající podnikatele a inkubátory. Účastníci vystaví první fakturu ještě během kurzu, zdarma, s kódem, který rozdáte na první lekci."
+      }
     },
     "coworkings": {
       "eyebrow": "Pro coworkingy",
@@ -14198,7 +14286,12 @@
       ],
       "mailSubject": "Billanta pro zákazníky našeho hostingu",
       "contactTitle": "Získejte kód pro své zákazníky",
-      "contactBody": "Napište nám o svém hostingu a zákaznících. Pošleme kód, QR a krátký text, který můžete použít."
+      "contactBody": "Napište nám o svém hostingu a zákaznících. Pošleme kód, QR a krátký text, který můžete použít.",
+      "abroad": {
+        "faq": {
+          "0": "Ne. Vítáme každý herní, webový nebo VPS hosting, jehož zákazníci podnikají."
+        }
+      }
     },
     "sellers": {
       "eyebrow": "Pro e-shopové platformy",
@@ -14260,7 +14353,13 @@
       ],
       "mailSubject": "Billanta pro naše obchodníky",
       "contactTitle": "Získejte kód pro své obchodníky",
-      "contactBody": "Napište nám o své platformě a obchodnících. Pošleme kód, QR a krátký text, který můžete použít."
+      "contactBody": "Napište nám o své platformě a obchodnících. Pošleme kód, QR a krátký text, který můžete použít.",
+      "abroad": {
+        "faq": {
+          "0": "Pro e-shopové platformy, marketplacy, platební brány, e-commerce agentury a další, kdo pracuje s obchodníky."
+        },
+        "selling": "Prodej do zahraničí znamená faktury v cizí měně a správný kurz pro DPH."
+      }
     }
   },
   "adminPosters": {
@@ -14629,15 +14728,16 @@
       "pages": {
         "first": {
           "title": "Vaše první faktura",
-          "body": "Co musí faktura obsahovat v Česku a na Slovensku a jak ji vystavit krok za krokem."
+          "body": "Co musí faktura obsahovat a jak ji vystavit krok za krokem.",
+          "bodyAbroad": "Co musí faktura obsahovat a jak ji vystavit krok za krokem."
         },
         "beginners": {
           "title": "Fakturace pro začátečníky",
-          "body": "Neplátce DPH, první zákazník, číslování, platby a upomínky."
+          "body": "Fakturace bez registrace k dani, první zákazník, číslování, platby a upomínky."
         },
         "advanced": {
           "title": "Fakturace pro pokročilé",
-          "body": "Plátce DPH, přenesená daňová povinnost, zahraničí, opakované faktury a API."
+          "body": "Daň na fakturách, zahraniční zákazníci, opakované faktury a API."
         },
         "schools": {
           "title": "Pro školy",
@@ -14649,7 +14749,7 @@
         },
         "accountants": {
           "title": "Pro účetní",
-          "body": "Přístup ke klientům, exporty pro účetnictví a podklady k DPH na jednom místě."
+          "body": "Přístup ke klientům, exporty pro účetnictví a podklady k dani na jednom místě."
         },
         "owners": {
           "title": "Pro vlastníky firmy",
@@ -15177,7 +15277,11 @@
         },
         "contacts": {
           "title": "Kontakty z registru",
-          "body": "Nového zákazníka přidáte podle IČO, údaje se načtou z registru. Žádné přepisování."
+          "body": "Nového zákazníka přidáte podle IČO, údaje se načtou z registru. Žádné přepisování.",
+          "abroad": {
+            "title": "Kontakty zadáte jednou",
+            "body": "Zákazníka zadáte jednou a jeho údaje se doplní do každé další faktury. Žádné přepisování."
+          }
         },
         "tailored": {
           "title": "Aplikace na míru roli",
@@ -15446,7 +15550,8 @@
         "tax_rates": "Sazby daní a DPH",
         "limits": "Limity (DPH, paušál, hotovost)",
         "deadlines": "Daňové termíny",
-        "sk_einvoicing": "E-fakturace na Slovensku 2027"
+        "sk_einvoicing": "E-fakturace na Slovensku 2027",
+        "einvoicing": "E-fakturace mimo Česko a Slovensko"
       },
       "consent": "Souhlasím se zasíláním e-mailových novinek Billanty o změnách daní, limitů, termínů a e-fakturace na zadanou adresu. Souhlas mohu kdykoli odvolat odkazem v každém e-mailu.",
       "privacy": "Zpracování popisují <link>Zásady ochrany osobních údajů</link>. Odběr začne až po potvrzení odkazem v e-mailu.",
@@ -15489,6 +15594,14 @@
         "consent_required": "Pro zapnutí odběru je potřeba souhlas.",
         "user_not_found": "Účet se nepodařilo najít.",
         "failed": "Uložení se nepovedlo."
+      },
+      "hintGeneric": "Krátký e-mail, když se ve vaší zemi mění sazby daně, limity, daňové termíny nebo pravidla e-fakturace. Je to obchodní sdělení, proto chodí jen se souhlasem.",
+      "topicsPack": {
+        "tax_rates": "Sazby {tax}",
+        "limits": "Limity pro registraci k {tax}",
+        "deadlines": "Daňové termíny",
+        "einvoicing": "Pravidla e-fakturace ({country})",
+        "sk_einvoicing": "E-fakturace na Slovensku 2027"
       }
     }
   },
@@ -15891,6 +16004,11 @@
       "eshop": "Malé e-shopy a obchody – od rukodělných výrobků po specializované zboží.",
       "cleaning": "Úklidové firmy, údržba domů a zahrad, mytí oken a další služby kolem domu.",
       "other": "Další živnostníci a firmy, kteří se do ostatních oborů nevešli."
+    },
+    "abroad": {
+      "lead": "Firmy a podnikatelé, kteří fakturují s {site} a sami se rozhodli zobrazit v katalogu. Hledejte podle země a oboru.",
+      "empty": "Pro zemi {country} zatím v katalogu nikdo není. Fakturujete s Billantou? Buďte první: zapněte si zobrazení v katalogu v Nastavení → Veřejný profil.",
+      "emptyTrade": "Pro zemi {country} v tomto oboru zatím nikdo není. Fakturujete s Billantou? Zapněte si zobrazení v katalogu."
     }
   },
   "invoiceTemplates": {
@@ -16832,7 +16950,7 @@
     "links": {
       "faq": {
         "title": "Časté dotazy",
-        "body": "Ceny, DPH, export pro účetní a další běžné otázky."
+        "body": "Ceny, daně, export pro účetní a další běžné otázky."
       },
       "demo": {
         "title": "Vyzkoušet ukázku",
@@ -17291,7 +17409,8 @@
       "locked": "Zamčené doklady se přeskočí.",
       "done": "{n, plural, one {Zašifrován # doklad} few {Zašifrovány # doklady} other {Zašifrováno # dokladů}}.",
       "nothing": "Nebylo co šifrovat.",
-      "failed": "Šifrování se nepovedlo. Už zašifrované doklady zůstávají zašifrované."
+      "failed": "Šifrování se nepovedlo. Už zašifrované doklady zůstávají zašifrované.",
+      "losesGeneric": "U zašifrovaných dokladů vytvoří PDF a UBL jen váš prohlížeč. K e-mailu je server přiloží, jen když soubor z prohlížeče jednou projde serverem, a neuloží ho. Hledání podle textu proběhne jen ve vašem prohlížeči po odemčení."
     },
     "editor": {
       "lockedTitle": "Doklad je zašifrovaný",
@@ -17304,7 +17423,8 @@
       "sealOffHint": "Doklad se uloží bez šifrování, jako dřív.",
       "aiConsent": "Poslat tento text AI – jednorázově odejde na server a k poskytovateli AI, neuloží se",
       "aiConsentHint": "Server text neukládá ani nezapisuje do logů. Co AI vrátí, se při uložení zašifruje ve vašem prohlížeči. Souhlas platí jen pro jedno spuštění.",
-      "amountsPartlyPaid": "Zašifrované částky nejdou uložit s částečnou úhradou. Smažte uhrazenou částku a doklad po zaplacení označte jako zaplacený."
+      "amountsPartlyPaid": "Zašifrované částky nejdou uložit s částečnou úhradou. Smažte uhrazenou částku a doklad po zaplacení označte jako zaplacený.",
+      "sealOnHintGeneric": "Popisy položek a poznámky uvidíte jen vy a členové s klíčem. PDF a UBL vytvoří váš prohlížeč, návrhy položek se hledají jen ve vašem prohlížeči."
     },
     "actions": {
       "blocked": "Zašifrované texty se nepodařilo otevřít. Odemkněte trezor správným klíčem a zkuste to znovu.",
@@ -17323,7 +17443,11 @@
       "isdocLocal": "ISDOC vytvoří váš prohlížeč, server zašifrované texty neuvidí.",
       "attachOnce": "Přiložit PDF/ISDOC – soubor jednorázově projde serverem k odeslání, neuloží se",
       "attachOnceHint": "PDF a ISDOC vytvoří váš prohlížeč. Server je jednou předá v e-mailu zákazníkovi, nikam je neuloží a nezapíše do logů.",
-      "ublLocal": "UBL vytvoří váš prohlížeč, server zašifrované texty neuvidí."
+      "ublLocal": "UBL vytvoří váš prohlížeč, server zašifrované texty neuvidí.",
+      "sendHintGeneric": "Doklad je zašifrovaný: server sám PDF nevytvoří. Podle nastavení Důvěrného režimu odejde odkaz hned a PDF z vašeho prohlížeče, nebo jen odkaz.",
+      "passFilesWaitingGeneric": "Tento doklad čeká, až PDF vytvoří prohlížeč, a přílohy nesmí na serveru čekat. Zaškrtněte i přiložení PDF a odejde všechno najednou, nebo pošlete e-mail bez příloh.",
+      "attachOnceGeneric": "Přiložit PDF – soubor jednorázově projde serverem k odeslání, neuloží se",
+      "attachOnceHintGeneric": "PDF vytvoří váš prohlížeč. Server ho jednou předá v e-mailu zákazníkovi, nikam ho neuloží a nezapíše do logů."
     },
     "categories": {
       "recommended": "Doporučeno",
@@ -17342,6 +17466,17 @@
         "changes": [
           "PDF, ISDOC a UBL vytvoří váš prohlížeč",
           "Příloha PDF/ISDOC v e-mailu: soubor vytvoří váš prohlížeč, jednou projde serverem a neuloží se"
+        ],
+        "losesGeneric": [
+          "Odeslání přes Peppol: doklad se zašifrovaným textem přes Peppol neodejde, protože zákon vyžaduje, aby odeslané XML zůstalo čitelně archivované na serveru",
+          "Hledání podle textu a návrhy položek na serveru (po odemčení je zvládne váš prohlížeč)",
+          "AI předvyplnění bez výslovného kliknutí (text jednorázově projde serverem k AI, jen když to potvrdíte, a neuloží se)",
+          "Veřejný odkaz: plné znění vidí klient jen v odkazu s klíčem z detailu dokladu. Odkaz bez klíče (např. z automatické upomínky) ho ukáže jen v zařízení, kde klient dřív otevřel celý odkaz",
+          "Čitelné texty v exportech CSV ze serveru (mají „[Důvěrný obsah]“; export s dešifrovanými texty vytvoří váš prohlížeč)"
+        ],
+        "changesGeneric": [
+          "PDF a UBL vytvoří váš prohlížeč",
+          "Příloha PDF v e-mailu: soubor vytvoří váš prohlížeč, jednou projde serverem a neuloží se"
         ]
       },
       "attachments": {
@@ -17377,6 +17512,14 @@
           "Stejně se zašifruje i odběratel opsaný na dokladu a kontaktní osoba dokladu.",
           "IČO, DIČ a země zůstávají čitelné kvůli registrům, kontrole DPH a QR platbě. E-mail je čitelný, pokud ho u kontaktu sami nezašifrujete.",
           "Dřívější kontakty zůstanou čitelné, dokud je nezašifrujete tlačítkem Zašifrovat stávající kontakty."
+        ],
+        "losesGeneric": [
+          "Hledání a našeptávání kontaktů běží jen ve vašem prohlížeči",
+          "Párování bankovních plateb podle jména plátce nezná zašifrovaná jména (podle VS dál funguje)",
+          "Zašifrovaný e-mail kontaktu: server mu nic nepošle, fakturu odešlete z vlastní pošty nebo odkazem",
+          "PDF se zašifrovaným odběratelem server sám nevytvoří",
+          "Upomínky obsahují jen číslo dokladu, částku a odkaz",
+          "Odeslání přes Peppol: doklad se zašifrovaným odběratelem přes Peppol neodejde (odeslané XML musí zůstat čitelně archivované na serveru)"
         ]
       },
       "amounts": {
@@ -17404,6 +17547,12 @@
           "Exporty pro účetní (CSV, Pohoda, Money S3), přiznání a přehledy DPH, podklady pro DAP, roční přehled, DPFO a přehledy pro ČSSZ a ZP sestaví váš prohlížeč po odemčení trezoru. Doklad, který nejde otevřít, soubor zastaví",
           "Dashboard a přehled období připočtou zašifrované doklady, když je trezor odemčený",
           "Čistý příjem a předvyplnění kalkulačky paušální daně spočítá váš prohlížeč po odemčení trezoru",
+          "Opakované faktury kopírují zašifrované částky beze změny"
+        ],
+        "changesGeneric": [
+          "PDF, UBL a QR platbu vytvoří váš prohlížeč, na odkazu pro klienta prohlížeč klienta",
+          "Exporty CSV a přehledy DPH sestaví váš prohlížeč po odemčení trezoru. Doklad, který nejde otevřít, soubor zastaví",
+          "Dashboard a přehled období připočtou zašifrované doklady, když je trezor odemčený",
           "Opakované faktury kopírují zašifrované částky beze změny"
         ]
       },
@@ -17670,7 +17819,8 @@
       "progress": "Šifruji… {n}",
       "done": "{n, plural, one {Zašifrován # kontakt} few {Zašifrovány # kontakty} other {Zašifrováno # kontaktů}}.",
       "nothing": "Nebylo co šifrovat.",
-      "failed": "Šifrování se nepovedlo. Už zašifrované kontakty zůstávají zašifrované."
+      "failed": "Šifrování se nepovedlo. Už zašifrované kontakty zůstávají zašifrované.",
+      "losesGeneric": "Hledání kontaktů pak běží jen v prohlížeči a server už nevytvoří PDF s těmito odběrateli."
     },
     "emailSealed": "E-mail odběratele je zašifrovaný, server mu nic nepošle. Pošlete fakturu z vlastní pošty nebo zkopírujte odkaz pro klienta.",
     "sealAmounts": {
@@ -17685,7 +17835,8 @@
       "progress": "Šifruji… {n}",
       "done": "{n, plural, one {Zašifrovány částky # dokladu} few {Zašifrovány částky # dokladů} other {Zašifrovány částky # dokladů}}.",
       "nothing": "Nebylo co šifrovat.",
-      "failed": "Šifrování se nepovedlo. Už zašifrované doklady zůstávají zašifrované."
+      "failed": "Šifrování se nepovedlo. Už zašifrované doklady zůstávají zašifrované.",
+      "losesGeneric": "Server pak u těchto dokladů nevytvoří PDF ani exporty, ty sestaví váš prohlížeč po odemčení trezoru. Zaplacený doklad zůstane zaplacený."
     },
     "amounts": {
       "paidSealed": "Částky dokladu jsou zašifrované, tady se zaznamená úhrada celé částky. Částečnou úhradu nebo poplatek přidejte v části Úhrady v detailu dokladu.",
@@ -17830,7 +17981,7 @@
       },
       {
         "title": "Částky",
-        "body": "Ceny, množství, sazby DPH, slevy, součty a úhrady. Server místo nich ukládá nuly, takže žádný jeho součet skutečnou částku neobsahuje."
+        "body": "Ceny, množství, daňové sazby, slevy, součty a úhrady. Server místo nich ukládá nuly, takže žádný jeho součet skutečnou částku neobsahuje."
       }
     ],
     "hiddenTitle": "Co server nevidí (u zapnutých částí)",
@@ -17838,7 +17989,7 @@
       "Popisy položek a poznámky",
       "Obsah, názvy a typy příloh a účtenek",
       "Jména, adresy, telefony a poznámky kontaktů, volitelně i e-maily",
-      "Ceny, množství, DPH, součty a úhrady",
+      "Ceny, množství, daň, součty a úhrady",
       "Klíč ani heslo, kterým se odemyká"
     ],
     "visibleTitle": "Co server vidí vždy a proč",
@@ -17846,7 +17997,7 @@
       "Číslo dokladu a variabilní symbol – kvůli číslování a párování plateb",
       "Datum vystavení a splatnosti – kvůli upomínkám",
       "Měnu a stav dokladu",
-      "IČO, DIČ a zemi kontaktu – kvůli registrům a kontrole DPH",
+      "Identifikační číslo firmy, daňové číslo a zemi kontaktu – kvůli registrům a ověření daňového čísla",
       "E-mail kontaktu, pokud ho nezašifrujete – aby mohl doklad odeslat",
       "Velikost a datum nahrání souborů",
       "Všechno z částí, které nemáte zapnuté"
@@ -18541,8 +18692,8 @@
     "quantity": "Množství",
     "unitPrice": "Cena za kus",
     "amount": "Částka",
-    "subtotal": "Celkem bez {tax}",
-    "taxAmount": "{tax} {rate} %",
+    "subtotal": "Celkem bez {taxGen}",
+    "taxAmount": "{Tax} {rate} %",
     "total": "Celkem k úhradě",
     "taxFallback": "daň",
     "noRate": "{country} nemá jednu celostátní sazbu, proto vzor daň neukazuje. Sazba záleží na státu nebo regionu.",
@@ -18569,14 +18720,14 @@
       "line_description": "Popis zboží nebo služby",
       "line_quantity": "Množství",
       "line_unit_price": "Cena za jednotku",
-      "tax_rate_per_line": "Sazba {tax} u každé položky",
-      "tax_amount_per_rate": "Výše {tax} podle sazeb",
-      "total_with_tax": "Celková částka včetně {tax}",
-      "tax_in_local_currency": "{tax} v místní měně",
+      "tax_rate_per_line": "Sazba {taxGen} u každé položky",
+      "tax_amount_per_rate": "Výše {taxGen} podle sazeb",
+      "total_with_tax": "Celková částka včetně {taxGen}",
+      "tax_in_local_currency": "{Tax} v místní měně",
       "document_title": "Název dokladu (např. „Tax invoice\")"
     },
     "when": {
-      "tax_registered": "pokud jste registrovaní k {tax}",
+      "tax_registered": "pokud jste registrovaní k {taxDat}",
       "b2b": "u firemních odběratelů",
       "cross_border": "při dodání do zahraničí",
       "above_simplified_threshold": "nad limitem zjednodušené faktury"
@@ -18585,24 +18736,32 @@
     "unique": "Každá faktura potřebuje jedinečné číslo, řada může mít mezery.",
     "retention": "Faktury se archivují {years, plural, one {# rok} few {# roky} other {# let}}.",
     "simplified": "Pod {amount} stačí zjednodušená faktura.",
-    "smallBusiness": "Při obratu pod {amount} ročně se k {tax} registrovat nemusíte.",
+    "smallBusiness": "Při obratu pod {amount} ročně se k {taxDat} registrovat nemusíte.",
     "homeCurrency": "Na faktuře v cizí měně uveďte {tax} i v {currency}.",
     "cta": "Vystavit fakturu pro zemi {country}",
     "disclaimer": "Pravidla jsou shrnutí ověřené k {date}. Nejde o daňové poradenství.",
-    "more": "Více o fakturaci v zemi {country}"
+    "more": "Více o fakturaci v zemi {country}",
+    "idTerms": {
+      "company": "Identifikační číslo firmy",
+      "register": "Číslo v obchodním rejstříku",
+      "vat": "Číslo pro {tax}",
+      "tax": "Daňové číslo",
+      "provincial_tax": "Číslo pro provinční daň",
+      "branch": "Sídlo nebo pobočka"
+    }
   },
   "countryLanding": {
     "metaTitle": "Fakturační program pro zemi {country}: {tax} a náležitosti faktury",
-    "metaDescription": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {tax}, povinné náležitosti a vzor faktury. Začít můžete zdarma, placené tarify od {price} měsíčně.",
+    "metaDescription": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {taxGen}, povinné náležitosti a vzor faktury. Začít můžete zdarma, placené tarify od {price} měsíčně.",
     "title": "Fakturace v zemi {country}",
-    "lead": "Shrnutí pravidel pro faktury v zemi {country}: měna, sazby {tax}, čísla, která firma používá, a co musí být na každé faktuře. Níže je vzor faktury se smyšlenými údaji.",
+    "lead": "Shrnutí pravidel pro faktury v zemi {country}: měna, sazby {taxGen}, čísla, která firma používá, a co musí být na každé faktuře. Níže je vzor faktury se smyšlenými údaji.",
     "glanceTitle": "Přehled",
     "currency": "Měna",
-    "taxRates": "Sazby {tax}",
+    "taxRates": "Sazby {taxGen}",
     "noNationalRate": "Žádná celostátní sazba, určuje ji stát nebo region",
     "noTax": "Bez DPH i daně z prodeje",
     "ids": "Čísla firmy a daňová čísla",
-    "registration": "Limit pro registraci k {tax}",
+    "registration": "Limit pro registraci k {taxDat}",
     "dateFormat": "Formát data",
     "einvoicingTitle": "Elektronická fakturace",
     "einvoicingFrom": "{scope}: {model}, od {from}",
@@ -18620,9 +18779,9 @@
     },
     "sampleTitle": "Vzor faktury",
     "doesTitle": "Co Billanta v zemi {country} umí",
-    "does": "Vystavíte v ní faktury v {currency} se sazbami {tax} platnými v zemi {country}, s čísly vaší firmy a platebními údaji, a stáhnete je jako PDF.",
+    "does": "Vystavíte v ní faktury v {currency} se sazbami {taxGen} platnými v zemi {country}, s čísly vaší firmy a platebními údaji, a stáhnete je jako PDF.",
     "notTitle": "Co Billanta v zemi {country} nedělá",
-    "notFiling": "Nepodává přiznání k {tax}, k dani z příjmů ani jiné formuláře finanční správě v zemi {country}.",
+    "notFiling": "Nepodává přiznání k {taxDat}, k dani z příjmů ani jiné formuláře finanční správě v zemi {country}.",
     "notSubmit": "Neposílá faktury do státní platformy pro e-faktury a nehlásí je finanční správě.",
     "notAdvice": "Nenahrazuje účetní. Pravidla na této stránce jsou shrnutí, ne daňové poradenství.",
     "ctaDemo": "Vyzkoušet demo jako firma v zemi {country}",
@@ -18712,7 +18871,7 @@
       "tax-calendar": "Daňový kalendář",
       "compare": "Billanta a jiné fakturační aplikace v zemi {country}"
     },
-    "metaDescriptionFree": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {tax}, povinné náležitosti a vzor faktury. Začít můžete zdarma.",
+    "metaDescriptionFree": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {taxGen}, povinné náležitosti a vzor faktury. Začít můžete zdarma.",
     "lookupRow": "Vyhledání odběratele v Billantě",
     "priceTitle": "Kolik stojí Billanta v zemi {country}",
     "priceFrom": "Začít můžete zdarma. Placené tarify stojí od {price} měsíčně při roční platbě.",
@@ -18749,7 +18908,9 @@
     "checked": "Částky a zdroje jsme naposledy ověřili {date}.",
     "index": {
       "title": "Nástroje podle zemí",
-      "lead": "Pravidla se v každé zemi liší. Každý z těchto nástrojů vychází z práva jedné země nebo z kurzovního lístku jedné centrální banky a hned nahoře na stránce uvádí, o kterou jde."
+      "lead": "Pravidla se v každé zemi liší. Každý z těchto nástrojů vychází z práva jedné země nebo z kurzovního lístku jedné centrální banky a hned nahoře na stránce uvádí, o kterou jde.",
+      "country": "Země",
+      "choose": "Vyberte zemi"
     },
     "rates": {
       "name": "Kurzy {bank}",
@@ -19564,13 +19725,6 @@
     "guidesHint": "Daň z kryptoměn podle zemí"
   },
   "countryAware": {
-    "accountants": {
-      "lead": "Účetní a účetní kanceláře, které pracují s Billantou. Zatím všechny sídlí v Česku a na Slovensku, mnohé ale pracují i na dálku. Vyberte službu a ozvěte se jim napřímo."
-    },
-    "directory": {
-      "otherTitle": "Zatím jen české a slovenské firmy",
-      "otherBody": "Katalog uvádí firmy registrované v Česku a na Slovensku. Fakturovat z Billanty můžete i ve své zemi – katalog přijde, až se otevře dalším zemím."
-    },
     "templates": {
       "legacyTitle": "Vzory faktur – {country}",
       "legacyLead": "Vzory na této stránce vycházejí z práva jiné země. Verze pro zemi {country} je v příslušném jazyce.",
@@ -19581,36 +19735,150 @@
     "reminders": {
       "indexLead": "Dopisy pro fakturu po splatnosti, od přátelské upomínky po důraznou výzvu k úhradě. Generátor níže je za vás vyplní – text zkopírujete do e-mailu, nebo si stáhnete PDF. Bez registrace.",
       "rulesNote": "Dopisy jsou obecné a nenahrazují právní radu. Úrok z prodlení, poplatky i lhůty se v každé zemi liší, proto si před použitím ověřte místní pravidla.",
-      "accountPh": "IBAN"
+      "accountPh": "IBAN",
+      "creditorPh": "Vaše jméno nebo firma",
+      "debtorPh": "Název firmy odběratele",
+      "items": {
+        "reminder": {
+          "when": [
+            "Upomínku pošlete pár dní po splatnosti, typicky po 3 až 7 dnech. První dopis má hlavně připomenout, že faktura existuje.",
+            "Upomínka obvykle nepotřebuje žádnou zvláštní formu. Stačí e-mail, pokud ze smlouvy nevyplývá něco jiného."
+          ],
+          "fields": [
+            {
+              "name": "Číslo faktury, částka a datum splatnosti",
+              "text": "Aby odběratel platbu snadno dohledal a spároval."
+            },
+            {
+              "name": "Upozornění, že platba je po splatnosti",
+              "text": "V první upomínce to stačí zmínit věcně."
+            },
+            {
+              "name": "Nová lhůta a platební údaje",
+              "text": "Konkrétní datum a číslo účtu, ideálně s číslem faktury jako referencí platby."
+            },
+            {
+              "name": "Prosba ozvat se, pokud už je zaplaceno",
+              "text": "Platby se míjejí s upomínkami. Zdvořilá věta předejde zbytečné hádce."
+            }
+          ],
+          "pitfalls": [
+            "Než upomínku pošlete, zkontrolujte výpis z účtu. Upomínka na zaplacenou fakturu kazí vztah s klientem.",
+            "Pište věcně a bez výhrůžek. Na důraznější tón je čas ve výzvě k úhradě.",
+            "Nová lhůta v upomínce neposouvá původní datum splatnosti."
+          ]
+        },
+        "demand": {
+          "when": [
+            "Výzvu k úhradě pošlete, když upomínka nezabrala, obvykle 2 až 4 týdny po splatnosti.",
+            "Upozorní dlužníka, že kromě dlužné částky můžete požadovat úrok z prodlení a náklady na vymáhání, pokud to umožňuje smlouva nebo právo vaší země."
+          ],
+          "fields": [
+            {
+              "name": "Dlužná částka a faktura",
+              "text": "Číslo faktury, částka a zmeškané datum splatnosti."
+            },
+            {
+              "name": "Úrok z prodlení",
+              "text": "Zda a v jaké výši můžete úrok požadovat, záleží na smlouvě a na právu vaší země. Než uvedete konkrétní číslo, ověřte obojí."
+            },
+            {
+              "name": "Náklady na vymáhání pohledávky",
+              "text": "Některé země dovolují firmě požadovat po jiné firmě paušální náhradu nákladů. Požadujte ji jen tam, kde to zákon umožňuje."
+            },
+            {
+              "name": "Nová lhůta a platební údaje",
+              "text": "Konkrétní datum, do kdy má platba dorazit, a kam."
+            }
+          ],
+          "pitfalls": [
+            "Pokud úrok běží, obvykle se počítá ode dne po splatnosti, ne od data upomínky.",
+            "Pokud máte ve smlouvě vlastní úrok nebo pokutu, odkažte na smlouvu.",
+            "Poplatky, které zákon dovoluje mezi firmami, po spotřebitelích obvykle požadovat nelze."
+          ]
+        }
+      },
+      "letter": {
+        "reminderFirm": {
+          "greeting": "Dobrý den,",
+          "body": [
+            "faktura č. {invoice} na částku {amount} byla splatná {due} a dosud nebyla uhrazena. Platba je po splatnosti od {dayAfter}.",
+            "Žádáme vás o úhradu {pay} nejpozději do {deadline}.",
+            "Pokud platba do této lhůty nedorazí, budeme požadovat úrok z prodlení, pokud to umožňuje zákon nebo naše dohoda."
+          ]
+        },
+        "demandPolite": {
+          "greeting": "Dobrý den,",
+          "body": [
+            "ani po upomínce jsme zatím neobdrželi platbu faktury č. {invoice} na částku {amount}, splatné {due}.",
+            "Vyzýváme vás proto k úhradě {pay} nejpozději do {deadline}.",
+            "Upozorňujeme, že platba je po splatnosti od {dayAfter} a vedle dlužné částky můžeme požadovat úrok z prodlení, pokud to umožňuje zákon nebo naše dohoda.",
+            "Pokud máte s úhradou potíže, ozvěte se nám prosím. Rádi se domluvíme na řešení."
+          ]
+        },
+        "demandFirm": {
+          "greeting": "Dobrý den,",
+          "body": [
+            "vyzýváme vás k úhradě faktury č. {invoice} na částku {amount}, která byla splatná {due}. Platba je po splatnosti od {dayAfter}.",
+            "Dlužnou částku uhraďte {pay} nejpozději do {deadline}.",
+            "Vedle dlužné částky požadujeme úrok z prodlení a náhradu nákladů na vymáhání pohledávky v rozsahu, který umožňuje zákon nebo naše dohoda.",
+            "Pokud platba do této lhůty nedorazí, předáme pohledávku k vymáhání."
+          ]
+        }
+      },
+      "preActionTitle": "{name}: dopis podle českého práva",
+      "preActionText": "Předžalobní výzva je krok, který před podáním žaloby vyžaduje český občanský soudní řád. V zemi {country} platí před soudem jiná pravidla. Jako důrazný poslední dopis použijte výzvu k úhradě."
     },
     "firstInvoice": {
       "lead": "Co faktura obvykle obsahuje, jak ji krok za krokem vystavit a jakým chybám se vyhnout. Bez právnických výrazů.",
       "steps": {
-        "details": "Vyplňte název firmy, adresu a daňové číslo nebo DIČ, pokud ho máte. Přidejte bankovní účet.",
-        "customer": "Vyplňte jméno a adresu odběratele. U firmy přidejte její DIČ, pokud ho má.",
-        "dates": "Datum vystavení je dnešek, splatnost obvykle za 14 nebo 30 dní. Plátce DPH doplní datum plnění tam, kde to zákon vyžaduje."
+        "details": "Vyplňte název firmy, adresu a daňové číslo, pokud ho máte. Přidejte bankovní účet.",
+        "customer": "Vyplňte jméno a adresu odběratele. U firmy přidejte její daňové číslo, pokud ho má.",
+        "dates": "Datum vystavení je dnešek, splatnost obvykle za 14 nebo 30 dní. Kdo je registrovaný k dani, doplní datum plnění tam, kde to zákon vyžaduje."
       },
       "mistakes": {
-        "buyer": "Překlep ve jméně, adrese nebo DIČ zdrží platbu. Údaje opište z dokladů odběratele.",
-        "dates": "Plátce DPH potřebuje správné datum plnění a musí fakturu vystavit včas. Lhůta záleží na zemi."
-      }
+        "buyer": "Překlep ve jméně, adrese nebo daňovém čísle zdrží platbu. Údaje opište z dokladů odběratele.",
+        "dates": "Kdo je registrovaný k dani, potřebuje správné datum plnění a musí fakturu vystavit včas. Lhůta záleží na zemi."
+      },
+      "contentLead": "Kdo není registrovaný k dani{tax, select, none {} other { ({tax})}}, potřebuje na faktuře obvykle méně údajů. Billanta podle vašeho nastavení hlídá, aby nic nechybělo.",
+      "vatShownTitle": "Daň{tax, select, none {} other { ({tax})}} na faktuře bez registrace",
+      "vatShownBody": "Kdo není registrovaný k dani{tax, select, none {} other { ({tax})}}, daň na fakturu nepíše. Když ji tam přesto uvede, může ji muset odvést finančnímu úřadu."
     },
     "beginners": {
       "topics": {
         "payment": "Uveďte bankovní účet a jako referenci platby číslo faktury. Billanta platbu k faktuře sama přiřadí.",
         "tax": "Faktury jsou podkladem pro daňové přiznání. Schovávejte je spolu s výdaji za celý rok."
       },
-      "vatLead": "Jestli účtujete DPH a od jakého obratu, záleží na vaší zemi. Níže jsou pravidla pro vaše faktury.",
-      "setup": "Název firmy, adresa, daňové číslo, bankovní účet a číselná řada. Zabere to pár minut."
+      "vatLead": "Jestli na faktuře účtujete daň a od jakého obratu, záleží na vaší zemi. Níže jsou pravidla pro vaše faktury.",
+      "setup": "Název firmy, adresa, daňové číslo, bankovní účet a číselná řada. Zabere to pár minut.",
+      "lead": "Základy pro podnikatele a freelancery, kteří nejsou registrovaní k dani{tax, select, none {} other { ({tax})}}: první zákazník, číslování, platby, upomínky a kdy se musíte registrovat.",
+      "nonVatTitle": "Bez registrace k dani{tax, select, none {} other { ({tax})}}",
+      "nonVatBody": "Fakturujete bez daně a na faktuře ji neuvádíte. Některé země chtějí krátkou poznámku proč, Billanta ji doplní tam, kde to zákon žádá.",
+      "vatTitle": "Kdy se musíte registrovat k dani{tax, select, none {} other { ({tax})}}",
+      "faqNote": {
+        "q": "Musím na faktuře uvést, že neúčtuji daň?",
+        "a": "Záleží na zemi. Kde zákon poznámku vyžaduje, třeba u osvobození malých podniků, doplní ji Billanta na fakturu sama."
+      }
     },
     "advanced": {
-      "vat": "Sazby, data plnění a součty podle sazeb pro přiznání k DPH.",
+      "vat": "Sazby, data plnění a součty podle sazeb pro daňové přiznání.",
       "switch": "Převeďte kontakty a vystavené faktury z exportu CSV. Číslování pokračuje tam, kde jste skončili.",
-      "foreignCurrency": "Ano. Na faktuře zvolíte měnu a kurz ke dni plnění, který můžete upravit ručně."
+      "foreignCurrency": "Ano. Na faktuře zvolíte měnu a kurz ke dni plnění, který můžete upravit ručně.",
+      "lead": "Pro rostoucí firmy: daň na fakturách, zahraniční zákazníci, opakované faktury, párování plateb, API, více firem a role v týmu.",
+      "vatTitle": "Daň na fakturách",
+      "foreign": "Faktury v cizí měně s kurzem k datu plnění, který můžete ručně upravit. Faktura může být i dvojjazyčná.",
+      "reverseCharge": "U některých plnění a u firemních zákazníků z jiné země EU odvádí daň zákazník. Billanta vyžádá jeho daňové číslo a doplní povinnou větu.",
+      "reverseChargeFaq": "U zákazníka s daňovým číslem z jiné země EU ji nabídne a číslo ověří ve VIES. U domácích případů, které zná váš zákon, ji zapnete u faktury."
     },
     "search": {
       "reminder": "upomínka",
       "recurring": "opakovaná faktura"
+    },
+    "about": {
+      "lead": "Billanta je online fakturace pro lidi na volné noze a malé firmy. Vznikla ve střední Evropě a dnes ji mohou používat i firmy z dalších 20 zemí.",
+      "whatBody": "Billanta vystavuje faktury s daňovými sazbami a daňovými čísly vaší země, hlídá číselné řady, páruje platby z banky a upomene odběratele, kteří neplatí. Fakturu můžete i nadiktovat přímo v aplikaci: AI připraví návrh a vystavená je až ve chvíli, kdy ji potvrdíte.",
+      "whoBody": "Stavíme ji pro lidi na volné noze a malé firmy, které si fakturují samy mezi schůzkami, ne pro účetní oddělení s vlastním IT.",
+      "whyBody": "Fakturace nám vždycky zabrala víc času, než by měla: ruční opisování údajů o zákaznících, hlídání číselné řady, notebook kvůli jedné položce. Chtěli jsme nástroj, který to udělá za nás a nám nechá jen kontrolu, jestli je faktura v pořádku."
     }
   },
   "featureCountry": {
@@ -20134,7 +20402,283 @@
     "pages": {
       "accountants": {
         "exports": "CSV faktur a výdajů a e-faktury UBL stáhnete bez přepisování.",
-        "exportsAnswer": "CSV faktur a výdajů pro jakýkoli účetní program a každou fakturu jako e-fakturu UBL (EN 16931)."
+        "exportsAnswer": "CSV faktur a výdajů pro jakýkoli účetní program a každou fakturu jako e-fakturu UBL (EN 16931).",
+        "directory": "Jakmile schválíme váš zápis v Profilu účetního, objeví se vaše kancelář v adresáři účetních pro vaši zemi.",
+        "program": "V Nastavení → Profil účetního vyplňte zápis do adresáře. Každý kontrolujeme ručně, pak vás firmy najdou v adresáři účetních.",
+        "directoryLink": "Projít adresář účetních",
+        "faq": {
+          "1": "Ano. Daňový poradce se do firmy klienta připojí stejně jako účetní, s rolí účetní, a má stejné exporty a přehledy. Partnerský program i zápis do adresáře fungují stejně.",
+          "4": {
+            "q": "Jak se dostanu do adresáře účetních?",
+            "a": "V Nastavení → Profil účetního vyplňte zápis do adresáře a odešlete ho. Každý zápis kontrolujeme ručně. Po schválení se vaše kancelář zobrazí v adresáři účetních pro vaši zemi."
+          }
+        }
+      }
+    }
+  },
+  "directoryCountry": {
+    "label": "Země",
+    "home": "{cz} a {sk}",
+    "showing": "Zobrazeno:",
+    "others": "Další země"
+  },
+  "countryTemplates": {
+    "hubTitle": "Vzory faktur pro zemi {country}",
+    "hubLead": "Doklady, které firma v zemi {country} vystavuje nejčastěji, každý s ukázkou v místní měně a dani. Každý vzor otevřete v bezplatném editoru faktur.",
+    "names": {
+      "titled": "{title}",
+      "registered": "Faktura s {taxIns}",
+      "unregistered": "Faktura bez {taxGen}",
+      "plain": "Faktura",
+      "proforma": "Proforma faktura",
+      "creditNote": "Dobropis",
+      "euReverseCharge": "Faktura v režimu reverse charge (EU)"
+    },
+    "leads": {
+      "registered": "Pro firmu registrovanou k {taxDat}: sazba a částka {taxGen} na faktuře.",
+      "unregistered": "Pro firmu, která není registrovaná k {taxDat}: faktura bez {taxGen}.",
+      "plain": "Země {country} nemá všeobecnou daň ze spotřeby, faktura proto uvádí jen cenu.",
+      "proforma": "Výzva k platbě předem, před dodáním. Nejde o fakturu pro daňové účely.",
+      "creditNote": "Snižuje nebo ruší už vystavenou fakturu, třeba po slevě nebo vrácení zboží.",
+      "euReverseCharge": "Služba firmě v jiné zemi EU: faktura bez {taxGen}, daň přizná odběratel."
+    },
+    "when": {
+      "registered": "Použijte ji, jakmile je vaše firma v zemi {country} registrovaná k {taxDat}. Uveďte sazbu u každé položky, celkovou částku {taxGen} a své registrační číslo k {taxDat}.",
+      "unregistered": "Použijte ji, dokud vaše firma není registrovaná k {taxDat}, například pod hranicí obratu pro registraci. Neúčtujte {tax} a připište poznámku, kterou zákon vyžaduje, pokud nějakou vyžaduje.",
+      "plain": "Použijte ji pro jakýkoli prodej. Řádek s daní faktura nepotřebuje.",
+      "proforma": "Pošlete ji, když chcete platbu předem, před prací nebo dodáním. Po přijetí platby vystavte fakturu, proforma ji nenahrazuje.",
+      "creditNote": "Vystavte ho, když byla faktura vyšší, než měla být, nebo se prodej zrušil. Odkazuje na původní fakturu a vrácenou částku uvádí záporně.",
+      "euReverseCharge": "Použijte ji u služeb pro firmu registrovanou k {taxDat} v jiné zemi EU. Neúčtujete {tax}, faktura uvádí obě registrační čísla a poznámku o přenesení daňové povinnosti a daň přizná odběratel ve své zemi."
+    },
+    "proformaNote": "Proforma – nejde o fakturu pro daňové účely. Fakturu vystavíme po zaplacení.",
+    "creditNoteNote": "Opravuje fakturu {ref}: sleva podle dohody.",
+    "unregisteredNote": "Neregistrováno k {taxDat}.",
+    "noticeTitle": "{name}: vzor pro Česko a Slovensko",
+    "noticeText": "Tento vzor vychází z českých a slovenských daňových předpisů a v zemi {country} nemá obdobu. Vzory pro zemi {country} najdete v přehledu.",
+    "noticeCta": "Vzory faktur pro zemi {country}"
+  },
+  "taxNames": {
+    "salesTax": {
+      "nom": "daň z prodeje (sales tax)",
+      "gen": "daně z prodeje (sales tax)",
+      "dat": "dani z prodeje (sales tax)",
+      "ins": "daní z prodeje (sales tax)"
+    },
+    "consumptionTax": {
+      "nom": "daň ze spotřeby (consumption tax)",
+      "gen": "daně ze spotřeby (consumption tax)",
+      "dat": "dani ze spotřeby (consumption tax)",
+      "ins": "daní ze spotřeby (consumption tax)"
+    }
+  },
+  "packDeadlines": {
+    "year": "za rok {year}",
+    "forms": {
+      "vat_return": "Přiznání k {taxDat}",
+      "vat_return_payment": "Přiznání a platba {taxGen}",
+      "vat_advance_return": "Průběžné přiznání k {taxDat}",
+      "vat_payment": "Platba {taxGen}",
+      "vat_prepayment": "Záloha na {tax}",
+      "vat_special_prepayment": "Mimořádná záloha na {tax}",
+      "vat_annual_summary": "Roční souhrn obratů pro {tax}",
+      "ec_sales_list": "Souhrnné hlášení",
+      "invoice_register": "Evidence vydaných a přijatých faktur",
+      "income_tax_prepayment": "Záloha na daň z příjmů",
+      "income_tax_return": "Přiznání k dani z příjmů",
+      "income_tax_payment": "Doplatek daně z příjmů",
+      "income_tax_return_payment": "Přiznání a doplatek daně z příjmů",
+      "income_tax_update": "Průběžné hlášení příjmů",
+      "income_tax_registration": "Registrace k dani z příjmů",
+      "annual_tax_returns": "Roční daňová přiznání",
+      "corporate_tax_return": "Přiznání k dani z příjmů právnických osob",
+      "corporate_and_vat_return": "Přiznání k dani z příjmů právnických osob a k {taxDat}",
+      "partnership_return": "Přiznání osobní společnosti",
+      "employer_return": "Hlášení zaměstnavatele o daních ze mzdy",
+      "wage_statements": "Potvrzení o mzdě pro zaměstnance a úřad",
+      "contractor_payments": "Hlášení plateb nezávislým dodavatelům"
+    },
+    "frequency": {
+      "monthly": "měsíčně",
+      "bimonthly": "jednou za dva měsíce",
+      "quarterly": "čtvrtletně",
+      "half_yearly": "pololetně",
+      "annual": "ročně"
+    },
+    "variants": {
+      "effective_method": "efektivní metoda (výchozí)",
+      "flat_rate_method": "metoda paušální sazby",
+      "permanent_extension": "s trvalým prodloužením lhůty",
+      "without_adviser": "bez daňového poradce",
+      "efiling": "elektronicky",
+      "paper": "v listinné podobě",
+      "annual_filers": "plátci s ročním obdobím",
+      "eu_trade": "s obchodem v EU",
+      "self_employed": "podnikající fyzické osoby",
+      "standard_option": "standardní metoda",
+      "second_instalment": "druhá záloha",
+      "march_year_end": "hospodářský rok končící v březnu",
+      "december_year_end": "hospodářský rok končící v prosinci",
+      "final_1": "konečné za 1. období",
+      "final_2": "konečné za 2. období",
+      "preliminary_1": "předběžné za 1. období",
+      "preliminary_2": "předběžné za 2. období"
+    },
+    "notes": {
+      "at": {
+        "vat_return_monthly": "měsíční plátci (obrat za minulý rok nad 100 000 EUR)",
+        "vat_return_quarterly": "čtvrtletní plátci (obrat za minulý rok do 100 000 EUR)",
+        "ec_sales_list": "měsíční plátci s dodáním jiným firmám v EU",
+        "ec_sales_list_quarterly": "čtvrtletní plátci s dodáním jiným firmám v EU",
+        "income_tax_prepayment": "když finanční úřad stanovil zálohy"
+      },
+      "au": {
+        "bas_monthly": "firmy, které hlásí GST měsíčně (povinně od obratu 20 milionů AUD)",
+        "bas_quarterly": "firmy, které hlásí GST čtvrtletně",
+        "payg_instalment_annual": "poplatníci, kterým úřad ATO povolil platit zálohy jednou ročně",
+        "income_tax_return": "podnikatelé a fyzické osoby, které podávají přiznání bez registrovaného daňového poradce",
+        "income_tax_payment": "fyzické osoby, které podaly přiznání samy do 31. října a mají daň doplatit"
+      },
+      "ca": {
+        "gst_hst_instalment": "plátci s ročním obdobím a hospodářským rokem do 31. prosince, kteří musí platit zálohy",
+        "gst_hst_monthly": "měsíční plátci GST/HST",
+        "gst_hst_quarterly": "čtvrtletní plátci GST/HST s kalendářními čtvrtletími",
+        "income_tax_instalment": "fyzické osoby s daní k doplacení nad 3 000 CAD (v Québecu 1 800 CAD) letos a v jednom ze dvou předchozích let",
+        "gst_hst_annual_payment": "podnikající fyzické osoby s hospodářským rokem do 31. prosince a ročním podáním GST/HST",
+        "income_tax_balance": "fyzické osoby včetně podnikatelů; kdo nepodniká, podává do tohoto dne i přiznání",
+        "gst_hst_annual_return": "podnikající fyzické osoby s hospodářským rokem do 31. prosince a ročním podáním GST/HST",
+        "t1_return_self_employed": "podnikající fyzické osoby a jejich manželé nebo partneři"
+      },
+      "cy": {
+        "vat_return": "plátci VAT s kalendářními čtvrtletími, za předchozí čtvrtletí",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU (za předchozí měsíc)",
+        "provisional_tax": "podnikající fyzické osoby a firmy se zdanitelným příjmem"
+      },
+      "de": {
+        "vat_return_monthly": "měsíční plátci (VAT za minulý rok nad 9 000 EUR)",
+        "vat_return_monthly_extended": "měsíční plátci s trvalým prodloužením lhůty: přiznání za předminulý měsíc",
+        "vat_return_quarterly": "čtvrtletní plátci (VAT za minulý rok do 9 000 EUR)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "ec_sales_list_quarterly": "dodání zboží do EU nejvýše 50 000 EUR za čtvrtletí",
+        "vat_return_quarterly_extended": "čtvrtletní plátci s trvalým prodloužením lhůty (bez mimořádné zálohy)",
+        "vat_special_prepayment": "měsíční plátci s trvalým prodloužením lhůty o měsíc (§ 47 UStDV)",
+        "income_tax_prepayment": "když finanční úřad stanovil zálohy"
+      },
+      "dk": {
+        "b_tax": "podnikající fyzické osoby, které platí B-skat",
+        "vat_return_monthly": "plátci s obratem nad 50 milionů DKK",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "vat_return_quarterly": "plátci s obratem 5 až 50 milionů DKK a nové firmy",
+        "vat_return_half_yearly": "plátci s obratem pod 5 milionů DKK"
+      },
+      "ee": {
+        "vat_return_monthly": "všichni plátci VAT (za předchozí měsíc)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU"
+      },
+      "fi": {
+        "vat_return_monthly": "měsíční plátci (za předpředchozí měsíc)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "vat_return_quarterly": "čtvrtletní plátci s obratem do 100 000 EUR",
+        "vat_return_annual": "plátci s ročním obdobím a obratem do 30 000 EUR"
+      },
+      "gb": {
+        "vat_monthly": "plátci VAT s měsíčním přiznáním",
+        "vat_quarterly_feb": "plátci VAT se čtvrtletími končícími v únoru, květnu, srpnu a listopadu",
+        "self_assessment": "podnikatelé, společníci a další poplatníci v Self Assessment; zároveň první záloha",
+        "vat_quarterly": "plátci VAT se čtvrtletími končícími v březnu, červnu, září a prosinci",
+        "vat_quarterly_jan": "plátci VAT se čtvrtletími končícími v lednu, dubnu, červenci a říjnu",
+        "self_assessment_poa": "poplatníci, kteří platí zálohy",
+        "mtd_itsa_update": "podnikatelé a pronajímatelé v Making Tax Digital (od dubna 2026 s příjmy nad 50 000 GBP)",
+        "self_assessment_register": "ti, kdo v minulém daňovém roce začali podnikat",
+        "self_assessment_paper": "poplatníci, kteří podávají v listinné podobě"
+      },
+      "hk": {
+        "individual_return": "podnikatelé s listinným přiznáním; přesné datum je na formuláři, který vám úřad IRD pošle"
+      },
+      "ie": {
+        "vat_rtd": "plátci VAT s účetním rokem končícím 31. prosince",
+        "vat3_bimonthly": "plátci s dvouměsíčním obdobím, kteří podávají a platí přes ROS (v listinné podobě do 19.)",
+        "vat3_monthly": "měsíční plátci, kteří podávají a platí přes ROS",
+        "income_tax": "podnikající fyzické osoby, přiznání s doplatkem a zálohou na další rok; přes ROS obvykle o pár týdnů později"
+      },
+      "jp": {
+        "income_tax_individual": "fyzické osoby, za předchozí kalendářní rok",
+        "consumption_tax_individual": "podnikající fyzické osoby, které jsou plátci, za předchozí kalendářní rok",
+        "corporate_tax_march_fy": "firmy s hospodářským rokem končícím 31. března"
+      },
+      "kr": {
+        "vat_final_2": "běžní plátci, červenec až prosinec minulého roku",
+        "corporate_tax_dec_fy": "firmy s hospodářským rokem končícím v prosinci",
+        "vat_preliminary_1": "firmy, leden až březen",
+        "income_tax_individual": "fyzické osoby, příjmy za minulý rok",
+        "vat_final_1": "běžní plátci, leden až červen",
+        "vat_preliminary_2": "firmy, červenec až září"
+      },
+      "lt": {
+        "isaf": "všichni plátci VAT (za předchozí měsíc)",
+        "vat_return_monthly": "plátci VAT (za předchozí měsíc)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU"
+      },
+      "lu": {
+        "vat_return_monthly": "měsíční plátci (obrat nad 620 000 EUR), za předchozí měsíc",
+        "vat_return_quarterly": "čtvrtletní plátci (obrat 112 000 až 620 000 EUR), za předchozí čtvrtletí",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU, měsíčně, nebo čtvrtletně při dodání zboží pod 50 000 EUR",
+        "vat_return_annual_only": "plátci jen s ročním přiznáním (obrat pod 112 000 EUR), za předchozí rok",
+        "vat_return_annual": "měsíční a čtvrtletní plátci, za předchozí rok"
+      },
+      "lv": {
+        "vat_return_monthly": "měsíční plátci (za předchozí měsíc)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "vat_return_quarterly": "čtvrtletní plátci (za předchozí čtvrtletí)",
+        "vat_payment_monthly": "měsíční plátci (za předchozí měsíc)",
+        "vat_payment_quarterly": "čtvrtletní plátci (za předchozí čtvrtletí)"
+      },
+      "mt": {
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU (za předchozí měsíc)",
+        "vat_return": "plátci registrovaní podle článku 10 s kalendářními čtvrtletími",
+        "article_11_declaration": "malé podniky registrované podle článku 11, za předchozí rok",
+        "provisional_tax": "podnikající fyzické osoby"
+      },
+      "nl": {
+        "vat_return_quarterly": "čtvrtletní plátci (výchozí), za předchozí čtvrtletí",
+        "ec_sales_list_quarterly": "dodání zboží do EU nejvýše 50 000 EUR za čtvrtletí",
+        "vat_return_monthly": "měsíční plátci, za předchozí měsíc",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "income_tax_return": "podnikatelé (zzp), za předchozí rok; s odkladem později"
+      },
+      "nz": {
+        "gst_monthly": "měsíční plátci GST",
+        "gst_two_monthly": "plátci GST s dvouměsíčním obdobím končícím v lichých měsících (leden, březen …)",
+        "provisional_tax": "poplatníci s daní nad 5 000 NZD a koncem roku 31. března; plátci GST s půlročním obdobím platí jen 28. října a 7. května",
+        "gst_two_monthly_even": "plátci GST s dvouměsíčním obdobím končícím v sudých měsících (únor, duben …)",
+        "terminal_tax": "poplatníci bez daňového poradce, konec roku 31. března",
+        "gst_six_monthly": "plátci GST s půlročním obdobím končícím 31. března a 30. září",
+        "income_tax_return": "podnikající fyzické osoby bez daňového poradce, konec roku 31. března"
+      },
+      "se": {
+        "vat_return_monthly": "měsíční plátci s obratem do 40 milionů SEK",
+        "preliminary_tax": "firmy s F-skatt",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU, elektronicky (v listinné podobě do 20.)",
+        "vat_return_quarterly": "čtvrtletní plátci s obratem do 40 milionů SEK",
+        "vat_return_annual_eu": "plátci s ročním obdobím (obrat do 1 milionu SEK) s obchodem v EU",
+        "vat_return_annual": "plátci s ročním obdobím (obrat do 1 milionu SEK) bez obchodu v EU"
+      },
+      "sg": {
+        "gst_f5_quarterly": "plátci GST s kalendářními čtvrtletími",
+        "form_b": "podnikající fyzické osoby a společníci (lze požádat o odklad až o 14 dní)"
+      },
+      "th": {
+        "vat_return": "plátci VAT, za předchozí měsíc",
+        "vat_return_efiling": "plátci VAT, kteří podávají online, za předchozí měsíc",
+        "income_tax_individual": "fyzické osoby, za předchozí kalendářní rok",
+        "income_tax_individual_efiling": "fyzické osoby, které podávají online, za předchozí kalendářní rok"
+      },
+      "us": {
+        "estimated_tax": "podnikatelé a další, kteří čekají daň k doplacení 1 000 USD a více",
+        "form_1099_nec": "firmy, které nezávislému dodavateli zaplatily 600 USD a více (2 000 USD u plateb od roku 2026)",
+        "form_941": "zaměstnavatelé, kteří srážejí daň z příjmů, Social Security nebo Medicare",
+        "form_w2": "zaměstnavatelé",
+        "partnership_s_corp_return": "osobní společnosti, LLC s více členy a S-korporace s kalendářním rokem",
+        "income_tax_return": "poplatníci s kalendářním rokem včetně podnikatelů a LLC s jedním členem"
       }
     }
   },

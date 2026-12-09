@@ -10,6 +10,7 @@ import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES, REMINDERS, TEMPLATES } from '@
 import { RATE_SOURCES, SIMPLIFIED_REGIMES } from '@faktur/cz-compliance';
 import { ratePagePath, regimePagePath } from '@/lib/country-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
+import { blogCountryPages, blogCountryPath } from '@/lib/blog-country';
 import { countryHomeSitemapEntries } from '@/lib/country-home';
 import { foreignCitySitemapEntries } from '@/lib/cities/foreign-cities';
 import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
@@ -261,6 +262,7 @@ async function blogEntries(): Promise<MetadataRoute.Sitemap> {
   // The index is only indexable in a language that has a post (see blog/page.tsx).
   const indexLocales = INDEXED_LOCALES.filter((l) => posts.some((p) => p.locale === l));
   const index = Object.fromEntries(indexLocales.map((l) => [l, `${SITE_URL}/${l}/blog`]));
+  const countryPages = blogCountryPages(posts);
   return [
     ...indexLocales.map((l) => ({ url: index[l]!, changeFrequency: 'weekly' as const, priority: 0.6, alternates: { languages: index } })),
     ...posts.map((p) => ({
@@ -269,7 +271,13 @@ async function blogEntries(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
       alternates: { languages: groups.get(p.translationKey)! }
-    }))
+    })),
+    // /blog/in/<cc>: one per country and language with a post about it (the route 404s the rest).
+    ...countryPages.map((p) => {
+      const path = blogCountryPath(p.country);
+      const languages = Object.fromEntries(countryPages.filter((o) => o.country === p.country).map((o) => [o.locale, `${SITE_URL}/${o.locale}${path}`]));
+      return { url: `${SITE_URL}/${p.locale}${path}`, lastModified: p.lastModified, changeFrequency: 'weekly' as const, priority: 0.5, alternates: { languages } };
+    })
   ];
 }
 

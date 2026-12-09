@@ -10,11 +10,13 @@ export type AddonsCopy = {
   packsTitle: string;
   recurringTitle: string;
   perMonth: string;
-  /** Contains `{price}`, replaced with the bank-transfer price. */
+  /** Contains `{price}`, replaced with the bank-transfer price; empty where transfer is not offered. */
   transferPrice: string;
   packs: AddonItemCopy[];
   recurring: AddonItemCopy[];
   notes: string[];
+  /** `notes` for a company outside Czechia and Slovakia: no transfer, no IČO. */
+  notesPack: string[];
   /** Contains `{currency}`: why the add-ons are in euro next to plans in another currency. */
   currencyNote: string;
 };
@@ -46,7 +48,7 @@ export function PricingAddons({
       </p>
       {/* Transfer is CZK-only, as for the plans. */}
       <p className="h-4 text-xs text-muted-foreground">
-        {currency === 'CZK' ? copy.transferPrice.replace('{price}', money(transferPrice(price, currency))) : ''}
+        {currency === 'CZK' && copy.transferPrice ? copy.transferPrice.replace('{price}', money(transferPrice(price, currency))) : ''}
       </p>
       <p className="mt-2 flex-1 text-sm text-muted-foreground">{item.body}</p>
       <p className="mt-2 text-xs font-medium">{item.plans}</p>

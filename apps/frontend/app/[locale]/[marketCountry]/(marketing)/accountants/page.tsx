@@ -2,9 +2,13 @@ import type { Metadata } from 'next';
 import { Building2, Globe, Languages, Mail, MapPin, Wallet } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { ClosingCta, SectionTitle } from '@/components/audience-page';
+import { CountrySections } from '@/components/directory-country';
+import { DirectoryCountryLinks, directorySections } from '@/components/directory-country-links';
 import { CountryOnly } from '@/components/marketing-country-gate';
 import { Link } from '@/i18n/navigation';
+import { countryParam, groupBySection, sectionOf } from '@/lib/directory-country';
 import { templateLawCountry } from '@/lib/marketing-copy';
+import { pricingCountries } from '@/lib/pricing-caps';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import {
   fetchAccountants,
@@ -20,18 +24,19 @@ import { AccountantRegionFilter } from './region-filter';
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ region?: string; service?: string }>;
+  searchParams: Promise<{ region?: string; service?: string; country?: string }>;
 };
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const { region, service } = await searchParams;
+  const { region, service, country } = await searchParams;
   const t = await getTranslations({ locale, namespace: 'accountantDirectory' });
   const metadata = publicPageMetadata({ locale, path: '/accountants', title: t('seoTitle'), description: t('lead') });
-  // A filtered view is a permutation of the same list: crawlable so the
-  // listings are reachable, but only the unfiltered page is indexed. The
-  // canonical stays the unfiltered URL.
-  return isRegion(region) || isService(service) ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+  // A filtered view (a kraj, a service or another country) is a permutation
+  // of the same list: crawlable so the listings are reachable, but only the
+  // unfiltered page is indexed. The canonical stays the unfiltered URL.
+  const filtered = isRegion(region) || isService(service) || Boolean(countryParam(country, pricingCountries(locale).countries));
+  return filtered ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 
 const href = (website: string) => (/^https?:\/\//i.test(website) ? website : `https://${website}`);
@@ -42,30 +47,39 @@ const href = (website: string) => (/^https?:\/\//i.test(website) ? website : `ht
  * Filters are a plain GET form, so every view is a shareable link that
  * works without JavaScript. Outbound links are user-supplied, hence
  * `nofollow ugc`; they are not partner links and are not counted.
+ *
+ * Listings come from every country. The page shows the visitor's country
+ * (Czechia and Slovakia together), and `?country=XX` links reach the rest.
  */
 export default async function AccountantsDirectoryPage({ params, searchParams }: Props) {
   const { locale } = await params;
   const query = await searchParams;
   const region = isRegion(query.region) ? query.region : undefined;
   const service = isService(query.service) ? query.service : undefined;
+  const { sections: sectionCodes, names, open } = await directorySections(locale);
+  const chosen = countryParam(query.country, open);
   const filtered = Boolean(region || service);
   const t = await getTranslations('accountantDirectory');
-  const tc = await getTranslations('countryAware');
   const listings = await fetchAccountants({ region, service });
+  const bySection = groupBySection(listings);
+  const counts = Object.fromEntries(Object.entries(bySection).map(([code, items]) => [code, items.length]));
+  const { defaultCountry } = pricingCountries(locale);
 
   const countries = new Intl.DisplayNames([locale], { type: 'region' });
   const subject = encodeURIComponent(t('emailSubject', { site: SITE_NAME }));
 
-  // Structured data only for the indexed, unfiltered page, and only the
-  // fields each card shows.
+  // Structured data only for the indexed, unfiltered page, only the fields
+  // each card shows, and only the listings of the locale's default country:
+  // the same in every country variant, and what the default variant shows.
+  const ldListings = bySection[sectionOf(defaultCountry)] ?? [];
   const itemList =
-    !filtered && listings.length > 0
+    !filtered && !chosen && ldListings.length > 0
       ? {
           '@context': 'https://schema.org',
           '@type': 'ItemList',
           name: t('title'),
           url: `${SITE_URL}/${locale}/accountants`,
-          itemListElement: listings.map((a, i) => ({
+          itemListElement: ldListings.map((a, i) => ({
             '@type': 'ListItem',
             position: i + 1,
             item: {
@@ -88,12 +102,15 @@ export default async function AccountantsDirectoryPage({ params, searchParams }:
       <CountryOnly
         countries={['CZ', 'SK']}
         defaultCountry={templateLawCountry(locale)}
-        otherwise={<p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{tc('accountants.lead')}</p>}
+        otherwise={<p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('abroad.lead')}</p>}
       >
         <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead')}</p>
       </CountryOnly>
 
-      <form method="get" aria-label={t('filters.label')} className="mt-6 flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-end [&>label]:flex-1">
+      <DirectoryCountryLinks path="/accountants" defaultCountry={defaultCountry} chosen={chosen} sections={sectionCodes} names={names} counts={counts} />
+
+      <form method="get" aria-label={t('filters.label')} className="mt-4 flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-end [&>label]:flex-1">
+        {chosen && <input type="hidden" name="country" value={chosen} />}
         <AccountantRegionFilter
           defaultCountry={templateLawCountry(locale)}
           selected={region}
@@ -128,19 +145,33 @@ export default async function AccountantsDirectoryPage({ params, searchParams }:
         </div>
       </form>
 
-      {listings.length > 0 && <p className="mt-6 text-sm text-muted-foreground">{t('count', { n: listings.length })}</p>}
-
-      {listings.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-          {filtered ? t('empty') : t('emptyAll')}
-        </p>
-      ) : (
-        <ul className="mt-3 grid gap-4 sm:grid-cols-2">
-          {listings.map((a) => (
-            <AccountantCard key={a.id} a={a} locale={locale} subject={subject} />
-          ))}
-        </ul>
-      )}
+      <CountrySections
+        defaultCountry={defaultCountry}
+        chosen={chosen}
+        names={names}
+        sections={Object.fromEntries(
+          Object.entries(bySection).map(([code, items]) => [
+            code,
+            <div key={code}>
+              <p className="mt-6 text-sm text-muted-foreground">{t('count', { n: items.length })}</p>
+              <ul className="mt-3 grid gap-4 sm:grid-cols-2">
+                {items.map((a) => (
+                  <AccountantCard key={a.id} a={a} locale={locale} subject={subject} />
+                ))}
+              </ul>
+            </div>
+          ])
+        )}
+        emptyText={filtered ? t('empty') : (t.raw('abroad.empty') as string)}
+        emptyTextFor={filtered ? {} : { CZ: t('emptyAll') }}
+        emptyAction={
+          filtered ? null : (
+            <Link href="/for-accountants" className="mt-3 inline-block font-semibold text-primary hover:underline">
+              {t('abroad.emptyCta')}
+            </Link>
+          )
+        }
+      />
 
       <SectionTitle title={t('howTitle')} lead={t('howBody')} />
 

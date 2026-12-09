@@ -84,6 +84,7 @@ export const TH: CountryPack = {
       kind: 'other',
       key: 'branch',
       label: { th: 'สำนักงานใหญ่ / สาขา', en: 'Head office / branch' },
+      term: 'branch',
       example: '00000',
       normalize: normalizeThBranch,
       validate: isValidThBranch,

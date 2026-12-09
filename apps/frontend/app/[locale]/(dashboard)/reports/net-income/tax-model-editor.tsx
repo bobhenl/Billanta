@@ -83,6 +83,9 @@ function NumField({
   className?: string;
 }) {
   const [text, setText] = useState(value == null ? '' : String(value).replace('.', ','));
+  // "Kč" is the Czech and Slovak symbol; other languages write the code.
+  const locale = useLocale();
+  const unit = suffix === 'Kč' && locale !== 'cs' && locale !== 'sk' ? 'CZK' : suffix;
   return (
     <label className={cn('block min-w-0 text-xs font-semibold text-muted-foreground', className)}>
       <span className="block truncate">{label}</span>
@@ -100,7 +103,7 @@ function NumField({
             else if (Number.isFinite(Number(s))) onChange(Number(s));
           }}
         />
-        {suffix && <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">{suffix}</span>}
+        {unit && <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">{unit}</span>}
       </span>
     </label>
   );

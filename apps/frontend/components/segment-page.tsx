@@ -10,11 +10,11 @@ type Icon = ComponentType<{ className?: string }>;
  * /events), which are otherwise plain copy: a grid of icon cards and an FAQ
  * whose entries the page also emits as FAQPage data.
  */
-export function IconCards({ items }: { items: { icon: Icon; title: string; body: ReactNode }[] }) {
+export function IconCards({ items }: { items: { icon: Icon; title: ReactNode; body: ReactNode }[] }) {
   return (
     <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map(({ icon: Icon, title, body }) => (
-        <div key={title} className="rounded-xl border border-border bg-card p-5">
+      {items.map(({ icon: Icon, title, body }, i) => (
+        <div key={i} className="rounded-xl border border-border bg-card p-5">
           <h3 className="flex items-center gap-2 font-bold">
             <Icon className="h-4 w-4 shrink-0 text-primary" />
             {title}

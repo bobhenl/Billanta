@@ -6,9 +6,11 @@ import { useLocale, useTranslations } from 'next-intl';
 import { isLegacyCountry } from '@faktur/cz-compliance';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { CountryInvoiceDetails } from '@/components/public-tools/country-sample-invoice';
+import { CountryTemplatePage, CountryTemplatesHub } from '@/components/public-tools/country-templates';
 import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
+import { countryTemplates } from '@/lib/country-templates';
 import { cn } from '@/lib/utils';
 
 const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -22,9 +24,23 @@ const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padSt
  *
  * `hub` is the page heading of /invoice-templates (the pack sample follows
  * further down the hub, CountrySampleInvoice); `template` replaces the body
- * of one template page and so brings the sample itself.
+ * of one template page and so brings the sample itself. A country whose pack
+ * gives it templates (lib/country-templates.ts) gets those instead, in its
+ * own terms; `slug` and `czechName` say which Czech template the URL is.
  */
-export function TemplatesElsewhere({ law, variant, className }: { law: string; variant: 'hub' | 'template'; className?: string }) {
+export function TemplatesElsewhere({
+  law,
+  variant,
+  className,
+  slug,
+  czechName
+}: {
+  law: string;
+  variant: 'hub' | 'template';
+  className?: string;
+  slug?: string;
+  czechName?: string;
+}) {
   const t = useTranslations('countryAware.templates');
   const locale = useLocale();
   const { country } = useMarketingCountry(law);
@@ -47,6 +63,11 @@ export function TemplatesElsewhere({ law, variant, className }: { law: string; v
         </Link>
       </div>
     );
+  }
+
+  if (countryTemplates(country)?.length) {
+    if (variant === 'hub') return <CountryTemplatesHub law={law} />;
+    if (slug) return <CountryTemplatePage law={law} slug={slug} czechName={czechName ?? slug} />;
   }
 
   return (

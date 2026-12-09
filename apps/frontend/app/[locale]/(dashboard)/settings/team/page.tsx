@@ -26,6 +26,7 @@ export default async function TeamPage() {
   let team: TeamData;
   let role: string | null;
   let accountants: PublicAccountant[];
+  let country = 'CZ';
   try {
     // The directory is public and fails soft to an empty list, so it never blocks the team page.
     const [teamData, myRole, directory, tenant] = await Promise.all([
@@ -36,6 +37,7 @@ export default async function TeamPage() {
     ]);
     [team, role] = [teamData, myRole];
     // The directory lists Czech and Slovak accountants only; elsewhere the picker would offer nobody relevant.
+    if (tenant) country = taxCountryOf(tenant);
     accountants = !tenant || countryFeatures(taxCountryOf(tenant)).accountantDirectory ? directory : [];
   } catch (error) {
     if (error instanceof NotSignedInError) redirect({ href: '/login', locale });
@@ -45,7 +47,7 @@ export default async function TeamPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <SettingsHeader title={t('title')} description={t('description')} />
-      <TeamManager team={team} canManage={canManage(role)} isOwner={role === 'owner'} currentUserId={session?.user?.id ?? ''} accountants={accountants} />
+      <TeamManager team={team} canManage={canManage(role)} isOwner={role === 'owner'} currentUserId={session?.user?.id ?? ''} accountants={accountants} country={country} />
     </div>
   );
 }

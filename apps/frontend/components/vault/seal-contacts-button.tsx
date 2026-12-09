@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Loader2, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { vaultCopyKey } from '@/lib/country-ui';
 import { Modal } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { useRouter } from '@/i18n/navigation';
@@ -19,7 +20,7 @@ import { useVault } from './vault-provider';
  * plain, so a retry or a second tab can't overwrite one. Locked documents
  * are left out by the server.
  */
-export function SealContactsButton() {
+export function SealContactsButton({ country = 'CZ' }: { country?: string }) {
   const t = useTranslations('vault.sealContacts');
   const router = useRouter();
   const { vault, requestUnlock } = useVault();
@@ -82,7 +83,7 @@ export function SealContactsButton() {
         <div className="space-y-2">
           <p className="text-muted-foreground">{t('what')}</p>
           <p className="text-muted-foreground">{t('keeps')}</p>
-          <p className="text-muted-foreground">{t('loses')}</p>
+          <p className="text-muted-foreground">{t(vaultCopyKey('loses', country))}</p>
           <p className="text-xs text-muted-foreground">{t('resumable')}</p>
         </div>
       </Modal>

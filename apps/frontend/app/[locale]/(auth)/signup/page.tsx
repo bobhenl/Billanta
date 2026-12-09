@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { Gift, PackageOpen, Save, Ticket } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { isLegacyCountry } from '@faktur/cz-compliance';
+import { visitorCountry } from '@/lib/visitor-country';
 import { DEMO_TRANSFER_COOKIE } from '@/lib/demo-session';
 import { TRIAL_PLAN, trialDays } from '@/lib/plan';
 import { PROMO_CODE, PROMO_COOKIE } from '@/lib/promo';
@@ -39,7 +41,9 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
   const tGuest = await getTranslations('guestInvoice.carryOver');
   const tSignup = await getTranslations('auth.signup');
   const tPricing = await getTranslations('pricing');
-  const trial = trialDays();
+  // The trial starts once a Czech or Slovak company ID checks out in ARES / RPO, so the note is for those visitors only.
+  const country = await visitorCountry(await getLocale());
+  const trial = isLegacyCountry(country) ? trialDays() : 0;
   const notes = [
     trial > 0 && { Icon: Gift, text: tSignup('trialNote', { days: trial, plan: tPricing(`plans.${TRIAL_PLAN}.name`) }) },
     fromDemo && { Icon: PackageOpen, text: t('signupNote') },
@@ -61,7 +65,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
             ))}
           </ul>
         )}
-        <SignupForm audience={audience} />
+        <SignupForm audience={audience} country={country} />
       </div>
     </div>
   );

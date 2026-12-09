@@ -6,7 +6,9 @@ import { Banner } from '@/components/banner';
 import { Link, redirect } from '@/i18n/navigation';
 import { apiFetch, ApiError, NoTenantError, NotSignedInError } from '@/lib/api-client';
 import { parsePeriod, periodQuery, shiftPeriod, switchKind, type NetIncomeReport, type PartnerMember, type Period, type PeriodKind } from '@/lib/net-income';
-import { canManage, canWrite, fetchMyAccess, fetchTaxModelAccess } from '@/lib/tenant';
+import { isLegacyCountry } from '@faktur/cz-compliance';
+import { NotAvailableInCountry } from '@/components/not-available-in-country';
+import { canManage, canWrite, fetchMyAccess, fetchTaxCountry, fetchTaxModelAccess } from '@/lib/tenant';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 import { NetIncomeView } from './net-income-view';
@@ -29,6 +31,9 @@ export default async function NetIncomePage({ searchParams }: { searchParams: Pr
   const t = await getTranslations('netIncome');
   const locale = await getLocale();
   const period = parsePeriod(await searchParams);
+  // Opened by URL from a company outside CZ / SK: the after-tax model is Czech (paušál, ČSSZ, ZP).
+  const country = await fetchTaxCountry();
+  if (!isLegacyCountry(country)) return <NotAvailableInCountry title={t('title')} country={country} settings={false} />;
 
   // Each partner's income and taxes are for owners, admins and members linked to a partner (the backend
   // refuses everyone else too). Without access info the request below still gets the backend's answer.
