@@ -5,7 +5,7 @@
  * Billecta was left out: it sells invoicing and collection services more
  * than an app sole traders sign up for themselves.
  */
-import { BILLANTA, LABELS, notStated, pick, SUITS_US, SWITCH_TAIL, t } from './north-shared';
+import { BILLANTA, LABELS, notStated, pick, SUITS_US, SWITCH_TAIL, t, entry } from './north-shared';
 import type { CompetitorMarket, MarketText } from './types';
 
 const L = 'sv' as const;
@@ -300,7 +300,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry, L),
       cells: {
-        billanta: pick(BILLANTA.entry, L),
+        billanta: pick(entry('SEK'), L),
         fortnox: t(
           'Fakturering Standard 99 kr/mo (12-month binding) plus from 9.90 kr per invoice you send yourself',
           'Fakturering Standard 99 kr/měs. (úvazek 12 měsíců) a k tomu od 9,90 kr za fakturu, kterou odešlete sami',

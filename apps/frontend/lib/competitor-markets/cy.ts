@@ -6,7 +6,7 @@
  * dollars; QuickBooks shows euro prices to Cypriot visitors.
  */
 import type { CompetitorMarket, MarketText } from './types';
-import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t } from './north-shared';
+import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t, entry } from './north-shared';
 
 const NS = notStated();
 const tail = SWITCH_TAIL.map((x) => pick(x));
@@ -260,7 +260,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry),
       cells: {
-        billanta: pick(BILLANTA.entry),
+        billanta: pick(entry('EUR')),
         'epsilon-smart': t(
           '€12/mo (Retail); €15/mo for services (Standard)',
           '12 €/měs. (Retail); 15 €/měs. pro služby (Standard)',

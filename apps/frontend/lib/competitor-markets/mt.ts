@@ -7,7 +7,7 @@
  * language in Malta, so there is no local-language invoice row.
  */
 import type { CompetitorMarket, MarketText } from './types';
-import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t } from './north-shared';
+import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t, entry } from './north-shared';
 
 const NS = notStated();
 const tail = SWITCH_TAIL.map((x) => pick(x));
@@ -201,7 +201,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry),
       cells: {
-        billanta: pick(BILLANTA.entry),
+        billanta: pick(entry('EUR')),
         xero: t(
           'US$7/mo (Lite, 5 invoices and quotes); Starter US$32/mo',
           '7 USD/měs. (Lite, 5 faktur a nabídek); Starter 32 USD/měs.',

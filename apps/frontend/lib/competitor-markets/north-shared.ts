@@ -16,6 +16,8 @@
  * placeholder as comparePage.rows.entry.billanta), because the price depends
  * on the currency and tier switches (lib/plan-currencies.ts).
  */
+import { PROPOSED_PLAN_PRICES } from '../plan-currencies';
+import { PLANS } from '../plans';
 import type { MarketText } from './types';
 
 export type NorthLocale = 'sv' | 'da' | 'fi' | 'et' | 'lv' | 'lt' | 'ja';
@@ -253,3 +255,20 @@ export const SWITCH_TAIL: NorthText[] = [
     ja: 'プレビューを確定するまで何も保存されず、元のアカウントも変更されないので、しばらく両方を並行して使えます。'
   }
 ];
+
+const INTL_TAG: Record<keyof NorthText, string> = { en: 'en-IE', cs: 'cs-CZ', sk: 'sk-SK', sv: 'sv-SE', da: 'da-DK', fi: 'fi-FI', et: 'et-EE', lv: 'lv-LV', lt: 'lt-LT', ja: 'ja-JP' };
+
+/**
+ * BILLANTA.entry with {price} filled in: Start, yearly billing, on the base
+ * price list in the table's currency. The shared comparison component prints
+ * market texts as they are, so the price has to be in the text itself.
+ */
+export function entry(currency: 'EUR' | 'SEK' | 'DKK' | 'SGD'): NorthText {
+  const amount = currency === 'EUR' ? PLANS.find((p) => p.key === 'start')!.price.EUR.yearly : PROPOSED_PLAN_PRICES.start[currency].yearly;
+  const out = {} as NorthText;
+  for (const lang of Object.keys(INTL_TAG) as (keyof NorthText)[]) {
+    const price = new Intl.NumberFormat(INTL_TAG[lang], { style: 'currency', currency, maximumFractionDigits: Number.isInteger(amount) ? 0 : 2 }).format(amount);
+    out[lang] = BILLANTA.entry[lang].replace('{price}', price);
+  }
+  return out;
+}

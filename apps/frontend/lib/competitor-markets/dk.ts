@@ -4,7 +4,7 @@
  * bookkeeping programs with invoicing inside. Zervant was left out: it has
  * no Danish edition (no Denmark on its site, no DKK price list).
  */
-import { BILLANTA, LABELS, notStated, pick, SUITS_US, SWITCH_TAIL, t } from './north-shared';
+import { BILLANTA, LABELS, notStated, pick, SUITS_US, SWITCH_TAIL, t, entry } from './north-shared';
 import type { CompetitorMarket, MarketText } from './types';
 
 const L = 'da' as const;
@@ -195,7 +195,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry, L),
       cells: {
-        billanta: pick(BILLANTA.entry, L),
+        billanta: pick(entry('DKK'), L),
         dinero: t('Starter+ 245 kr/mo (yearly billing)', 'Starter+ 245 kr/měs. (roční platba)', 'Starter+ 245 kr/mes. (ročná platba)', 'Starter+ 245 kr./md. (årlig betaling)'),
         'e-conomic': t(
           'Basis 249 kr/mo (up to 1,000 postings a year)',

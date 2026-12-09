@@ -9,7 +9,7 @@
  * Every Lithuanian competitor here has one, so the row says so plainly.
  */
 import type { CompetitorMarket, MarketText } from './types';
-import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick } from './north-shared';
+import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, entry } from './north-shared';
 
 const LOCAL = 'lt' as const;
 const l = (en: string, cs: string, sk: string, lt: string): MarketText => ({ en, cs, sk, local: lt });
@@ -242,7 +242,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry, LOCAL),
       cells: {
-        billanta: b('entry'),
+        billanta: pick(entry('EUR'), LOCAL),
         saskaita123: l(
           'Basic €3.30/mo (30 invoices, €3,000 a month); Freelance €5.99/mo yearly',
           'Basic 3,30 €/měs. (30 faktur, 3 000 € měsíčně); Freelance 5,99 €/měs. při ročním placení',

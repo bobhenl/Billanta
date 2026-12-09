@@ -9,7 +9,7 @@
  * them by hand before changing the date.
  */
 import type { CompetitorMarket, MarketText } from './types';
-import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t } from './north-shared';
+import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t, entry } from './north-shared';
 
 const LOCAL = 'ja' as const;
 const NS = notStated(LOCAL);
@@ -259,7 +259,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: p(LABELS.entry),
       cells: {
-        billanta: p(BILLANTA.entry),
+        billanta: p(entry('EUR')),
         freee: t('¥1,980/mo, yearly billing (Standard)', '1 980 ¥/měs. při ročním placení (Standard)', '1 980 ¥/mes. pri ročnej platbe (Standard)', '月1,980円（スタンダード、年払い）'),
         moneyforward: t(
           '¥900/mo, yearly billing (Personal Mini, up to 15 customers)',

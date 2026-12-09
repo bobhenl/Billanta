@@ -9,7 +9,7 @@
  * Latvian; the language cell says both, and both pages are in `sources`.
  */
 import type { CompetitorMarket, MarketText } from './types';
-import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick } from './north-shared';
+import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, entry } from './north-shared';
 
 const LOCAL = 'lv' as const;
 const l = (en: string, cs: string, sk: string, lv: string): MarketText => ({ en, cs, sk, local: lv });
@@ -239,7 +239,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry, LOCAL),
       cells: {
-        billanta: b('entry'),
+        billanta: pick(entry('EUR'), LOCAL),
         'pats-lv': l(
           'Basic €7.50/mo (€90/yr, 10 invoices/mo); Pro €15.83/mo (€190/yr), incl. VAT',
           'Basic 7,50 €/měs. (90 €/rok, 10 faktur/měs.); Pro 15,83 €/měs. (190 €/rok), vč. DPH',

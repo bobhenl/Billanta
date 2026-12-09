@@ -5,7 +5,7 @@
  * in US dollars, QuickBooks in Hong Kong dollars, Zoho Invoice is free.
  * Hong Kong has no VAT or GST, so there is no tax return row.
  */
-import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t } from './north-shared';
+import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t, entry } from './north-shared';
 import type { CompetitorMarket } from './types';
 
 const NS = notStated();
@@ -188,7 +188,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry),
       cells: {
-        billanta: pick(BILLANTA.entry),
+        billanta: pick(entry('EUR')),
         xero: t(
           'US$7/mo Lite (5 invoices and quotes), US$32 Starter (20 invoices)',
           'Lite 7 USD/měs. (5 faktur a nabídek), Starter 32 USD (20 faktur)',

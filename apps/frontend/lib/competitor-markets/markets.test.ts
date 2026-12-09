@@ -73,6 +73,13 @@ describe('competitor market registry', () => {
     assert.equal(markets.length, MARKET_COUNTRIES.length);
   });
 
+  it('no market text is left with an unfilled placeholder', async () => {
+    // The comparison component prints market texts as they are, so a {price} left in a file reaches the page.
+    for (const market of await loadMarkets()) {
+      const left = JSON.stringify(market).match(/{[a-z]+}/g);
+      assert.equal(left, null, market.country + ': ' + left?.join(', '));
+    }
+  });
   it('a market URL can never be taken for a CZ/SK brand page', () => {
     for (const { key } of comparedPages()) assert.ok(!/^[a-z]{2}$/.test(key), key);
   });

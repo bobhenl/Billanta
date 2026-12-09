@@ -5,7 +5,7 @@
  * pages; prices without VAT (25.5 %) where the page says so.
  */
 import type { CompetitorMarket } from './types';
-import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t } from './north-shared';
+import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t, entry } from './north-shared';
 
 const LOCAL = 'fi' as const;
 const NS = notStated(LOCAL);
@@ -234,7 +234,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry, LOCAL),
       cells: {
-        billanta: pick(BILLANTA.entry, LOCAL),
+        billanta: pick(entry('EUR'), LOCAL),
         zervant: t(
           'Startti €9.99/mo yearly (€11.99 monthly)',
           'Startti 9,99 €/měs. ročně (11,99 € měsíčně)',

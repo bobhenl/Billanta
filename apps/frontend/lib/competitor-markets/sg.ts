@@ -5,7 +5,7 @@
  * it out for a company that must send invoice data to IRAS through it (new
  * voluntary GST registrants, per the SG pack); the rows say so.
  */
-import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t } from './north-shared';
+import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t, entry } from './north-shared';
 import type { CompetitorMarket, MarketText } from './types';
 
 const NS = notStated();
@@ -199,7 +199,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry),
       cells: {
-        billanta: pick(BILLANTA.entry),
+        billanta: pick(entry('SGD')),
         xero: t(
           'S$42/mo incl. GST, Starter (20 invoices, 5 bills); monthly billing',
           '42 SGD/měs. vč. GST, Starter (20 faktur, 5 přijatých); měsíční platba',

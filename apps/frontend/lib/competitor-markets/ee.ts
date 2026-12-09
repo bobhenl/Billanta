@@ -5,7 +5,7 @@
  * invoicing-only app to compare instead. Read 2026-12, prices without VAT.
  */
 import type { CompetitorMarket } from './types';
-import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t } from './north-shared';
+import { BILLANTA, LABELS, SUITS_US, SWITCH_TAIL, notStated, pick, t, entry } from './north-shared';
 
 const LOCAL = 'et' as const;
 const NS = notStated(LOCAL);
@@ -206,7 +206,7 @@ export const market: CompetitorMarket = {
       key: 'entry',
       label: pick(LABELS.entry, LOCAL),
       cells: {
-        billanta: pick(BILLANTA.entry, LOCAL),
+        billanta: pick(entry('EUR'), LOCAL),
         'merit-aktiva': t('Standard €19/mo', 'Standard 19 €/měs.', 'Standard 19 €/mes.', 'Standard 19 €/kuus'),
         simplbooks: t(
           'MINI €8.25/mo yearly (€9.90 monthly)',

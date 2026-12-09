@@ -18,6 +18,17 @@ const LOADERS: Record<string, MarketLoader> = {
   CA: () => import('./ca'),
   AU: () => import('./au'),
   NZ: () => import('./nz'),
+  SE: () => import('./se'),
+  DK: () => import('./dk'),
+  FI: () => import('./fi'),
+  EE: () => import('./ee'),
+  LV: () => import('./lv'),
+  LT: () => import('./lt'),
+  CY: () => import('./cy'),
+  MT: () => import('./mt'),
+  HK: () => import('./hk'),
+  SG: () => import('./sg'),
+  JP: () => import('./jp'),
 };
 
 export const markets = createMarketRegistry(LOADERS);
