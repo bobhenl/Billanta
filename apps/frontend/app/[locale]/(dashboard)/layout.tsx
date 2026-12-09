@@ -39,7 +39,8 @@ import { NOINDEX } from '@/lib/seo';
 import { isPlatformAdminEmail } from '@/lib/platform-admin';
 import { canDo, canManage, canWrite, fetchMyAccess, fetchTenant, forbiddenSettings, hiddenSections, taxCountryOf, type TenantSettings } from '@/lib/tenant';
 import { isLegalEntityName } from '@/lib/tax-deadlines';
-import { countryFeatures, homeCurrencyForCountry } from '@faktur/cz-compliance';
+import { countryFeatures, countryPrefsOf, homeCurrencyForCountry } from '@faktur/cz-compliance';
+import { CountryPrefsProvider } from '@/components/country-prefs-provider';
 import { apiFetch, fetchMyCompanies, isStudentCompanyOfOthers } from '@/lib/api-client';
 import { classroomEnabled, type StudentCompany } from '@/lib/classroom';
 import { PROMO_COOKIE } from '@/lib/promo';
@@ -153,6 +154,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <NextIntlClientProvider messages={messages}>
       <AccessProvider access={access}>
+      <CountryPrefsProvider prefs={tenant ? countryPrefsOf(tenant.countryPrefs) : null}>
       <OfflineProvider scope={offlineScope}>
       <VaultProvider tenantId={companies?.active.id ?? null} status={vault}>
         <script dangerouslySetInnerHTML={{ __html: HIDE_AMOUNTS_SCRIPT }} />
@@ -225,6 +227,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </div>
       </VaultProvider>
       </OfflineProvider>
+      </CountryPrefsProvider>
       </AccessProvider>
     </NextIntlClientProvider>
   );

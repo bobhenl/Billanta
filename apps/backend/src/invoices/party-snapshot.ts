@@ -1,3 +1,4 @@
+import { countryPrefsOf, type CountryPrefs } from "@faktur/cz-compliance";
 import * as schema from "../../drizzle/schema";
 
 type TenantRow = typeof schema.tenants.$inferSelect;
@@ -56,7 +57,12 @@ export const BUYER_SNAPSHOT_KEYS = [
 type SellerKey = (typeof SELLER_SNAPSHOT_KEYS)[number];
 type BuyerKey = (typeof BUYER_SNAPSHOT_KEYS)[number];
 
-export type SellerSnapshot = Partial<Pick<TenantRow, SellerKey>> & { capturedAt?: string; source?: "issue" | "import" | "manual_refresh" };
+export type SellerSnapshot = Partial<Pick<TenantRow, SellerKey>> & {
+  capturedAt?: string;
+  source?: "issue" | "import" | "manual_refresh";
+  /** Settings → Country and documents as it stood at issue (payment QR, VAT status line). */
+  countryPrefs?: CountryPrefs;
+};
 export type BuyerSnapshot = Partial<Pick<ContactRow, BuyerKey>> & { capturedAt?: string; source?: "issue" | "import" | "manual_refresh" };
 
 /** Keys whose value must be a non-null string (NOT NULL columns). */
@@ -74,7 +80,12 @@ function pick<K extends string>(row: Record<string, unknown>, keys: readonly K[]
  * to 512 kB per document.
  */
 export function sellerSnapshotOf(tenant: TenantRow, capturedAt: Date = new Date(), source: SellerSnapshot["source"] = "issue"): SellerSnapshot {
-  return { ...(pick(tenant, SELLER_SNAPSHOT_KEYS) as SellerSnapshot), capturedAt: capturedAt.toISOString(), source };
+  return {
+    ...(pick(tenant, SELLER_SNAPSHOT_KEYS) as SellerSnapshot),
+    countryPrefs: countryPrefsOf(tenant.countryPrefs),
+    capturedAt: capturedAt.toISOString(),
+    source,
+  };
 }
 
 export function buyerSnapshotOf(contact: ContactRow, capturedAt: Date = new Date(), source: BuyerSnapshot["source"] = "issue"): BuyerSnapshot {
@@ -99,10 +110,17 @@ function entriesOf(snapshot: unknown, keys: readonly string[]): [string, unknown
   return out;
 }
 
-/** The live tenant row with the document's supplier snapshot laid over it. */
+/**
+ * The live tenant row with the document's supplier snapshot laid over it.
+ * A document with a snapshot also keeps the country settings it was issued
+ * with; one issued before they existed gets none, i.e. the country pack's
+ * defaults it was printed with, so a later switch never changes it.
+ */
 export function applySellerSnapshot<T extends Partial<TenantRow>>(tenant: T, snapshot: unknown): T {
   const entries = entriesOf(snapshot, SELLER_SNAPSHOT_KEYS);
-  return entries.length ? { ...tenant, ...Object.fromEntries(entries) } : tenant;
+  if (!entries.length) return tenant;
+  const countryPrefs = countryPrefsOf((snapshot as { countryPrefs?: unknown }).countryPrefs);
+  return { ...tenant, ...Object.fromEntries(entries), countryPrefs };
 }
 
 /** The live contact row with the document's buyer snapshot laid over it. */

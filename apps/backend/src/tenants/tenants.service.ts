@@ -25,7 +25,7 @@ const blankToNull = (v: string | null | undefined) => (v === undefined ? undefin
 type BankFields = { accountNumber: string | null; bankCode: string | null; iban: string | null };
 
 /** JSON settings columns: the audit log notes that they changed, not their whole content. */
-const JSON_SETTINGS = ["emailPrefs", "templateVars", "paymentMethods", "publicProfile", "enabledModules", "webhooks"];
+const JSON_SETTINGS = ["emailPrefs", "countryPrefs", "templateVars", "paymentMethods", "publicProfile", "enabledModules", "webhooks"];
 
 /** "123456789/0100", else the IBAN, else "–" — for the change alert. */
 const formatAccount = (a: BankFields | undefined) =>
@@ -190,6 +190,7 @@ export class TenantsService {
       defaultNoteBelow: blankToNull(dto.default_note_below),
       invoiceFormPrefs: dto.invoice_form_prefs,
       emailPrefs: dto.email_prefs,
+      countryPrefs: dto.country_prefs,
       templateVars: dto.template_vars,
       paymentMethods: dto.payment_methods,
       publicProfile: dto.public_profile && withServiceIds(dto.public_profile),

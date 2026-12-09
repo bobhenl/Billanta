@@ -77,6 +77,18 @@ describe("party snapshot", () => {
     expect(parties.contact).toMatchObject({ legalName: "Odběratel Starý", addressStreet: "info@buyer.cz", ico: "11111111", portalToken: "p" });
   });
 
+  it("keeps the country settings a document was issued with", () => {
+    const live = { ...tenant, countryPrefs: { paymentQr: false, taxStatusNote: false } };
+    const issued = sellerSnapshotOf({ ...tenant, countryPrefs: { paymentQr: true } } as never);
+    expect(issued.countryPrefs).toMatchObject({ paymentQr: true, taxStatusNote: null });
+    // A later switch does not reach the issued document.
+    expect(applySellerSnapshot(live, issued).countryPrefs).toMatchObject({ paymentQr: true, taxStatusNote: null });
+    // Issued before the settings existed: the pack defaults it was printed with.
+    expect(applySellerSnapshot(live, { legalName: "Stará Firma s.r.o." }).countryPrefs).toMatchObject({ paymentQr: null, taxStatusNote: null });
+    // A draft has no snapshot and follows the current settings.
+    expect(applySellerSnapshot(live, null).countryPrefs).toEqual({ paymentQr: false, taxStatusNote: false });
+  });
+
   it("ignores malformed snapshot values", () => {
     expect(applySellerSnapshot(tenant, { legalName: "", addressCountry: null, dicVatPayer: "yes", ico: 5 })).toBe(tenant);
     expect(applySellerSnapshot(tenant, [1, 2])).toBe(tenant);

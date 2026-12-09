@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from 'react';
 import { CheckCircle2, FileSpreadsheet, Loader2, Upload } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Banner } from '@/components/banner';
+import { useCountryPrefs } from '@/components/country-prefs-provider';
 import { toast } from '@/components/toaster';
 import { Link, useRouter } from '@/i18n/navigation';
 import { payoutPlatformsFor } from '@/lib/country-ui';
@@ -83,7 +84,7 @@ export function PayoutImporter({
   /** The company's tax country: Herohero and Forendors are offered in CZ / SK only. */
   country: string;
 }) {
-  const platforms = payoutPlatformsFor(PLATFORMS, country);
+  const platforms = payoutPlatformsFor(PLATFORMS, country, useCountryPrefs());
   const t = useTranslations('settings.payoutImports');
   const format = useFormatter();
   const router = useRouter();

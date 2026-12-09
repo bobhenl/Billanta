@@ -978,3 +978,102 @@ describe("InvoicePdfService Swiss QR-bill", () => {
     expect(out.lines).toContain("Payable par (nom/adresse)");
   });
 });
+
+describe("InvoicePdfService Settings → Country and documents", () => {
+  const irish = (countryPrefs: Record<string, unknown> = {}, overrides: Partial<TenantRow> = {}) =>
+    makeTenant({
+      country: "IE",
+      legalName: "Example Ltd",
+      ico: null,
+      dic: "IE1234567T",
+      bankAccountNumber: null,
+      bankAccountBankCode: null,
+      bankAccountIban: "IE29AIBK93115212345678",
+      bankAccountSwift: "AIBKIE2D",
+      addressCountry: "IE",
+      taxIds: {},
+      countryPrefs,
+      ...overrides,
+    } as Partial<TenantRow>);
+  const buyer = () => makeContact({ addressCountry: "IE", ico: null, dic: null } as Partial<ContactRow>);
+  async function payloads(invoice: InvoiceRow, tenant: TenantRow, contact: ContactRow = buyer()) {
+    const toBuffer = vi.spyOn(QRCode, "toBuffer");
+    try {
+      const lineItems = makeLineItems();
+      const model = await new InvoicePdfService().buildModel(invoice, contact, tenant, lineItems, computeVatBreakdown(lineItems));
+      return { model, qr: toBuffer.mock.calls.map((c) => String(c[0])) };
+    } finally {
+      toBuffer.mockRestore();
+    }
+  }
+  const eur = (overrides: Partial<InvoiceRow> = {}) => makeInvoice({ currency: "EUR", language: "en", ...overrides });
+
+  it("payment QR: the pack's EPC code by default, none once switched off", async () => {
+    const on = await payloads(eur(), irish());
+    expect(on.qr.some((p) => p.startsWith("BCD\n"))).toBe(true);
+    const off = await payloads(eur(), irish({ paymentQr: false }));
+    expect(off.qr).toEqual([]);
+    expect(off.model.payment.qr).toBeNull();
+  });
+
+  it("payment QR off: a draft keeps no place for the payment code, a Czech one keeps the QR Faktura's", async () => {
+    const draft = (overrides: Partial<InvoiceRow> = {}) => ({ invoiceNumber: null, status: "draft", ...overrides }) as Partial<InvoiceRow>;
+    expect((await payloads(eur(draft()), irish())).model.payment.qr).not.toBeNull();
+    expect((await payloads(eur(draft()), irish({ paymentQr: false }))).model.payment.qr).toBeNull();
+    const cz = await payloads(makeInvoice(draft()), makeTenant({ countryPrefs: { paymentQr: false } } as Partial<TenantRow>), makeContact());
+    expect(cz.model.payment.qr).toMatchObject({ pending: "QR Faktura se doplní po vystavení" });
+  });
+
+  it("payment QR: an EPC code for a SEPA country without one in its pack once switched on", async () => {
+    const swedish = (prefs: Record<string, unknown>) =>
+      irish(prefs, { country: "SE", addressCountry: "SE", bankAccountIban: "SE4550000000058398257466", bankAccountSwift: "ESSESESS" } as Partial<TenantRow>);
+    expect((await payloads(eur(), swedish({}))).qr).toEqual([]);
+    expect((await payloads(eur(), swedish({ paymentQr: true }))).qr.some((p) => p.startsWith("BCD\n"))).toBe(true);
+  });
+
+  it("payment QR off: a Czech invoice drops SPAYD but keeps the QR Faktura", async () => {
+    const out = await payloads(makeInvoice(), makeTenant({ countryPrefs: { paymentQr: false } } as Partial<TenantRow>));
+    expect(out.qr.some((p) => p.startsWith("SPD*"))).toBe(false);
+    expect(out.qr[0]).toMatch(/^SID\*/);
+    expect((await payloads(makeInvoice(), makeTenant({ countryPrefs: {} } as Partial<TenantRow>))).qr[0]).toMatch(/^SPD\*/);
+  });
+
+  it("payment QR off: no Swiss QR-bill", async () => {
+    const swiss = (countryPrefs: Record<string, unknown>) =>
+      makeTenant({
+        country: "CH",
+        legalName: "Bergholz Schreinerei GmbH",
+        addressStreet: "Talweg 14a",
+        addressPostalCode: "3011",
+        addressCity: "Bern",
+        addressCountry: "CH",
+        bankAccountIban: "CH58 0079 1123 0008 8901 2",
+        dicVatPayer: false,
+        countryPrefs,
+      } as Partial<TenantRow>);
+    const contact = makeContact({ legalName: "Lindenhof AG", addressStreet: "Seestrasse 3", addressPostalCode: "8002", addressCity: "Zürich", addressCountry: "CH" });
+    expect((await payloads(makeInvoice({ currency: "CHF" }), swiss({}), contact)).model.swissQrBill).not.toBeNull();
+    expect((await payloads(makeInvoice({ currency: "CHF" }), swiss({ paymentQr: false }), contact)).model.swissQrBill).toBeNull();
+  });
+
+  it("tax status note: printed by default, left out when switched off, kept where the law asks for it", async () => {
+    const texts = async (tenant: TenantRow, invoice = eur()) => (await payloads(invoice, tenant)).model.supplier.lines.map((l) => l.text);
+    const nonPayer = { vatStatus: "non_payer", dicVatPayer: false, dic: null } as Partial<TenantRow>;
+    expect(await texts(irish({}, nonPayer))).toContain("Not registered for VAT.");
+    expect(await texts(irish({ taxStatusNote: false }, nonPayer))).not.toContain("Not registered for VAT.");
+    // Czech "Neplátce DPH".
+    const czech = (countryPrefs: Record<string, unknown>) => makeTenant({ ...nonPayer, countryPrefs } as Partial<TenantRow>);
+    expect((await texts(czech({}), makeInvoice())).some((l) => /plátce DPH/i.test(l))).toBe(true);
+    expect((await texts(czech({ taxStatusNote: false }), makeInvoice())).some((l) => /plátce DPH/i.test(l))).toBe(false);
+    // § 19 UStG explains why no VAT is charged: it stays.
+    const german = makeTenant({
+      ...nonPayer,
+      country: "DE",
+      addressCountry: "DE",
+      bankAccountIban: "DE89370400440532013000",
+      taxIds: {},
+      countryPrefs: { taxStatusNote: false },
+    } as Partial<TenantRow>);
+    expect(await texts(german)).toContain("No VAT charged – small business exemption under § 19 UStG.");
+  });
+});

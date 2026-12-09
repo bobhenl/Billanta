@@ -5,7 +5,8 @@ import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { NotSignedInError } from '@/lib/api-client';
 import { importSourcesFor } from '@/lib/country-ui';
-import { canManage, fetchHomeCurrency, fetchMyRole, fetchTaxCountry } from '@/lib/tenant';
+import { countryPrefsOf } from '@faktur/cz-compliance';
+import { canManage, fetchHomeCurrency, fetchMyRole, fetchTaxCountry, fetchTenant } from '@/lib/tenant';
 import { isSource, SOURCES } from './import-sources';
 import { MigrationWizard } from './migration-wizard';
 import { settingsGate } from '@/components/settings-gate';
@@ -34,7 +35,7 @@ export default async function ImportSettingsPage({ searchParams }: { searchParam
     role = null;
   }
   // The Czech and Slovak apps are no source for a company elsewhere.
-  const [country, currency] = await Promise.all([fetchTaxCountry(), fetchHomeCurrency()]);
+  const [country, currency, tenant] = await Promise.all([fetchTaxCountry(), fetchHomeCurrency(), fetchTenant().catch(() => null)]);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -48,7 +49,7 @@ export default async function ImportSettingsPage({ searchParams }: { searchParam
         readOnly={!canManage(role)}
         country={country}
         currency={currency}
-        initialSource={isSource(source) && importSourcesFor(SOURCES, country).includes(source) ? source : undefined}
+        initialSource={isSource(source) && importSourcesFor(SOURCES, country, countryPrefsOf(tenant?.countryPrefs)).includes(source) ? source : undefined}
       />
     </div>
   );

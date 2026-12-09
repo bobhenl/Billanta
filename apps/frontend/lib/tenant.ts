@@ -79,6 +79,8 @@ export interface TenantSettings {
   invoiceFormPrefs: Partial<import('@/app/[locale]/(dashboard)/invoices/new/types').InvoiceFormPrefs> | null;
   /** Settings → E-maily (camelCase as stored); see backend tenants/email-prefs.ts. */
   emailPrefs?: Partial<EmailPrefs> | null;
+  /** Settings → Country and documents (0155), stored shape; read through countryPrefsOf. Missing on an older backend. */
+  countryPrefs?: Record<string, unknown> | null;
   /** Settings → Proměnné (lib/template-vars.ts). */
   templateVars?: TemplateVar[] | null;
   /** Settings → Způsoby úhrady (backend tenants/payment-methods.ts). */
@@ -263,6 +265,7 @@ export const MANAGER_SETTINGS = [
   'invoices',
   'numbering',
   'emails',
+  'country',
   'variables',
   'paymentMethods',
   'publicProfile',
@@ -292,6 +295,7 @@ export const SETTINGS_SECTION_OF: Partial<Record<SettingsKey, PermissionAction>>
   numbering: 'settings.numbering',
   invoices: 'settings.templates',
   emails: 'settings.templates',
+  country: 'settings.templates',
   variables: 'settings.templates',
   paymentMethods: 'settings.paymentMethods',
   integrations: 'settings.integrations',

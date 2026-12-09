@@ -15,6 +15,7 @@ import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 import { emailPrefsSchema } from "../email-prefs";
 import { invoiceFormPrefsSchema } from "../invoice-form-prefs";
+import { countryPrefsSchema } from "../country-prefs";
 import { enabledModulesSchema } from "../modules";
 import { BUYER_DETAILS_FIELDS } from "../../invoices/buyer-details.util";
 import { swissIbanOk } from "./bank-account.dto";
@@ -150,6 +151,7 @@ export const updateTenantSchema = z
     default_note_below: text(2000),
     invoice_form_prefs: invoiceFormPrefsSchema,
     email_prefs: emailPrefsSchema,
+    country_prefs: countryPrefsSchema,
     template_vars: templateVarsSchema,
     payment_methods: paymentMethodsSchema,
     public_profile: publicProfileSchema,

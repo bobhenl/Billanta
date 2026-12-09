@@ -93,6 +93,17 @@ export async function updateEmailPrefs(prefs: {
   return run<unknown>('/api/v1/tenants/me', 'PATCH', { email_prefs: prefs });
 }
 
+/** Settings → Country and documents; null = as the country pack says. */
+export async function updateCountryPrefs(prefs: {
+  payment_qr: boolean | null;
+  tax_status_note: boolean | null;
+  einvoice_format: 'isdoc' | 'ubl' | 'xrechnung' | 'none' | null;
+  cz_sk_apps: boolean | null;
+  customer_registry: string | null;
+}) {
+  return run<unknown>('/api/v1/tenants/me', 'PATCH', { country_prefs: prefs });
+}
+
 export async function updateTemplateVars(vars: { key: string; value: string; label: string | null }[]) {
   return run<unknown>('/api/v1/tenants/me', 'PATCH', { template_vars: vars });
 }
