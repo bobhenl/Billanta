@@ -4,7 +4,9 @@ import { Banner } from '@/components/banner';
 import { settingsGate } from '@/components/settings-gate';
 import { redirect } from '@/i18n/navigation';
 import { apiFetch, ApiError, NoTenantError, NotSignedInError } from '@/lib/api-client';
-import { fetchUsage } from '@/lib/tenant';
+import { countryFeatures } from '@faktur/cz-compliance';
+import { NotAvailableInCountry } from '@/components/not-available-in-country';
+import { fetchTaxCountry, fetchUsage } from '@/lib/tenant';
 import { PlanLock } from '@/components/plan-lock';
 import { lockOf } from '@/lib/usage';
 import { SealedTaxReturn } from './sealed-tax-return';
@@ -30,6 +32,9 @@ export default async function TaxReturnPage({ searchParams }: { searchParams: Pr
   const gate = await settingsGate('exports');
   if (gate) return gate;
   const t = await getTranslations('taxReturn');
+  // Opened by URL from a company outside CZ / SK: the basis follows Czech and Slovak income tax only.
+  const country = await fetchTaxCountry();
+  if (!countryFeatures(country).selfEmployedTaxTools) return <NotAvailableInCountry title={t('title')} country={country} settings={false} />;
   const tCat = await getTranslations('expenses.category');
   const locale = await getLocale();
   const sp = await searchParams;

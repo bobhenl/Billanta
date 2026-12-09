@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Loader2, LockKeyhole } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { vaultCopyKey } from '@/lib/country-ui';
 import { Modal } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { useRouter } from '@/i18n/navigation';
@@ -20,7 +21,7 @@ export type SealScope = { kind: 'invoice'; invoiceId: string } | { kind: 'contac
  * skipped (the server leaves them out). Hidden when the mode is off or the
  * plan is below Plus.
  */
-export function SealButton({ scope, className, compact = false }: { scope: SealScope; className?: string; compact?: boolean }) {
+export function SealButton({ scope, className, compact = false, country = 'CZ' }: { scope: SealScope; className?: string; compact?: boolean; country?: string }) {
   const t = useTranslations('vault.seal');
   const router = useRouter();
   const { vault, requestUnlock } = useVault();
@@ -87,7 +88,7 @@ export function SealButton({ scope, className, compact = false }: { scope: SealS
           <p className="font-semibold">{t('lead')}</p>
           <p className="text-muted-foreground">{t('what')}</p>
           <p className="text-muted-foreground">{t('keeps')}</p>
-          <p className="text-muted-foreground">{t('loses')}</p>
+          <p className="text-muted-foreground">{t(vaultCopyKey('loses', country))}</p>
           <p className="text-xs text-muted-foreground">{t('locked')}</p>
         </div>
       </Modal>

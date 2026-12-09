@@ -90,6 +90,23 @@ describe("EmailService links and other e-mails", () => {
     expect(en.sent().html).not.toContain("fakturační");
   });
 
+  it("names IČO and DIČ only for a Czech or Slovak seller", async () => {
+    const params = { to: "client@example.com", companyName: "Birkenfeld", amount: "100.00 EUR", url: "https://x.cz/d/t", language: "cs" };
+    const home = setup();
+    await home.service.sendBuyerDetailsRequestEmail({ ...params, sellerCountry: "CZ" }, queue);
+    expect(home.sent().html).toContain("IČO a DIČ");
+    const sk = setup();
+    await sk.service.sendBuyerDetailsRequestEmail({ ...params, language: "sk", sellerCountry: "SK" }, queue);
+    expect(sk.sent().html).toContain("IČO a DIČ");
+    const de = setup();
+    await de.service.sendBuyerDetailsRequestEmail({ ...params, sellerCountry: "DE" }, queue);
+    expect(de.sent().html).not.toContain("IČO");
+    expect(de.sent().html).toContain("identifikační a daňové číslo");
+    const deSk = setup();
+    await deSk.service.sendBuyerDetailsRequestEmail({ ...params, language: "sk", sellerCountry: "DE" }, queue);
+    expect(deSk.sent().html).toContain("identifikačné a daňové číslo");
+  });
+
   it("sends the invitation in the company's language", async () => {
     const { service, sent } = setup();
     await service.sendInvitationEmail(

@@ -7,6 +7,17 @@ import { registryForCountry } from './company-lookup';
 
 const upper = (code: string | null | undefined) => (code ?? '').trim().toUpperCase();
 
+/**
+ * The Confidential mode texts name ISDOC (and Pohoda / Money exports), which
+ * a company outside CZ / SK does not have; it reads the `…Generic` key.
+ */
+export const vaultCopyKey = <K extends string>(key: K, country: string): K | `${K}Generic` =>
+  countryFeatures(upper(country) || 'CZ').isdoc ? key : `${key}Generic`;
+
+/** The referral texts say "1 credit = 1 Kč"; a company billed in another currency reads the `…Generic` key. */
+export const referralCopyKey = <K extends string>(key: K, country: string): K | `${K}Generic` =>
+  isLegacyCountry(upper(country) || 'CZ') ? key : `${key}Generic`;
+
 /** Domain of placeholder addresses and hosts: the Czech one at home, the neutral one elsewhere. */
 export const exampleDomain = (country: string): string => (isLegacyCountry(country) ? 'example.cz' : 'example.com');
 

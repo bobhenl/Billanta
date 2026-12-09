@@ -1991,7 +1991,8 @@
         },
         "companies": {
           "title": "Moje firmy a živnosti",
-          "description": "Prepínanie medzi firmami"
+          "description": "Prepínanie medzi firmami",
+          "titleGeneric": "Moje firmy"
         },
         "activity": {
           "title": "Záznam aktivít",
@@ -3518,7 +3519,8 @@
       "template": "Stiahnuť šablónu CSV",
       "step1": {
         "title": "Export zo starého systému",
-        "hint": "Stačí obyčajný súbor CSV (oddelený bodkočiarkou, čiarkou alebo tabulátorom, v UTF-8 aj Windows-1250). Názvy stĺpcov rozpoznáme sami: české, slovenské aj anglické."
+        "hint": "Stačí obyčajný súbor CSV (oddelený bodkočiarkou, čiarkou alebo tabulátorom, v UTF-8 aj Windows-1250). Názvy stĺpcov rozpoznáme sami: české, slovenské aj anglické.",
+        "hintGeneric": "Stačí obyčajný súbor CSV v UTF-8 (oddelený bodkočiarkou, čiarkou alebo tabulátorom). Názvy stĺpcov rozpoznáme sami: anglické, české aj slovenské."
       },
       "sources": {
         "fakturoid": {
@@ -12225,7 +12227,8 @@
       "body": "Nová firma dostane {welcome} kreditov hneď po registrácii. Vy dostanete toľko kreditov, koľko korún zaplatí pri prvej platbe tarifu, najviac {reward}. Kredity pripíšeme po druhej mesačnej platbe, pri ročnej platbe po 30 dňoch. 1 kredit = 1 Kč.",
       "copy": "Kopírovať",
       "copied": "Skopírované",
-      "code": "Kód: {code}"
+      "code": "Kód: {code}",
+      "bodyGeneric": "Nová firma dostane {welcome} kreditov hneď po registrácii. Vy dostanete kredity za jej prvú platbu tarifu, najviac {reward} – to je mesiac tarifu Plus. Kredity pripíšeme po druhej mesačnej platbe, pri ročnej platbe po 30 dňoch. Kreditmi zaplatíte tarify Start, Plus alebo Business."
     },
     "stats": {
       "balance": "Zostatok",
@@ -12291,7 +12294,8 @@
       "copy": "Skopírovať odkaz",
       "copied": "Skopírované",
       "more": "Ako odporúčanie funguje",
-      "dismiss": "Skryť"
+      "dismiss": "Skryť",
+      "bodyGeneric": "Pošlite odkaz známemu podnikateľovi. Po registrácii dostane {welcome, plural, one {# kredit} few {# kredity} other {# kreditov}} a vy až {reward, plural, one {# kredit} few {# kredity} other {# kreditov}}, keď začne platiť tarif. {reward} kreditov je mesiac tarifu Plus."
     },
     "qr": {
       "title": "QR kód s vaším odkazom",
@@ -17422,7 +17426,8 @@
       "locked": "Uzamknuté doklady sa preskočia.",
       "done": "{n, plural, one {Zašifrovaný # doklad} few {Zašifrované # doklady} other {Zašifrovaných # dokladov}}.",
       "nothing": "Nebolo čo šifrovať.",
-      "failed": "Šifrovanie sa nepodarilo. Už zašifrované doklady zostávajú zašifrované."
+      "failed": "Šifrovanie sa nepodarilo. Už zašifrované doklady zostávajú zašifrované.",
+      "losesGeneric": "Pri zašifrovaných dokladoch vytvorí PDF a UBL len váš prehliadač. K e-mailu ich server priloží, len keď súbor z prehliadača raz prejde serverom, a neuloží ho. Hľadanie podľa textu prebehne len vo vašom prehliadači po odomknutí."
     },
     "editor": {
       "lockedTitle": "Doklad je zašifrovaný",
@@ -17435,7 +17440,8 @@
       "sealOffHint": "Doklad sa uloží bez šifrovania, ako doteraz.",
       "aiConsent": "Poslať tento text AI – jednorazovo odíde na server a k poskytovateľovi AI, neuloží sa",
       "aiConsentHint": "Server text neukladá ani nezapisuje do logov. Čo AI vráti, sa pri uložení zašifruje vo vašom prehliadači. Súhlas platí len na jedno spustenie.",
-      "amountsPartlyPaid": "Zašifrované sumy sa nedajú uložiť s čiastočnou úhradou. Zmažte uhradenú sumu a doklad po zaplatení označte ako zaplatený."
+      "amountsPartlyPaid": "Zašifrované sumy sa nedajú uložiť s čiastočnou úhradou. Zmažte uhradenú sumu a doklad po zaplatení označte ako zaplatený.",
+      "sealOnHintGeneric": "Popisy položiek a poznámky uvidíte len vy a členovia s kľúčom. PDF a UBL vytvorí váš prehliadač, návrhy položiek sa hľadajú len vo vašom prehliadači."
     },
     "actions": {
       "blocked": "Zašifrované texty sa nepodarilo otvoriť. Odomknite trezor správnym kľúčom a skúste to znova.",
@@ -17454,7 +17460,11 @@
       "isdocLocal": "ISDOC vytvorí váš prehliadač, server zašifrované texty neuvidí.",
       "attachOnce": "Priložiť PDF/ISDOC – súbor raz prejde serverom na odoslanie, neuloží sa",
       "attachOnceHint": "PDF a ISDOC vytvorí váš prehliadač. Server ich raz pošle zákazníkovi v e-maile, nikam ich neuloží ani nezapíše do logov.",
-      "ublLocal": "UBL vytvorí váš prehliadač, server zašifrované texty neuvidí."
+      "ublLocal": "UBL vytvorí váš prehliadač, server zašifrované texty neuvidí.",
+      "sendHintGeneric": "Doklad je zašifrovaný: server sám PDF nevytvorí. Podľa nastavenia Dôverného režimu odíde odkaz hneď a PDF z vášho prehliadača, alebo len odkaz.",
+      "passFilesWaitingGeneric": "Tento doklad čaká, kým PDF vytvorí prehliadač, a prílohy nesmú na serveri čakať. Zaškrtnite aj priloženie PDF a odíde všetko naraz, alebo pošlite e-mail bez príloh.",
+      "attachOnceGeneric": "Priložiť PDF – súbor raz prejde serverom na odoslanie, neuloží sa",
+      "attachOnceHintGeneric": "PDF vytvorí váš prehliadač. Server ho raz pošle zákazníkovi v e-maile, nikam ho neuloží ani nezapíše do logov."
     },
     "categories": {
       "recommended": "Odporúčané",
@@ -17473,6 +17483,17 @@
         "changes": [
           "PDF, ISDOC a UBL vytvorí váš prehliadač",
           "Príloha PDF/ISDOC v e-maile: súbor vytvorí váš prehliadač, raz prejde serverom a neuloží sa"
+        ],
+        "losesGeneric": [
+          "Odoslanie cez Peppol: doklad so zašifrovaným textom cez Peppol neodíde, pretože zákon vyžaduje, aby odoslané XML zostalo čitateľne archivované na serveri",
+          "Hľadanie podľa textu a návrhy položiek na serveri (po odomknutí ich zvládne váš prehliadač)",
+          "AI predvyplnenie bez výslovného kliknutia (text jednorazovo prejde serverom k AI, len keď to potvrdíte, a neuloží sa)",
+          "Verejný odkaz: celé znenie vidí klient iba v odkaze s kľúčom z detailu dokladu. Odkaz bez kľúča (napr. z automatickej upomienky) ho ukáže iba v zariadení, kde klient predtým otvoril celý odkaz",
+          "Čitateľné texty v exportoch CSV zo servera (majú „[Důvěrný obsah]“; export s dešifrovanými textami vytvorí váš prehliadač)"
+        ],
+        "changesGeneric": [
+          "PDF a UBL vytvorí váš prehliadač",
+          "Príloha PDF v e-maile: súbor vytvorí váš prehliadač, raz prejde serverom a neuloží sa"
         ]
       },
       "attachments": {
@@ -17508,6 +17529,14 @@
           "Rovnako sa zašifruje aj odberateľ odpísaný na doklade a kontaktná osoba dokladu.",
           "IČO, DIČ a krajina zostávajú čitateľné kvôli registrom, kontrole DPH a QR platbe. E-mail je čitateľný, ak ho pri kontakte sami nezašifrujete.",
           "Staršie kontakty zostanú čitateľné, kým ich nezašifrujete tlačidlom Zašifrovať existujúce kontakty."
+        ],
+        "losesGeneric": [
+          "Hľadanie a našepkávanie kontaktov beží len vo vašom prehliadači",
+          "Párovanie bankových platieb podľa mena platiteľa nepozná zašifrované mená (podľa VS ďalej funguje)",
+          "Zašifrovaný e-mail kontaktu: server mu nič nepošle, faktúru odošlete z vlastnej pošty alebo odkazom",
+          "PDF so zašifrovaným odberateľom server sám nevytvorí",
+          "Upomienky obsahujú len číslo dokladu, sumu a odkaz",
+          "Odoslanie cez Peppol: doklad so zašifrovaným odberateľom cez Peppol neodíde (odoslané XML musí zostať čitateľne archivované na serveri)"
         ]
       },
       "amounts": {
@@ -17535,6 +17564,12 @@
           "Exporty pre účtovníka (CSV, Pohoda, Money S3), priznania a prehľady DPH, podklady k daňovému priznaniu, ročný prehľad, DPFO a prehľady pre ČSSZ a ZP zostaví váš prehliadač po odomknutí trezoru. Doklad, ktorý sa nedá otvoriť, súbor zastaví",
           "Dashboard a prehľad obdobia pripočítajú zašifrované doklady, keď je trezor odomknutý",
           "Čistý príjem a predvyplnenie kalkulačky paušálnej dane vypočíta váš prehliadač po odomknutí trezoru",
+          "Opakované faktúry kopírujú zašifrované sumy bez zmeny"
+        ],
+        "changesGeneric": [
+          "PDF, UBL a QR platbu vytvorí váš prehliadač, na odkaze pre klienta prehliadač klienta",
+          "Exporty CSV a prehľady DPH zostaví váš prehliadač po odomknutí trezoru. Doklad, ktorý sa nedá otvoriť, súbor zastaví",
+          "Dashboard a prehľad obdobia pripočítajú zašifrované doklady, keď je trezor odomknutý",
           "Opakované faktúry kopírujú zašifrované sumy bez zmeny"
         ]
       },
@@ -17801,7 +17836,8 @@
       "progress": "Šifrujem… {n}",
       "done": "{n, plural, one {Zašifrovaný # kontakt} few {Zašifrované # kontakty} other {Zašifrovaných # kontaktov}}.",
       "nothing": "Nebolo čo šifrovať.",
-      "failed": "Šifrovanie sa nepodarilo. Už zašifrované kontakty zostávajú zašifrované."
+      "failed": "Šifrovanie sa nepodarilo. Už zašifrované kontakty zostávajú zašifrované.",
+      "losesGeneric": "Hľadanie kontaktov potom beží len v prehliadači a server už nevytvorí PDF s týmito odberateľmi."
     },
     "emailSealed": "E-mail odberateľa je zašifrovaný, server mu nič nepošle. Pošlite faktúru z vlastnej pošty alebo skopírujte odkaz pre klienta.",
     "sealAmounts": {
@@ -17816,7 +17852,8 @@
       "progress": "Šifrujem… {n}",
       "done": "{n, plural, one {Zašifrované sumy # dokladu} few {Zašifrované sumy # dokladov} other {Zašifrované sumy # dokladov}}.",
       "nothing": "Nebolo čo šifrovať.",
-      "failed": "Šifrovanie sa nepodarilo. Už zašifrované doklady zostávajú zašifrované."
+      "failed": "Šifrovanie sa nepodarilo. Už zašifrované doklady zostávajú zašifrované.",
+      "losesGeneric": "Server potom pri týchto dokladoch nevytvorí PDF ani exporty, tie zostaví váš prehliadač po odomknutí trezoru. Zaplatený doklad zostane zaplatený."
     },
     "amounts": {
       "paidSealed": "Sumy dokladu sú zašifrované, tu sa zaznamená úhrada celej sumy. Čiastočnú úhradu alebo poplatok pridajte v časti Úhrady v detaile dokladu.",

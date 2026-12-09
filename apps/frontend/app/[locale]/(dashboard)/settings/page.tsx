@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Bell, BellRing, Blocks, Bot, Braces, Briefcase, Building2, Calculator, Coins, CreditCard, DatabaseBackup, Download, FileSliders, Flag, FolderInput, Gift, Globe, Hash, History, ChevronRight, KeyRound, LockKeyhole, Mail, MessageCircle, Plug, Receipt, ShieldCheck, Store, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { countryFeatures } from '@faktur/cz-compliance';
+import { countryFeatures, isLegacyCountry } from '@faktur/cz-compliance';
 import { chatBotsLive } from '@/lib/chat-bots';
 import { canManage, fetchMyAccess, fetchTenant, forbiddenSettings, taxCountryOf } from '@/lib/tenant';
 
@@ -87,13 +87,14 @@ export default async function SettingsPage() {
   if (features && !features.eet) hidden.add('eet');
   // The accountant directory lists Czech and Slovak accountants only.
   if (features && !features.accountantDirectory) hidden.add('accountantProfile');
-  // Fakturoid and iDoklad are no source for a company outside CZ / SK.
-  const importDescription = features && !features.czSkImportSources ? 'descriptionGeneric' : 'description';
   // Rows whose description names something Czech / Slovak (IČO, Herohero, Forendors) read the neutral one elsewhere.
   const generic = new Set<string>();
   if (features && !features.czSkImportSources) generic.add('import');
   if (features && !features.registryLookup) generic.add('company');
   if (features && !features.czSkPayoutPlatforms) generic.add('payoutImports');
+  // "Moje firmy a živnosti": the živnost is Czech / Slovak.
+  const genericTitle = new Set<string>();
+  if (tenant && !isLegacyCountry(taxCountryOf(tenant))) genericTitle.add('companies');
   const manager = !access || canManage(access.role);
   const groups = GROUPS.map((group) => ({ ...group, items: group.items.filter((item) => !hidden.has(item.key)) })).filter((group) => group.items.length > 0);
 
@@ -112,7 +113,7 @@ export default async function SettingsPage() {
                 <Link href={href} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-accent/50">
                   <Icon className="h-5 w-5 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-bold">{t(`items.${key}.title`)}</span>
+                    <span className="block text-sm font-bold">{t(`items.${key}.${genericTitle.has(key) ? 'titleGeneric' : 'title'}`)}</span>
                     <span className="block truncate text-xs text-muted-foreground">{t(`items.${key}.${generic.has(key) ? 'descriptionGeneric' : 'description'}`)}</span>
                   </span>
                   <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />

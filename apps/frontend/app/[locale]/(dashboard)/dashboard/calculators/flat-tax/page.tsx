@@ -8,7 +8,9 @@ import { ToolDisclaimer } from '@/components/public-tools/parts';
 import { Link, redirect } from '@/i18n/navigation';
 import { apiFetch, NoTenantError, NotSignedInError } from '@/lib/api-client';
 import { isLegalEntityName } from '@/lib/tax-deadlines';
-import { fetchTenant, taxCountryOf, vatStatusOf, type TenantSettings } from '@/lib/tenant';
+import { isLegacyCountry } from '@faktur/cz-compliance';
+import { NotAvailableInCountry } from '@/components/not-available-in-country';
+import { fetchTaxCountry, fetchTenant, taxCountryOf, vatStatusOf, type TenantSettings } from '@/lib/tenant';
 import { SealedFlatTax } from './sealed-prefill';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,6 +41,9 @@ export default async function InAppFlatTaxPage() {
   const t = await getTranslations('tools.calculators.items.flatTax.app');
   const tc = await getTranslations('tools.common');
   const locale = await getLocale();
+  // Opened by URL from a company outside CZ / SK: the paušální daň is Czech only (Slovak companies keep the note below).
+  const country = await fetchTaxCountry();
+  if (!isLegacyCountry(country)) return <NotAvailableInCountry title={t('title')} country={country} settings={false} />;
   const format = await getFormatter();
   // Only years with both the paušální daň bands and OSVČ parameters, as on the public page.
   const years = CZ_TAX_YEAR_LIST.filter((y) => OSVC_PARAM_YEARS.includes(y));

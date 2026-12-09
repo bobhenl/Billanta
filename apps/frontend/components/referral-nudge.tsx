@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { referralCopyKey } from '@/lib/country-ui';
 import { Check, Copy, Gift, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/components/modal';
@@ -14,7 +15,7 @@ const DISMISSED_KEY = 'billanta_referral_nudge_dismissed';
  * moment a recommendation is honest. Dismissal is per browser and per
  * invite code, so another company in the same browser still sees its own.
  */
-export function ReferralNudge({ code, link, welcome, reward }: { code: string; link: string; welcome: number; reward: number }) {
+export function ReferralNudge({ code, link, welcome, reward, country = 'CZ' }: { code: string; link: string; welcome: number; reward: number; country?: string }) {
   const t = useTranslations('referrals.nudge');
   // Hidden until mounted: the server can't know what this browser dismissed.
   const [visible, setVisible] = useState(false);
@@ -58,7 +59,7 @@ export function ReferralNudge({ code, link, welcome, reward }: { code: string; l
         <Gift className="h-4 w-4 text-primary" aria-hidden="true" />
         {t('title')}
       </h2>
-      <p className="mt-1 text-sm text-muted-foreground">{t('body', { welcome, reward })}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{t(referralCopyKey('body', country), { welcome, reward })}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={copy} className={buttonClass.primary}>
           {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}

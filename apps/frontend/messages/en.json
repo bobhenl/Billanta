@@ -1991,7 +1991,8 @@
         },
         "companies": {
           "title": "My businesses",
-          "description": "Switch between businesses"
+          "description": "Switch between businesses",
+          "titleGeneric": "My businesses"
         },
         "activity": {
           "title": "Activity log",
@@ -3518,7 +3519,8 @@
       "template": "Download CSV template",
       "step1": {
         "title": "Export from the old system",
-        "hint": "A plain CSV file is enough (semicolon, comma or tab separated, UTF-8 or Windows-1250). Column names are recognised automatically: Czech, Slovak and English."
+        "hint": "A plain CSV file is enough (semicolon, comma or tab separated, UTF-8 or Windows-1250). Column names are recognised automatically: Czech, Slovak and English.",
+        "hintGeneric": "A plain CSV file in UTF-8 is enough (semicolon, comma or tab separated). Column names are recognised automatically: English, Czech and Slovak."
       },
       "sources": {
         "fakturoid": {
@@ -12207,7 +12209,8 @@
       "body": "A new company gets {welcome} credits right after signing up. You get as many credits as it pays in CZK for its first plan payment, up to {reward}. We add them after the second monthly payment, or 30 days after a yearly payment. 1 credit = 1 CZK.",
       "copy": "Copy",
       "copied": "Copied",
-      "code": "Code: {code}"
+      "code": "Code: {code}",
+      "bodyGeneric": "A new company gets {welcome} credits right after signing up. You get credits for its first plan payment, up to {reward} – that is one month of the Plus plan. We add them after the second monthly payment, or 30 days after a yearly payment. Credits pay the Start, Plus or Business plan."
     },
     "stats": {
       "balance": "Balance",
@@ -12273,7 +12276,8 @@
       "copy": "Copy link",
       "copied": "Copied",
       "more": "How referrals work",
-      "dismiss": "Hide"
+      "dismiss": "Hide",
+      "bodyGeneric": "Send the link to someone who runs a business. They get {welcome, plural, one {# credit} other {# credits}} when they sign up, and you get up to {reward, plural, one {# credit} other {# credits}} once they start paying for a plan. {reward} credits pay a month of the Plus plan."
     },
     "qr": {
       "title": "A QR code with your link",
@@ -17405,7 +17409,8 @@
       "locked": "Locked documents are skipped.",
       "done": "{n, plural, one {# document encrypted} other {# documents encrypted}}.",
       "nothing": "There was nothing to encrypt.",
-      "failed": "Encryption failed. Documents already encrypted stay encrypted."
+      "failed": "Encryption failed. Documents already encrypted stay encrypted.",
+      "losesGeneric": "For encrypted documents only your browser creates the PDF and UBL. The server attaches them to an email only when the file from your browser passes through it once, and it does not store it. Text search runs only in your browser after unlock."
     },
     "editor": {
       "lockedTitle": "This document is encrypted",
@@ -17418,7 +17423,8 @@
       "sealOffHint": "The document is saved without encryption, as before.",
       "aiConsent": "Send this text to AI – it goes to the server and the AI provider once and is not stored",
       "aiConsentHint": "The server does not store or log the text. Whatever AI returns is encrypted in your browser when you save. The consent covers this one run only.",
-      "amountsPartlyPaid": "Encrypted amounts can't be saved with a partial payment. Clear the paid amount and mark the document as paid once it is paid."
+      "amountsPartlyPaid": "Encrypted amounts can't be saved with a partial payment. Clear the paid amount and mark the document as paid once it is paid.",
+      "sealOnHintGeneric": "Only you and members with the key will see line descriptions and notes. Your browser creates the PDF and UBL; item suggestions are matched in your browser only."
     },
     "actions": {
       "blocked": "The encrypted texts could not be opened. Unlock the vault with the right key and try again.",
@@ -17437,7 +17443,11 @@
       "isdocLocal": "Your browser creates the ISDOC, the server never sees the encrypted texts.",
       "attachOnce": "Attach PDF/ISDOC – the file passes through the server once to be sent and is not stored",
       "attachOnceHint": "Your browser creates the PDF and ISDOC. The server passes them to the customer in this one email and does not store or log them.",
-      "ublLocal": "Your browser creates the UBL, the server never sees the encrypted texts."
+      "ublLocal": "Your browser creates the UBL, the server never sees the encrypted texts.",
+      "sendHintGeneric": "This document is encrypted, so the server cannot make the PDF itself. Depending on your Confidential mode settings, the link goes now and the PDF from your browser, or only the link goes.",
+      "passFilesWaitingGeneric": "This document waits for a browser to make the PDF, and the attachments must not wait on the server. Also tick Attach PDF to send everything at once, or send the email without them.",
+      "attachOnceGeneric": "Attach PDF – the file passes through the server once to be sent and is not stored",
+      "attachOnceHintGeneric": "Your browser creates the PDF. The server passes it to the customer in this one email and does not store or log it."
     },
     "categories": {
       "recommended": "Recommended",
@@ -17456,6 +17466,17 @@
         "changes": [
           "Your browser creates the PDF, ISDOC and UBL",
           "PDF/ISDOC email attachment: your browser creates the file, it passes through the server once and is not stored"
+        ],
+        "losesGeneric": [
+          "Sending over Peppol: a document with encrypted text can’t go over Peppol, because the law requires the sent XML to stay archived on the server in readable form",
+          "Text search and item suggestions on the server (your browser handles them after unlock)",
+          "AI prefill without an explicit click (the text passes the server to AI once, only when you confirm, and is not stored)",
+          "Public link: your client sees the full text only through the link with the key from the document detail. A link without the key (e.g. from an automatic reminder) shows it only on a device where the client opened the full link before",
+          "Readable texts in the server’s CSV exports (they show “[Důvěrný obsah]”; your browser builds the export with decrypted texts)"
+        ],
+        "changesGeneric": [
+          "Your browser creates the PDF and UBL",
+          "PDF email attachment: your browser creates the file, it passes through the server once and is not stored"
         ]
       },
       "attachments": {
@@ -17491,6 +17512,14 @@
           "The customer copied onto each document and its contact person are encrypted the same way.",
           "Company ID, VAT ID and country stay readable for registers, the VAT check and the QR payment. The email stays readable unless you encrypt it on the contact.",
           "Older contacts stay readable until you encrypt them with Encrypt existing contacts."
+        ],
+        "losesGeneric": [
+          "Contact search and suggestions run only in your browser",
+          "Bank payment matching by payer name does not see encrypted names (matching by variable symbol still works)",
+          "Encrypted contact email: the server sends nothing to it, so you send the invoice from your own mailbox or by link",
+          "The server cannot create the PDF of a document with an encrypted customer",
+          "Reminders contain only the document number, amount and link",
+          "Sending over Peppol: a document with an encrypted customer can’t go over Peppol (the sent XML must stay archived on the server in readable form)"
         ]
       },
       "amounts": {
@@ -17518,6 +17547,12 @@
           "Accountant exports (CSV, Pohoda, Money S3), VAT returns and reports, the tax-return basis, the year summary, the income tax return and the ČSSZ and health insurance overviews are built by your browser once you unlock the vault. A document it cannot open stops the file",
           "The dashboard and the period report add the sealed documents while the vault is unlocked",
           "Net income and the flat-rate tax calculator's prefill are computed by your browser once you unlock the vault",
+          "Recurring invoices copy the encrypted amounts unchanged"
+        ],
+        "changesGeneric": [
+          "PDF, UBL and the QR payment are made by your browser, and on the client link by the client's browser",
+          "CSV exports and VAT reports are built by your browser once you unlock the vault. A document it cannot open stops the file",
+          "The dashboard and the period report add the sealed documents while the vault is unlocked",
           "Recurring invoices copy the encrypted amounts unchanged"
         ]
       },
@@ -17784,7 +17819,8 @@
       "progress": "Encrypting… {n}",
       "done": "{n, plural, one {# contact encrypted} other {# contacts encrypted}}.",
       "nothing": "There was nothing to encrypt.",
-      "failed": "Encryption failed. Contacts already encrypted stay encrypted."
+      "failed": "Encryption failed. Contacts already encrypted stay encrypted.",
+      "losesGeneric": "Contact search then runs only in your browser, and the server can no longer create the PDF for these customers."
     },
     "emailSealed": "The customer’s email is encrypted, so the server sends nothing to it. Send the invoice from your own mailbox or copy the client link.",
     "sealAmounts": {
@@ -17799,7 +17835,8 @@
       "progress": "Encrypting… {n}",
       "done": "{n, plural, one {Encrypted the amounts of # document} other {Encrypted the amounts of # documents}}.",
       "nothing": "Nothing to encrypt.",
-      "failed": "Encryption failed. Documents already encrypted stay encrypted."
+      "failed": "Encryption failed. Documents already encrypted stay encrypted.",
+      "losesGeneric": "The server then won’t create PDFs or exports for these documents; your browser builds them once you unlock the vault. A paid document stays paid."
     },
     "amounts": {
       "paidSealed": "The document's amounts are encrypted, so this records a payment in full. Add a partial payment or a fee under Payments on the document page.",

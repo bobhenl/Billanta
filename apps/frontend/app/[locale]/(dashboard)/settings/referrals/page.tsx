@@ -41,7 +41,7 @@ export default async function ReferralsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <SettingsHeader title={t('title')} />
-      <ReferralsPanel overview={overview} link={link} readOnly={!canManage(role)} />
+      <ReferralsPanel overview={overview} link={link} readOnly={!canManage(role)} country={country} />
       <section className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5">
         <h2 className="font-bold">{t('invited.title')}</h2>
         {overview.invited.length === 0 ? (
