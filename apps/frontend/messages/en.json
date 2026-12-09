@@ -15446,7 +15446,8 @@
         "tax_rates": "Tax and VAT rates",
         "limits": "Limits (VAT, flat tax, cash)",
         "deadlines": "Tax deadlines",
-        "sk_einvoicing": "Slovak e-invoicing 2027"
+        "sk_einvoicing": "Slovak e-invoicing 2027",
+        "einvoicing": "E-invoicing outside Czechia and Slovakia"
       },
       "consent": "I agree to receive Billanta e-mail updates about changes to taxes, limits, deadlines and e-invoicing at this address. I can withdraw this consent at any time with the link in every e-mail.",
       "privacy": "Processing is described in the <link>Privacy Policy</link>. The subscription starts only after you confirm it from the e-mail.",
@@ -15489,6 +15490,14 @@
         "consent_required": "Consent is needed to subscribe.",
         "user_not_found": "Account not found.",
         "failed": "Saving failed."
+      },
+      "hintGeneric": "A short e-mail when tax rates, thresholds, tax deadlines or e-invoicing rules change in your country. It is a commercial communication, so it is sent only with your consent.",
+      "topicsPack": {
+        "tax_rates": "{tax} rates",
+        "limits": "{tax} registration thresholds",
+        "deadlines": "Tax deadlines",
+        "einvoicing": "E-invoicing rules ({country})",
+        "sk_einvoicing": "Slovak e-invoicing 2027"
       }
     }
   },

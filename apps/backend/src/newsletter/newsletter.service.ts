@@ -10,7 +10,7 @@ import { TAX_LABELS } from "../integrations/integrations.service";
 import { ChangelogService } from "../changelog/changelog.service";
 import { buildNewsletterDraft } from "./newsletter-draft";
 import { renderNewsletterConfirmation, renderNewsletterIssue } from "./newsletter-render";
-import type { IssueInput, MeNewsletterInput, SubscribeInput } from "./newsletter.schemas";
+import { defaultNewsletterTopics, type IssueInput, type MeNewsletterInput, type SubscribeInput } from "./newsletter.schemas";
 import { CONFIRM_TOKEN, hashConfirmToken, newConfirmToken, signNewsletterUnsubscribeToken } from "./newsletter-token";
 
 const T = schema.newsletterSubscribers;
@@ -77,7 +77,7 @@ export class NewsletterService {
   /** Writes a pending row with a fresh token and queues the confirmation e-mail. */
   private async startOptIn(
     id: string | null,
-    input: { email: string; locale: "cs" | "sk" | "en"; country: "CZ" | "SK"; topics: schema.NewsletterTopic[]; consentText: string },
+    input: { email: string; locale: "cs" | "sk" | "en"; country: string; topics: schema.NewsletterTopic[]; consentText: string },
     source: string,
     userId: string | null,
     now: Date,
@@ -181,15 +181,15 @@ export class NewsletterService {
     return { email: user.email.toLowerCase(), verified };
   }
 
-  private view(row: typeof T.$inferSelect | null, defaultCountry: "CZ" | "SK") {
+  private view(row: typeof T.$inferSelect | null, defaultCountry: string) {
     return {
       status: (row?.status ?? "none") as "none" | "pending" | "confirmed" | "unsubscribed",
-      topics: row && row.status !== "unsubscribed" ? row.topics : [...schema.NEWSLETTER_TOPICS],
+      topics: row && row.status !== "unsubscribed" ? row.topics : defaultNewsletterTopics(row?.country ?? defaultCountry),
       country: row?.country ?? defaultCountry,
     };
   }
 
-  async getForUser(userId: string, defaultCountry: "CZ" | "SK") {
+  async getForUser(userId: string, defaultCountry: string) {
     const { email } = await this.account(userId);
     return this.view(await this.findByEmail(email), defaultCountry);
   }
@@ -200,7 +200,7 @@ export class NewsletterService {
    * the address is known to be theirs. Otherwise it goes through the same
    * double opt-in as the public form.
    */
-  async setForUser(userId: string, defaultCountry: "CZ" | "SK", input: MeNewsletterInput, now = new Date()) {
+  async setForUser(userId: string, defaultCountry: string, input: MeNewsletterInput, now = new Date()) {
     const { email, verified } = await this.account(userId);
     let row = await this.findByEmail(email);
     if (!input.subscribed) {
@@ -208,7 +208,7 @@ export class NewsletterService {
       return this.view(await this.findByEmail(email), defaultCountry);
     }
     const country = input.country ?? row?.country ?? defaultCountry;
-    const topics = input.topics ?? (row && row.status !== "unsubscribed" ? row.topics : [...schema.NEWSLETTER_TOPICS]);
+    const topics = input.topics ?? (row && row.status !== "unsubscribed" ? row.topics : defaultNewsletterTopics(input.country ?? row?.country ?? defaultCountry));
     if (row?.status === "confirmed") {
       await this.db.update(T).set({ country, topics, locale: input.locale, userId, updatedAt: now }).where(eq(T.id, row.id));
       return this.view(await this.findByEmail(email), defaultCountry);
@@ -299,7 +299,7 @@ export class NewsletterService {
   }
 
   /** A draft issue from recent blog posts and upcoming deadlines; the admin edits it before sending. */
-  async createDraft(locale: "cs" | "sk" | "en", country: "CZ" | "SK" | null, userId: string, now = new Date()) {
+  async createDraft(locale: "cs" | "sk" | "en", country: string | null, userId: string, now = new Date()) {
     const [last] = await this.db
       .select({ sentAt: I.sentAt })
       .from(I)
@@ -314,7 +314,8 @@ export class NewsletterService {
       .orderBy(desc(schema.blogPosts.publishedAt))
       .limit(8);
     let deadlines: { label: string; date: Date }[] = [];
-    if (country !== "SK") {
+    // The Czech calendar only; a pack-country issue gets no Czech dates.
+    if (country === null || country === "CZ") {
       const official = await upcomingTaxEvents(30, now).catch(() => null);
       deadlines = taxDeadlinesFor(DRAFT_DEADLINE_KINDS, { country: "CZ", vatStatus: "payer", legalEntity: false }, official, now, 30).map((d) => ({
         label: TAX_LABELS[locale][d.kind],

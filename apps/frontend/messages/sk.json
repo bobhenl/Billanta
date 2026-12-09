@@ -15464,7 +15464,8 @@
         "tax_rates": "Sadzby daní a DPH",
         "limits": "Limity (DPH, paušál, hotovosť)",
         "deadlines": "Daňové termíny",
-        "sk_einvoicing": "E-fakturácia na Slovensku 2027"
+        "sk_einvoicing": "E-fakturácia na Slovensku 2027",
+        "einvoicing": "E-fakturácia mimo Česka a Slovenska"
       },
       "consent": "Súhlasím so zasielaním e-mailových noviniek Billanty o zmenách daní, limitov, termínov a e-fakturácie na zadanú adresu. Súhlas môžem kedykoľvek odvolať odkazom v každom e-maile.",
       "privacy": "Spracúvanie opisujú <link>Zásady ochrany osobných údajov</link>. Odber sa začne až po potvrdení odkazom v e-maile.",
@@ -15507,6 +15508,14 @@
         "consent_required": "Na zapnutie odberu je potrebný súhlas.",
         "user_not_found": "Účet sa nepodarilo nájsť.",
         "failed": "Uloženie sa nepodarilo."
+      },
+      "hintGeneric": "Krátky e-mail, keď sa vo vašej krajine menia sadzby dane, limity, daňové termíny alebo pravidlá e-fakturácie. Je to obchodná komunikácia, preto chodí len so súhlasom.",
+      "topicsPack": {
+        "tax_rates": "Sadzby {tax}",
+        "limits": "Limity pre registráciu k {tax}",
+        "deadlines": "Daňové termíny",
+        "einvoicing": "Pravidlá e-fakturácie ({country})",
+        "sk_einvoicing": "E-fakturácia na Slovensku 2027"
       }
     }
   },
