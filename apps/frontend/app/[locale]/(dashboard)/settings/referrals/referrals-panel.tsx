@@ -10,6 +10,7 @@ import { toast } from '@/components/toaster';
 import { cn } from '@/lib/utils';
 import { redeemCredits, setReferralProgram } from './actions';
 import { copyText } from '@/lib/clipboard';
+import { referralCopyKey } from '@/lib/country-ui';
 import { PartnerRequest } from '../accountant-profile/partner-request';
 import type { PartnerStatus } from '../accountant-profile/listing-form';
 
@@ -43,7 +44,7 @@ export interface ReferralOverview {
 const PLAN_KEYS: CreditPlan[] = ['start', 'plus', 'business'];
 
 /** Invite link + programme switch + credit wallet. Spending and switching are for owners and admins. */
-export function ReferralsPanel({ overview, link, readOnly }: { overview: ReferralOverview; link: string; readOnly: boolean }) {
+export function ReferralsPanel({ overview, link, readOnly, country = 'CZ' }: { overview: ReferralOverview; link: string; readOnly: boolean; country?: string }) {
   const t = useTranslations('referrals');
   const format = useFormatter();
   const router = useRouter();
@@ -95,7 +96,7 @@ export function ReferralsPanel({ overview, link, readOnly }: { overview: Referra
           {t('link.title')}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {t('link.body', { welcome: rewards.welcome, reward: rewards.reward })}
+          {t(referralCopyKey('link.body', country), { welcome: rewards.welcome, reward: rewards.reward })}
         </p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
           <input readOnly value={link} onFocus={(e) => e.currentTarget.select()} className={cn(inputClass, 'min-w-0 flex-1 font-mono text-xs')} aria-label={t('link.title')} />

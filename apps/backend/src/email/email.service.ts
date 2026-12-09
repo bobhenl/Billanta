@@ -4,7 +4,7 @@ import { Resend } from "resend";
 import { fillTemplate } from "../tenants/email-prefs";
 import { clientPortalUrlOf, portalUrlOf } from "../tenants/template-vars";
 import { emailLocaleOf, escapeHtml, htmlToText, type EmailLocale } from "./email-render";
-import { documentSiteLocale, isDocumentLanguage, type DocumentLanguage } from "@faktur/cz-compliance";
+import { documentSiteLocale, isDocumentLanguage, isLegacyCountry, type DocumentLanguage } from "@faktur/cz-compliance";
 import { EXTRA_INVOICE_EMAIL_LABELS, type InvoiceEmailLabels } from "./invoice-email-labels";
 import { renderInvitationEmail, type InvitationEmailParams } from "./invitation-email";
 import { EmailOutboxService, type OutgoingEmail, type QueueContext } from "./email-outbox.service";
@@ -235,15 +235,17 @@ export class EmailService {
    * the invoice in it, so they read this request in it too.
    */
   async sendBuyerDetailsRequestEmail(
-    params: { to: string; companyName: string; amount: string; url: string; replyTo?: string | null; language?: string | null },
+    params: { to: string; companyName: string; amount: string; url: string; replyTo?: string | null; language?: string | null; sellerCountry?: string | null },
     queue: EmailQueueOptions,
   ) {
     const lang = emailLocaleOf(params.language);
     const l = BUYER_DETAILS_LABELS[lang];
+    // IČO / DIČ are the Czech and Slovak names; a seller elsewhere asks for the numbers by what they are.
+    const ids = l.ids[isLegacyCountry(params.sellerCountry ?? "CZ") ? "home" : "generic"];
     const html = `<!doctype html><html lang="${lang}"><body style="font-family:Arial,sans-serif;background:#f6f7f9;padding:24px;">
       <div style="max-width:520px;margin:0 auto;background:#fff;border-radius:12px;padding:28px;">
         <h1 style="font-size:18px;margin:0 0 12px;color:#111;">${l.heading}</h1>
-        <p style="color:#374151;line-height:1.5;margin:0 0 12px;">${l.body(escapeHtml(params.companyName), escapeHtml(params.amount))}</p>
+        <p style="color:#374151;line-height:1.5;margin:0 0 12px;">${l.body(escapeHtml(params.companyName), escapeHtml(params.amount), ids)}</p>
         <p style="margin:20px 0;"><a href="${escapeHtml(params.url)}" style="display:inline-block;background:#4f46e5;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-size:14px;">${l.button}</a></p>
         <p style="color:#9ca3af;font-size:12px;word-break:break-all;">${escapeHtml(params.url)}</p>
         <p style="color:#9ca3af;font-size:12px;margin-top:16px;">${l.ignore}</p>
@@ -404,29 +406,40 @@ export interface BillingNoticeDetail {
 
 const BUYER_DETAILS_LABELS: Record<
   EmailLocale,
-  { subject: (company: string) => string; heading: string; body: (company: string, amount: string) => string; button: string; ignore: string }
+  {
+    subject: (company: string) => string;
+    heading: string;
+    body: (company: string, amount: string, ids: string) => string;
+    /** The company and tax numbers as the seller's country names them. */
+    ids: { home: string; generic: string };
+    button: string;
+    ignore: string;
+  }
 > = {
   cs: {
     subject: (c) => `${c}: doplňte prosím své fakturační údaje`,
     heading: "Doplňte prosím své fakturační údaje",
-    body: (c, a) =>
-      `<strong>${c}</strong> pro vás připravuje fakturu na <strong>${a}</strong>. Aby byla vystavená správně, vyplňte prosím, na koho má znít – název nebo jméno, adresu a případně IČO a DIČ. Zabere to minutu.`,
+    body: (c, a, ids) =>
+      `<strong>${c}</strong> pro vás připravuje fakturu na <strong>${a}</strong>. Aby byla vystavená správně, vyplňte prosím, na koho má znít – název nebo jméno, adresu a případně ${ids}. Zabere to minutu.`,
+    ids: { home: "IČO a DIČ", generic: "identifikační a daňové číslo" },
     button: "Doplnit údaje",
     ignore: "Pokud jste nic neobjednávali, e-mail ignorujte.",
   },
   sk: {
     subject: (c) => `${c}: doplňte, prosím, svoje fakturačné údaje`,
     heading: "Doplňte, prosím, svoje fakturačné údaje",
-    body: (c, a) =>
-      `<strong>${c}</strong> pre vás pripravuje faktúru na <strong>${a}</strong>. Aby bola vystavená správne, vyplňte, prosím, na koho má znieť – názov alebo meno, adresu a prípadne IČO a DIČ. Zaberie to minútu.`,
+    body: (c, a, ids) =>
+      `<strong>${c}</strong> pre vás pripravuje faktúru na <strong>${a}</strong>. Aby bola vystavená správne, vyplňte, prosím, na koho má znieť – názov alebo meno, adresu a prípadne ${ids}. Zaberie to minútu.`,
+    ids: { home: "IČO a DIČ", generic: "identifikačné a daňové číslo" },
     button: "Doplniť údaje",
     ignore: "Ak ste nič neobjednávali, e-mail ignorujte.",
   },
   en: {
     subject: (c) => `${c}: please fill in your billing details`,
     heading: "Please fill in your billing details",
-    body: (c, a) =>
-      `<strong>${c}</strong> is preparing an invoice for you for <strong>${a}</strong>. So that it is issued correctly, please fill in who it should be addressed to – the name, the address and, if you have them, the company and VAT numbers. It takes a minute.`,
+    body: (c, a, ids) =>
+      `<strong>${c}</strong> is preparing an invoice for you for <strong>${a}</strong>. So that it is issued correctly, please fill in who it should be addressed to – the name, the address and, if you have them, ${ids}. It takes a minute.`,
+    ids: { home: "the company and VAT numbers", generic: "the company and VAT numbers" },
     button: "Fill in the details",
     ignore: "If you did not order anything, you can ignore this e-mail.",
   },

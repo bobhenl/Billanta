@@ -157,7 +157,7 @@ export default async function ContactDetailPage(props: { params: Promise<{ id: s
         <div className="flex flex-wrap items-start gap-2">
           <ContactActions contact={contact} />
           {/* "Zašifrovat" every document of this customer; shown only with Důvěrný režim on. */}
-          <SealButton scope={{ kind: 'contact', contactId: contact.id }} compact />
+          <SealButton scope={{ kind: 'contact', contactId: contact.id }} compact country={taxCountry} />
         </div>
       </div>
 

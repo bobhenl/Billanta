@@ -107,7 +107,7 @@ export function MigrationWizard({
   return (
     <div className="mt-5 space-y-5">
       <section className={card}>
-        <StepTitle n={1} title={t('step1.title')} hint={t('step1.hint')} />
+        <StepTitle n={1} title={t('step1.title')} hint={t(isLegacyCountry(country) ? 'step1.hint' : 'step1.hintGeneric')} />
         <div className="mt-3 flex flex-wrap gap-2" role="tablist">
           {sources.map((s) => (
             <button

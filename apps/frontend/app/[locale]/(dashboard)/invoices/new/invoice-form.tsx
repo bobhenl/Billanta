@@ -21,7 +21,7 @@ import { hasSlowRegistryPart, type RegistryPart } from '@/lib/company-lookup';
 import { DOCUMENT_LANGUAGES, REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, currencyOptionLabel, homeCurrencyForCountry, homeRateSource, invoiceCurrencyOptions, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
-import { customerSearchRegistry, partyIdLabeler } from '@/lib/country-ui';
+import { customerSearchRegistry, partyIdLabeler, vaultCopyKey } from '@/lib/country-ui';
 import { fieldKey, formattedVars, resolveVars } from '@/lib/custom-fields';
 import { InvoicePreview } from './invoice-preview';
 import { NetEstimate } from '@/components/net-estimate';
@@ -1076,7 +1076,7 @@ export function InvoiceForm({
                 <Lock className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 {tVault('sealToggle')}
               </span>
-              <span className="mt-0.5 block text-xs text-muted-foreground">{sealIt ? tVault('sealOnHint') : tVault('sealOffHint')}</span>
+              <span className="mt-0.5 block text-xs text-muted-foreground">{sealIt ? tVault(vaultCopyKey('sealOnHint', sellerCountry)) : tVault('sealOffHint')}</span>
             </span>
           </label>
         )}

@@ -386,7 +386,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
           />
         )}
         {/* "Zašifrovat": only while some text of this document is still plain. */}
-        {hasPlainText && <SealButton scope={{ kind: 'invoice', invoiceId: invoice.id }} compact className="mt-2" />}
+        {hasPlainText && <SealButton scope={{ kind: 'invoice', invoiceId: invoice.id }} compact className="mt-2" country={homeCountry ?? 'CZ'} />}
         {invoice.invoiceNumber && detail.links?.public && (
           <PublicLinkPanel
             id={invoice.id}
