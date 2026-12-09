@@ -1,3 +1,4 @@
+import { entryPrice } from './north-shared';
 import type { CompetitorMarket, MarketText } from './types';
 
 const t = (en: string, cs: string, sk: string, local: string): MarketText => ({ en, cs, sk, local });
@@ -21,10 +22,10 @@ const importSteps = (vendor: string): MarketText[] => [
 ];
 
 const voice = t(
-  'You want to dictate an invoice draft on Telegram or WhatsApp.',
-  'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp.',
-  'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp.',
-  'Je wilt een conceptfactuur inspreken via Telegram of WhatsApp.'
+  'You want to dictate an invoice draft in the app.',
+  'Chcete nadiktovat návrh faktury přímo v aplikaci.',
+  'Chcete nadiktovať návrh faktúry priamo v aplikácii.',
+  'Je wilt een conceptfactuur direct in de app inspreken.'
 );
 
 const btwThem = (vendor: string): MarketText =>
@@ -162,7 +163,7 @@ export const market: CompetitorMarket = {
       label: t('Cheapest plan', 'Nejlevnější tarif', 'Najlacnejší tarif', 'Goedkoopste pakket'),
       cells: {
         // Filled at runtime with the visitor's Start price.
-        billanta: t('{price}/mo', '{price}/měs.', '{price}/mes.', '{price}/mnd'),
+        billanta: t(`${entryPrice('EUR', 'en-IE')}/mo`, `${entryPrice('EUR', 'cs-CZ')}/měs.`, `${entryPrice('EUR', 'sk-SK')}/mes.`, `${entryPrice('EUR', 'nl-NL')}/mnd`),
         moneybird: t('€3/mo for 1 invoice, Start €15/mo', '3 €/měs. za 1 fakturu, Start 15 €/měs.', '3 €/mes. za 1 faktúru, Start 15 €/mes.', '€ 3/mnd voor 1 factuur, Start € 15/mnd'),
         jortt: t('€19.95/mo', '19,95 €/měs.', '19,95 €/mes.', '€ 19,95/mnd'),
         rompslomp: t('€8.95/mo, 8 invoices', '8,95 €/měs., 8 faktur', '8,95 €/mes., 8 faktúr', '€ 8,95/mnd, 8 facturen'),
@@ -258,7 +259,7 @@ export const market: CompetitorMarket = {
       key: 'voice',
       label: t('Invoice by voice / message', 'Faktura hlasem / zprávou', 'Faktúra hlasom / správou', 'Factuur via spraak / bericht'),
       cells: {
-        billanta: t('Yes, Telegram and WhatsApp', 'Ano, Telegram a WhatsApp', 'Áno, Telegram a WhatsApp', 'Ja, Telegram en WhatsApp'),
+        billanta: t('Yes, dictated in the app', 'Ano, diktováním v aplikaci', 'Áno, diktovaním v aplikácii', 'Ja, inspreken in de app'),
         moneybird: NS,
         jortt: NS,
         rompslomp: NS,

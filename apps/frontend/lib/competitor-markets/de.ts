@@ -1,3 +1,4 @@
+import { entryPrice } from './north-shared';
 import type { CompetitorMarket, MarketText } from './types';
 
 const t = (en: string, cs: string, sk: string, local: string): MarketText => ({ en, cs, sk, local });
@@ -41,10 +42,10 @@ export const market: CompetitorMarket = {
             'Sie wollen Serienrechnungen und eine API, ohne das größte Paket zu zahlen. Bei Lexware gibt es beides erst in XL.'
           ),
           t(
-            'You want to dictate an invoice draft on Telegram or WhatsApp and check it later.',
-            'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp a zkontrolovat ho později.',
-            'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp a skontrolovať ho neskôr.',
-            'Sie wollen einen Rechnungsentwurf per Telegram oder WhatsApp diktieren und später prüfen.'
+            'You want to dictate an invoice draft in the app and check it later.',
+            'Chcete nadiktovat návrh faktury přímo v aplikaci a zkontrolovat ho později.',
+            'Chcete nadiktovať návrh faktúry priamo v aplikácii a skontrolovať ho neskôr.',
+            'Sie wollen einen Rechnungsentwurf direkt in der App diktieren und später prüfen.'
           )
         ],
         suitsThem: [
@@ -294,7 +295,7 @@ export const market: CompetitorMarket = {
       label: t('Cheapest plan', 'Nejlevnější tarif', 'Najlacnejší tarif', 'Günstigster Tarif'),
       cells: {
         // Filled at runtime with the visitor's Start price.
-        billanta: t('{price}/mo', '{price}/měs.', '{price}/mes.', '{price}/Monat'),
+        billanta: t(`${entryPrice('EUR', 'en-IE')}/mo`, `${entryPrice('EUR', 'cs-CZ')}/měs.`, `${entryPrice('EUR', 'sk-SK')}/mes.`, `${entryPrice('EUR', 'de-DE')}/Monat`),
         'lexware-office': t('€12.90/mo (M, first with invoices)', '12,90 €/měs. (M, první s fakturami)', '12,90 €/mes. (M, prvý s faktúrami)', '12,90 €/Monat (M, erstes mit Rechnungen)'),
         sevdesk: t('€9.90/mo', '9,90 €/měs.', '9,90 €/mes.', '9,90 €/Monat'),
         papierkram: t('€12.90/mo', '12,90 €/měs.', '12,90 €/mes.', '12,90 €/Monat'),
@@ -414,7 +415,7 @@ export const market: CompetitorMarket = {
       key: 'voice',
       label: t('Invoice by voice / message', 'Faktura hlasem / zprávou', 'Faktúra hlasom / správou', 'Rechnung per Sprache / Nachricht'),
       cells: {
-        billanta: t('Yes, Telegram and WhatsApp', 'Ano, Telegram a WhatsApp', 'Áno, Telegram a WhatsApp', 'Ja, Telegram und WhatsApp'),
+        billanta: t('Yes, dictated in the app', 'Ano, diktováním v aplikaci', 'Áno, diktovaním v aplikácii', 'Ja, per Diktat in der App'),
         'lexware-office': NS,
         sevdesk: NS,
         papierkram: NS,

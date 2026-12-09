@@ -1,3 +1,4 @@
+import { entryPrice } from './north-shared';
 import type { CompetitorMarket, MarketText } from './types';
 
 const t = (en: string, cs: string, sk: string, local: string): MarketText => ({ en, cs, sk, local });
@@ -48,7 +49,7 @@ export const market: CompetitorMarket = {
         ),
         suitsUs: [
           t('You write a few invoices a month and do not need full bookkeeping. Billanta has a free plan and a much lower paid price.', 'Píšete pár faktur měsíčně a nepotřebujete celé účetnictví. Billanta má bezplatný tarif a výrazně nižší cenu placeného.', 'Píšete pár faktúr mesačne a nepotrebujete celé účtovníctvo. Billanta má bezplatný tarif a výrazne nižšiu cenu plateného.', 'Sie schreiben wenige Rechnungen im Monat und brauchen keine ganze Buchhaltung. Billanta hat einen kostenlosen Tarif und einen deutlich tieferen Preis.'),
-          t('You want to dictate an invoice draft on Telegram or WhatsApp.', 'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp.', 'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp.', 'Sie wollen einen Rechnungsentwurf per Telegram oder WhatsApp diktieren.'),
+          t('You want to dictate an invoice draft in the app.', 'Chcete nadiktovat návrh faktury přímo v aplikaci.', 'Chcete nadiktovať návrh faktúry priamo v aplikácii.', 'Sie wollen einen Rechnungsentwurf direkt in der App diktieren.'),
           t('You also invoice in other countries and want UBL e-invoices next to the QR-bill.', 'Fakturujete i do jiných zemí a chcete vedle QR faktury i e-faktury v UBL.', 'Fakturujete aj do iných krajín a chcete popri QR faktúre aj e-faktúry v UBL.', 'Sie verrechnen auch ins Ausland und wollen neben der QR-Rechnung E-Rechnungen als UBL.')
         ],
         suitsThem: [
@@ -97,7 +98,7 @@ export const market: CompetitorMarket = {
         suitsUs: [
           t('You are VAT-registered and want VAT on invoices without a paid plan.', 'Jste plátce DPH a chcete DPH na fakturách bez placeného tarifu.', 'Ste platiteľ DPH a chcete DPH na faktúrach bez plateného tarifu.', 'Sie sind MWST-pflichtig und wollen MWST auf Rechnungen ohne bezahlten Tarif.'),
           t('You want a fixed monthly price without a fee per extra invoice.', 'Chcete pevnou měsíční cenu bez poplatku za každou fakturu navíc.', 'Chcete pevnú mesačnú cenu bez poplatku za každú faktúru navyše.', 'Sie wollen einen festen Monatspreis ohne Gebühr pro zusätzliche Rechnung.'),
-          t('You want to dictate an invoice draft on Telegram or WhatsApp.', 'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp.', 'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp.', 'Sie wollen einen Rechnungsentwurf per Telegram oder WhatsApp diktieren.')
+          t('You want to dictate an invoice draft in the app.', 'Chcete nadiktovat návrh faktury přímo v aplikaci.', 'Chcete nadiktovať návrh faktúry priamo v aplikácii.', 'Sie wollen einen Rechnungsentwurf direkt in der App diktieren.')
         ],
         suitsThem: [
           t('You want a live bank connection with a Swiss bank and eBill. Billanta only reads uploaded statements and has no eBill.', 'Chcete živé napojení na švýcarskou banku a eBill. Billanta jen načte nahraný výpis a eBill nemá.', 'Chcete živé napojenie na švajčiarsku banku a eBill. Billanta len načíta nahraný výpis a eBill nemá.', 'Sie wollen eine feste Anbindung an Ihre Schweizer Bank und eBill. Billanta liest nur hochgeladene Kontoauszüge und hat kein eBill.'),
@@ -124,7 +125,7 @@ export const market: CompetitorMarket = {
       label: t('Cheapest plan', 'Nejlevnější tarif', 'Najlacnejší tarif', 'Günstigster Tarif'),
       cells: {
         // Filled at runtime with the visitor's Start price.
-        billanta: t('{price}/mo', '{price}/měs.', '{price}/mes.', '{price}/Monat'),
+        billanta: t(`${entryPrice('CHF', 'en-IE')}/mo`, `${entryPrice('CHF', 'cs-CZ')}/měs.`, `${entryPrice('CHF', 'sk-SK')}/mes.`, `${entryPrice('CHF', 'de-CH')}/Monat`),
         bexio: t('CHF 35/mo', '35 CHF/měs.', '35 CHF/mes.', 'CHF 35/Monat'),
         smallinvoice: t('CHF 15/mo', '15 CHF/měs.', '15 CHF/mes.', 'CHF 15/Monat'),
         abaninja: t('CHF 21/mo, 21 invoices, then CHF 0.39 each', '21 CHF/měs., 21 faktur, pak 0,39 CHF za kus', '21 CHF/mes., 21 faktúr, potom 0,39 CHF za kus', 'CHF 21/Monat, 21 Rechnungen, dann CHF 0.39 pro Stück')
@@ -223,7 +224,7 @@ export const market: CompetitorMarket = {
       key: 'voice',
       label: t('Invoice by voice / message', 'Faktura hlasem / zprávou', 'Faktúra hlasom / správou', 'Rechnung per Sprache / Nachricht'),
       cells: {
-        billanta: t('Yes, Telegram and WhatsApp', 'Ano, Telegram a WhatsApp', 'Áno, Telegram a WhatsApp', 'Ja, Telegram und WhatsApp'),
+        billanta: t('Yes, dictated in the app', 'Ano, diktováním v aplikaci', 'Áno, diktovaním v aplikácii', 'Ja, per Diktat in der App'),
         bexio: NS,
         smallinvoice: NS,
         abaninja: NS

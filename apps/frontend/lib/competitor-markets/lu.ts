@@ -1,3 +1,4 @@
+import { entryPrice } from './north-shared';
 import type { CompetitorMarket, MarketText } from './types';
 
 const t = (en: string, cs: string, sk: string, local: string): MarketText => ({ en, cs, sk, local });
@@ -46,7 +47,7 @@ export const market: CompetitorMarket = {
         ),
         suitsUs: [
           t('You write a few invoices a month and want a free plan.', 'Píšete pár faktur měsíčně a chcete bezplatný tarif.', 'Píšete pár faktúr mesačne a chcete bezplatný tarif.', 'Sie schreiben wenige Rechnungen im Monat und wollen einen kostenlosen Tarif.'),
-          t('You want to dictate an invoice draft on Telegram or WhatsApp.', 'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp.', 'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp.', 'Sie wollen einen Rechnungsentwurf per Telegram oder WhatsApp diktieren.'),
+          t('You want to dictate an invoice draft in the app.', 'Chcete nadiktovat návrh faktury přímo v aplikaci.', 'Chcete nadiktovať návrh faktúry priamo v aplikácii.', 'Sie wollen einen Rechnungsentwurf direkt in der App diktieren.'),
           t('You want a documented API. Billit\'s price page does not mention one.', 'Chcete zdokumentované API. Ceník Billitu ho nezmiňuje.', 'Chcete zdokumentované API. Cenník Billitu ho nespomína.', 'Sie wollen eine dokumentierte API. Die Preisseite von Billit erwähnt keine.')
         ],
         suitsThem: [
@@ -71,7 +72,7 @@ export const market: CompetitorMarket = {
         suitsUs: [
           t('You want QR codes on invoices without a €36 add-on. Billanta adds an EPC QR code on every plan.', 'Chcete QR kódy na fakturách bez doplňku za 36 €. Billanta přidá EPC QR kód v každém tarifu.', 'Chcete QR kódy na faktúrach bez doplnku za 36 €. Billanta pridá EPC QR kód v každom tarife.', 'Sie wollen QR-Codes auf Rechnungen ohne Zusatz für 36 €. Billanta druckt den EPC-QR-Code in jedem Tarif.'),
           t('You want a simple, fixed price and a free plan to start.', 'Chcete jednoduchou pevnou cenu a začít zdarma.', 'Chcete jednoduchú pevnú cenu a začať zadarmo.', 'Sie wollen einen einfachen, festen Preis und kostenlos starten.'),
-          t('You want to dictate an invoice draft on Telegram or WhatsApp.', 'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp.', 'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp.', 'Sie wollen einen Rechnungsentwurf per Telegram oder WhatsApp diktieren.')
+          t('You want to dictate an invoice draft in the app.', 'Chcete nadiktovat návrh faktury přímo v aplikaci.', 'Chcete nadiktovať návrh faktúry priamo v aplikácii.', 'Sie wollen einen Rechnungsentwurf direkt in der App diktieren.')
         ],
         suitsThem: [
           t('You need to send and receive Peppol e-invoices. Billanta does not send through Peppol.', 'Potřebujete posílat a přijímat e-faktury přes Peppol. Billanta přes Peppol neposílá.', 'Potrebujete posielať a prijímať e-faktúry cez Peppol. Billanta cez Peppol neposiela.', 'Sie müssen Peppol-E-Rechnungen senden und empfangen. Billanta sendet nicht über Peppol.'),
@@ -95,7 +96,7 @@ export const market: CompetitorMarket = {
         suitsUs: [
           t('You only need invoicing and want it ready in minutes, without setting up an ERP.', 'Potřebujete jen fakturaci a chcete ji mít hotovou za pár minut, bez nastavování ERP.', 'Potrebujete len fakturáciu a chcete ju mať hotovú za pár minút, bez nastavovania ERP.', 'Sie brauchen nur Rechnungen und wollen in Minuten starten, ohne ein ERP einzurichten.'),
           t('You want one fixed monthly price with recurring invoices and automatic reminders included.', 'Chcete jednu pevnou měsíční cenu, v níž jsou opakované faktury i automatické upomínky.', 'Chcete jednu pevnú mesačnú cenu, v ktorej sú opakované faktúry aj automatické upomienky.', 'Sie wollen einen festen Monatspreis, in dem Serienrechnungen und automatische Erinnerungen enthalten sind.'),
-          t('You want to dictate an invoice draft on Telegram or WhatsApp.', 'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp.', 'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp.', 'Sie wollen einen Rechnungsentwurf per Telegram oder WhatsApp diktieren.')
+          t('You want to dictate an invoice draft in the app.', 'Chcete nadiktovat návrh faktury přímo v aplikaci.', 'Chcete nadiktovať návrh faktúry priamo v aplikácii.', 'Sie wollen einen Rechnungsentwurf direkt in der App diktieren.')
         ],
         suitsThem: [
           t('Your firm needs more than invoices: stock, CRM, projects or bookkeeping in one system.', 'Vaše firma potřebuje víc než faktury: sklad, CRM, projekty nebo účetnictví v jednom systému.', 'Vaša firma potrebuje viac než faktúry: sklad, CRM, projekty alebo účtovníctvo v jednom systéme.', 'Ihre Firma braucht mehr als Rechnungen: Lager, CRM, Projekte oder Buchhaltung in einem System.'),
@@ -122,7 +123,7 @@ export const market: CompetitorMarket = {
       label: t('Cheapest plan', 'Nejlevnější tarif', 'Najlacnejší tarif', 'Günstigster Tarif'),
       cells: {
         // Filled at runtime with the visitor's Start price.
-        billanta: t('{price}/mo', '{price}/měs.', '{price}/mes.', '{price}/Monat'),
+        billanta: t(`${entryPrice('EUR', 'en-IE')}/mo`, `${entryPrice('EUR', 'cs-CZ')}/měs.`, `${entryPrice('EUR', 'sk-SK')}/mes.`, `${entryPrice('EUR', 'de-DE')}/Monat`),
         billit: t('€6.90/mo, 25 documents', '6,90 €/měs., 25 dokladů', '6,90 €/mes., 25 dokladov', '6,90 €/Monat, 25 Dokumente'),
         banqup: t('€20/mo, depends on volume', '20 €/měs., podle objemu', '20 €/mes., podľa objemu', '20 €/Monat, je nach Volumen'),
         odoo: NS
@@ -210,7 +211,7 @@ export const market: CompetitorMarket = {
       key: 'voice',
       label: t('Invoice by voice / message', 'Faktura hlasem / zprávou', 'Faktúra hlasom / správou', 'Rechnung per Sprache / Nachricht'),
       cells: {
-        billanta: t('Yes, Telegram and WhatsApp', 'Ano, Telegram a WhatsApp', 'Áno, Telegram a WhatsApp', 'Ja, Telegram und WhatsApp'),
+        billanta: t('Yes, dictated in the app', 'Ano, diktováním v aplikaci', 'Áno, diktovaním v aplikácii', 'Ja, per Diktat in der App'),
         billit: NS,
         banqup: NS,
         odoo: NS

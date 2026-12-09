@@ -1,3 +1,4 @@
+import { entryPrice } from './north-shared';
 import type { CompetitorMarket, MarketText } from './types';
 
 const t = (en: string, cs: string, sk: string, local: string): MarketText => ({ en, cs, sk, local });
@@ -70,7 +71,7 @@ export const market: CompetitorMarket = {
         suitsUs: [
           t('You only need invoices and do not want to pay a year in advance.', 'Potřebujete jen faktury a nechcete platit rok dopředu.', 'Potrebujete len faktúry a nechcete platiť rok dopredu.', 'Sie brauchen nur Rechnungen und wollen nicht ein Jahr im Voraus zahlen.'),
           t('You want a free plan to start with.', 'Chcete začít s bezplatným tarifem.', 'Chcete začať s bezplatným tarifom.', 'Sie wollen mit einem kostenlosen Tarif starten.'),
-          t('You want to dictate an invoice draft on Telegram or WhatsApp.', 'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp.', 'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp.', 'Sie wollen einen Rechnungsentwurf per Telegram oder WhatsApp diktieren.')
+          t('You want to dictate an invoice draft in the app.', 'Chcete nadiktovat návrh faktury přímo v aplikaci.', 'Chcete nadiktovať návrh faktúry priamo v aplikácii.', 'Sie wollen einen Rechnungsentwurf direkt in der App diktieren.')
         ],
         suitsThem: [
           t('You want your UVA sent to FinanzOnline from the same app. Billanta only shows the deadlines.', 'Chcete posílat UVA do FinanzOnline ze stejné aplikace. Billanta ukazuje jen termíny.', 'Chcete posielať UVA do FinanzOnline z tej istej aplikácie. Billanta ukazuje len termíny.', 'Sie wollen die UVA aus derselben App an FinanzOnline senden. Billanta zeigt nur die Fristen.'),
@@ -94,7 +95,7 @@ export const market: CompetitorMarket = {
         suitsUs: [
           t('You want a free plan instead of a 30-day trial.', 'Chcete bezplatný tarif místo 30denní zkušební verze.', 'Chcete bezplatný tarif namiesto 30-dňovej skúšobnej verzie.', 'Sie wollen einen kostenlosen Tarif statt 30 Tagen Test.'),
           t('You want recurring invoices without the third plan. Billanta has them on every paid plan.', 'Chcete opakované faktury bez třetího tarifu. Billanta je má ve všech placených.', 'Chcete opakované faktúry bez tretieho tarifu. Billanta ich má vo všetkých platených.', 'Sie wollen Serienrechnungen ohne das dritte Paket. Billanta hat sie in jedem bezahlten Tarif.'),
-          t('You want to dictate an invoice draft on Telegram or WhatsApp.', 'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp.', 'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp.', 'Sie wollen einen Rechnungsentwurf per Telegram oder WhatsApp diktieren.')
+          t('You want to dictate an invoice draft in the app.', 'Chcete nadiktovat návrh faktury přímo v aplikaci.', 'Chcete nadiktovať návrh faktúry priamo v aplikácii.', 'Sie wollen einen Rechnungsentwurf direkt in der App diktieren.')
         ],
         suitsThem: [
           t('You send e-invoices to the Austrian federal government. ProSaldo sends them, Billanta only downloads UBL and has no ebInterface.', 'Posíláte e-faktury rakouským spolkovým úřadům. ProSaldo je odešle, Billanta jen stáhne UBL a ebInterface nemá.', 'Posielate e-faktúry rakúskym spolkovým úradom. ProSaldo ich odošle, Billanta len stiahne UBL a ebInterface nemá.', 'Sie stellen E-Rechnungen an den Bund. ProSaldo sendet sie, Billanta lädt nur UBL herunter und kann kein ebInterface.'),
@@ -118,7 +119,7 @@ export const market: CompetitorMarket = {
         suitsUs: [
           t('You want customers to pay into your own bank account on the free plan.', 'Chcete, aby zákazníci i v bezplatném tarifu platili na váš vlastní účet.', 'Chcete, aby zákazníci aj v bezplatnom tarife platili na váš vlastný účet.', 'Sie wollen auch im kostenlosen Tarif Zahlungen auf Ihr eigenes Bankkonto.'),
           t('You want an API and a UBL e-invoice download.', 'Chcete API a stažení e-faktury v UBL.', 'Chcete API a stiahnutie e-faktúry v UBL.', 'Sie wollen eine API und E-Rechnungen als UBL zum Herunterladen.'),
-          t('You want to dictate an invoice draft on Telegram or WhatsApp.', 'Chcete nadiktovat návrh faktury přes Telegram nebo WhatsApp.', 'Chcete nadiktovať návrh faktúry cez Telegram alebo WhatsApp.', 'Sie wollen einen Rechnungsentwurf per Telegram oder WhatsApp diktieren.')
+          t('You want to dictate an invoice draft in the app.', 'Chcete nadiktovat návrh faktury přímo v aplikaci.', 'Chcete nadiktovať návrh faktúry priamo v aplikácii.', 'Sie wollen einen Rechnungsentwurf direkt in der App diktieren.')
         ],
         suitsThem: [
           t('You already take card payments with SumUp and want them on the invoice.', 'Už přijímáte karty přes SumUp a chcete je mít na faktuře.', 'Už prijímate karty cez SumUp a chcete ich mať na faktúre.', 'Sie nehmen schon Kartenzahlungen mit SumUp an und wollen sie auf der Rechnung.'),
@@ -146,7 +147,7 @@ export const market: CompetitorMarket = {
       label: t('Cheapest plan', 'Nejlevnější tarif', 'Najlacnejší tarif', 'Günstigster Tarif'),
       cells: {
         // Filled at runtime with the visitor's Start price.
-        billanta: t('{price}/mo', '{price}/měs.', '{price}/mes.', '{price}/Monat'),
+        billanta: t(`${entryPrice('EUR', 'en-IE')}/mo`, `${entryPrice('EUR', 'cs-CZ')}/měs.`, `${entryPrice('EUR', 'sk-SK')}/mes.`, `${entryPrice('EUR', 'de-AT')}/Monat`),
         sevdesk: t('€9.90/mo', '9,90 €/měs.', '9,90 €/mes.', '9,90 €/Monat'),
         freefinance: t('€25/mo (Plus, first with invoices), 12 months upfront', '25 €/měs. (Plus, první s fakturami), 12 měsíců předem', '25 €/mes. (Plus, prvý s faktúrami), 12 mesiacov vopred', '25 €/Monat (Plus, erstes mit Rechnungen), 12 Monate im Voraus'),
         prosaldo: t('€9/mo', '9 €/měs.', '9 €/mes.', '9 €/Monat'),
@@ -242,7 +243,7 @@ export const market: CompetitorMarket = {
       key: 'voice',
       label: t('Invoice by voice / message', 'Faktura hlasem / zprávou', 'Faktúra hlasom / správou', 'Rechnung per Sprache / Nachricht'),
       cells: {
-        billanta: t('Yes, Telegram and WhatsApp', 'Ano, Telegram a WhatsApp', 'Áno, Telegram a WhatsApp', 'Ja, Telegram und WhatsApp'),
+        billanta: t('Yes, dictated in the app', 'Ano, diktováním v aplikaci', 'Áno, diktovaním v aplikácii', 'Ja, per Diktat in der App'),
         sevdesk: NS,
         freefinance: NS,
         prosaldo: NS,

@@ -258,17 +258,18 @@ export const SWITCH_TAIL: NorthText[] = [
 
 const INTL_TAG: Record<keyof NorthText, string> = { en: 'en-IE', cs: 'cs-CZ', sk: 'sk-SK', sv: 'sv-SE', da: 'da-DK', fi: 'fi-FI', et: 'et-EE', lv: 'lv-LV', lt: 'lt-LT', ja: 'ja-JP' };
 
+/** Start, yearly billing, per month, on the base price list, formatted for one language. */
+export function entryPrice(currency: 'EUR' | 'SEK' | 'DKK' | 'SGD' | 'CHF', intlTag: string): string {
+  const amount = currency === 'EUR' ? PLANS.find((p) => p.key === 'start')!.price.EUR.yearly : PROPOSED_PLAN_PRICES.start[currency].yearly;
+  return new Intl.NumberFormat(intlTag, { style: 'currency', currency, maximumFractionDigits: Number.isInteger(amount) ? 0 : 2 }).format(amount);
+}
+
 /**
- * BILLANTA.entry with {price} filled in: Start, yearly billing, on the base
- * price list in the table's currency. The shared comparison component prints
- * market texts as they are, so the price has to be in the text itself.
+ * BILLANTA.entry with {price} filled in. The shared comparison component
+ * prints market texts as they are, so the price has to be in the text itself.
  */
 export function entry(currency: 'EUR' | 'SEK' | 'DKK' | 'SGD'): NorthText {
-  const amount = currency === 'EUR' ? PLANS.find((p) => p.key === 'start')!.price.EUR.yearly : PROPOSED_PLAN_PRICES.start[currency].yearly;
   const out = {} as NorthText;
-  for (const lang of Object.keys(INTL_TAG) as (keyof NorthText)[]) {
-    const price = new Intl.NumberFormat(INTL_TAG[lang], { style: 'currency', currency, maximumFractionDigits: Number.isInteger(amount) ? 0 : 2 }).format(amount);
-    out[lang] = BILLANTA.entry[lang].replace('{price}', price);
-  }
+  for (const lang of Object.keys(INTL_TAG) as (keyof NorthText)[]) out[lang] = BILLANTA.entry[lang].replace('{price}', entryPrice(currency, INTL_TAG[lang]));
   return out;
 }

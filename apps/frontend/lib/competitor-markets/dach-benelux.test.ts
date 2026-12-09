@@ -62,12 +62,12 @@ for (const [cc, m] of Object.entries(MARKETS)) {
       }
     });
 
-    it('fills the Billanta entry price at runtime', () => {
+    it('shows the Billanta entry price in the cell', () => {
       const entry = m.rows.find((r) => r.key === 'entry');
       assert.ok(entry);
       const cell = entry.cells.billanta;
       assert.ok(cell);
-      for (const text of Object.values(cell)) assert.match(text, /\{price\}/);
+      for (const text of Object.values(cell)) assert.match(text, /\d/);
     });
 
     it('has non-empty texts in every language, and no em dashes', () => {
