@@ -55,6 +55,8 @@ export interface DashboardConfig {
   taxAmounts: Record<string, number> | null;
   /** KPI cards on the reports page; null = picked from usage (lib/usage-defaults.ts). */
   reportKpis?: string[] | null;
+  /** The "První kroky" checklist; false once hidden. Missing on an older backend. */
+  showFirstSteps?: boolean;
   /** Keys the member saved themselves; everything else follows usage. Missing on an older backend. */
   savedKeys?: string[];
 }

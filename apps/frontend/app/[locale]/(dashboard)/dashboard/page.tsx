@@ -5,11 +5,12 @@ import { Banner } from '@/components/banner';
 import { redirect } from '@/i18n/navigation';
 import { apiFetch, NoTenantError, NotSignedInError } from '@/lib/api-client';
 import { auth } from '@/auth';
-import { canDo, canManage, fetchMyAccess, fetchTenant, fetchUsage, forbiddenSettings, hiddenSections, taxCountryOf, vatStatusOf, type MyAccess, type TaxAdvances } from '@/lib/tenant';
+import { canDo, canManage, fetchMyAccess, fetchTenant, fetchUsage, forbiddenSettings, hiddenSections, mayEditSettings, taxCountryOf, vatStatusOf, type MyAccess, type TaxAdvances } from '@/lib/tenant';
 import { isLegalEntityName, type TaxProfile } from '@/lib/tax-deadlines';
 import { countryFeatures, isPackLegalEntityName, normalizeTaxAdvances, taxReturnSeason, type TaxDeadlineMarks } from '@faktur/cz-compliance';
 import type { TimeSummary } from '@/lib/time-ui';
 import type { Usage } from '@/lib/usage-defaults';
+import { firstSteps, type FirstStep } from '@/lib/first-steps';
 import { REFERRAL_REWARDS } from '@/lib/referral';
 import { SITE_URL } from '@/lib/site';
 import { DashboardView } from './dashboard-view';
@@ -58,6 +59,7 @@ export default async function DashboardHomePage() {
   let taxReturnYear: number | null = null;
   let taxMarks: TaxDeadlineMarks | null = null;
   let usageLoad: ReturnType<typeof fetchUsage> = Promise.resolve(null);
+  let steps: FirstStep[] | null = null;
   try {
     let tenant;
     const { from, to } = presetRange('last12');
@@ -76,7 +78,18 @@ export default async function DashboardHomePage() {
       // Older backend or a failed read: the card shows every deadline, as before.
       apiFetch<TaxDeadlineMarks>('/api/v1/tax-deadlines/marks').catch(() => null)
     ]);
-    abilities = abilitiesOf(await access);
+    const myAccess = await access;
+    abilities = abilitiesOf(myAccess);
+    // Ticked from the company and usage reads above; without either the card could only guess.
+    if (tenant && usage) {
+      steps = firstSteps({
+        tenant,
+        country: taxCountryOf(tenant),
+        usage,
+        can: { company: mayEditSettings(myAccess, 'company'), contacts: abilities.createContacts, invoices: abilities.createInvoices },
+        show: config?.showFirstSteps !== false
+      });
+    }
     country = taxCountryOf(tenant);
     profile = { country, vatStatus: vatStatusOf(tenant), legalEntity: isLegalEntityName(tenant?.legalName) || isPackLegalEntityName(tenant?.legalName), flatTax: tenant?.flatTaxRegime ?? null, region: tenant?.holidayRegion ?? null };
     advances = normalizeTaxAdvances(tenant?.taxAdvances);
@@ -125,7 +138,7 @@ export default async function DashboardHomePage() {
     <>
       {switchBanner}
       <DocumentsMeter meter={planUsage?.documents} className="mb-3" />
-      <DashboardView summary={summary} initialConfig={config} firstName={firstName} profile={profile} advances={advances} country={country} time={time} stats={stats} usage={usage} referral={referral} taxReturnYear={taxReturnYear} abilities={abilities} taxMarks={taxMarks} />
+      <DashboardView summary={summary} initialConfig={config} firstName={firstName} profile={profile} advances={advances} country={country} time={time} stats={stats} usage={usage} referral={referral} taxReturnYear={taxReturnYear} abilities={abilities} taxMarks={taxMarks} firstSteps={steps} />
     </>
   );
 }

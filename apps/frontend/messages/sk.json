@@ -540,7 +540,37 @@
     "dragToReorder": "Potiahnite na zmenu poradia",
     "exportsCta": "Exporty pre účtovníka",
     "emptyHintReadOnly": "Zatiaľ tu nie sú žiadne doklady. Keď firma vystaví prvú faktúru, uvidíte tu tržby, graf aj odberateľov.",
-    "sealedNote": "{count, plural, one {# doklad so zašifrovanými sumami nie je započítaný} few {# doklady so zašifrovanými sumami nie sú započítané} other {# dokladov so zašifrovanými sumami nie je započítaných}} v súčtoch."
+    "sealedNote": "{count, plural, one {# doklad so zašifrovanými sumami nie je započítaný} few {# doklady so zašifrovanými sumami nie sú započítané} other {# dokladov so zašifrovanými sumami nie je započítaných}} v súčtoch.",
+    "firstSteps": {
+      "title": "Prvé kroky",
+      "progress": "Hotovo {done} z {total}",
+      "hide": "Skryť",
+      "hideFailed": "Skryť sa nepodarilo. Skúste to znova.",
+      "done": "Hotovo",
+      "todo": "Zostáva",
+      "steps": {
+        "company": {
+          "title": "Doplňte fakturačné údaje",
+          "hint": "Meno, IČO a adresa, ktoré sa tlačia na každú faktúru."
+        },
+        "bank": {
+          "title": "Zadajte bankový účet",
+          "hint": "Z neho sa na faktúrach vytvorí QR kód na platbu."
+        },
+        "logo": {
+          "title": "Nahrajte logo",
+          "hint": "Faktúry potom budú vyzerať ako vaše."
+        },
+        "contact": {
+          "title": "Pridajte prvého odberateľa",
+          "hint": "Uložíte ho raz a na faktúre ho potom len vyberiete."
+        },
+        "invoice": {
+          "title": "Vystavte prvú faktúru",
+          "hint": "Vytvorte ju, skontrolujte a vystavte. Potom ju môžete poslať e-mailom."
+        }
+      }
+    }
   },
   "invoices": {
     "hover": {

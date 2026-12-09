@@ -94,6 +94,8 @@ import { PeriodReport } from './period-report';
 import { ReferralNudge } from '@/components/referral-nudge';
 import { TaxReturnNudge } from '@/components/tax-return-nudge';
 import { ConfidentialText } from '@/components/vault/confidential-text';
+import type { FirstStep } from '@/lib/first-steps';
+import { FirstSteps } from './first-steps';
 
 const DEFAULT_CONFIG: DashboardConfig = {
   cards: ['revenue_month', 'unpaid', 'overdue', 'expenses_month'],
@@ -106,7 +108,8 @@ const DEFAULT_CONFIG: DashboardConfig = {
   taxDeadlines: null,
   showFxRates: true,
   fxCurrencies: null,
-  taxAmounts: null
+  taxAmounts: null,
+  showFirstSteps: true
 };
 
 const FX_CHOICES = ['EUR', 'USD', 'GBP', 'PLN', 'HUF', 'CHF', 'JPY', 'CNY'] as const;
@@ -220,7 +223,8 @@ export function DashboardView({
   referral = null,
   taxReturnYear = null,
   abilities = FULL_ABILITIES,
-  taxMarks = null
+  taxMarks = null,
+  firstSteps = null
 }: {
   summary: DashboardSummary;
   initialConfig: DashboardConfig | null;
@@ -244,6 +248,8 @@ export function DashboardView({
   abilities?: DashboardAbilities;
   /** The company's done marks and muted kinds for the deadline card (null: unknown, the card can't mark anything). */
   taxMarks?: TaxDeadlineMarks | null;
+  /** The "První kroky" checklist (lib/first-steps.ts); null when it has nothing to show. */
+  firstSteps?: FirstStep[] | null;
 }) {
   const t = useTranslations('dashboard');
   const locale = useLocale();
@@ -313,6 +319,8 @@ export function DashboardView({
         </div>
       </div>
 
+      {firstSteps && <FirstSteps steps={firstSteps} />}
+
       {cards.length > 0 && (
         <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6 sm:gap-3 lg:grid-cols-4">
           {cards.map((card) => {
@@ -362,7 +370,8 @@ export function DashboardView({
         </div>
       )}
 
-      {!hasData && (
+      {/* The checklist already leads to the first invoice; this box would say it twice. */}
+      {!hasData && !firstSteps && (
         <div className="mt-6 rounded-xl border border-dashed border-border p-8 text-center">
           <p className="font-bold">{t('emptyTitle')}</p>
           <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{t(abilities.createInvoices ? 'emptyHint' : 'emptyHintReadOnly')}</p>

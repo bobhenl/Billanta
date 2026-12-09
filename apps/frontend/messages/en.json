@@ -540,7 +540,37 @@
     "dragToReorder": "Drag to reorder",
     "exportsCta": "Accountant exports",
     "emptyHintReadOnly": "There are no documents yet. Once the company issues its first invoice, you’ll see revenue, a chart and customers here.",
-    "sealedNote": "{count, plural, one {# document with encrypted amounts is} other {# documents with encrypted amounts are}} not included in the totals."
+    "sealedNote": "{count, plural, one {# document with encrypted amounts is} other {# documents with encrypted amounts are}} not included in the totals.",
+    "firstSteps": {
+      "title": "First steps",
+      "progress": "{done} of {total} done",
+      "hide": "Hide",
+      "hideFailed": "Couldn't hide it. Please try again.",
+      "done": "Done",
+      "todo": "To do",
+      "steps": {
+        "company": {
+          "title": "Fill in your company details",
+          "hint": "The name, company ID and address that go on every invoice."
+        },
+        "bank": {
+          "title": "Add your bank account",
+          "hint": "Invoices use it for the QR payment code."
+        },
+        "logo": {
+          "title": "Upload your logo",
+          "hint": "Your invoices will then look like yours."
+        },
+        "contact": {
+          "title": "Add your first customer",
+          "hint": "Save them once, then just pick them on the invoice."
+        },
+        "invoice": {
+          "title": "Issue your first invoice",
+          "hint": "Create it, check it and issue it. Then you can send it by e-mail."
+        }
+      }
+    }
   },
   "invoices": {
     "hover": {
