@@ -1,5 +1,4 @@
 import { getTranslations } from 'next-intl/server';
-import { countryInvoiceSample } from '@faktur/cz-compliance';
 import { CountryToolsPicker, type CountryToolsGroup } from '@/components/public-tools/country-tools-picker';
 import { Link } from '@/i18n/navigation';
 import { GUIDES, getCalculator, isPublishedIn } from '@/lib/public-tools';
@@ -8,6 +7,7 @@ import { landingPath } from '@/lib/country-links';
 import { landingCountries } from '@/lib/open-countries';
 import { pricingCountries } from '@/lib/pricing-caps';
 import { GUIDE_SCOPE } from '@/lib/resource-scope';
+import { taxLabel as packTaxLabel, type TaxPhrases } from '@/lib/tax-names';
 
 /**
  * "Tools by country" block of the calculators hub: every page whose rules are
@@ -28,10 +28,11 @@ export async function CountryToolsSection({ locale }: { locale: string }) {
   const tHub = await getTranslations('countryHub');
   const euroArea = t('euroArea');
   const lang = locale === 'cs' || locale === 'sk' ? locale : 'en';
-  const today = new Date().toISOString().slice(0, 10);
-  // The pack's own name for its tax, the one /invoicing-in/<cc> uses: Sales tax in the US, GST in
-  // Australia, VAT (MWST) in Switzerland. Not this language's word for VAT, which reads as the Czech one.
-  const taxLabel = (country: string) => countryInvoiceSample(country, today, lang)?.taxName ?? tools('countryTools.hub.vat');
+  const phrases = (await getTranslations()).raw('taxNames') as TaxPhrases;
+  // The pack's own name for its tax, the one /invoicing-in/<cc> uses: GST in Australia, VAT (MWST) in
+  // Switzerland, a descriptive name translated (lib/tax-names.ts). Not this language's word for VAT,
+  // which reads as the Czech one.
+  const taxLabel = (country: string) => packTaxLabel(country, lang, phrases) ?? tools('countryTools.hub.vat');
   const guideLinks = (country: string) =>
     GUIDES.filter((g) => GUIDE_SCOPE[g.slug] === country || (GUIDE_SCOPE[g.slug] === 'CZSK' && (country === 'CZ' || country === 'SK'))).map((g) => ({
       href: `/guides/${g.slug}`,

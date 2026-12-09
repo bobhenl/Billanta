@@ -10,6 +10,16 @@ import { useOpenCountries } from '@/lib/use-open-countries';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
+import { taxValues, type TaxPhrases } from '@/lib/tax-names';
+
+/** The tax's name in every case the countrySample texts use, in the page language (lib/tax-names.ts). */
+function useTaxValues(sample: CountryInvoiceSample) {
+  const t = useTranslations('countrySample');
+  const phrases = useTranslations().raw('taxNames') as TaxPhrases;
+  const locale = useLocale();
+  // The language the sample itself is built in.
+  return taxValues(sample.country, locale === 'cs' || locale === 'sk' ? locale : 'en', phrases, t('taxFallback'));
+}
 
 const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
@@ -132,7 +142,7 @@ export function SampleSheet({
   const rows = sample.lines.map((l) => ({ ...l, base: round(l.quantity * l.unitPrice) }));
   const base = round(rows.reduce((s, r) => s + r.base, 0));
   const tax = round(rows.reduce((s, r) => s + (r.taxRate ? round((r.base * r.taxRate) / 100) : 0), 0));
-  const taxName = sample.taxName ?? t('taxFallback');
+  const taxes = useTaxValues(sample);
   const ids = sample.taxIds.filter((x) => x.kind !== 'other' || x.requiredOnInvoice);
 
   return (
@@ -180,7 +190,7 @@ export function SampleSheet({
               <th className="py-2 pr-2 font-medium">{t('description')}</th>
               <th className="py-2 pr-2 text-right font-medium">{t('quantity')}</th>
               <th className="py-2 pr-2 text-right font-medium">{t('unitPrice')}</th>
-              {sample.standardRate != null && <th className="py-2 pr-2 text-right font-medium">{taxName}</th>}
+              {sample.standardRate != null && <th className="py-2 pr-2 text-right font-medium">{taxes.Tax}</th>}
               <th className="py-2 text-right font-medium">{t('amount')}</th>
             </tr>
           </thead>
@@ -201,11 +211,11 @@ export function SampleSheet({
         {sample.standardRate != null && (
           <>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">{t('subtotal', { tax: taxName })}</dt>
+              <dt className="text-muted-foreground">{t('subtotal', taxes)}</dt>
               <dd className="tabular-nums">{money.format(base)}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">{t('taxAmount', { tax: taxName, rate: sample.standardRate })}</dt>
+              <dt className="text-muted-foreground">{t('taxAmount', { ...taxes, rate: sample.standardRate })}</dt>
               <dd className="tabular-nums">{money.format(tax)}</dd>
             </div>
           </>
@@ -232,7 +242,7 @@ export function SampleSheet({
 export function CountryRules({ sample, countryName, className = 'mt-6' }: { sample: CountryInvoiceSample; countryName: string; className?: string }) {
   const t = useTranslations('countrySample');
   const locale = useLocale();
-  const taxName = sample.taxName ?? t('taxFallback');
+  const taxes = useTaxValues(sample);
   const amount = (v: { amount: number; currency: string }) => new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency: v.currency, maximumFractionDigits: 0 }).format(v.amount);
   // One line per field: a requirement listed twice (always, and again for B2B) shows the unconditional one.
   const seen = new Set<string>();
@@ -245,8 +255,8 @@ export function CountryRules({ sample, countryName, className = 'mt-6' }: { samp
           <li key={r.field} className="flex gap-2">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
             <span>
-              {t(`fields.${r.field}`, { tax: taxName })}
-              {r.when && <span className="text-muted-foreground"> ({t(`when.${r.when}`, { tax: taxName })})</span>}
+              {t(`fields.${r.field}`, taxes)}
+              {r.when && <span className="text-muted-foreground"> ({t(`when.${r.when}`, taxes)})</span>}
             </span>
           </li>
         ))}
@@ -255,8 +265,8 @@ export function CountryRules({ sample, countryName, className = 'mt-6' }: { samp
         <li>{t(sample.gaplessNumbering ? 'gapless' : 'unique')}</li>
         <li>{t('retention', { years: sample.retentionYears })}</li>
         {sample.simplifiedThreshold && <li>{t('simplified', { amount: amount(sample.simplifiedThreshold) })}</li>}
-        {sample.smallBusiness && <li>{t('smallBusiness', { amount: amount({ amount: sample.smallBusiness.threshold, currency: sample.smallBusiness.currency }), tax: taxName })}</li>}
-        {sample.homeCurrencyTaxRequired && <li>{t('homeCurrency', { tax: taxName, currency: sample.currency })}</li>}
+        {sample.smallBusiness && <li>{t('smallBusiness', { amount: amount({ amount: sample.smallBusiness.threshold, currency: sample.smallBusiness.currency }), ...taxes })}</li>}
+        {sample.homeCurrencyTaxRequired && <li>{t('homeCurrency', { ...taxes, currency: sample.currency })}</li>}
       </ul>
     </div>
   );

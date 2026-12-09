@@ -18527,8 +18527,8 @@
     "quantity": "Množstvo",
     "unitPrice": "Cena za kus",
     "amount": "Suma",
-    "subtotal": "Spolu bez {tax}",
-    "taxAmount": "{tax} {rate} %",
+    "subtotal": "Spolu bez {taxGen}",
+    "taxAmount": "{Tax} {rate} %",
     "total": "Spolu na úhradu",
     "taxFallback": "daň",
     "noRate": "{country} nemá jednu celoštátnu sadzbu, preto vzor daň neukazuje. Sadzba závisí od štátu alebo regiónu.",
@@ -18555,10 +18555,10 @@
       "line_description": "Popis tovaru alebo služby",
       "line_quantity": "Množstvo",
       "line_unit_price": "Jednotková cena",
-      "tax_rate_per_line": "Sadzba {tax} pri každej položke",
-      "tax_amount_per_rate": "Výška {tax} podľa sadzieb",
-      "total_with_tax": "Celková suma vrátane {tax}",
-      "tax_in_local_currency": "{tax} v miestnej mene",
+      "tax_rate_per_line": "Sadzba {taxGen} pri každej položke",
+      "tax_amount_per_rate": "Výška {taxGen} podľa sadzieb",
+      "total_with_tax": "Celková suma vrátane {taxGen}",
+      "tax_in_local_currency": "{Tax} v miestnej mene",
       "document_title": "Názov dokladu (napr. „Tax invoice\")"
     },
     "when": {
@@ -20245,23 +20245,23 @@
     "hubLead": "Doklady, ktoré firma v krajine {country} vystavuje najčastejšie, každý s ukážkou v miestnej mene a dani. Každý vzor otvoríte v bezplatnom editore faktúr.",
     "names": {
       "titled": "{title}",
-      "registered": "Faktúra s {tax}",
-      "unregistered": "Faktúra bez {tax}",
+      "registered": "Faktúra s {taxIns}",
+      "unregistered": "Faktúra bez {taxGen}",
       "plain": "Faktúra",
       "proforma": "Proforma faktúra",
       "creditNote": "Dobropis",
       "euReverseCharge": "Faktúra v režime reverse charge (EÚ)"
     },
     "leads": {
-      "registered": "Pre firmu registrovanú pre {tax}: sadzba a suma {tax} na faktúre.",
-      "unregistered": "Pre firmu, ktorá nie je registrovaná pre {tax}: faktúra bez {tax}.",
+      "registered": "Pre firmu registrovanú pre {tax}: sadzba a suma {taxGen} na faktúre.",
+      "unregistered": "Pre firmu, ktorá nie je registrovaná pre {tax}: faktúra bez {taxGen}.",
       "plain": "Krajina {country} nemá všeobecnú daň zo spotreby, faktúra preto uvádza len cenu.",
       "proforma": "Výzva na platbu vopred, pred dodaním. Nejde o faktúru na daňové účely.",
       "creditNote": "Znižuje alebo ruší už vystavenú faktúru, napríklad po zľave alebo vrátení tovaru.",
-      "euReverseCharge": "Služba firme v inej krajine EÚ: faktúra bez {tax}, daň priznáva odberateľ."
+      "euReverseCharge": "Služba firme v inej krajine EÚ: faktúra bez {taxGen}, daň priznáva odberateľ."
     },
     "when": {
-      "registered": "Použite ju, keď je vaša firma v krajine {country} registrovaná pre {tax}. Uveďte sadzbu pri každej položke, celkovú sumu {tax} a svoje registračné číslo pre {tax}.",
+      "registered": "Použite ju, keď je vaša firma v krajine {country} registrovaná pre {tax}. Uveďte sadzbu pri každej položke, celkovú sumu {taxGen} a svoje registračné číslo pre {tax}.",
       "unregistered": "Použite ju, kým vaša firma nie je registrovaná pre {tax}, napríklad pod hranicou obratu na registráciu. Neúčtujte {tax} a pripíšte poznámku, ktorú vyžaduje zákon, ak nejakú vyžaduje.",
       "plain": "Použite ju pri akomkoľvek predaji. Riadok s daňou faktúra nepotrebuje.",
       "proforma": "Pošlite ju, keď chcete platbu vopred, pred prácou alebo dodaním. Po prijatí platby vystavte faktúru, proforma ju nenahrádza.",
@@ -20274,5 +20274,19 @@
     "noticeTitle": "{name}: vzor pre Česko a Slovensko",
     "noticeText": "Tento vzor vychádza z českých a slovenských daňových predpisov a v krajine {country} nemá obdobu. Vzory pre krajinu {country} nájdete v prehľade.",
     "noticeCta": "Vzory faktúr pre krajinu {country}"
+  },
+  "taxNames": {
+    "salesTax": {
+      "nom": "daň z predaja (sales tax)",
+      "gen": "dane z predaja (sales tax)",
+      "dat": "dani z predaja (sales tax)",
+      "ins": "daňou z predaja (sales tax)"
+    },
+    "consumptionTax": {
+      "nom": "daň zo spotreby (consumption tax)",
+      "gen": "dane zo spotreby (consumption tax)",
+      "dat": "dani zo spotreby (consumption tax)",
+      "ins": "daňou zo spotreby (consumption tax)"
+    }
   }
 }

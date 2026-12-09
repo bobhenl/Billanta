@@ -18511,7 +18511,7 @@
     "unitPrice": "Unit price",
     "amount": "Amount",
     "subtotal": "Total excl. {tax}",
-    "taxAmount": "{tax} {rate}%",
+    "taxAmount": "{Tax} {rate}%",
     "total": "Total due",
     "taxFallback": "tax",
     "noRate": "{country} has no single national rate, so the sample shows no tax. The rate depends on the state or region.",
@@ -18538,10 +18538,10 @@
       "line_description": "Description of the goods or services",
       "line_quantity": "Quantity",
       "line_unit_price": "Unit price",
-      "tax_rate_per_line": "{tax} rate on each line",
-      "tax_amount_per_rate": "{tax} amount for each rate",
+      "tax_rate_per_line": "{Tax} rate on each line",
+      "tax_amount_per_rate": "{Tax} amount for each rate",
       "total_with_tax": "Total including {tax}",
-      "tax_in_local_currency": "{tax} in the local currency",
+      "tax_in_local_currency": "{Tax} in the local currency",
       "document_title": "Document title (e.g. \"Tax invoice\")"
     },
     "when": {
@@ -20257,5 +20257,19 @@
     "noticeTitle": "{name}: a template for Czechia and Slovakia",
     "noticeText": "This template follows Czech and Slovak tax law and has no counterpart in {country}. The templates for {country} are on the overview.",
     "noticeCta": "Invoice templates for {country}"
+  },
+  "taxNames": {
+    "salesTax": {
+      "nom": "sales tax",
+      "gen": "sales tax",
+      "dat": "sales tax",
+      "ins": "sales tax"
+    },
+    "consumptionTax": {
+      "nom": "consumption tax",
+      "gen": "consumption tax",
+      "dat": "consumption tax",
+      "ins": "consumption tax"
+    }
   }
 }

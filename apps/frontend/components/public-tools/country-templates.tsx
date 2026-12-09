@@ -9,8 +9,9 @@ import { CountryRules, SampleSheet } from '@/components/public-tools/country-sam
 import { ToolTabsStrip } from '@/components/public-tools/tool-tabs-strip';
 import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
-import { countryTemplateFor, countryTemplateName, countryTemplates, countryTemplateSample, templateTaxName, type CountryTemplate } from '@/lib/country-templates';
+import { countryTemplateFor, countryTemplateName, countryTemplates, countryTemplateSample, type CountryTemplate } from '@/lib/country-templates';
 import { TEMPLATES } from '@/lib/public-tools';
+import { taxForms, type TaxPhrases } from '@/lib/tax-names';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -32,14 +33,16 @@ function useCountryContext(law: string) {
   const { country } = useMarketingCountry(law);
   const lang = locale === 'cs' || locale === 'sk' ? locale : 'en';
   const countryName = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(country) ?? country;
-  const tax = templateTaxName(country, lang);
-  return { country, lang, countryName, tax };
+  // The tax in every case a sentence may need: {tax}, {taxGen}, {taxDat}, {taxIns} (lib/tax-names.ts).
+  const taxes = taxForms(country, lang, useTranslations().raw('taxNames') as TaxPhrases);
+  return { country, lang, countryName, taxes };
 }
 
 function useTemplateName(country: string, lang: string) {
   const t = useTranslations('countryTemplates');
+  const phrases = useTranslations().raw('taxNames') as TaxPhrases;
   return (x: CountryTemplate) => {
-    const n = countryTemplateName(country, x.kind, lang);
+    const n = countryTemplateName(country, x.kind, lang, phrases);
     return t(`names.${n.key}` as 'names.plain', n.values);
   };
 }
@@ -77,7 +80,7 @@ export function CountryTemplateTabs({ law, current }: { law: string; current?: s
 /** The hub's heading and the country's template cards. */
 export function CountryTemplatesHub({ law }: { law: string }) {
   const t = useTranslations('countryTemplates');
-  const { country, lang, countryName, tax } = useCountryContext(law);
+  const { country, lang, countryName, taxes } = useCountryContext(law);
   const name = useTemplateName(country, lang);
   const list = countryTemplates(country) ?? [];
   return (
@@ -98,7 +101,7 @@ export function CountryTemplatesHub({ law }: { law: string }) {
                 </span>
                 <span className="min-w-0">
                   <span className="block font-bold group-hover:text-primary">{name(x)}</span>
-                  <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">{t(`leads.${x.kind}`, { tax, country: countryName })}</span>
+                  <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">{t(`leads.${x.kind}`, { ...taxes, country: countryName })}</span>
                 </span>
               </Link>
             </li>
@@ -119,7 +122,7 @@ export function CountryTemplatePage({ law, slug, czechName }: { law: string; slu
   const t = useTranslations('countryTemplates');
   const ti = useTranslations('invoiceTemplates');
   const ts = useTranslations('countrySample');
-  const { country, lang, countryName, tax } = useCountryContext(law);
+  const { country, lang, countryName, taxes } = useCountryContext(law);
   const name = useTemplateName(country, lang);
   const tpl = countryTemplateFor(country, slug);
   const [today, setToday] = useState<string | null>(null);
@@ -147,7 +150,7 @@ export function CountryTemplatePage({ law, slug, czechName }: { law: string; slu
     ? [
         ...(tpl.kind === 'proforma' ? [t('proformaNote')] : []),
         ...(tpl.kind === 'creditNote' ? [t('creditNoteNote', { ref })] : []),
-        ...(tpl.kind === 'unregistered' && !sample.notes.length && tax ? [t('unregisteredNote', { tax })] : []),
+        ...(tpl.kind === 'unregistered' && !sample.notes.length && taxes.tax ? [t('unregisteredNote', taxes)] : []),
         ...sample.notes
       ]
     : [];
@@ -171,7 +174,7 @@ export function CountryTemplatePage({ law, slug, czechName }: { law: string; slu
           <h1 className="max-w-3xl text-2xl font-extrabold tracking-tight sm:text-4xl">
             {name(tpl)} – {countryName}
           </h1>
-          <p className="mt-2 max-w-2xl text-muted-foreground sm:mt-3 sm:text-lg">{t(`leads.${tpl.kind}`, { tax, country: countryName })}</p>
+          <p className="mt-2 max-w-2xl text-muted-foreground sm:mt-3 sm:text-lg">{t(`leads.${tpl.kind}`, { ...taxes, country: countryName })}</p>
         </div>
       </div>
 
@@ -190,7 +193,7 @@ export function CountryTemplatePage({ law, slug, czechName }: { law: string; slu
         <div className="min-w-0 space-y-10 lg:order-1">
           <section>
             <h2 className="text-xl font-bold tracking-tight">{ti('common.whenTitle')}</h2>
-            <p className="mt-3 text-[15px] leading-7 text-foreground/90">{t(`when.${tpl.kind}`, { tax, country: countryName })}</p>
+            <p className="mt-3 text-[15px] leading-7 text-foreground/90">{t(`when.${tpl.kind}`, { ...taxes, country: countryName })}</p>
           </section>
           {sample && <CountryRules sample={sample} countryName={countryName} className="mt-0" />}
           <p className="text-xs text-muted-foreground">{ts('disclaimer', { date: countryPack(country)?.verifiedAt ?? '' })}</p>
