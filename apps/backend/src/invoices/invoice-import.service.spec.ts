@@ -321,6 +321,17 @@ function recordingDb() {
   return { db, invoices, contacts };
 }
 
+describe("InvoiceImportService.importCsv – the company's country", () => {
+  it("reads a row without currency or country as the company's own", async () => {
+    const service = new InvoiceImportService();
+    const importMapped = vi.spyOn(service as never, "importMapped").mockImplementation((async () => ({ dryRun: true, invoices: 1, contactsCreated: 0, skipped: [] })) as never);
+    const db = { select: () => ({ from: () => ({ where: async () => [{ country: "AU" }] }) }) };
+    await service.importCsv(db as never, "tenant-1", Buffer.from("Invoice #,Customer,Date,Amount\nA1,Acme Pty Ltd,1/10/2025,100\n"), true);
+    const mapped = importMapped.mock.calls[0]![2] as { invoices: ImportedInvoice[] };
+    expect(mapped.invoices[0]).toMatchObject({ currency: "AUD", customer: { addressCountry: "AU" } });
+  });
+});
+
 describe("InvoiceImportService – party snapshots of imported invoices", () => {
   it("stores the buyer from the filled CSV columns and no supplier snapshot", async () => {
     const { db, invoices } = recordingDb();

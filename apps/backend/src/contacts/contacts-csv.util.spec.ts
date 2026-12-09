@@ -86,8 +86,8 @@ const PRESETS: { app: string; tenant: string; csv: string; expected: Record<stri
   {
     app: "Spiris",
     tenant: "SE",
-    csv: "Name;InvoiceAddress1;InvoicePostalCode;InvoiceCity;InvoiceCountryCode;Corp.ID no.;VatNumber;EmailAddress\nBjörkdalen AB;Storgatan 3;111 22;Stockholm;SE;;;info@example.se",
-    expected: { legalName: "Björkdalen AB", addressStreet: "Storgatan 3", addressCity: "Stockholm", addressPostalCode: "111 22", addressCountry: "SE", email: "info@example.se" },
+    csv: "Name;InvoiceAddress1;InvoicePostalCode;InvoiceCity;InvoiceCountryCode;Corp.ID no.;VatNumber;EmailAddress\nKoivu Oy;Esimerkkikatu 3;00100;Helsinki;FI;;;info@example.fi",
+    expected: { legalName: "Koivu Oy", addressStreet: "Esimerkkikatu 3", addressCity: "Helsinki", addressPostalCode: "00100", addressCountry: "FI", email: "info@example.fi" },
   },
   {
     app: "QuickBooks Online",
@@ -98,8 +98,8 @@ const PRESETS: { app: string; tenant: string; csv: string; expected: Record<stri
   {
     app: "Lexware Office",
     tenant: "DE",
-    csv: "Firmenname;Vorname;Nachname;Straße 1;PLZ 1;Ort 1;Land 1;E-Mail 1;Umsatzsteuer ID\nMusterbau GmbH;;;Hauptstraße 5;10115;Berlin;Deutschland;info@example.de;",
-    expected: { legalName: "Musterbau GmbH", addressStreet: "Hauptstraße 5", addressCity: "Berlin", addressPostalCode: "10115", addressCountry: "DE", email: "info@example.de" },
+    csv: "Firmenname;Vorname;Nachname;Straße 1;PLZ 1;Ort 1;Land 1;E-Mail 1;Umsatzsteuer ID\nMusterbau GmbH;;;Hauptstraße 5;1010;Wien;Österreich;info@example.at;",
+    expected: { legalName: "Musterbau GmbH", addressStreet: "Hauptstraße 5", addressCity: "Wien", addressPostalCode: "1010", addressCountry: "AT", email: "info@example.at" },
   },
   {
     app: "sevdesk",
@@ -122,14 +122,14 @@ const PRESETS: { app: string; tenant: string; csv: string; expected: Record<stri
   {
     app: "Bokio",
     tenant: "SE",
-    csv: "Namn;Postadress;Postnummer;Ort;Land;E-post;Organisationsnummer;Momsnummer\nFjällstugan AB;Kungsgatan 1;411 19;Göteborg;Sverige;hej@example.se;;",
-    expected: { legalName: "Fjällstugan AB", addressStreet: "Kungsgatan 1", addressCity: "Göteborg", addressPostalCode: "411 19", addressCountry: "SE", email: "hej@example.se" },
+    csv: "Namn;Postadress;Postnummer;Ort;Land;E-post;Organisationsnummer;Momsnummer\nFjordhytta AS;Bryggen 1;5003;Bergen;Norge;hej@example.no;;",
+    expected: { legalName: "Fjordhytta AS", addressStreet: "Bryggen 1", addressCity: "Bergen", addressPostalCode: "5003", addressCountry: "NO", email: "hej@example.no" },
   },
   {
     app: "Dinero",
     tenant: "DK",
-    csv: "Kontaktnavn;Adresse;Postnummer;By;Landekode;CVR-nummer\nStrandvejens Café ApS;Strandvejen 2;2100;København;DK;",
-    expected: { legalName: "Strandvejens Café ApS", addressStreet: "Strandvejen 2", addressCity: "København", addressPostalCode: "2100", addressCountry: "DK" },
+    csv: "Kontaktnavn;Adresse;Postnummer;By;Landekode;CVR-nummer\nØresund Handel AB;Storgatan 8;211 22;Malmö;SE;",
+    expected: { legalName: "Øresund Handel AB", addressStreet: "Storgatan 8", addressCity: "Malmö", addressPostalCode: "211 22", addressCountry: "SE" },
   },
   {
     app: "freee",
