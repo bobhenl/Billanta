@@ -35,15 +35,19 @@ export class PlatformInsightsService {
   async overview(weeks: number, now = new Date()): Promise<AdminOverviewDto> {
     const db = this.dbService.db;
     const range = revenueRange(now);
-    const [counts, plans, sales] = await Promise.all([
+    const from = range.from.toISOString();
+    const to = range.to.toISOString();
+    const [counts, plans, sales, paddleSales] = await Promise.all([
       db.execute<{ overview: unknown }>(sql`SELECT platform_admin_overview(${weeks}, 12) AS overview`),
       db.execute<PlanRow>(sql`SELECT * FROM platform_admin_plan_rows()`),
       // The function the EC Sales List already reads (0140); only source, date, currency and amount are added up here.
       db.execute<SaleRow>(
-        sql`SELECT source, paid_at, currency, amount_minor FROM platform_ec_sales_list(${range.from.toISOString()}::timestamptz, ${range.to.toISOString()}::timestamptz)`,
+        sql`SELECT source, paid_at, currency, amount_minor FROM platform_ec_sales_list(${from}::timestamptz, ${to}::timestamptz)`,
       ),
+      // Paddle is the merchant of record, so its sales have their own function (0153), outside the EC Sales List.
+      db.execute<SaleRow>(sql`SELECT source, paid_at, currency, amount_minor FROM platform_paddle_sales(${from}::timestamptz, ${to}::timestamptz)`),
     ]);
-    return toOverviewDto(counts[0]?.overview, planStats([...plans], now), now, weeks, revenueByMonth([...sales]));
+    return toOverviewDto(counts[0]?.overview, planStats([...plans], now), now, weeks, revenueByMonth([...sales, ...paddleSales]));
   }
 
   /** Every company through 0147's function, CUSTOMERS_CHUNK at a time (its own cap), up to CUSTOMERS_MAX. */

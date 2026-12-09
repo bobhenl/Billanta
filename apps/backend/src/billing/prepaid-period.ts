@@ -26,6 +26,27 @@ export function prepaidUntilAfterPayment(
   months: number,
   today: string,
 ): string {
+  return addMonths(prepaidPaymentStart(current, plan, today), months);
+}
+
+/** The day a payment's months are added on to: the end of a running period of the same plan, else today. */
+export function prepaidPaymentStart(
+  current: { prepaidPlan: string | null; prepaidUntil: string | null },
+  plan: PaidPlan,
+  today: string,
+): string {
   const running = current.prepaidPlan === plan && current.prepaidUntil !== null && current.prepaidUntil >= today;
-  return addMonths(running ? current.prepaidUntil! : today, months);
+  return running ? current.prepaidUntil! : today;
+}
+
+/** `isoDay` moved by `days` (negative goes back). */
+export function addDays(isoDay: string, days: number): string {
+  const d = new Date(`${isoDay}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Whole calendar days from `from` to `to`. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 }

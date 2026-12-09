@@ -16,6 +16,7 @@ import {
   paddleSubscriptionAddons,
   paddleSubscriptionUpdate,
   paddleTransactionReferralPayment,
+  planOnceRefundKind,
   refundsFirstPlanPayment,
   verifiedPaddleTenantId,
   verifyPaddleSignature,
@@ -209,11 +210,34 @@ export class PaddleBillingService {
     if (payment) await this.tenantBilling.recordReferralPayment(tenantId, payment);
   }
 
-  private async applyRefund(tenantId: string, adj: PaddleAdjustment, txn: PaddleTransaction): Promise<void> {
-    if (isPaddlePlanOnceTransaction(txn, this.paddle.priceIds())) {
-      // A paid period is not shortened automatically (a refunded proforma is not either): staff decide.
-      this.logger.warn(`Paddle transaction ${txn.id}: a one-time plan payment was refunded – shorten tenant ${tenantId}'s prepaid period by hand if needed`);
+  /**
+   * A full refund takes the payment's days off the prepaid period; a partial
+   * refund or a chargeback leaves the period and is recorded as
+   * `plan_once.refund_review` for staff (see applyPlanOnceRefund).
+   */
+  private async refundPlanOnce(tenantId: string, adj: PaddleAdjustment, txn: PaddleTransaction): Promise<void> {
+    const result = await this.tenantBilling.refundPrepaidPlan(tenantId, {
+      transactionId: txn.id,
+      adjustmentId: adj.id,
+      kind: planOnceRefundKind(adj, txn),
+      adjustment: adj,
+    });
+    switch (result.status) {
+      case "reversed":
+        this.logger.log(
+          `tenant ${tenantId}: one-time plan payment ${txn.id} refunded, ${result.removedDays} day(s) taken back, prepaid ${result.before.prepaidPlan ?? "-"} until ${result.before.prepaidUntil ?? "-"} -> ${result.after.prepaidPlan ?? "-"} until ${result.after.prepaidUntil ?? "-"}`,
+        );
+        return;
+      case "review":
+        this.logger.warn(`tenant ${tenantId}: one-time plan payment ${txn.id} refunded (${result.reason}) – prepaid period left as it is, check it by hand`);
+        return;
+      default:
+        this.logger.log(`tenant ${tenantId}: refund ${adj.id} of one-time plan payment ${txn.id} – nothing to reverse (${result.status})`);
     }
+  }
+
+  private async applyRefund(tenantId: string, adj: PaddleAdjustment, txn: PaddleTransaction): Promise<void> {
+    if (isPaddlePlanOnceTransaction(txn, this.paddle.priceIds())) await this.refundPlanOnce(tenantId, adj, txn);
     for (const { pack, units } of paddlePackRefund(adj, txn, this.paddle.priceIds())) {
       await this.tenantBilling.takeBackPackUnits(tenantId, paddlePackReference(txn.id, pack), units);
     }

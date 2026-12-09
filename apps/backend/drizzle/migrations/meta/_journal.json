@@ -1002,6 +1002,13 @@
       "when": 1793692800000,
       "tag": "0153_classroom_foreign_schools",
       "breakpoints": true
+    },
+    {
+      "idx": 144,
+      "version": "7",
+      "when": 1793779200000,
+      "tag": "0154_paddle_sales",
+      "breakpoints": true
     }
   ]
 }

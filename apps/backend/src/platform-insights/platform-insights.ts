@@ -198,7 +198,7 @@ export type SaleRow = { source: string; paid_at: Date | string; currency: string
 export interface RevenueMonth {
   month: string;
   currency: string;
-  /** "card" = a Stripe invoice, "transfer" = a paid proforma. */
+  /** "card" = a Stripe invoice or a completed Paddle transaction, "transfer" = a paid proforma. */
   source: "card" | "transfer";
   payments: number;
   amountMinor: number;
@@ -207,7 +207,8 @@ export interface RevenueMonth {
 /**
  * Money actually received per month, currency and channel. Net of VAT where
  * the source knows it (Stripe's total_excluding_tax, the proforma's net
- * amount). Paddle sales are not in 0140's function yet, so they are missing.
+ * amount, Paddle's total minus tax). Paddle sales come from their own
+ * function (0153), since they do not belong in the EC Sales List.
  */
 export function revenueByMonth(rows: SaleRow[]): RevenueMonth[] {
   const out = new Map<string, RevenueMonth>();
@@ -218,7 +219,7 @@ export function revenueByMonth(rows: SaleRow[]): RevenueMonth[] {
     if (!Number.isFinite(amount)) continue;
     const month = paidAt.toISOString().slice(0, 7);
     const currency = String(row.currency ?? "").toUpperCase().slice(0, 3) || "?";
-    const source = row.source === "stripe" ? "card" : "transfer";
+    const source = row.source === "stripe" || row.source === "paddle" ? "card" : "transfer";
     const key = `${month}|${currency}|${source}`;
     const r = out.get(key) ?? { month, currency, source, payments: 0, amountMinor: 0 };
     r.payments += 1;
