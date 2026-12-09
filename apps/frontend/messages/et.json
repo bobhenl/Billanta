@@ -19188,5 +19188,14 @@
       "badge": "auto"
     },
     "title": "Blogi"
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "PDF-arve sildid võivad olla kahes keeles, nt „{example}“. Valida saab 18 keele hulgast, sealhulgas inglise, saksa, prantsuse ja hispaania keel."
+        }
+      }
+    }
   }
 }

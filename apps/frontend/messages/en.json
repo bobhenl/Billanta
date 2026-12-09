@@ -19468,7 +19468,7 @@
     "note": "This page explains Czech and Slovak rules. They do not apply to a business in another country.",
     "menuHint": "VAT, invoice rules and tax deadlines",
     "calculatorsHint": "VAT, invoice rules and exchange rates by country",
-    "guidesHint": "Crypto tax by country, Czech and Slovak VAT"
+    "guidesHint": "Crypto tax by country"
   },
   "countryAware": {
     "accountants": {
@@ -19600,11 +19600,11 @@
         "intl": {
           "name": "Company lookup in business registers",
           "title": "Fill in customers from business registers",
-          "description": "Type a VAT number or company name and the customer’s details come from the EU VIES register, a national register or the worldwide LEI index.",
+          "description": "Type a VAT number or company name and the customer’s details come from the EU VIES register, your country’s business register or the worldwide LEI index.",
           "points": [
             "Any EU company by VAT number via VIES",
-            "National registers: France, Norway, Finland, Denmark, Switzerland, Poland and the UK",
-            "Companies worldwide from the LEI index, plus Czech and Slovak companies for customers there",
+            "Companies at home straight from your country’s business register",
+            "Companies anywhere else from the worldwide LEI index",
             "Your saved contacts appear instantly, register results stream in"
           ],
           "steps": [
@@ -19621,7 +19621,86 @@
               "q": "Can I find a sole trader by name?",
               "a": "It depends on the register. VIES searches by VAT number only, and the LEI index lists companies rather than sole traders, so you may need to fill in a sole trader by hand once."
             }
-          ]
+          ],
+          "lead": "Type a few letters of the name or the VAT number. The address and legal name come from the register, so there are no typos on the invoice."
+        },
+        "eu": {
+          "name": "Company lookup in business registers",
+          "title": "Fill in customers from business registers",
+          "description": "Type a VAT number or company name and the customer’s details come from the EU VIES register or the worldwide LEI index.",
+          "points": [
+            "Any EU company by VAT number via VIES",
+            "Companies by name from the worldwide LEI index",
+            "Your saved contacts appear instantly, register results stream in"
+          ],
+          "steps": [
+            "Type the VAT number, company ID or name into the customer field.",
+            "Pick the company – the details fill in.",
+            "The customer is saved to your contacts for next time."
+          ],
+          "faq": [
+            {
+              "q": "Is the lookup free?",
+              "a": "Yes. The registers are public and the lookup is part of the app."
+            },
+            {
+              "q": "Can I find a sole trader by name?",
+              "a": "It depends on the register. VIES searches by VAT number only, and the LEI index lists companies rather than sole traders, so you may need to fill in a sole trader by hand once."
+            }
+          ],
+          "lead": "Type a few letters of the name or the VAT number. The address and legal name come from the register, so there are no typos on the invoice."
+        },
+        "national": {
+          "name": "Company lookup in business registers",
+          "title": "Fill in customers from business registers",
+          "description": "Type a company name or number and the customer’s details come from your country’s business register or the worldwide LEI index.",
+          "points": [
+            "Companies at home straight from your country’s business register",
+            "Companies anywhere else from the worldwide LEI index",
+            "Your saved contacts appear instantly, register results stream in"
+          ],
+          "steps": [
+            "Type the company name or number into the customer field.",
+            "Pick the company – the details fill in.",
+            "The customer is saved to your contacts for next time."
+          ],
+          "faq": [
+            {
+              "q": "Is the lookup free?",
+              "a": "Yes. The registers are public and the lookup is part of the app."
+            },
+            {
+              "q": "Can I find a sole trader by name?",
+              "a": "It depends on the register. The LEI index lists companies rather than sole traders, so a sole trader your country’s register does not show is filled in by hand once."
+            }
+          ],
+          "lead": "Type a few letters of the company name or number. The address and legal name come from the register, so there are no typos on the invoice."
+        },
+        "lei": {
+          "name": "Company lookup",
+          "title": "Fill in customers from the LEI index",
+          "description": "Type a company name and the customer’s details come from the worldwide LEI index of registered companies.",
+          "points": [
+            "Companies by name from the worldwide LEI index",
+            "A customer the index does not list is filled in once and saved for next time",
+            "Your saved contacts appear instantly, register results stream in"
+          ],
+          "steps": [
+            "Type the company name into the customer field.",
+            "Pick the company – the details fill in.",
+            "The customer is saved to your contacts for next time."
+          ],
+          "faq": [
+            {
+              "q": "Is the lookup free?",
+              "a": "Yes. The registers are public and the lookup is part of the app."
+            },
+            {
+              "q": "Can I find a sole trader by name?",
+              "a": "Usually not. The LEI index lists companies rather than sole traders, so you may need to fill in a sole trader by hand once."
+            }
+          ],
+          "lead": "Type a few letters of the company name. The address and legal name come from the LEI index, so there are no typos on the invoice."
         }
       },
       "requirements": {
@@ -19932,6 +20011,27 @@
               "title": "Good to know",
               "text": [
                 "The email follows the invoice’s language, but your custom text is one version used for every language. Reminder emails carry no attachments, only the link to the invoice. The app records whether an email was delivered or bounced, and tells you when the customer opens the online invoice; it doesn’t track email opens. Email settings are on every plan."
+              ]
+            }
+          ]
+        }
+      },
+      "bilingual": {
+        "intl": {
+          "description": "Labels on the PDF invoice can be in two languages, e.g. “{example}”. You can pick from 18 languages, including English, German, French and Spanish.",
+          "details": [
+            {
+              "title": "How the two languages are combined",
+              "text": [
+                "Every invoice has a main language, which you pick in the Language field of the invoice form; the company default is in the invoice settings. With a second PDF language switched on, each label on the PDF shows both versions, for example “{example}”. Labels that read the same in both languages are printed once.",
+                "You can combine any two of the 18 document languages: English, German, French, Spanish, Italian, Dutch, Portuguese, Polish, Czech, Slovak, Hungarian, Romanian, Ukrainian, Bulgarian, Slovenian, Croatian, Japanese and Thai. If you issue an invoice directly in the second language, the PDF is in that one language only, with no repeated labels."
+              ]
+            },
+            {
+              "title": "What stays in one language",
+              "text": [
+                "Only the printed labels are bilingual. Item descriptions and notes stay exactly as you write them, so for a foreign customer write them in a language they understand, or in both. The email with the invoice, the online invoice page and the e-invoice file use the document’s main language only.",
+                "The second language is one setting for the whole company. There is no separate second language per customer; for a single invoice you change the main language in the form. The setting is part of every plan, and owners and admins can change it."
               ]
             }
           ]

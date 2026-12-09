@@ -4,6 +4,9 @@ import { LOCALE_PATTERN, unindexedLocaleOfPath } from './i18n/locales';
 import { routing } from './i18n/routing';
 import { ATTRIBUTION_COOKIE } from './lib/attribution';
 import { CONSENT_COOKIE, parseConsent } from './lib/consent';
+import { regionHeaders } from './lib/consent-region';
+import { marketRewrite } from './lib/market-variant';
+import { COUNTRY_COOKIE } from './lib/marketing-country';
 import { JOIN_PATH, PROMO_CODE, PROMO_COOKIE } from './lib/promo';
 import { REFERRAL_CODE, REFERRAL_COOKIE } from './lib/referral';
 import { PROFILE_DOMAIN, SITE_URL } from './lib/site';
@@ -155,9 +158,47 @@ function noindexUnfinishedLocale(request: NextRequest, response: NextResponse) {
   return response;
 }
 
+/**
+ * Renders a public page in the visitor's country from the first byte
+ * (lib/market-variant.ts): `/en/pricing` is served from `/en/US/pricing` for
+ * a visitor in the US. The URL, canonical, hreflang and structured data stay
+ * those of `/en/pricing`. No user-agent check anywhere: a crawler gets what
+ * a cookieless visitor from its country gets.
+ *
+ * Only a plain pass-through from next-intl is turned into a rewrite;
+ * redirects (no locale yet) and the profile subdomain rewrite are left as
+ * they are. The rewrite keeps next-intl's request headers by setting the
+ * rewrite header on its own response.
+ *
+ * The same URL now carries different HTML per cookie and country, so no
+ * shared cache may keep it: Cloudflare ignores `Vary: Cookie`, and Caddy
+ * (deploy/Caddyfile.billanta) would otherwise turn Next's `s-maxage` into an
+ * edge-cacheable `public, s-maxage=300`. `private, no-cache` does not match
+ * Caddy's rewrite rule and passes through. Next keeps a Cache-Control it
+ * finds on the response, so this wins over the page's ISR one. The render
+ * itself is still cached per variant by Next's ISR cache on the server.
+ */
+function marketVariant(request: NextRequest, response: NextResponse) {
+  if (response.headers.has('location') || response.headers.get('x-middleware-next') !== '1') return response;
+  const variant = marketRewrite({
+    pathname: request.nextUrl.pathname,
+    locales: routing.locales,
+    cookie: request.cookies.get(COUNTRY_COOKIE)?.value,
+    header: regionHeaders(request.headers).country,
+    extra: process.env.EXTRA_COUNTRIES
+  });
+  if (!variant) return response;
+  const url = request.nextUrl.clone();
+  url.pathname = variant.pathname;
+  response.headers.delete('x-middleware-next');
+  response.headers.set('x-middleware-rewrite', url.toString());
+  response.headers.set('Cache-Control', 'private, no-cache');
+  return response;
+}
+
 export default function middleware(request: NextRequest) {
   const locale = request.headers.get('cookie')?.trim() ? intl : intlNoCookie;
-  const response = noindexUnfinishedLocale(request, profileRewrite(request) ?? markJoinLocale(request, locale(request)));
+  const response = noindexUnfinishedLocale(request, profileRewrite(request) ?? marketVariant(request, markJoinLocale(request, locale(request))));
   return privateIfSettingCookies(rememberSwitchSource(request, forgetRefusedAttribution(request, rememberPromo(request, rememberReferral(request, response)))));
 }
 

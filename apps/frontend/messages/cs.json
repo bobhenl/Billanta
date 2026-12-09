@@ -19468,7 +19468,7 @@
     "note": "Tato stránka popisuje česká a slovenská pravidla. Na firmu v jiné zemi se nevztahují.",
     "menuHint": "DPH, náležitosti faktury a daňové termíny",
     "calculatorsHint": "DPH, náležitosti faktury a kurzy podle zemí",
-    "guidesHint": "Daň z kryptoměn podle zemí, česká a slovenská DPH"
+    "guidesHint": "Daň z kryptoměn podle zemí"
   },
   "countryAware": {
     "accountants": {
@@ -19600,11 +19600,11 @@
         "intl": {
           "name": "Vyhledání firmy v obchodních rejstřících",
           "title": "Odběratele vyplníte z obchodních rejstříků",
-          "description": "Napište DIČ nebo název firmy a údaje odběratele se načtou z evropského registru VIES, národního rejstříku nebo celosvětového indexu LEI.",
+          "description": "Napište DIČ nebo název firmy a údaje odběratele se načtou z evropského registru VIES, obchodního rejstříku vaší země nebo celosvětového indexu LEI.",
           "points": [
             "Kteroukoli firmu z EU podle DIČ přes VIES",
-            "Národní rejstříky: Francie, Norsko, Finsko, Dánsko, Švýcarsko, Polsko a Spojené království",
-            "Firmy z celého světa z indexu LEI a k tomu české a slovenské firmy pro odběratele odtamtud",
+            "Domácí firmy přímo z obchodního rejstříku vaší země",
+            "Firmy odjinud z celosvětového indexu LEI",
             "Uložené kontakty se ukážou hned, výsledky z rejstříků se postupně doplní"
           ],
           "steps": [
@@ -19614,14 +19614,93 @@
           ],
           "faq": [
             {
-              "q": "Je vyhledávání v ARES zdarma?",
-              "a": "Ano. ARES i ostatní použité registry jsou veřejné a pro vás je vyhledávání součástí aplikace."
+              "q": "Je vyhledávání zdarma?",
+              "a": "Ano. Použité registry jsou veřejné a vyhledávání je součástí aplikace."
             },
             {
               "q": "Najdu podle jména i živnostníka?",
               "a": "Záleží na rejstříku. VIES hledá jen podle DIČ a index LEI obsahuje firmy, ne živnostníky, takže živnostníka možná jednou vyplníte ručně."
             }
-          ]
+          ],
+          "lead": "Napište pár písmen názvu nebo DIČ. Adresa a přesný název firmy se načtou z rejstříku, takže na faktuře nebudou překlepy."
+        },
+        "eu": {
+          "name": "Vyhledání firmy v obchodních rejstřících",
+          "title": "Odběratele vyplníte z obchodních rejstříků",
+          "description": "Napište DIČ nebo název firmy a údaje odběratele se načtou z evropského registru VIES nebo celosvětového indexu LEI.",
+          "points": [
+            "Kteroukoli firmu z EU podle DIČ přes VIES",
+            "Firmy podle názvu z celosvětového indexu LEI",
+            "Uložené kontakty se ukážou hned, výsledky z rejstříků se postupně doplní"
+          ],
+          "steps": [
+            "Do pole odběratel napíšete DIČ, identifikační číslo nebo název firmy.",
+            "Vyberete firmu ze seznamu – údaje se vyplní samy.",
+            "Odběratel se uloží do kontaktů pro další faktury."
+          ],
+          "faq": [
+            {
+              "q": "Je vyhledávání zdarma?",
+              "a": "Ano. Použité registry jsou veřejné a vyhledávání je součástí aplikace."
+            },
+            {
+              "q": "Najdu podle jména i živnostníka?",
+              "a": "Záleží na rejstříku. VIES hledá jen podle DIČ a index LEI obsahuje firmy, ne živnostníky, takže živnostníka možná jednou vyplníte ručně."
+            }
+          ],
+          "lead": "Napište pár písmen názvu nebo DIČ. Adresa a přesný název firmy se načtou z rejstříku, takže na faktuře nebudou překlepy."
+        },
+        "national": {
+          "name": "Vyhledání firmy v obchodních rejstřících",
+          "title": "Odběratele vyplníte z obchodních rejstříků",
+          "description": "Napište název nebo číslo firmy a údaje odběratele se načtou z obchodního rejstříku vaší země nebo celosvětového indexu LEI.",
+          "points": [
+            "Domácí firmy přímo z obchodního rejstříku vaší země",
+            "Firmy odjinud z celosvětového indexu LEI",
+            "Uložené kontakty se ukážou hned, výsledky z rejstříků se postupně doplní"
+          ],
+          "steps": [
+            "Do pole odběratel napíšete název nebo číslo firmy.",
+            "Vyberete firmu ze seznamu – údaje se vyplní samy.",
+            "Odběratel se uloží do kontaktů pro další faktury."
+          ],
+          "faq": [
+            {
+              "q": "Je vyhledávání zdarma?",
+              "a": "Ano. Použité registry jsou veřejné a vyhledávání je součástí aplikace."
+            },
+            {
+              "q": "Najdu podle jména i živnostníka?",
+              "a": "Záleží na rejstříku. Index LEI obsahuje firmy, ne živnostníky, takže živnostníka, kterého neukáže rejstřík vaší země, jednou vyplníte ručně."
+            }
+          ],
+          "lead": "Napište pár písmen názvu nebo číslo firmy. Adresa a přesný název firmy se načtou z rejstříku, takže na faktuře nebudou překlepy."
+        },
+        "lei": {
+          "name": "Vyhledání firmy",
+          "title": "Odběratele vyplníte z indexu LEI",
+          "description": "Napište název firmy a údaje odběratele se načtou z celosvětového indexu LEI registrovaných firem.",
+          "points": [
+            "Firmy podle názvu z celosvětového indexu LEI",
+            "Odběratele, kterého index nezná, vyplníte jednou a uloží se pro příště",
+            "Uložené kontakty se ukážou hned, výsledky z rejstříků se postupně doplní"
+          ],
+          "steps": [
+            "Do pole odběratel napíšete název firmy.",
+            "Vyberete firmu ze seznamu – údaje se vyplní samy.",
+            "Odběratel se uloží do kontaktů pro další faktury."
+          ],
+          "faq": [
+            {
+              "q": "Je vyhledávání zdarma?",
+              "a": "Ano. Použité registry jsou veřejné a vyhledávání je součástí aplikace."
+            },
+            {
+              "q": "Najdu podle jména i živnostníka?",
+              "a": "Většinou ne. Index LEI obsahuje firmy, ne živnostníky, takže živnostníka možná jednou vyplníte ručně."
+            }
+          ],
+          "lead": "Napište pár písmen názvu firmy. Adresa a přesný název se načtou z indexu LEI, takže na faktuře nebudou překlepy."
         }
       },
       "requirements": {
@@ -19932,6 +20011,27 @@
               "title": "Dobré vědět",
               "text": [
                 "E-mail se řídí jazykem faktury, ale váš vlastní text je jedna verze pro všechny jazyky. Upomínky nemají přílohy, jen odkaz na fakturu. Aplikace zaznamená, jestli byl e-mail doručen nebo se vrátil, a dá vám vědět, když zákazník otevře online fakturu; otevření e-mailu nesleduje. Nastavení e-mailů je v každém tarifu."
+              ]
+            }
+          ]
+        }
+      },
+      "bilingual": {
+        "intl": {
+          "description": "Popisky na PDF faktuře mohou být ve dvou jazycích, např. „{example}“. Vybírat můžete z 18 jazyků včetně angličtiny, němčiny, francouzštiny a španělštiny.",
+          "details": [
+            {
+              "title": "Jak se dva jazyky spojí",
+              "text": [
+                "Každá faktura má hlavní jazyk, který vyberete v poli Jazyk ve formuláři faktury; výchozí jazyk firmy je v nastavení faktur. Se zapnutým druhým jazykem PDF ukazuje každý popisek v obou verzích, třeba „{example}“. Popisky, které zní v obou jazycích stejně, se vytisknou jen jednou.",
+                "Spojit můžete libovolné dva z 18 jazyků dokladů: angličtinu, němčinu, francouzštinu, španělštinu, italštinu, nizozemštinu, portugalštinu, polštinu, češtinu, slovenštinu, maďarštinu, rumunštinu, ukrajinštinu, bulharštinu, slovinštinu, chorvatštinu, japonštinu a thajštinu. Když fakturu vystavíte rovnou v druhém jazyce, PDF je jen v něm, bez zdvojených popisků."
+              ]
+            },
+            {
+              "title": "Co zůstane v jednom jazyce",
+              "text": [
+                "Dvojjazyčné jsou jen tištěné popisky. Texty položek a poznámky zůstanou přesně tak, jak je napíšete, takže pro zahraničního odběratele je pište v jazyce, kterému rozumí, nebo v obou. E-mail s fakturou, online faktura i soubor e-faktury jsou jen v hlavním jazyce dokladu.",
+                "Druhý jazyk je jedno nastavení pro celou firmu. Zvlášť pro každého odběratele ho nastavit nejde; u jednotlivé faktury změníte ve formuláři hlavní jazyk. Nastavení je v každém tarifu a měnit ho může majitel nebo správce."
               ]
             }
           ]

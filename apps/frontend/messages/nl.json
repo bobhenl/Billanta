@@ -18363,5 +18363,14 @@
     "missingTransaction": "Deze betaallink is niet geldig. Begin opnieuw op de abonnementspagina.",
     "notConfigured": "Betalen met een kaart staat nu niet aan.",
     "merchantNote": "De betaling wordt verwerkt door Paddle.com, onze wederverkoper (merchant of record). Paddle maakt de factuur en regelt de btw."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "De labels op de pdf-factuur kunnen in twee talen staan, bijv. “{example}”. Je kiest uit 18 talen, waaronder Engels, Duits, Frans en Spaans."
+        }
+      }
+    }
   }
 }

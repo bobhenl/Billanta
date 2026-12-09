@@ -15,7 +15,8 @@ async function run<T>(path: string, method: string, body?: unknown): Promise<Adm
     });
     revalidatePath('/[locale]/(dashboard)/admin/changelog', 'layout');
     // The public pages read through a 5-minute cache; drop it so a change shows at once.
-    revalidatePath('/[locale]/(marketing)/changelog', 'layout');
+    revalidatePath('/[locale]/[marketCountry]/(marketing)/changelog', 'layout');
+    revalidatePath('/[locale]/changelog/rss.xml', 'page');
     return { ok: true, data };
   } catch (error) {
     return { ok: false, error: backendMessage(error) };

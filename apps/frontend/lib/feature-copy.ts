@@ -1,15 +1,18 @@
 import { getTranslations } from 'next-intl/server';
 import type { FeatureCopy, FeatureUnavailable } from '@/components/feature-country';
 import { FEATURE_PAGES, getFeaturePage } from './feature-pages';
-import { FEATURE_INSTEAD, featureVariant, type FeatureVariant } from './marketing-copy';
+import { FEATURE_INSTEAD, featureVariant, fillExample, type FeatureVariant } from './marketing-copy';
 import type { MarketingCountryFacts } from './marketing-facts';
 
 /**
  * Server-only. Every copy of a feature page: the Czech/Slovak one in
  * `featurePages.items.<key>` and the overlays in `featureCountry.items.<key>`,
  * where a field an overlay leaves out keeps the home text. Scalars go
- * through `t()` like the page always did; lists are read raw.
+ * through `t()` like the page always did; lists are read raw. An overlay
+ * may hold `{example}`, which stays in place here and is filled per country
+ * (fillExample) where the copy is shown.
  */
+const KEEP_EXAMPLE = { example: '{example}' };
 const SCALARS = ['name', 'title', 'description', 'lead'] as const;
 const LISTS = ['points', 'steps', 'faq', 'details'] as const;
 
@@ -32,7 +35,7 @@ export async function featureCopies(locale: string, key: string): Promise<Partia
   for (const variant of Object.keys(tc.raw(k) as object) as FeatureVariant[]) {
     const v = `${k}.${variant}`;
     const copy = { ...home };
-    for (const field of SCALARS) if (tc.has(`${v}.${field}`)) copy[field] = tc(`${v}.${field}`);
+    for (const field of SCALARS) if (tc.has(`${v}.${field}`)) copy[field] = tc(`${v}.${field}`, KEEP_EXAMPLE);
     for (const field of LISTS) if (tc.has(`${v}.${field}`)) (copy as Record<string, unknown>)[field] = tc.raw(`${v}.${field}`);
     copies[variant] = copy;
   }
@@ -48,7 +51,8 @@ export function copyFor(
 ): { copy: FeatureCopy; available: boolean } {
   const f = facts[country];
   const variant = f ? featureVariant(key, country, f) : 'home';
-  return { copy: (variant && copies[variant]) || copies.home!, available: variant !== null };
+  const copy = (variant && copies[variant]) || copies.home!;
+  return { copy: f ? fillExample(copy, f.labelPair) : copy, available: variant !== null };
 }
 
 /** The note and link a country without the feature gets, or undefined for features offered everywhere. */

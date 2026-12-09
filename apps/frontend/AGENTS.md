@@ -13,7 +13,8 @@ pnpm --filter @faktur/frontend lint
 ## Layout
 
 ```
-app/[locale]/(marketing)/   public site: home, features, pricing, create-invoice (guest invoice),
+app/[locale]/[marketCountry]/(marketing)/
+                            public site: home, features, pricing, create-invoice (guest invoice),
                             for-accountants, partners, compare, invoicing (local SEO), search, legal, about,
                             calculators, guides (registry in lib/public-tools.ts)
 app/[locale]/(auth)/        login, signup, forgot/reset password
@@ -23,8 +24,17 @@ app/api/                    route handlers (auth, proxies)
 components/                 shared components (flat; no shadcn vendoring)
 lib/                        helpers: api-client, seo, site, tenant, access, …
 messages/<locale>.json      translations (cs/sk/en complete, the rest partial)
-middleware.ts               locale routing, profile subdomain rewrite, referral cookie
+middleware.ts               locale routing, profile subdomain rewrite, referral cookie,
+                            country variant of the public pages
 ```
+
+`[marketCountry]` is internal: the middleware rewrites `/en/pricing` to
+`/en/US/pricing` by the visitor's country (cookie, else the CDN country when
+it fits the language, else the locale's default; lib/market-variant.ts), so
+the first HTML is in the right country. Only the marketing layout reads it.
+Metadata, canonicals and JSON-LD must not, so they stay the same in every
+variant. A new top-level public folder goes into `MARKETING_SECTIONS` (a
+test checks it). Variant responses are `Cache-Control: private`.
 
 Route folder names and slugs on the public site are English (`/create-invoice`,
 `/features/qr-payments`), the same in every locale. Old Czech URLs 301 via

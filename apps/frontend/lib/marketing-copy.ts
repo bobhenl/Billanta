@@ -134,11 +134,36 @@ export const isHomeCountry = (country: string): boolean => {
  * country does not get the feature at all: its card leaves /features and
  * its page shows a note pointing to what the country gets instead.
  */
-export type FeatureVariant = 'home' | 'intl' | 'epc' | 'swiss';
+export type FeatureVariant = 'home' | 'intl' | 'epc' | 'swiss' | RegistryVariant;
+
+/**
+ * The registers the customer lookup reaches for a company at home in this
+ * country (the backend's registryForCountry and company-registers.ts in
+ * cz-compliance). `intl`: an EU country with a register of its own, so
+ * VIES, that register and the LEI index; `eu`: an EU country answered
+ * through VIES and the LEI index; `national`: outside the EU with its own
+ * register, plus the LEI index; `lei`: the LEI index only.
+ */
+export type RegistryVariant = 'intl' | 'eu' | 'national' | 'lei';
+
+/**
+ * Pack countries whose own register answers without an API key, so the page
+ * can promise it on every deployment. AU, CA, GB, IE, JP, NL and NZ have a
+ * register too, but only with a key the owner may not have set; without one
+ * they fall back to the LEI index, and the page does not promise more.
+ */
+export const OWN_REGISTER_COUNTRIES: ReadonlySet<string> = new Set(['CH', 'DK', 'EE', 'FI', 'FR', 'HK', 'LT', 'LV', 'NO', 'PL', 'RO', 'SG']);
+
+export function registryVariant(country: string, eu: boolean): RegistryVariant {
+  const own = OWN_REGISTER_COUNTRIES.has(country.toUpperCase());
+  if (eu) return own ? 'intl' : 'eu';
+  return own ? 'national' : 'lei';
+}
 
 /** Pages whose CZ/SK copy names Czech banks, registers, laws or prices, and which have an `intl` overlay. */
 export const FEATURE_INTL_KEYS: readonly string[] = [
   'registry',
+  'bilingual',
   'requirements',
   'bankMatching',
   'bankSync',
@@ -152,9 +177,15 @@ export const FEATURE_INTL_KEYS: readonly string[] = [
   'emails'
 ];
 
-export function featureVariant(key: string, country: string, facts: { qr: QrVariant | null; netIncome: boolean }): FeatureVariant | null {
+export function featureVariant(
+  key: string,
+  country: string,
+  facts: { qr: QrVariant | null; netIncome: boolean; registry?: RegistryVariant }
+): FeatureVariant | null {
   const home = isHomeCountry(country);
   switch (key) {
+    case 'registry':
+      return home ? 'home' : (facts.registry ?? 'intl');
     case 'qr':
       if (home) return 'home';
       return facts.qr === 'swiss' ? 'swiss' : facts.qr === 'epc' ? 'epc' : null;
@@ -167,6 +198,22 @@ export function featureVariant(key: string, country: string, facts: { qr: QrVari
     default:
       return home || !FEATURE_INTL_KEYS.includes(key) ? 'home' : 'intl';
   }
+}
+
+/**
+ * Fills `{example}` in a feature copy (strings, lists and nested objects)
+ * with the country's own example, such as the bilingual label pair.
+ */
+export function fillExample<T>(copy: T, example: string): T {
+  const fill = (v: unknown): unknown =>
+    typeof v === 'string'
+      ? v.replaceAll('{example}', example)
+      : Array.isArray(v)
+        ? v.map(fill)
+        : v && typeof v === 'object'
+          ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]))
+          : v;
+  return fill(copy) as T;
 }
 
 /** The page a country without the feature is pointed to instead. */

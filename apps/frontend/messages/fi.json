@@ -19188,5 +19188,14 @@
     "missingTransaction": "Tämä maksulinkki ei ole voimassa. Aloita uudelleen tilaussivulta.",
     "notConfigured": "Korttimaksut eivät ole juuri nyt käytössä.",
     "merchantNote": "Maksut hoitaa Paddle.com, joka on jälleenmyyjämme ja myyjä (merchant of record). Paddle laatii laskun ja hoitaa ALV:n."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "PDF-laskun otsikot voivat olla kahdella kielellä, esim. ”{example}”. Voit valita 18 kielestä, muun muassa englannin, saksan, ranskan ja espanjan."
+        }
+      }
+    }
   }
 }

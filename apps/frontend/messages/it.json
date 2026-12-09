@@ -18313,5 +18313,14 @@
     "missingTransaction": "Questo link di pagamento non è valido. Ricomincia dalla pagina dell’abbonamento.",
     "notConfigured": "Il pagamento con carta non è attivo in questo momento.",
     "merchantNote": "Il pagamento è gestito da Paddle.com, il nostro rivenditore (merchant of record). Paddle emette la fattura e gestisce l’IVA."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "Le etichette della fattura PDF possono essere in due lingue, ad es. “{example}”. Puoi scegliere tra 18 lingue, tra cui inglese, tedesco, francese e spagnolo."
+        }
+      }
+    }
   }
 }

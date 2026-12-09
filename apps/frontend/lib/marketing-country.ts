@@ -14,6 +14,8 @@ export const COUNTRY_COOKIE = 'billanta_country';
 /** Fired on `window` after a pick, so every open picker and price list follows it. */
 export const COUNTRY_EVENT = 'billanta:country';
 
+import { intlLocale } from '../i18n/locales';
+
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 /** An ISO 3166-1 alpha-2 code in upper case, or null for anything else. */
@@ -58,4 +60,9 @@ export function countryCookieString(code: string, secure: boolean): string {
   const value = cleanCountry(code);
   if (!value) throw new Error(`Not a country code: ${code}`);
   return `${COUNTRY_COOKIE}=${value}; Path=/; Max-Age=${ONE_YEAR}; SameSite=Lax${secure ? '; Secure' : ''}`;
+}
+
+/** Countries in the order of their names in `locale`; the server and the browser sort the picker alike. */
+export function sortByName(countries: readonly string[], names: Readonly<Record<string, string>>, locale: string): string[] {
+  return [...countries].sort((a, b) => (names[a] ?? a).localeCompare(names[b] ?? b, intlLocale(locale)));
 }

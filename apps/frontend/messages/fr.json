@@ -18338,5 +18338,14 @@
     "attribution": "Noms de villes, population et coordonnées : {geonames}, sous licence {license}.",
     "citiesTitle": "Facturer dans les villes ({country})",
     "citiesMore": "{n, plural, one {# autre ville} other {# autres villes}}"
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "Les libellés de la facture PDF peuvent être en deux langues, par exemple « {example} ». Vous avez le choix entre 18 langues, dont l’anglais, l’allemand, le français et l’espagnol."
+        }
+      }
+    }
   }
 }

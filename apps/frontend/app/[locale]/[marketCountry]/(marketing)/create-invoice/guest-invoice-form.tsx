@@ -158,7 +158,7 @@ export function GuestInvoiceForm({
   const [sellerCountry, setSellerCountry] = useState<string>(locale === 'sk' ? 'SK' : 'CZ');
   const countryTouched = useRef(false);
   const { open: packCountries, loaded: packsLoaded } = useOpenCountries(openCountries);
-  // The site's country (the header pick, else the CDN guess); null until the browser knows it.
+  // The site's country (the header pick, else the CDN country); applied once the open packs are known.
   const siteCountry = useMarketingCountry(locale === 'sk' ? 'SK' : 'CZ').chosen;
   const [currency, setCurrency] = useState(locale === 'sk' ? 'EUR' : 'CZK');
   const [paymentMethod, setPaymentMethod] = useState('bank_transfer');

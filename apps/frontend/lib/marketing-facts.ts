@@ -2,13 +2,24 @@ import {
   countryPack,
   defaultNumberPattern,
   homeCurrencyForCountry,
+  isEuCountry,
   packFormatLocale,
   renderDocumentNumber,
   sampleNames,
   samplePrice
 } from '@faktur/cz-compliance';
 import { intlLocale } from '@/i18n/locales';
-import { bankVariant, countriesAnswer, qrVariant, vatVariant, type BankVariant, type QrVariant, type VatVariant } from './marketing-copy';
+import {
+  bankVariant,
+  countriesAnswer,
+  qrVariant,
+  registryVariant,
+  vatVariant,
+  type BankVariant,
+  type QrVariant,
+  type RegistryVariant,
+  type VatVariant
+} from './marketing-copy';
 import { countryName, sortCountries } from './tool-countries';
 import { formatPlanPrice } from './plans';
 import { fromPrice } from './pricing-country';
@@ -27,7 +38,53 @@ export type MarketingCountryFacts = {
   number: string;
   /** The FAQ's "paid plans from" price. */
   fromPrice: string;
+  /** Which registers the customer lookup reaches there (the registry feature's copy). */
+  registry: RegistryVariant;
+  /** A two-language PDF label the bilingual-invoice copy quotes (`{example}`), e.g. "Rechnungsdatum / Issue date". */
+  labelPair: string;
 };
+
+/**
+ * "Issue date" as the PDF prints it in each of the 18 document languages
+ * (the backend's invoice-pdf labels), for the bilingual-invoice example.
+ */
+const ISSUE_DATE: Readonly<Record<string, string>> = {
+  cs: 'Datum vystavení',
+  sk: 'Dátum vystavenia',
+  en: 'Issue date',
+  de: 'Rechnungsdatum',
+  pl: 'Data wystawienia',
+  fr: 'Date de facture',
+  es: 'Fecha de expedición',
+  it: 'Data fattura',
+  nl: 'Factuurdatum',
+  pt: 'Data de emissão',
+  hu: 'Számla kelte',
+  ro: 'Data emiterii',
+  uk: 'Дата складання',
+  bg: 'Дата на издаване',
+  sl: 'Datum izdaje',
+  hr: 'Datum izdavanja',
+  ja: '発行日',
+  th: 'วันที่ออก'
+};
+
+/**
+ * The label pair a business in `code` would print: its own language next to
+ * English. Where the PDF does not speak the country's language (Danish,
+ * Swedish, Arabic …) or English is the language, English comes first with
+ * the second language a customer there most likely needs: Spanish in the US,
+ * French in Canada, German elsewhere.
+ */
+export function labelPair(code: string): string {
+  const upper = code.toUpperCase();
+  const own = (countryPack(upper)?.locales ?? [])
+    .map((l) => l.toLowerCase().split('-')[0]!)
+    .find((l) => l !== 'en' && ISSUE_DATE[l]);
+  if (upper === 'CZ' || upper === 'SK') return `${ISSUE_DATE[upper === 'CZ' ? 'cs' : 'sk']} / ${ISSUE_DATE.en}`;
+  if (own) return `${ISSUE_DATE[own]} / ${ISSUE_DATE.en}`;
+  return `${ISSUE_DATE.en} / ${ISSUE_DATE[upper === 'US' ? 'es' : 'de']}`;
+}
 
 // About 580 euros, the Czech example's 14 520 Kč.
 const SAMPLE_EUROS = 580;
@@ -75,7 +132,9 @@ export function marketingCountryFacts(locale: string): {
       number,
       // The default country quotes the same price as the FAQPage markup (marketingFromPrice), so
       // the server-rendered answer and its structured data agree.
-      fromPrice: code === defaultCountry ? marketingFromPrice(locale) : formatPlanPrice(price.value, price.currency, locale)
+      fromPrice: code === defaultCountry ? marketingFromPrice(locale) : formatPlanPrice(price.value, price.currency, locale),
+      registry: registryVariant(code, isEuCountry(code)),
+      labelPair: labelPair(code)
     };
   }
   return { countries, defaultCountry, facts };

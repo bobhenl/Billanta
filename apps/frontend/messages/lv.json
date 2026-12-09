@@ -19188,5 +19188,14 @@
     "missingTransaction": "Šī maksājuma saite nav derīga. Sāciet no jauna abonementa lapā.",
     "notConfigured": "Maksājumi ar karti pašlaik nav ieslēgti.",
     "merchantNote": "Maksājumus apstrādā Paddle.com – mūsu tālākpārdevējs un oficiālais pārdevējs (merchant of record). Paddle izraksta rēķinu un nodrošina PVN."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "Uzraksti PDF rēķinā var būt divās valodās, piemēram, „{example}”. Varat izvēlēties no 18 valodām, tostarp angļu, vācu, franču un spāņu."
+        }
+      }
+    }
   }
 }

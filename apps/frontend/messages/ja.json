@@ -18965,5 +18965,14 @@
     "missingTransaction": "このお支払いリンクは無効です。サブスクリプションのページからやり直してください。",
     "notConfigured": "現在、カード払いはご利用いただけません。",
     "merchantNote": "お支払いは、当社の再販業者兼販売者（Merchant of Record）である Paddle.com が処理します。請求書の発行と VAT の処理は Paddle が行います。"
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "PDF 請求書の項目名を2言語で表示できます（例：「{example}」）。英語、ドイツ語、フランス語、スペイン語を含む18言語から選べます。"
+        }
+      }
+    }
   }
 }

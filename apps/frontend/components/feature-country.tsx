@@ -6,7 +6,7 @@ import { useLocale } from 'next-intl';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { Link } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
-import { featureVariant, isHomeCountry, type FeatureVariant } from '@/lib/marketing-copy';
+import { featureVariant, fillExample, isHomeCountry, type FeatureVariant } from '@/lib/marketing-copy';
 import type { MarketingCountryFacts } from '@/lib/marketing-facts';
 
 /**
@@ -59,8 +59,9 @@ export function FeatureCardList({ cards, facts, defaultCountry }: { cards: Featu
     <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {cards.map(({ slug, key, copies }) => {
         const variant = featureVariant(key, country, f);
-        const copy = variant ? (copies[variant] ?? copies.home) : null;
-        if (!copy) return null;
+        const picked = variant ? (copies[variant] ?? copies.home) : null;
+        if (!picked) return null;
+        const copy = fillExample(picked, f.labelPair);
         return (
           <li key={slug}>
             <Link
@@ -115,7 +116,7 @@ export function FeaturePageBody({ featureKey, facts, defaultCountry, copies, lab
   const { country, f } = useCountryFacts(facts, defaultCountry);
   const name = useCountryName();
   const variant = featureVariant(featureKey, country, f);
-  const copy = (variant && copies[variant]) || copies.home!;
+  const copy = fillExample((variant && copies[variant]) || copies.home!, f.labelPair);
   const form = f.vat?.kind === 'pack' ? f.vat.form : null;
   const noteText =
     !variant && unavailable

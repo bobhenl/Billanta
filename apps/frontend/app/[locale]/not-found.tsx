@@ -9,7 +9,7 @@ import { buttonClass } from '@/lib/ui-classes';
 /**
  * 404 for every URL under a locale: unknown paths land here through
  * `[...rest]/page.tsx`, and pages that call `notFound()` bubble up to it.
- * It sits outside the (marketing) group, so it draws the public header,
+ * It sits outside the [marketCountry]/(marketing) group, so it draws the public header,
  * footer and tab bar itself instead of Next's bare English default.
  */
 export default async function NotFound() {

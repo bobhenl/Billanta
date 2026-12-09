@@ -18313,5 +18313,14 @@
     "missingTransaction": "Esta ligação de pagamento não é válida. Comece de novo na página da subscrição.",
     "notConfigured": "O pagamento com cartão não está ativo neste momento.",
     "merchantNote": "O pagamento é processado pela Paddle.com, a nossa revendedora (merchant of record). A Paddle emite a fatura e trata do IVA."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "As etiquetas da fatura em PDF podem estar em duas línguas, p. ex. “{example}”. Pode escolher entre 18 línguas, incluindo inglês, alemão, francês e espanhol."
+        }
+      }
+    }
   }
 }

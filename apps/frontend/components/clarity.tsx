@@ -19,7 +19,7 @@ declare global {
  * `NEXT_PUBLIC_CLARITY_ID` is set, so local dev and any environment without
  * an ID load nothing.
  *
- * Mounted on the public marketing pages only (app/[locale]/(marketing)/
+ * Mounted on the public marketing pages only (app/[locale]/[marketCountry]/(marketing)/
  * layout.tsx), never in the dashboard: recordings there would capture
  * invoice contents, customers' names and amounts. Nor on the school pages,
  * whatever the consent says: pupils use them, and a child's visit must not

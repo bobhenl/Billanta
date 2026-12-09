@@ -41,7 +41,7 @@ export async function MarketingNavbar() {
   const resources: NavMenuItem[] = [
     { href: '/invoice-templates', label: tTemplates('menu'), hint: tMenu('templatesHint') },
     { href: '/calculators', label: tMenu('calculators'), hint: tMenu('calculatorsHint'), abroadHint: tCountry('calculatorsHint') },
-    ...(GUIDES_HUB_LOCALES.includes(locale) ? [{ href: '/guides', label: tMenu('guides'), hint: tMenu('guidesHint'), abroadHint: tCountry('guidesHint') }] : []),
+    ...(GUIDES_HUB_LOCALES.includes(locale) ? [{ href: '/guides', label: tMenu('guides'), hint: tMenu('guidesHint'), abroadHint: tCountry('guidesHint'), ownHintUnder: '/guides/' }] : []),
     { href: '/glossary', label: tMenu('glossary'), hint: tMenu('glossaryHint'), homeOnly: true },
     { href: '/accountants', label: tMenu('findAccountant'), hint: tMenu('findAccountantHint') },
     { href: '/directory', label: tMenu('businessDirectory'), hint: tMenu('businessDirectoryHint') },

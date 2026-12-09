@@ -19106,5 +19106,14 @@
     "missingTransaction": "Den här betalningslänken är inte giltig. Börja om från abonnemangssidan.",
     "notConfigured": "Kortbetalningar är inte påslagna just nu.",
     "merchantNote": "Betalningar hanteras av Paddle.com, vår återförsäljare och merchant of record. Paddle utfärdar fakturan och hanterar momsen."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "Etiketterna på PDF-fakturan kan vara på två språk, t.ex. ”{example}”. Du kan välja bland 18 språk, däribland engelska, tyska, franska och spanska."
+        }
+      }
+    }
   }
 }

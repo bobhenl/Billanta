@@ -76,13 +76,19 @@ export function DemoKindPicker({
   const preselectedKind = scenario ? scenarioKind(scenario, locale) : audience ? audienceKind(DEMO_AUDIENCES[audience], locale) : null;
   const t = useTranslations('demo');
   const countries = ['CZ', 'SK', ...packCountries];
-  // Visitors start in the country of their language (Slovak → SK, English → GB when open, else CZ), unless a link chose the company.
+  // The site's country (the header pick, else the CDN country), unless a link chose the company;
+  // outside the public pages the country of the language. A pick here moves the header too, like
+  // /pricing and the guest form.
+  const site = useMarketingCountry(defaultCountryFor(locale, countries));
   const [country, setCountry] = useState<string>(
-    preselectedKind ? COUNTRY[preselectedKind] : initialCountry && packCountries.includes(initialCountry) ? initialCountry : defaultCountryFor(locale, countries)
+    preselectedKind
+      ? COUNTRY[preselectedKind]
+      : initialCountry && packCountries.includes(initialCountry)
+        ? initialCountry
+        : countries.includes(site.country)
+          ? site.country
+          : defaultCountryFor(locale, countries)
   );
-  // The site's country (the header pick, else the CDN guess) once the browser knows it, unless a link
-  // or the visitor chose here. A pick here moves the header too, like /pricing and the guest form.
-  const site = useMarketingCountry(country);
   const chose = useRef(!!preselectedKind || (!!initialCountry && packCountries.includes(initialCountry)));
   useEffect(() => {
     if (!chose.current && site.chosen && countries.includes(site.chosen)) setCountry(site.chosen);
