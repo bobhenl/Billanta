@@ -19560,6 +19560,12 @@
     "search": {
       "reminder": "payment reminder",
       "recurring": "recurring invoice"
+    },
+    "about": {
+      "lead": "Billanta is an online invoicing tool for freelancers and small businesses. It started in Central Europe and is now open to companies from 20 more countries.",
+      "whatBody": "Billanta issues invoices with your country's tax rates and tax IDs, keeps your numbering consistent, matches bank payments and reminds customers who have not paid. You can also dictate an invoice in the app: AI prepares a draft, and it is issued only once you confirm it.",
+      "whoBody": "We build it for freelancers and small businesses who do their own invoicing between client meetings, not for a finance department with its own IT.",
+      "whyBody": "Invoicing always took us longer than it should: copying customer details by hand, tracking invoice numbers, opening a laptop for one line item. We wanted a tool that does that for us and leaves us one job: checking the invoice is right."
     }
   },
   "featureCountry": {

@@ -16861,7 +16861,7 @@
     "links": {
       "faq": {
         "title": "Časté otázky",
-        "body": "Ceny, DPH, export pre účtovníkov a ďalšie bežné otázky."
+        "body": "Ceny, dane, export pre účtovníkov a ďalšie bežné otázky."
       },
       "demo": {
         "title": "Vyskúšať ukážku",
@@ -17859,7 +17859,7 @@
       },
       {
         "title": "Sumy",
-        "body": "Ceny, množstvá, sadzby DPH, zľavy, súčty a úhrady. Server namiesto nich ukladá nuly, takže žiadny jeho súčet skutočnú sumu neobsahuje."
+        "body": "Ceny, množstvá, daňové sadzby, zľavy, súčty a úhrady. Server namiesto nich ukladá nuly, takže žiadny jeho súčet skutočnú sumu neobsahuje."
       }
     ],
     "hiddenTitle": "Čo server nevidí (pri zapnutých častiach)",
@@ -17867,7 +17867,7 @@
       "Popisy položiek a poznámky",
       "Obsah, názvy a typy príloh a bločkov",
       "Mená, adresy, telefóny a poznámky kontaktov, voliteľne aj e-maily",
-      "Ceny, množstvá, DPH, súčty a úhrady",
+      "Ceny, množstvá, daň, súčty a úhrady",
       "Kľúč ani heslo, ktorým sa odomyká"
     ],
     "visibleTitle": "Čo server vidí vždy a prečo",
@@ -17875,7 +17875,7 @@
       "Číslo dokladu a variabilný symbol – kvôli číslovaniu a párovaniu platieb",
       "Dátum vystavenia a splatnosti – kvôli upomienkam",
       "Menu a stav dokladu",
-      "IČO, DIČ a krajinu kontaktu – kvôli registrom a kontrole DPH",
+      "Identifikačné číslo firmy, daňové číslo a krajinu kontaktu – kvôli registrom a overeniu daňového čísla",
       "E-mail kontaktu, ak ho nezašifrujete – aby mohol doklad odoslať",
       "Veľkosť a dátum nahratia súborov",
       "Všetko z častí, ktoré nemáte zapnuté"
@@ -19577,6 +19577,12 @@
     "search": {
       "reminder": "upomienka",
       "recurring": "opakovaná faktúra"
+    },
+    "about": {
+      "lead": "Billanta je online fakturácia pre ľudí na voľnej nohe a malé firmy. Vznikla v strednej Európe a dnes ju môžu používať aj firmy z ďalších 20 krajín.",
+      "whatBody": "Billanta vystavuje faktúry s daňovými sadzbami a daňovými číslami vašej krajiny, stráži číselné rady, páruje platby z banky a pripomenie odberateľom, ktorí neplatia. Faktúru si môžete aj nadiktovať priamo v aplikácii: AI pripraví návrh a vystavená je až vtedy, keď ju potvrdíte.",
+      "whoBody": "Staviame ju pre ľudí na voľnej nohe a malé firmy, ktoré si fakturujú samy medzi stretnutiami, nie pre účtovné oddelenie s vlastným IT.",
+      "whyBody": "Fakturácia nám vždy zabrala viac času, ako by mala: ručné odpisovanie údajov o zákazníkoch, stráženie číselného radu, notebook kvôli jednej položke. Chceli sme nástroj, ktorý to urobí za nás a nám nechá len kontrolu, či je faktúra v poriadku."
     }
   },
   "featureCountry": {

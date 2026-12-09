@@ -31,16 +31,18 @@ describe('visitor tax name', () => {
     assert.equal(fmt('sk', 'beginners.nonVatTitle', 'none'), 'Bez registrácie pre daň');
   });
 
-  it('keeps Czech and Slovak terms out of the abroad guide copy', () => {
+  it('keeps Czech and Slovak terms out of the abroad guide and about copy', () => {
     // Lookarounds, not \b: \b does not count Č as a letter, so it would miss DIČ.
     const CZ_SK = /(?<!\p{L})(IČO|DIČ|DPH|ARES|ISDOC|OSVČ|živnostník\p{L}*|Kč|ČNB|DUZP)(?!\p{L})|v Česku a na Slovensku/u;
     for (const l of ['cs', 'sk', 'en']) {
       const m = messages(l);
       const texts = [
-        ...['firstInvoice', 'beginners', 'advanced'].flatMap((ns) => JSON.stringify(m.countryAware[ns])),
+        ...['firstInvoice', 'beginners', 'advanced', 'about'].flatMap((ns) => JSON.stringify(m.countryAware[ns])),
         ...['first', 'beginners', 'advanced', 'accountants'].map((k) => m.learnPages.common.pages[k].body as string)
       ];
       for (const s of texts) assert.doesNotMatch(s, CZ_SK, `${l}: ${s.slice(0, 120)}`);
+      // The about page abroad does not name the two countries either; its CZ/SK text does.
+      assert.doesNotMatch(JSON.stringify(m.countryAware.about), /Česk|Slovensk|Czech|Slovak/u, l);
     }
   });
 });
