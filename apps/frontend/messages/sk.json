@@ -1694,7 +1694,7 @@
           "read": "Len na čítanie",
           "readHint": "Kľúč môže dáta len čítať (GET). Vytvorenie, úprava alebo zmazanie vráti 403. Hodí sa na reporty a napojenia, ktoré nič nemenia.",
           "orders": "Čítanie, zápis a vystavovanie faktúr k objednávkam",
-          "ordersHint": "Ako čítanie aj zápis a navyše smie vystaviť faktúru k zaplatenej objednávke (POST /api/v1/invoices/from-order), ale až keď v Nastavenia → Prepojené aplikácie zapnete vystavovanie."
+          "ordersHint": "Ako čítanie aj zápis a navyše smie vystaviť faktúru k zaplatenej objednávke (POST /api/v1/invoices/from-order), ale až keď v Nastavenia → Integrácie a API → Aplikácie zapnete vystavovanie."
         }
       },
       "reveal": {
@@ -1723,53 +1723,8 @@
       "readOnlyBadge": "Len čítanie",
       "twoFactorRequired": "API kľúč sa dá vytvoriť iba s dvojfázovým overením.",
       "planRequired": "Táto funkcia patrí do vyššieho tarifu. Vyberte si ho v sekcii Tarif a platby.",
-      "mcp": {
-        "linkTitle": "MCP / AI asistenti",
-        "linkDescription": "Pripojte Claude, Cursor alebo iného AI asistenta k Billante pomocou API kľúča.",
-        "title": "MCP / AI asistenti",
-        "description": "AI asistent môže cez MCP čítať vaše údaje v Billante a pripravovať koncepty. Stačí mu API kľúč.",
-        "backToKeys": "Späť na API kľúče",
-        "url": {
-          "title": "Adresa MCP servera",
-          "description": "Túto adresu zadáte do asistenta. Kľúč sa posiela v hlavičke Authorization."
-        },
-        "step1": {
-          "title": "Vytvorte API kľúč",
-          "body": "V API kľúčoch vygenerujte nový kľúč. Ak má asistent iba čítať a odpovedať na otázky, zaškrtnite Len na čítanie. Na zakladanie kontaktov, konceptov faktúr a výdavkov potrebuje kľúč na čítanie aj zápis.",
-          "link": "Prejsť na API kľúče"
-        },
-        "step2": {
-          "title": "Pripojte asistenta",
-          "claudeCode": "Claude Code: spustite v termináli tento príkaz a namiesto sk_live_... vložte svoj kľúč.",
-          "desktop": "Claude Desktop, Cursor a ďalšie: pridajte do konfigurácie MCP serverov tento záznam. Kľúč patrí iba do premennej BILLANTA_API_KEY.",
-          "desktopHint": "Claude Desktop má konfiguráciu v Nastavenia → Vývojár → Upraviť konfiguráciu, Cursor v Settings → MCP. Po uložení aplikáciu reštartujte. Nástroj mcp-remote sa stiahne cez npx, treba mať nainštalovaný Node.js."
-        },
-        "step3": {
-          "title": "Vyskúšajte to",
-          "body": "Opýtajte sa napríklad: „Ktoré faktúry sú po splatnosti?“ alebo „Priprav faktúru pre firmu Novák s.r.o. za 10 hodín konzultácií.“ Koncept potom nájdete vo faktúrach so stavom Čaká na kontrolu.",
-          "bodyGeneric": "Opýtajte sa napríklad: „Ktoré faktúry sú po splatnosti?“ alebo „Priprav faktúru pre firmu {customer} za 10 hodín konzultácií.“ Koncept potom nájdete vo faktúrach so stavom Čaká na kontrolu."
-        },
-        "can": {
-          "title": "Čo asistent môže",
-          "read": "Čítať faktúry, kontakty, výdavky, bankové pohyby a súhrn z prehľadu.",
-          "contacts": "Zakladať a upravovať kontakty a vyhľadať firmu v registri.",
-          "drafts": "Pripraviť alebo upraviť koncept faktúry. Koncept čaká na vašu kontrolu.",
-          "expenses": "Zapísať výdavok, ktorý potom skontrolujete.",
-          "settings": "Upraviť základné údaje firmy a nastavenia faktúr, napríklad splatnosť alebo číselné rady."
-        },
-        "cannot": {
-          "title": "Čo asistent nemôže",
-          "issue": "Vystaviť alebo odoslať faktúru, ani ju označiť ako odoslanú. To vždy robíte vy v aplikácii.",
-          "bank": "Zmeniť bankový účet, platobné údaje alebo e-mail, z ktorého sa faktúry odosielajú.",
-          "delete": "Čokoľvek mazať.",
-          "admin": "Spravovať API kľúče, tím, predplatné ani webhooky."
-        },
-        "security": {
-          "title": "Kľúč chráňte ako heslo",
-          "body": "Kto má váš kľúč, vidí údaje vašej firmy. Nevkladajte ho do zdieľaných súborov ani do repozitára. Keď unikne, hneď ho v API kľúčoch zneplatnite a vytvorte nový."
-        }
-      },
-      "ordersBadge": "vystavuje faktúry k objednávkam"
+      "ordersBadge": "vystavuje faktúry k objednávkam",
+      "docsLink": "Dokumentácia API pre vývojárov"
     },
     "backup": {
       "title": "Zálohovanie dát",
@@ -1990,8 +1945,8 @@
           "description": "Zástupné texty do e-mailov a poznámok"
         },
         "integrations": {
-          "title": "Integrácie",
-          "description": "Kalendár, RSS a webhooky"
+          "title": "Integrácie a API",
+          "description": "Aplikácie, AI asistent, API kľúče a webhooky"
         },
         "paymentMethods": {
           "title": "Spôsoby úhrady",
@@ -3286,7 +3241,7 @@
         "title": "Kalendár a RSS",
         "hint": "Tajná adresa, ktorú si pridáte do Google Kalendára, Outlooku alebo Apple Kalendára (Pridať kalendár → Z URL). Kalendár sa sám obnovuje a obsahuje termíny daní a poistenia zapnuté na nástenke, splatnosti vašich neuhradených faktúr a prijatých dokladov na zaplatenie.",
         "off": "Kalendár aj RSS sú vypnuté. Po zapnutí dostanete súkromnú adresu, ktorú pozná len ten, komu ju dáte.",
-        "enable": "Vytvoriť adresu",
+        "enable": "Vytvoriť URL adresu",
         "calendar": "Kalendár (iCal)",
         "calendarHint": "Daňové termíny, splatnosti vystavených faktúr a prijaté doklady na úhradu na rok dopredu. Kalendárové aplikácie ho sťahujú zhruba každých 6 hodín.",
         "rss": "RSS faktúr",
@@ -3322,13 +3277,6 @@
           "slack": "Slack",
           "json": "JSON"
         }
-      },
-      "api": {
-        "title": "REST API",
-        "hint": "Cez API môžete čítať faktúry a vytvárať koncepty faktúr, šablóny, projekty a záznamy času z e-shopu alebo vlastného systému.",
-        "description": "Na napojenie e-shopu, CRM alebo vlastných skriptov vytvorte API kľúč. Dokumentácia popisuje všetky endpointy.",
-        "keys": "Spravovať API kľúče",
-        "docs": "Dokumentácia API"
       }
     },
     "paymentMethods": {
@@ -4469,7 +4417,250 @@
         "auto": "Automaticky (podľa krajiny)"
       }
     },
-    "notAvailableIn": "Táto časť nie je pre firmy z krajiny {country} dostupná."
+    "notAvailableIn": "Táto časť nie je pre firmy z krajiny {country} dostupná.",
+    "integrationsHub": {
+      "title": "Integrácie a API",
+      "description": "Aplikácie, AI asistent, API kľúče a webhooky na jednom mieste.",
+      "tabs": {
+        "label": "Časti integrácií",
+        "apps": "Aplikácie",
+        "assistant": "AI asistent",
+        "apiKeys": "API kľúče",
+        "webhooks": "Webhooky"
+      },
+      "apps": {
+        "catalogTitle": "Čo môžete pripojiť",
+        "catalogHint": "Len služby, s ktorými Billanta naozaj vie pracovať. Hore tie pre krajinu vašej firmy.",
+        "home": "Pre vašu krajinu",
+        "coming": "Pripravujeme",
+        "items": {
+          "assistant": {
+            "title": "AI asistent",
+            "description": "Claude, Cursor a ďalší asistenti s MCP čítajú vaše údaje a pripravujú koncepty.",
+            "steps": "Pridajte vlastný konektor s adresou MCP a prihláste sa."
+          },
+          "fio": {
+            "title": "Fio banka",
+            "description": "Pohyby z účtu prichádzajú samy a platby sa spárujú s faktúrami.",
+            "steps": "V internetbankingu Fio vytvorte token pre API a vložte ho v Banke."
+          },
+          "psd2": {
+            "title": "Banky cez PSD2",
+            "description": "Prepojenie účtu vo vašej banke cez Enable Banking, len na čítanie.",
+            "steps": "V Banke vyberte banku a potvrďte prístup v jej internetbankingu."
+          },
+          "bankStatements": {
+            "title": "Bankové výpisy",
+            "description": "Výpis z akejkoľvek banky nahráte ako súbor a platby sa spárujú.",
+            "steps": "V Banke nahrajte súbor CSV, GPC, CAMT.053 alebo MT940."
+          },
+          "stripe": {
+            "title": "Platby kartou",
+            "description": "Odberateľ zaplatí faktúru kartou cez váš účet Stripe.",
+            "steps": "V Platobných metódach vložte kľúč zo Stripe."
+          },
+          "paypal": {
+            "title": "PayPal",
+            "description": "Platby z PayPalu sa načítajú ako pohyby a spárujú s faktúrami.",
+            "steps": "V Banke pripojte PayPal cez jeho API údaje."
+          },
+          "allegro": {
+            "title": "Allegro",
+            "description": "Objednávky z Allegra sa stanú konceptmi faktúr.",
+            "steps": "V Marketplace kliknite na Pripojiť a prihláste sa do Allegra."
+          },
+          "kaufland": {
+            "title": "Kaufland",
+            "description": "Objednávky z Kaufland Marketplace ako koncepty faktúr.",
+            "steps": "V Marketplace vložte kľúče zo Seller Portalu Kauflandu."
+          },
+          "emag": {
+            "title": "eMAG",
+            "description": "Objednávky z eMAG ako koncepty faktúr, faktúra sa nahrá späť k objednávke.",
+            "steps": "V Marketplace vložte prihlasovacie údaje k API eMAG a povoľte našu IP adresu."
+          },
+          "payouts": {
+            "title": "Výplaty z platforiem",
+            "description": "Výplaty z predajných platforiem prevedieme na doklady.",
+            "steps": "Vo Výplatách z platforiem nahrajte export z platformy."
+          },
+          "creatorPayouts": {
+            "title": "Herohero a Forendors",
+            "description": "Príjmy od podporovateľov ako doklady pre účtovníctvo.",
+            "steps": "Vo Výplatách z platforiem nahrajte export z Herohero alebo Forendors."
+          },
+          "shopApps": {
+            "title": "E-shop alebo vlastná aplikácia",
+            "description": "Aplikácia sa pripojí cez „Prepojiť s Billantou“ alebo cez REST API.",
+            "steps": "Postup pre vývojárov nájdete v dokumentácii API."
+          },
+          "calendar": {
+            "title": "Kalendár a RSS",
+            "description": "Splatnosti faktúr vo vašom kalendári a nové faktúry v čítačke RSS.",
+            "steps": "Nižšie vytvorte URL adresu a pridajte ju do kalendára."
+          },
+          "chat": {
+            "title": "Discord a Slack",
+            "description": "Správa do kanála, keď niekto zaplatí alebo otvorí faktúru.",
+            "steps": "Vo Webhookoch vložte adresu webhooku z Discordu alebo Slacku."
+          },
+          "chatBots": {
+            "title": "Telegram a WhatsApp",
+            "description": "Faktúru nadiktujete alebo napíšete do chatu a vznikne koncept.",
+            "steps": "V Kanáloch prepojte svoj účet."
+          },
+          "accounting": {
+            "title": "POHODA a Money S3",
+            "description": "Doklady pre účtovníka vo formáte, ktorý jeho program načíta.",
+            "steps": "V Exportoch vyberte formát a obdobie."
+          },
+          "backup": {
+            "title": "Záloha na Google Drive alebo SFTP",
+            "description": "Pravidelná šifrovaná záloha všetkých údajov mimo Billanty.",
+            "steps": "V Zálohách pripojte Google Drive alebo zadajte server SFTP."
+          }
+        }
+      },
+      "assistant": {
+        "title": "AI asistent",
+        "loadError": "Nastavenia asistenta sa nepodarilo načítať.",
+        "connect": {
+          "title": "Pripojte asistenta",
+          "description": "Najjednoduchšie je pridať Billantu ako vlastný konektor s touto adresou a prihlásiť sa. Nemusíte kopírovať žiadny kľúč.",
+          "clients": {
+            "claude": {
+              "title": "Claude.ai a Claude Desktop",
+              "steps": "Nastavenia → Konektory → Pridať vlastný konektor. Vložte adresu vyššie a kliknite na Pripojiť."
+            },
+            "claudeCode": {
+              "title": "Claude Code",
+              "steps": "Spustite v termináli tento príkaz, potom v Claude Code zadajte /mcp a vyberte billanta."
+            },
+            "cursor": {
+              "title": "Cursor",
+              "steps": "Settings → MCP → Add new MCP server, alebo vložte tento záznam do mcp.json. Cursor potom ponúkne prihlásenie."
+            },
+            "other": {
+              "title": "Ďalší asistenti",
+              "steps": "Každý klient, ktorý vie pracovať so vzdialenými MCP servermi cez HTTP s prihlásením OAuth, stačí nasmerovať na adresu vyššie."
+            }
+          },
+          "signIn": "Po pripojení sa otvorí Billanta. Prihláste sa, vyberte firmu a potvrďte prístup. Firmu môže pripojiť len vlastník alebo správca.",
+          "try": "Potom sa opýtajte napríklad: „Ktoré faktúry sú po splatnosti?“ alebo „Priprav faktúru pre firmu Novák s.r.o. za 10 hodín konzultácií.“ Koncept nájdete vo faktúrach so stavom Čaká na kontrolu.",
+          "tryGeneric": "Potom sa opýtajte napríklad: „Ktoré faktúry sú po splatnosti?“ alebo „Priprav faktúru pre firmu {customer} za 10 hodín konzultácií.“ Koncept nájdete vo faktúrach so stavom Čaká na kontrolu."
+        },
+        "abilities": {
+          "title": "Čo asistent môže",
+          "stateOff": "Rozšírené oprávnenia sú vypnuté. Asistent vie len bezpečný základ.",
+          "stateOn": "Zapnuté rozšírené oprávnenia: {n, plural, one {# navyše} few {# navyše} other {# navyše}}.",
+          "contactsLimited": "Asistent vidí len {n, plural, one {# vybraný kontakt} few {# vybrané kontakty} other {# vybraných kontaktov}}.",
+          "open": "Rozšírené oprávnenia",
+          "change": "Zmeniť oprávnenia",
+          "switchOff": "Všetko vypnúť",
+          "switchedOff": "Rozšírené oprávnenia sú vypnuté. Platí to hneď.",
+          "saved": "Uložené. Platí to hneď pre všetkých pripojených asistentov.",
+          "ownerOnly": "Oprávnenia mení vlastník alebo správca firmy.",
+          "canTitle": "Čo asistent môže",
+          "allowed": "zapnuté",
+          "offByDefault": "vypnuté",
+          "neverTitle": "Čo asistent nemôže nikdy",
+          "auditNote": "Všetko, čo asistent s rozšíreným oprávnením urobí, uvidíte v Histórii zmien ako akciu AI asistenta.",
+          "safe": {
+            "read": "Čítať faktúry, kontakty, výdavky, bankové pohyby a súhrn z prehľadu.",
+            "contacts": "Zakladať a upravovať kontakty a vyhľadať firmu v registri.",
+            "drafts": "Pripraviť alebo upraviť koncept faktúry. Koncept čaká na vašu kontrolu.",
+            "expenses": "Zapísať výdavok, ktorý potom skontrolujete."
+          },
+          "items": {
+            "reminders": {
+              "label": "Posielať upomienky k vystaveným faktúram",
+              "hint": "Odberateľovi odíde e-mail s upomienkou, rovnaký ako z aplikácie."
+            },
+            "payments": {
+              "label": "Označiť faktúru ako zaplatenú alebo nezaplatenú",
+              "hint": "Zmení stav úhrady, napríklad podľa platby, ktorú asistent našiel."
+            },
+            "delete_drafts": {
+              "label": "Mazať koncepty",
+              "hint": "Len koncepty, ktoré nikdy neboli vystavené ani importované."
+            },
+            "company_settings": {
+              "label": "Upraviť údaje firmy, nastavenia faktúr a číselné rady",
+              "hint": "Adresa, splatnosť, texty na faktúre a formát čísel. Bankový účet a e-mail odosielateľa nie."
+            },
+            "contacts": {
+              "label": "Hromadne importovať a mazať kontakty",
+              "hint": "Import zoznamu kontaktov a zmazanie kontaktu."
+            },
+            "bank": {
+              "label": "Nahrať bankový výpis a párovať platby",
+              "hint": "Import výpisu, spárovanie alebo ignorovanie pohybu."
+            },
+            "webhooks": {
+              "label": "Spravovať webhooky",
+              "hint": "Pridať, zmeniť alebo zmazať webhook, ktorý posiela údaje o faktúrach inam."
+            }
+          },
+          "never": {
+            "issue": "Vystaviť alebo odoslať faktúru, ani ju označiť ako odoslanú. To vždy robíte vy v aplikácii.",
+            "paymentDetails": "Zmeniť bankový účet, platobné údaje alebo e-mail, z ktorého sa faktúry odosielajú.",
+            "deleteIssued": "Zmazať vystavený alebo importovaný doklad.",
+            "admin": "Spravovať API kľúče, tím ani predplatné."
+          },
+          "dialog": {
+            "title": "Rozšírené oprávnenia asistenta",
+            "risk": "Asistent koná podľa toho, čo mu napíšete, a môže sa pomýliť alebo sa nechať zmiasť textom z e-mailu či dokumentu. Zapnite len to, čo naozaj potrebujete. Každú akciu uvidíte v Histórii zmien a všetko môžete kedykoľvek vypnúť.",
+            "abilities": "Asistent navyše smie:",
+            "webhooksRisk": "Webhook posiela údaje o faktúrach na adresu, ktorú asistent zadá. Keby sa ho niekto zmocnil, mohol by si údaje posielať k sebe.",
+            "webhooksUnderstand": "Rozumiem, že asistent môže posielať údaje o faktúrach na iné adresy.",
+            "contactsTitle": "Obmedzenie na kontakty",
+            "contactsLimit": "Asistent smie pracovať len s vybranými kontaktmi",
+            "contactsHint": "Uvidí len ich faktúry a koncepty. Nástroje, ktoré nepatria k jednému kontaktu, sa vypnú.",
+            "contactsSearch": "Hľadať kontakt",
+            "contactsPicked": "Vybrané: {n}",
+            "contactsEmpty": "Žiadny kontakt sa nenašiel.",
+            "understand": "Rozumiem rizikám a chcem tieto oprávnenia zapnúť.",
+            "cancel": "Zrušiť",
+            "save": "Uložiť"
+          },
+          "errors": {
+            "two_factor_required": "Rozšíriť oprávnenia sa dá len s prihlásením cez dvojfázové overenie. Zapnite si ho v Nastaveniach → Zabezpečenie a prihláste sa znova.",
+            "owner_or_admin_required": "Oprávnenia mení len vlastník alebo správca firmy.",
+            "assistant_ack_required": "Najprv potvrďte, že rozumiete rizikám.",
+            "assistant_webhooks_ack_required": "Pri webhookoch potvrďte aj osobitné upozornenie.",
+            "generic": "Uloženie sa nepodarilo. Skúste to znova."
+          }
+        },
+        "connections": {
+          "title": "Prihlásení asistenti",
+          "hint": "Asistenti, ktorí sa k firme pripojili prihlásením. Odpojením okamžite prestanú fungovať.",
+          "empty": "Zatiaľ nie je prihlásený žiadny asistent.",
+          "connectedAt": "Pripojené {date}",
+          "lastUsed": "naposledy {date}",
+          "neverUsed": "zatiaľ nepoužité",
+          "revoke": "Odpojiť",
+          "cancel": "Späť",
+          "confirmTitle": "Odpojiť asistenta?",
+          "confirmBody": "{app} stratí prístup k firme hneď. Na ďalšie použitie sa bude musieť prihlásiť znova.",
+          "done": "{app} je odpojený.",
+          "failed": "Odpojenie sa nepodarilo. Skúste to znova."
+        },
+        "advanced": {
+          "title": "Pokročilé: pripojenie cez API kľúč",
+          "description": "Pre klientov, ktorí prihlásenie nevedia, alebo pre skripty. Kľúč platí, kým ho nezneplatníte.",
+          "step1": "Vytvorte API kľúč. Na čítanie stačí kľúč len na čítanie, na koncepty a kontakty potrebuje čítanie aj zápis.",
+          "keysLink": "Prejsť na API kľúče",
+          "claudeCode": "Claude Code: spustite tento príkaz a namiesto sk_live_... vložte svoj kľúč.",
+          "desktop": "Claude Desktop a ďalší klienti bez prihlásenia: pridajte do konfigurácie MCP serverov tento záznam. Kľúč patrí len do premennej BILLANTA_API_KEY.",
+          "desktopHint": "Claude Desktop má konfiguráciu v Nastaveniach → Vývojár → Upraviť konfiguráciu. Po uložení aplikáciu reštartujte. Nástroj mcp-remote sa stiahne cez npx, treba mať nainštalovaný Node.js.",
+          "docsLink": "Dokumentácia API a MCP pre vývojárov"
+        },
+        "security": {
+          "title": "Prístup chráňte ako heslo",
+          "body": "Kto má kľúč alebo prihláseného asistenta, vidí údaje vašej firmy. Kľúč nevkladajte do zdieľaných súborov. Keď unikne, hneď ho zneplatnite, a asistenta, ktorého nepoznáte, odpojte."
+        }
+      }
+    }
   },
   "billing": {
     "title": "Tarif a platby",
@@ -6883,7 +7074,7 @@
       "billing": "tarif platba predplatné",
       "backup": "záloha stiahnuť dáta",
       "channels": "telegram whatsapp",
-      "apiKeys": "api kľúč integrácia",
+      "apiKeys": "api kľúč integrácia mcp",
       "shortcuts": "klávesnica skratka ctrl",
       "notifications": "upozornenie oznámenie zvonček push e-mail notifikácie",
       "numbering": "číslo číselný rad formát prefix",
@@ -6926,6 +7117,9 @@
       "vaultDevice": "zariadenie pamätať odomknutie prehliadač",
       "vaultIntegrity": "overenie kódu integrita hash podpis",
       "serverView": "čo vidí server obálka šifrovaný text",
+      "aiAssistant": "mcp claude cursor chatgpt konektor ai asistent oauth",
+      "integrationCatalog": "prepojenie banka fio psd2 allegro kaufland emag pohoda money stripe paypal",
+      "connectedApps": "oauth aplikácia e-shop odpojiť",
       "companyGeneric": "daňové číslo dph adresa firma logo registrácia",
       "importGeneric": "excel csv prevod migrácia prechod",
       "bankConnectionsGeneric": "psd2 paypal stripe napojenie synchronizácia výpis",
@@ -9118,7 +9312,8 @@
       "ai": "AI asistent",
       "api_key": "API kľúč",
       "system": "Systém",
-      "customer": "Odberateľ"
+      "customer": "Odberateľ",
+      "assistant": "AI asistent (MCP)"
     },
     "entities": {
       "all": "Všetko",
@@ -9143,7 +9338,23 @@
       "any": {
         "created": "vytvoril(a)",
         "updated": "upravil(a)",
-        "deleted": "zmazal(a)"
+        "deleted": "zmazal(a)",
+        "assistant_abilities_updated": "zmenil(a) oprávnenia AI asistenta",
+        "assistant_update_company_settings": "upravil údaje firmy",
+        "assistant_update_invoice_settings": "upravil nastavenia faktúr",
+        "assistant_update_number_formats": "upravil číselné rady",
+        "assistant_send_payment_reminder": "poslal upomienku",
+        "assistant_mark_invoice_paid": "označil faktúru ako zaplatenú",
+        "assistant_mark_invoice_unpaid": "označil faktúru ako nezaplatenú",
+        "assistant_delete_invoice_draft": "zmazal koncept",
+        "assistant_import_contacts": "importoval kontakty",
+        "assistant_delete_contact": "zmazal kontakt",
+        "assistant_import_bank_statement": "nahral bankový výpis",
+        "assistant_rematch_bank_transactions": "znova spároval platby",
+        "assistant_match_bank_transaction": "spároval platbu",
+        "assistant_ignore_bank_transaction": "ignoroval pohyb na účte",
+        "assistant_save_webhook": "uložil webhook",
+        "assistant_delete_webhook": "zmazal webhook"
       },
       "invoice": {
         "created": "vytvoril(a) koncept",
@@ -9321,7 +9532,9 @@
       "orderIssuing": "Vystavovanie faktúr k objednávkam",
       "orderIssuingDailyLimit": "Faktúr za deň",
       "orderIssuingMaxAmount": "Najvyššia suma faktúry",
-      "format": "Formát"
+      "format": "Formát",
+      "assistantAbilities": "Oprávnenia AI asistenta",
+      "assistantContacts": "Počet kontaktov pre asistenta"
     },
     "values": {
       "invoice": "Faktúra",
@@ -18270,7 +18483,7 @@
       "issueOrders": "Vystavovať faktúry k svojim objednávkam, ale len keď to zapnete v Nastaveniach, a v rámci vašich limitov"
     },
     "never": "Nikdy nemôže faktúry odosielať, stornovať ani mazať ani meniť vaše bankové údaje.",
-    "revokeHint": "Aplikáciu môžete kedykoľvek odpojiť v Nastavenia → Prepojené aplikácie.",
+    "revokeHint": "Aplikáciu môžete kedykoľvek odpojiť v Nastaveniach → Integrácie a API.",
     "allow": "Povoliť",
     "deny": "Zamietnuť",
     "notManager": "Aplikáciu môže prepojiť len vlastník alebo správca firmy. Požiadajte niektorého z nich.",
@@ -18282,7 +18495,14 @@
       "invalid_request": "Aplikácia poslala neúplnú požiadavku. Dajte vedieť jej vývojárovi.",
       "no_company": "V Billante zatiaľ nemáte žiadnu firmu. Najprv ju založte a potom aplikáciu prepojte znova.",
       "unknown": "Niečo sa pokazilo. Skúste to o chvíľu znova."
-    }
+    },
+    "dynamicTitle": "Aplikácia sa zaregistrovala sama",
+    "dynamicWarning": "Názov „{app}“ si zvolila sama aplikácia a nemusí byť pravdivý. Po povolení sa prehliadač vráti na {target}. Povoľte len asistenta, ktorého ste práve sami pripájali.",
+    "assistantScopes": {
+      "read": "Čítať faktúry, kontakty, výdavky a bankové pohyby cez MCP",
+      "write": "Pripravovať koncepty faktúr, kontakty a výdavky cez MCP"
+    },
+    "assistantNever": "Nikdy nemôže vystaviť ani odoslať faktúru, meniť bankové údaje ani spravovať API kľúče, tím a predplatné. Čo ďalšie smie, určujete v Nastaveniach → Integrácie a API → AI asistent."
   },
   "developers": {
     "seoTitle": "Billanta API pre vývojárov: kľúče, OAuth, limity, webhooky",
@@ -18304,7 +18524,7 @@
       "step4": "Váš server vymení kód za tokeny na token endpointe.",
       "token": "Výmena kódu (overenie klienta cez HTTP Basic alebo client_id a client_secret v tele; verejné aplikácie posielajú len client_id):",
       "refresh": "Access token platí hodinu. Refresh token platí 90 dní a rotuje: každé obnovenie vráti nový a starý prestane fungovať. Keď niekto starý refresh token použije znova, aplikáciu odpojíme, pretože to znamená, že token unikol.",
-      "revoke": "Na odpojenie z vašej strany pošlite token metódou POST na /api/v1/oauth/revoke. Firma môže vašu aplikáciu kedykoľvek odpojiť aj sama v Nastavenia → Prepojené aplikácie."
+      "revoke": "Na odpojenie z vašej strany pošlite token metódou POST na /api/v1/oauth/revoke. Firma môže vašu aplikáciu kedykoľvek odpojiť aj sama v Nastavenia → Integrácie a API → Aplikácie."
     },
     "scopes": {
       "title": "Oprávnenia (scopes)",
@@ -18328,7 +18548,7 @@
     },
     "issuing": {
       "title": "Kedy sa faktúra vystaví",
-      "body": "Vystavovanie musia zapnúť obe strany: váš token potrebuje oprávnenie invoices:issue_orders a firma musí vystavovanie k objednávkam zapnúť v Nastavenia → Prepojené aplikácie. Firma si tiež nastaví denný počet a najvyššiu sumu. Objednávka nad limit sa nikdy neodmietne. Vznikne koncept s dôvodom a firma ho vystaví jedným kliknutím.",
+      "body": "Vystavovanie musia zapnúť obe strany: váš token potrebuje oprávnenie invoices:issue_orders a firma musí vystavovanie k objednávkam zapnúť v Nastavenia → Integrácie a API → Aplikácie. Firma si tiež nastaví denný počet a najvyššiu sumu. Objednávka nad limit sa nikdy neodmietne. Vznikne koncept s dôvodom a firma ho vystaví jedným kliknutím.",
       "reasonsIntro": "Hodnoty draft_reason:"
     },
     "reasons": {

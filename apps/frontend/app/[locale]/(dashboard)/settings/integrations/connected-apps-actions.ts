@@ -7,7 +7,7 @@ import type { OrderIssuing } from './connected-apps-manager';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
-const PAGE = '/[locale]/(dashboard)/settings/connected-apps';
+const PAGE = '/[locale]/(dashboard)/settings/integrations';
 
 /** `DELETE /api/v1/platform-connections/apps/:id`: the app's tokens stop working at once. */
 export async function disconnectApp(id: string): Promise<Result<{ id: string }>> {

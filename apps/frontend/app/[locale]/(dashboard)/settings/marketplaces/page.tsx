@@ -6,7 +6,7 @@ import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { settingsGate } from '@/components/settings-gate';
 import { TwoFactorNotice } from '@/components/two-factor-notice';
-import { canManage, fetchMyAccess } from '@/lib/tenant';
+import { canManage, fetchMyAccess, fetchTaxCountry } from '@/lib/tenant';
 import { MarketplacesManager } from './marketplaces-manager';
 import type { MarketplacesOverview } from './types';
 
@@ -32,7 +32,7 @@ export default async function MarketplacesSettingsPage({ searchParams }: Marketp
   } catch (error) {
     if (error instanceof NotSignedInError) redirect({ href: '/login', locale });
   }
-  const access = await fetchMyAccess().catch(() => null);
+  const [access, country] = await Promise.all([fetchMyAccess().catch(() => null), fetchTaxCountry()]);
   const errorCode = params.error && /^[a-z_]+$/.test(params.error) ? params.error : null;
 
   return (
@@ -54,7 +54,7 @@ export default async function MarketplacesSettingsPage({ searchParams }: Marketp
       {overview ? (
         <>
           <TwoFactorNotice className="mt-4" />
-          <MarketplacesManager initial={overview} canEdit={!access || canManage(access.role)} />
+          <MarketplacesManager initial={overview} country={country} canEdit={!access || canManage(access.role)} />
         </>
       ) : (
         <Banner tone="err" title={t('loadError')} className="mt-4" />

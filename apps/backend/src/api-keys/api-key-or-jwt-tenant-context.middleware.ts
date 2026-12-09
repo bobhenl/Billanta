@@ -8,6 +8,7 @@ import { TenantContextMiddleware } from "../tenancy/tenant-context.middleware";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { apiKeyAllowsMethod, isApiKeyFormat } from "./api-key.util";
 import { ApiKeysService } from "./api-keys.service";
+import { mcpChallenge } from "../mcp/mcp-auth";
 
 /**
  * ============================================================================
@@ -87,6 +88,15 @@ export class ApiKeyOrJwtTenantContextMiddleware implements NestMiddleware {
       ? authHeader.slice("Bearer ".length).trim()
       : undefined;
 
+    const mcp = isMcpPath(req.originalUrl ?? req.url ?? "");
+    if (mcp && (!rawToken || !isApiKeyFormat(rawToken))) {
+      // The MCP endpoint takes keys and OAuth tokens only. The challenge
+      // header is how an assistant finds out it should sign in over OAuth.
+      res.setHeader("WWW-Authenticate", mcpChallenge(rawToken ? "invalid_token" : undefined));
+      next(new UnauthorizedException("api_key_required"));
+      return;
+    }
+
     if (!rawToken || !isApiKeyFormat(rawToken)) {
       // Missing bearer token, or JWT-shaped — the entire dashboard-user /
       // AI-service path, reused unmodified.
@@ -107,16 +117,18 @@ export class ApiKeyOrJwtTenantContextMiddleware implements NestMiddleware {
     next: NextFunction,
     rawKey: string,
   ): Promise<void> {
-    const result = await this.apiKeysService.validateKey(rawKey);
+    const mcp = isMcpPath(req.originalUrl ?? req.url ?? "");
+    const result = await this.apiKeysService.validateKey(rawKey, { mcp });
     if (!result) {
       // Unknown and revoked keys are indistinguishable here on purpose —
       // see find_active_api_key_by_hash's doc comment in rls-policies.sql.
+      if (mcp) res.setHeader("WWW-Authenticate", mcpChallenge("invalid_token"));
       throw new UnauthorizedException("Invalid or revoked API key");
     }
 
     // Every MCP message is a POST, reads included, so the MCP endpoint checks
     // the scope per tool instead (`mcpToolAllowed` in src/mcp/mcp-tools.ts).
-    if (!isMcpPath(req.originalUrl ?? req.url ?? "") && !apiKeyAllowsMethod(result.scopes, req.method)) {
+    if (!mcp && !apiKeyAllowsMethod(result.scopes, req.method)) {
       throw new ForbiddenException("This API key is read-only");
     }
 
@@ -140,8 +152,9 @@ export class ApiKeyOrJwtTenantContextMiddleware implements NestMiddleware {
 
     await this.dbService.sql.begin(async (tx) => {
       await tx`SELECT set_config('app.current_tenant_id', ${result.tenantId}, true)`;
-      // Who the audit log credits (audit_log column defaults).
-      await tx`SELECT set_config('app.current_actor', 'api_key', true)`;
+      // Who the audit log credits (audit_log column defaults). Everything an
+      // AI assistant does over MCP shows up as the assistant's doing.
+      await tx`SELECT set_config('app.current_actor', ${mcp ? "assistant" : "api_key"}, true)`;
 
       req.user = {
         id: result.apiKeyId,

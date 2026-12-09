@@ -6,7 +6,6 @@ import { useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { toast } from '@/components/toaster';
-import { Link } from '@/i18n/navigation';
 import { PlanLock } from '@/components/plan-lock';
 import type { PaidPlanKey } from '@/lib/plan';
 import { saveWebhooks, setFeed, testWebhook, type IntegrationsState, type Webhook, type WebhookKind } from '@/lib/integration-actions';
@@ -21,8 +20,11 @@ const detectKind = (url: string): WebhookKind =>
 
 const toDraft = (h: Webhook): Draft => ({ ...h, key: h.id });
 
-/** `webhooksLock`: the plan that adds webhooks; existing ones stay editable but are not sent until an upgrade. */
-export function IntegrationsSettings({ initial, siteUrl, webhooksLock = null }: { initial: IntegrationsState; siteUrl: string; webhooksLock?: PaidPlanKey | null }) {
+/**
+ * One part of Integrace a API: the calendar / RSS feed (Aplikace tab) or the webhooks (Webhooky tab).
+ * `webhooksLock`: the plan that adds webhooks; existing ones stay editable but are not sent until an upgrade.
+ */
+export function IntegrationsSettings({ initial, siteUrl, part, webhooksLock = null }: { initial: IntegrationsState; siteUrl: string; part: 'feed' | 'webhooks'; webhooksLock?: PaidPlanKey | null }) {
   const t = useTranslations('settings.integrations');
   const tEvents = useTranslations('settings.notifications.events');
   const [token, setToken] = useState(initial.feedToken);
@@ -92,7 +94,8 @@ export function IntegrationsSettings({ initial, siteUrl, webhooksLock = null }: 
   return (
     <>
       {/* ---------------------------------------------------------- feeds */}
-      <section className={card}>
+      {part === 'feed' && (
+      <section id="calendar" className={cn(card, 'scroll-mt-20')}>
         <InfoHint hint={t('feed.hint')}>
           <h2 className="flex items-center gap-2 font-bold">
             <CalendarDays className="h-4 w-4 text-primary" />
@@ -158,8 +161,10 @@ export function IntegrationsSettings({ initial, siteUrl, webhooksLock = null }: 
           </div>
         )}
       </section>
+      )}
 
       {/* ------------------------------------------------------- webhooks */}
+      {part === 'webhooks' && (
       <section className={card}>
         <div className="flex items-center justify-between gap-3">
           <InfoHint hint={t('webhooks.hint')}>
@@ -292,25 +297,7 @@ export function IntegrationsSettings({ initial, siteUrl, webhooksLock = null }: 
           </>
         )}
       </section>
-
-      {/* ------------------------------------------------------------ API */}
-      <section className={card}>
-        <InfoHint hint={t('api.hint')}>
-          <h2 className="flex items-center gap-2 font-bold">
-            <KeyRound className="h-4 w-4 text-primary" />
-            {t('api.title')}
-          </h2>
-        </InfoHint>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Link href="/settings/api-keys" className={buttonClass.secondary}>
-            {t('api.keys')}
-          </Link>
-          <Link href="/developers/api" target="_blank" className={buttonClass.ghost}>
-            <ExternalLink className="h-4 w-4" />
-            {t('api.docs')}
-          </Link>
-        </div>
-      </section>
+      )}
     </>
   );
 }

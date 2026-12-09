@@ -27,6 +27,11 @@ import { invoiceFormPrefsSchema, reminderPrefsOf } from "../tenants/invoice-form
 import { numberFormatsInputSchema } from "../tenants/number-formats";
 import type { TenantsService } from "../tenants/tenants.service";
 import { toInputSchema } from "./mcp-json-schema";
+import type { AuditEntityType, AuditService } from "../audit/audit.service";
+import { hasStatementExtension } from "../bank-reconciliation/statement-upload";
+import type { IntegrationsService } from "../integrations/integrations.service";
+import { webhookInputSchema, webhooksOf, type WebhookInput } from "../integrations/webhooks";
+import { NO_ASSISTANT_PREFS, type AssistantAbility, type AssistantPrefs } from "./assistant-abilities";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
@@ -38,12 +43,16 @@ export interface McpServices {
   bank: BankReconciliationService;
   templates: InvoiceTemplatesService;
   dashboard: DashboardService;
+  integrations: IntegrationsService;
+  audit: AuditService;
 }
 
 export interface McpContext {
   db: TenantDb;
   user: AuthenticatedUser;
   services: McpServices;
+  /** The company's assistant switches (assistant-abilities.ts), read for this request. Absent = none. */
+  prefs?: AssistantPrefs;
 }
 
 export interface McpTool {
@@ -60,6 +69,22 @@ export interface McpTool {
   rest: { method: "GET" | "POST" | "PATCH" | "PUT"; path: string };
   /** Runs on the raw arguments before validation, for refusals that need a clearer error than "unknown field". */
   refuse?(args: unknown): void;
+  /**
+   * The company switch this tool needs (Settings → Integrations → AI
+   * assistant). Without it the tool is not listed and a call is refused.
+   */
+  ability?: AssistantAbility;
+  /**
+   * How the tool behaves when the company limited assistants to some
+   * contacts: "free" = has nothing to do with contacts, "scoped" = checks or
+   * filters by the allowed contacts itself. Unset = would see other contacts'
+   * data, so it is unavailable then.
+   */
+  contacts?: "free" | "scoped";
+  /** Deletes something: shown to clients as destructive. */
+  destructive?: boolean;
+  /** What the audit entry of an ability tool is about (the assistant is the actor). */
+  auditAs?: AuditEntityType;
   run(ctx: McpContext, args: any): Promise<unknown>;
 }
 
@@ -69,7 +94,8 @@ export interface McpTool {
  * next to it) redirects customers' money, and the company e-mail is the
  * reply-to and copy address of every invoice e-mail. Changing either is a
  * person's decision in the dashboard, where it also raises the bank-change
- * alert. API keys, team, billing and webhooks have no tool at all.
+ * alert. API keys, team and billing have no tool at all; webhooks only when
+ * the company switched that ability on (assistant-abilities.ts).
  */
 export const DASHBOARD_ONLY_COMPANY_FIELDS = [
   "bank_account_number",
@@ -104,6 +130,35 @@ export const mcpToolAllowed = (scopes: readonly string[] | undefined, tool: Pick
 /** Same check as RoleAccessGuard on the tool's REST route (see `McpTool.rest`). */
 export const mcpRoleAllowed = (user: AuthenticatedUser, tool: McpTool, args: unknown) =>
   roleMayAccess(user.role, tool.rest.method, tool.rest.path, user.permissions, tool.rest.path === "v1/tenants/me" ? args : undefined);
+
+const prefsOf = (ctx: Pick<McpContext, "prefs">) => ctx.prefs ?? NO_ASSISTANT_PREFS;
+
+/**
+ * Whether the company lets assistants use this tool right now: its ability
+ * is switched on, and it can honour a contact restriction. Checked on every
+ * call, not only in tools/list, since a client may call without listing.
+ */
+export function mcpToolEnabled(tool: Pick<McpTool, "ability" | "contacts">, prefs: AssistantPrefs | undefined): "assistant_ability_off" | "assistant_contacts_restricted" | null {
+  const p = prefs ?? NO_ASSISTANT_PREFS;
+  if (tool.ability && !p.abilities.includes(tool.ability)) return "assistant_ability_off";
+  if (p.contactIds && !tool.contacts) return "assistant_contacts_restricted";
+  return null;
+}
+
+/** 403 unless the company let the assistant work with this contact (no limit = every contact). */
+export function assertContactAllowed(ctx: Pick<McpContext, "prefs">, contactId: string | null | undefined) {
+  const allowed = prefsOf(ctx).contactIds;
+  if (!allowed) return;
+  if (!contactId || !allowed.includes(contactId)) throw new ForbiddenException("assistant_contact_not_allowed");
+}
+
+/** The same check for a document, by its customer. */
+async function assertInvoiceContactAllowed(ctx: McpContext, invoiceId: string) {
+  if (!prefsOf(ctx).contactIds) return;
+  const [row] = await ctx.db.select({ contactId: schema.invoices.contactId }).from(schema.invoices).where(eq(schema.invoices.id, invoiceId)).limit(1);
+  if (!row) throw new NotFoundException("invoice_not_found");
+  assertContactAllowed(ctx, row.contactId);
+}
 
 export function scrub(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(scrub);
@@ -241,6 +296,7 @@ export const MCP_TOOLS: McpTool[] = [
     write: false,
     input: z.object({}).strict(),
     rest: { method: "GET", path: "v1/tenants/me" },
+    contacts: "free",
     run: (ctx) => companySettings(ctx),
   },
   {
@@ -250,6 +306,9 @@ export const MCP_TOOLS: McpTool[] = [
     write: true,
     input: companyUpdateSchema,
     rest: { method: "PATCH", path: "v1/tenants/me" },
+    ability: "company_settings",
+    contacts: "free",
+    auditAs: "tenant",
     refuse: (args) => refuseDashboardOnly(args, DASHBOARD_ONLY_COMPANY_FIELDS, "Settings → Company"),
     async run(ctx, args) {
       // The role check is TenantsService.update's own, the one Settings → Company goes through.
@@ -263,6 +322,7 @@ export const MCP_TOOLS: McpTool[] = [
     write: false,
     input: z.object({}).strict(),
     rest: { method: "GET", path: "v1/tenants/me/bank-accounts" },
+    contacts: "free",
     run: (ctx) => ctx.services.tenants.listBankAccounts(ctx.db, ctx.user.tenantId),
   },
   {
@@ -271,6 +331,7 @@ export const MCP_TOOLS: McpTool[] = [
     write: false,
     input: z.object({}).strict(),
     rest: { method: "GET", path: "v1/tenants/me/number-formats" },
+    contacts: "free",
     async run(ctx) {
       const [tenant] = await ctx.services.tenants.findById(ctx.db, ctx.user.tenantId);
       if (!tenant) throw new NotFoundException("tenant_not_found");
@@ -300,6 +361,9 @@ export const MCP_TOOLS: McpTool[] = [
     write: true,
     input: invoiceSettingsInput,
     rest: { method: "PATCH", path: "v1/tenants/me" },
+    ability: "company_settings",
+    contacts: "free",
+    auditAs: "tenant",
     async run(ctx, args: z.infer<typeof invoiceSettingsInput>) {
       const { default_due_days, default_payment_method, default_note_below, default_locale, ...prefInput } = args;
       const patch: Record<string, unknown> = { default_due_days, default_payment_method, default_note_below, default_locale };
@@ -322,6 +386,9 @@ export const MCP_TOOLS: McpTool[] = [
     write: true,
     input: numberFormatsInputSchema.strict(),
     rest: { method: "PUT", path: "v1/tenants/me/number-formats" },
+    ability: "company_settings",
+    contacts: "free",
+    auditAs: "tenant",
     run: (ctx, args) => ctx.services.tenants.updateNumberFormats(ctx.db, ctx.user.tenantId, ctx.user, args),
   },
   {
@@ -340,10 +407,14 @@ export const MCP_TOOLS: McpTool[] = [
     write: false,
     input: z.object({ q: z.string().trim().max(100).optional(), ...page }).strict(),
     rest: { method: "GET", path: "v1/contacts" },
+    contacts: "scoped",
     async run(ctx, args: { q?: string; limit: number; offset: number }) {
       const q = args.q?.toLowerCase();
+      const allowed = prefsOf(ctx).contactIds;
       const rows = (await ctx.services.contacts.list(ctx.db)).filter(
-        (c) => !q || [c.legalName, c.ico, c.dic, c.email].some((v) => typeof v === "string" && v.toLowerCase().includes(q)),
+        (c) =>
+          (!allowed || allowed.includes(c.id)) &&
+          (!q || [c.legalName, c.ico, c.dic, c.email].some((v) => typeof v === "string" && v.toLowerCase().includes(q))),
       );
       return { total: rows.length, contacts: scrub(rows.slice(args.offset, args.offset + args.limit)) };
     },
@@ -354,7 +425,11 @@ export const MCP_TOOLS: McpTool[] = [
     write: false,
     input: idInput,
     rest: { method: "GET", path: "v1/contacts/id" },
-    run: async (ctx, args) => scrub(await ctx.services.contacts.findOne(ctx.db, args.id)),
+    contacts: "scoped",
+    async run(ctx, args) {
+      assertContactAllowed(ctx, args.id);
+      return scrub(await ctx.services.contacts.findOne(ctx.db, args.id));
+    },
   },
   {
     name: "lookup_company",
@@ -362,6 +437,7 @@ export const MCP_TOOLS: McpTool[] = [
     write: false,
     input: aresLookupSchema.omit({ transient: true }).strict(),
     rest: { method: "GET", path: "v1/contacts/search" },
+    contacts: "free",
     run: (ctx, args) => ctx.services.contacts.lookupById(args.ico, args.country),
   },
   {
@@ -378,7 +454,9 @@ export const MCP_TOOLS: McpTool[] = [
     write: true,
     input: updateContactSchema.extend({ id: uuid }).strict(),
     rest: { method: "PATCH", path: "v1/contacts/id" },
+    contacts: "scoped",
     async run(ctx, { id, ...dto }) {
+      assertContactAllowed(ctx, id);
       return scrub(await ctx.services.contacts.update(ctx.db, id, dto));
     },
   },
@@ -390,8 +468,13 @@ export const MCP_TOOLS: McpTool[] = [
     write: false,
     input: listInvoicesInput,
     rest: { method: "GET", path: "v1/invoices" },
+    contacts: "scoped",
     async run(ctx, { limit, offset, ...query }) {
-      const rows = await ctx.services.invoices.list(ctx.db, query, ctx.user.tenantId);
+      const allowed = prefsOf(ctx).contactIds;
+      if (query.contact_id) assertContactAllowed(ctx, query.contact_id);
+      const rows = (await ctx.services.invoices.list(ctx.db, query, ctx.user.tenantId)).filter(
+        (r: { contactId?: string | null }) => !allowed || (!!r.contactId && allowed.includes(r.contactId)),
+      );
       return { total: rows.length, invoices: scrub(rows.slice(offset, offset + limit).map((r) => maskLockedRow(r, ctx.user))) };
     },
   },
@@ -401,7 +484,9 @@ export const MCP_TOOLS: McpTool[] = [
     write: false,
     input: idInput,
     rest: { method: "GET", path: "v1/invoices/id/detail" },
+    contacts: "scoped",
     async run(ctx, args) {
+      await assertInvoiceContactAllowed(ctx, args.id);
       await assertInvoiceOpen(ctx.db, args.id, ctx.user);
       return scrub(await ctx.services.invoices.detail(ctx.db, args.id));
     },
@@ -413,7 +498,9 @@ export const MCP_TOOLS: McpTool[] = [
     write: true,
     input: createDraftInput,
     rest: { method: "POST", path: "v1/invoices" },
+    contacts: "scoped",
     async run(ctx, args) {
+      if (prefsOf(ctx).contactIds) assertContactAllowed(ctx, args.contact_id);
       // Same gate as POST /v1/invoices (RequireActiveSubscription).
       await assertSubscriptionActive(ctx.db, ctx.user.tenantId);
       const dto = createInvoiceSchema.parse(args);
@@ -427,7 +514,10 @@ export const MCP_TOOLS: McpTool[] = [
     write: true,
     input: updateDraftInput,
     rest: { method: "PATCH", path: "v1/invoices/id" },
+    contacts: "scoped",
     async run(ctx, { id, ...fields }) {
+      await assertInvoiceContactAllowed(ctx, id);
+      if (prefsOf(ctx).contactIds && fields.contact_id !== undefined) assertContactAllowed(ctx, fields.contact_id);
       const [row] = await ctx.db.select({ status: schema.invoices.status }).from(schema.invoices).where(eq(schema.invoices.id, id)).limit(1);
       if (!row) throw new NotFoundException("invoice_not_found");
       if (!ISSUABLE_STATUSES.includes(row.status)) throw new ForbiddenException("invoice_not_draft");
@@ -482,16 +572,238 @@ export const MCP_TOOLS: McpTool[] = [
     rest: { method: "GET", path: "v1/dashboard/summary" },
     run: async (ctx) => scrub(await ctx.services.dashboard.summary(ctx.db, ctx.user.tenantId)),
   },
+
+  // --- Extended abilities: each only when the company switched it on --------------------
+  {
+    name: "send_payment_reminder",
+    description: "E-mail the customer a payment reminder for an issued, unpaid invoice now. Does not issue or send the invoice itself.",
+    write: true,
+    input: idInput,
+    rest: { method: "POST", path: "v1/invoices/id/remind" },
+    ability: "reminders",
+    contacts: "scoped",
+    auditAs: "invoice",
+    async run(ctx, args) {
+      await assertInvoiceContactAllowed(ctx, args.id);
+      await assertInvoiceOpen(ctx.db, args.id, ctx.user);
+      return ctx.services.invoices.sendReminder(ctx.db, args.id, ctx.user.tenantId);
+    },
+  },
+  {
+    name: "mark_invoice_paid",
+    description: "Record a payment of an issued invoice: in full, or a partial amount. paid_at is YYYY-MM-DD (default today).",
+    write: true,
+    input: z
+      .object({ id: uuid, paid_at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), amount: z.number().positive().lt(1e9).optional() })
+      .strict(),
+    rest: { method: "POST", path: "v1/invoices/id/mark-paid" },
+    ability: "payments",
+    contacts: "scoped",
+    auditAs: "invoice",
+    async run(ctx, args: { id: string; paid_at?: string; amount?: number }) {
+      await assertInvoiceContactAllowed(ctx, args.id);
+      await assertInvoiceOpen(ctx.db, args.id, ctx.user);
+      const paidAt = args.paid_at ? new Date(`${args.paid_at}T12:00:00Z`) : undefined;
+      if (paidAt && isNaN(paidAt.getTime())) throw new ForbiddenException("invalid_paid_at");
+      return scrub(await ctx.services.invoices.markPaid(ctx.db, args.id, paidAt, args.amount, {}, { eet: true }));
+    },
+  },
+  {
+    name: "mark_invoice_unpaid",
+    description: "Undo the payment of an invoice marked as paid.",
+    write: true,
+    input: idInput,
+    rest: { method: "POST", path: "v1/invoices/id/mark-unpaid" },
+    ability: "payments",
+    contacts: "scoped",
+    auditAs: "invoice",
+    async run(ctx, args) {
+      await assertInvoiceContactAllowed(ctx, args.id);
+      await assertInvoiceOpen(ctx.db, args.id, ctx.user);
+      return scrub(await ctx.services.invoices.markUnpaid(ctx.db, args.id, { eet: true }));
+    },
+  },
+  {
+    name: "delete_invoice_draft",
+    description: "Delete a draft that was never issued (no number). Issued and imported documents can't be deleted.",
+    write: true,
+    input: idInput,
+    rest: { method: "POST", path: "v1/invoices/id/delete-draft" },
+    ability: "delete_drafts",
+    contacts: "scoped",
+    destructive: true,
+    auditAs: "invoice",
+    async run(ctx, args) {
+      const [row] = await ctx.db
+        .select({ status: schema.invoices.status, number: schema.invoices.invoiceNumber, source: schema.invoices.source, contactId: schema.invoices.contactId })
+        .from(schema.invoices)
+        .where(eq(schema.invoices.id, args.id))
+        .limit(1);
+      if (!row) throw new NotFoundException("invoice_not_found");
+      assertContactAllowed(ctx, row.contactId);
+      // Checked here as well as in InvoicesService.remove, so this rule doesn't hang on someone else's code.
+      if (!ISSUABLE_STATUSES.includes(row.status) || row.number) throw new ForbiddenException("invoice_not_draft");
+      if (row.source === "import") throw new ForbiddenException("imported_document");
+      await assertInvoiceOpen(ctx.db, args.id, ctx.user);
+      return ctx.services.invoices.remove(ctx.db, args.id);
+    },
+  },
+  {
+    name: "import_contacts",
+    description: "Create up to 100 contacts at once (same fields as create_contact). A contact whose IČO is already saved is returned, not duplicated.",
+    write: true,
+    input: z.object({ contacts: z.array(createContactSchema.strict()).min(1).max(100) }).strict(),
+    rest: { method: "POST", path: "v1/contacts" },
+    ability: "contacts",
+    auditAs: "contact",
+    async run(ctx, args: { contacts: unknown[] }) {
+      const created: unknown[] = [];
+      for (const dto of args.contacts) created.push(await ctx.services.contacts.create(ctx.db, ctx.user.tenantId, dto as never));
+      return { count: created.length, contacts: scrub(created) };
+    },
+  },
+  {
+    name: "delete_contact",
+    description: "Delete a contact that no document uses.",
+    write: true,
+    input: idInput,
+    rest: { method: "POST", path: "v1/contacts/id/delete" },
+    ability: "contacts",
+    contacts: "scoped",
+    destructive: true,
+    auditAs: "contact",
+    async run(ctx, args) {
+      assertContactAllowed(ctx, args.id);
+      await ctx.services.contacts.remove(ctx.db, args.id);
+      return { deleted: true };
+    },
+  },
+  {
+    name: "import_bank_statement",
+    description:
+      "Import a bank statement file (CSV, camt.053, GPC, MT940, OFX; content_base64 up to 1.5 MB) and match its payments to issued invoices. keywords: optional, comma separated, keeps only movements containing one of them.",
+    write: true,
+    input: z
+      .object({
+        filename: z.string().trim().min(1).max(200),
+        content_base64: z.string().min(1).max(2_000_000),
+        keywords: z.string().max(500).optional(),
+      })
+      .strict(),
+    rest: { method: "POST", path: "v1/bank-reconciliation/import" },
+    ability: "bank",
+    auditAs: "import",
+    async run(ctx, args: { filename: string; content_base64: string; keywords?: string }) {
+      if (!hasStatementExtension(args.filename)) throw new ForbiddenException("bank_statement_unknown_format");
+      const file = Buffer.from(args.content_base64, "base64");
+      return scrub(await ctx.services.bank.importStatement(ctx.db, ctx.user.tenantId, args.filename, file, args.keywords ?? null));
+    },
+  },
+  {
+    name: "rematch_bank_transactions",
+    description: "Try again to match unmatched bank transactions to issued invoices.",
+    write: true,
+    input: z.object({}).strict(),
+    rest: { method: "POST", path: "v1/bank-reconciliation/rematch" },
+    ability: "bank",
+    auditAs: "import",
+    run: (ctx) => ctx.services.bank.rematchUnmatched(ctx.db, ctx.user.tenantId),
+  },
+  {
+    name: "match_bank_transaction",
+    description: "Pair a bank transaction with an invoice it pays.",
+    write: true,
+    input: z.object({ transaction_id: uuid, invoice_id: uuid }).strict(),
+    rest: { method: "POST", path: "v1/bank-reconciliation/transactions/id/match" },
+    ability: "bank",
+    auditAs: "invoice",
+    run: async (ctx, args: { transaction_id: string; invoice_id: string }) =>
+      scrub(await ctx.services.bank.manualMatch(ctx.db, ctx.user.tenantId, args.transaction_id, args.invoice_id)),
+  },
+  {
+    name: "ignore_bank_transaction",
+    description: "Mark a bank transaction as not related to any invoice.",
+    write: true,
+    input: idInput,
+    rest: { method: "POST", path: "v1/bank-reconciliation/transactions/id/ignore" },
+    ability: "bank",
+    auditAs: "import",
+    run: async (ctx, args) => scrub(await ctx.services.bank.ignore(ctx.db, args.id)),
+  },
+  {
+    name: "list_webhooks",
+    description: "The company's webhooks: name, target host, kind, events and whether they are on. Full URLs and signing secrets stay in the dashboard.",
+    write: false,
+    input: z.object({}).strict(),
+    rest: { method: "GET", path: "v1/integrations" },
+    ability: "webhooks",
+    run: async (ctx) => webhookView(await storedWebhooks(ctx)),
+  },
+  {
+    name: "save_webhook",
+    description:
+      "Add a webhook (no id) or change one (with id): url must be public https; kind discord, slack or json is detected from the URL when left out; events: which notifications it gets.",
+    write: true,
+    input: webhookInputSchema.strict(),
+    rest: { method: "PUT", path: "v1/integrations/webhooks" },
+    ability: "webhooks",
+    auditAs: "tenant",
+    async run(ctx, args: WebhookInput) {
+      const current = await storedWebhooks(ctx);
+      if (args.id && !current.some((h) => h.id === args.id)) throw new NotFoundException("webhook_not_found");
+      const input: WebhookInput[] = current.map((h) => (h.id === args.id ? args : { id: h.id, name: h.name, url: h.url, kind: h.kind, events: h.events, enabled: h.enabled }));
+      if (!args.id) input.push(args);
+      const saved = await ctx.services.integrations.saveWebhooks(ctx.db, ctx.user.tenantId, ctx.user, input);
+      return webhookView(saved.webhooks);
+    },
+  },
+  {
+    name: "delete_webhook",
+    description: "Remove a webhook.",
+    write: true,
+    input: idInput,
+    rest: { method: "PUT", path: "v1/integrations/webhooks" },
+    ability: "webhooks",
+    destructive: true,
+    auditAs: "tenant",
+    async run(ctx, args) {
+      const current = await storedWebhooks(ctx);
+      if (!current.some((h) => h.id === args.id)) throw new NotFoundException("webhook_not_found");
+      const input: WebhookInput[] = current
+        .filter((h) => h.id !== args.id)
+        .map((h) => ({ id: h.id, name: h.name, url: h.url, kind: h.kind, events: h.events, enabled: h.enabled }));
+      const saved = await ctx.services.integrations.saveWebhooks(ctx.db, ctx.user.tenantId, ctx.user, input);
+      return webhookView(saved.webhooks);
+    },
+  },
 ];
+
+async function storedWebhooks(ctx: McpContext) {
+  const [t] = await ctx.db.select({ webhooks: schema.tenants.webhooks }).from(schema.tenants).where(eq(schema.tenants.id, ctx.user.tenantId)).limit(1);
+  return webhooksOf(t?.webhooks);
+}
+
+/** A Discord or Slack webhook URL is itself the password, so only its host goes to the assistant. */
+function webhookView(hooks: ReturnType<typeof webhooksOf>) {
+  return hooks.map((h) => {
+    let host = "";
+    try {
+      host = new URL(h.url).host;
+    } catch {
+      host = "";
+    }
+    return { id: h.id, name: h.name, host, kind: h.kind, events: h.events, enabled: h.enabled };
+  });
+}
 
 export const mcpToolByName = (name: string) => MCP_TOOLS.find((t) => t.name === name);
 
-/** tools/list entries, without the tools this key's scope can't call. */
-export function listMcpTools(scopes: readonly string[] | undefined) {
-  return MCP_TOOLS.filter((t) => mcpToolAllowed(scopes, t)).map((t) => ({
+/** tools/list entries, without the tools this key's scope or the company's assistant switches rule out. */
+export function listMcpTools(scopes: readonly string[] | undefined, prefs?: AssistantPrefs) {
+  return MCP_TOOLS.filter((t) => mcpToolAllowed(scopes, t) && !mcpToolEnabled(t, prefs)).map((t) => ({
     name: t.name,
     description: t.description,
     inputSchema: toInputSchema(t.input),
-    annotations: { readOnlyHint: !t.write, destructiveHint: false },
+    annotations: { readOnlyHint: !t.write, destructiveHint: !!t.destructive },
   }));
 }

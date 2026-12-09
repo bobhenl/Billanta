@@ -194,7 +194,7 @@ const TILE_META: Record<QuickTile, { href: string; icon: LucideIcon }> = {
   new_expense: { href: '/expenses/new', icon: Receipt },
   scan_invoice: { href: '/expenses/new?scan=1', icon: QrCode },
   dictate_invoice: { href: '/invoices/new?dictate=1', icon: Mic },
-  calendar_feed: { href: '/settings/integrations', icon: CalendarPlus },
+  calendar_feed: { href: '/settings/integrations#calendar', icon: CalendarPlus },
   public_profile: { href: '/settings/public-profile', icon: Globe },
   migration: { href: '/settings/import', icon: FolderInput },
   templates: { href: '/invoices/templates', icon: LayoutTemplate },

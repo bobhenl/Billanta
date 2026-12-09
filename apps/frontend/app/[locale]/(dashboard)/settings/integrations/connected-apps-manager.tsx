@@ -9,7 +9,7 @@ import { toast } from '@/components/toaster';
 import { Link } from '@/i18n/navigation';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
-import { disconnectApp, saveOrderIssuing } from './actions';
+import { disconnectApp, saveOrderIssuing } from './connected-apps-actions';
 
 export interface ConnectedApp {
   id: string;

@@ -15,6 +15,7 @@ import type { BankAccountDto } from "./dto/bank-account.dto";
 import type { UpdateTenantDto } from "./dto/update-tenant.dto";
 import { getNumberFormats, saveNumberFormats, type NumberFormatsInput } from "./number-formats";
 import { RESERVED_PROFILE_SLUGS, SLUG_PATTERN, directoryTownMissing, withServiceIds } from "./public-profile";
+import { assistantPrefsOf, missingAcknowledgement, storedAssistantPrefs, type AssistantPrefs, type AssistantPrefsInput } from "../mcp/assistant-abilities";
 import { NUMBER_DOCUMENT_TYPES } from "@faktur/cz-compliance";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
@@ -295,6 +296,39 @@ export class TenantsService {
       await this.audit?.record(db, tenantId, { entityType: "tenant", entityId: tenantId, action: "number_formats_updated", changes });
     }
     return getNumberFormats(db, tenantId);
+  }
+
+  // --- AI assistant abilities (Settings → Integrace a API → AI asistent) ----
+
+  async getAssistantPrefs(db: TenantDb, tenantId: string): Promise<AssistantPrefs> {
+    const [row] = await db.select({ prefs: schema.tenants.assistantPrefs }).from(schema.tenants).where(eq(schema.tenants.id, tenantId)).limit(1);
+    return assistantPrefsOf(row?.prefs);
+  }
+
+  /**
+   * Owner or admin, in person: an API key or an assistant (role "service")
+   * must never widen what assistants may do, nor may other members.
+   */
+  async setAssistantPrefs(db: TenantDb, tenantId: string, actor: Actor & { apiKey?: boolean; twoFactor?: boolean }, input: AssistantPrefsInput): Promise<AssistantPrefs> {
+    if (actor.apiKey || (actor.role !== "owner" && actor.role !== "admin")) throw new ForbiddenException("owner_or_admin_required");
+    const missing = missingAcknowledgement(input);
+    if (missing) throw new BadRequestException(missing);
+    const before = await this.getAssistantPrefs(db, tenantId);
+    const after = storedAssistantPrefs(input);
+    // Like API keys and webhooks, giving more away needs a two-factor session (TwoFactorGuard).
+    // Taking it back never does: switching off must always work at once.
+    const widens = after.abilities.some((a) => !before.abilities.includes(a)) || (!!before.contactIds && (!after.contactIds || after.contactIds.some((id) => !before.contactIds!.includes(id))));
+    if (widens && actor.twoFactor !== true) throw new ForbiddenException("two_factor_required");
+    await db.update(schema.tenants).set({ assistantPrefs: after, updatedAt: new Date() }).where(eq(schema.tenants.id, tenantId));
+    const list = (p: AssistantPrefs) => [...p.abilities].sort().join(", ") || null;
+    const scope = (p: AssistantPrefs) => (p.contactIds ? String(p.contactIds.length) : null);
+    const changes: schema.AuditChange[] = [];
+    if (list(before) !== list(after)) changes.push({ field: "assistantAbilities", from: list(before), to: list(after) });
+    if (scope(before) !== scope(after)) changes.push({ field: "assistantContacts", from: scope(before), to: scope(after) });
+    if (changes.length > 0) {
+      await this.audit?.record(db, tenantId, { entityType: "tenant", entityId: tenantId, action: "assistant_abilities_updated", changes });
+    }
+    return after;
   }
 
   // --- Public profile (Settings → Veřejný profil) ---------------------------

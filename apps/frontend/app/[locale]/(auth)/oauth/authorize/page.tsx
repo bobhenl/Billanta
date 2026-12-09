@@ -19,6 +19,10 @@ interface ClientInfo {
   homepageUrl: string | null;
   scopes: string[] | null;
   scopeValid: boolean;
+  /** Registered itself (RFC 7591), so its name is unverified: an AI assistant. */
+  dynamic: boolean;
+  /** Host the browser returns to, shown next to the self-chosen name. */
+  redirectTarget: string;
 }
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -40,7 +44,8 @@ export default async function OAuthAuthorizePage({ searchParams }: { searchParam
     scope: one(query.scope),
     state: one(query.state),
     code_challenge: one(query.code_challenge),
-    code_challenge_method: one(query.code_challenge_method)
+    code_challenge_method: one(query.code_challenge_method),
+    resource: one(query.resource)
   };
 
   const session = await auth().catch(() => null);
@@ -93,6 +98,8 @@ export default async function OAuthAuthorizePage({ searchParams }: { searchParam
             params={params}
             appName={client!.name}
             scopes={client!.scopes!}
+            dynamic={client!.dynamic}
+            redirectTarget={client!.redirectTarget}
             companies={companies.map((c) => ({ id: c.id, name: c.companyName }))}
           />
         )}

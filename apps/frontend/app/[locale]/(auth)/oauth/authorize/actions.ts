@@ -10,6 +10,8 @@ export interface AuthorizeParams {
   state?: string;
   code_challenge?: string;
   code_challenge_method?: string;
+  /** RFC 8707: the server the token is for (the MCP endpoint, for AI assistants). */
+  resource?: string;
 }
 
 type Result = { ok: true; redirect: string } | { ok: false; error: string };

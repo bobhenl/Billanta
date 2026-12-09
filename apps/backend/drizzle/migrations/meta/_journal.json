@@ -1037,6 +1037,13 @@
       "when": 1794124800000,
       "tag": "0158_directories_by_country",
       "breakpoints": true
+    },
+    {
+      "idx": 149,
+      "version": "7",
+      "when": 1794211200000,
+      "tag": "0160_assistant_oauth_abilities",
+      "breakpoints": true
     }
   ]
 }
