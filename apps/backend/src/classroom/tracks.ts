@@ -39,15 +39,19 @@ export function classModules(track: ClassroomTrack, overrides?: Partial<Record<A
   return { ...TRACK_MODULES[track], ...(overrides ?? {}), ai: false };
 }
 
-/** Which practice companies students may pick. Basic stays without VAT. */
-export function trackKinds(track: ClassroomTrack, country: "CZ" | "SK"): DemoKind[] {
+/**
+ * Which practice companies students may pick. Basic stays without VAT. The
+ * practice companies are Czech and Slovak only, so a school from another
+ * country gets the Czech ones.
+ */
+export function trackKinds(track: ClassroomTrack, country: string): DemoKind[] {
   if (track === "basic") return ["cz_freelancer", "cz_pausal"];
   if (track === "standard") return country === "SK" ? ["sk_vat_sro", "cz_vat_sro"] : ["cz_vat_sro", "cz_freelancer"];
   return [...DEMO_KINDS];
 }
 
 /** The teacher's pick, limited to real kinds and never empty. */
-export function classKinds(track: ClassroomTrack, country: "CZ" | "SK", requested?: unknown): DemoKind[] {
+export function classKinds(track: ClassroomTrack, country: string, requested?: unknown): DemoKind[] {
   if (!Array.isArray(requested)) return trackKinds(track, country);
   const picked = DEMO_KINDS.filter((k) => requested.includes(k));
   return picked.length ? picked : trackKinds(track, country);

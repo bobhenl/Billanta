@@ -17,6 +17,10 @@ describe("classroom tracks", () => {
     expect(trackKinds("standard", "SK")[0]).toBe("sk_vat_sro");
   });
 
+  it("gives a school abroad the Czech practice companies", () => {
+    expect(trackKinds("standard", "IE")).toEqual(trackKinds("standard", "CZ"));
+  });
+
   it("never turns AI on", () => {
     expect(trackModules("advanced").ai).toBe(false);
     expect(classModules("advanced", { ai: true, time: false })).toMatchObject({ ai: false, time: false, bank: true });

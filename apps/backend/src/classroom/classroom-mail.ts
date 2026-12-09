@@ -6,8 +6,10 @@ export interface Mail {
   body: string;
 }
 
-export function mailLanguage(country: "CZ" | "SK"): MailLanguage {
-  return country === "SK" ? "sk" : "cs";
+/** Czech for CZ, Slovak for SK, English for a school from any other country. */
+export function mailLanguage(country: string): MailLanguage {
+  if (country === "CZ") return "cs";
+  return country === "SK" ? "sk" : "en";
 }
 
 export function approvedMail(lang: MailLanguage, siteUrl: string): Mail {
@@ -74,10 +76,12 @@ export function endingMail(lang: MailLanguage, siteUrl: string, className: strin
 }
 
 /** For Billanta staff, in Czech like the other staff notices. */
-export function staffApplicationMail(siteUrl: string, teacher: string, school: string, ico: string): Mail {
+export function staffApplicationMail(siteUrl: string, teacher: string, school: string, country: string, ico: string | null): Mail {
+  // A school abroad has no registry check behind it, so staff see that straight away.
+  const id = country === "CZ" || country === "SK" ? `IČO ${ico}` : `${country}, ${ico ? `ID ${ico}` : "bez ID"}, ruční kontrola`;
   return {
     title: `Školní režim: nová žádost (${school})`,
-    body: `${teacher} žádá o školní režim pro ${school} (IČO ${ico}). Ke kontrole: ${siteUrl}/cs/admin/classroom`,
+    body: `${teacher} žádá o školní režim pro ${school} (${id}). Ke kontrole: ${siteUrl}/cs/admin/classroom`,
   };
 }
 

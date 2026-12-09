@@ -28,7 +28,7 @@ export const classroomEnabled = () => process.env.CLASSROOM_ENABLED === 'true' &
 /** GET /api/v1/classroom/me */
 export interface TeacherStatus {
   teacher: { id: string; name: string; subject: string | null; status: 'pending' | 'approved' | 'rejected' } | null;
-  school: { id: string; name: string; country: 'CZ' | 'SK'; level: SchoolLevel; suggestedTrack: ClassroomTrack; suspended: boolean } | null;
+  school: { id: string; name: string; country: string; level: SchoolLevel; suggestedTrack: ClassroomTrack; suspended: boolean } | null;
 }
 
 export interface ClassSummary {
@@ -62,7 +62,7 @@ export interface ClassStudent {
 }
 
 export interface ClassDetail extends Omit<ClassSummary, 'students'> {
-  school: { name: string; country: 'CZ' | 'SK' };
+  school: { name: string; country: string };
   owner: { id: string; name: string };
   coTeachers: { id: string; name: string }[];
   milestones: string[];

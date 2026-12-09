@@ -9,18 +9,29 @@ import { SCHOOL_LEVELS } from '@/lib/classroom';
 import { lookupCompanyById } from '@/lib/company-lookup-actions';
 import { applyAsTeacher } from './actions';
 
+/** A country the school may be in, with the label of its official ID (null: CZ / SK, or no such ID in the pack). */
+export interface ApplyCountry {
+  code: string;
+  name: string;
+  idLabel: string | null;
+}
+
 /**
- * The teacher application: the school by IČO (the registry fills the name
- * and address), who the teacher is, and the click-through school terms.
- * Approval is instant on a verified school domain, else Billanta staff look.
+ * The teacher application: the school (CZ / SK by IČO, which the registry
+ * fills in; elsewhere by name, website and an optional official ID), who the
+ * teacher is, and the click-through school terms. Approval is instant on a
+ * verified school domain, else Billanta staff look; a school abroad always
+ * waits for them the first time.
  */
-export function ApplyForm() {
+export function ApplyForm({ countries, initialCountry }: { countries: ApplyCountry[]; initialCountry: string }) {
   const t = useTranslations('classroom.apply');
   const tErr = useTranslations('classroom.errors');
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const [country, setCountry] = useState<'CZ' | 'SK'>('CZ');
+  const [country, setCountry] = useState(initialCountry);
+  const home = country === 'CZ' || country === 'SK';
+  const idLabel = countries.find((c) => c.code === country)?.idLabel ?? null;
   const [ico, setIco] = useState('');
   const [schoolName, setSchoolName] = useState('');
   const [address, setAddress] = useState('');
@@ -28,6 +39,7 @@ export function ApplyForm() {
 
   async function lookup() {
     setLooking(true);
+    if (country !== 'CZ' && country !== 'SK') return;
     const result = await lookupCompanyById(ico, country);
     setLooking(false);
     if (!result.ok) return;
@@ -41,7 +53,8 @@ export function ApplyForm() {
     start(async () => {
       const result = await applyAsTeacher({
         country,
-        ico: ico.replace(/\s+/g, ''),
+        // At home the IČO; abroad an optional ID, which the backend normalises.
+        ico: home ? ico.replace(/\s+/g, '') : ico.trim() || undefined,
         schoolName: schoolName.trim(),
         level: String(form.get('level')),
         address: address.trim() || undefined,
@@ -66,32 +79,48 @@ export function ApplyForm() {
         <p className="mt-1 text-sm text-muted-foreground">{t('intro')}</p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-[8rem_1fr]">
+      <div className="grid gap-3 sm:grid-cols-[12rem_1fr]">
         <label className="block text-sm font-medium">
           {t('country')}
-          <select value={country} onChange={(e) => setCountry(e.target.value === 'SK' ? 'SK' : 'CZ')} className={`${inputClass} mt-1`}>
-            <option value="CZ">{t('countryCZ')}</option>
-            <option value="SK">{t('countrySK')}</option>
+          <select value={country} onChange={(e) => setCountry(e.target.value)} className={`${inputClass} mt-1`}>
+            {countries.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.name}
+              </option>
+            ))}
           </select>
         </label>
-        <label className="block text-sm font-medium">
-          {t('ico')}
-          <span className="mt-1 flex gap-2">
-            <input
-              value={ico}
-              onChange={(e) => setIco(e.target.value)}
-              onBlur={() => /^\d{8}$/.test(ico.replace(/\s+/g, '')) && !schoolName && void lookup()}
-              inputMode="numeric"
-              required
-              pattern="\s*\d{6,8}\s*"
-              className={inputClass}
-            />
-            <button type="button" onClick={() => void lookup()} disabled={looking} className={buttonClass.secondary}>
-              {t('lookup')}
-            </button>
-          </span>
-        </label>
+        {home ? (
+          <label className="block text-sm font-medium">
+            {t('ico')}
+            <span className="mt-1 flex gap-2">
+              <input
+                value={ico}
+                onChange={(e) => setIco(e.target.value)}
+                onBlur={() => /^\d{8}$/.test(ico.replace(/\s+/g, '')) && !schoolName && void lookup()}
+                inputMode="numeric"
+                required
+                pattern="\s*\d{6,8}\s*"
+                className={inputClass}
+              />
+              <button type="button" onClick={() => void lookup()} disabled={looking} className={buttonClass.secondary}>
+                {t('lookup')}
+              </button>
+            </span>
+          </label>
+        ) : (
+          <label className="block text-sm font-medium">
+            {idLabel ? t('officialId', { label: idLabel }) : t('officialIdGeneric')}
+            <input value={ico} onChange={(e) => setIco(e.target.value)} maxLength={60} className={`${inputClass} mt-1`} />
+            <span className="mt-1 block text-xs font-normal text-muted-foreground">{t('officialIdHint')}</span>
+          </label>
+        )}
       </div>
+      {!home && (
+        <Banner tone="info" title={t('abroad.title')}>
+          {t('abroad.body')}
+        </Banner>
+      )}
       <label className="block text-sm font-medium">
         {t('schoolName')}
         <input value={schoolName} onChange={(e) => setSchoolName(e.target.value)} required maxLength={200} className={`${inputClass} mt-1`} />
@@ -113,7 +142,8 @@ export function ApplyForm() {
         </label>
         <label className="block text-sm font-medium">
           {t('webUrl')}
-          <input name="webUrl" type="url" maxLength={300} placeholder="https://" className={`${inputClass} mt-1`} />
+          {/* Without a registry, the website is what staff check a school abroad against. */}
+          <input name="webUrl" type="url" required={!home} maxLength={300} placeholder="https://" className={`${inputClass} mt-1`} />
         </label>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">

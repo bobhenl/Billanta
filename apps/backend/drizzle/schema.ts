@@ -2604,8 +2604,10 @@ export const classroomSchools = pgTable(
   "classroom_schools",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    country: char("country", { length: 2 }).$type<"CZ" | "SK">().notNull(),
-    ico: varchar("ico", { length: 12 }).notNull(),
+    // CZ, SK or an open pack country (migration 0153).
+    country: char("country", { length: 2 }).notNull(),
+    // IČO for CZ / SK; elsewhere the school's own official ID, or none.
+    ico: varchar("ico", { length: 40 }),
     name: text("name").notNull(),
     level: text("level").$type<ClassroomSchoolLevel>().notNull(),
     legalForm: text("legal_form"),

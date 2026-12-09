@@ -25,8 +25,8 @@ async function call<T>(path: string, method: string, body?: unknown): Promise<Se
 const cls = (id: string) => `/classes/${encodeURIComponent(id)}`;
 
 export interface ApplyInput {
-  country: 'CZ' | 'SK';
-  ico: string;
+  country: string;
+  ico?: string;
   schoolName: string;
   level: string;
   legalForm?: string;

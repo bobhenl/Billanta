@@ -6,6 +6,7 @@ import { CzOnlyNotice } from '@/components/public-tools/parts';
 import { LessonPrintButtons } from '@/components/school-lessons/print-buttons';
 import { LessonWorksheet } from '@/components/school-lessons/worksheet';
 import { LessonCountryQuiz } from '@/components/school-lessons/country-quiz';
+import { LessonAbroadNote } from '@/components/schools-abroad';
 import { LOCALE_INFO, type AppLocale } from '@/i18n/locales';
 import { lessonCountryQuestions } from '@/lib/lesson-country-quiz';
 import { Link } from '@/i18n/navigation';
@@ -28,6 +29,9 @@ import { buttonClass } from '@/lib/ui-classes';
 type Params = { locale: string; slug: string };
 
 const HUB = '/for-schools/lessons';
+
+/** The "same exercise for another country" section, which the note for a class abroad links to. */
+const COUNTRY_EXERCISE = 'country-exercise';
 
 const EDUCATIONAL_LEVEL: Record<LessonTrack, string> = {
   basic: 'lower secondary',
@@ -58,9 +62,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return publicPageMetadata({ locale, path: `${HUB}/${slug}`, title: content.title, description: content.metaDescription, locales: lessonTextLocales(lesson) });
 }
 
-function Section({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
+function Section({ title, children, className, id }: { title: string; children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <section className={className}>
+    <section id={id} className={className}>
       <h2 className="text-xl font-semibold">{title}</h2>
       <div className="mt-3 space-y-3 text-sm leading-relaxed text-foreground/90">{children}</div>
     </section>
@@ -171,6 +175,7 @@ export default async function SchoolLessonPage({ params }: { params: Promise<Par
           <h1 className="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{c.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{c.lead}</p>
           <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{t('lawBasis')}</p>
+          <LessonAbroadNote quizAnchor={quizInitial ? COUNTRY_EXERCISE : null} className="mt-4" />
         </div>
       </div>
 
@@ -248,7 +253,7 @@ export default async function SchoolLessonPage({ params }: { params: Promise<Par
         </Section>
 
         {quizInitial && (
-          <Section title={t('country.title')} className="print:break-before-page">
+          <Section id={COUNTRY_EXERCISE} title={t('country.title')} className="scroll-mt-24 print:break-before-page">
             <p>{t('country.lead')}</p>
             <LessonCountryQuiz
               slug={slug}

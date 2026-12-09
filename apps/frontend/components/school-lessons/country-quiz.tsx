@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useMarketingCountry } from '@/components/marketing-country';
 import { useIsTeacher } from '@/lib/use-is-teacher';
 import type { LessonCountryQuestions } from '@/lib/lesson-country-quiz';
 import { inputClass } from '@/lib/ui-classes';
@@ -30,7 +31,13 @@ export function LessonCountryQuiz({
   labels: CountryQuizLabels;
 }) {
   const [code, setCode] = useState(initial);
+  const [picked, setPicked] = useState(false);
   const teacher = useIsTeacher();
+  // A teacher from one of the listed countries starts on their own, unless they already picked another.
+  const { chosen } = useMarketingCountry(initial);
+  useEffect(() => {
+    if (!picked && chosen && countries.some((c) => c.code === chosen)) setCode(chosen);
+  }, [chosen, picked, countries]);
   const [answers, setAnswers] = useState<Record<string, string[] | null>>({});
   const current = countries.find((c) => c.code === code) ?? countries[0]!;
 
@@ -53,7 +60,14 @@ export function LessonCountryQuiz({
     <>
       <label className="block max-w-xs print:hidden">
         <span className="text-sm font-medium">{labels.pick}</span>
-        <select className={`${inputClass} mt-1`} value={current.code} onChange={(e) => setCode(e.target.value)}>
+        <select
+          className={`${inputClass} mt-1`}
+          value={current.code}
+          onChange={(e) => {
+            setPicked(true);
+            setCode(e.target.value);
+          }}
+        >
           {countries.map((c) => (
             <option key={c.code} value={c.code}>
               {c.label}

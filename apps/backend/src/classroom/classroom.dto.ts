@@ -1,6 +1,8 @@
 import { createZodDto } from "nestjs-zod";
+import { isEnabledCountry, isLegacyCountry } from "@faktur/cz-compliance";
 import { z } from "zod";
 import { DEMO_KINDS } from "../demo/dataset";
+import { extraCountries } from "../tenants/country-change";
 import { enabledModulesSchema } from "../tenants/modules";
 import { ACCOUNTANT_MODES } from "./accountants";
 import { CLASSROOM_TRACKS, SCHOOL_LEVELS } from "./tracks";
@@ -17,25 +19,61 @@ export function isWebUrl(value: string): boolean {
   }
 }
 
-export const applySchema = z.object({
-  country: z.enum(["CZ", "SK"]),
-  ico: z.string().trim().regex(/^\d{6,8}$/),
-  schoolName: text(200),
-  level: z.enum(SCHOOL_LEVELS),
-  legalForm: z.string().trim().max(120).optional(),
-  address: z.string().trim().max(300).optional(),
-  webUrl: z
-    .string()
-    .trim()
-    .max(300)
-    .refine((v) => v === "" || isWebUrl(v), "invalid_url")
-    .transform((v) => v || undefined)
-    .optional(),
-  name: text(120),
-  subject: z.string().trim().max(120).optional(),
-  expectedStudents: z.number().int().min(1).max(2000).optional(),
-  acceptTerms: z.literal(true),
-});
+/**
+ * A school's official ID outside Czechia and Slovakia, kept as letters and
+ * digits only so the same number typed with spaces or dashes finds the same
+ * school. Null when empty; undefined when it is not an ID at all.
+ */
+export function normalizeSchoolId(raw: string | undefined): string | null | undefined {
+  const value = (raw ?? "").toUpperCase().replace(/[\s./-]+/g, "");
+  if (!value) return null;
+  return /^[A-Z0-9]{2,40}$/.test(value) ? value : undefined;
+}
+
+/**
+ * The teacher application. CZ and SK schools come by IČO, which the registry
+ * lookup fills in. A school from another open country (EXTRA_COUNTRIES) has
+ * no registry here: it gives its website and, if it has one, an official ID,
+ * and always waits for staff unless it matches a school they verified.
+ */
+export const applySchema = z
+  .object({
+    country: z
+      .string()
+      .trim()
+      .transform((v) => v.toUpperCase()),
+    ico: z.string().trim().max(60).optional(),
+    schoolName: text(200),
+    level: z.enum(SCHOOL_LEVELS),
+    legalForm: z.string().trim().max(120).optional(),
+    address: z.string().trim().max(300).optional(),
+    webUrl: z
+      .string()
+      .trim()
+      .max(300)
+      .refine((v) => v === "" || isWebUrl(v), "invalid_url")
+      .transform((v) => v || undefined)
+      .optional(),
+    name: text(120),
+    subject: z.string().trim().max(120).optional(),
+    expectedStudents: z.number().int().min(1).max(2000).optional(),
+    acceptTerms: z.literal(true),
+  })
+  .superRefine((v, ctx) => {
+    // Read per request, like onboarding, so opening a country needs no restart of this check.
+    if (!isEnabledCountry(v.country, extraCountries())) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["country"], message: "classroom_country_not_supported" });
+      return;
+    }
+    if (isLegacyCountry(v.country)) {
+      if (!/^\d{6,8}$/.test(v.ico ?? "")) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["ico"], message: "classroom_invalid_ico" });
+      return;
+    }
+    if (normalizeSchoolId(v.ico) === undefined) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["ico"], message: "classroom_invalid_school_id" });
+    // Without a registry the website is what staff check the school against.
+    if (!v.webUrl) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["webUrl"], message: "classroom_website_required" });
+  })
+  .transform((v) => ({ ...v, ico: isLegacyCountry(v.country) ? v.ico! : (normalizeSchoolId(v.ico) ?? null) }));
 export class ApplyDto extends createZodDto(applySchema) {}
 
 export const inviteSchema = z.object({ email: z.string().trim().toLowerCase().email().max(320) });

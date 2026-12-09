@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
@@ -45,7 +45,7 @@ export function AudienceActions({ primary, secondary, className }: { primary: Au
 }
 
 /** Headline, one lead line and the page's single primary action. */
-export function AudienceHero({ title, lead, primary, secondary }: { title: string; lead: string; primary: AudienceAction; secondary?: AudienceAction | null }) {
+export function AudienceHero({ title, lead, primary, secondary }: { title: string; lead: ReactNode; primary: AudienceAction; secondary?: AudienceAction | null }) {
   return (
     <>
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
