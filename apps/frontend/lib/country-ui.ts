@@ -1,11 +1,26 @@
 // Client-safe (no next/headers): what the dashboard offers a company of a
 // given tax country. Every rule reads the country pack (countryFeatures,
 // taxIdLabel) so a new pack country needs no change here.
-import { countryFeatures, czSkAppsOn, homeMarketCountries, isLegacyCountry, taxIdLabel, type CountryPrefs } from '@faktur/cz-compliance';
+import { countryFeatures, czSkAppsOn, homeMarketCountries, isLegacyCountry, sampleNames, taxIdLabel, type CountryPrefs } from '@faktur/cz-compliance';
 import type { CompanyRegistry } from '@/components/registry-picker';
 import { registryForCountry } from './company-lookup';
 
 const upper = (code: string | null | undefined) => (code ?? '').trim().toUpperCase();
+
+/** Domain of placeholder addresses and hosts: the Czech one at home, the neutral one elsewhere. */
+export const exampleDomain = (country: string): string => (isLegacyCountry(country) ? 'example.cz' : 'example.com');
+
+/**
+ * Invented names for a "your name or company name" placeholder in a pack
+ * country (Jonas Weber / Birkenfeld Webdesign GmbH), so the legal form is the
+ * local one. Null for CZ / SK, which keep their own wording (Jan Novák nebo
+ * Novák s.r.o.).
+ */
+export function namePlaceholderParts(country: string): { person: string; company: string } | null {
+  if (isLegacyCountry(country)) return null;
+  const names = sampleNames(upper(country));
+  return { person: names.freelancer.name, company: names.company.name };
+}
 
 /**
  * The label in front of a party's company or VAT ID on a detail row. A Czech

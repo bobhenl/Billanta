@@ -988,7 +988,8 @@
       "dicLabel": "VAT ID",
       "reverseChargeLabelGeneric": "Reverse charge",
       "reverseChargeHintGeneric": "Enter the amount without VAT. You declare and deduct the VAT yourself in your VAT return.",
-      "reverseChargeRequiredHintGeneric": "For reverse charge, keep the supplier's VAT ID and the document number."
+      "reverseChargeRequiredHintGeneric": "For reverse charge, keep the supplier's VAT ID and the document number.",
+      "dicLabelGeneric": "VAT ID"
     },
     "noTenant": "Set up your company first.",
     "loadError": "Could not load expenses",
@@ -1918,7 +1919,8 @@
         },
         "company": {
           "title": "Business details",
-          "description": "Address, company ID, bank account"
+          "description": "Address, company ID, bank account",
+          "descriptionGeneric": "Address, company IDs, bank account"
         },
         "team": {
           "title": "Team",
@@ -2023,7 +2025,8 @@
         },
         "payoutImports": {
           "title": "Platform payouts",
-          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…",
+          "descriptionGeneric": "Tebex, BuiltByBit, Paddle, Gumroad…"
         },
         "connectedApps": {
           "title": "Connected apps",
@@ -2462,7 +2465,8 @@
         "refused": "Only the company owner can change this.",
         "summaryOwn": "only own: {list}",
         "summaryEditOwn": "edits only own: {list}"
-      }
+      },
+      "emailExampleUser": "accountant"
     },
     "exports": {
       "title": "Accountant exports",
@@ -2974,15 +2978,18 @@
         },
         "flatTax": {
           "title": "Flat-tax freelancer",
-          "description": "No expense tracking, with bank payment matching and quotes."
+          "description": "No expense tracking, with bank payment matching and quotes.",
+          "titleGeneric": "Freelancer"
         },
         "tradesman": {
           "title": "Sole trader with expenses",
-          "description": "Invoices, expenses and receipts, bank and quotes."
+          "description": "Invoices, expenses and receipts, bank and quotes.",
+          "titleGeneric": "Sole trader with expenses"
         },
         "withAccountant": {
           "title": "Company with an accountant",
-          "description": "Everything including exports for the accountant (Pohoda, Money S3, CSV)."
+          "description": "Everything including exports for the accountant (Pohoda, Money S3, CSV).",
+          "descriptionGeneric": "Everything including exports for your accountant (CSV)."
         },
         "eshop": {
           "title": "E-shop",
@@ -3005,7 +3012,8 @@
         },
         "reports": {
           "title": "Accountant exports",
-          "description": "CSV, Pohoda and Money S3 XML per month, quarter or year."
+          "description": "CSV, Pohoda and Money S3 XML per month, quarter or year.",
+          "descriptionGeneric": "CSV exports for your accountant per month, quarter or year."
         },
         "ai": {
           "title": "AI assistant",
@@ -3814,7 +3822,12 @@
         "submit": "Create company",
         "creating": "Creating…",
         "nameHint": "For a sole trader, your own name is enough.",
-        "buySlots": "Add 10 more company slots"
+        "buySlots": "Add 10 more company slots",
+        "titleGeneric": "Add another business",
+        "namePlaceholderGeneric": "{person} or {company}",
+        "nameHintGeneric": "Self-employed? Your own name is enough.",
+        "countryLabel": "Country of registration",
+        "countryHint": "It sets taxes, currency and registers. It can't change after the first issued invoice."
       },
       "errors": {
         "generic": "Something went wrong. Please try again.",
@@ -3823,7 +3836,8 @@
         "name_too_long": "The name is too long.",
         "tos_required": "Please accept the terms.",
         "tenant_limit": "You have reached the limit of {max} owned companies."
-      }
+      },
+      "titleGeneric": "My businesses"
     },
     "numbering": {
       "title": "Document numbering",
@@ -4420,7 +4434,8 @@
         "hint": "The company register searched first when you add a customer. It applies to everyone in the company, in place of what each browser remembers.",
         "auto": "Automatic (by your country)"
       }
-    }
+    },
+    "notAvailableIn": "This part isn't available for companies in {country}."
   },
   "billing": {
     "title": "Plan and billing",
@@ -4703,7 +4718,9 @@
       "aboutYouLegend": "About you (optional)",
       "managesClientsLabel": "I keep the books for clients",
       "isTeacherLabel": "I am a teacher",
-      "trialNote": "{days, plural, one {# day} other {# days}} of {plan} free, no card. It starts once you enter your company ID (IČO), then you carry on with the Free plan."
+      "trialNote": "{days, plural, one {# day} other {# days}} of {plan} free, no card. It starts once you enter your company ID (IČO), then you carry on with the Free plan.",
+      "companyNamePlaceholderGeneric": "{person} or {company}",
+      "companyNameHintGeneric": "Self-employed? Your own name is enough. You add your company IDs and billing details in the next step."
     },
     "login": {
       "title": "Log in",
@@ -6214,7 +6231,8 @@
       "previewPdf": "PDF preview (draft, without number and payment QR)",
       "ksefHint": "The invoice as an FA(3) file. Upload it yourself in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta does not send it to KSeF.",
       "hybridPdfHint": "The invoice PDF with the e-invoice XML (EN 16931) inside. A German customer accepts it as an e-invoice and reads the data automatically. XRECHNUNG profile for public buyers with a Leitweg-ID.",
-      "makeRecurring": "Make recurring"
+      "makeRecurring": "Make recurring",
+      "ublHintGeneric": "Also as a UBL e-invoice file (Peppol BIS 3.0). Sending over the Peppol network is in the works."
     },
     "confirm": {
       "back": "Back",
@@ -6468,7 +6486,8 @@
         "precedingMissing": "the credit note does not reference the original invoice it corrects"
       },
       "sealedTitle": "This document can’t be sent over Peppol",
-      "sealed": "It contains data encrypted in your browser. The law requires the sent e-invoice (XML) to stay archived on the server in readable form, which isn’t possible for an encrypted document. Send it by email or link; only documents without encrypted data go over Peppol."
+      "sealed": "It contains data encrypted in your browser. The law requires the sent e-invoice (XML) to stay archived on the server in readable form, which isn’t possible for an encrypted document. Send it by email or link; only documents without encrypted data go over Peppol.",
+      "introGeneric": "You may want to send this as a UBL e-invoice over the Peppol network. An access point would reject or flag it because of:"
     },
     "requirements": {
       "title": "Fill in the mandatory details before issuing",
