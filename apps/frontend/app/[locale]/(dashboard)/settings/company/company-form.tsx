@@ -467,7 +467,7 @@ export function CompanyForm({
         </div>
       </Section>
 
-      <Section icon={CreditCard} title={t('sections.bank')} hint={t('sections.bankHint')}>
+      <Section id="bank" icon={CreditCard} title={t('sections.bank')} hint={t('sections.bankHint')}>
         <div className="grid gap-3 sm:grid-cols-4">
           {/* Account number and bank code are the Czech / Slovak domestic form; a pack country pays by IBAN. */}
           {!pack && (
@@ -515,7 +515,8 @@ export function CompanyForm({
   );
 }
 
-function Section({ icon: Icon, title, hint, children }: { icon: typeof Building2; title: string; hint?: string; children: React.ReactNode }) {
+/** `id` is a link target (the dashboard's "První kroky" link straight to the bank account). */
+function Section({ id, icon: Icon, title, hint, children }: { id?: string; icon: typeof Building2; title: string; hint?: string; children: React.ReactNode }) {
   const heading = (
     <h2 className="flex items-center gap-2 font-bold">
       <Icon className="h-4 w-4 text-primary" />
@@ -523,7 +524,7 @@ function Section({ icon: Icon, title, hint, children }: { icon: typeof Building2
     </h2>
   );
   return (
-    <section className="rounded-xl border border-border bg-card p-4 sm:p-5">
+    <section id={id} className="scroll-mt-24 rounded-xl border border-border bg-card p-4 sm:p-5">
       {/* The section explanation hides behind (i) so the form stays one screen shorter. */}
       {hint ? <InfoHint hint={hint}>{heading}</InfoHint> : heading}
       <div className="mt-3">{children}</div>

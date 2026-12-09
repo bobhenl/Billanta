@@ -29,6 +29,7 @@ const dashboardConfigSchema = z
     fxCurrencies: z.array(z.string().regex(/^[A-Z]{3}$/)).max(12).nullable(),
     taxAmounts: z.record(z.string().max(32), z.number().nonnegative().max(10_000_000)).nullable(),
     reportKpis: z.array(z.string().max(32)).max(24).nullable(),
+    showFirstSteps: z.boolean().nullable(),
   })
   .partial();
 

@@ -53,6 +53,8 @@ export const DEFAULT_DASHBOARD_CONFIG = {
   taxAmounts: null as Record<string, number> | null,
   // KPI cards on the reports page (frontend ids); null = picked from what the company uses.
   reportKpis: null as string[] | null,
+  // The "První kroky" checklist; false once the member hid it (it also hides itself when every step is done).
+  showFirstSteps: true,
 };
 
 /** "Due soon" = issued, not yet overdue, due within this many days. */
