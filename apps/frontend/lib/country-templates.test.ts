@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { countryTemplateFor, countryTemplateName, countryTemplates, countryTemplateSample } from './country-templates';
+import { taxForms } from './tax-names';
 
 const DAY = '2026-12-09';
 const slugs = (c: string) => countryTemplates(c)?.map((x) => `${x.slug}:${x.kind}`);
@@ -10,7 +11,7 @@ const msgs = Object.fromEntries(['cs', 'sk', 'en'].map((l) => [l, JSON.parse(rea
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? `{${k}}`);
 const name = (c: string, slug: string, lang: string) => {
   const tpl = countryTemplateFor(c, slug)!;
-  const n = countryTemplateName(c, tpl.kind, lang);
+  const n = countryTemplateName(c, tpl.kind, lang, msgs[lang].taxNames);
   return fill(msgs[lang].countryTemplates.names[n.key], n.values);
 };
 // Czech and Slovak VAT terms that must not reach a visitor from another country.
@@ -48,6 +49,27 @@ describe('invoice templates by country', () => {
   it('offers only a plain invoice where there is no consumption tax, and no untaxed variant without a threshold', () => {
     assert.deepEqual(slugs('HK'), ['non-vat-payer:plain', 'proforma-invoice:proforma', 'credit-note:creditNote']);
     assert.equal(countryTemplateFor('KR', 'non-vat-payer'), null);
+  });
+
+  it('declines a translated tax name in Czech and Slovak and keeps an acronym as it is', () => {
+    assert.equal(name('US', 'vat-payer', 'cs'), 'Faktura s daní z prodeje (sales tax)');
+    assert.equal(name('US', 'non-vat-payer', 'cs'), 'Faktura bez daně z prodeje (sales tax)');
+    assert.equal(name('US', 'vat-payer', 'sk'), 'Faktúra s daňou z predaja (sales tax)');
+    assert.equal(name('US', 'non-vat-payer', 'sk'), 'Faktúra bez dane z predaja (sales tax)');
+    assert.equal(name('AU', 'non-vat-payer', 'cs'), 'Faktura bez GST');
+    assert.equal(name('DE', 'vat-payer', 'cs'), 'Faktura s VAT (Umsatzsteuer)');
+    assert.equal(name('GB', 'non-vat-payer', 'sk'), 'Faktúra bez VAT');
+  });
+
+  it('fills every tax placeholder of the template texts', () => {
+    for (const lang of ['en', 'cs', 'sk'])
+      for (const c of ['US', 'AU', 'DE', 'GB', 'LI'])
+        for (const x of countryTemplates(c)!) {
+          const v = { ...taxForms(c, lang, msgs[lang].taxNames), country: 'X' };
+          const m = msgs[lang].countryTemplates;
+          for (const text of [m.leads[x.kind], m.when[x.kind], m.unregisteredNote].filter(Boolean))
+            assert.doesNotMatch(fill(text, v), /\{tax/, `${c} ${x.kind} ${lang}`);
+        }
   });
 
   it('names every template without Czech or Slovak terms, in all three languages', () => {

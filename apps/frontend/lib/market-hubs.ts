@@ -71,3 +71,16 @@ export function sectionTabs(kind: 'calculators' | 'guides', locale: string): (Se
     ...tools.filter((x) => isPublishedIn(x, locale)).map((x) => ({ href: `/${kind}/${x.slug}`, slug: x.slug, homeMarket: isHomeMarketResource(scope, x.slug), key: x.key }))
   ];
 }
+
+/**
+ * The "Related" links under a calculator or guide (RelatedTools): the other
+ * pages published in `locale`, without `current`. Abroad only the ones for a
+ * business anywhere; the visitor's own country's pages come from the country
+ * box above the list, and the Czech and Slovak ones stay on the hubs.
+ */
+export function relatedTools(locale: string, current: string, abroad: boolean): { calculators: Calculator[]; guides: Guide[] } {
+  const calculators = CALCULATORS.filter((c) => c.slug !== current && isPublishedIn(c, locale));
+  const guides = GUIDES.filter((g) => g.slug !== current && isPublishedIn(g, locale));
+  if (!abroad) return { calculators, guides };
+  return { calculators: calculators.filter((c) => !calculatorIsHomeMarket(c)), guides: guides.filter((g) => !guideIsHomeMarket(g)) };
+}

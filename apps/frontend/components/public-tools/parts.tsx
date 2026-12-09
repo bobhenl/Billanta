@@ -3,8 +3,8 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { CreateInvoiceLink } from '@/components/marketing-account-links';
 import { ByVisitorMarket, CountryResourcesBox } from '@/components/country-resources';
-import { calculatorIsHomeMarket, guideIsHomeMarket } from '@/lib/market-hubs';
-import { CALCULATORS, GUIDES, isPublishedIn, type Calculator, type Guide } from '@/lib/public-tools';
+import { relatedTools } from '@/lib/market-hubs';
+import { type Calculator, type Guide } from '@/lib/public-tools';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -185,18 +185,10 @@ export async function InvoiceCta({ title, text, templates = false }: { title?: s
  */
 export async function RelatedTools({ current }: { current: string }) {
   const locale = await getLocale();
-  const calculators = CALCULATORS.filter((c) => c.slug !== current && isPublishedIn(c, locale));
-  const guides = GUIDES.filter((g) => g.slug !== current && isPublishedIn(g, locale));
   return (
     <ByVisitorMarket
-      home={<RelatedToolsList calculators={calculators} guides={guides} />}
-      abroad={
-        <RelatedToolsList
-          calculators={calculators.filter((c) => !calculatorIsHomeMarket(c))}
-          guides={guides.filter((g) => !guideIsHomeMarket(g))}
-          abroad
-        />
-      }
+      home={<RelatedToolsList {...relatedTools(locale, current, false)} />}
+      abroad={<RelatedToolsList {...relatedTools(locale, current, true)} abroad />}
     />
   );
 }

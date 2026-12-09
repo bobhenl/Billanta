@@ -8,6 +8,7 @@ import {
   smallBusinessNote,
   type CountryInvoiceSample
 } from '@faktur/cz-compliance';
+import { taxForms, type TaxPhrases } from './tax-names';
 
 /**
  * The invoice templates a visitor from a pack country gets on
@@ -57,30 +58,18 @@ export function countryTemplateFor(country: string, slug: string): CountryTempla
 }
 
 /**
- * The pack's tax name as it reads inside a sentence ("Invoice with sales
- * tax"): a capital that only starts a sentence goes, an acronym (VAT, GST)
- * stays. Empty for a country without the tax.
- */
-export function templateTaxName(country: string, lang: string): string {
-  const pack = countryPack(country);
-  if (!pack || pack.indirectTax.kind === 'none') return '';
-  const name = localized(pack.indirectTax.name, lang);
-  return /^\p{Lu}\p{Ll}/u.test(name) ? name[0]!.toLowerCase() + name.slice(1) : name;
-}
-
-/**
  * Message key (in `countryTemplates.names`) and values for a template's name:
  * the title the law prescribes where it is not just "Invoice" (AU "Tax
- * invoice", LT "VAT invoice"), else a name built from the pack's tax name.
+ * invoice", LT "VAT invoice"), else a name built from the pack's tax name in
+ * the case the sentence needs (lib/tax-names.ts).
  */
-export function countryTemplateName(country: string, kind: CountryTemplateKind, lang: string): { key: string; values: Record<string, string> } {
+export function countryTemplateName(country: string, kind: CountryTemplateKind, lang: string, phrases: TaxPhrases): { key: string; values: Record<string, string> } {
   const pack = countryPack(country);
-  const tax = templateTaxName(country, lang);
   if (kind === 'registered') {
     const title = pack?.invoice.title?.standard;
     if (title && title.en.trim().toLowerCase() !== 'invoice') return { key: 'titled', values: { title: localized(title, lang) } };
   }
-  return { key: kind, values: { tax } };
+  return { key: kind, values: taxForms(country, lang, phrases) };
 }
 
 export type CountryTemplateSample = CountryInvoiceSample & {
