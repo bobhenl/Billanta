@@ -1066,7 +1066,10 @@ export class InvoicePdfService {
     // A pack country names its IDs its own way (Handelsregister, USt-IdNr., NIP…); CZ/SK keep IČO / DIČ.
     const pack = !isLegacyCountry(sellerCountry);
     const ownLabel = (column: "ico" | "dic") => (pack ? taxIdLabel(sellerCountry, column, lang) : null) ?? t[column];
-    const buyerLabel = (column: "ico" | "dic") => (pack && buyerCountry ? taxIdLabel(buyerCountry, column, lang) : null) ?? t[column];
+    // The buyer's IDs are named by the buyer's country whoever sells: a Czech seller's German buyer
+    // has a USt-IdNr., not an IČO / DIČ.
+    const buyerLabel = (column: "ico" | "dic") =>
+      (buyerCountry && !isLegacyCountry(buyerCountry) ? taxIdLabel(buyerCountry, column, lang) : null) ?? t[column];
     // The other IDs the pack asks for on the invoice (DE Steuernummer when there is no USt-IdNr.…).
     const extraIds = pack
       ? taxIdFields(sellerCountry)
