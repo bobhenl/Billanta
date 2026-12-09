@@ -222,11 +222,15 @@ export function ExpenseForm({
       if (data.contact) {
         setSupplierContactId(data.contact.id);
         setSupplierName(plainName(suppliers.find((c) => c.id === data.contact!.id)?.legalName ?? data.contact.legalName));
-        if (data.contact.ico) setSupplierIco(data.contact.ico);
+        if (data.contact.ico && /^\d{8}$/.test(data.contact.ico)) setSupplierIco(data.contact.ico);
       } else if (s.supplier.name) {
         pickSupplier(s.supplier.name);
       }
+      // The IČO field takes 8 digits only; a foreign company number (CRO,
+      // HRB, EIN) has no field here, but its VAT ID does.
       if (s.supplier.ico && /^\d{8}$/.test(s.supplier.ico)) setSupplierIco(s.supplier.ico);
+      const vatId = s.supplier.dic?.replace(/[\s.-]/g, '').toUpperCase();
+      if (vatId && /^[A-Z]{2}[0-9A-Z]{2,12}$/.test(vatId)) setSupplierDic(vatId);
       if (s.document_number) setDocumentNumber(s.document_number);
       if (s.variable_symbol) setVariableSymbol(s.variable_symbol.replace(/\D/g, '').slice(0, 10));
       if (s.description) setDescription(s.description);

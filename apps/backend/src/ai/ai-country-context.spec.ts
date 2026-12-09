@@ -142,6 +142,40 @@ describe("pack prompt", () => {
   });
 });
 
+describe("Ireland, Germany and Japan against Czechia", () => {
+  it("sends each country's own currency, rates, tax name, IDs and date separator", () => {
+    const ie = aiCountryContext(payer("IE"), DAY);
+    const de = aiCountryContext(payer("DE"), DAY);
+    const jp = aiCountryContext(payer("JP"), DAY);
+    const cz = aiCountryContext(payer("CZ"), DAY);
+    expect(ie).toMatchObject({ homeCurrency: "EUR", documentLanguage: "en", taxName: "VAT", standardVatRate: 23, dateOrder: "DMY", dateSeparator: "/" });
+    expect(ie.taxIdKinds.map((t) => t.label)).toEqual(expect.arrayContaining(["VAT number", "CRO number"]));
+    expect(de).toMatchObject({ standardVatRate: 19, dateSeparator: "." });
+    expect(jp).toMatchObject({ homeCurrency: "JPY", documentLanguage: "ja", numberLocale: "ja-JP", dateOrder: "YMD", dateSeparator: "/", euVat: false });
+    expect(jp.vatRates.map((r) => r.rate)).toEqual([10, 8, 0]);
+    expect(jp.inputLanguages[0]).toBe("ja");
+    expect(cz).toMatchObject({ homeCurrency: "CZK", taxName: "DPH", dateSeparator: "." });
+  });
+
+  it("writes a Japanese prompt with yen, 10 / 8 % and year-first dates, and no Czech", () => {
+    const prompt = packSystemPrompt(aiCountryContext(payer("JP"), DAY));
+    expect(prompt).toContain("Japan");
+    expect(prompt).toContain("Japanese");
+    expect(prompt).toContain("Default currency is JPY");
+    expect(prompt).toContain("10 % (standard), 8 % (reduced)");
+    expect(prompt).toContain("Y-M-D");
+    expect(prompt).not.toMatch(/Czech|Slovak|CZK|IČO|DPH/);
+  });
+
+  it("writes an Irish prompt with 23 % and the CRO number", () => {
+    const prompt = packSystemPrompt(aiCountryContext(payer("IE"), DAY));
+    expect(prompt).toContain("Ireland");
+    expect(prompt).toContain("23 % (standard)");
+    expect(prompt).toContain("CRO number");
+    expect(prompt).not.toMatch(/Czech|Slovak|CZK|IČO|DPH/);
+  });
+});
+
 describe("aiDraftReverseCharge / aiDraftDocumentFields", () => {
   it("ticks reverse charge for a German payer billing an Austrian VAT ID", () => {
     const de = aiCountryContext(payer("DE"), DAY);

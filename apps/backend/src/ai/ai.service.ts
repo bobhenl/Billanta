@@ -29,7 +29,7 @@ import { consumeWithPacks, packBalances, readUsage, refundSpent } from "../billi
 import { assertPlainFile } from "../vault/sealed-files";
 import { aiCountryContext, type AiCountryContext } from "./ai-country-context";
 import { applyPackRules, packContextLine, packSuggestionSchema, packSystemPrompt } from "./ai-pack-prompt";
-import { lookupBuyer } from "./buyer-lookup";
+import { findSavedContact, lookupBuyer } from "./buyer-lookup";
 import { receiptSchema, receiptSystemPrompt, type ReceiptSuggestion } from "./ai-receipt-prompt";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
@@ -317,7 +317,11 @@ export class AiService {
       await refund();
       throw mapAnthropicError(error, tenant.aiMode);
     }
-    const { contact } = await this.matchCustomer(db, { ico: parsed.supplier.ico, name: parsed.supplier.name });
+    // A pack company's supplier is matched to saved contacts only: its ID is
+    // not an IČO, so neither the 8-digit rule nor ARES applies.
+    const contact = ctx.legacy
+      ? (await this.matchCustomer(db, { ico: parsed.supplier.ico, name: parsed.supplier.name })).contact
+      : await findSavedContact(db, { companyId: parsed.supplier.ico, vatId: parsed.supplier.dic, name: parsed.supplier.name });
     return { suggestion: parsed, contact };
   }
 

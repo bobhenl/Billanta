@@ -18,6 +18,7 @@ import logging
 from fastapi import APIRouter, Header, HTTPException, Query, Request, status
 
 from app.config import get_settings
+from app.pipeline.country_pack import WHISPER_LANGUAGES
 from app.pipeline.errors import EmptyTranscriptError, MediaTooLargeError, PipelineError
 from app.pipeline.voice_to_invoice import WHISPER_MAX_BYTES, transcribe_audio
 
@@ -27,10 +28,7 @@ router = APIRouter(prefix="/internal", tags=["internal"])
 
 # Whisper language hints for the dashboard locales and the country packs'
 # document languages; anything else is left to auto-detection.
-LANGUAGES = {
-    "cs", "sk", "en", "de", "fr", "it", "es", "pt", "nl", "pl", "hu", "ro", "uk",
-    "sv", "da", "fi", "no", "nn", "et", "lv", "lt", "sl", "hr", "bg", "el", "mt",
-}
+LANGUAGES = WHISPER_LANGUAGES
 
 
 def _verify_internal_token(received: str | None) -> None:

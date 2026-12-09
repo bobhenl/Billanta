@@ -43,6 +43,8 @@ class AiCountryContext(_CamelModel):
     (`aiContext`, built by `apps/backend/src/ai/ai-country-context.ts`).
 
     `legacy` is true for CZ and SK, which keep their original prompt.
+    Keep the fields in step with the TS `AiCountryContext`: a field the
+    backend adds is ignored here until it is mirrored.
     """
 
     country: str
@@ -56,6 +58,8 @@ class AiCountryContext(_CamelModel):
     decimal_separator: str = "."
     group_separator: str = ","
     date_order: str = "DMY"
+    # "." de-DE, "/" en-IE and ja-JP; None from backends that predate it.
+    date_separator: str | None = None
     vat_payer: bool = False
     tax_kind: str = "vat"
     tax_name: str = "VAT"
@@ -138,16 +142,20 @@ class ExtractedInvoiceDraft(BaseModel):
     )
     counterparty_ico: str | None = Field(
         default=None,
-        description="IČO (Czech/Slovak business ID) if mentioned or inferable; "
-        "resolved/verified against ARES in enrich_with_ares().",
+        description="The customer's company registration number if mentioned "
+        "(IČO for CZ/SK, e.g. a CRO or Handelsregister number elsewhere); "
+        "verified against ARES or the country's register in enrich_buyer(). "
+        "Optional everywhere: a missing number is not an error.",
     )
     line_items: list[LineItem] = Field(default_factory=list)
+    # CZK only for old CZ backends; a pack tenant's draft is set to its own
+    # currency list in apply_country_rules().
     currency: str = Field(default="CZK", description="ISO 4217 currency code.")
     due_date_hint: str | None = Field(
         default=None,
-        description="Free-text due-date hint from the transcript (e.g. "
-        "'do 14 dnů', 'konec měsíce') — NOT a parsed date; the reviewer "
-        "resolves this to an actual due_date in the dashboard.",
+        description="Free-text due-date hint in the speaker's own words and "
+        "language – NOT a parsed date; the reviewer resolves this to an "
+        "actual due_date in the dashboard.",
     )
     notes: str | None = Field(default=None)
     # Only the country-pack prompt fills these; CZ/SK drafts leave them out.

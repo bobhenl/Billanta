@@ -32,7 +32,7 @@ import { CombinedAuthGuard } from "../auth/combined-auth.guard";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { RequireActiveSubscription } from "../billing/require-active-subscription.guard";
 import { parseIdempotencyKey } from "../common/idempotency";
-import { MAX_VOICE_NOTE_BYTES, voiceNoteType } from "../ai/voice-transcription";
+import { MAX_VOICE_NOTE_BYTES, VOICE_LANGUAGES, voiceLanguage, voiceNoteType } from "../ai/voice-transcription";
 import { assertMayDo } from "../tenancy/permissions";
 import { seesSplit, withoutSplit } from "./split-access";
 import { ApiKeySecretsInterceptor, refuseApiKey } from "./api-key-limits";
@@ -702,7 +702,7 @@ export class InvoicesController {
   @ApiBody({
     schema: {
       type: "object",
-      properties: { audio: { type: "string", format: "binary" }, language: { type: "string", enum: ["cs", "sk", "en"] } },
+      properties: { audio: { type: "string", format: "binary" }, language: { type: "string", enum: [...VOICE_LANGUAGES] } },
       required: ["audio"],
     },
   })
@@ -724,7 +724,7 @@ export class InvoicesController {
     return this.invoicesService.createVoiceDraft(
       req.tenantDb!,
       req.user!.tenantId,
-      { buffer: file.buffer, mimeType, language: language === "cs" || language === "sk" || language === "en" ? language : null },
+      { buffer: file.buffer, mimeType, language: voiceLanguage(language) },
       parseIdempotencyKey(idempotencyKey),
     );
   }

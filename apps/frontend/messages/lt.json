@@ -5661,8 +5661,8 @@
       "usingPlatform": "Naudojamas Billanta DI",
       "unavailable": "Užpildymas su DI neįjungtas.",
       "setup": "Nustatyti DI",
-      "hintGeneric": "Įrašykite arba padiktuokite sąskaitą savais žodžiais, pvz., „sąskaita Müller GmbH, PVM kodas DE123456789, 3 valandos konsultacijų po 150, terminas 14 dienų“. DI užpildo klientą (kur įmanoma, patikrintą įmonių registre arba VIES), eilutes, PVM tarifą ir apmokėjimo terminą. Kol nepatikrinsite ir neišsaugosite formos, niekas neišsaugoma.",
-      "placeholderGeneric": "pvz., sąskaita UAB Smith, 2× mokymai po 450, terminas 30 dienų"
+      "hintGeneric": "Įrašykite arba padiktuokite sąskaitą savais žodžiais, pvz., „sąskaita {customer}, {idLabel} {idValue}, 3 valandos konsultacijų po {price}, terminas 14 dienų“. DI užpildo klientą (kur įmanoma, patikrintą įmonių registre arba VIES), eilutes, PVM tarifą ir apmokėjimo terminą. Kol nepatikrinsite ir neišsaugosite formos, niekas neišsaugoma.",
+      "placeholderGeneric": "pvz., sąskaita {customer}, 2× mokymai po {price2}, terminas 30 dienų"
     },
     "customer": {
       "draftWithout": "Klientą galite pridėti vėliau. Juodraštį galima išsaugoti ir be jo, o klientui galite atsiųsti nuorodą jo duomenims užpildyti.",

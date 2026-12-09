@@ -3,7 +3,9 @@ import { revalidatePath } from 'next/cache';
 import { apiFetchRaw, NotSignedInError } from '@/lib/api-client';
 import { checkScope, failure, type SyncResult } from '@/lib/offline-sync-result';
 
-const LANGUAGES = new Set(['cs', 'sk', 'en']);
+// Any dashboard locale (de, ja…) is a Whisper hint; the backend's
+// voiceLanguage() drops the ones Whisper does not know.
+const LOCALE = /^[a-z]{2}(-[A-Za-z]{2})?$/;
 
 /**
  * Uploads one voice note from the offline outbox to
@@ -29,7 +31,7 @@ export async function POST(request: Request) {
 
     const body = new FormData();
     body.set('audio', audio, audio instanceof File ? audio.name : 'voice-note');
-    if (LANGUAGES.has(locale)) body.set('language', locale);
+    if (LOCALE.test(locale)) body.set('language', locale);
     const res = await apiFetchRaw('/api/v1/invoices/voice-drafts', {
       method: 'POST',
       headers: { 'Idempotency-Key': key },

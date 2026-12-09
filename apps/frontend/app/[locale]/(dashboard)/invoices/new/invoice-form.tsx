@@ -28,6 +28,7 @@ import { CopyFromInvoicePanel } from './copy-from-invoice';
 import { fetchExchangeRate, recentItems, saveInvoice, suggestInvoice, suggestItems } from './actions';
 import { isSealed, open, type VaultKey } from '@faktur/cz-compliance';
 import { docLanguageLabel } from '@/lib/doc-languages';
+import { aiPromptExample } from '@/lib/ai-examples';
 import { useVault } from '@/components/vault/vault-provider';
 import { ConfidentialText } from '@/components/vault/confidential-text';
 import { lookupPrefillByIco } from '@/lib/company-lookup-actions';
@@ -283,6 +284,8 @@ export function InvoiceForm({
   const [editReason, setEditReason] = useState(mode.kind === 'edit' ? mode.reason ?? '' : '');
   const { vatPayer } = defaults;
   const legacySeller = isLegacyCountry(sellerCountry);
+  // The AI box's example: customer, ID, tax and prices from the seller's own country.
+  const aiExample = legacySeller ? null : aiPromptExample(sellerCountry, locale);
   // A new line starts on the tax country's standard rate today (21 % CZ, 23 % SK, 19 % DE…).
   const defaultVat = String(defaultLineVatRate(sellerCountry, vatPayer, today()) ?? '');
   // A blank new invoice (no copy, no template; a chosen customer alone still
@@ -1145,7 +1148,7 @@ export function InvoiceForm({
                       if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && aiText.trim()) runAi();
                     }}
                     rows={2}
-                    placeholder={legacySeller ? t('ai.placeholder') : t('ai.placeholderGeneric')}
+                    placeholder={aiExample ? t('ai.placeholderGeneric', { ...aiExample }) : t('ai.placeholder')}
                     className={area}
                   />
                   <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -1175,7 +1178,7 @@ export function InvoiceForm({
                       />
                     )}
                     {/* The CZ / SK hint names ARES and CZK; other countries get one without them. */}
-                    <InfoHint hint={legacySeller ? t('ai.hint') : t('ai.hintGeneric')} rowClassName="text-xs text-muted-foreground">
+                    <InfoHint hint={aiExample ? t('ai.hintGeneric', { ...aiExample }) : t('ai.hint')} rowClassName="text-xs text-muted-foreground">
                       <span>{ai?.mode === 'own' ? t('ai.usingOwn') : t('ai.usingPlatform')}</span>
                     </InfoHint>
                   </div>

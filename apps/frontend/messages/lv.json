@@ -5661,8 +5661,8 @@
       "usingPlatform": "Tiek izmantots Billanta AI",
       "unavailable": "AI aizpildīšana nav ieslēgta.",
       "setup": "Iestatīt AI",
-      "hintGeneric": "Ierakstiet vai nodiktējiet rēķinu saviem vārdiem, piem., „rēķins Müller GmbH, PVN numurs DE123456789, 3 stundas konsultāciju pa 150, apmaksa 14 dienu laikā”. AI aizpilda klientu (pēc iespējas pārbaudītu uzņēmumu reģistrā vai VIES), pozīcijas, PVN likmi un apmaksas termiņu. Nekas netiek saglabāts, kamēr jūs veidlapu nepārbaudāt un nesaglabājat.",
-      "placeholderGeneric": "piem., rēķins SIA Kalniņš, 2× apmācība pa 450, apmaksa 30 dienu laikā"
+      "hintGeneric": "Ierakstiet vai nodiktējiet rēķinu saviem vārdiem, piem., „rēķins {customer}, {idLabel} {idValue}, 3 stundas konsultāciju pa {price}, apmaksa 14 dienu laikā”. AI aizpilda klientu (pēc iespējas pārbaudītu uzņēmumu reģistrā vai VIES), pozīcijas, PVN likmi un apmaksas termiņu. Nekas netiek saglabāts, kamēr jūs veidlapu nepārbaudāt un nesaglabājat.",
+      "placeholderGeneric": "piem., rēķins {customer}, 2× apmācība pa {price2}, apmaksa 30 dienu laikā"
     },
     "customer": {
       "draftWithout": "Klientu varat pievienot vēlāk. Melnrakstu var saglabāt arī bez klienta, un jūs varat nosūtīt klientam saiti, lai viņš aizpilda savus datus.",

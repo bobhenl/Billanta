@@ -25,7 +25,17 @@ LANGUAGE_NAMES = {
     "fi": "Finnish", "nb": "Norwegian", "no": "Norwegian", "et": "Estonian", "lv": "Latvian",
     "lt": "Lithuanian", "sl": "Slovenian", "hr": "Croatian", "bg": "Bulgarian", "el": "Greek",
     "ga": "Irish", "mt": "Maltese", "lb": "Luxembourgish", "rm": "Romansh",
+    "ja": "Japanese", "nn": "Norwegian", "is": "Icelandic", "ko": "Korean",
+    "zh": "Chinese", "th": "Thai", "ar": "Arabic", "mi": "Maori",
 }
+
+# Languages Whisper takes as a hint (ISO 639-1). Also used by the dashboard's
+# /internal/transcribe route.
+WHISPER_LANGUAGES = frozenset({
+    "cs", "sk", "en", "de", "fr", "it", "es", "pt", "nl", "pl", "hu", "ro", "uk",
+    "sv", "da", "fi", "no", "nn", "et", "lv", "lt", "sl", "hr", "bg", "el", "mt",
+    "ja", "ko", "zh", "th", "ar", "is", "mi",
+})
 
 RATE_KIND_NAMES = {
     "standard": "standard",
@@ -65,8 +75,24 @@ def number_example(ctx: AiCountryContext) -> str:
 def date_example(ctx: AiCountryContext) -> str:
     """5 December 2026 in the pack's date order (numeric, like Intl prints it)."""
     parts = {"D": "5", "M": "12", "Y": "2026"}
-    sep = "/" if ctx.date_order == "MDY" else ("-" if ctx.date_order == "YMD" else ".")
+    sep = ctx.date_separator or ("/" if ctx.date_order == "MDY" else ("-" if ctx.date_order == "YMD" else "."))
     return sep.join(parts[c] for c in ctx.date_order)
+
+
+def voice_prompt(ctx: AiCountryContext | None) -> str | None:
+    """Whisper `prompt` for a pack company: the tax name, ID formats and the
+    home currency, so "USt-IdNr. DE123456789" or "GST" come out spelled right.
+
+    A prompt only biases spelling; unlike a language hint it does not force a
+    language, so an English note from a German company still transcribes as
+    English. CZ / SK (no pack) send none, as before.
+    """
+    if ctx is None:
+        return None
+    words = [_tax_label(ctx)] if ctx.tax_kind != "none" else []
+    words += [f"{t.label} {t.example}" if t.example else t.label for t in ctx.tax_id_kinds]
+    words.append(ctx.home_currency)
+    return ", ".join(words) + "."
 
 
 def rate_rule(ctx: AiCountryContext) -> str:

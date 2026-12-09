@@ -5586,8 +5586,8 @@
       "usingPlatform": "Billanta AI を使用",
       "unavailable": "AI による自動入力はオンになっていません。",
       "setup": "AI を設定",
-      "hintGeneric": "請求内容を自分の言葉で入力または音声入力してください。例：「Müller GmbH 宛ての請求書、VAT 番号 DE123456789、コンサルティング 3 時間、単価 150、支払期限 14 日」。AI が取引先（可能な場合は商業登記簿または VIES で確認）、明細、VAT 税率、支払期日を入力します。内容を確認してフォームを保存するまで、何も保存されません。",
-      "placeholderGeneric": "例：Smith Ltd 宛ての請求書、研修 2 回 × 450、支払期限 30 日"
+      "hintGeneric": "請求内容を自分の言葉で入力または音声入力してください。例：「{customer} 宛ての請求書、{idLabel} {idValue}、コンサルティング 3 時間、単価 {price}、支払期限 14 日」。AI が取引先（{check, select, vies {可能な場合は VIES または商業登記簿で確認} register {可能な場合は商業登記簿で確認} other {保存済みの連絡先から検索}}）、明細、{hasTax, select, yes {{tax}の税率} other {金額}}、支払期日を入力します。内容を確認してフォームを保存するまで、何も保存されません。",
+      "placeholderGeneric": "例：{customer} 宛ての請求書、研修 2 回 × {price2}、支払期限 30 日"
     },
     "customer": {
       "draftWithout": "取引先は後から追加できます。取引先なしでも下書きを保存でき、取引先に情報入力用のリンクを送ることもできます。",

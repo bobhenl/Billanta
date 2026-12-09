@@ -60,6 +60,7 @@ from app.pipeline.country_pack import (
     apply_country_rules,
     build_pack_extraction_prompt,
     build_pack_extraction_schema,
+    voice_prompt,
 )
 from app.pipeline.limits import SlidingWindowLimiter
 from app.pipeline.schemas import (
@@ -540,6 +541,7 @@ async def transcribe_audio(
     *,
     mime_type: str,
     language: str | None = None,
+    prompt: str | None = None,
     settings: Settings | None = None,
 ) -> str:
     """Transcode (if needed) and transcribe a voice note to text.
@@ -575,6 +577,8 @@ async def transcribe_audio(
                     model="whisper-1",
                     file=wav_file,
                     **({"language": language} if language else {}),
+                    # Country vocabulary (tax name, ID formats), see voice_prompt().
+                    **({"prompt": prompt} if prompt else {}),
                 )
         except TranscriptionError:
             raise
@@ -966,7 +970,9 @@ async def orchestrate(
     audio_bytes = await download_media(channel, file_id=file_id, settings=settings)
 
     # Steps 4-5: transcoding + transcription (Whisper).
-    transcript = await transcribe_audio(audio_bytes, mime_type=mime_type, settings=settings)
+    transcript = await transcribe_audio(
+        audio_bytes, mime_type=mime_type, prompt=voice_prompt(tenant.pack), settings=settings
+    )
 
     # Step 6: structured extraction (GPT-4o), Pydantic-validated.
     extracted = await extract_invoice_data(transcript, tenant=tenant, settings=settings)

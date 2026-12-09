@@ -1,5 +1,20 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { transcribeVoiceNote, voiceNoteType } from "./voice-transcription";
+import { transcribeVoiceNote, voiceLanguage, voiceNoteType } from "./voice-transcription";
+
+describe("voiceLanguage", () => {
+  it("passes German and Japanese dashboards through, not only cs/sk/en", () => {
+    expect(voiceLanguage("de")).toBe("de");
+    expect(voiceLanguage("ja")).toBe("ja");
+    expect(voiceLanguage("en-IE")).toBe("en");
+    expect(voiceLanguage("cs")).toBe("cs");
+  });
+
+  it("leaves an unknown or missing language to detection", () => {
+    expect(voiceLanguage("xx")).toBeNull();
+    expect(voiceLanguage(undefined)).toBeNull();
+    expect(voiceLanguage("")).toBeNull();
+  });
+});
 
 describe("voiceNoteType", () => {
   it("drops the codec parameter that MediaRecorder adds", () => {

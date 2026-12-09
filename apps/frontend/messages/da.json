@@ -5661,8 +5661,8 @@
       "usingPlatform": "Bruger Billanta AI",
       "unavailable": "Udfyldning med AI er ikke slået til.",
       "setup": "Opsæt AI",
-      "hintGeneric": "Skriv eller indtal fakturaen med dine egne ord, f.eks. „faktura til Müller GmbH, momsnummer DE123456789, 3 timers rådgivning à 150, forfald om 14 dage“. AI udfylder kunden (tjekket i erhvervsregistret eller VIES, hvor det er muligt), linjerne, momssatsen og forfaldsdatoen. Intet gemmes, før du har gennemgået og gemt formularen.",
-      "placeholderGeneric": "f.eks. faktura Smith Ltd, 2× kursus à 450, forfald om 30 dage"
+      "hintGeneric": "Skriv eller indtal fakturaen med dine egne ord, f.eks. „faktura til {customer}, {idLabel} {idValue}, 3 timers rådgivning à {price}, forfald om 14 dage“. AI udfylder kunden (tjekket i erhvervsregistret eller VIES, hvor det er muligt), linjerne, momssatsen og forfaldsdatoen. Intet gemmes, før du har gennemgået og gemt formularen.",
+      "placeholderGeneric": "f.eks. faktura {customer}, 2× kursus à {price2}, forfald om 30 dage"
     },
     "customer": {
       "draftWithout": "Du kan tilføje kunden senere. Et udkast kan gemmes uden, og du kan sende dem et link, så de selv udfylder deres oplysninger.",

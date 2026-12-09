@@ -29,7 +29,9 @@ def test_company_without_a_reply_set_falls_back_by_country():
 def test_without_a_company_the_sender_language_is_used():
     assert reply_language(sender_language="en-GB") == "en"
     assert reply_language(sender_language="sv") == "sv"
-    assert reply_language(sender_language="ja") == "cs"
+    assert reply_language(sender_language="ja") == "ja"
+    # A known language without a reply set gets English, not Czech.
+    assert reply_language(sender_language="es") == "en"
     assert reply_language() == "cs"
 
 

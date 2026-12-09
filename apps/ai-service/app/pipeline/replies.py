@@ -2,8 +2,8 @@
 
 Kept free of FastAPI/httpx imports so the wording and the language pick can
 be tested on their own. The settings path uses the dashboard's own labels;
-where the dashboard has no such locale (sv, da, fi, et, lv, lt) it shows
-English, so those replies quote the English labels.
+keep them in step with `settings.title`, `settings.channels.title` and
+`settings.channels.linkTelegram` in apps/frontend/messages.
 """
 
 from __future__ import annotations
@@ -70,50 +70,58 @@ REPLIES: dict[str, dict[str, str]] = {
     "sv": {
         "linked": "Klart, den här chatten är nu kopplad till ditt företag i Billanta. Skicka ett röstmeddelande så gör jag ett fakturautkast av det.",
         "already_linked": "Den här chatten är redan kopplad till ditt företag.",
-        "invalid": "Kopplingskoden är ogiltig eller har gått ut. Skapa en ny under Settings → Linked channels.",
-        "conflict": "Det här kontot är redan kopplat till ett annat företag. Koppla bort det där först under Settings → Linked channels.",
-        "unlinked": "Den här chatten är inte kopplad än. Öppna Settings → Linked channels i Billanta och klicka på Link Telegram.",
+        "invalid": "Kopplingskoden är ogiltig eller har gått ut. Skapa en ny under Inställningar → Länkade kanaler.",
+        "conflict": "Det här kontot är redan kopplat till ett annat företag. Koppla bort det där först under Inställningar → Länkade kanaler.",
+        "unlinked": "Den här chatten är inte kopplad än. Öppna Inställningar → Länkade kanaler i Billanta och klicka på Länka Telegram.",
         "error": "Kopplingen gick inte just nu. Försök igen om en stund.",
     },
     "da": {
         "linked": "Færdig, denne chat er nu koblet til din virksomhed i Billanta. Send en talebesked, så laver jeg et fakturaudkast ud fra den.",
         "already_linked": "Denne chat er allerede koblet til din virksomhed.",
-        "invalid": "Koblingskoden er ugyldig eller udløbet. Opret en ny under Settings → Linked channels.",
-        "conflict": "Denne konto er allerede koblet til en anden virksomhed. Fjern koblingen der først under Settings → Linked channels.",
-        "unlinked": "Denne chat er ikke koblet endnu. Åbn Settings → Linked channels i Billanta, og klik på Link Telegram.",
+        "invalid": "Koblingskoden er ugyldig eller udløbet. Opret en ny under Indstillinger → Forbundne kanaler.",
+        "conflict": "Denne konto er allerede koblet til en anden virksomhed. Fjern koblingen der først under Indstillinger → Forbundne kanaler.",
+        "unlinked": "Denne chat er ikke koblet endnu. Åbn Indstillinger → Forbundne kanaler i Billanta, og klik på Forbind Telegram.",
         "error": "Koblingen lykkedes ikke lige nu. Prøv igen om lidt.",
     },
     "fi": {
         "linked": "Valmista, tämä keskustelu on nyt yhdistetty yritykseesi Billantassa. Lähetä ääniviesti, niin teen siitä laskuluonnoksen.",
         "already_linked": "Tämä keskustelu on jo yhdistetty yritykseesi.",
-        "invalid": "Yhdistämiskoodi on virheellinen tai vanhentunut. Luo uusi kohdassa Settings → Linked channels.",
-        "conflict": "Tämä tili on jo yhdistetty toiseen yritykseen. Poista yhteys ensin siellä kohdassa Settings → Linked channels.",
-        "unlinked": "Tätä keskustelua ei ole vielä yhdistetty. Avaa Billantassa Settings → Linked channels ja valitse Link Telegram.",
+        "invalid": "Yhdistämiskoodi on virheellinen tai vanhentunut. Luo uusi kohdassa Asetukset → Yhdistetyt kanavat.",
+        "conflict": "Tämä tili on jo yhdistetty toiseen yritykseen. Poista yhteys ensin siellä kohdassa Asetukset → Yhdistetyt kanavat.",
+        "unlinked": "Tätä keskustelua ei ole vielä yhdistetty. Avaa Billantassa Asetukset → Yhdistetyt kanavat ja valitse Yhdistä Telegram.",
         "error": "Yhdistäminen ei onnistunut juuri nyt. Yritä hetken päästä uudelleen.",
     },
     "et": {
         "linked": "Valmis, see vestlus on nüüd sinu ettevõttega Billantas seotud. Saada häälsõnum ja teen sellest arve mustandi.",
         "already_linked": "See vestlus on sinu ettevõttega juba seotud.",
-        "invalid": "Sidumiskood on vale või aegunud. Loo uus jaotises Settings → Linked channels.",
-        "conflict": "See konto on juba seotud teise ettevõttega. Eemalda seal esmalt seos jaotises Settings → Linked channels.",
-        "unlinked": "See vestlus pole veel seotud. Ava Billantas Settings → Linked channels ja klõpsa Link Telegram.",
+        "invalid": "Sidumiskood on vale või aegunud. Loo uus jaotises Seaded → Ühendatud kanalid.",
+        "conflict": "See konto on juba seotud teise ettevõttega. Eemalda seal esmalt seos jaotises Seaded → Ühendatud kanalid.",
+        "unlinked": "See vestlus pole veel seotud. Ava Billantas Seaded → Ühendatud kanalid ja klõpsa Ühenda Telegram.",
         "error": "Sidumine ei õnnestunud praegu. Proovi mõne aja pärast uuesti.",
     },
     "lv": {
         "linked": "Gatavs, šī tērzēšana tagad ir sasaistīta ar tavu uzņēmumu Billanta. Nosūti balss ziņu, un es no tās sagatavošu rēķina melnrakstu.",
         "already_linked": "Šī tērzēšana jau ir sasaistīta ar tavu uzņēmumu.",
-        "invalid": "Sasaistes kods nav derīgs vai ir beidzies. Izveido jaunu sadaļā Settings → Linked channels.",
-        "conflict": "Šis konts jau ir sasaistīts ar citu uzņēmumu. Vispirms atsaisti to tur sadaļā Settings → Linked channels.",
-        "unlinked": "Šī tērzēšana vēl nav sasaistīta. Billanta atver Settings → Linked channels un noklikšķini Link Telegram.",
+        "invalid": "Sasaistes kods nav derīgs vai ir beidzies. Izveido jaunu sadaļā Iestatījumi → Piesaistītie kanāli.",
+        "conflict": "Šis konts jau ir sasaistīts ar citu uzņēmumu. Vispirms atsaisti to tur sadaļā Iestatījumi → Piesaistītie kanāli.",
+        "unlinked": "Šī tērzēšana vēl nav sasaistīta. Billanta atver Iestatījumi → Piesaistītie kanāli un noklikšķini Piesaistīt Telegram.",
         "error": "Sasaiste šobrīd neizdevās. Lūdzu, mēģini vēlreiz pēc brīža.",
     },
     "lt": {
         "linked": "Atlikta, šis pokalbis dabar susietas su jūsų įmone Billantoje. Atsiųskite balso žinutę, ir paruošiu iš jos sąskaitos juodraštį.",
         "already_linked": "Šis pokalbis jau susietas su jūsų įmone.",
-        "invalid": "Susiejimo kodas neteisingas arba nebegalioja. Sukurkite naują skiltyje Settings → Linked channels.",
-        "conflict": "Ši paskyra jau susieta su kita įmone. Pirmiausia atsiekite ją ten skiltyje Settings → Linked channels.",
-        "unlinked": "Šis pokalbis dar nesusietas. Billantoje atidarykite Settings → Linked channels ir spustelėkite Link Telegram.",
+        "invalid": "Susiejimo kodas neteisingas arba nebegalioja. Sukurkite naują skiltyje Nustatymai → Susieti kanalai.",
+        "conflict": "Ši paskyra jau susieta su kita įmone. Pirmiausia atsiekite ją ten skiltyje Nustatymai → Susieti kanalai.",
+        "unlinked": "Šis pokalbis dar nesusietas. Billantoje atidarykite Nustatymai → Susieti kanalai ir spustelėkite Susieti Telegram.",
         "error": "Susieti šiuo metu nepavyko. Pabandykite dar kartą po akimirkos.",
+    },
+    "ja": {
+        "linked": "完了しました。このチャットは Billanta のあなたの事業と連携されました。音声メッセージを送ると、請求書の下書きを作成します。",
+        "already_linked": "このチャットはすでにあなたの事業と連携されています。",
+        "invalid": "連携コードが無効か、有効期限が切れています。設定 → 連携チャネル で新しいコードを作成してください。",
+        "conflict": "このアカウントはすでに別の事業と連携されています。先にそちらの 設定 → 連携チャネル で連携を解除してください。",
+        "unlinked": "このチャットはまだ連携されていません。Billanta で 設定 → 連携チャネル を開き、「Telegram を連携」をクリックしてください。",
+        "error": "連携できませんでした。しばらくしてからもう一度お試しください。",
     },
 }
 
@@ -140,7 +148,9 @@ def reply_language(
     With a known company: its document language when there is a reply set
     for it, else Czech for a CZ company, Slovak for SK and English for the
     rest. Without one (unlinked chat, bad code), the sender's own Telegram
-    language when we have it, else Czech.
+    language when we have a reply set for it, English when the sender's
+    language is known but has none (a Spanish user should not get Czech),
+    and Czech only when Telegram tells us nothing.
     """
     own = _base(document_language)
     if own in REPLY_LANGUAGES:
@@ -151,7 +161,7 @@ def reply_language(
     sender = _base(sender_language)
     if sender in REPLY_LANGUAGES:
         return sender
-    return NO_COMPANY_FALLBACK
+    return "en" if sender else NO_COMPANY_FALLBACK
 
 
 def reply(key: str, language: str) -> str:

@@ -5662,8 +5662,8 @@
       "usingPlatform": "A usar a IA da Billanta",
       "unavailable": "O preenchimento com IA não está ativado.",
       "setup": "Configurar IA",
-      "hintGeneric": "Escreva ou dite a fatura com as suas palavras, p. ex. «fatura para Müller GmbH, NIF IVA DE123456789, 3 horas de consultoria a 150, vencimento em 14 dias». A IA preenche o cliente (verificado no registo comercial ou no VIES quando possível), as linhas, a taxa de IVA e o vencimento. Nada é guardado até rever e guardar o formulário.",
-      "placeholderGeneric": "p. ex. fatura Smith Ltd, 2× formação a 450, vencimento em 30 dias"
+      "hintGeneric": "Escreva ou dite a fatura com as suas palavras, p. ex. «fatura para {customer}, {idLabel} {idValue}, 3 horas de consultoria a {price}, vencimento em 14 dias». A IA preenche o cliente (verificado no registo comercial ou no VIES quando possível), as linhas, a taxa de IVA e o vencimento. Nada é guardado até rever e guardar o formulário.",
+      "placeholderGeneric": "p. ex. fatura {customer}, 2× formação a {price2}, vencimento em 30 dias"
     },
     "customer": {
       "draftWithout": "Pode adicionar o cliente mais tarde. Um rascunho pode ser guardado sem cliente e pode enviar-lhe uma ligação para preencher os seus dados.",

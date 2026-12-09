@@ -12,6 +12,24 @@ export function voiceNoteType(mimetype: string): string | null {
 }
 
 /**
+ * Whisper language hints, the same set as `WHISPER_LANGUAGES` in
+ * apps/ai-service/app/pipeline/country_pack.py: every dashboard locale and
+ * the country packs' languages.
+ */
+export const VOICE_LANGUAGES = [
+  "cs", "sk", "en", "de", "fr", "it", "es", "pt", "nl", "pl", "hu", "ro", "uk",
+  "sv", "da", "fi", "no", "nn", "et", "lv", "lt", "sl", "hr", "bg", "el", "mt",
+  "ja", "ko", "zh", "th", "ar", "is", "mi",
+] as const;
+
+/** The dashboard locale as a Whisper hint (`en-GB` -> `en`, `nb` -> `no`); null leaves the language to detection. */
+export function voiceLanguage(locale: string | null | undefined): string | null {
+  const base = (locale ?? "").trim().toLowerCase().split(/[-_]/)[0]!;
+  const code = base === "nb" ? "no" : base;
+  return (VOICE_LANGUAGES as readonly string[]).includes(code) ? code : null;
+}
+
+/**
  * Speech to text through apps/ai-service (`POST /internal/transcribe`), the
  * same ffmpeg + Whisper step the Telegram and WhatsApp voice notes go
  * through. The audio is sent as the raw body; `AI_SERVICE_INTERNAL_TOKEN`

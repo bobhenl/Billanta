@@ -5719,8 +5719,8 @@
       "usingPlatform": "Používá AI Billanty",
       "unavailable": "AI předvyplňování není zapnuté.",
       "setup": "Nastavit AI",
-      "hintGeneric": "Napište nebo nadiktujte fakturu vlastními slovy, např. „faktura pro Müller GmbH, DIČ DE123456789, 3 hodiny konzultace po 150, splatnost 14 dní“. AI vyplní odběratele (ověří ho v rejstříku firem nebo ve VIES, kde to jde), položky, sazbu DPH a splatnost. Nic se neuloží, dokud formulář nezkontrolujete a neuložíte.",
-      "placeholderGeneric": "např. faktura Smith Ltd, 2× školení po 450, splatnost 30 dní"
+      "hintGeneric": "Napište nebo nadiktujte fakturu vlastními slovy, např. „faktura pro {customer}, {idLabel} {idValue}, 3 hodiny konzultace po {price}, splatnost 14 dní“. AI vyplní odběratele ({check, select, vies {ověří ho ve VIES nebo v rejstříku firem, kde to jde} register {ověří ho v rejstříku firem, kde to jde} other {najde ho mezi vašimi uloženými kontakty}}), položky, {hasTax, select, yes {sazbu daně ({tax})} other {ceny}} a splatnost. Nic se neuloží, dokud formulář nezkontrolujete a neuložíte.",
+      "placeholderGeneric": "např. faktura {customer}, 2× školení po {price2}, splatnost 30 dní"
     },
     "customer": {
       "draftWithout": "Odběratele můžete doplnit později. Koncept jde uložit i bez něj a poslat mu odkaz, ať si údaje vyplní sám.",

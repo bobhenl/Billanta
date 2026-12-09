@@ -55,6 +55,26 @@ export function planBuyerLookup(ids: BuyerIds, sellerCountry: string): BuyerLook
   return { kind: "registry", query: query.replace(/\s*(MWST|TVA|IVA)$/i, ""), registry };
 }
 
+/**
+ * A saved contact by company ID, VAT ID or exact name, read under the
+ * tenant's RLS. Any ID format: a CRO number or an EIN is matched as stored,
+ * not only an 8-digit IČO.
+ */
+export async function findSavedContact(db: TenantDb, ids: BuyerIds): Promise<typeof schema.contacts.$inferSelect | null> {
+  const companyId = clean(ids.companyId);
+  const vatId = clean(ids.vatId);
+  const name = (ids.name ?? "").trim().slice(0, 200);
+  const conditions = [
+    companyId ? eq(schema.contacts.ico, compact(companyId)) : undefined,
+    companyId && compact(companyId) !== companyId ? eq(schema.contacts.ico, companyId) : undefined,
+    vatId ? eq(schema.contacts.dic, compact(vatId)) : undefined,
+    name ? ilike(schema.contacts.legalName, name.replace(/[\\%_]/g, (c) => `\\${c}`)) : undefined,
+  ].filter((c) => c !== undefined);
+  if (conditions.length === 0) return null;
+  const [own] = await db.select().from(schema.contacts).where(or(...conditions)).limit(1);
+  return own ?? null;
+}
+
 export type BuyerLookupResult =
   | { status: "matched"; contact: typeof schema.contacts.$inferSelect | null; prefill: AresContactPrefill }
   | { status: "not_found" | "ambiguous" | "skipped" };
@@ -66,33 +86,22 @@ export type BuyerLookupResult =
  * draft gets needs_attention either way.
  */
 export async function lookupBuyer(db: TenantDb, contacts: Pick<ContactsService, "lookupById" | "registrySearch">, ids: BuyerIds, sellerCountry: string): Promise<BuyerLookupResult> {
-  const companyId = clean(ids.companyId);
-  const vatId = clean(ids.vatId);
-  const name = (ids.name ?? "").trim().slice(0, 200);
-  const conditions = [
-    companyId ? eq(schema.contacts.ico, compact(companyId)) : undefined,
-    companyId && compact(companyId) !== companyId ? eq(schema.contacts.ico, companyId) : undefined,
-    vatId ? eq(schema.contacts.dic, compact(vatId)) : undefined,
-    name ? ilike(schema.contacts.legalName, name.replace(/[\\%_]/g, (c) => `\\${c}`)) : undefined,
-  ].filter((c) => c !== undefined);
-  if (conditions.length > 0) {
-    const [own] = await db.select().from(schema.contacts).where(or(...conditions)).limit(1);
-    if (own) {
-      return {
-        status: "matched",
-        contact: own,
-        prefill: {
-          ico: own.ico ?? "",
-          dic: own.dic,
-          legalName: own.legalName,
-          isVatPayer: own.isVatPayer ?? null,
-          addressStreet: own.addressStreet,
-          addressCity: own.addressCity,
-          addressPostalCode: own.addressPostalCode,
-          addressCountry: own.addressCountry,
-        },
-      };
-    }
+  const own = await findSavedContact(db, ids);
+  if (own) {
+    return {
+      status: "matched",
+      contact: own,
+      prefill: {
+        ico: own.ico ?? "",
+        dic: own.dic,
+        legalName: own.legalName,
+        isVatPayer: own.isVatPayer ?? null,
+        addressStreet: own.addressStreet,
+        addressCity: own.addressCity,
+        addressPostalCode: own.addressPostalCode,
+        addressCountry: own.addressCountry,
+      },
+    };
   }
 
   const plan = planBuyerLookup(ids, sellerCountry);

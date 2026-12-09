@@ -5662,8 +5662,8 @@
       "usingPlatform": "Avec l’IA Billanta",
       "unavailable": "Le pré-remplissage par IA n’est pas activé.",
       "setup": "Configurer l’IA",
-      "hintGeneric": "Écrivez ou dictez la facture avec vos propres mots, par ex. « facture pour Müller GmbH, n° TVA DE123456789, 3 heures de conseil à 150, échéance 14 jours ». L’IA remplit le client (vérifié dans le registre des entreprises ou dans VIES quand c’est possible), les lignes, le taux de TVA et l’échéance. Rien n’est enregistré tant que vous n’avez pas vérifié et enregistré le formulaire.",
-      "placeholderGeneric": "par ex. facture Smith Ltd, 2× formation à 450, échéance 30 jours"
+      "hintGeneric": "Écrivez ou dictez la facture avec vos propres mots, par ex. « facture pour {customer}, {idLabel} {idValue}, 3 heures de conseil à {price}, échéance 14 jours ». L’IA remplit le client (vérifié dans le registre des entreprises ou dans VIES quand c’est possible), les lignes, le taux de TVA et l’échéance. Rien n’est enregistré tant que vous n’avez pas vérifié et enregistré le formulaire.",
+      "placeholderGeneric": "par ex. facture {customer}, 2× formation à {price2}, échéance 30 jours"
     },
     "customer": {
       "draftWithout": "Vous pouvez ajouter le client plus tard. Un brouillon peut être enregistré sans client, et vous pouvez lui envoyer un lien pour qu’il complète ses coordonnées.",
