@@ -6,6 +6,7 @@ import { RemindersLink } from '@/components/public-tools/payment-reminder';
 import { TemplateTabs } from '@/components/public-tools/invoice-template';
 import { CountrySampleInvoice } from '@/components/public-tools/country-sample-invoice';
 import { CountryOnly } from '@/components/marketing-country-gate';
+import { CountryTemplateTabs } from '@/components/public-tools/country-templates';
 import { TemplatesElsewhere } from '@/components/public-tools/templates-elsewhere';
 import { templateLawCountry } from '@/lib/marketing-copy';
 import { isPublishedIn, TEMPLATES } from '@/lib/public-tools';
@@ -23,6 +24,7 @@ import { cn } from '@/lib/utils';
  */
 type Params = { locale: string };
 const HUB = { locales: routing.locales };
+const CZ_SK = ['CZ', 'SK'];
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale } = await params;
@@ -58,7 +60,10 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
   return (
     <section className="container py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(itemList)} />
-      <TemplateTabs />
+      {/* Czechia and Slovakia keep the Czech / Slovak set; a pack country gets its own (lib/country-templates.ts). */}
+      <CountryOnly countries={CZ_SK} defaultCountry={law} otherwise={<CountryTemplateTabs law={law} />}>
+        <TemplateTabs />
+      </CountryOnly>
       {/* The server HTML is the law country's page, as the metadata says; a visitor from elsewhere gets their own country's instead. */}
       <CountryOnly countries={[law]} defaultCountry={law} otherwise={<TemplatesElsewhere law={law} variant="hub" />}>
       <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexTitle')}</h1>

@@ -9,9 +9,12 @@ import {
   importTemplateCsv,
   invoiceCountryFilters,
   partyIdLabel,
+  exampleDomain,
+  namePlaceholderParts,
   payoutPlatformsFor,
   psd2DefaultCountry
 } from '@/lib/country-ui';
+import { moduleCopyKey } from '@/lib/business-presets';
 import { hasSlowRegistryPart } from '@/lib/company-lookup';
 
 const generic = { ico: 'Company ID', dic: 'VAT ID' };
@@ -142,5 +145,43 @@ describe('hasSlowRegistryPart', () => {
     assert.equal(hasSlowRegistryPart('kofola', 'auto'), true);
     assert.equal(hasSlowRegistryPart('Murphy Holdings', 'EU'), false);
     assert.equal(hasSlowRegistryPart('Toyota', 'WORLD'), false);
+  });
+});
+
+describe('exampleDomain', () => {
+  it('keeps example.cz at home and uses example.com elsewhere', () => {
+    assert.equal(exampleDomain('CZ'), 'example.cz');
+    assert.equal(exampleDomain('SK'), 'example.cz');
+    assert.equal(exampleDomain('DE'), 'example.com');
+    assert.equal(exampleDomain('US'), 'example.com');
+  });
+});
+
+describe('namePlaceholderParts', () => {
+  it('leaves CZ / SK to their own wording', () => {
+    assert.equal(namePlaceholderParts('CZ'), null);
+    assert.equal(namePlaceholderParts('sk'), null);
+  });
+  it('uses local invented names with the local legal form', () => {
+    assert.deepEqual(namePlaceholderParts('DE'), { person: 'Jonas Weber', company: 'Birkenfeld Webdesign GmbH' });
+    assert.deepEqual(namePlaceholderParts('us'), { person: 'Emily Carter', company: 'Maple Ridge Studio LLC' });
+    assert.ok(!/s\.r\.o\./.test(namePlaceholderParts('GB')!.company));
+  });
+});
+
+describe('moduleCopyKey', () => {
+  it('keeps every Czech / Slovak text', () => {
+    assert.equal(moduleCopyKey('presets.flatTax', 'title', 'CZ'), 'presets.flatTax.title');
+    assert.equal(moduleCopyKey('items.reports', 'description', 'SK'), 'items.reports.description');
+  });
+  it('swaps paušalista, živnostník and Pohoda / Money S3 elsewhere', () => {
+    assert.equal(moduleCopyKey('presets.flatTax', 'title', 'DE'), 'presets.flatTax.titleGeneric');
+    assert.equal(moduleCopyKey('presets.tradesman', 'title', 'DE'), 'presets.tradesman.titleGeneric');
+    assert.equal(moduleCopyKey('presets.withAccountant', 'description', 'US'), 'presets.withAccountant.descriptionGeneric');
+    assert.equal(moduleCopyKey('items.reports', 'description', 'AU'), 'items.reports.descriptionGeneric');
+  });
+  it('leaves neutral texts alone', () => {
+    assert.equal(moduleCopyKey('presets.flatTax', 'description', 'DE'), 'presets.flatTax.description');
+    assert.equal(moduleCopyKey('items.bank', 'description', 'DE'), 'items.bank.description');
   });
 });

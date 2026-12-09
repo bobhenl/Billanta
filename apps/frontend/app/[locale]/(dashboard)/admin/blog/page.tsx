@@ -47,6 +47,7 @@ export default async function AdminBlogPage() {
                 <span className="flex shrink-0 items-center gap-2">
                   <span className={cn('rounded-full px-2 py-0.5 text-xs font-bold', BLOG_STATUS_TONE[p.status])}>{t(`status.${p.status}`)}</span>
                   <span className="text-xs font-bold uppercase text-muted-foreground">{p.locale}</span>
+                  <span className="text-xs font-bold text-muted-foreground">{p.country ?? t('countryAll')}</span>
                 </span>
                 <span className="min-w-0 flex-1 truncate font-semibold">{p.title}</span>
                 <span className="flex shrink-0 items-center gap-3 text-xs text-muted-foreground">

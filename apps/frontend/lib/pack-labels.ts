@@ -1,4 +1,5 @@
 import { countryPack, localized, packDeadlineLabel, type LocalizedText, type TaxIdSpec } from '@faktur/cz-compliance';
+import type { TaxCase, TaxForms } from './tax-names';
 
 /** A next-intl translator of one namespace (server `getTranslations` or client `useTranslations`). */
 export interface Translate {
@@ -10,26 +11,15 @@ export interface Translate {
 const LATIN = /^[\p{Script=Latin}\p{N}\p{P}\p{S}\s]+$/u;
 
 /**
- * The tax as a word inside a sentence of the page: the page language's own
- * word for a VAT ("DPH", "VAT"), else the official acronym (GST, GST/HST).
- * `t` is the `packDeadlines` namespace.
+ * The tax forms of lib/tax-names.ts (`taxValues`) as a label uses them: without
+ * the bracketed gloss ("VAT (MWST)" becomes "VAT", "daň z prodeje (sales
+ * tax)" becomes "daň z prodeje"), because a label adds its own native term in
+ * brackets and two bracket pairs in a row read badly.
  */
-export function packTaxWord(t: Translate, code: string): string {
-  const tax = countryPack(code)?.indirectTax;
-  if (!tax || tax.kind === 'vat' || tax.kind === 'none') return t('taxWord.vat');
-  if (tax.kind === 'sales_tax') return t('taxWord.sales_tax');
-  return tax.name.en;
-}
-
-/**
- * The tax name for a column heading or a total: the page language's word,
- * with the local short name where the country uses its own ("DPH (MWST)").
- */
-export function packTaxName(t: Translate, code: string): string {
-  const pack = countryPack(code);
-  const word = packTaxWord(t, code);
-  const own = pack?.locales.map((l) => pack.indirectTax.shortName?.[l.split('-')[0]!]).find(Boolean);
-  return own && own !== word ? `${word} (${own})` : word;
+function labelTax(taxes: TaxForms): Record<TaxCase | 'Tax', string> {
+  const plain = (x: string) => x.replace(/\s*\([^)]*\)$/, '');
+  const tax = plain(taxes.tax);
+  return { tax, taxGen: plain(taxes.taxGen), taxDat: plain(taxes.taxDat), taxIns: plain(taxes.taxIns), Tax: tax.slice(0, 1).toUpperCase() + tax.slice(1) };
 }
 
 /** The label in the country's own language when it is written in Latin script, else the English one. */
@@ -46,14 +36,14 @@ export function nativeText(text: LocalizedText, locales: readonly string[]): str
  * language, then the official local name ("Číslo v obchodním rejstříku
  * (Handelsregisternummer)"). The local name is left out when it is in a
  * script the reader cannot use or says the same thing. `t` is the
- * `countrySample` namespace.
+ * `countrySample` namespace, `taxes` the page's `taxValues` of the country.
  */
-export function packTaxIdLabel(t: Translate, tDeadlines: Translate, code: string, spec: Pick<TaxIdSpec, 'kind' | 'term' | 'label'>): string {
+export function packTaxIdLabel(t: Translate, code: string, spec: Pick<TaxIdSpec, 'kind' | 'term' | 'label'>, taxes: TaxForms): string {
   const pack = countryPack(code);
   const term = spec.term ?? (spec.kind === 'other' ? null : spec.kind);
   const native = pack ? nativeText(spec.label, pack.locales) : spec.label.en;
   if (!term) return native;
-  const generic = t(`idTerms.${term}`, { tax: packTaxWord(tDeadlines, code) });
+  const generic = t(`idTerms.${term}`, labelTax(taxes));
   // An own label in a non-Latin script was replaced by the English one, which is only our gloss.
   const ownScript = pack?.locales.some((l) => l.split('-')[0] !== 'en' && spec.label[l.split('-')[0]!] && !LATIN.test(spec.label[l.split('-')[0]!]!));
   if (ownScript || native.toLowerCase() === generic.toLowerCase()) return generic;
@@ -71,22 +61,24 @@ export interface PackDeadlineText {
 /**
  * A pack deadline in the page language, one format for every country:
  * "Form (native term) for 2025, frequency – variant (native term)", e.g.
- * "Přiznání k DPH (MWST-Abrechnung), pololetně – metoda paušální sazby
+ * "Přiznání k VAT (MWST-Abrechnung), pololetně – metoda paušální sazby
  * (Saldosteuersatz)". The note (`appliesTo`) goes on its own line, so no
- * brackets end up nested. `t` is the `packDeadlines` namespace.
+ * brackets end up nested. `t` is the `packDeadlines` namespace, `taxes` the
+ * page's `taxValues` of the country.
  */
 export function packDeadlineText(
   t: Translate,
   locale: string,
   code: string,
-  d: { kind: string; date: string; title: LocalizedText; appliesTo?: string | LocalizedText }
+  d: { kind: string; date: string; title: LocalizedText; appliesTo?: string | LocalizedText },
+  taxes: TaxForms
 ): PackDeadlineText {
   const label = packDeadlineLabel(code, d.kind);
   if (!label) {
     const note = d.appliesTo ? (typeof d.appliesTo === 'string' ? d.appliesTo : localized(d.appliesTo, locale)) : undefined;
     return { title: localized(d.title, locale), ...(note ? { note } : {}), translated: false };
   }
-  let title = t(`forms.${label.form}`, { tax: packTaxWord(t, code) });
+  let title = t(`forms.${label.form}`, labelTax(taxes));
   // Same rule as the ID labels: a native term in a script the reader cannot use is left out.
   if (label.native && LATIN.test(label.native)) title += ` (${label.native})`;
   if (label.previousYear) title += ` ${t('year', { year: Number(d.date.slice(0, 4)) - 1 })}`;

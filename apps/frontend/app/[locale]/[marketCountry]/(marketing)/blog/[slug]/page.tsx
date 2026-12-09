@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { BlogMarkdown, blogHeadings, normalizeDashes } from '@/components/blog-markdown';
+import { BlogPostCountryNote } from '@/components/blog-list';
 import { HomeMarketNote } from '@/components/country-resources';
 import { NewsletterSignup } from '@/components/newsletter-signup';
 import { fetchBlogPost, formatBlogDate, isAiWritten, type BlogPost } from '@/lib/blog';
@@ -13,7 +14,7 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
-type Params = { locale: string; slug: string };
+type Params = { locale: string; slug: string; marketCountry: string };
 
 /** translation_key of the article on Slovak e-invoicing from 2027 (same in every language). */
 const SK_EINVOICING_KEY = 'slovakia-e-invoicing-2027';
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<Params> }) {
-  const { locale, slug } = await params;
+  const { locale, slug, marketCountry } = await params;
   const post = await fetchBlogPost(locale, slug);
   if (!post) notFound();
   const t = await getTranslations('blog');
@@ -86,7 +87,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           <> · {t('updated', { date: formatBlogDate(locale, post.updatedAt) })}</>
         )}
       </p>
-      <HomeMarketNote className="mt-4" />
+      <BlogPostCountryNote post={post} defaultCountry={marketCountry} homeNote={<HomeMarketNote className="mt-4" />} className="mt-4" />
       {ai && (
         <p className="mt-4 flex gap-2 rounded-lg border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
           <Sparkles className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

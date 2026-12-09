@@ -8,7 +8,7 @@ import { TurnstileGuard } from "../common/turnstile";
 import { SlidingWindowLimiter, visitorIp } from "../guest-invoices/guest-limits";
 import { PlatformAdminGuard } from "../partners/platform-admin.guard";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
-import { CreateIssueDto, DraftIssueDto, MeNewsletterDto, SubscribeDto, UpdateIssueDto } from "./newsletter.schemas";
+import { CreateIssueDto, DraftIssueDto, MeNewsletterDto, newsletterDefaultCountry, SubscribeDto, UpdateIssueDto } from "./newsletter.schemas";
 import { NewsletterService } from "./newsletter.service";
 
 /**
@@ -62,12 +62,12 @@ export class MeNewsletterController {
   constructor(private readonly newsletter: NewsletterService) {}
 
   /** The company's country is only the default for a new subscription. */
-  private async country(req: TenantScopedRequest): Promise<"CZ" | "SK"> {
+  private async country(req: TenantScopedRequest): Promise<string> {
     const [t] = await req
       .tenantDb!.select({ country: schema.tenants.country })
       .from(schema.tenants)
       .where(eq(schema.tenants.id, req.user!.tenantId));
-    return t?.country === "SK" ? "SK" : "CZ";
+    return newsletterDefaultCountry(t?.country);
   }
 
   @Get()

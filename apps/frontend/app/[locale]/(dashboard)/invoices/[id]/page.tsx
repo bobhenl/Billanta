@@ -33,7 +33,7 @@ import {
 } from '@/lib/invoice-ui';
 import { providerPayment, type BankTransaction } from '@/lib/bank-ui';
 import { cn } from '@/lib/utils';
-import { countryFeatures, homeCurrencyForCountry, lawUrl } from '@faktur/cz-compliance';
+import { countryFeatures, homeCurrencyForCountry, isLegacyCountry, lawUrl } from '@faktur/cz-compliance';
 import { AttachmentsPanel, type Attachment } from './attachments-panel';
 import { InvoiceActions } from './invoice-actions';
 import { loadPeppol } from './peppol-data';
@@ -479,7 +479,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
       ) : peppolIssues.length > 0 && (
         <Banner tone={peppolIssues.some((i) => i.severity === 'error') ? 'warn' : 'info'} className="mt-4">
           {/* Not the `title` prop: Banner wraps that in a <p>, which can't hold the hint's block markup. */}
-          <InfoHint hint={t('peppol.intro')}>
+          <InfoHint hint={t(isLegacyCountry(homeCountry ?? 'CZ') ? 'peppol.intro' : 'peppol.introGeneric')}>
             <span className="font-semibold">{t('peppol.title')}</span>
           </InfoHint>
           <ul className="mt-1 list-disc text-muted-foreground space-y-0.5 pl-5">

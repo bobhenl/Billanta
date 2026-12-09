@@ -6,6 +6,7 @@ import { Banner } from '@/components/banner';
 import { TwoFactorNotice } from '@/components/two-factor-notice';
 import { SettingsHeader } from '@/components/settings-header';
 import { settingsGate } from '@/components/settings-gate';
+import { fetchTaxCountry } from '@/lib/tenant';
 import {
   BackupDestinationsManager,
   type BackupDestinationListItem
@@ -72,7 +73,7 @@ export default async function BackupSettingsPage({ searchParams }: BackupSetting
       {state === 'error' && <Banner tone="err" title={t('loadError')} className="mt-4" />}
 
       {state === 'ok' && <TwoFactorNotice className="mt-4" />}
-      {state === 'ok' && <BackupDestinationsManager initialDestinations={destinations} />}
+      {state === 'ok' && <BackupDestinationsManager initialDestinations={destinations} country={await fetchTaxCountry()} />}
     </div>
   );
 }

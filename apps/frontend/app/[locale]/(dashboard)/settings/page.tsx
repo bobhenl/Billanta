@@ -89,6 +89,11 @@ export default async function SettingsPage() {
   if (features && !features.accountantDirectory) hidden.add('accountantProfile');
   // Fakturoid and iDoklad are no source for a company outside CZ / SK.
   const importDescription = features && !features.czSkImportSources ? 'descriptionGeneric' : 'description';
+  // Rows whose description names something Czech / Slovak (IČO, Herohero, Forendors) read the neutral one elsewhere.
+  const generic = new Set<string>();
+  if (features && !features.czSkImportSources) generic.add('import');
+  if (features && !features.registryLookup) generic.add('company');
+  if (features && !features.czSkPayoutPlatforms) generic.add('payoutImports');
   const manager = !access || canManage(access.role);
   const groups = GROUPS.map((group) => ({ ...group, items: group.items.filter((item) => !hidden.has(item.key)) })).filter((group) => group.items.length > 0);
 
@@ -108,7 +113,7 @@ export default async function SettingsPage() {
                   <Icon className="h-5 w-5 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-bold">{t(`items.${key}.title`)}</span>
-                    <span className="block truncate text-xs text-muted-foreground">{t(`items.${key}.${key === 'import' ? importDescription : 'description'}`)}</span>
+                    <span className="block truncate text-xs text-muted-foreground">{t(`items.${key}.${generic.has(key) ? 'descriptionGeneric' : 'description'}`)}</span>
                   </span>
                   <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                 </Link>

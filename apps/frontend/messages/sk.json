@@ -306,7 +306,9 @@
           "aOpen": "Áno. Zaregistrovať sa môžu aj firmy z týchto krajín: {countries}. Faktúry majú daňové čísla, sadzby DPH a jazyk danej krajiny (alebo angličtinu) a v aplikácii je daňový kalendár tej krajiny. Opakované faktúry, upomienky, párovanie platieb, klientsky portál aj API fungujú všade rovnako.",
           "aXrechnung": "Nemecké firmy si stiahnu súbor XRechnung.",
           "aReturns": "Čísla pre svoje priznanie uvidíte v týchto krajinách: {countries}.",
-          "aOnly": "ISDOC, slovenské a české daňové formuláre a exporty do Pohody a Money S3 sú len pre slovenské a české firmy."
+          "aOnly": "ISDOC, slovenské a české daňové formuláre a exporty do Pohody a Money S3 sú len pre slovenské a české firmy.",
+          "qAbroad": "V ktorých krajinách môžem Billantu používať?",
+          "aOpenAbroad": "Zaregistrovať sa môžu firmy z týchto krajín: {countries}. Faktúry majú daňové čísla, sadzby DPH a jazyk vašej krajiny (alebo angličtinu) a vidíte daňový kalendár svojej krajiny. Opakované faktúry, upomienky, párovanie platieb, klientsky portál a API fungujú všade rovnako."
         },
         "isdoc": {
           "q": "Čo je ISDOC a prečo ho potrebujem?",
@@ -988,7 +990,8 @@
       "dicLabel": "IČ DPH",
       "reverseChargeLabelGeneric": "Prenesenie daňovej povinnosti",
       "reverseChargeHintGeneric": "Zadajte sumu bez DPH. Daň priznáte aj odpočítate sami v daňovom priznaní k DPH svojej krajiny.",
-      "reverseChargeRequiredHintGeneric": "Pri prenesení daňovej povinnosti si uložte IČ DPH dodávateľa a číslo dokladu."
+      "reverseChargeRequiredHintGeneric": "Pri prenesení daňovej povinnosti si uložte IČ DPH dodávateľa a číslo dokladu.",
+      "dicLabelGeneric": "IČ DPH (VAT ID)"
     },
     "noTenant": "Najprv je potrebné založiť firmu.",
     "loadError": "Výdavky sa nepodarilo načítať",
@@ -1918,7 +1921,8 @@
         },
         "company": {
           "title": "Fakturačné údaje",
-          "description": "Adresa, IČO, bankový účet"
+          "description": "Adresa, IČO, bankový účet",
+          "descriptionGeneric": "Adresa, identifikačné čísla, bankový účet"
         },
         "team": {
           "title": "Tím",
@@ -2023,7 +2027,8 @@
         },
         "payoutImports": {
           "title": "Výplaty z platforiem",
-          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…",
+          "descriptionGeneric": "Tebex, BuiltByBit, Paddle, Gumroad…"
         },
         "connectedApps": {
           "title": "Prepojené aplikácie",
@@ -2462,7 +2467,8 @@
         "refused": "Toto môže zmeniť len vlastník firmy.",
         "summaryOwn": "len svoje: {list}",
         "summaryEditOwn": "upravuje len svoje: {list}"
-      }
+      },
+      "emailExampleUser": "uctovnik"
     },
     "exports": {
       "title": "Exporty pre účtovníka",
@@ -2974,15 +2980,18 @@
         },
         "flatTax": {
           "title": "Paušalista / freelancer",
-          "description": "Bez evidencie výdavkov, s kontrolou platieb v banke a ponukami."
+          "description": "Bez evidencie výdavkov, s kontrolou platieb v banke a ponukami.",
+          "titleGeneric": "Freelancer"
         },
         "tradesman": {
           "title": "Živnostník s výdavkami",
-          "description": "Faktúry, výdavky a bločky, banka aj cenové ponuky."
+          "description": "Faktúry, výdavky a bločky, banka aj cenové ponuky.",
+          "titleGeneric": "Podnikateľ s výdavkami"
         },
         "withAccountant": {
           "title": "Firma s účtovníkom",
-          "description": "Všetko vrátane exportov pre účtovníka (Pohoda, Money S3, CSV)."
+          "description": "Všetko vrátane exportov pre účtovníka (Pohoda, Money S3, CSV).",
+          "descriptionGeneric": "Všetko vrátane exportov pre účtovníka (CSV)."
         },
         "eshop": {
           "title": "E-shop",
@@ -3005,7 +3014,8 @@
         },
         "reports": {
           "title": "Exporty pre účtovníka",
-          "description": "CSV a XML pre Pohodu a Money S3 za mesiac, kvartál alebo rok."
+          "description": "CSV a XML pre Pohodu a Money S3 za mesiac, kvartál alebo rok.",
+          "descriptionGeneric": "Exporty CSV pre účtovníka za mesiac, kvartál alebo rok."
         },
         "ai": {
           "title": "AI asistent",
@@ -3814,7 +3824,12 @@
         "submit": "Založiť firmu",
         "creating": "Zakladám…",
         "nameHint": "Pri živnosti stačí vaše meno a priezvisko.",
-        "buySlots": "Prikúpiť 10 ďalších firiem"
+        "buySlots": "Prikúpiť 10 ďalších firiem",
+        "titleGeneric": "Pridať ďalšiu firmu",
+        "namePlaceholderGeneric": "{person} alebo {company}",
+        "nameHintGeneric": "Podnikáte sami na seba? Stačí vaše meno a priezvisko.",
+        "countryLabel": "Krajina sídla",
+        "countryHint": "Podľa nej nastavíme dane, menu a registre. Po vystavení prvej faktúry ju už nezmeníte."
       },
       "errors": {
         "generic": "Niečo sa pokazilo. Skúste to prosím znova.",
@@ -3823,7 +3838,8 @@
         "name_too_long": "Názov je príliš dlhý.",
         "tos_required": "Je potrebné súhlasiť s podmienkami.",
         "tenant_limit": "Dosiahli ste limit {max} vlastných firiem."
-      }
+      },
+      "titleGeneric": "Moje firmy"
     },
     "numbering": {
       "title": "Číslovanie dokladov",
@@ -4420,7 +4436,8 @@
         "hint": "Register, v ktorom sa hľadá najprv, keď pridávate odberateľa. Platí pre všetkých vo firme namiesto toho, čo si pamätá každý prehliadač.",
         "auto": "Automaticky (podľa krajiny)"
       }
-    }
+    },
+    "notAvailableIn": "Táto časť nie je pre firmy z krajiny {country} dostupná."
   },
   "billing": {
     "title": "Tarif a platby",
@@ -4703,7 +4720,9 @@
       "aboutYouLegend": "O vás (nepovinné)",
       "managesClientsLabel": "Vediem účtovníctvo pre klientov",
       "isTeacherLabel": "Som učiteľ/ka",
-      "trialNote": "{days, plural, one {# deň} few {# dni} other {# dní}} {plan} zadarmo, bez karty. Začne, keď vyplníte IČO, a potom pokračujete na tarife Zadarmo."
+      "trialNote": "{days, plural, one {# deň} few {# dni} other {# dní}} {plan} zadarmo, bez karty. Začne, keď vyplníte IČO, a potom pokračujete na tarife Zadarmo.",
+      "companyNamePlaceholderGeneric": "{person} alebo {company}",
+      "companyNameHintGeneric": "Podnikáte sami na seba? Stačí vaše meno a priezvisko. Identifikačné čísla a fakturačné údaje doplníte v ďalšom kroku."
     },
     "login": {
       "title": "Prihlásiť sa",
@@ -6214,7 +6233,8 @@
       "previewPdf": "Náhľad PDF (koncept, bez čísla a QR platby)",
       "ksefHint": "Súbor faktúry v štruktúre FA(3). Nahráte ho sami v aplikácii Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodosiela.",
       "hybridPdfHint": "PDF faktúry s vloženým XML e-faktúry (EN 16931). Nemecký odberateľ ho prijme ako e-faktúru a strojovo si ho načíta. Pre úrad s Leitweg-ID vo variante XRECHNUNG.",
-      "makeRecurring": "Opakovať pravidelne"
+      "makeRecurring": "Opakovať pravidelne",
+      "ublHintGeneric": "Aj ako súbor e-faktúry UBL (Peppol BIS 3.0). Odosielanie cez sieť Peppol pripravujeme."
     },
     "confirm": {
       "back": "Späť",
@@ -6468,7 +6488,8 @@
         "precedingMissing": "dobropis neodkazuje na pôvodnú faktúru, ktorú opravuje"
       },
       "sealedTitle": "Tento doklad cez Peppol neodíde",
-      "sealed": "Obsahuje údaje zašifrované vo vašom prehliadači. Zákon vyžaduje, aby odoslaná e-faktúra (XML) zostala čitateľne archivovaná na serveri, a pri zašifrovanom doklade to nejde. Pošlite ho e-mailom alebo odkazom; cez Peppol ide len doklad bez zašifrovaných údajov."
+      "sealed": "Obsahuje údaje zašifrované vo vašom prehliadači. Zákon vyžaduje, aby odoslaná e-faktúra (XML) zostala čitateľne archivovaná na serveri, a pri zašifrovanom doklade to nejde. Pošlite ho e-mailom alebo odkazom; cez Peppol ide len doklad bez zašifrovaných údajov.",
+      "introGeneric": "Doklad možno budete chcieť poslať ako e-faktúru UBL cez sieť Peppol. Prístupový bod by ju odmietol alebo označil pre tieto body:"
     },
     "requirements": {
       "title": "Pred vystavením doplňte povinné údaje",
@@ -10033,7 +10054,8 @@
       "toc": "Obsah",
       "langOnlyTitle": "Tento návod zatiaľ v tomto jazyku nie je",
       "langOnlyText": "„{name}“ sme v tomto jazyku zatiaľ nenapísali. Môžete si ho prečítať v angličtine.",
-      "langOnlyEn": "Otvoriť anglickú verziu"
+      "langOnlyEn": "Otvoriť anglickú verziu",
+      "invoiceCtaTextAbroad": "Vystavte faktúru so správnou splatnosťou a údajmi odberateľa bez registrácie. S účtom v Billante sa vám faktúry uložia, postrážite úhrady a pošlete podklady účtovníčke."
     },
     "calculators": {
       "indexTitle": "Kalkulačky a nástroje pre podnikateľov",
@@ -10331,7 +10353,9 @@
             "Podľa názvu hľadáme v RPO a ARES. Pre firmy z iných krajín vyberte ich register.",
             "V Billante sa odberateľ podľa IČO alebo IČ DPH doplní sám priamo na faktúre."
           ],
-          "howTitle": "Ako to funguje"
+          "howTitle": "Ako to funguje",
+          "nameAbroad": "Vyhľadanie firmy podľa daňového čísla alebo názvu",
+          "descriptionAbroad": "Overte IČ DPH v európskom registri VIES alebo nájdite firmu podľa názvu v obchodnom registri skôr, než jej vystavíte faktúru."
         },
         "iban": {
           "name": "Prevod čísla účtu na IBAN (CZ)",
@@ -10388,7 +10412,8 @@
             "Sviatky počítame pre každý rok zvlášť vrátane Veľkého piatku a Veľkonočného pondelka. Zohľadňujeme aj to, že 1. september a 17. november už od roku 2025 nie sú dňami pracovného pokoja.",
             "Medzi podnikateľmi možno splatnosť dlhšiu ako 60 dní dohodnúť len výslovne a len vtedy, ak nie je voči veriteľovi hrubo nespravodlivá (§ 340b Obchodného zákonníka)."
           ],
-          "howTitle": "Ako to funguje"
+          "howTitle": "Ako to funguje",
+          "descriptionAbroad": "Vypočítajte splatnosť faktúry z dátumu vystavenia a lehoty, s vyznačenými víkendmi a sviatkami."
         },
         "szco": {
           "name": "Daň a odvody SZČO",
@@ -10744,7 +10769,7 @@
         }
       },
       "abroad": {
-        "section": "České a slovenské kalkulačky"
+        "section": "Pravidlá v iných krajinách"
       }
     },
     "guides": {
@@ -11723,8 +11748,9 @@
       },
       "abroad": {
         "title": "Návody",
-        "lead": "Hore sú návody pre podnikanie kdekoľvek, nižšie tie o českých a slovenských pravidlách.",
-        "section": "České a slovenské návody"
+        "lead": "Návody pre podnikanie v krajine {country} aj kdekoľvek inde.",
+        "section": "Pravidlá v iných krajinách",
+        "leadNeutral": "Návody pre podnikanie kdekoľvek."
       }
     },
     "invoiceChecklist": {
@@ -12416,8 +12442,16 @@
     "aiReviewed": "Článok sme pripravili s pomocou umelej inteligencie, pred zverejnením ho skontroloval človek. Ak nájdete chybu, <contact>napíšte nám</contact>.",
     "toc": "Obsah",
     "abroad": {
-      "lead": "Naše články sa venujú českým a slovenským termínom a pravidlám. Iné krajiny majú vlastné.",
+      "lead": "Články o fakturácii, daniach a termínoch. Najskôr tie pre vašu krajinu a tie, ktoré platia všade.",
       "section": "České a slovenské články"
+    },
+    "postCountryNote": "Článok opisuje pravidlá, ktoré platia v krajine {country}.",
+    "countries": {
+      "other": "Články pre ďalšie krajiny",
+      "noneForYou": "Pre krajinu {country} zatiaľ články nemáme. Články pre ďalšie krajiny nájdete nižšie.",
+      "general": "Pre všetky krajiny",
+      "pageTitle": "Blog: {country}",
+      "pageLead": "Články o fakturácii, daniach a termínoch pre krajinu {country}."
     }
   },
   "adminBlog": {
@@ -12462,7 +12496,10 @@
       "sources": "Zdroje",
       "sourcesPlaceholder": "Názov | https://…  (jeden na riadok)",
       "facts": "Fakty",
-      "factsHint": "Podklady na kontrolu: každé číslo v texte musí byť tu alebo v názve zdroja. Prázdne = bez kontroly čísel."
+      "factsHint": "Podklady na kontrolu: každé číslo v texte musí byť tu alebo v názve zdroja. Prázdne = bez kontroly čísel.",
+      "country": "Krajina",
+      "countryPlaceholder": "CZ, DE, US…",
+      "countryHint": "Krajina, ktorej pravidlá článok opisuje. Prázdne pole znamená článok, ktorý platí všade."
     },
     "warningsTitle": "Kontrola našla problémy",
     "warningsAfterSave": "Upozornenia sa prepočítajú po uložení.",
@@ -12519,7 +12556,8 @@
       "allWritten": "Všetky témy tohto typu už v tomto jazyku majú článok.",
       "published": "Článok prešiel kontrolami a je zverejnený.",
       "badge": "automaticky"
-    }
+    },
+    "countryAll": "všetky krajiny"
   },
   "unsubscribe": {
     "title": "Odhlásiť e-maily",
@@ -14647,15 +14685,16 @@
       "pages": {
         "first": {
           "title": "Vaša prvá faktúra",
-          "body": "Čo musí faktúra obsahovať na Slovensku a v Česku a ako ju vystaviť krok za krokom."
+          "body": "Čo musí faktúra obsahovať a ako ju vystaviť krok za krokom.",
+          "bodyAbroad": "Čo musí faktúra obsahovať a ako ju vystaviť krok za krokom."
         },
         "beginners": {
           "title": "Fakturácia pre začiatočníkov",
-          "body": "Neplatiteľ DPH, prvý zákazník, číslovanie, platby a upomienky."
+          "body": "Fakturácia bez registrácie pre daň, prvý zákazník, číslovanie, platby a upomienky."
         },
         "advanced": {
           "title": "Fakturácia pre pokročilých",
-          "body": "Platiteľ DPH, prenesenie daňovej povinnosti, zahraničie, opakované faktúry a API."
+          "body": "Daň na faktúrach, zahraniční zákazníci, opakované faktúry a API."
         },
         "schools": {
           "title": "Pre školy",
@@ -14667,7 +14706,7 @@
         },
         "accountants": {
           "title": "Pre účtovníkov",
-          "body": "Prístup ku klientom, exporty pre účtovníctvo a podklady k DPH na jednom mieste."
+          "body": "Prístup ku klientom, exporty pre účtovníctvo a podklady k dani na jednom mieste."
         },
         "owners": {
           "title": "Pre vlastníkov firmy",
@@ -15464,7 +15503,8 @@
         "tax_rates": "Sadzby daní a DPH",
         "limits": "Limity (DPH, paušál, hotovosť)",
         "deadlines": "Daňové termíny",
-        "sk_einvoicing": "E-fakturácia na Slovensku 2027"
+        "sk_einvoicing": "E-fakturácia na Slovensku 2027",
+        "einvoicing": "E-fakturácia mimo Česka a Slovenska"
       },
       "consent": "Súhlasím so zasielaním e-mailových noviniek Billanty o zmenách daní, limitov, termínov a e-fakturácie na zadanú adresu. Súhlas môžem kedykoľvek odvolať odkazom v každom e-maile.",
       "privacy": "Spracúvanie opisujú <link>Zásady ochrany osobných údajov</link>. Odber sa začne až po potvrdení odkazom v e-maile.",
@@ -15507,6 +15547,14 @@
         "consent_required": "Na zapnutie odberu je potrebný súhlas.",
         "user_not_found": "Účet sa nepodarilo nájsť.",
         "failed": "Uloženie sa nepodarilo."
+      },
+      "hintGeneric": "Krátky e-mail, keď sa vo vašej krajine menia sadzby dane, limity, daňové termíny alebo pravidlá e-fakturácie. Je to obchodná komunikácia, preto chodí len so súhlasom.",
+      "topicsPack": {
+        "tax_rates": "Sadzby {tax}",
+        "limits": "Limity pre registráciu k {tax}",
+        "deadlines": "Daňové termíny",
+        "einvoicing": "Pravidlá e-fakturácie ({country})",
+        "sk_einvoicing": "E-fakturácia na Slovensku 2027"
       }
     }
   },
@@ -16849,7 +16897,7 @@
     "links": {
       "faq": {
         "title": "Časté otázky",
-        "body": "Ceny, DPH, export pre účtovníkov a ďalšie bežné otázky."
+        "body": "Ceny, dane, export pre účtovníkov a ďalšie bežné otázky."
       },
       "demo": {
         "title": "Vyskúšať ukážku",
@@ -17847,7 +17895,7 @@
       },
       {
         "title": "Sumy",
-        "body": "Ceny, množstvá, sadzby DPH, zľavy, súčty a úhrady. Server namiesto nich ukladá nuly, takže žiadny jeho súčet skutočnú sumu neobsahuje."
+        "body": "Ceny, množstvá, daňové sadzby, zľavy, súčty a úhrady. Server namiesto nich ukladá nuly, takže žiadny jeho súčet skutočnú sumu neobsahuje."
       }
     ],
     "hiddenTitle": "Čo server nevidí (pri zapnutých častiach)",
@@ -17855,7 +17903,7 @@
       "Popisy položiek a poznámky",
       "Obsah, názvy a typy príloh a bločkov",
       "Mená, adresy, telefóny a poznámky kontaktov, voliteľne aj e-maily",
-      "Ceny, množstvá, DPH, súčty a úhrady",
+      "Ceny, množstvá, daň, súčty a úhrady",
       "Kľúč ani heslo, ktorým sa odomyká"
     ],
     "visibleTitle": "Čo server vidí vždy a prečo",
@@ -17863,7 +17911,7 @@
       "Číslo dokladu a variabilný symbol – kvôli číslovaniu a párovaniu platieb",
       "Dátum vystavenia a splatnosti – kvôli upomienkam",
       "Menu a stav dokladu",
-      "IČO, DIČ a krajinu kontaktu – kvôli registrom a kontrole DPH",
+      "Identifikačné číslo firmy, daňové číslo a krajinu kontaktu – kvôli registrom a overeniu daňového čísla",
       "E-mail kontaktu, ak ho nezašifrujete – aby mohol doklad odoslať",
       "Veľkosť a dátum nahratia súborov",
       "Všetko z častí, ktoré nemáte zapnuté"
@@ -18479,8 +18527,8 @@
     "quantity": "Množstvo",
     "unitPrice": "Cena za kus",
     "amount": "Suma",
-    "subtotal": "Spolu bez {tax}",
-    "taxAmount": "{tax} {rate} %",
+    "subtotal": "Spolu bez {taxGen}",
+    "taxAmount": "{Tax} {rate} %",
     "total": "Spolu na úhradu",
     "taxFallback": "daň",
     "noRate": "{country} nemá jednu celoštátnu sadzbu, preto vzor daň neukazuje. Sadzba závisí od štátu alebo regiónu.",
@@ -18507,10 +18555,10 @@
       "line_description": "Popis tovaru alebo služby",
       "line_quantity": "Množstvo",
       "line_unit_price": "Jednotková cena",
-      "tax_rate_per_line": "Sadzba {tax} pri každej položke",
-      "tax_amount_per_rate": "Výška {tax} podľa sadzieb",
-      "total_with_tax": "Celková suma vrátane {tax}",
-      "tax_in_local_currency": "{tax} v miestnej mene",
+      "tax_rate_per_line": "Sadzba {taxGen} pri každej položke",
+      "tax_amount_per_rate": "Výška {taxGen} podľa sadzieb",
+      "total_with_tax": "Celková suma vrátane {taxGen}",
+      "tax_in_local_currency": "{Tax} v miestnej mene",
       "document_title": "Názov dokladu (napr. „Tax invoice\")"
     },
     "when": {
@@ -18539,16 +18587,16 @@
   },
   "countryLanding": {
     "metaTitle": "Fakturačný program pre krajinu {country}: {tax} a náležitosti faktúry",
-    "metaDescription": "Fakturácia pre firmy v krajine {country}: faktúry v {currency} so sadzbami {tax}, povinné náležitosti a vzor faktúry. Začať môžete zadarmo, platené tarify od {price} mesačne.",
+    "metaDescription": "Fakturácia pre firmy v krajine {country}: faktúry v {currency} so sadzbami {taxGen}, povinné náležitosti a vzor faktúry. Začať môžete zadarmo, platené tarify od {price} mesačne.",
     "title": "Fakturácia v krajine {country}",
-    "lead": "Zhrnutie pravidiel pre faktúry v krajine {country}: mena, sadzby {tax}, čísla, ktoré firma používa, a čo musí byť na každej faktúre. Nižšie je vzor faktúry s vymyslenými údajmi.",
+    "lead": "Zhrnutie pravidiel pre faktúry v krajine {country}: mena, sadzby {taxGen}, čísla, ktoré firma používa, a čo musí byť na každej faktúre. Nižšie je vzor faktúry s vymyslenými údajmi.",
     "glanceTitle": "Prehľad",
     "currency": "Mena",
-    "taxRates": "Sadzby {tax}",
+    "taxRates": "Sadzby {taxGen}",
     "noNationalRate": "Žiadna celoštátna sadzba, určuje ju štát alebo región",
     "noTax": "Bez DPH aj dane z predaja",
     "ids": "Čísla firmy a daňové čísla",
-    "registration": "Limit pre registráciu k {tax}",
+    "registration": "Limit pre registráciu k {taxDat}",
     "dateFormat": "Formát dátumu",
     "einvoicingTitle": "Elektronická fakturácia",
     "einvoicingFrom": "{scope}: {model}, od {from}",
@@ -18566,9 +18614,9 @@
     },
     "sampleTitle": "Vzor faktúry",
     "doesTitle": "Čo Billanta v krajine {country} vie",
-    "does": "Vystavíte v nej faktúry v {currency} so sadzbami {tax} platnými v krajine {country}, s číslami vašej firmy a platobnými údajmi, a stiahnete ich ako PDF.",
+    "does": "Vystavíte v nej faktúry v {currency} so sadzbami {taxGen} platnými v krajine {country}, s číslami vašej firmy a platobnými údajmi, a stiahnete ich ako PDF.",
     "notTitle": "Čo Billanta v krajine {country} nerobí",
-    "notFiling": "Nepodáva priznanie k {tax}, k dani z príjmov ani iné formuláre finančnej správe v krajine {country}.",
+    "notFiling": "Nepodáva priznanie k {taxDat}, k dani z príjmov ani iné formuláre finančnej správe v krajine {country}.",
     "notSubmit": "Neposiela faktúry do štátnej platformy pre e-faktúry a nehlási ich finančnej správe.",
     "notAdvice": "Nenahrádza účtovníka. Pravidlá na tejto stránke sú zhrnutie, nie daňové poradenstvo.",
     "ctaDemo": "Vyskúšať demo ako firma v krajine {country}",
@@ -18658,7 +18706,7 @@
       "tax-calendar": "Daňový kalendár",
       "compare": "Billanta a iné fakturačné aplikácie v krajine {country}"
     },
-    "metaDescriptionFree": "Fakturácia pre firmy v krajine {country}: faktúry v {currency} so sadzbami {tax}, povinné náležitosti a vzor faktúry. Začať môžete zadarmo.",
+    "metaDescriptionFree": "Fakturácia pre firmy v krajine {country}: faktúry v {currency} so sadzbami {taxGen}, povinné náležitosti a vzor faktúry. Začať môžete zadarmo.",
     "lookupRow": "Vyhľadanie odberateľa v Billante",
     "priceTitle": "Koľko stojí Billanta v krajine {country}",
     "priceFrom": "Začať môžete zadarmo. Platené tarify stoja od {price} mesačne pri ročnej platbe.",
@@ -18695,7 +18743,9 @@
     "checked": "Sumy a zdroje sme naposledy overili {date}.",
     "index": {
       "title": "Nástroje podľa krajín",
-      "lead": "Pravidlá sa v každej krajine líšia. Každý z týchto nástrojov vychádza z práva jednej krajiny alebo z kurzového lístka jednej centrálnej banky a hneď hore na stránke uvádza, o ktorú ide."
+      "lead": "Pravidlá sa v každej krajine líšia. Každý z týchto nástrojov vychádza z práva jednej krajiny alebo z kurzového lístka jednej centrálnej banky a hneď hore na stránke uvádza, o ktorú ide.",
+      "country": "Krajina",
+      "choose": "Vyberte krajinu"
     },
     "rates": {
       "name": "Kurzy {bank}",
@@ -19527,36 +19577,150 @@
     "reminders": {
       "indexLead": "Listy pre faktúru po splatnosti, od priateľskej upomienky po dôraznú výzvu na úhradu. Generátor nižšie ich za vás vyplní – text skopírujete do e-mailu, alebo si stiahnete PDF. Bez registrácie.",
       "rulesNote": "Listy sú všeobecné a nenahrádzajú právnu radu. Úroky z omeškania, poplatky aj lehoty sa v každej krajine líšia, preto si pred použitím overte miestne pravidlá.",
-      "accountPh": "IBAN"
+      "accountPh": "IBAN",
+      "creditorPh": "Vaše meno alebo firma",
+      "debtorPh": "Názov firmy odberateľa",
+      "items": {
+        "reminder": {
+          "when": [
+            "Upomienku pošlite pár dní po splatnosti, zvyčajne po 3 až 7 dňoch. Prvý list má najmä pripomenúť, že faktúra existuje.",
+            "Upomienka zvyčajne nepotrebuje žiadnu osobitnú formu. Stačí e-mail, ak zo zmluvy nevyplýva niečo iné."
+          ],
+          "fields": [
+            {
+              "name": "Číslo faktúry, suma a dátum splatnosti",
+              "text": "Aby odberateľ platbu ľahko dohľadal a spároval."
+            },
+            {
+              "name": "Upozornenie, že platba je po splatnosti",
+              "text": "V prvej upomienke to stačí spomenúť vecne."
+            },
+            {
+              "name": "Nová lehota a platobné údaje",
+              "text": "Konkrétny dátum a číslo účtu, ideálne s číslom faktúry ako referenciou platby."
+            },
+            {
+              "name": "Prosba ozvať sa, ak už je zaplatené",
+              "text": "Platby sa míňajú s upomienkami. Zdvorilá veta predíde zbytočnej hádke."
+            }
+          ],
+          "pitfalls": [
+            "Skôr ako upomienku pošlete, skontrolujte výpis z účtu. Upomienka na zaplatenú faktúru kazí vzťah s klientom.",
+            "Píšte vecne a bez vyhrážok. Na dôraznejší tón je čas vo výzve na úhradu.",
+            "Nová lehota v upomienke neposúva pôvodný dátum splatnosti."
+          ]
+        },
+        "demand": {
+          "when": [
+            "Výzvu na úhradu pošlite, keď upomienka nezabrala, zvyčajne 2 až 4 týždne po splatnosti.",
+            "Upozorní dlžníka, že okrem dlžnej sumy môžete požadovať úroky z omeškania a náklady na vymáhanie, ak to umožňuje zmluva alebo právo vašej krajiny."
+          ],
+          "fields": [
+            {
+              "name": "Dlžná suma a faktúra",
+              "text": "Číslo faktúry, suma a zmeškaný dátum splatnosti."
+            },
+            {
+              "name": "Úroky z omeškania",
+              "text": "Či a v akej výške môžete úroky požadovať, závisí od zmluvy a od práva vašej krajiny. Skôr ako uvediete konkrétne číslo, overte oboje."
+            },
+            {
+              "name": "Náklady na vymáhanie pohľadávky",
+              "text": "Niektoré krajiny dovoľujú firme požadovať od inej firmy paušálnu náhradu nákladov. Požadujte ju len tam, kde to zákon umožňuje."
+            },
+            {
+              "name": "Nová lehota a platobné údaje",
+              "text": "Konkrétny dátum, dokedy má platba prísť, a kam."
+            }
+          ],
+          "pitfalls": [
+            "Ak úroky bežia, zvyčajne sa počítajú odo dňa po splatnosti, nie od dátumu upomienky.",
+            "Ak máte v zmluve vlastnú sadzbu úrokov alebo pokutu, odkážte na zmluvu.",
+            "Poplatky, ktoré zákon dovoľuje medzi firmami, od spotrebiteľov zvyčajne požadovať nemožno."
+          ]
+        }
+      },
+      "letter": {
+        "reminderFirm": {
+          "greeting": "Dobrý deň,",
+          "body": [
+            "faktúra č. {invoice} na sumu {amount} bola splatná {due} a doteraz nebola uhradená. Platba je po splatnosti od {dayAfter}.",
+            "Žiadame vás o úhradu {pay} najneskôr do {deadline}.",
+            "Ak platba do tejto lehoty nepríde, budeme požadovať úroky z omeškania, ak to umožňuje zákon alebo naša dohoda."
+          ]
+        },
+        "demandPolite": {
+          "greeting": "Dobrý deň,",
+          "body": [
+            "ani po upomienke sme zatiaľ nedostali platbu faktúry č. {invoice} na sumu {amount}, splatnej {due}.",
+            "Vyzývame vás preto na úhradu {pay} najneskôr do {deadline}.",
+            "Upozorňujeme, že platba je po splatnosti od {dayAfter} a okrem dlžnej sumy môžeme požadovať úroky z omeškania, ak to umožňuje zákon alebo naša dohoda.",
+            "Ak máte s úhradou ťažkosti, ozvite sa nám, prosím. Radi sa dohodneme na riešení."
+          ]
+        },
+        "demandFirm": {
+          "greeting": "Dobrý deň,",
+          "body": [
+            "vyzývame vás na úhradu faktúry č. {invoice} na sumu {amount}, ktorá bola splatná {due}. Platba je po splatnosti od {dayAfter}.",
+            "Dlžnú sumu uhraďte {pay} najneskôr do {deadline}.",
+            "Okrem dlžnej sumy požadujeme úroky z omeškania a náhradu nákladov na vymáhanie pohľadávky v rozsahu, ktorý umožňuje zákon alebo naša dohoda.",
+            "Ak platba do tejto lehoty nepríde, odovzdáme pohľadávku na vymáhanie."
+          ]
+        }
+      },
+      "preActionTitle": "{name}: list podľa českého práva",
+      "preActionText": "Predžalobná výzva je krok, ktorý pred podaním žaloby vyžaduje český Občiansky súdny poriadok. V krajine {country} platia pred súdom iné pravidlá. Ako dôrazný posledný list použite výzvu na úhradu."
     },
     "firstInvoice": {
       "lead": "Čo faktúra zvyčajne obsahuje, ako ju krok za krokom vystaviť a akým chybám sa vyhnúť. Bez právnických výrazov.",
       "steps": {
-        "details": "Vyplňte názov firmy, adresu a daňové číslo alebo IČ DPH, ak ho máte. Pridajte bankový účet.",
-        "customer": "Vyplňte meno a adresu odberateľa. Pri firme pridajte jej IČ DPH, ak ho má.",
-        "dates": "Dátum vyhotovenia je dnes, splatnosť zvyčajne o 14 alebo 30 dní. Platiteľ DPH doplní dátum dodania tam, kde to zákon vyžaduje."
+        "details": "Vyplňte názov firmy, adresu a daňové číslo, ak ho máte. Pridajte bankový účet.",
+        "customer": "Vyplňte meno a adresu odberateľa. Pri firme pridajte jej daňové číslo, ak ho má.",
+        "dates": "Dátum vyhotovenia je dnes, splatnosť zvyčajne o 14 alebo 30 dní. Kto je registrovaný pre daň, doplní dátum dodania tam, kde to zákon vyžaduje."
       },
       "mistakes": {
-        "buyer": "Preklep v mene, adrese alebo IČ DPH zdrží platbu. Údaje si odpíšte z dokladov odberateľa.",
-        "dates": "Platiteľ DPH potrebuje správny dátum dodania a faktúru musí vyhotoviť včas. Lehota závisí od krajiny."
-      }
+        "buyer": "Preklep v mene, adrese alebo daňovom čísle zdrží platbu. Údaje si odpíšte z dokladov odberateľa.",
+        "dates": "Kto je registrovaný pre daň, potrebuje správny dátum dodania a faktúru musí vyhotoviť včas. Lehota závisí od krajiny."
+      },
+      "contentLead": "Kto nie je registrovaný pre daň{tax, select, none {} other { ({tax})}}, potrebuje na faktúre zvyčajne menej údajov. Billanta podľa vášho nastavenia stráži, aby nič nechýbalo.",
+      "vatShownTitle": "Daň{tax, select, none {} other { ({tax})}} na faktúre bez registrácie",
+      "vatShownBody": "Kto nie je registrovaný pre daň{tax, select, none {} other { ({tax})}}, daň na faktúru nepíše. Ak ju tam aj tak uvedie, môže ju musieť odviesť daňovému úradu."
     },
     "beginners": {
       "topics": {
         "payment": "Uveďte bankový účet a ako referenciu platby číslo faktúry. Billanta platbu k faktúre priradí sama.",
         "tax": "Faktúry sú podkladom pre daňové priznanie. Odkladajte si ich spolu s výdavkami za celý rok."
       },
-      "vatLead": "Či účtujete DPH a od akého obratu, závisí od vašej krajiny. Nižšie sú pravidlá pre vaše faktúry.",
-      "setup": "Názov firmy, adresa, daňové číslo, bankový účet a číselný rad. Zaberie to pár minút."
+      "vatLead": "Či na faktúre účtujete daň a od akého obratu, závisí od vašej krajiny. Nižšie sú pravidlá pre vaše faktúry.",
+      "setup": "Názov firmy, adresa, daňové číslo, bankový účet a číselný rad. Zaberie to pár minút.",
+      "lead": "Základy pre podnikateľov a freelancerov, ktorí nie sú registrovaní pre daň{tax, select, none {} other { ({tax})}}: prvý zákazník, číslovanie, platby, upomienky a kedy sa musíte registrovať.",
+      "nonVatTitle": "Bez registrácie pre daň{tax, select, none {} other { ({tax})}}",
+      "nonVatBody": "Fakturujete bez dane a na faktúre ju neuvádzate. Niektoré krajiny chcú krátku poznámku prečo, Billanta ju doplní tam, kde to zákon vyžaduje.",
+      "vatTitle": "Kedy sa musíte registrovať pre daň{tax, select, none {} other { ({tax})}}",
+      "faqNote": {
+        "q": "Musím na faktúre uviesť, že neúčtujem daň?",
+        "a": "Závisí to od krajiny. Kde zákon poznámku vyžaduje, napríklad pri oslobodení malých podnikov, doplní ju Billanta na faktúru sama."
+      }
     },
     "advanced": {
-      "vat": "Sadzby, dátumy dodania a súčty podľa sadzieb pre daňové priznanie k DPH.",
+      "vat": "Sadzby, dátumy dodania a súčty podľa sadzieb pre daňové priznanie.",
       "switch": "Preneste kontakty a vystavené faktúry z exportu CSV. Číslovanie pokračuje tam, kde ste skončili.",
-      "foreignCurrency": "Áno. Na faktúre zvolíte menu a kurz ku dňu dodania, ktorý môžete upraviť ručne."
+      "foreignCurrency": "Áno. Na faktúre zvolíte menu a kurz ku dňu dodania, ktorý môžete upraviť ručne.",
+      "lead": "Pre rastúce firmy: daň na faktúrach, zahraniční zákazníci, opakované faktúry, párovanie platieb, API, viac firiem a roly v tíme.",
+      "vatTitle": "Daň na faktúrach",
+      "foreign": "Faktúry v cudzej mene s kurzom k dátumu dodania, ktorý môžete ručne upraviť. Faktúra môže byť aj dvojjazyčná.",
+      "reverseCharge": "Pri niektorých dodaniach a pri firemných odberateľoch z inej krajiny EÚ platí daň odberateľ. Billanta si vyžiada jeho daňové číslo a doplní povinný text.",
+      "reverseChargeFaq": "Pri odberateľovi s daňovým číslom z inej krajiny EÚ ho ponúkne a číslo overí vo VIES. Pri domácich prípadoch, ktoré pozná váš zákon, ho zapnete pri faktúre."
     },
     "search": {
       "reminder": "upomienka",
       "recurring": "opakovaná faktúra"
+    },
+    "about": {
+      "lead": "Billanta je online fakturácia pre ľudí na voľnej nohe a malé firmy. Vznikla v strednej Európe a dnes ju môžu používať aj firmy z ďalších 20 krajín.",
+      "whatBody": "Billanta vystavuje faktúry s daňovými sadzbami a daňovými číslami vašej krajiny, stráži číselné rady, páruje platby z banky a pripomenie odberateľom, ktorí neplatia. Faktúru si môžete aj nadiktovať priamo v aplikácii: AI pripraví návrh a vystavená je až vtedy, keď ju potvrdíte.",
+      "whoBody": "Staviame ju pre ľudí na voľnej nohe a malé firmy, ktoré si fakturujú samy medzi stretnutiami, nie pre účtovné oddelenie s vlastným IT.",
+      "whyBody": "Fakturácia nám vždy zabrala viac času, ako by mala: ručné odpisovanie údajov o zákazníkoch, stráženie číselného radu, notebook kvôli jednej položke. Chceli sme nástroj, ktorý to urobí za nás a nám nechá len kontrolu, či je faktúra v poriadku."
     }
   },
   "featureCountry": {
@@ -20084,17 +20248,62 @@
       }
     }
   },
+  "countryTemplates": {
+    "hubTitle": "Vzory faktúr pre krajinu {country}",
+    "hubLead": "Doklady, ktoré firma v krajine {country} vystavuje najčastejšie, každý s ukážkou v miestnej mene a dani. Každý vzor otvoríte v bezplatnom editore faktúr.",
+    "names": {
+      "titled": "{title}",
+      "registered": "Faktúra s {taxIns}",
+      "unregistered": "Faktúra bez {taxGen}",
+      "plain": "Faktúra",
+      "proforma": "Proforma faktúra",
+      "creditNote": "Dobropis",
+      "euReverseCharge": "Faktúra v režime reverse charge (EÚ)"
+    },
+    "leads": {
+      "registered": "Pre firmu registrovanú pre {tax}: sadzba a suma {taxGen} na faktúre.",
+      "unregistered": "Pre firmu, ktorá nie je registrovaná pre {tax}: faktúra bez {taxGen}.",
+      "plain": "Krajina {country} nemá všeobecnú daň zo spotreby, faktúra preto uvádza len cenu.",
+      "proforma": "Výzva na platbu vopred, pred dodaním. Nejde o faktúru na daňové účely.",
+      "creditNote": "Znižuje alebo ruší už vystavenú faktúru, napríklad po zľave alebo vrátení tovaru.",
+      "euReverseCharge": "Služba firme v inej krajine EÚ: faktúra bez {taxGen}, daň priznáva odberateľ."
+    },
+    "when": {
+      "registered": "Použite ju, keď je vaša firma v krajine {country} registrovaná pre {tax}. Uveďte sadzbu pri každej položke, celkovú sumu {taxGen} a svoje registračné číslo pre {tax}.",
+      "unregistered": "Použite ju, kým vaša firma nie je registrovaná pre {tax}, napríklad pod hranicou obratu na registráciu. Neúčtujte {tax} a pripíšte poznámku, ktorú vyžaduje zákon, ak nejakú vyžaduje.",
+      "plain": "Použite ju pri akomkoľvek predaji. Riadok s daňou faktúra nepotrebuje.",
+      "proforma": "Pošlite ju, keď chcete platbu vopred, pred prácou alebo dodaním. Po prijatí platby vystavte faktúru, proforma ju nenahrádza.",
+      "creditNote": "Vystavte ho, keď bola faktúra vyššia, ako mala byť, alebo sa predaj zrušil. Odkazuje na pôvodnú faktúru a vrátenú sumu uvádza záporne.",
+      "euReverseCharge": "Použite ju pri službách pre firmu registrovanú pre {tax} v inej krajine EÚ. Neúčtujete {tax}, faktúra uvádza obe registračné čísla a poznámku o prenesení daňovej povinnosti a daň prizná odberateľ vo svojej krajine."
+    },
+    "proformaNote": "Proforma – nejde o faktúru na daňové účely. Faktúru vystavíme po zaplatení.",
+    "creditNoteNote": "Opravuje faktúru {ref}: zľava podľa dohody.",
+    "unregisteredNote": "Neregistrované pre {tax}.",
+    "noticeTitle": "{name}: vzor pre Česko a Slovensko",
+    "noticeText": "Tento vzor vychádza z českých a slovenských daňových predpisov a v krajine {country} nemá obdobu. Vzory pre krajinu {country} nájdete v prehľade.",
+    "noticeCta": "Vzory faktúr pre krajinu {country}"
+  },
+  "taxNames": {
+    "salesTax": {
+      "nom": "daň z predaja (sales tax)",
+      "gen": "dane z predaja (sales tax)",
+      "dat": "dani z predaja (sales tax)",
+      "ins": "daňou z predaja (sales tax)"
+    },
+    "consumptionTax": {
+      "nom": "daň zo spotreby (consumption tax)",
+      "gen": "dane zo spotreby (consumption tax)",
+      "dat": "dani zo spotreby (consumption tax)",
+      "ins": "daňou zo spotreby (consumption tax)"
+    }
+  },
   "packDeadlines": {
     "year": "za rok {year}",
-    "taxWord": {
-      "vat": "DPH",
-      "sales_tax": "sales tax"
-    },
     "forms": {
-      "vat_return": "Daňové priznanie k {tax}",
-      "vat_return_payment": "Daňové priznanie a platba {tax}",
-      "vat_advance_return": "Priebežné daňové priznanie k {tax}",
-      "vat_payment": "Platba {tax}",
+      "vat_return": "Daňové priznanie k {taxDat}",
+      "vat_return_payment": "Daňové priznanie a platba {taxGen}",
+      "vat_advance_return": "Priebežné daňové priznanie k {taxDat}",
+      "vat_payment": "Platba {taxGen}",
       "vat_prepayment": "Preddavok na {tax}",
       "vat_special_prepayment": "Mimoriadny preddavok na {tax}",
       "vat_annual_summary": "Ročný súhrn obratov pre {tax}",
@@ -20108,7 +20317,7 @@
       "income_tax_registration": "Registrácia na daň z príjmov",
       "annual_tax_returns": "Ročné daňové priznania",
       "corporate_tax_return": "Daňové priznanie k dani z príjmov právnických osôb",
-      "corporate_and_vat_return": "Daňové priznanie k dani z príjmov právnických osôb a k {tax}",
+      "corporate_and_vat_return": "Daňové priznanie k dani z príjmov právnických osôb a k {taxDat}",
       "partnership_return": "Daňové priznanie osobnej spoločnosti",
       "employer_return": "Hlásenie zamestnávateľa o daniach zo mzdy",
       "wage_statements": "Potvrdenia o mzde pre zamestnancov a úrad",
@@ -20166,14 +20375,14 @@
         "t1_return_self_employed": "podnikajúce fyzické osoby a ich manželia alebo partneri"
       },
       "cy": {
-        "vat_return": "platitelia DPH s kalendárnymi štvrťrokmi, za predchádzajúci štvrťrok",
+        "vat_return": "platitelia VAT s kalendárnymi štvrťrokmi, za predchádzajúci štvrťrok",
         "ec_sales_list": "firmy s dodaním iným firmám v EÚ (za predchádzajúci mesiac)",
         "provisional_tax": "podnikajúce fyzické osoby a firmy so zdaniteľným príjmom"
       },
       "de": {
-        "vat_return_monthly": "mesační platitelia (DPH za minulý rok nad 9 000 EUR)",
+        "vat_return_monthly": "mesační platitelia (VAT za minulý rok nad 9 000 EUR)",
         "vat_return_monthly_extended": "mesační platitelia s trvalým predĺžením lehoty: priznanie za predminulý mesiac",
-        "vat_return_quarterly": "štvrťroční platitelia (DPH za minulý rok do 9 000 EUR)",
+        "vat_return_quarterly": "štvrťroční platitelia (VAT za minulý rok do 9 000 EUR)",
         "ec_sales_list": "firmy s dodaním iným firmám v EÚ",
         "ec_sales_list_quarterly": "dodanie tovaru do EÚ najviac 50 000 EUR za štvrťrok",
         "vat_return_quarterly_extended": "štvrťroční platitelia s trvalým predĺžením lehoty (bez mimoriadneho preddavku)",
@@ -20188,7 +20397,7 @@
         "vat_return_half_yearly": "platitelia s obratom pod 5 miliónov DKK"
       },
       "ee": {
-        "vat_return_monthly": "všetci platitelia DPH (za predchádzajúci mesiac)",
+        "vat_return_monthly": "všetci platitelia VAT (za predchádzajúci mesiac)",
         "ec_sales_list": "firmy s dodaním iným firmám v EÚ"
       },
       "fi": {
@@ -20198,11 +20407,11 @@
         "vat_return_annual": "platitelia s ročným obdobím a obratom do 30 000 EUR"
       },
       "gb": {
-        "vat_monthly": "platitelia DPH s mesačným priznaním",
-        "vat_quarterly_feb": "platitelia DPH so štvrťrokmi končiacimi vo februári, máji, auguste a novembri",
+        "vat_monthly": "platitelia VAT s mesačným priznaním",
+        "vat_quarterly_feb": "platitelia VAT so štvrťrokmi končiacimi vo februári, máji, auguste a novembri",
         "self_assessment": "podnikatelia, spoločníci a ďalší daňovníci v Self Assessment; zároveň prvý preddavok",
-        "vat_quarterly": "platitelia DPH so štvrťrokmi končiacimi v marci, júni, septembri a decembri",
-        "vat_quarterly_jan": "platitelia DPH so štvrťrokmi končiacimi v januári, apríli, júli a októbri",
+        "vat_quarterly": "platitelia VAT so štvrťrokmi končiacimi v marci, júni, septembri a decembri",
+        "vat_quarterly_jan": "platitelia VAT so štvrťrokmi končiacimi v januári, apríli, júli a októbri",
         "self_assessment_poa": "daňovníci, ktorí platia preddavky",
         "mtd_itsa_update": "podnikatelia a prenajímatelia v Making Tax Digital (od apríla 2026 s príjmami nad 50 000 GBP)",
         "self_assessment_register": "tí, ktorí v minulom daňovom roku začali podnikať",
@@ -20212,7 +20421,7 @@
         "individual_return": "podnikatelia s listinným priznaním; presný dátum je na tlačive, ktoré vám úrad IRD pošle"
       },
       "ie": {
-        "vat_rtd": "platitelia DPH s účtovným rokom končiacim 31. decembra",
+        "vat_rtd": "platitelia VAT s účtovným rokom končiacim 31. decembra",
         "vat3_bimonthly": "platitelia s dvojmesačným obdobím, ktorí podávajú a platia cez ROS (v listinnej podobe do 19.)",
         "vat3_monthly": "mesační platitelia, ktorí podávajú a platia cez ROS",
         "income_tax": "podnikajúce fyzické osoby, priznanie s doplatkom a preddavkom na ďalší rok; cez ROS zvyčajne o pár týždňov neskôr"
@@ -20231,8 +20440,8 @@
         "vat_preliminary_2": "firmy, júl až september"
       },
       "lt": {
-        "isaf": "všetci platitelia DPH (za predchádzajúci mesiac)",
-        "vat_return_monthly": "platitelia DPH (za predchádzajúci mesiac)",
+        "isaf": "všetci platitelia VAT (za predchádzajúci mesiac)",
+        "vat_return_monthly": "platitelia VAT (za predchádzajúci mesiac)",
         "ec_sales_list": "firmy s dodaním iným firmám v EÚ"
       },
       "lu": {
@@ -20284,8 +20493,8 @@
         "form_b": "podnikajúce fyzické osoby a spoločníci (možno požiadať o odklad až o 14 dní)"
       },
       "th": {
-        "vat_return": "platitelia DPH, za predchádzajúci mesiac",
-        "vat_return_efiling": "platitelia DPH, ktorí podávajú online, za predchádzajúci mesiac",
+        "vat_return": "platitelia VAT, za predchádzajúci mesiac",
+        "vat_return_efiling": "platitelia VAT, ktorí podávajú online, za predchádzajúci mesiac",
         "income_tax_individual": "fyzické osoby, za predchádzajúci kalendárny rok",
         "income_tax_individual_efiling": "fyzické osoby, ktoré podávajú online, za predchádzajúci kalendárny rok"
       },

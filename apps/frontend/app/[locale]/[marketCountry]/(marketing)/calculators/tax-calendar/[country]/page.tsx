@@ -4,6 +4,7 @@ import { countryDeadlineList, countryPack, countryToolIndexable } from '@faktur/
 import { CountryToolShell, countryToolMetadata, resolveToolCountry } from '@/components/public-tools/country-tool-parts';
 import { PackTaxCalendar, type CalendarRow } from '@/components/public-tools/pack-tax-calendar';
 import { packDeadlineText } from '@/lib/pack-labels';
+import { taxValues, type TaxPhrases } from '@/lib/tax-names';
 import { countryName, countryOptions, toolToday } from '@/lib/tool-countries';
 
 const TOOL = 'tax-calendar';
@@ -38,13 +39,14 @@ export default async function CountryTaxCalendarPage({ params }: { params: Promi
   const { country, title, description } = await texts(locale, code);
   const t = await getTranslations('tools.countryTools.calendar');
   const tDeadlines = await getTranslations('packDeadlines');
+  const taxes = taxValues(code, locale, (await getTranslations()).raw('taxNames') as TaxPhrases, (await getTranslations('countrySample'))('taxFallback'));
   const y = year();
   const years = [y, y + 1].map((yr) => ({
     year: yr,
     rows: (countryDeadlineList(code, yr) ?? []).map(
       (d): CalendarRow => {
         // A structured label reads in the page language; a kind without one keeps the pack's own title.
-        const text = packDeadlineText(tDeadlines, locale, code, d);
+        const text = packDeadlineText(tDeadlines, locale, code, d, taxes);
         const lang = text.translated || d.title[locale] ? locale : 'en';
         return { date: d.date, title: text.title, titleLang: lang, ...(text.note ? { appliesTo: text.note, appliesToLang: lang } : {}) };
       }
