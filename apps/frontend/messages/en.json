@@ -13637,7 +13637,15 @@
         "Or flat-rate expenses as a percentage of income, with an estimate of tax and insurance in the app.",
         "In Slovakia, flat-rate expenses and an estimate of tax and contributions for the self-employed.",
         "Always check your own situation with an accountant, who can see your invoicing data straight from Billanta."
-      ]
+      ],
+      "abroad": {
+        "title": "Know where you stand against the limits",
+        "body": "Billanta shows how much you have invoiced this year, so you can see when you get close to a VAT or tax limit in your country.",
+        "points": [
+          "Which tax regime suits you depends on your country’s rules.",
+          "Always check your own situation with an accountant, who can see your invoicing data straight from Billanta."
+        ]
+      }
     },
     "linksTitle": "Read on",
     "links": {
@@ -13676,7 +13684,13 @@
         "q": "How do I get a promo code for my followers?",
         "a": "Write to us. We issue the codes ourselves once we agree on the terms, and then you just share them, for example as a QR code from this page."
       }
-    ]
+    ],
+    "faqAbroad": {
+      "1": {
+        "q": "Can I invoice a foreign agency in another currency?",
+        "a": "Yes, if you agree on it. You pick the currency on each invoice. Ask your accountant which exchange rate your country’s rules want for tax."
+      }
+    }
   },
   "events": {
     "seoTitle": "Billanta for meetups, coworkings and communities",
@@ -13901,7 +13915,10 @@
       ],
       "mailSubject": "Billanta for our course",
       "contactTitle": "Get a code for your next course",
-      "contactBody": "Tell us when the course starts and how many participants it has. We send the code, a poster and the lessons ahead of the first session."
+      "contactBody": "Tell us when the course starts and how many participants it has. We send the code, a poster and the lessons ahead of the first session.",
+      "abroad": {
+        "lead": "For retraining courses, start-up programmes and incubators. Participants issue their first invoice during the course, free of charge, with a code you hand out in the first session."
+      }
     },
     "coworkings": {
       "eyebrow": "For coworkings",
@@ -14204,7 +14221,12 @@
       ],
       "mailSubject": "Billanta for our hosting customers",
       "contactTitle": "Get a code for your customers",
-      "contactBody": "Tell us about your hosting and your customers. We will send a code, a QR code and a short text you can use."
+      "contactBody": "Tell us about your hosting and your customers. We will send a code, a QR code and a short text you can use.",
+      "abroad": {
+        "faq": {
+          "0": "No. Any game server, web or VPS host whose customers run a business is welcome."
+        }
+      }
     },
     "sellers": {
       "eyebrow": "For e-commerce platforms",
@@ -14266,7 +14288,13 @@
       ],
       "mailSubject": "Billanta for our merchants",
       "contactTitle": "Get a code for your merchants",
-      "contactBody": "Tell us about your platform and your merchants. We will send a code, a QR code and a short text you can use."
+      "contactBody": "Tell us about your platform and your merchants. We will send a code, a QR code and a short text you can use.",
+      "abroad": {
+        "faq": {
+          "0": "For e-shop platforms, marketplaces, payment gateways, e-commerce agencies and anyone else who works with merchants."
+        },
+        "selling": "Selling abroad means invoices in foreign currencies and the right exchange rate for VAT."
+      }
     }
   },
   "adminPosters": {
@@ -15183,7 +15211,11 @@
         },
         "contacts": {
           "title": "Contacts from the register",
-          "body": "Add a new customer by IČO and the details load from the business register. No retyping."
+          "body": "Add a new customer by IČO and the details load from the business register. No retyping.",
+          "abroad": {
+            "title": "Contacts you enter once",
+            "body": "Add a customer once and their details fill in on every next invoice. No retyping."
+          }
         },
         "tailored": {
           "title": "An app that fits your role",
@@ -20059,7 +20091,17 @@
     "pages": {
       "accountants": {
         "exports": "Invoice and expense CSV and UBL e-invoices, without retyping anything.",
-        "exportsAnswer": "CSV of invoices and expenses for any accounting software, and each invoice as a UBL e-invoice (EN 16931)."
+        "exportsAnswer": "CSV of invoices and expenses for any accounting software, and each invoice as a UBL e-invoice (EN 16931).",
+        "directory": "Once we approve your listing in Accountant profile, your firm appears in the accountant directory for your country.",
+        "program": "In Settings → Accountant profile, fill in your directory listing. We review each one by hand, then businesses find you in the accountant directory.",
+        "directoryLink": "Browse the accountant directory",
+        "faq": {
+          "1": "Yes. A tax adviser joins a client’s company the same way an accountant does, with the accountant role, and gets the same exports and reports. The partner programme and the directory listing work the same way.",
+          "4": {
+            "q": "How do I get into the accountant directory?",
+            "a": "In Settings → Accountant profile, fill in your directory listing and send it. We review every listing by hand. Once approved, your firm shows up in the accountant directory for your country."
+          }
+        }
       }
     }
   },

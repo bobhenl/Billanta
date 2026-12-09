@@ -13637,7 +13637,15 @@
         "Nebo výdajový paušál procentem z příjmů a odhad daně a pojištění přímo v aplikaci.",
         "Na Slovensku paušálne výdavky a odhad dane a odvodov pro SZČO.",
         "Konkrétní situaci si vždy ověřte u účetní, rádi s ní fakturační data sdílíte přímo z Billanty."
-      ]
+      ],
+      "abroad": {
+        "title": "Mějte přehled o limitech",
+        "body": "Billanta ukazuje, kolik jste letos vyfakturovali, takže vidíte, kdy se blížíte k limitu pro DPH nebo daně ve vaší zemi.",
+        "points": [
+          "Jaký daňový režim se vám hodí, záleží na pravidlech vaší země.",
+          "Svou situaci si vždy ověřte s účetní, která vidí vaše fakturační data přímo v Billantě."
+        ]
+      }
     },
     "linksTitle": "K přečtení dál",
     "links": {
@@ -13676,7 +13684,13 @@
         "q": "Jak získám promo kód pro své sledující?",
         "a": "Napište nám. Kódy vydáváme sami, po domluvě na podmínkách, a pak už je stačí sdílet, třeba jako QR kód z této stránky."
       }
-    ]
+    ],
+    "faqAbroad": {
+      "1": {
+        "q": "Můžu zahraniční agentuře fakturovat v jiné měně?",
+        "a": "Ano, pokud se tak domluvíte. Měnu vybíráte u každé faktury. Jaký kurz chtějí pro daně pravidla vaší země, vám řekne účetní."
+      }
+    }
   },
   "events": {
     "seoTitle": "Billanta pro meetupy, coworkingy a komunity",
@@ -13901,7 +13915,10 @@
       ],
       "mailSubject": "Billanta pro náš kurz",
       "contactTitle": "Získejte kód pro další kurz",
-      "contactBody": "Napište nám, kdy kurz začíná a kolik má účastníků. Kód, plakát a lekce pošleme před první hodinou."
+      "contactBody": "Napište nám, kdy kurz začíná a kolik má účastníků. Kód, plakát a lekce pošleme před první hodinou.",
+      "abroad": {
+        "lead": "Pro rekvalifikační kurzy, programy pro začínající podnikatele a inkubátory. Účastníci vystaví první fakturu ještě během kurzu, zdarma, s kódem, který rozdáte na první lekci."
+      }
     },
     "coworkings": {
       "eyebrow": "Pro coworkingy",
@@ -14204,7 +14221,12 @@
       ],
       "mailSubject": "Billanta pro zákazníky našeho hostingu",
       "contactTitle": "Získejte kód pro své zákazníky",
-      "contactBody": "Napište nám o svém hostingu a zákaznících. Pošleme kód, QR a krátký text, který můžete použít."
+      "contactBody": "Napište nám o svém hostingu a zákaznících. Pošleme kód, QR a krátký text, který můžete použít.",
+      "abroad": {
+        "faq": {
+          "0": "Ne. Vítáme každý herní, webový nebo VPS hosting, jehož zákazníci podnikají."
+        }
+      }
     },
     "sellers": {
       "eyebrow": "Pro e-shopové platformy",
@@ -14266,7 +14288,13 @@
       ],
       "mailSubject": "Billanta pro naše obchodníky",
       "contactTitle": "Získejte kód pro své obchodníky",
-      "contactBody": "Napište nám o své platformě a obchodnících. Pošleme kód, QR a krátký text, který můžete použít."
+      "contactBody": "Napište nám o své platformě a obchodnících. Pošleme kód, QR a krátký text, který můžete použít.",
+      "abroad": {
+        "faq": {
+          "0": "Pro e-shopové platformy, marketplacy, platební brány, e-commerce agentury a další, kdo pracuje s obchodníky."
+        },
+        "selling": "Prodej do zahraničí znamená faktury v cizí měně a správný kurz pro DPH."
+      }
     }
   },
   "adminPosters": {
@@ -15183,7 +15211,11 @@
         },
         "contacts": {
           "title": "Kontakty z registru",
-          "body": "Nového zákazníka přidáte podle IČO, údaje se načtou z registru. Žádné přepisování."
+          "body": "Nového zákazníka přidáte podle IČO, údaje se načtou z registru. Žádné přepisování.",
+          "abroad": {
+            "title": "Kontakty zadáte jednou",
+            "body": "Zákazníka zadáte jednou a jeho údaje se doplní do každé další faktury. Žádné přepisování."
+          }
         },
         "tailored": {
           "title": "Aplikace na míru roli",
@@ -20059,7 +20091,17 @@
     "pages": {
       "accountants": {
         "exports": "CSV faktur a výdajů a e-faktury UBL stáhnete bez přepisování.",
-        "exportsAnswer": "CSV faktur a výdajů pro jakýkoli účetní program a každou fakturu jako e-fakturu UBL (EN 16931)."
+        "exportsAnswer": "CSV faktur a výdajů pro jakýkoli účetní program a každou fakturu jako e-fakturu UBL (EN 16931).",
+        "directory": "Jakmile schválíme váš zápis v Profilu účetního, objeví se vaše kancelář v adresáři účetních pro vaši zemi.",
+        "program": "V Nastavení → Profil účetního vyplňte zápis do adresáře. Každý kontrolujeme ručně, pak vás firmy najdou v adresáři účetních.",
+        "directoryLink": "Projít adresář účetních",
+        "faq": {
+          "1": "Ano. Daňový poradce se do firmy klienta připojí stejně jako účetní, s rolí účetní, a má stejné exporty a přehledy. Partnerský program i zápis do adresáře fungují stejně.",
+          "4": {
+            "q": "Jak se dostanu do adresáře účetních?",
+            "a": "V Nastavení → Profil účetního vyplňte zápis do adresáře a odešlete ho. Každý zápis kontrolujeme ručně. Po schválení se vaše kancelář zobrazí v adresáři účetních pro vaši zemi."
+          }
+        }
       }
     }
   },

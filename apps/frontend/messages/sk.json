@@ -13655,7 +13655,15 @@
         "V Česku paušálna daň: jedna mesačná platba za daň aj poistenie, ak nie ste platiteľ DPH a zmestíte sa do limitu príjmov.",
         "Faktúry pre slovenských aj českých klientov v jednom účte.",
         "Konkrétnu situáciu si vždy overte u účtovníka, fakturačné údaje mu ľahko sprístupníte priamo z Billanty."
-      ]
+      ],
+      "abroad": {
+        "title": "Majte prehľad o limitoch",
+        "body": "Billanta ukazuje, koľko ste tento rok vyfakturovali, takže vidíte, kedy sa blížite k limitu pre DPH alebo dane vo vašej krajine.",
+        "points": [
+          "Aký daňový režim vám vyhovuje, závisí od pravidiel vašej krajiny.",
+          "Svoju situáciu si vždy overte s účtovníkom, ktorý vidí vaše fakturačné údaje priamo v Billante."
+        ]
+      }
     },
     "linksTitle": "Na ďalšie čítanie",
     "links": {
@@ -13694,7 +13702,13 @@
         "q": "Ako získam promo kód pre svojich sledovateľov?",
         "a": "Napíšte nám. Kódy vydávame sami, po dohode na podmienkach, a potom ich už stačí zdieľať, napríklad ako QR kód z tejto stránky."
       }
-    ]
+    ],
+    "faqAbroad": {
+      "1": {
+        "q": "Môžem zahraničnej agentúre fakturovať v inej mene?",
+        "a": "Áno, ak sa tak dohodnete. Menu si vyberáte pri každej faktúre. Aký kurz chcú na dane pravidlá vašej krajiny, vám povie účtovník."
+      }
+    }
   },
   "events": {
     "seoTitle": "Billanta pre meetupy, coworkingy a komunity",
@@ -13919,7 +13933,10 @@
       ],
       "mailSubject": "Billanta pre náš kurz",
       "contactTitle": "Získajte kód pre ďalší kurz",
-      "contactBody": "Napíšte nám, kedy kurz začína a koľko má účastníkov. Kód, plagát a hodiny pošleme pred prvým stretnutím."
+      "contactBody": "Napíšte nám, kedy kurz začína a koľko má účastníkov. Kód, plagát a hodiny pošleme pred prvým stretnutím.",
+      "abroad": {
+        "lead": "Pre rekvalifikačné kurzy, programy pre začínajúcich podnikateľov a inkubátory. Účastníci vystavia prvú faktúru ešte počas kurzu, zadarmo, s kódom, ktorý rozdáte na prvej lekcii."
+      }
     },
     "coworkings": {
       "eyebrow": "Pre coworkingy",
@@ -14222,7 +14239,12 @@
       ],
       "mailSubject": "Billanta pre zákazníkov nášho hostingu",
       "contactTitle": "Získajte kód pre svojich zákazníkov",
-      "contactBody": "Napíšte nám o svojom hostingu a zákazníkoch. Pošleme kód, QR a krátky text, ktorý môžete použiť."
+      "contactBody": "Napíšte nám o svojom hostingu a zákazníkoch. Pošleme kód, QR a krátky text, ktorý môžete použiť.",
+      "abroad": {
+        "faq": {
+          "0": "Nie. Vítame každý herný, webový alebo VPS hosting, ktorého zákazníci podnikajú."
+        }
+      }
     },
     "sellers": {
       "eyebrow": "Pre e-shopové platformy",
@@ -14284,7 +14306,13 @@
       ],
       "mailSubject": "Billanta pre našich obchodníkov",
       "contactTitle": "Získajte kód pre svojich obchodníkov",
-      "contactBody": "Napíšte nám o svojej platforme a obchodníkoch. Pošleme kód, QR a krátky text, ktorý môžete použiť."
+      "contactBody": "Napíšte nám o svojej platforme a obchodníkoch. Pošleme kód, QR a krátky text, ktorý môžete použiť.",
+      "abroad": {
+        "faq": {
+          "0": "Pre e-shopové platformy, marketplacy, platobné brány, e-commerce agentúry a ďalších, ktorí pracujú s obchodníkmi."
+        },
+        "selling": "Predaj do zahraničia znamená faktúry v cudzej mene a správny kurz pre DPH."
+      }
     }
   },
   "adminPosters": {
@@ -15201,7 +15229,11 @@
         },
         "contacts": {
           "title": "Kontakty z registra",
-          "body": "Nového zákazníka pridáte podľa IČO, údaje sa načítajú z registra. Žiadne prepisovanie."
+          "body": "Nového zákazníka pridáte podľa IČO, údaje sa načítajú z registra. Žiadne prepisovanie.",
+          "abroad": {
+            "title": "Kontakty zadáte raz",
+            "body": "Zákazníka zadáte raz a jeho údaje sa doplnia do každej ďalšej faktúry. Žiadne prepisovanie."
+          }
         },
         "tailored": {
           "title": "Aplikácia na mieru role",
@@ -20076,7 +20108,17 @@
     "pages": {
       "accountants": {
         "exports": "CSV faktúr a výdavkov a e-faktúry UBL stiahnete bez prepisovania.",
-        "exportsAnswer": "CSV faktúr a výdavkov pre akýkoľvek účtovný program a každú faktúru ako e-faktúru UBL (EN 16931)."
+        "exportsAnswer": "CSV faktúr a výdavkov pre akýkoľvek účtovný program a každú faktúru ako e-faktúru UBL (EN 16931).",
+        "directory": "Keď schválime váš zápis v Profile účtovníka, vaša kancelária sa objaví v adresári účtovníkov pre vašu krajinu.",
+        "program": "V Nastaveniach → Profil účtovníka vyplňte zápis do adresára. Každý kontrolujeme ručne, potom vás firmy nájdu v adresári účtovníkov.",
+        "directoryLink": "Prejsť adresár účtovníkov",
+        "faq": {
+          "1": "Áno. Daňový poradca sa do firmy klienta pripojí rovnako ako účtovník, s rolou účtovníka, a má rovnaké exporty a prehľady. Partnerský program aj zápis do adresára fungujú rovnako.",
+          "4": {
+            "q": "Ako sa dostanem do adresára účtovníkov?",
+            "a": "V Nastaveniach → Profil účtovníka vyplňte zápis do adresára a odošlite ho. Každý zápis kontrolujeme ručne. Po schválení sa vaša kancelária zobrazí v adresári účtovníkov pre vašu krajinu."
+          }
+        }
       }
     }
   },

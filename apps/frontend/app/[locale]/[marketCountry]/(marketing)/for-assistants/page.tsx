@@ -3,7 +3,9 @@ import { Command, FileText, Lock, Receipt, UserCog, Users } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AudienceHero, SectionTitle } from '@/components/audience-page';
 import { NextPages, NumberedSteps } from '@/components/learn-page';
+import { ByCountry } from '@/components/feature-country';
 import { faqLd, FaqList, IconCards } from '@/components/segment-page';
+import { pricingCountries } from '@/lib/pricing-caps';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
 
@@ -36,6 +38,13 @@ export default async function AssistantsPage({ params }: { params: Promise<{ loc
   const tc = await getTranslations('learnPages.common');
   const tHub = await getTranslations('learnPages.roles');
   const faq = t.raw('faq') as { q: string; a: string }[];
+  const { defaultCountry } = pricingCountries(locale);
+  // The register lookup by IČO is Czech and Slovak; elsewhere the card says what holds everywhere.
+  const cards = (abroad: boolean) =>
+    CARDS.map(({ icon, key }) => {
+      const base = abroad && key === 'contacts' ? 'cards.contacts.abroad' : `cards.${key}`;
+      return { icon, title: t(`${base}.title`), body: t(`${base}.body`) };
+    });
 
   return (
     <section className="container max-w-5xl py-10 sm:py-14">
@@ -53,7 +62,7 @@ export default async function AssistantsPage({ params }: { params: Promise<{ loc
       <AudienceHero title={t('title')} lead={t('lead')} primary={{ href: '/signup', label: tc('signup') }} secondary={{ href: '/demo', label: tc('demo') }} />
 
       <SectionTitle title={t('cardsTitle')} />
-      <IconCards items={CARDS.map(({ icon, key }) => ({ icon, title: t(`cards.${key}.title`), body: t(`cards.${key}.body`) }))} />
+      <ByCountry defaultCountry={defaultCountry} home={<IconCards items={cards(false)} />} abroad={<IconCards items={cards(true)} />} />
 
       <SectionTitle title={t('stepsTitle')} />
       <NumberedSteps steps={t.raw('steps') as { title: string; body: string }[]} className="lg:grid-cols-4" />

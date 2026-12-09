@@ -26,7 +26,7 @@ export function PageIntro({ eyebrow, title, lead, children }: { eyebrow: string;
   );
 }
 
-export function NumberedSteps({ steps, className }: { steps: { title: string; body: string }[]; className?: string }) {
+export function NumberedSteps({ steps, className }: { steps: { title: string; body: React.ReactNode }[]; className?: string }) {
   return (
     <ol className={cn('mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3', className)}>
       {steps.map(({ title, body }, i) => (
