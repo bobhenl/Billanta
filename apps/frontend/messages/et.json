@@ -7600,8 +7600,8 @@
       "usingPlatform": "Kasutatakse Billanta AI-d",
       "unavailable": "AI eeltäitmine pole sisse lülitatud.",
       "setup": "Seadista AI",
-      "hintGeneric": "Kirjuta või dikteeri arve oma sõnadega, nt „arve Müller GmbH-le, KMKR DE123456789, 3 tundi konsultatsiooni hinnaga 150, maksetähtaeg 14 päeva“. AI täidab kliendi (võimaluse korral kontrollitud äriregistris või VIES-is), read, käibemaksumäära ja maksetähtaja. Midagi ei salvestata enne, kui vormi üle vaatad ja salvestad.",
-      "placeholderGeneric": "nt arve Smith Ltd, 2× koolitus à 450, maksetähtaeg 30 päeva"
+      "hintGeneric": "Kirjuta või dikteeri arve oma sõnadega, nt „arve {customer}-le, {idLabel} {idValue}, 3 tundi konsultatsiooni hinnaga {price}, maksetähtaeg 14 päeva“. AI täidab kliendi (võimaluse korral kontrollitud äriregistris või VIES-is), read, käibemaksumäära ja maksetähtaja. Midagi ei salvestata enne, kui vormi üle vaatad ja salvestad.",
+      "placeholderGeneric": "nt arve {customer}, 2× koolitus à {price2}, maksetähtaeg 30 päeva"
     },
     "customer": {
       "draftWithout": "Kliendi saad lisada hiljem. Mustandi saab salvestada ka ilma kliendita ja saad saata kliendile lingi, et ta oma andmed ise täidaks.",

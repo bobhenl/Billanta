@@ -5660,8 +5660,8 @@
       "usingPlatform": "Käytetään Billanta AI:ta",
       "unavailable": "Tekoälyesitäyttö ei ole käytössä.",
       "setup": "Määritä tekoäly",
-      "hintGeneric": "Kirjoita tai sanele lasku omin sanoin, esim. ”lasku Müller GmbH:lle, ALV-tunniste DE123456789, 3 tuntia konsultointia hintaan 150, maksuaika 14 päivää”. Tekoäly täyttää asiakkaan (tarkistettu mahdollisuuksien mukaan kaupparekisteristä tai VIES-järjestelmästä), rivit, ALV-kannan ja eräpäivän. Mitään ei tallenneta, ennen kuin tarkistat ja tallennat lomakkeen.",
-      "placeholderGeneric": "esim. lasku Virtanen Oy, 2× koulutus à 450, maksuaika 30 päivää"
+      "hintGeneric": "Kirjoita tai sanele lasku omin sanoin, esim. ”lasku {customer}:lle, {idLabel} {idValue}, 3 tuntia konsultointia hintaan {price}, maksuaika 14 päivää”. Tekoäly täyttää asiakkaan (tarkistettu mahdollisuuksien mukaan kaupparekisteristä tai VIES-järjestelmästä), rivit, ALV-kannan ja eräpäivän. Mitään ei tallenneta, ennen kuin tarkistat ja tallennat lomakkeen.",
+      "placeholderGeneric": "esim. lasku {customer}, 2× koulutus à {price2}, maksuaika 30 päivää"
     },
     "customer": {
       "draftWithout": "Voit lisätä asiakkaan myöhemmin. Luonnoksen voi tallentaa ilman asiakasta, ja voit lähettää asiakkaalle linkin, jolla hän täyttää omat tietonsa.",

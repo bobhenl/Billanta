@@ -5661,8 +5661,8 @@
       "usingPlatform": "Używane jest Billanta AI",
       "unavailable": "Wypełnianie za pomocą AI nie jest włączone.",
       "setup": "Skonfiguruj AI",
-      "hintGeneric": "Wpisz lub podyktuj fakturę własnymi słowami, np. „faktura dla Müller GmbH, NIP UE DE123456789, 3 godziny konsultacji po 150, termin 14 dni”. AI uzupełni nabywcę (sprawdzonego w rejestrze firm lub w VIES, gdzie to możliwe), pozycje, stawkę VAT i termin płatności. Nic nie zostanie zapisane, dopóki nie sprawdzisz i nie zapiszesz formularza.",
-      "placeholderGeneric": "np. faktura Smith Ltd, 2× szkolenie po 450, termin 30 dni"
+      "hintGeneric": "Wpisz lub podyktuj fakturę własnymi słowami, np. „faktura dla {customer}, {idLabel} {idValue}, 3 godziny konsultacji po {price}, termin 14 dni”. AI uzupełni nabywcę (sprawdzonego w rejestrze firm lub w VIES, gdzie to możliwe), pozycje, stawkę VAT i termin płatności. Nic nie zostanie zapisane, dopóki nie sprawdzisz i nie zapiszesz formularza.",
+      "placeholderGeneric": "np. faktura {customer}, 2× szkolenie po {price2}, termin 30 dni"
     },
     "customer": {
       "draftWithout": "Klienta możesz dodać później. Szkic można zapisać bez niego, a klientowi możesz wysłać link, aby sam uzupełnił swoje dane.",

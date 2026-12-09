@@ -5660,8 +5660,8 @@
       "usingPlatform": "Använder Billanta AI",
       "unavailable": "AI-ifyllning är inte påslagen.",
       "setup": "Ställ in AI",
-      "hintGeneric": "Skriv eller diktera fakturan med egna ord, t.ex. ”faktura till Müller GmbH, momsnummer DE123456789, 3 timmar konsultation à 150, förfaller om 14 dagar”. AI fyller i kunden (kontrollerad i företagsregistret eller VIES där det går), raderna, momssatsen och förfallodagen. Inget sparas förrän du har granskat och sparat formuläret.",
-      "placeholderGeneric": "t.ex. faktura till Smith Ltd, 2× utbildning à 450, förfaller om 30 dagar"
+      "hintGeneric": "Skriv eller diktera fakturan med egna ord, t.ex. ”faktura till {customer}, {idLabel} {idValue}, 3 timmar konsultation à {price}, förfaller om 14 dagar”. AI fyller i kunden (kontrollerad i företagsregistret eller VIES där det går), raderna, momssatsen och förfallodagen. Inget sparas förrän du har granskat och sparat formuläret.",
+      "placeholderGeneric": "t.ex. faktura till {customer}, 2× utbildning à {price2}, förfaller om 30 dagar"
     },
     "customer": {
       "draftWithout": "Du kan lägga till kunden senare. Ett utkast kan sparas utan kund, och du kan skicka kunden en länk för att fylla i sina uppgifter.",

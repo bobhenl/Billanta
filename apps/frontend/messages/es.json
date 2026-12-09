@@ -5661,8 +5661,8 @@
       "usingPlatform": "Usando Billanta AI",
       "unavailable": "El relleno con IA no está activado.",
       "setup": "Configurar IA",
-      "hintGeneric": "Escribe o dicta la factura con tus propias palabras, p. ej. «factura para Müller GmbH, NIF-IVA DE123456789, 3 horas de consultoría a 150, vencimiento en 14 días». La IA rellena el cliente (comprobado en el registro mercantil o en VIES cuando es posible), las líneas, el tipo de IVA y el vencimiento. No se guarda nada hasta que revises y guardes el formulario.",
-      "placeholderGeneric": "p. ej. factura Smith Ltd, 2× formación a 450, vencimiento en 30 días"
+      "hintGeneric": "Escribe o dicta la factura con tus propias palabras, p. ej. «factura para {customer}, {idLabel} {idValue}, 3 horas de consultoría a {price}, vencimiento en 14 días». La IA rellena el cliente (comprobado en el registro mercantil o en VIES cuando es posible), las líneas, el tipo de IVA y el vencimiento. No se guarda nada hasta que revises y guardes el formulario.",
+      "placeholderGeneric": "p. ej. factura {customer}, 2× formación a {price2}, vencimiento en 30 días"
     },
     "customer": {
       "draftWithout": "Puede añadir el cliente más tarde. Un borrador se puede guardar sin él, y puede enviarle un enlace para que complete sus datos.",
