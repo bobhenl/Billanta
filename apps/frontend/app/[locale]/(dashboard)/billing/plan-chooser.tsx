@@ -6,7 +6,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { isLegacyCountry } from '@faktur/cz-compliance';
 import { buttonClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
-import { yearlySaving, yearlySavingAmount } from '@/lib/billing-offer';
+import { paymentCopyKeys, yearlySaving, yearlySavingAmount } from '@/lib/billing-offer';
 import type { PaidPlanKey } from '@/lib/plan';
 import { cn } from '@/lib/utils';
 import { requestBankTransfer, startCheckout } from './actions';
@@ -115,7 +115,7 @@ export function PlanChooser({
   if (method !== 'transfer') terms.push(t('terms.methods'));
   if (method === 'transfer') terms.push(t(interval === 'year' ? 'terms.transfer' : 'terms.transferMonthly', { percent: status.transferSurchargePercent }));
   // "Excluding DPH" is a Czech and Slovak term; elsewhere the price is just before tax (an older backend sends no country).
-  terms.push(t(status.country == null || isLegacyCountry(status.country) ? 'terms.vat' : 'terms.vatPack'));
+  terms.push(t(paymentCopyKeys(status.country == null || isLegacyCountry(status.country)).billingVat));
 
   const CtaIcon = method === 'transfer' ? Building2 : method === 'once' ? Wallet : CreditCard;
 

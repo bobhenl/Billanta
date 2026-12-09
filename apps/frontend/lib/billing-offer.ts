@@ -36,6 +36,31 @@ export function yearlySavingAmount(price: PeriodPrices): number {
  * - `not_priced`: no card price for this add-on in the subscription's currency and interval;
  * - `off`: card payments are not switched on at all.
  */
+/**
+ * The message keys of the payment small print, per kind of company. Bank
+ * transfer (koruna proformas, with a surcharge) and the IČO are Czech and
+ * Slovak; everyone else gets card-only, country-neutral lines.
+ */
+export function paymentCopyKeys(legacy: boolean) {
+  return legacy
+    ? {
+        transfer: true,
+        pricingNotes: ['trialNote', 'vatNote'],
+        pricingAddonNotes: ['addons.notes.packs', 'addons.notes.recurring', 'addons.notes.payment', 'addons.notes.business'],
+        billingVat: 'terms.vat',
+        addonsBusiness: 'addons.terms.business',
+        addonsVat: 'addons.terms.vat'
+      }
+    : {
+        transfer: false,
+        pricingNotes: ['trialNotePack', 'vatNotePack'],
+        pricingAddonNotes: ['addons.notes.packs', 'addons.notes.recurring', 'addons.notes.paymentCard', 'addons.notes.businessPack'],
+        billingVat: 'terms.vatPack',
+        addonsBusiness: 'addons.terms.businessPack',
+        addonsVat: 'addons.terms.vatPack'
+      };
+}
+
 export type AddonCardState = 'ready' | 'trial' | 'needs_subscription' | 'not_priced' | 'off';
 
 export function addonCardState(input: {

@@ -7,7 +7,7 @@ import { isLegacyCountry } from '@faktur/cz-compliance';
 import { buttonClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { BANK_TRANSFER_SURCHARGE_PERCENT, PACK_KEYS, RECURRING_ADDON_KEYS, type PackKey, type PlanKey, type RecurringAddonKey } from '@/lib/plans';
-import { addonCardState } from '@/lib/billing-offer';
+import { addonCardState, paymentCopyKeys } from '@/lib/billing-offer';
 import { cn } from '@/lib/utils';
 import { requestAddonTransfer, requestPackTransfer, setCardAddon, startPackCheckout } from './actions';
 
@@ -52,6 +52,7 @@ type Result = { ok: true; data: { url?: string } } | { ok: false; error: string 
 export function AddonsPanel({ status, locale, readOnly, focus }: { status: AddonsStatus; locale: string; readOnly: boolean; focus: string | null }) {
   const t = useTranslations('billing.addons');
   const tErr = useTranslations('billing.errors');
+  const tBilling = useTranslations('billing');
   const format = useFormatter();
   const currencies = status.currencies?.length ? status.currencies : ['CZK', 'EUR'];
   const [currency, setCurrency] = useState<Currency>(() => {
@@ -80,7 +81,7 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
   // Proformas are in CZK only, as for plans.
   const transferOk = Boolean(transfer) && currency === 'CZK';
   // The buyer terms name the IČO only to Czech and Slovak companies (an older backend sends no country).
-  const legacy = status.country == null || isLegacyCountry(status.country);
+  const copyKeys = paymentCopyKeys(status.country == null || isLegacyCountry(status.country));
 
   const act = (id: string, fn: () => Promise<Result>, done?: string) => {
     setBusy(id);
@@ -327,8 +328,8 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
         <li>{t('terms.packs')}</li>
         <li>{subscription ? t('terms.cardAddons') : status.card.enabled ? t('terms.cardNeedsSubscription') : t('terms.cardUnavailable')}</li>
         {transfer && <li>{currency === 'CZK' ? t('terms.transfer', { percent: BANK_TRANSFER_SURCHARGE_PERCENT }) : t('terms.transferCzkOnly')}</li>}
-        <li>{t(legacy ? 'terms.business' : 'terms.businessPack')}</li>
-        <li>{t(legacy ? 'terms.vat' : 'terms.vatPack')}</li>
+        <li>{tBilling(copyKeys.addonsBusiness)}</li>
+        <li>{tBilling(copyKeys.addonsVat)}</li>
       </ul>
 
       {status.packs.length > 0 && (

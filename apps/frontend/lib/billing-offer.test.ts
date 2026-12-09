@@ -1,7 +1,8 @@
 // Run with `pnpm --filter @faktur/frontend test` (node --test, scripts/test-alias.mjs).
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { addonCardState, yearlySaving, yearlySavingAmount } from '@/lib/billing-offer';
+import { addonCardState, paymentCopyKeys, yearlySaving, yearlySavingAmount } from '@/lib/billing-offer';
 import { PLANS } from '@/lib/plans';
 
 const list = (currency: 'CZK' | 'EUR') => PLANS.map((p) => p.price[currency]);
@@ -26,8 +27,51 @@ describe('yearlySavingAmount', () => {
   it('is twelve times the monthly difference, without float dust', () => {
     assert.equal(yearlySavingAmount({ monthly: 289, yearly: 239 }), 600);
     assert.equal(yearlySavingAmount({ monthly: 11.99, yearly: 9.99 }), 24);
+    // (4.2 - 3.1) * 12 is 13.200000000000001 in floating point.
+    assert.equal(yearlySavingAmount({ monthly: 4.2, yearly: 3.1 }), 13.2);
     assert.equal(yearlySavingAmount({ monthly: 28900, yearly: 23900 }), 60000);
     assert.equal(yearlySavingAmount({ monthly: 0, yearly: 0 }), 0);
+  });
+});
+
+describe('paymentCopyKeys', () => {
+  const msgs = Object.fromEntries(['cs', 'sk', 'en'].map((l) => [l, JSON.parse(readFileSync(new URL(`../messages/${l}.json`, import.meta.url), 'utf8'))]));
+  const get = (l: string, path: string) => path.split('.').reduce((o, k) => o?.[k], msgs[l]) as unknown;
+  // The scanner's terms: Czech and Slovak IDs, registers, taxes, currency and the transfer itself.
+  const CZSK = /(\bCzech\w*|\bSlovak\w*|Česk\w*|Slovensk\w*|IČO|\bICO\b|\bARES\b|ISDOC|\bCZK\b|Kč|DPH|živnost\w*|OSVČ|SZČO|převod\w*|prevod\w*|bank transfer|koruna|proforma|zálohov\w*)/i;
+  const lines = (legacy: boolean) => {
+    const k = paymentCopyKeys(legacy);
+    return [
+      ...k.pricingNotes.map((key) => `pricing.${key}`),
+      ...k.pricingAddonNotes.map((key) => `pricing.${key}`),
+      `billing.${k.billingVat}`,
+      `billing.${k.addonsBusiness}`,
+      `billing.${k.addonsVat}`
+    ];
+  };
+
+  it('gives a company outside Czechia and Slovakia no transfer and no Czech or Slovak terms, in cs, sk and en', () => {
+    assert.equal(paymentCopyKeys(false).transfer, false);
+    for (const l of ['cs', 'sk', 'en']) {
+      for (const path of lines(false)) {
+        const text = get(l, path);
+        assert.equal(typeof text, 'string', `${l} ${path} exists`);
+        assert.doesNotMatch(text as string, CZSK, `${l} ${path}`);
+      }
+    }
+  });
+
+  it('keeps the Czech and Slovak lines as they were, transfer included', () => {
+    const k = paymentCopyKeys(true);
+    assert.equal(k.transfer, true);
+    assert.deepEqual(k.pricingNotes, ['trialNote', 'vatNote']);
+    assert.ok(k.pricingAddonNotes.includes('addons.notes.payment'));
+    assert.equal(k.addonsBusiness, 'addons.terms.business');
+    for (const path of lines(true)) assert.equal(typeof get('cs', path), 'string', path);
+  });
+
+  it('has the refusal message for a proforma outside Czechia and Slovakia', () => {
+    for (const l of ['cs', 'sk', 'en']) assert.equal(typeof get(l, 'billing.errors.bank_transfer_not_offered'), 'string');
   });
 });
 

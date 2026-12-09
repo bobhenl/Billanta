@@ -23,6 +23,7 @@ import {
 } from '@/lib/plans';
 import { pricingCaps, pricingCountries, pricingMetaParams } from '@/lib/pricing-caps';
 import { addonApplies, addonCurrencyFor, initialCurrency, planPrice } from '@/lib/pricing-country';
+import { paymentCopyKeys } from '@/lib/billing-offer';
 import { compareCopy } from '@/lib/plan-comparison';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import type { AddonItemCopy, AddonsCopy } from './pricing-addons';
@@ -98,8 +99,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     transferPrice: t.raw('addons.transferPrice') as string,
     packs: PACK_KEYS.map((k) => addonItem('packs', k, PACKS[k].plans)),
     recurring: RECURRING_ADDON_KEYS.map((k) => addonItem('recurring', k, RECURRING_ADDONS[k].plans)),
-    notes: [t('addons.notes.packs'), t('addons.notes.recurring'), t('addons.notes.payment', { percent: BANK_TRANSFER_SURCHARGE_PERCENT }), t('addons.notes.business')],
-    notesPack: [t('addons.notes.packs'), t('addons.notes.recurring'), t('addons.notes.paymentCard'), t('addons.notes.businessPack')],
+    notes: paymentCopyKeys(true).pricingAddonNotes.map((key) => t(key, { percent: BANK_TRANSFER_SURCHARGE_PERCENT })),
+    notesPack: paymentCopyKeys(false).pricingAddonNotes.map((key) => t(key)),
     currencyNote: t.raw('addons.currencyNote') as string
   };
 
@@ -115,7 +116,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     // Item 3 is about paying by bank transfer, which only Czech and Slovak companies can.
     return faqItems
       .map(({ q, aOther }, i) => ({ q, a: t(`faq.items.${i}.${aOther && otherAnswer[i] ? 'aOther' : 'a'}`, faqParams), i }))
-      .filter(({ i }) => i !== 3 || countryCaps.legacy)
+      .filter(({ i }) => i !== 3 || paymentCopyKeys(countryCaps.legacy).transfer)
       .map(({ q, a }) => ({ q, a }));
   };
   const faq = faqFor(defaultCaps);
@@ -176,6 +177,11 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     faqLd(faq)
   ];
 
+  // The trial and tax lines under the cards; trialNote/vatNote name the IČO and DPH, so they are Czech and Slovak only.
+  const pricingNotes = (legacy: boolean) => {
+    const [trialKey, vatKey] = paymentCopyKeys(legacy).pricingNotes as [string, string];
+    return [...(trial > 0 ? [t(trialKey, { days: trial, plan: t(`plans.${TRIAL_PLAN}.name`) })] : []), t(vatKey)];
+  };
   const paymentMethods = (transfer: boolean) => (
     <div className={transfer ? 'mt-4 grid gap-3 sm:grid-cols-2' : 'mt-4 max-w-xl'}>
       <div className="rounded-2xl border border-primary/40 bg-card p-5">
@@ -238,8 +244,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           popular: t('popular'),
           limitsNote: t('limitsNote'),
           aiCreditNote: t('aiCreditNote'),
-          notes: [...(trial > 0 ? [t('trialNote', { days: trial, plan: t(`plans.${TRIAL_PLAN}.name`) })] : []), t('vatNote')],
-          notesPack: [...(trial > 0 ? [t('trialNotePack', { days: trial, plan: t(`plans.${TRIAL_PLAN}.name`) })] : []), t('vatNotePack')],
+          notes: pricingNotes(true),
+          notesPack: pricingNotes(false),
           transferPrice: t.raw('transferPrice') as string,
           packHint: t.raw('packHint') as Record<string, string>
         }}
@@ -252,8 +258,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       {/* Bank transfer and its surcharge are for Czech and Slovak companies only. */}
       <CountryVariants
         defaultCountry={defaultCountry}
-        variantOf={Object.fromEntries(countries.map((c) => [c, caps[c]!.legacy ? 'transfer' : 'card']))}
-        fallback={defaultCaps.legacy ? 'transfer' : 'card'}
+        variantOf={Object.fromEntries(countries.map((c) => [c, paymentCopyKeys(caps[c]!.legacy).transfer ? 'transfer' : 'card']))}
+        fallback={paymentCopyKeys(defaultCaps.legacy).transfer ? 'transfer' : 'card'}
         variants={{ transfer: paymentMethods(true), card: paymentMethods(false) }}
       />
 

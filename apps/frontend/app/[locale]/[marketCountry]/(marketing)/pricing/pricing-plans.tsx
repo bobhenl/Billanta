@@ -6,7 +6,7 @@ import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
-import { yearlySaving, yearlySavingAmount } from '@/lib/billing-offer';
+import { paymentCopyKeys, yearlySaving, yearlySavingAmount } from '@/lib/billing-offer';
 import { PACKS, transferPrice, type PackKey, type Plan } from '@/lib/plans';
 import {
   addonApplies,
@@ -160,7 +160,8 @@ export function PricingPlans({
   const saving = yearlySaving(plans.map((plan) => planPrice(plan, currency, c.tier)));
   const savingBadge = saving ? (saving.upTo ? labels.yearlySaveUpTo : labels.yearlySave).replace('{percent}', String(saving.percent)) : undefined;
   // Bank transfer (koruna proformas) is for Czech and Slovak companies only.
-  const transferLine = c.legacy && currency === 'CZK';
+  const transferOffered = paymentCopyKeys(c.legacy).transfer;
+  const transferLine = transferOffered && currency === 'CZK';
   const lineText = (text: PlanCopy, id: string) => {
     if (id === 'standards') return standards;
     if (id === 'packTax') {
@@ -182,7 +183,7 @@ export function PricingPlans({
     packs: addons.packs.filter((item) => addonApplies(item.key, c)),
     recurring: addons.recurring.filter((item) => addonApplies(item.key, c)),
     // Transfer, its surcharge and the IČO are for Czech and Slovak companies only.
-    transferPrice: c.legacy ? addons.transferPrice : '',
+    transferPrice: transferOffered ? addons.transferPrice : '',
     notes: c.legacy ? addons.notes : addons.notesPack
   };
 
@@ -268,7 +269,7 @@ export function PricingPlans({
               </p>
               {/* The headline is the card price; transfer is for Czech and Slovak
                   companies in koruna only, so the dearer line shows only there. */}
-              {c.legacy && (
+              {transferOffered && (
                 <p className={cn('mt-0.5 h-4 text-xs text-muted-foreground', (free || !transferLine) && 'hidden sm:block')}>
                   {free || !transferLine ? '' : labels.transferPrice.replace('{price}', money(transferPrice(shown, 'CZK')))}
                 </p>
