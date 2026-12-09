@@ -5660,7 +5660,12 @@
     },
     "limitsNotePack": "Free covers 10 documents a month; credit notes don't count.",
     "notOnSale": "We don't sell paid plans to companies in this country yet. Free works everywhere, with no time limit.",
-    "countryLabel": "Your company's country"
+    "countryLabel": "Your company's country",
+    "packHint": {
+      "documents": "Then {price} for every 10 more",
+      "ai_credits": "50 more for {price}",
+      "api_requests": "10,000 more for {price}"
+    }
   },
   "cookies": {
     "banner": {

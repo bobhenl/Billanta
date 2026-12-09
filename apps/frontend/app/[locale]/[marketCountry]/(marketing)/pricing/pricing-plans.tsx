@@ -6,7 +6,7 @@ import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
-import { transferPrice, type Plan } from '@/lib/plans';
+import { PACKS, transferPrice, type PackKey, type Plan } from '@/lib/plans';
 import {
   addonApplies,
   addonCurrencyFor,
@@ -74,6 +74,8 @@ type Labels = {
   notes: string[];
   /** Contains `{price}`, replaced with the per-month bank-transfer price. */
   transferPrice: string;
+  /** `pricing.packHint.*` by pack key, `{price}` still in. */
+  packHint: Record<string, string>;
 };
 
 /**
@@ -168,6 +170,13 @@ export function PricingPlans({
     }
     return text.features[id] ?? '';
   };
+  // The pack that tops up a card line, so a card says what going over its limit costs.
+  // Packs are priced in koruna and euro only, so a card in another currency leaves this out.
+  const linePack = (planKey: string, id: string): PackKey | null => {
+    const key: PackKey | null = id === 'docs' ? 'documents' : /^aid*$/.test(id) ? 'ai_credits' : /^apid+k$/.test(id) ? 'api_requests' : null;
+    if (!key || (currency !== 'CZK' && currency !== 'EUR')) return null;
+    return (PACKS[key].plans as readonly string[]).includes(planKey) && addonApplies(key, c) ? key : null;
+  };
   const groups = comparison.groups
     .map((group) => ({
       ...group,
@@ -261,7 +270,14 @@ export function PricingPlans({
                   .map((id) => (
                     <li key={id} className="flex items-start gap-2">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                      <span>{lineText(text, id)}</span>
+                      <span>
+                        {lineText(text, id)}
+                        {(() => {
+                          const pack = linePack(plan.key, id);
+                          const hint = pack ? labels.packHint[pack] : undefined;
+                          return hint ? <span className="block text-xs text-muted-foreground">{hint.replace('{price}', addonMoney(PACKS[pack!].price[addonCurrency]))}</span> : null;
+                        })()}
+                      </span>
                     </li>
                   ))}
               </ul>

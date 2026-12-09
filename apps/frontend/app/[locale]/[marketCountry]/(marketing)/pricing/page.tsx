@@ -228,7 +228,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           limitsNote: t('limitsNote'),
           aiCreditNote: t('aiCreditNote'),
           notes: [...(trial > 0 ? [t('trialNote', { days: trial, plan: t(`plans.${TRIAL_PLAN}.name`) })] : []), t('vatNote')],
-          transferPrice: t.raw('transferPrice') as string
+          transferPrice: t.raw('transferPrice') as string,
+          packHint: t.raw('packHint') as Record<string, string>
         }}
         comparison={comparison}
         addons={addons}
