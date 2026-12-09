@@ -49,6 +49,8 @@ export interface AiCountryContext {
   decimalSeparator: string;
   groupSeparator: string;
   dateOrder: "DMY" | "MDY" | "YMD";
+  /** Between day, month and year in a numeric date: "." de-DE, "/" en-IE and ja-JP, "-" sv-SE. */
+  dateSeparator: string;
   /** Charges VAT / GST on its invoices (tenants.vat_status = payer). */
   vatPayer: boolean;
   taxKind: "vat" | "gst" | "sales_tax" | "none";
@@ -94,18 +96,22 @@ function withRegion(locale: string, country: string): string {
   return locale.includes("-") ? locale : `${locale}-${country}`;
 }
 
-export function numberConventions(locale: string): Pick<AiCountryContext, "decimalSeparator" | "groupSeparator" | "dateOrder"> {
+export function numberConventions(locale: string): Pick<AiCountryContext, "decimalSeparator" | "groupSeparator" | "dateOrder" | "dateSeparator"> {
   // 1234567.5: four digits are not grouped in some locales (es, et, lv), seven always are.
   const parts = new Intl.NumberFormat(locale).formatToParts(1234567.5);
   const decimalSeparator = parts.find((p) => p.type === "decimal")?.value ?? ".";
   const groupSeparator = parts.find((p) => p.type === "group")?.value ?? ",";
-  const order = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" })
-    .formatToParts(new Date(Date.UTC(2026, 11, 5)))
+  const dateParts = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).formatToParts(
+    new Date(Date.UTC(2026, 11, 5)),
+  );
+  const order = dateParts
     .filter((p) => p.type === "day" || p.type === "month" || p.type === "year")
     .map((p) => p.type[0]!.toUpperCase())
     .join("");
   const dateOrder = order === "MDY" || order === "YMD" ? order : "DMY";
-  return { decimalSeparator, groupSeparator, dateOrder };
+  // Trimmed: "05. 12. 2026" (cs) separates with ". ", the model only needs the dot.
+  const dateSeparator = dateParts.find((p) => p.type === "literal")?.value.trim() || ".";
+  return { decimalSeparator, groupSeparator, dateOrder, dateSeparator };
 }
 
 function legacyRates(country: string, day: string): AiCountryContext["vatRates"] {

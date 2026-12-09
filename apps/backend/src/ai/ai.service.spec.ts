@@ -209,6 +209,34 @@ describe("AiService", () => {
     expect(cz.system).toContain("Czech/Slovak invoicing app");
   });
 
+  it("matches an Irish company's supplier to a saved contact by its own IDs and never asks ARES", async () => {
+    const aresLookup = vi.fn();
+    const irish = { ...TENANT, country: "IE", defaultLocale: "en" };
+    const file = { buffer: Buffer.from("x"), mediaType: "image/png" as const };
+    const saved = { id: "c-ie", legalName: "Murphy Supplies Ltd", ico: "12345678", dic: "IE6388047V" };
+    parseMock.mockResolvedValue({ stop_reason: "end_turn", parsed_output: { supplier: { ico: "12345678", dic: "IE 6388047V", name: "Murphy Supplies Ltd" } } });
+
+    const hit = await new AiService({ aresLookup } as unknown as ContactsService).readReceipt(fakeDb([[irish], [saved]]).db as never, "t1", file);
+    // An 8-digit CRO number that matches no contact: a Czech company would go to ARES with it.
+    const miss = await new AiService({ aresLookup } as unknown as ContactsService).readReceipt(fakeDb([[irish], []]).db as never, "t1", file);
+
+    expect(hit.contact).toEqual(saved);
+    expect(miss.contact).toBeNull();
+    expect(aresLookup).not.toHaveBeenCalled();
+    expect(parseMock.mock.calls[0]![0].system).toContain("registered in Ireland");
+  });
+
+  it("keeps the ARES fallback for a Czech company's receipt", async () => {
+    const aresLookup = vi.fn(async () => ({ ico: "27604977", legalName: "Novák s.r.o." }));
+    parseMock.mockResolvedValue({ stop_reason: "end_turn", parsed_output: { supplier: { ico: "27604977", dic: null, name: "Novák s.r.o." } } });
+    await new AiService({ aresLookup } as unknown as ContactsService).readReceipt(
+      fakeDb([[{ ...TENANT, country: "CZ" }], []]).db as never,
+      "t1",
+      { buffer: Buffer.from("x"), mediaType: "image/png" as const },
+    );
+    expect(aresLookup).toHaveBeenCalledWith("27604977");
+  });
+
   it("uses the tenant's own decrypted key in own mode", async () => {
     const { encryptSecret } = await import("../backup-destinations/encryption.util");
     parseMock.mockResolvedValue({ stop_reason: "end_turn", parsed_output: { ...SUGGESTION, customer: { ico: null, name: null } } });
