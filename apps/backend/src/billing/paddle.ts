@@ -683,8 +683,24 @@ export function refundsFirstPlanPayment(adj: PaddleAdjustment, txn: PaddleTransa
   if (adj.action !== "refund" || adj.status !== "approved") return false;
   if (txn.origin !== "web" || !txn.subscription_id || txn.custom_data?.purpose === "pack") return false;
   if (adj.subscription_id && adj.subscription_id !== txn.subscription_id) return false;
+  return refundsWholeTransaction(adj, txn);
+}
+
+/** Whether an adjustment gives back all the transaction took: Paddle's `full` type, or an amount that covers it. */
+export function refundsWholeTransaction(adj: PaddleAdjustment, txn: PaddleTransaction): boolean {
   if (adj.type === "full") return true;
   const refunded = Number(adj.totals?.total ?? NaN);
   const paid = Number(txn.details?.totals?.grand_total ?? txn.details?.totals?.total ?? NaN);
   return Number.isFinite(refunded) && Number.isFinite(paid) && paid > 0 && refunded >= paid;
+}
+
+/**
+ * How a refund of a one-time plan payment is handled. Only a full, approved
+ * refund takes the period back on its own. A chargeback goes to staff: the
+ * bank can still reverse it (`chargeback_reverse`), and nothing would give
+ * the period back then.
+ */
+export function planOnceRefundKind(adj: PaddleAdjustment, txn: PaddleTransaction): "full" | "partial" | "chargeback" {
+  if (adj.action === "chargeback") return "chargeback";
+  return refundsWholeTransaction(adj, txn) ? "full" : "partial";
 }

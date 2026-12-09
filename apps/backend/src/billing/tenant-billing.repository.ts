@@ -9,7 +9,7 @@ import { creditPack, syncCardAddons, takeBackPackUnits } from "./addons.reposito
 import { completeBuyerCheck } from "./buyer-evidence";
 import type { CardCurrency } from "./plan-currencies";
 import type { PackKey, PaidPlan } from "./plans";
-import { prepaidUntilAfterPayment } from "./prepaid-period";
+import { applyPlanOnceRefund, prepaidCreditFor, type PlanOnceRefundKind, type PlanOnceRefundResult } from "./plan-once-refund";
 
 export type SubscriptionStatus = (typeof schema.subscriptionStatusEnum.enumValues)[number];
 
@@ -164,7 +164,9 @@ export class TenantBillingRepository {
    * the same plan, otherwise from `today`, replacing another plan. The
    * marker row in `subscription_events` (`reference`, unique per provider)
    * and the tenant update share one transaction with the tenant row locked,
-   * so a transaction is credited once however often it is delivered.
+   * so a transaction is credited once however often it is delivered. The
+   * row keeps the days the payment added and the period before it, so a
+   * refund can take back exactly this payment (refundPrepaidPlan).
    * Returns the new last covered day, or null when it was already credited.
    */
   async creditPrepaidPlan(
@@ -184,18 +186,65 @@ export class TenantBillingRepository {
         .where(eq(schema.tenants.id, tenantId))
         .for("update");
       if (!tenant) return null;
+      const credit = prepaidCreditFor(tenant, plan, months, today);
+      const next = credit.until;
       const marked = await db
         .insert(schema.subscriptionEvents)
-        .values({ tenantId, provider: "paddle", providerEventId: reference, eventType: "plan_once.credited", rawPayload: payload as object })
+        .values({ tenantId, provider: "paddle", providerEventId: reference, eventType: "plan_once.credited", rawPayload: { transaction: payload, credit } })
         .onConflictDoNothing({ target: [schema.subscriptionEvents.provider, schema.subscriptionEvents.providerEventId] })
         .returning({ id: schema.subscriptionEvents.id });
       if (!marked.length) return null;
-      const next = prepaidUntilAfterPayment(tenant, plan, months, today);
       await db.update(schema.tenants).set({ prepaidPlan: plan, prepaidUntil: next, updatedAt: new Date() }).where(eq(schema.tenants.id, tenantId));
       return next;
     });
     if (until) this.logger.log(`tenant ${tenantId}: ${months} month(s) of ${plan} paid once by card, prepaid until ${until}`);
     return until;
+  }
+
+  /**
+   * A refund of a plan period paid once by card (applyPlanOnceRefund), in
+   * one RLS transaction of the company with its row locked, like the credit.
+   */
+  async refundPrepaidPlan(
+    tenantId: string,
+    input: { transactionId: string; adjustmentId: string; kind: PlanOnceRefundKind; adjustment: object },
+  ): Promise<PlanOnceRefundResult> {
+    return this.dbService.sql.begin(async (tx) => {
+      await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
+      const db = drizzleTx(tx, schema);
+      return applyPlanOnceRefund(
+        {
+          lockPrepaid: async () => {
+            const [row] = await db
+              .select({ prepaidPlan: schema.tenants.prepaidPlan, prepaidUntil: schema.tenants.prepaidUntil })
+              .from(schema.tenants)
+              .where(eq(schema.tenants.id, tenantId))
+              .for("update");
+            return row ?? null;
+          },
+          eventPayload: async (providerEventId) => {
+            const [row] = await db
+              .select({ payload: schema.subscriptionEvents.rawPayload })
+              .from(schema.subscriptionEvents)
+              .where(and(eq(schema.subscriptionEvents.provider, "paddle"), eq(schema.subscriptionEvents.providerEventId, providerEventId)))
+              .limit(1);
+            return row ? row.payload : null;
+          },
+          insertEvent: async (providerEventId, eventType, payload) => {
+            const rows = await db
+              .insert(schema.subscriptionEvents)
+              .values({ tenantId, provider: "paddle", providerEventId, eventType, rawPayload: payload, processedAt: new Date() })
+              .onConflictDoNothing({ target: [schema.subscriptionEvents.provider, schema.subscriptionEvents.providerEventId] })
+              .returning({ id: schema.subscriptionEvents.id });
+            return rows.length > 0;
+          },
+          setPrepaid: async (state) => {
+            await db.update(schema.tenants).set({ ...state, updatedAt: new Date() }).where(eq(schema.tenants.id, tenantId));
+          },
+        },
+        input,
+      );
+    });
   }
 
   /** A refunded pack: its unused units, up to `units`, are taken back. Returns how many were. */

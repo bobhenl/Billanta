@@ -388,6 +388,36 @@ describe("revenueByMonth", () => {
       { month: "2026-11", currency: "EUR", source: "transfer", payments: 1, amountMinor: 2399 },
     ]);
   });
+
+  it("counts Paddle sales as card payments", () => {
+    expect(
+      revenueByMonth([
+        { source: "stripe", paid_at: "2026-12-03T10:00:00Z", currency: "EUR", amount_minor: 599 },
+        { source: "paddle", paid_at: "2026-12-05T10:00:00Z", currency: "EUR", amount_minor: 12000 },
+        { source: "paddle", paid_at: "2026-11-05T10:00:00Z", currency: "CZK", amount_minor: "23900" },
+      ]),
+    ).toEqual([
+      { month: "2026-12", currency: "EUR", source: "card", payments: 2, amountMinor: 12599 },
+      { month: "2026-11", currency: "CZK", source: "card", payments: 1, amountMinor: 23900 },
+    ]);
+  });
+});
+
+describe("PlatformInsightsService.overview", () => {
+  it("adds Paddle's sales function to the EC Sales List rows", async () => {
+    const queries: string[] = [];
+    const execute = vi.fn(async (q: { queryChunks: unknown[] }) => {
+      const text = JSON.stringify(q.queryChunks);
+      queries.push(text);
+      if (text.includes("platform_paddle_sales")) return [{ source: "paddle", paid_at: "2026-12-05T10:00:00Z", currency: "EUR", amount_minor: 12000 }];
+      if (text.includes("platform_ec_sales_list")) return [{ source: "stripe", paid_at: "2026-12-03T10:00:00Z", currency: "EUR", amount_minor: 599 }];
+      if (text.includes("platform_admin_overview")) return [{ overview: {} }];
+      return [];
+    });
+    const dto = await new PlatformInsightsService({ db: { execute } } as unknown as DbService).overview(12, NOW);
+    expect(queries.some((q) => q.includes("platform_paddle_sales"))).toBe(true);
+    expect(dto.revenueByMonth).toEqual([{ month: "2026-12", currency: "EUR", source: "card", payments: 2, amountMinor: 12599 }]);
+  });
 });
 
 describe("parseCustomerQuery", () => {

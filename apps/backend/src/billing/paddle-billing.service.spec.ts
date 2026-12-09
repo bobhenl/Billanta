@@ -379,6 +379,7 @@ describe("PaddleBillingService – a plan period paid once by card", () => {
       takeBackPackUnits: vi.fn().mockResolvedValue(0),
       // Behaves like the marker row: a reference is credited once.
       creditPrepaidPlan: vi.fn(async (_t: string, _p: string, _m: number, ref: string) => (credited.has(ref) ? null : (credited.add(ref), "2027-12-09"))),
+      refundPrepaidPlan: vi.fn().mockResolvedValue({ status: "reversed", removedDays: 365, before: {}, after: {} }),
     };
     events = {
       insertIfNew: vi.fn(async (_t: string, _p: string, id: string) => (seen.has(id) ? false : (seen.add(id), true))),
@@ -437,10 +438,39 @@ describe("PaddleBillingService – a plan period paid once by card", () => {
     expect(tenantBilling.creditPrepaidPlan).not.toHaveBeenCalled();
   });
 
-  it("leaves a refunded one-time period for staff and cancels nothing", async () => {
-    const refund = signed({ event_id: "evt_or", event_type: "adjustment.created", data: { id: "adj_o", action: "refund", status: "approved", type: "full", transaction_id: "txn_once" } });
-    await service.handleWebhook(refund.raw, refund.header);
+  const onceRefund = (data: Record<string, unknown>, eventId = "evt_or", type = "adjustment.created") =>
+    signed({ event_id: eventId, event_type: type, data: { id: "adj_o", action: "refund", status: "approved", type: "full", transaction_id: "txn_once", ...data } });
+
+  it("reverses a fully refunded one-time period once and cancels nothing", async () => {
+    const created = onceRefund({});
+    await service.handleWebhook(created.raw, created.header);
+    expect(tenantBilling.refundPrepaidPlan).toHaveBeenCalledWith(TENANT, {
+      transactionId: "txn_once",
+      adjustmentId: "adj_o",
+      kind: "full",
+      adjustment: expect.objectContaining({ id: "adj_o" }),
+    });
+    // The same delivery again, and adjustment.updated for the same refund: not applied twice.
+    await service.handleWebhook(created.raw, created.header);
+    const updated = onceRefund({}, "evt_or2", "adjustment.updated");
+    await service.handleWebhook(updated.raw, updated.header);
+    expect(tenantBilling.refundPrepaidPlan).toHaveBeenCalledTimes(1);
     expect(paddle.cancelNow).not.toHaveBeenCalled();
     expect(tenantBilling.voidReferralReward).toHaveBeenCalledWith(TENANT, "refunded");
+  });
+
+  it("passes a partial refund and a chargeback on as such", async () => {
+    const partial = onceRefund({ type: "partial", totals: { total: "5000" } });
+    await service.handleWebhook(partial.raw, partial.header);
+    const chargeback = onceRefund({ id: "adj_c", action: "chargeback" }, "evt_oc");
+    await service.handleWebhook(chargeback.raw, chargeback.header);
+    expect(tenantBilling.refundPrepaidPlan.mock.calls.map((c) => (c[1] as { kind: string }).kind)).toEqual(["partial", "chargeback"]);
+  });
+
+  it("does not touch the prepaid period for a refund of something else", async () => {
+    paddle.getTransaction.mockResolvedValue({ ...onceData, id: "txn_pack", items: [], details: { totals: { total: "100" }, line_items: [] } });
+    const { raw, header } = onceRefund({ transaction_id: "txn_pack" });
+    await service.handleWebhook(raw, header);
+    expect(tenantBilling.refundPrepaidPlan).not.toHaveBeenCalled();
   });
 });
