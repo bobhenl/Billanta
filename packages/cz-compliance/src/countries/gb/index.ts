@@ -74,6 +74,7 @@ export const GB: CountryPack = {
     {
       kind: 'company',
       label: { en: 'Company number' },
+      term: 'register',
       // Tesco PLC, a public Companies House record.
       example: '00445790',
       normalize: normalizeCompanyNumber,

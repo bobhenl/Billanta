@@ -9,6 +9,7 @@ import { intlLocale } from '@/i18n/locales';
 import { useOpenCountries } from '@/lib/use-open-countries';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { buttonClass } from '@/lib/ui-classes';
+import { packTaxIdLabel } from '@/lib/pack-labels';
 import { cn } from '@/lib/utils';
 import { taxValues, type TaxPhrases } from '@/lib/tax-names';
 
@@ -143,14 +144,18 @@ export function SampleSheet({
   const base = round(rows.reduce((s, r) => s + r.base, 0));
   const tax = round(rows.reduce((s, r) => s + (r.taxRate ? round((r.base * r.taxRate) / 100) : 0), 0));
   const taxes = useTaxValues(sample);
-  const ids = sample.taxIds.filter((x) => x.kind !== 'other' || x.requiredOnInvoice);
+  // sample.taxIds follows pack.taxIds one to one; the label is ours, in the page language, with the local name.
+  const specs = countryPack(sample.country)?.taxIds ?? [];
+  const ids = sample.taxIds
+    .map((x, i) => ({ ...x, label: specs[i] ? packTaxIdLabel(t, sample.country, specs[i], taxes) : x.label }))
+    .filter((x) => x.kind !== 'other' || x.requiredOnInvoice);
 
   return (
     <div className={cn('overflow-hidden rounded-xl', className, 'border border-border bg-card p-4 text-sm shadow-sm sm:p-6')}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-lg font-bold">{title ?? sample.title ?? t('docTitle')}</p>
         <p className="text-muted-foreground">
-          {t('number')}: <span className="font-mono text-foreground">{`${today.slice(0, 4)}-0042`}</span>
+          {t('number')}: <span className="tabular-nums text-foreground">{`${today.slice(0, 4)}-0042`}</span>
         </p>
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -163,7 +168,7 @@ export function SampleSheet({
           </p>
           {ids.map((x) => (
             <p key={x.label} className="text-muted-foreground">
-              {x.label}: <span className="font-mono text-foreground">{x.value}</span>
+              {x.label}: <span className="tabular-nums text-foreground">{x.value}</span>
             </p>
           ))}
         </div>
@@ -233,7 +238,7 @@ export function SampleSheet({
       {sample.standardRate == null && !noTax && <p className="mt-3 text-xs text-muted-foreground">{t('noRate', { country: countryName })}</p>}
       <p className="mt-4 text-muted-foreground">
         {t('payTo')}:{' '}
-        <span className="font-mono text-foreground">{sample.supplierIban ? formatIban(sample.supplierIban) : sample.supplierAccount}</span>
+        <span className="tabular-nums text-foreground">{sample.supplierIban ? formatIban(sample.supplierIban) : sample.supplierAccount}</span>
       </p>
     </div>
   );

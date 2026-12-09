@@ -77,6 +77,7 @@ export const DE_TAX_IDS: readonly TaxIdSpec[] = [
   {
     kind: 'company',
     label: { de: 'Handelsregisternummer', en: 'Commercial register number' },
+    term: 'register',
     example: 'HRB 12345',
     normalize: (v) => v.trim().toUpperCase().replace(/\s+/g, ' '),
     validate: isValidHandelsregister,

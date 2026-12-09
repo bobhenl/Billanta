@@ -18661,7 +18661,15 @@
     "homeCurrency": "On an invoice in another currency, show the {tax} in {currency} too.",
     "cta": "Create an invoice for {country}",
     "disclaimer": "The rules are a summary checked on {date}. They are not tax advice.",
-    "more": "More about invoicing in {country}"
+    "more": "More about invoicing in {country}",
+    "idTerms": {
+      "company": "Company ID",
+      "register": "Register number",
+      "vat": "{Tax} number",
+      "tax": "Tax number",
+      "provincial_tax": "Provincial tax number",
+      "branch": "Head office or branch"
+    }
   },
   "countryLanding": {
     "metaTitle": "Invoicing software for {country}: {tax} and invoice rules",
@@ -18670,11 +18678,11 @@
     "lead": "A summary of the invoice rules in {country}: the currency, {tax} rates, the numbers a business uses and what every invoice must show. Below is a sample invoice with made-up details.",
     "glanceTitle": "At a glance",
     "currency": "Currency",
-    "taxRates": "{tax} rates",
+    "taxRates": "{Tax} rates",
     "noNationalRate": "No nationwide rate, the state or region sets it",
     "noTax": "No VAT or sales tax",
     "ids": "Business and tax numbers",
-    "registration": "{tax} registration limit",
+    "registration": "{Tax} registration limit",
     "dateFormat": "Date format",
     "einvoicingTitle": "E-invoicing",
     "einvoicingFrom": "{scope}: {model}, from {from}",
@@ -20382,6 +20390,217 @@
       "gen": "consumption tax",
       "dat": "consumption tax",
       "ins": "consumption tax"
+    }
+  },
+  "packDeadlines": {
+    "year": "for {year}",
+    "forms": {
+      "vat_return": "{Tax} return",
+      "vat_return_payment": "{Tax} return and payment",
+      "vat_advance_return": "{Tax} advance return",
+      "vat_payment": "{Tax} payment",
+      "vat_prepayment": "{Tax} instalment",
+      "vat_special_prepayment": "Special {tax} prepayment",
+      "vat_annual_summary": "Annual {tax} summary",
+      "ec_sales_list": "EC sales list",
+      "invoice_register": "Invoice register",
+      "income_tax_prepayment": "Income tax prepayment",
+      "income_tax_return": "Income tax return",
+      "income_tax_payment": "Income tax payment",
+      "income_tax_return_payment": "Income tax return and payment",
+      "income_tax_update": "Income update",
+      "income_tax_registration": "Income tax registration",
+      "annual_tax_returns": "Annual tax returns",
+      "corporate_tax_return": "Corporation tax return",
+      "corporate_and_vat_return": "Corporation tax and {tax} returns",
+      "partnership_return": "Partnership return",
+      "employer_return": "Employer payroll tax return",
+      "wage_statements": "Wage statements for employees and the authority",
+      "contractor_payments": "Report of payments to contractors"
+    },
+    "frequency": {
+      "monthly": "monthly",
+      "bimonthly": "every two months",
+      "quarterly": "quarterly",
+      "half_yearly": "half-yearly",
+      "annual": "yearly"
+    },
+    "variants": {
+      "effective_method": "effective method (default)",
+      "flat_rate_method": "net tax rate method",
+      "permanent_extension": "permanent extension",
+      "without_adviser": "without a tax adviser",
+      "efiling": "e-filing",
+      "paper": "on paper",
+      "annual_filers": "annual filers",
+      "eu_trade": "with EU trade",
+      "self_employed": "self-employed",
+      "standard_option": "standard option",
+      "second_instalment": "second payment on account",
+      "march_year_end": "March year end",
+      "december_year_end": "December year end",
+      "final_1": "final, 1st period",
+      "final_2": "final, 2nd period",
+      "preliminary_1": "preliminary, 1st period",
+      "preliminary_2": "preliminary, 2nd period"
+    },
+    "notes": {
+      "at": {
+        "vat_return_monthly": "monthly filers (prior-year turnover over EUR 100,000)",
+        "vat_return_quarterly": "quarterly filers (prior-year turnover up to EUR 100,000)",
+        "ec_sales_list": "monthly filers with intra-EU B2B supplies",
+        "ec_sales_list_quarterly": "quarterly filers with intra-EU B2B supplies",
+        "income_tax_prepayment": "when the tax office has set prepayments"
+      },
+      "au": {
+        "bas_monthly": "businesses that report GST monthly (required from AUD 20 million GST turnover)",
+        "bas_quarterly": "businesses that report GST quarterly",
+        "payg_instalment_annual": "taxpayers the ATO allows to pay PAYG instalments once a year",
+        "income_tax_return": "sole traders and individuals who lodge without a registered tax agent",
+        "income_tax_payment": "individuals who lodged their own return by 31 October and owe tax"
+      },
+      "ca": {
+        "gst_hst_instalment": "annual filers with a 31 December fiscal year-end who must pay instalments",
+        "gst_hst_monthly": "monthly GST/HST filers",
+        "gst_hst_quarterly": "quarterly GST/HST filers on calendar quarters",
+        "income_tax_instalment": "individuals whose net tax owing is over CAD 3,000 (CAD 1,800 in Québec) this year and in one of the two years before",
+        "gst_hst_annual_payment": "individuals with business income, a 31 December fiscal year-end and annual GST/HST filing",
+        "income_tax_balance": "individuals, including the self-employed; those who are not self-employed also file the return by this date",
+        "gst_hst_annual_return": "individuals with business income, a 31 December fiscal year-end and annual GST/HST filing",
+        "t1_return_self_employed": "self-employed individuals and their spouse or common-law partner"
+      },
+      "cy": {
+        "vat_return": "VAT-registered businesses on calendar quarters, for the previous quarter",
+        "ec_sales_list": "businesses with intra-EU B2B supplies (previous month)",
+        "provisional_tax": "self-employed persons and companies with taxable income"
+      },
+      "de": {
+        "vat_return_monthly": "monthly filers (prior-year VAT over EUR 9,000)",
+        "vat_return_monthly_extended": "monthly filers with a permanent extension: the return for the month before last",
+        "vat_return_quarterly": "quarterly filers (prior-year VAT up to EUR 9,000)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "ec_sales_list_quarterly": "intra-EU supplies of goods up to EUR 50,000 per quarter",
+        "vat_return_quarterly_extended": "quarterly filers with a permanent extension (no special prepayment)",
+        "vat_special_prepayment": "monthly filers with a permanent one-month extension (§ 47 UStDV)",
+        "income_tax_prepayment": "when the tax office has set prepayments"
+      },
+      "dk": {
+        "b_tax": "self-employed persons paying B-skat",
+        "vat_return_monthly": "VAT filers with turnover above DKK 50 million",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "vat_return_quarterly": "VAT filers with turnover DKK 5–50 million, and new businesses",
+        "vat_return_half_yearly": "VAT filers with turnover below DKK 5 million"
+      },
+      "ee": {
+        "vat_return_monthly": "all VAT-registered businesses (previous month)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies"
+      },
+      "fi": {
+        "vat_return_monthly": "monthly VAT filers (period two months earlier)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "vat_return_quarterly": "quarterly filers, turnover up to EUR 100,000",
+        "vat_return_annual": "annual filers, turnover up to EUR 30,000"
+      },
+      "gb": {
+        "vat_monthly": "VAT-registered businesses with monthly VAT returns",
+        "vat_quarterly_feb": "VAT-registered businesses with quarters ending February, May, August and November",
+        "self_assessment": "sole traders, partners and others in Self Assessment; also the first payment on account",
+        "vat_quarterly": "VAT-registered businesses with quarters ending March, June, September and December",
+        "vat_quarterly_jan": "VAT-registered businesses with quarters ending January, April, July and October",
+        "self_assessment_poa": "taxpayers who make payments on account",
+        "mtd_itsa_update": "sole traders and landlords in Making Tax Digital for Income Tax (from April 2026, qualifying income over GBP 50,000)",
+        "self_assessment_register": "people who started working for themselves in the last tax year",
+        "self_assessment_paper": "taxpayers who file on paper"
+      },
+      "hk": {
+        "individual_return": "sole proprietors filing on paper; the exact date is on the return the IRD sends you"
+      },
+      "ie": {
+        "vat_rtd": "VAT-registered businesses whose accounting year ends on 31 December",
+        "vat3_bimonthly": "bi-monthly VAT filers who file and pay on ROS (paper filers: the 19th)",
+        "vat3_monthly": "monthly VAT filers who file and pay on ROS",
+        "income_tax": "self-employed individuals, return with the balance and preliminary tax; ROS pay and file usually allows a few more weeks"
+      },
+      "jp": {
+        "income_tax_individual": "individuals, previous calendar year",
+        "consumption_tax_individual": "taxable sole proprietors, previous calendar year",
+        "corporate_tax_march_fy": "corporations with a fiscal year ending 31 March"
+      },
+      "kr": {
+        "vat_final_2": "general taxpayers, July–December of last year",
+        "corporate_tax_dec_fy": "corporations with a December year end",
+        "vat_preliminary_1": "corporations, January–March",
+        "income_tax_individual": "individuals, last year’s income",
+        "vat_final_1": "general taxpayers, January–June",
+        "vat_preliminary_2": "corporations, July–September"
+      },
+      "lt": {
+        "isaf": "all VAT payers (previous month)",
+        "vat_return_monthly": "VAT payers (previous month)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies"
+      },
+      "lu": {
+        "vat_return_monthly": "monthly filers (turnover over EUR 620,000), for the previous month",
+        "vat_return_quarterly": "quarterly filers (turnover EUR 112,000–620,000), for the previous quarter",
+        "ec_sales_list": "businesses with intra-EU B2B supplies, monthly, or quarterly below EUR 50,000 of goods",
+        "vat_return_annual_only": "annual-only filers (turnover below EUR 112,000), for the previous year",
+        "vat_return_annual": "monthly and quarterly filers, for the previous year"
+      },
+      "lv": {
+        "vat_return_monthly": "monthly filers (previous month)",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "vat_return_quarterly": "quarterly filers (previous quarter)",
+        "vat_payment_monthly": "monthly filers (previous month)",
+        "vat_payment_quarterly": "quarterly filers (previous quarter)"
+      },
+      "mt": {
+        "ec_sales_list": "businesses with intra-EU B2B supplies (previous month)",
+        "vat_return": "Article 10 registrants with calendar-quarter tax periods",
+        "article_11_declaration": "Article 11 small undertakings, for the previous year",
+        "provisional_tax": "self-employed persons"
+      },
+      "nl": {
+        "vat_return_quarterly": "quarterly VAT filers (the default), for the previous quarter",
+        "ec_sales_list_quarterly": "intra-EU supplies of goods up to EUR 50,000 per quarter",
+        "vat_return_monthly": "monthly VAT filers, for the previous month",
+        "ec_sales_list": "businesses with intra-EU B2B supplies",
+        "income_tax_return": "sole traders (zzp), for the previous year; later with an extension"
+      },
+      "nz": {
+        "gst_monthly": "monthly GST filers",
+        "gst_two_monthly": "two-monthly GST filers with periods ending in odd months (January, March …)",
+        "provisional_tax": "people with residual income tax over NZD 5,000 and a 31 March balance date; six-monthly GST filers pay only on 28 October and 7 May",
+        "gst_two_monthly_even": "two-monthly GST filers with periods ending in even months (February, April …)",
+        "terminal_tax": "taxpayers without a tax agent, 31 March balance date",
+        "gst_six_monthly": "six-monthly GST filers with periods ending 31 March and 30 September",
+        "income_tax_return": "self-employed people without a tax agent, 31 March balance date"
+      },
+      "se": {
+        "vat_return_monthly": "monthly VAT filers with turnover up to SEK 40 million",
+        "preliminary_tax": "businesses with F-skatt",
+        "ec_sales_list": "businesses with intra-EU B2B supplies, filed electronically (the 20th on paper)",
+        "vat_return_quarterly": "quarterly VAT filers with turnover up to SEK 40 million",
+        "vat_return_annual_eu": "annual VAT filers (turnover up to SEK 1 million) with EU trade",
+        "vat_return_annual": "annual VAT filers (turnover up to SEK 1 million) without EU trade"
+      },
+      "sg": {
+        "gst_f5_quarterly": "GST-registered businesses with calendar-quarter accounting periods",
+        "form_b": "self-employed persons and partners (an extension of up to 14 days can be requested)"
+      },
+      "th": {
+        "vat_return": "VAT-registered businesses, previous month",
+        "vat_return_efiling": "VAT-registered businesses filing online, previous month",
+        "income_tax_individual": "individuals, previous calendar year",
+        "income_tax_individual_efiling": "individuals filing online, previous calendar year"
+      },
+      "us": {
+        "estimated_tax": "sole proprietors and others who expect to owe USD 1,000 or more",
+        "form_1099_nec": "businesses that paid an independent contractor USD 600 or more (USD 2,000 for payments from 2026)",
+        "form_941": "employers who withhold income tax, Social Security or Medicare tax",
+        "form_w2": "employers",
+        "partnership_s_corp_return": "calendar-year partnerships, multi-member LLCs and S corporations",
+        "income_tax_return": "calendar-year filers, including sole proprietors and single-member LLCs"
+      }
     }
   }
 }

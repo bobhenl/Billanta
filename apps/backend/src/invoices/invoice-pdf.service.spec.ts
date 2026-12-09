@@ -660,6 +660,24 @@ describe("a company of a pack country (DE)", () => {
     expect(await supplierTexts(model({}, makeTenant(), deBuyer()))).toContain("VAT ID: CZ12345678");
   });
 
+  it("names the buyer's IDs by the buyer's country, the seller's by the seller's", async () => {
+    const customerTexts = async (m: ReturnType<typeof model>) => (await m).customer.lines.map((l) => l.text);
+    const germanBuyer = makeContact({ addressCountry: "DE", ico: "HRB 999", dic: "DE811907980" } as Partial<ContactRow>);
+    // A Czech seller, a Czech document: IČO / DIČ for the seller only.
+    const cz = new InvoicePdfService().buildModel(makeInvoice(), germanBuyer, makeTenant(), makeLineItems(), computeVatBreakdown(makeLineItems()));
+    const czCustomer = (await cz).customer.lines.map((l) => l.text);
+    expect(czCustomer).toContain("VAT ID (USt-IdNr.): DE811907980");
+    expect(czCustomer).toContain("Commercial register number: HRB 999");
+    expect(czCustomer.some((l) => /IČO|DIČ/.test(l))).toBe(false);
+    expect((await cz).supplier.lines.map((l) => l.text)).toEqual(expect.arrayContaining(["IČO: 12345678", "DIČ: CZ12345678"]));
+    // A German seller and an Australian buyer: two packs, each with its own names.
+    const au = await customerTexts(model({}, german(), makeContact({ addressCountry: "AU", ico: "51824753556", dic: null } as Partial<ContactRow>)));
+    expect(au).toContain("ABN: 51824753556");
+    expect(await supplierTexts(model({}, german(), makeContact({ addressCountry: "AU" } as Partial<ContactRow>)))).toContain("VAT ID (USt-IdNr.): DE123456789");
+    // A Czech buyer of a German seller keeps the document's own labels.
+    expect(await customerTexts(model({}, german(), czBuyer()))).toContain("VAT ID: CZ87654321");
+  });
+
   it("shifts the VAT to an EU buyer with a VAT ID in the pack's wording", async () => {
     expect((await model({ reverseCharge: true }, german(), czBuyer())).notes.reverseCharge).toBe("Reverse charge – the recipient is liable for the VAT");
     // A Czech seller keeps its own EU note.

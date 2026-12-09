@@ -18661,20 +18661,28 @@
     "homeCurrency": "Na faktuře v cizí měně uveďte {tax} i v {currency}.",
     "cta": "Vystavit fakturu pro zemi {country}",
     "disclaimer": "Pravidla jsou shrnutí ověřené k {date}. Nejde o daňové poradenství.",
-    "more": "Více o fakturaci v zemi {country}"
+    "more": "Více o fakturaci v zemi {country}",
+    "idTerms": {
+      "company": "Identifikační číslo firmy",
+      "register": "Číslo v obchodním rejstříku",
+      "vat": "Číslo pro {tax}",
+      "tax": "Daňové číslo",
+      "provincial_tax": "Číslo pro provinční daň",
+      "branch": "Sídlo nebo pobočka"
+    }
   },
   "countryLanding": {
     "metaTitle": "Fakturační program pro zemi {country}: {tax} a náležitosti faktury",
-    "metaDescription": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {tax}, povinné náležitosti a vzor faktury. Začít můžete zdarma, placené tarify od {price} měsíčně.",
+    "metaDescription": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {taxGen}, povinné náležitosti a vzor faktury. Začít můžete zdarma, placené tarify od {price} měsíčně.",
     "title": "Fakturace v zemi {country}",
-    "lead": "Shrnutí pravidel pro faktury v zemi {country}: měna, sazby {tax}, čísla, která firma používá, a co musí být na každé faktuře. Níže je vzor faktury se smyšlenými údaji.",
+    "lead": "Shrnutí pravidel pro faktury v zemi {country}: měna, sazby {taxGen}, čísla, která firma používá, a co musí být na každé faktuře. Níže je vzor faktury se smyšlenými údaji.",
     "glanceTitle": "Přehled",
     "currency": "Měna",
-    "taxRates": "Sazby {tax}",
+    "taxRates": "Sazby {taxGen}",
     "noNationalRate": "Žádná celostátní sazba, určuje ji stát nebo region",
     "noTax": "Bez DPH i daně z prodeje",
     "ids": "Čísla firmy a daňová čísla",
-    "registration": "Limit pro registraci k {tax}",
+    "registration": "Limit pro registraci k {taxDat}",
     "dateFormat": "Formát data",
     "einvoicingTitle": "Elektronická fakturace",
     "einvoicingFrom": "{scope}: {model}, od {from}",
@@ -18692,9 +18700,9 @@
     },
     "sampleTitle": "Vzor faktury",
     "doesTitle": "Co Billanta v zemi {country} umí",
-    "does": "Vystavíte v ní faktury v {currency} se sazbami {tax} platnými v zemi {country}, s čísly vaší firmy a platebními údaji, a stáhnete je jako PDF.",
+    "does": "Vystavíte v ní faktury v {currency} se sazbami {taxGen} platnými v zemi {country}, s čísly vaší firmy a platebními údaji, a stáhnete je jako PDF.",
     "notTitle": "Co Billanta v zemi {country} nedělá",
-    "notFiling": "Nepodává přiznání k {tax}, k dani z příjmů ani jiné formuláře finanční správě v zemi {country}.",
+    "notFiling": "Nepodává přiznání k {taxDat}, k dani z příjmů ani jiné formuláře finanční správě v zemi {country}.",
     "notSubmit": "Neposílá faktury do státní platformy pro e-faktury a nehlásí je finanční správě.",
     "notAdvice": "Nenahrazuje účetní. Pravidla na této stránce jsou shrnutí, ne daňové poradenství.",
     "ctaDemo": "Vyzkoušet demo jako firma v zemi {country}",
@@ -18784,7 +18792,7 @@
       "tax-calendar": "Daňový kalendář",
       "compare": "Billanta a jiné fakturační aplikace v zemi {country}"
     },
-    "metaDescriptionFree": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {tax}, povinné náležitosti a vzor faktury. Začít můžete zdarma.",
+    "metaDescriptionFree": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {taxGen}, povinné náležitosti a vzor faktury. Začít můžete zdarma.",
     "lookupRow": "Vyhledání odběratele v Billantě",
     "priceTitle": "Kolik stojí Billanta v zemi {country}",
     "priceFrom": "Začít můžete zdarma. Placené tarify stojí od {price} měsíčně při roční platbě.",
@@ -20382,6 +20390,217 @@
       "gen": "daně ze spotřeby (consumption tax)",
       "dat": "dani ze spotřeby (consumption tax)",
       "ins": "daní ze spotřeby (consumption tax)"
+    }
+  },
+  "packDeadlines": {
+    "year": "za rok {year}",
+    "forms": {
+      "vat_return": "Přiznání k {taxDat}",
+      "vat_return_payment": "Přiznání a platba {taxGen}",
+      "vat_advance_return": "Průběžné přiznání k {taxDat}",
+      "vat_payment": "Platba {taxGen}",
+      "vat_prepayment": "Záloha na {tax}",
+      "vat_special_prepayment": "Mimořádná záloha na {tax}",
+      "vat_annual_summary": "Roční souhrn obratů pro {tax}",
+      "ec_sales_list": "Souhrnné hlášení",
+      "invoice_register": "Evidence vydaných a přijatých faktur",
+      "income_tax_prepayment": "Záloha na daň z příjmů",
+      "income_tax_return": "Přiznání k dani z příjmů",
+      "income_tax_payment": "Doplatek daně z příjmů",
+      "income_tax_return_payment": "Přiznání a doplatek daně z příjmů",
+      "income_tax_update": "Průběžné hlášení příjmů",
+      "income_tax_registration": "Registrace k dani z příjmů",
+      "annual_tax_returns": "Roční daňová přiznání",
+      "corporate_tax_return": "Přiznání k dani z příjmů právnických osob",
+      "corporate_and_vat_return": "Přiznání k dani z příjmů právnických osob a k {taxDat}",
+      "partnership_return": "Přiznání osobní společnosti",
+      "employer_return": "Hlášení zaměstnavatele o daních ze mzdy",
+      "wage_statements": "Potvrzení o mzdě pro zaměstnance a úřad",
+      "contractor_payments": "Hlášení plateb nezávislým dodavatelům"
+    },
+    "frequency": {
+      "monthly": "měsíčně",
+      "bimonthly": "jednou za dva měsíce",
+      "quarterly": "čtvrtletně",
+      "half_yearly": "pololetně",
+      "annual": "ročně"
+    },
+    "variants": {
+      "effective_method": "efektivní metoda (výchozí)",
+      "flat_rate_method": "metoda paušální sazby",
+      "permanent_extension": "s trvalým prodloužením lhůty",
+      "without_adviser": "bez daňového poradce",
+      "efiling": "elektronicky",
+      "paper": "v listinné podobě",
+      "annual_filers": "plátci s ročním obdobím",
+      "eu_trade": "s obchodem v EU",
+      "self_employed": "podnikající fyzické osoby",
+      "standard_option": "standardní metoda",
+      "second_instalment": "druhá záloha",
+      "march_year_end": "hospodářský rok končící v březnu",
+      "december_year_end": "hospodářský rok končící v prosinci",
+      "final_1": "konečné za 1. období",
+      "final_2": "konečné za 2. období",
+      "preliminary_1": "předběžné za 1. období",
+      "preliminary_2": "předběžné za 2. období"
+    },
+    "notes": {
+      "at": {
+        "vat_return_monthly": "měsíční plátci (obrat za minulý rok nad 100 000 EUR)",
+        "vat_return_quarterly": "čtvrtletní plátci (obrat za minulý rok do 100 000 EUR)",
+        "ec_sales_list": "měsíční plátci s dodáním jiným firmám v EU",
+        "ec_sales_list_quarterly": "čtvrtletní plátci s dodáním jiným firmám v EU",
+        "income_tax_prepayment": "když finanční úřad stanovil zálohy"
+      },
+      "au": {
+        "bas_monthly": "firmy, které hlásí GST měsíčně (povinně od obratu 20 milionů AUD)",
+        "bas_quarterly": "firmy, které hlásí GST čtvrtletně",
+        "payg_instalment_annual": "poplatníci, kterým úřad ATO povolil platit zálohy jednou ročně",
+        "income_tax_return": "podnikatelé a fyzické osoby, které podávají přiznání bez registrovaného daňového poradce",
+        "income_tax_payment": "fyzické osoby, které podaly přiznání samy do 31. října a mají daň doplatit"
+      },
+      "ca": {
+        "gst_hst_instalment": "plátci s ročním obdobím a hospodářským rokem do 31. prosince, kteří musí platit zálohy",
+        "gst_hst_monthly": "měsíční plátci GST/HST",
+        "gst_hst_quarterly": "čtvrtletní plátci GST/HST s kalendářními čtvrtletími",
+        "income_tax_instalment": "fyzické osoby s daní k doplacení nad 3 000 CAD (v Québecu 1 800 CAD) letos a v jednom ze dvou předchozích let",
+        "gst_hst_annual_payment": "podnikající fyzické osoby s hospodářským rokem do 31. prosince a ročním podáním GST/HST",
+        "income_tax_balance": "fyzické osoby včetně podnikatelů; kdo nepodniká, podává do tohoto dne i přiznání",
+        "gst_hst_annual_return": "podnikající fyzické osoby s hospodářským rokem do 31. prosince a ročním podáním GST/HST",
+        "t1_return_self_employed": "podnikající fyzické osoby a jejich manželé nebo partneři"
+      },
+      "cy": {
+        "vat_return": "plátci VAT s kalendářními čtvrtletími, za předchozí čtvrtletí",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU (za předchozí měsíc)",
+        "provisional_tax": "podnikající fyzické osoby a firmy se zdanitelným příjmem"
+      },
+      "de": {
+        "vat_return_monthly": "měsíční plátci (VAT za minulý rok nad 9 000 EUR)",
+        "vat_return_monthly_extended": "měsíční plátci s trvalým prodloužením lhůty: přiznání za předminulý měsíc",
+        "vat_return_quarterly": "čtvrtletní plátci (VAT za minulý rok do 9 000 EUR)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "ec_sales_list_quarterly": "dodání zboží do EU nejvýše 50 000 EUR za čtvrtletí",
+        "vat_return_quarterly_extended": "čtvrtletní plátci s trvalým prodloužením lhůty (bez mimořádné zálohy)",
+        "vat_special_prepayment": "měsíční plátci s trvalým prodloužením lhůty o měsíc (§ 47 UStDV)",
+        "income_tax_prepayment": "když finanční úřad stanovil zálohy"
+      },
+      "dk": {
+        "b_tax": "podnikající fyzické osoby, které platí B-skat",
+        "vat_return_monthly": "plátci s obratem nad 50 milionů DKK",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "vat_return_quarterly": "plátci s obratem 5 až 50 milionů DKK a nové firmy",
+        "vat_return_half_yearly": "plátci s obratem pod 5 milionů DKK"
+      },
+      "ee": {
+        "vat_return_monthly": "všichni plátci VAT (za předchozí měsíc)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU"
+      },
+      "fi": {
+        "vat_return_monthly": "měsíční plátci (za předpředchozí měsíc)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "vat_return_quarterly": "čtvrtletní plátci s obratem do 100 000 EUR",
+        "vat_return_annual": "plátci s ročním obdobím a obratem do 30 000 EUR"
+      },
+      "gb": {
+        "vat_monthly": "plátci VAT s měsíčním přiznáním",
+        "vat_quarterly_feb": "plátci VAT se čtvrtletími končícími v únoru, květnu, srpnu a listopadu",
+        "self_assessment": "podnikatelé, společníci a další poplatníci v Self Assessment; zároveň první záloha",
+        "vat_quarterly": "plátci VAT se čtvrtletími končícími v březnu, červnu, září a prosinci",
+        "vat_quarterly_jan": "plátci VAT se čtvrtletími končícími v lednu, dubnu, červenci a říjnu",
+        "self_assessment_poa": "poplatníci, kteří platí zálohy",
+        "mtd_itsa_update": "podnikatelé a pronajímatelé v Making Tax Digital (od dubna 2026 s příjmy nad 50 000 GBP)",
+        "self_assessment_register": "ti, kdo v minulém daňovém roce začali podnikat",
+        "self_assessment_paper": "poplatníci, kteří podávají v listinné podobě"
+      },
+      "hk": {
+        "individual_return": "podnikatelé s listinným přiznáním; přesné datum je na formuláři, který vám úřad IRD pošle"
+      },
+      "ie": {
+        "vat_rtd": "plátci VAT s účetním rokem končícím 31. prosince",
+        "vat3_bimonthly": "plátci s dvouměsíčním obdobím, kteří podávají a platí přes ROS (v listinné podobě do 19.)",
+        "vat3_monthly": "měsíční plátci, kteří podávají a platí přes ROS",
+        "income_tax": "podnikající fyzické osoby, přiznání s doplatkem a zálohou na další rok; přes ROS obvykle o pár týdnů později"
+      },
+      "jp": {
+        "income_tax_individual": "fyzické osoby, za předchozí kalendářní rok",
+        "consumption_tax_individual": "podnikající fyzické osoby, které jsou plátci, za předchozí kalendářní rok",
+        "corporate_tax_march_fy": "firmy s hospodářským rokem končícím 31. března"
+      },
+      "kr": {
+        "vat_final_2": "běžní plátci, červenec až prosinec minulého roku",
+        "corporate_tax_dec_fy": "firmy s hospodářským rokem končícím v prosinci",
+        "vat_preliminary_1": "firmy, leden až březen",
+        "income_tax_individual": "fyzické osoby, příjmy za minulý rok",
+        "vat_final_1": "běžní plátci, leden až červen",
+        "vat_preliminary_2": "firmy, červenec až září"
+      },
+      "lt": {
+        "isaf": "všichni plátci VAT (za předchozí měsíc)",
+        "vat_return_monthly": "plátci VAT (za předchozí měsíc)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU"
+      },
+      "lu": {
+        "vat_return_monthly": "měsíční plátci (obrat nad 620 000 EUR), za předchozí měsíc",
+        "vat_return_quarterly": "čtvrtletní plátci (obrat 112 000 až 620 000 EUR), za předchozí čtvrtletí",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU, měsíčně, nebo čtvrtletně při dodání zboží pod 50 000 EUR",
+        "vat_return_annual_only": "plátci jen s ročním přiznáním (obrat pod 112 000 EUR), za předchozí rok",
+        "vat_return_annual": "měsíční a čtvrtletní plátci, za předchozí rok"
+      },
+      "lv": {
+        "vat_return_monthly": "měsíční plátci (za předchozí měsíc)",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "vat_return_quarterly": "čtvrtletní plátci (za předchozí čtvrtletí)",
+        "vat_payment_monthly": "měsíční plátci (za předchozí měsíc)",
+        "vat_payment_quarterly": "čtvrtletní plátci (za předchozí čtvrtletí)"
+      },
+      "mt": {
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU (za předchozí měsíc)",
+        "vat_return": "plátci registrovaní podle článku 10 s kalendářními čtvrtletími",
+        "article_11_declaration": "malé podniky registrované podle článku 11, za předchozí rok",
+        "provisional_tax": "podnikající fyzické osoby"
+      },
+      "nl": {
+        "vat_return_quarterly": "čtvrtletní plátci (výchozí), za předchozí čtvrtletí",
+        "ec_sales_list_quarterly": "dodání zboží do EU nejvýše 50 000 EUR za čtvrtletí",
+        "vat_return_monthly": "měsíční plátci, za předchozí měsíc",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU",
+        "income_tax_return": "podnikatelé (zzp), za předchozí rok; s odkladem později"
+      },
+      "nz": {
+        "gst_monthly": "měsíční plátci GST",
+        "gst_two_monthly": "plátci GST s dvouměsíčním obdobím končícím v lichých měsících (leden, březen …)",
+        "provisional_tax": "poplatníci s daní nad 5 000 NZD a koncem roku 31. března; plátci GST s půlročním obdobím platí jen 28. října a 7. května",
+        "gst_two_monthly_even": "plátci GST s dvouměsíčním obdobím končícím v sudých měsících (únor, duben …)",
+        "terminal_tax": "poplatníci bez daňového poradce, konec roku 31. března",
+        "gst_six_monthly": "plátci GST s půlročním obdobím končícím 31. března a 30. září",
+        "income_tax_return": "podnikající fyzické osoby bez daňového poradce, konec roku 31. března"
+      },
+      "se": {
+        "vat_return_monthly": "měsíční plátci s obratem do 40 milionů SEK",
+        "preliminary_tax": "firmy s F-skatt",
+        "ec_sales_list": "firmy s dodáním jiným firmám v EU, elektronicky (v listinné podobě do 20.)",
+        "vat_return_quarterly": "čtvrtletní plátci s obratem do 40 milionů SEK",
+        "vat_return_annual_eu": "plátci s ročním obdobím (obrat do 1 milionu SEK) s obchodem v EU",
+        "vat_return_annual": "plátci s ročním obdobím (obrat do 1 milionu SEK) bez obchodu v EU"
+      },
+      "sg": {
+        "gst_f5_quarterly": "plátci GST s kalendářními čtvrtletími",
+        "form_b": "podnikající fyzické osoby a společníci (lze požádat o odklad až o 14 dní)"
+      },
+      "th": {
+        "vat_return": "plátci VAT, za předchozí měsíc",
+        "vat_return_efiling": "plátci VAT, kteří podávají online, za předchozí měsíc",
+        "income_tax_individual": "fyzické osoby, za předchozí kalendářní rok",
+        "income_tax_individual_efiling": "fyzické osoby, které podávají online, za předchozí kalendářní rok"
+      },
+      "us": {
+        "estimated_tax": "podnikatelé a další, kteří čekají daň k doplacení 1 000 USD a více",
+        "form_1099_nec": "firmy, které nezávislému dodavateli zaplatily 600 USD a více (2 000 USD u plateb od roku 2026)",
+        "form_941": "zaměstnavatelé, kteří srážejí daň z příjmů, Social Security nebo Medicare",
+        "form_w2": "zaměstnavatelé",
+        "partnership_s_corp_return": "osobní společnosti, LLC s více členy a S-korporace s kalendářním rokem",
+        "income_tax_return": "poplatníci s kalendářním rokem včetně podnikatelů a LLC s jedním členem"
+      }
     }
   }
 }

@@ -46,6 +46,9 @@ export type CountryTaxIdKind =
   | 'tax'
   | 'other';
 
+/** company = business ID; register = commercial register entry; provincial_tax = a second, provincial tax number (CA QST); branch = TH head office or branch. */
+export type TaxIdTerm = 'company' | 'register' | 'vat' | 'tax' | 'provincial_tax' | 'branch';
+
 export interface TaxIdSpec {
   kind: CountryTaxIdKind;
   /** Short local name shown as the field label, e.g. 'NIP', 'ABN', 'TRN'. */
@@ -63,6 +66,13 @@ export interface TaxIdSpec {
    * kind, e.g. TH 'branch' next to the 'vat' tax ID. Defaults to `kind`.
    */
   key?: string;
+  /**
+   * What the number is, for a translated label in the app's language
+   * ("Číslo v obchodním rejstříku (Handelsregisternummer)"). Defaults to
+   * `kind`; set it for an 'other' ID and for numbers that are a register
+   * entry rather than a business ID.
+   */
+  term?: TaxIdTerm;
   /**
    * How the value prints on a document, when the law words it rather than
    * printing the bare number (TH: 00000 is "สำนักงานใหญ่" / "Head office").
