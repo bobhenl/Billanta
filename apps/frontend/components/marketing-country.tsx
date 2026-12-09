@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { Check, ChevronDown, MapPin } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { intlLocale } from '@/i18n/locales';
+import type { CountryResourcesData } from '@/lib/country-links';
 import { COUNTRY_EVENT, sortByName } from '@/lib/marketing-country';
 import { readPublicCountry, writePublicCountry } from '@/lib/public-country';
 import { cn } from '@/lib/utils';
@@ -15,9 +16,11 @@ type CountryContext = {
   /** Region names from the server, so the picker's text cannot differ from the HTML (ICU versions disagree). */
   names: Record<string, string>;
   pick: (code: string) => void;
+  /** The pages about the country the server rendered for (none at home), so the first HTML already lists them. */
+  resources: CountryResourcesData | null;
 };
 
-const Ctx = createContext<CountryContext>({ country: null, countries: [], names: {}, pick: () => {} });
+const Ctx = createContext<CountryContext>({ country: null, countries: [], names: {}, pick: () => {}, resources: null });
 
 /**
  * The country the public pages describe (lib/marketing-country.ts). The
@@ -34,11 +37,13 @@ export function MarketingCountryProvider({
   initialCountry,
   initialCountries,
   names: initialNames,
+  resources = null,
   children
 }: {
   initialCountry: string;
   initialCountries: string[];
   names: Record<string, string>;
+  resources?: CountryResourcesData | null;
   children: ReactNode;
 }) {
   const locale = useLocale();
@@ -82,8 +87,17 @@ export function MarketingCountryProvider({
     return () => window.removeEventListener(COUNTRY_EVENT, follow);
   }, [countries]);
 
-  const value = useMemo<CountryContext>(() => ({ country, countries, names, pick: (code) => writePublicCountry(code) }), [country, countries, names]);
+  const value = useMemo<CountryContext>(
+    () => ({ country, countries, names, pick: (code) => writePublicCountry(code), resources }),
+    [country, countries, names, resources]
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/** The pages about `country` the server rendered, or null when they are about another one (a pick made since). */
+export function useServerCountryResources(country: string | null): CountryResourcesData | null {
+  const { resources } = useContext(Ctx);
+  return country && resources?.country === country ? resources : null;
 }
 
 /**
@@ -126,7 +140,7 @@ export function CountryPicker({ className, align = 'right' }: { className?: stri
   if (!country || countries.length < 2) return <span className={cn('hidden w-[3.25rem] shrink-0 sm:block', className)} aria-hidden="true" />;
 
   return (
-    <details ref={ref} data-menu className={cn('group relative shrink-0', className)}>
+    <details ref={ref} data-menu data-country-picker className={cn('group relative shrink-0', className)}>
       <summary
         title={t('label')}
         className="flex h-9 cursor-pointer list-none items-center gap-1 rounded-full px-2 text-xs font-bold uppercase tracking-wide text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground group-open:bg-secondary group-open:text-foreground sm:px-2.5 [&::-webkit-details-marker]:hidden"

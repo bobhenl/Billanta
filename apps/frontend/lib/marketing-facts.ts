@@ -141,15 +141,18 @@ export function marketingCountryFacts(locale: string): {
 }
 
 /** `marketing.faq.items.countries`: the question and the sentences its answer is put together from. */
-export type CountriesAnswerText = { q: string; aNone: string; aOpen: string; aXrechnung: string; aReturns: string; aOnly: string };
+export type CountriesAnswerText = { q: string; aNone: string; aOpen: string; aOpenAbroad?: string; aXrechnung: string; aReturns: string; aOnly: string };
 
 /**
  * Server-only. The homepage's "outside Czechia and Slovakia?" answer for the
  * countries open at run time, the one text the accordion, the FAQPage markup,
  * llms.txt and the site search all quote. The list used to be typed into the
  * messages and named twenty countries whether EXTRA_COUNTRIES opened them or not.
+ *
+ * `abroad`: the answer a visitor from outside Czechia and Slovakia reads,
+ * which lists the countries without the Czech and Slovak extras.
  */
-export function homeCountriesAnswer(locale: string, text: CountriesAnswerText): string {
+export function homeCountriesAnswer(locale: string, text: CountriesAnswerText, abroad = false): string {
   const packs = pricingCountries(locale).countries.filter((c) => c !== 'CZ' && c !== 'SK');
   const answer = countriesAnswer(
     packs.map((code) => {
@@ -162,10 +165,10 @@ export function homeCountriesAnswer(locale: string, text: CountriesAnswerText): 
   const list = (codes: string[]) =>
     new Intl.ListFormat(intl, { type: 'conjunction' }).format(sortCountries(codes, intl).map((c) => countryName(c, intl)));
   return [
-    text.aOpen.replace('{countries}', list(answer.countries)),
+    (abroad && text.aOpenAbroad ? text.aOpenAbroad : text.aOpen).replace('{countries}', list(answer.countries)),
     answer.xrechnung ? text.aXrechnung : null,
     answer.returns.length ? text.aReturns.replace('{countries}', list(answer.returns)) : null,
-    text.aOnly
+    abroad ? null : text.aOnly
   ]
     .filter(Boolean)
     .join(' ');

@@ -3,8 +3,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, ChevronDown, MapPin } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useMarketingCountry } from '@/components/marketing-country';
+import { useMarketingCountry, useServerCountryResources } from '@/components/marketing-country';
 import { Link } from '@/i18n/navigation';
+import { splitByMarket } from '@/lib/market-hubs';
 import { isHomeMarket } from '@/lib/resource-scope';
 import { cn } from '@/lib/utils';
 
@@ -19,7 +20,7 @@ import { cn } from '@/lib/utils';
  * so a crawler on /en from the US gets the folded view. The Czech and Slovak
  * material stays in the DOM inside the `<details>`, so it is still indexed
  * and the structured data still matches the page. The links about the
- * visitor's own country load in the browser.
+ * visitor's own country come with the page too (the marketing layout).
  */
 
 export interface CountryResources {
@@ -51,13 +52,18 @@ export function useAbroadCountry(): string | null {
   return chosen && !isHomeMarket(chosen) ? chosen : null;
 }
 
-/** The abroad visitor's country and its pages, or null (at home, unknown, or no page about it). */
+/**
+ * The abroad visitor's country and its pages, or null (at home, unknown, or
+ * no page about it). The server renders them with the page; only a country
+ * picked in the browser since is fetched.
+ */
 export function useCountryResources(): CountryResources | null {
   const abroad = useAbroadCountry();
   const locale = useLocale();
+  const server = useServerCountryResources(abroad);
   const [data, setData] = useState<CountryResources | null>(null);
   useEffect(() => {
-    if (!abroad) {
+    if (!abroad || server) {
       setData(null);
       return;
     }
@@ -66,13 +72,40 @@ export function useCountryResources(): CountryResources | null {
     return () => {
       live = false;
     };
-  }, [abroad, locale]);
-  return data;
+  }, [abroad, locale, server]);
+  return server ?? data;
 }
 
 /** `home` for Czech and Slovak visitors, `abroad` for everyone else. */
 export function ByVisitorMarket({ home, abroad }: { home: ReactNode; abroad: ReactNode }) {
   return <>{useAbroadCountry() ? abroad : home}</>;
+}
+
+/**
+ * A list of countries in the visitor's order. `items` come from the server
+ * CZ and SK first, the rest by name, and Czech and Slovak visitors keep that.
+ * Anyone else gets their own country first and every other one by name
+ * (`byName`, the codes sorted on the server, where the names are). Only the
+ * order changes, so every item is in the HTML either way.
+ */
+export function VisitorCountryFirst({ items, byName }: { items: { code: string; node: ReactNode }[]; byName: string[] }) {
+  const abroad = useAbroadCountry();
+  if (!abroad) return <>{items.map((i) => i.node)}</>;
+  const rank = (code: string) => (code === abroad ? -1 : byName.indexOf(code));
+  return <>{[...items].sort((a, b) => rank(a.code) - rank(b.code)).map((i) => i.node)}</>;
+}
+
+/**
+ * A lead for the abroad visitor that names their country: `withCountry`
+ * carries a literal `{country}` the name goes into ("Guides for a business
+ * in the United States"). `neutral` is for a country without pages of its
+ * own, `home` for Czech and Slovak visitors.
+ */
+export function VisitorCountryText({ home, withCountry, neutral }: { home: ReactNode; withCountry: string; neutral: string }) {
+  const abroad = useAbroadCountry();
+  const data = useCountryResources();
+  if (!abroad) return <>{home}</>;
+  return <>{data?.inText ? withCountry.replace('{country}', data.inText) : neutral}</>;
 }
 
 /**
@@ -83,8 +116,9 @@ export function ByVisitorMarket({ home, abroad }: { home: ReactNode; abroad: Rea
 export function HomeMarketSection({ label, count, children, className }: { label: string; count?: number; children: ReactNode; className?: string }) {
   const abroad = useAbroadCountry();
   if (!abroad) return <>{children}</>;
+  // data-other-countries: scripts/sweep-home-market-text.mjs skips what is folded in here.
   return (
-    <details className={cn('group mt-10 rounded-xl border border-border bg-card', className)}>
+    <details data-other-countries className={cn('group mt-10 rounded-xl border border-border bg-card', className)}>
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 font-semibold sm:p-5 [&::-webkit-details-marker]:hidden">
         <span>
           {label}
@@ -94,6 +128,42 @@ export function HomeMarketSection({ label, count, children, className }: { label
       </summary>
       <div className="border-t border-border px-4 pb-5 sm:px-5 [&>*:first-child]:mt-5">{children}</div>
     </details>
+  );
+}
+
+/**
+ * A hub's list for the visitor (lib/market-hubs.ts splitByMarket): at home
+ * every item in its usual order; abroad the items for anywhere, then the
+ * Czech and Slovak ones folded into HomeMarketSection under `foldLabel`.
+ * The server renders each item's content, this only places it.
+ */
+export function MarketSplitList({
+  items,
+  listClassName,
+  foldLabel
+}: {
+  items: { id: string; homeMarket: boolean; node: ReactNode }[];
+  listClassName: string;
+  foldLabel: string;
+}) {
+  const abroad = useAbroadCountry();
+  const { primary, other } = splitByMarket(items, (i) => i.homeMarket, abroad);
+  const list = (part: typeof items) => (
+    <ul className={listClassName}>
+      {part.map((i) => (
+        <li key={i.id}>{i.node}</li>
+      ))}
+    </ul>
+  );
+  return (
+    <>
+      {primary.length > 0 && list(primary)}
+      {other.length > 0 && (
+        <HomeMarketSection label={foldLabel} count={other.length}>
+          {list(other)}
+        </HomeMarketSection>
+      )}
+    </>
   );
 }
 

@@ -306,7 +306,9 @@
           "aOpen": "Ano. Zaregistrovat se mohou i firmy z těchto zemí: {countries}. Faktury mají daňová čísla, sazby DPH a jazyk dané země (nebo angličtinu) a v aplikaci je daňový kalendář té země. Opakované faktury, upomínky, párování plateb, klientský portál i API fungují všude stejně.",
           "aXrechnung": "Německé firmy si stáhnou soubor XRechnung.",
           "aReturns": "Čísla pro své přiznání uvidíte v těchto zemích: {countries}.",
-          "aOnly": "ISDOC, české a slovenské daňové formuláře a exporty do Pohody a Money S3 jsou jen pro české a slovenské firmy."
+          "aOnly": "ISDOC, české a slovenské daňové formuláře a exporty do Pohody a Money S3 jsou jen pro české a slovenské firmy.",
+          "qAbroad": "V kterých zemích můžu Billantu používat?",
+          "aOpenAbroad": "Zaregistrovat se mohou firmy z těchto zemí: {countries}. Faktury mají daňová čísla, sazby DPH a jazyk vaší země (nebo angličtinu) a vidíte daňový kalendář své země. Opakované faktury, upomínky, párování plateb, klientský portál a API fungují všude stejně."
         },
         "isdoc": {
           "q": "Co je ISDOC a proč ho potřebuji?",
@@ -10014,7 +10016,8 @@
       "toc": "Obsah",
       "langOnlyTitle": "Tento návod zatím v tomto jazyce není",
       "langOnlyText": "„{name}“ jsme v tomto jazyce zatím nenapsali. Můžete si ho přečíst v angličtině.",
-      "langOnlyEn": "Otevřít anglickou verzi"
+      "langOnlyEn": "Otevřít anglickou verzi",
+      "invoiceCtaTextAbroad": "Vystavte fakturu se správnou splatností a údaji odběratele bez registrace. S účtem v Billantě se vám faktury uloží, pohlídáte úhrady a pošlete podklady účetní."
     },
     "calculators": {
       "indexTitle": "Kalkulačky a nástroje pro podnikatele",
@@ -10313,7 +10316,9 @@
             "Podle názvu hledáme v ARES a RPO. Pro firmy z jiných zemí vyberte jejich registr.",
             "V Billantě se odběratel podle IČO nebo DIČ doplní sám přímo na faktuře."
           ],
-          "howTitle": "Jak to funguje"
+          "howTitle": "Jak to funguje",
+          "nameAbroad": "Vyhledání firmy podle daňového čísla nebo názvu",
+          "descriptionAbroad": "Ověřte DIČ v evropském registru VIES nebo najděte firmu podle názvu v obchodním rejstříku, než jí vystavíte fakturu."
         },
         "iban": {
           "name": "Převod čísla účtu na IBAN",
@@ -10370,7 +10375,8 @@
             "Svátky počítáme pro každý rok zvlášť, včetně Velkého pátku a Velikonočního pondělí.",
             "Mezi podnikateli lze splatnost delší než 60 dní sjednat jen výslovně a jen tehdy, když není vůči věřiteli hrubě nespravedlivá (§ 1963 občanského zákoníku)."
           ],
-          "howTitle": "Jak to funguje"
+          "howTitle": "Jak to funguje",
+          "descriptionAbroad": "Spočítejte splatnost faktury z data vystavení a lhůty, s vyznačenými víkendy a svátky."
         },
         "szco": {
           "name": "Daň a odvody SZČO (Slovensko)",
@@ -10726,7 +10732,7 @@
         }
       },
       "abroad": {
-        "section": "České a slovenské kalkulačky"
+        "section": "Pravidla v jiných zemích"
       }
     },
     "guides": {
@@ -11705,8 +11711,9 @@
       },
       "abroad": {
         "title": "Návody",
-        "lead": "Nahoře jsou návody pro podnikání kdekoli, níže ty o českých a slovenských pravidlech.",
-        "section": "České a slovenské návody"
+        "lead": "Návody pro podnikání v zemi {country} i kdekoli jinde.",
+        "section": "Pravidla v jiných zemích",
+        "leadNeutral": "Návody pro podnikání kdekoli."
       }
     },
     "invoiceChecklist": {
@@ -14629,7 +14636,8 @@
       "pages": {
         "first": {
           "title": "Vaše první faktura",
-          "body": "Co musí faktura obsahovat v Česku a na Slovensku a jak ji vystavit krok za krokem."
+          "body": "Co musí faktura obsahovat v Česku a na Slovensku a jak ji vystavit krok za krokem.",
+          "bodyAbroad": "Co musí faktura obsahovat a jak ji vystavit krok za krokem."
         },
         "beginners": {
           "title": "Fakturace pro začátečníky",
@@ -18670,7 +18678,9 @@
     "checked": "Částky a zdroje jsme naposledy ověřili {date}.",
     "index": {
       "title": "Nástroje podle zemí",
-      "lead": "Pravidla se v každé zemi liší. Každý z těchto nástrojů vychází z práva jedné země nebo z kurzovního lístku jedné centrální banky a hned nahoře na stránce uvádí, o kterou jde."
+      "lead": "Pravidla se v každé zemi liší. Každý z těchto nástrojů vychází z práva jedné země nebo z kurzovního lístku jedné centrální banky a hned nahoře na stránce uvádí, o kterou jde.",
+      "country": "Země",
+      "choose": "Vyberte zemi"
     },
     "rates": {
       "name": "Kurzy {bank}",

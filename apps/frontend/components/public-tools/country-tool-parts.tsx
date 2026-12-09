@@ -4,6 +4,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { ArrowRight, ExternalLink, Globe2, MapPin } from 'lucide-react';
 import { countryToolAvailable, countryToolIndexable, isLegacyCountry, VIES_COUNTRIES } from '@faktur/cz-compliance';
 import { Link } from '@/i18n/navigation';
+import { VisitorCountryFirst } from '@/components/country-resources';
 import { NewsletterSignup } from '@/components/newsletter-signup';
 import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { RelatedTools, SignupCta, InvoiceCta, ToolNote } from '@/components/public-tools/parts';
@@ -186,23 +187,31 @@ export async function CountrySwitchLinks({ tool, locale, current }: { tool: Coun
   const packs = toolCountries(tool);
   if (packs.length === 0) return null;
   const t = await getTranslations('tools');
-  const codes = sortCountries(['CZ', 'SK', ...packs], locale).filter((c) => c !== current);
+  const codes = sortCountries(['CZ', 'SK', ...packs], locale, isLegacyCountry(current)).filter((c) => c !== current);
   return (
     <nav aria-labelledby={`countries-${tool}`} className="max-w-3xl">
       <h2 id={`countries-${tool}`} className="text-xl font-semibold">
         {t('countryTools.otherCountries', { tool: t(`calculators.items.${toolKey(tool)}.name`) })}
       </h2>
-      <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
-        {codes.map((code) => (
-          <li key={code}>
-            <Link
-              href={isLegacyCountry(code) && code === 'SK' ? `/calculators/${tool}?country=sk` : countryToolPath(tool, code)}
-              className="text-primary hover:underline"
-            >
-              {countryName(code, locale)}
-            </Link>
-          </li>
-        ))}
+      {/* data-country-picker: every country by name, which scripts/sweep-home-market-text.mjs skips. */}
+      <ul data-country-picker className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
+        {/* A visitor from elsewhere gets their own country first. */}
+        <VisitorCountryFirst
+          byName={sortCountries(codes, locale, false)}
+          items={codes.map((code) => ({
+            code,
+            node: (
+              <li key={code}>
+                <Link
+                  href={isLegacyCountry(code) && code === 'SK' ? `/calculators/${tool}?country=sk` : countryToolPath(tool, code)}
+                  className="text-primary hover:underline"
+                >
+                  {countryName(code, locale)}
+                </Link>
+              </li>
+            )
+          }))}
+        />
       </ul>
     </nav>
   );
@@ -259,13 +268,20 @@ export async function LookupCoverage({ locale }: { locale: string }) {
               <th className="py-2 font-medium">{t('tools.countryTools.lookup.source')}</th>
             </tr>
           </thead>
-          <tbody>
-            {sortCountries(['CZ', 'SK', ...packs], locale).map((code) => (
-              <tr key={code} className="border-b border-border/60">
-                <td className="py-2 pr-4">{countryName(code, locale)}</td>
-                <td className="py-2 text-muted-foreground">{source(code)}</td>
-              </tr>
-            ))}
+          {/* data-country-picker: every country's register, ARES for Czechia among them, which scripts/sweep-home-market-text.mjs skips. */}
+          <tbody data-country-picker>
+            <VisitorCountryFirst
+              byName={sortCountries(['CZ', 'SK', ...packs], locale, false)}
+              items={sortCountries(['CZ', 'SK', ...packs], locale).map((code) => ({
+                code,
+                node: (
+                  <tr key={code} className="border-b border-border/60">
+                    <td className="py-2 pr-4">{countryName(code, locale)}</td>
+                    <td className="py-2 text-muted-foreground">{source(code)}</td>
+                  </tr>
+                )
+              }))}
+            />
           </tbody>
         </table>
       </div>
