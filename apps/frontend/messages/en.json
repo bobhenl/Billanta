@@ -4685,7 +4685,8 @@
           "title": "Operator and scope",
           "body": [
             "Billanta is operated by {operator} (the \"operator\").",
-            "Billanta is a web application (SaaS) for issuing invoices and related documents, keeping records of customers, payments and expenses, and exporting data. These terms govern the relationship between the operator and anyone who creates an account (the \"user\")."
+            "Billanta is a web application (SaaS) for issuing invoices and related documents, keeping records of customers, payments and expenses, and exporting data. These terms govern the relationship between the operator and anyone who creates an account (the \"user\").",
+            "The service is for businesses in the Czech Republic, Slovakia, other EU countries and the other countries offered when a company is set up in the app. The app works in several languages, and documents can be issued in different languages and currencies."
           ]
         },
         {
@@ -4732,7 +4733,7 @@
           "title": "Responsibility for document content",
           "body": [
             "The user alone is responsible for the accuracy and completeness of every document they issue, send or export. This includes amounts, VAT rates and treatment, customer details, issue, supply and due dates, numbering series, and all particulars required by VAT and accounting law.",
-            "The same applies to exports for accounting software (ISDOC, UBL, Pohoda, Money S3, CSV), to figures for tax returns and VAT control statements, and to emails and reminders sent from the service. The user must check them before use.",
+            "The same applies to exports for accounting software (ISDOC, UBL, Pohoda, Money S3, CSV), to figures for tax returns and other tax reports (such as VAT returns, control statements or EC sales lists), and to emails and reminders sent from the service. The user must check them before use.",
             "Billanta does not file or submit any tax return, report or statement to any authority on the user’s behalf. This covers, for example, VAT returns, control statements and EC sales lists, Making Tax Digital (MTD) submissions in the UK, BAS in Australia, GST returns in Canada, New Zealand or Singapore, US sales tax returns and reports required by e-invoicing rules (such as InvoiceNow in Singapore). Where the service prepares a file for a return or for a national e-invoicing system (for example an XML file for the Czech or Slovak tax portal, KSeF in Poland, FatturaPA in Italy or e-Factura in Romania), the user checks it and submits it themselves. Tax deadline reminders and the tax calendar in the app are for information only. A missing or late reminder does not change the user’s deadline.",
             "The only exception is a document the user sends themselves through a feature of the service, for example an e-invoice sent through the Peppol network, including to a public authority as a customer. The operator delivers it on the user’s instruction, through its Peppol service provider, to the recipient the user chose. If the rules of a country require invoice data to be reported to the tax authority as part of such sending, the user remains responsible for the content and for meeting those rules."
           ]
@@ -4777,7 +4778,7 @@
         {
           "title": "Subscription and payments",
           "body": [
-            "Paid plans are paid in advance for the chosen period, by card through a payment provider (Paddle or Stripe) or, where offered, by bank transfer. Subscriptions renew automatically unless cancelled. The user can cancel at any time in settings, effective at the end of the paid period. Unused parts of a period are not refunded, except as set out in the Refund Policy (section 20).",
+            "Paid plans are paid in advance for the chosen period, by card or another payment method offered in the Paddle checkout or, where offered, by bank transfer in Czech koruna (CZK) against the operator's proforma invoice. Subscriptions renew automatically unless cancelled. The user can cancel at any time in settings, effective at the end of the paid period. Unused parts of a period are not refunded, except as set out in the Refund Policy (section 20).",
             "The operator may change the price, in particular due to inflation or changes in costs or in the scope of the service. A change is announced at least 30 days in advance and applies from the next billing period; the price of a period already paid does not change. A user who disagrees may cancel the subscription at the end of the current period.",
             "If a payment is more than 7 days overdue, the operator may switch the account to read-only and export mode. If it is more than 60 days overdue, the operator may terminate the agreement. Data remain available for export under section 13.",
             "The operator may change the scope and limits of the free plan. Free use gives no right to keep any particular feature."
@@ -4788,7 +4789,7 @@
           "body": [
             "Data the user puts into the service belongs to the user, who can export it at any time. The operator processes the personal data of the user's customers as a processor under the Data Processing Agreement (DPA), which forms part of these terms.",
             "The user may close the account at any time. The operator may suspend or close an account for breach of these terms, abuse of the service or overdue payment under section 12, and will give notice by e-mail in advance except in urgent cases. After closure the data remain available for export for 30 days, then they are deleted (from backups within 90 days at the latest) unless the law requires otherwise.",
-            "Before closing the account the user must export the documents they are required to archive (tax documents usually for 10 years). Once the export period has passed, the operator cannot restore them. Restoring data the user deleted themselves is not guaranteed.",
+            "Before closing the account the user must export the documents they are required to archive (for the period set by the law of the user's country; in the Czech Republic and Slovakia usually 10 years for tax documents). Once the export period has passed, the operator cannot restore them. Restoring data the user deleted themselves is not guaranteed.",
             "Switching provider (EU Data Act). The user may switch to another provider or move their data to their own systems at any time (Regulation (EU) 2023/2854). An e-mail to the operator is enough. The notice period is at most 2 months, and the switch can start sooner if the user wishes.",
             "After the notice period a transition period of 30 days follows. During it the service keeps working, the user can export all their data and the operator gives reasonable help with the move. The account is then closed and the data stay available for export for another 30 days, as set out above. The operator charges no fee for switching or for exporting data.",
             "The user can export: documents as PDF, ISDOC and UBL (and XRechnung or ZUGFeRD where the service offers them), invoices and expenses as CSV, files for the Pohoda and Money S3 accounting software (on plans that include them), and a full backup of all the company’s data as an SQLite database or JSON file, available on every plan, as a download or to the user’s own storage. This covers all data the user and their team put into or created in the service, but not the operator’s internal data such as security logs.",
@@ -4851,7 +4852,8 @@
           "title": "Paddle as reseller and refunds",
           "body": [
             "Our order process is conducted by our online reseller Paddle.com. For orders paid in the Paddle checkout, Paddle.com is the Merchant of Record: it sells the subscription to the user, takes the payment, issues the invoice and handles payment questions and refunds. Paddle's Buyer Terms apply to that payment. The use of the service itself is still governed by these terms.",
-            "Payments that do not go through the Paddle checkout (for example a card payment through Stripe or a bank transfer) are made directly to the operator.",
+            "For these orders Paddle also calculates and collects any VAT, GST or sales tax due in the user's country.",
+            "Payments by bank transfer against the operator's proforma invoice do not go through Paddle and are made directly to the operator.",
             "Refunds follow the Refund Policy published on the website, which forms part of these terms."
           ]
         }
@@ -4894,7 +4896,6 @@
           "body": [
             "Hosting and database: OVHcloud (OVH Hosting Inc.), a virtual server in a data centre in Canada. Canada is covered by a European Commission adequacy decision, see section 5.",
             "Resend: sending email (invoices, reminders, account verification).",
-            "Stripe: card payments that do not go through the Paddle checkout, where offered. Card details are processed only by the payment gateway; Billanta never sees them.",
             "Cloudflare (Cloudflare, Inc.): the network in front of the website. It protects the site against attacks, caches public pages and checks forms for bots (Turnstile). All traffic to the website, including IP addresses, passes through it. Cloudflare is certified under the EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, United Kingdom): reseller and Merchant of Record for orders paid in the Paddle checkout. Paddle receives the billing name, e-mail, country and payment details and processes them as an independent controller under its own privacy notice. The United Kingdom is covered by a European Commission adequacy decision.",
             "Anthropic: AI invoice drafts from text and images. OpenAI: transcribing voice messages to text. Both only when the user uses an AI feature.",
@@ -4903,7 +4904,7 @@
             "Microsoft (Clarity): analytics on public pages (only with consent where it is required).",
             "Umami (on our own server): anonymous visit statistics for the public pages, without cookies.",
             "Google (Google Ireland Ltd. and Google LLC, Google Analytics): visit statistics for public pages (only with consent where it is required).",
-            "Beyond that, data goes only where the user sends it: their bank or PayPal through a connection they enabled (Fio, PSD2 via Enable Banking, PayPal), their own webhooks and backup storage, and emails to their customers. Lookups in public registers (ARES, RPO, VIES and foreign registers such as Companies House or the Swiss UID register) contain only the company ID, VAT number or company name being searched for.",
+            "Beyond that, data goes only where the user sends it: their bank, PayPal or Stripe account through a connection they enabled (Fio, PSD2 via Enable Banking, PayPal, Stripe; card payments from invoice links go to the user's own Stripe account), their own webhooks and backup storage, and emails to their customers. Lookups in public registers (ARES, RPO, VIES and foreign registers such as Companies House or the Swiss UID register) contain only the company ID, VAT number or company name being searched for.",
             "The list of processors in this section is current as of the effective date shown above. We announce changes as set out in the Data Processing Agreement."
           ]
         },
@@ -4911,7 +4912,7 @@
           "title": "Transfers outside the EU",
           "body": [
             "The server running the app and the database is in Canada. That transfer relies on the European Commission's adequacy decision for Canada (2002/2/EC, Art. 45 GDPR).",
-            "Some processors (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) may process data in the USA. Transfers rely on the EU–US Data Privacy Framework where the recipient is certified, and otherwise on the European Commission's standard contractual clauses (Art. 46 GDPR)."
+            "Some processors (Anthropic, OpenAI, Microsoft, Google, Resend) may process data in the USA. Transfers rely on the EU–US Data Privacy Framework where the recipient is certified, and otherwise on the European Commission's standard contractual clauses (Art. 46 GDPR)."
           ]
         },
         {
@@ -5068,7 +5069,7 @@
           "body": [
             "Billanta is operated by {operator} (the \"operator\").",
             "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for every order paid in the Paddle checkout: it takes the payment, issues the receipt or invoice, and handles payment questions and refunds.",
-            "Payments that do not go through the Paddle checkout (for example a card payment through Stripe or a bank transfer against our proforma invoice) are received by the operator directly, and the operator handles their refunds itself."
+            "Payments by bank transfer against our proforma invoice do not go through Paddle. The operator receives them directly and handles their refunds itself."
           ]
         },
         {

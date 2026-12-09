@@ -4685,7 +4685,8 @@
           "title": "Provozovatel a předmět služby",
           "body": [
             "Službu Billanta provozuje {operator} (dále jen „provozovatel“).",
-            "Billanta je webová aplikace (SaaS) pro vystavování faktur a souvisejících dokladů, evidenci odběratelů, plateb a výdajů a pro export dat. Tyto podmínky upravují vztah mezi provozovatelem a uživatelem, který si založí účet (dále jen „uživatel“)."
+            "Billanta je webová aplikace (SaaS) pro vystavování faktur a souvisejících dokladů, evidenci odběratelů, plateb a výdajů a pro export dat. Tyto podmínky upravují vztah mezi provozovatelem a uživatelem, který si založí účet (dále jen „uživatel“).",
+            "Služba je určena firmám a podnikatelům v Česku, na Slovensku, v dalších zemích EU a v ostatních zemích, které aplikace nabízí při založení firmy. Aplikace funguje ve více jazycích a doklady lze vystavovat v různých jazycích a měnách."
           ]
         },
         {
@@ -4714,7 +4715,7 @@
           "title": "Služba „tak, jak je“ a dostupnost",
           "body": [
             "Služba se poskytuje tak, jak je, a v rozsahu, v jakém je zrovna dostupná. Provozovatel nezaručuje nepřetržitou ani bezchybnou dostupnost, nesjednává žádnou úroveň dostupnosti (SLA) a nezaručuje, že služba bude vyhovovat konkrétnímu účelu uživatele.",
-            "Služba může být přerušena kvůli údržbě, aktualizaci, výpadku dodavatelů (hosting, banky, ARES, AI poskytovatelé, e-mail) nebo z jiných důvodů. Výpadek, zpoždění ani ztráta funkce nezakládá nárok na slevu ani na náhradu škody, pokud provozovatel výslovně neuvede jinak.",
+            "Služba může být přerušena kvůli údržbě, aktualizaci, výpadku dodavatelů (hosting, banky, registry, AI poskytovatelé, e-mail) nebo z jiných důvodů. Výpadek, zpoždění ani ztráta funkce nezakládá nárok na slevu ani na náhradu škody, pokud provozovatel výslovně neuvede jinak.",
             "Za porušení smlouvy se nepovažuje nedostupnost způsobená vyšší mocí, výpadkem internetu, elektřiny nebo dodavatelů, útokem třetí osoby ani plánovanou údržbou. Údržbu provádí provozovatel pokud možno mimo pracovní dobu. Delší plánované odstávky oznámí předem v aplikaci nebo e-mailem.",
             "Nic v tomto článku nevylučuje práva ani odpovědnost, které podle zákona vyloučit nelze, viz článek 10.",
             "Uživatel si má sám pravidelně stahovat nebo zálohovat své doklady (PDF, ISDOC, exporty, zálohy do vlastního úložiště). Billanta nenahrazuje archivaci účetních dokladů, kterou uživateli ukládá zákon."
@@ -4723,7 +4724,7 @@
         {
           "title": "Nejde o daňové, účetní ani právní poradenství",
           "body": [
-            "Billanta je nástroj pro tvorbu dokladů. Nápovědy, výchozí sazby DPH, texty o přenesené daňové povinnosti, předvyplněné formuláře pro EPO a další obsah aplikace mají jen informativní povahu a nejsou daňovým, účetním ani právním poradenstvím.",
+            "Billanta je nástroj pro tvorbu dokladů. Nápovědy, výchozí sazby DPH, texty o přenesené daňové povinnosti, předvyplněné daňové formuláře a další obsah aplikace mají jen informativní povahu a nejsou daňovým, účetním ani právním poradenstvím.",
             "Totéž platí pro kalkulačky, návody a odhady daně a pojištění na webu i v aplikaci a pro soubory, které z nich vzniknou. Výsledky jsou orientační a bez záruky, nezohledňují všechny okolnosti uživatele a před použitím je třeba je ověřit. V rozsahu, který připouští právní řád, provozovatel neodpovídá za škodu, která vznikne z rozhodnutí na nich založeného.",
             "Billanta nabízí nastavení pro více zemí (sazby DPH nebo daně z prodeje, povinné údaje na faktuře, texty jako poznámka o přenesení daňové povinnosti, formáty a daňové lhůty). Tato pravidla, sazby a texty připravil provozovatel z veřejných zdrojů. Pro žádnou zemi, ani pro Česko a Slovensko, je nekontroloval daňový poradce ani účetní. Uživatel je musí před použitím ověřit podle předpisů své země, sám nebo s odborníkem. Daňové předpisy se mění a provozovatel nemůže zaručit, že nastavení pro kteroukoli zemi je vždy aktuální."
           ]
@@ -4731,8 +4732,8 @@
         {
           "title": "Odpovědnost za obsah dokladů",
           "body": [
-            "Za správnost a úplnost všech dokladů, které uživatel vystaví, odešle nebo exportuje, odpovídá výhradně uživatel. To zahrnuje částky, sazby a režim DPH, údaje o odběrateli, data vystavení, plnění a splatnosti, číselné řady i náležitosti podle zákona o DPH a zákona o účetnictví.",
-            "Totéž platí pro exporty do účetních programů (ISDOC, UBL, Pohoda, Money S3, CSV), pro podklady pro daňová přiznání a kontrolní hlášení a pro e-maily a upomínky odeslané ze služby. Uživatel je musí před použitím zkontrolovat.",
+            "Za správnost a úplnost všech dokladů, které uživatel vystaví, odešle nebo exportuje, odpovídá výhradně uživatel. To zahrnuje částky, sazby a režim DPH, údaje o odběrateli, data vystavení, plnění a splatnosti, číselné řady i náležitosti podle předpisů o DPH a účetnictví, které se na uživatele vztahují.",
+            "Totéž platí pro exporty do účetních programů (ISDOC, UBL, Pohoda, Money S3, CSV), pro podklady pro daňová přiznání a další daňová hlášení (například přiznání k DPH, kontrolní nebo souhrnné hlášení) a pro e-maily a upomínky odeslané ze služby. Uživatel je musí před použitím zkontrolovat.",
             "Billanta za uživatele nepodává ani neodesílá žádné daňové přiznání, hlášení ani výkaz žádnému úřadu. Týká se to například přiznání k DPH, kontrolního a souhrnného hlášení, podání Making Tax Digital (MTD) ve Velké Británii, BAS v Austrálii, přiznání k GST v Kanadě, na Novém Zélandu nebo v Singapuru, přiznání k dani z prodeje v USA a hlášení podle pravidel pro e-faktury (např. InvoiceNow v Singapuru). Když služba připraví soubor pro podání nebo pro národní systém e-faktur (např. XML pro EPO nebo slovenský daňový portál, KSeF v Polsku, FatturaPA v Itálii nebo e-Factura v Rumunsku), uživatel ho zkontroluje a podá sám. Připomínky daňových lhůt a daňový kalendář v aplikaci jsou jen pro informaci. Chybějící nebo opožděná připomínka lhůtu uživatele nemění.",
             "Výjimkou je jen doklad, který uživatel sám odešle přes funkci služby, například e-faktura odeslaná sítí Peppol, i když je odběratelem úřad. Provozovatel ho na pokyn uživatele doručí přes svého poskytovatele služeb Peppol příjemci, kterého uživatel zvolil. Pokud předpisy některé země vyžadují, aby se při takovém odeslání hlásily údaje z faktury i správci daně, za obsah a za splnění těchto předpisů dál odpovídá uživatel."
           ]
@@ -4777,7 +4778,7 @@
         {
           "title": "Předplatné a platby",
           "body": [
-            "Placené tarify se hradí předem na zvolené období, kartou přes poskytovatele plateb (Paddle nebo Stripe), nebo tam, kde je to nabízeno, bankovním převodem. Pokud ho uživatel nezruší, předplatné se automaticky obnovuje. Zrušit ho lze kdykoli v nastavení s účinkem ke konci zaplaceného období. Za nevyčerpanou část období se peníze nevracejí, s výjimkami podle Zásad vracení peněz (článek 20).",
+            "Placené tarify se hradí předem na zvolené období, kartou nebo jiným způsobem nabízeným v pokladně Paddle, nebo tam, kde je to nabízeno, bankovním převodem v korunách (CZK) na zálohovou fakturu provozovatele. Pokud ho uživatel nezruší, předplatné se automaticky obnovuje. Zrušit ho lze kdykoli v nastavení s účinkem ke konci zaplaceného období. Za nevyčerpanou část období se peníze nevracejí, s výjimkami podle Zásad vracení peněz (článek 20).",
             "Provozovatel může cenu změnit, zejména kvůli inflaci, změně nákladů nebo rozsahu služby. Změnu oznámí nejméně 30 dní předem a nová cena platí až od dalšího předplaceného období. Cena už zaplaceného období se nemění. Pokud uživatel se změnou nesouhlasí, může předplatné zrušit ke konci aktuálního období.",
             "Při prodlení s platbou delším než 7 dní může provozovatel přepnout účet do režimu jen pro čtení a export. Při prodlení delším než 60 dní může smlouvu vypovědět. Data zůstávají k exportu podle článku 13.",
             "Rozsah a limity bezplatného tarifu může provozovatel měnit. Bezplatné užívání nezakládá nárok na zachování konkrétních funkcí."
@@ -4788,7 +4789,7 @@
           "body": [
             "Data, která uživatel do služby vloží, patří jemu. Kdykoli si je může exportovat. Osobní údaje svých odběratelů zpracovává provozovatel jako zpracovatel podle Zpracovatelské smlouvy (DPA), která je součástí těchto podmínek.",
             "Uživatel může účet kdykoli zrušit. Provozovatel může účet pozastavit nebo zrušit při porušení podmínek, zneužití služby nebo při prodlení s platbou podle článku 12. Mimo naléhavé případy to předem oznámí e-mailem. Po zrušení zůstanou data k exportu po dobu 30 dní. Poté se smažou, ze záloh nejpozději do 90 dní, pokud zákon neukládá jinak.",
-            "Před zrušením účtu si uživatel musí exportovat doklady, které je povinen archivovat (daňové doklady zpravidla 10 let). Po uplynutí lhůty k exportu je provozovatel nemůže obnovit. Obnova dat, která uživatel sám smazal, není zaručena.",
+            "Před zrušením účtu si uživatel musí exportovat doklady, které je povinen archivovat (po dobu, kterou stanoví právo jeho země; v Česku a na Slovensku daňové doklady zpravidla 10 let). Po uplynutí lhůty k exportu je provozovatel nemůže obnovit. Obnova dat, která uživatel sám smazal, není zaručena.",
             "Přechod k jinému poskytovateli (Data Act EU). Uživatel může kdykoli přejít k jinému poskytovateli nebo přenést data do vlastních systémů (nařízení (EU) 2023/2854). Stačí to provozovateli oznámit e-mailem. Výpovědní lhůta je nejvýše 2 měsíce a na přání uživatele může přechod začít dřív.",
             "Po výpovědní lhůtě následuje přechodné období 30 dní. Během něj služba dál funguje, uživatel si může exportovat všechna svá data a provozovatel mu s přechodem přiměřeně pomůže. Poté se účet zruší a data zůstanou k exportu ještě 30 dní, jak je uvedeno výše. Za přechod ani za export dat si provozovatel nic neúčtuje.",
             "Uživatel si může exportovat: doklady v PDF, ISDOC a UBL (a XRechnung nebo ZUGFeRD, kde je služba nabízí), faktury a výdaje v CSV, soubory pro účetní programy Pohoda a Money S3 (v tarifech, které je obsahují) a úplnou zálohu všech dat firmy jako databázi SQLite nebo soubor JSON, dostupnou ve všech tarifech, ke stažení nebo do vlastního úložiště. To zahrnuje všechna data, která uživatel a jeho tým do služby vložili nebo v ní vytvořili, ne však interní data provozovatele, jako jsou bezpečnostní záznamy.",
@@ -4851,7 +4852,8 @@
           "title": "Paddle jako prodejce a vracení peněz",
           "body": [
             "Objednávky vyřizuje náš online prodejce Paddle.com. U objednávek zaplacených v pokladně Paddle je Paddle.com obchodníkem odpovědným za prodej (Merchant of Record): prodává uživateli předplatné, přijímá platbu, vystavuje fakturu a vyřizuje dotazy k platbě i vracení peněz. Pro tuto platbu platí podmínky pro kupující Paddle (Paddle Buyer Terms). Užívání samotné služby se dál řídí těmito podmínkami.",
-            "Platby, které neprocházejí pokladnou Paddle (například platba kartou přes Stripe nebo bankovní převod), se hradí přímo provozovateli.",
+            "U těchto objednávek Paddle také vypočítá a vybere DPH, GST nebo daň z prodeje, která se platí v zemi uživatele.",
+            "Platby bankovním převodem na zálohovou fakturu provozovatele neprocházejí přes Paddle a hradí se přímo provozovateli.",
             "Vracení peněz se řídí Zásadami vracení peněz zveřejněnými na webu, které jsou součástí těchto podmínek."
           ]
         }
@@ -4894,7 +4896,6 @@
           "body": [
             "Hosting a databáze: OVHcloud (OVH Hosting Inc.), virtuální server v datacentru v Kanadě. Pro Kanadu platí rozhodnutí Evropské komise o odpovídající ochraně, viz článek 5.",
             "Resend: odesílání e-mailů (faktury, upomínky, ověření účtu).",
-            "Stripe: platby kartou mimo pokladnu Paddle, pokud jsou nabízeny. Údaje o platebních kartách zpracovává jen platební brána, Billanta je nevidí.",
             "Cloudflare (Cloudflare, Inc.): síť, přes kterou web běží. Chrání ho před útoky, ukládá veřejné stránky do mezipaměti a kontroluje formuláře proti robotům (Turnstile). Prochází jí veškerý provoz webu včetně IP adres. Cloudflare je certifikován v rámci EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Spojené království): přeprodejce a obchodník (Merchant of Record) u objednávek zaplacených v pokladně Paddle. Dostává fakturační jméno, e-mail, zemi a platební údaje a zpracovává je jako samostatný správce podle vlastních zásad ochrany osobních údajů. Pro Spojené království platí rozhodnutí Evropské komise o odpovídající ochraně.",
             "Anthropic: AI návrhy faktur z textu a obrázků. OpenAI: přepis hlasových zpráv na text. Obojí jen tehdy, když uživatel AI funkci použije.",
@@ -4903,7 +4904,7 @@
             "Microsoft (Clarity): analytika veřejných stránek (jen se souhlasem tam, kde se vyžaduje).",
             "Umami (na našem vlastním serveru): anonymní měření návštěvnosti veřejných stránek, bez cookies.",
             "Google (Google Ireland Ltd. a Google LLC, Google Analytics): statistiky návštěvnosti veřejných stránek (jen se souhlasem tam, kde se vyžaduje).",
-            "Údaje se dále předávají jen tam, kam je pošle sám uživatel: banka nebo PayPal přes zapnuté napojení (Fio, PSD2 přes Enable Banking, PayPal), vlastní webhooky a úložiště záloh, e-maily odběratelům. Dotazy do veřejných registrů (ARES, RPO, VIES a zahraniční registry jako Companies House nebo švýcarský registr UID) obsahují jen hledané IČO, DIČ nebo název firmy.",
+            "Údaje se dále předávají jen tam, kam je pošle sám uživatel: banka, PayPal nebo Stripe přes zapnuté napojení (Fio, PSD2 přes Enable Banking, PayPal, Stripe; platby kartou z odkazu na fakturu jdou na vlastní účet Stripe uživatele), vlastní webhooky a úložiště záloh, e-maily odběratelům. Dotazy do veřejných registrů (ARES, RPO, VIES a zahraniční registry jako Companies House nebo švýcarský registr UID) obsahují jen hledané IČO, DIČ nebo název firmy.",
             "Seznam zpracovatelů v tomto článku je aktuální k datu účinnosti uvedenému nahoře. O změnách informujeme podle Zpracovatelské smlouvy."
           ]
         },
@@ -4911,7 +4912,7 @@
           "title": "Předávání mimo EU",
           "body": [
             "Server s aplikací a databází je v Kanadě. Předání se opírá o rozhodnutí Evropské komise o odpovídající ochraně osobních údajů v Kanadě (2002/2/ES, čl. 45 GDPR).",
-            "Někteří zpracovatelé (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) mohou údaje zpracovávat v USA. Předání se opírá o rámec EU–US Data Privacy Framework, pokud je příjemce certifikován, jinak o standardní smluvní doložky Evropské komise (čl. 46 GDPR)."
+            "Někteří zpracovatelé (Anthropic, OpenAI, Microsoft, Google, Resend) mohou údaje zpracovávat v USA. Předání se opírá o rámec EU–US Data Privacy Framework, pokud je příjemce certifikován, jinak o standardní smluvní doložky Evropské komise (čl. 46 GDPR)."
           ]
         },
         {
@@ -4933,7 +4934,7 @@
           "title": "Vaše práva",
           "body": [
             "Máte právo na přístup k údajům, opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku proti zpracování na základě oprávněného zájmu. Souhlas můžete kdykoli odvolat.",
-            "Žádosti posílejte na hello@billanta.com. Vyřídíme je do jednoho měsíce. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (www.uoou.cz), na Slovensku u Úradu na ochranu osobných údajov SR."
+            "Žádosti posílejte na hello@billanta.com. Vyřídíme je do jednoho měsíce. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (www.uoou.cz) nebo u dozorového úřadu v zemi, kde žijete nebo pracujete (na Slovensku u Úradu na ochranu osobných údajov SR)."
           ]
         },
         {
@@ -5068,7 +5069,7 @@
           "body": [
             "Službu Billanta provozuje {operator} (dále jen „provozovatel“).",
             "Objednávky vyřizuje náš online prodejce Paddle.com. U každé objednávky zaplacené v pokladně Paddle je Paddle.com obchodníkem odpovědným za prodej (Merchant of Record): přijímá platbu, vystavuje doklad o nákupu a vyřizuje dotazy k platbě i vracení peněz.",
-            "Platby, které neprocházejí pokladnou Paddle (například platba kartou přes Stripe nebo převod na naši zálohovou fakturu), přijímá přímo provozovatel a vracení peněz u nich vyřizuje sám."
+            "Platby převodem na naši zálohovou fakturu neprocházejí přes Paddle. Přijímá je přímo provozovatel a vracení peněz u nich vyřizuje sám."
           ]
         },
         {

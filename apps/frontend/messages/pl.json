@@ -4655,7 +4655,8 @@
           "title": "Operator i zakres",
           "body": [
             "Operatorem Billanty jest {operator} („operator”).",
-            "Billanta to aplikacja internetowa (SaaS) do wystawiania faktur i powiązanych dokumentów, prowadzenia ewidencji klientów, płatności i wydatków oraz eksportu danych. Niniejszy regulamin reguluje stosunek między operatorem a każdym, kto zakłada konto („użytkownik”)."
+            "Billanta to aplikacja internetowa (SaaS) do wystawiania faktur i powiązanych dokumentów, prowadzenia ewidencji klientów, płatności i wydatków oraz eksportu danych. Niniejszy regulamin reguluje stosunek między operatorem a każdym, kto zakłada konto („użytkownik”).",
+            "Usługa jest przeznaczona dla firm w Czechach, na Słowacji, w innych krajach UE oraz w pozostałych krajach, które aplikacja oferuje przy zakładaniu firmy. Aplikacja działa w wielu językach, a dokumenty można wystawiać w różnych językach i walutach."
           ]
         },
         {
@@ -4702,7 +4703,7 @@
           "title": "Odpowiedzialność za treść dokumentów",
           "body": [
             "Wyłącznie użytkownik odpowiada za prawidłowość i kompletność każdego dokumentu, który wystawia, wysyła lub eksportuje. Dotyczy to kwot, stawek i sposobu rozliczenia VAT, danych klienta, dat wystawienia, dostawy i terminu płatności, serii numeracji oraz wszystkich elementów wymaganych przez przepisy o VAT i rachunkowości.",
-            "To samo dotyczy eksportów do programów księgowych (ISDOC, UBL, Pohoda, Money S3, CSV), danych do zeznań podatkowych i raportów kontrolnych VAT (kontrolní hlášení) oraz e-maili i przypomnień wysyłanych z usługi. Użytkownik musi je sprawdzić przed użyciem.",
+            "To samo dotyczy eksportów do programów księgowych (ISDOC, UBL, Pohoda, Money S3, CSV), danych do zeznań podatkowych i innych raportów podatkowych (na przykład deklaracji VAT, raportów kontrolnych czy informacji podsumowujących) oraz e-maili i przypomnień wysyłanych z usługi. Użytkownik musi je sprawdzić przed użyciem.",
             "Billanta nie składa ani nie wysyła w imieniu użytkownika żadnych deklaracji, raportów ani zestawień podatkowych do żadnego urzędu. Dotyczy to na przykład deklaracji VAT, raportów kontrolnych i informacji podsumowujących, zgłoszeń Making Tax Digital (MTD) w Wielkiej Brytanii, BAS w Australii, deklaracji GST w Kanadzie, Nowej Zelandii lub Singapurze, deklaracji podatku od sprzedaży w USA oraz raportów wymaganych przez przepisy o fakturowaniu elektronicznym (np. InvoiceNow w Singapurze). Jeśli usługa przygotowuje plik do deklaracji lub do krajowego systemu e-faktur (np. plik XML dla czeskiego lub słowackiego portalu podatkowego, KSeF w Polsce, FatturaPA we Włoszech lub e-Factura w Rumunii), użytkownik sprawdza go i składa samodzielnie. Przypomnienia o terminach i kalendarz podatkowy w aplikacji mają charakter wyłącznie informacyjny. Brak przypomnienia lub jego opóźnienie nie zmienia terminu użytkownika.",
             "Jedynym wyjątkiem jest dokument, który użytkownik sam wysyła za pomocą funkcji usługi, np. e-faktura wysłana przez sieć Peppol, także do instytucji publicznej jako klienta. Operator doręcza go na polecenie użytkownika, za pośrednictwem swojego dostawcy usług Peppol, do odbiorcy wybranego przez użytkownika. Jeśli przepisy danego kraju wymagają, aby przy takiej wysyłce dane z faktury zostały przekazane również administracji podatkowej, użytkownik nadal odpowiada za treść i za przestrzeganie tych przepisów."
           ]
@@ -4747,7 +4748,7 @@
         {
           "title": "Subskrypcja i płatności",
           "body": [
-            "Płatne plany są opłacane z góry za wybrany okres, kartą przez dostawcę płatności (Paddle lub Stripe) albo, jeśli jest to dostępne, przelewem bankowym. Subskrypcja odnawia się automatycznie, jeśli nie zostanie anulowana. Użytkownik może ją w każdej chwili anulować w ustawieniach ze skutkiem na koniec opłaconego okresu. Niewykorzystana część okresu nie podlega zwrotowi, z wyjątkiem przypadków określonych w Polityce zwrotów (punkt 20).",
+            "Płatne plany są opłacane z góry za wybrany okres, kartą lub inną metodą płatności dostępną w kasie Paddle albo, jeśli jest to dostępne, przelewem bankowym w koronach czeskich (CZK) na podstawie faktury proforma operatora. Subskrypcja odnawia się automatycznie, jeśli nie zostanie anulowana. Użytkownik może ją w każdej chwili anulować w ustawieniach ze skutkiem na koniec opłaconego okresu. Niewykorzystana część okresu nie podlega zwrotowi, z wyjątkiem przypadków określonych w Polityce zwrotów (punkt 20).",
             "Operator może zmienić cenę, w szczególności z powodu inflacji, zmiany kosztów lub zakresu usługi. Zmiana zostanie ogłoszona z co najmniej 30-dniowym wyprzedzeniem i obowiązuje od następnego okresu rozliczeniowego; cena już opłaconego okresu się nie zmienia. Użytkownik, który się nie zgadza, może anulować subskrypcję na koniec bieżącego okresu.",
             "Jeśli płatność jest opóźniona o ponad 7 dni, operator może przełączyć konto w tryb tylko do odczytu i eksportu. Jeśli opóźnienie przekracza 60 dni, operator może wypowiedzieć umowę. Dane pozostają dostępne do eksportu zgodnie z punktem 13.",
             "Operator może zmienić zakres i limity bezpłatnego planu. Bezpłatne korzystanie nie daje prawa do zachowania żadnej konkretnej funkcji."
@@ -4758,7 +4759,7 @@
           "body": [
             "Dane, które użytkownik wprowadzi do usługi, należą do niego i może je w każdej chwili wyeksportować. Dane osobowe klientów użytkownika operator przetwarza jako podmiot przetwarzający na podstawie umowy powierzenia przetwarzania danych (DPA), która stanowi część niniejszego regulaminu.",
             "Użytkownik może w każdej chwili zamknąć konto. Operator może zawiesić lub zamknąć konto z powodu naruszenia regulaminu, nadużycia usługi lub zaległej płatności zgodnie z punktem 12 i z wyjątkiem pilnych przypadków uprzedzi o tym z wyprzedzeniem e-mailem. Po zamknięciu dane pozostają dostępne do eksportu przez 30 dni, a następnie zostają usunięte (z kopii zapasowych najpóźniej w ciągu 90 dni), chyba że prawo stanowi inaczej.",
-            "Przed zamknięciem konta użytkownik musi wyeksportować dokumenty, które ma obowiązek archiwizować (dokumenty podatkowe zwykle przez 10 lat). Po upływie okresu na eksport operator nie może ich przywrócić. Przywrócenie danych, które użytkownik sam usunął, nie jest gwarantowane.",
+            "Przed zamknięciem konta użytkownik musi wyeksportować dokumenty, które ma obowiązek archiwizować (przez okres wymagany prawem jego kraju; w Czechach i na Słowacji dokumenty podatkowe zwykle przez 10 lat). Po upływie okresu na eksport operator nie może ich przywrócić. Przywrócenie danych, które użytkownik sam usunął, nie jest gwarantowane.",
             "Zmiana dostawcy (unijny akt w sprawie danych). Użytkownik może w każdej chwili przejść do innego dostawcy lub przenieść dane do własnych systemów (rozporządzenie (UE) 2023/2854, Data Act). Wystarczy poinformować o tym operatora e-mailem. Okres wypowiedzenia wynosi najwyżej 2 miesiące, a jeśli użytkownik chce, zmiana może zacząć się wcześniej.",
             "Po okresie wypowiedzenia następuje 30-dniowy okres przejściowy. W tym czasie usługa nadal działa, użytkownik może wyeksportować wszystkie dane, a operator zapewnia rozsądną pomoc przy zmianie. Następnie konto zostaje zamknięte, a dane pozostają dostępne do eksportu przez kolejne 30 dni, jak opisano wyżej. Operator nie pobiera żadnych opłat za zmianę dostawcy ani za eksport danych.",
             "Użytkownik może wyeksportować: dokumenty w formatach PDF, ISDOC i UBL (oraz XRechnung lub ZUGFeRD, jeśli usługa je oferuje), faktury i wydatki w CSV, pliki dla programów księgowych Pohoda i Money S3 (w planach, które je obejmują) oraz pełną kopię zapasową wszystkich danych firmy jako bazę SQLite lub plik JSON, dostępną we wszystkich planach, do pobrania lub do wysłania do własnego magazynu. Obejmuje to wszystkie dane, które użytkownik i jego zespół wprowadzili lub utworzyli w usłudze, ale nie wewnętrzne dane operatora, takie jak dzienniki bezpieczeństwa.",
@@ -4821,7 +4822,8 @@
           "title": "Paddle jako odsprzedawca i zwroty",
           "body": [
             "Nasz proces zamówienia prowadzi nasz internetowy odsprzedawca Paddle.com. W przypadku zamówień opłaconych w kasie Paddle Paddle.com jest Merchant of Record: sprzedaje użytkownikowi subskrypcję, przyjmuje płatność, wystawia fakturę oraz obsługuje pytania dotyczące płatności i zwroty. Do tej płatności stosuje się warunki dla kupujących Paddle (Buyer Terms). Korzystanie z samej usługi nadal podlega niniejszemu regulaminowi.",
-            "Płatności, które nie przechodzą przez kasę Paddle (na przykład płatność kartą przez Stripe lub przelew bankowy), są dokonywane bezpośrednio na rzecz operatora.",
+            "W przypadku tych zamówień Paddle oblicza i pobiera również VAT, GST lub podatek od sprzedaży należny w kraju użytkownika.",
+            "Płatności przelewem bankowym na podstawie faktury proforma operatora nie przechodzą przez Paddle i są dokonywane bezpośrednio na rzecz operatora.",
             "Zwroty odbywają się zgodnie z Polityką zwrotów opublikowaną na stronie internetowej, która stanowi część niniejszego regulaminu."
           ]
         }
@@ -4864,7 +4866,6 @@
           "body": [
             "Hosting i baza danych: OVHcloud (OVH Hosting Inc.), serwer wirtualny w centrum danych w Kanadzie. Kanada jest objęta decyzją Komisji Europejskiej stwierdzającą odpowiedni stopień ochrony, zob. punkt 5.",
             "Resend: wysyłanie e-maili (faktury, przypomnienia, weryfikacja konta).",
-            "Stripe: płatności kartą, które nie przechodzą przez kasę Paddle, jeśli są dostępne. Dane kart przetwarza wyłącznie bramka płatnicza; Billanta nigdy ich nie widzi.",
             "Cloudflare (Cloudflare, Inc.): sieć, przez którą działa strona. Chroni ją przed atakami, przechowuje publiczne strony w pamięci podręcznej i sprawdza formularze pod kątem botów (Turnstile). Przechodzi przez nią cały ruch na stronie, w tym adresy IP. Cloudflare ma certyfikację w ramach EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Wielka Brytania): odsprzedawca i Merchant of Record dla zamówień opłaconych w kasie Paddle. Paddle otrzymuje imię i nazwisko do faktury, e-mail, kraj i dane płatności i przetwarza je jako niezależny administrator zgodnie z własną polityką prywatności. Wielka Brytania jest objęta decyzją Komisji Europejskiej stwierdzającą odpowiedni stopień ochrony.",
             "Anthropic: szkice faktur tworzone przez AI z tekstu i obrazów. OpenAI: transkrypcja wiadomości głosowych na tekst. Oba tylko wtedy, gdy użytkownik korzysta z funkcji AI.",
@@ -4873,7 +4874,7 @@
             "Microsoft (Clarity): analityka na stronach publicznych (tylko za zgodą tam, gdzie jest wymagana).",
             "Umami (na naszym własnym serwerze): anonimowe statystyki odwiedzin stron publicznych, bez plików cookie.",
             "Google (Google Ireland Ltd. i Google LLC, Google Analytics): statystyki odwiedzin stron publicznych (tylko za zgodą tam, gdzie jest wymagana).",
-            "Poza tym dane trafiają tylko tam, dokąd wyśle je użytkownik: do jego banku lub PayPala przez połączenie, które włączył (Fio, PSD2 przez Enable Banking, PayPal), do jego własnych webhooków i magazynów kopii zapasowych oraz w e-mailach do jego klientów. Zapytania do publicznych rejestrów (ARES, RPO, VIES i rejestrów zagranicznych, takich jak Companies House lub szwajcarski rejestr UID) zawierają tylko wyszukiwany numer firmy, numer VAT lub nazwę firmy.",
+            "Poza tym dane trafiają tylko tam, dokąd wyśle je użytkownik: do jego banku, PayPala lub konta Stripe przez połączenie, które włączył (Fio, PSD2 przez Enable Banking, PayPal, Stripe; płatności kartą z linków do faktur trafiają na własne konto Stripe użytkownika), do jego własnych webhooków i magazynów kopii zapasowych oraz w e-mailach do jego klientów. Zapytania do publicznych rejestrów (ARES, RPO, VIES i rejestrów zagranicznych, takich jak Companies House lub szwajcarski rejestr UID) zawierają tylko wyszukiwany numer firmy, numer VAT lub nazwę firmy.",
             "Lista podmiotów przetwarzających w tym artykule jest aktualna na dzień wejścia w życie podany na górze. O zmianach informujemy zgodnie z Umową powierzenia przetwarzania."
           ]
         },
@@ -4881,7 +4882,7 @@
           "title": "Przekazywanie danych poza UE",
           "body": [
             "Serwer, na którym działa aplikacja i baza danych, znajduje się w Kanadzie. Przekazywanie opiera się na decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony w Kanadzie (2002/2/WE, art. 45 RODO).",
-            "Niektóre podmioty przetwarzające (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) mogą przetwarzać dane w USA. Przekazywanie opiera się na ramach ochrony danych UE–USA (Data Privacy Framework), jeśli odbiorca ma certyfikat, a w przeciwnym razie na standardowych klauzulach umownych Komisji Europejskiej (art. 46 RODO)."
+            "Niektóre podmioty przetwarzające (Anthropic, OpenAI, Microsoft, Google, Resend) mogą przetwarzać dane w USA. Przekazywanie opiera się na ramach ochrony danych UE–USA (Data Privacy Framework), jeśli odbiorca ma certyfikat, a w przeciwnym razie na standardowych klauzulach umownych Komisji Europejskiej (art. 46 RODO)."
           ]
         },
         {
@@ -5038,7 +5039,7 @@
           "body": [
             "Operatorem Billanty jest {operator} („operator”).",
             "Nasz proces zamówienia prowadzi nasz internetowy odsprzedawca Paddle.com. Paddle.com jest Merchant of Record dla każdego zamówienia opłaconego w kasie Paddle: przyjmuje płatność, wystawia potwierdzenie lub fakturę oraz obsługuje pytania dotyczące płatności i zwroty.",
-            "Płatności, które nie przechodzą przez kasę Paddle (na przykład płatność kartą przez Stripe lub przelew bankowy na podstawie naszej faktury proforma), otrzymuje bezpośrednio operator i sam obsługuje ich zwroty."
+            "Płatności przelewem bankowym na podstawie naszej faktury proforma nie przechodzą przez Paddle. Otrzymuje je bezpośrednio operator i sam obsługuje ich zwroty."
           ]
         },
         {

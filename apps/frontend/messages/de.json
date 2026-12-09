@@ -4655,7 +4655,8 @@
           "title": "Betreiber und Geltungsbereich",
           "body": [
             "Billanta wird betrieben von {operator} (der „Betreiber“).",
-            "Billanta ist eine Webanwendung (SaaS) zum Ausstellen von Rechnungen und zugehörigen Belegen, zur Verwaltung von Kunden, Zahlungen und Ausgaben sowie zum Export von Daten. Diese Bedingungen regeln das Verhältnis zwischen dem Betreiber und jeder Person, die ein Konto anlegt (der „Nutzer“)."
+            "Billanta ist eine Webanwendung (SaaS) zum Ausstellen von Rechnungen und zugehörigen Belegen, zur Verwaltung von Kunden, Zahlungen und Ausgaben sowie zum Export von Daten. Diese Bedingungen regeln das Verhältnis zwischen dem Betreiber und jeder Person, die ein Konto anlegt (der „Nutzer“).",
+            "Der Dienst richtet sich an Unternehmen in Tschechien, der Slowakei, anderen EU-Ländern und den weiteren Ländern, die beim Anlegen eines Unternehmens in der App angeboten werden. Die App ist in mehreren Sprachen verfügbar, und Belege können in verschiedenen Sprachen und Währungen ausgestellt werden."
           ]
         },
         {
@@ -4702,7 +4703,7 @@
           "title": "Verantwortung für den Inhalt der Belege",
           "body": [
             "Für die Richtigkeit und Vollständigkeit jedes Belegs, den er ausstellt, versendet oder exportiert, ist allein der Nutzer verantwortlich. Dazu gehören Beträge, USt.-Sätze und deren Behandlung, Kundendaten, Ausstellungs-, Leistungs- und Fälligkeitsdatum, Nummernkreise sowie alle nach Umsatzsteuer- und Buchhaltungsrecht erforderlichen Angaben.",
-            "Dasselbe gilt für Exporte für Buchhaltungssoftware (ISDOC, UBL, Pohoda, Money S3, CSV), für Angaben für Steuererklärungen und Kontrollmeldungen zur USt. sowie für E-Mails und Zahlungserinnerungen, die aus dem Dienst versendet werden. Der Nutzer muss sie vor der Verwendung prüfen.",
+            "Dasselbe gilt für Exporte für Buchhaltungssoftware (ISDOC, UBL, Pohoda, Money S3, CSV), für Angaben für Steuererklärungen und andere Steuermeldungen (etwa USt.-Voranmeldungen, Kontrollmeldungen oder Zusammenfassende Meldungen) sowie für E-Mails und Zahlungserinnerungen, die aus dem Dienst versendet werden. Der Nutzer muss sie vor der Verwendung prüfen.",
             "Billanta reicht für den Nutzer keine Steuererklärung, Meldung oder Aufstellung bei einer Behörde ein und übermittelt auch keine. Das gilt zum Beispiel für Umsatzsteuer-Voranmeldungen und -Erklärungen, Kontrollmeldungen und Zusammenfassende Meldungen, Übermittlungen nach Making Tax Digital (MTD) im Vereinigten Königreich, BAS in Australien, GST-Erklärungen in Kanada, Neuseeland oder Singapur, Sales-Tax-Erklärungen in den USA sowie Meldungen nach E-Rechnungs-Vorschriften (z. B. InvoiceNow in Singapur). Erstellt der Dienst eine Datei für eine Erklärung oder für ein nationales E-Rechnungssystem (z. B. eine XML-Datei für das tschechische oder slowakische Steuerportal, KSeF in Polen, FatturaPA in Italien oder e-Factura in Rumänien), prüft der Nutzer sie und reicht sie selbst ein. Erinnerungen an Steuerfristen und der Steuerkalender in der App dienen nur der Information. Eine fehlende oder verspätete Erinnerung ändert die Frist des Nutzers nicht.",
             "Ausgenommen ist nur ein Beleg, den der Nutzer selbst über eine Funktion des Dienstes versendet, zum Beispiel eine E-Rechnung über das Peppol-Netzwerk, auch an eine Behörde als Kunden. Der Betreiber stellt ihn auf Weisung des Nutzers über seinen Peppol-Dienstleister dem vom Nutzer gewählten Empfänger zu. Verlangen die Vorschriften eines Landes, dass bei einem solchen Versand Rechnungsdaten auch an die Steuerbehörde gemeldet werden, bleibt der Nutzer für den Inhalt und die Einhaltung dieser Vorschriften verantwortlich."
           ]
@@ -4747,7 +4748,7 @@
         {
           "title": "Abo und Zahlungen",
           "body": [
-            "Kostenpflichtige Tarife werden für den gewählten Zeitraum im Voraus bezahlt, per Karte über einen Zahlungsanbieter (Paddle oder Stripe) oder, sofern angeboten, per Banküberweisung. Abos verlängern sich automatisch, sofern sie nicht gekündigt werden. Der Nutzer kann jederzeit in den Einstellungen kündigen, wirksam zum Ende des bezahlten Zeitraums. Nicht genutzte Teile eines Zeitraums werden nicht erstattet, soweit die Erstattungsrichtlinie (Abschnitt 20) nichts anderes bestimmt.",
+            "Kostenpflichtige Tarife werden für den gewählten Zeitraum im Voraus bezahlt, per Karte oder mit einer anderen im Paddle-Checkout angebotenen Zahlungsart oder, sofern angeboten, per Banküberweisung in Tschechischen Kronen (CZK) auf eine Proformarechnung des Betreibers. Abos verlängern sich automatisch, sofern sie nicht gekündigt werden. Der Nutzer kann jederzeit in den Einstellungen kündigen, wirksam zum Ende des bezahlten Zeitraums. Nicht genutzte Teile eines Zeitraums werden nicht erstattet, soweit die Erstattungsrichtlinie (Abschnitt 20) nichts anderes bestimmt.",
             "Der Betreiber kann den Preis ändern, insbesondere wegen Inflation oder geänderter Kosten oder eines geänderten Leistungsumfangs. Eine Änderung wird mindestens 30 Tage im Voraus angekündigt und gilt ab dem nächsten Abrechnungszeitraum; der Preis eines bereits bezahlten Zeitraums ändert sich nicht. Ein Nutzer, der nicht einverstanden ist, kann das Abo zum Ende des laufenden Zeitraums kündigen.",
             "Ist eine Zahlung mehr als 7 Tage überfällig, kann der Betreiber das Konto in einen Nur-Lese- und Exportmodus versetzen. Ist sie mehr als 60 Tage überfällig, kann der Betreiber den Vertrag beenden. Die Daten bleiben nach Abschnitt 13 für den Export verfügbar.",
             "Der Betreiber kann Umfang und Limits des kostenlosen Tarifs ändern. Die kostenlose Nutzung begründet keinen Anspruch auf den Erhalt einer bestimmten Funktion."
@@ -4758,7 +4759,7 @@
           "body": [
             "Daten, die der Nutzer in den Dienst eingibt, gehören dem Nutzer, der sie jederzeit exportieren kann. Personenbezogene Daten der Kunden des Nutzers verarbeitet der Betreiber als Auftragsverarbeiter gemäß dem Auftragsverarbeitungsvertrag (AVV), der Bestandteil dieser Bedingungen ist.",
             "Der Nutzer kann das Konto jederzeit schließen. Der Betreiber kann ein Konto bei Verstoß gegen diese Bedingungen, Missbrauch des Dienstes oder Zahlungsverzug nach Abschnitt 12 sperren oder schließen und kündigt dies außer in dringenden Fällen vorab per E-Mail an. Nach der Schließung bleiben die Daten 30 Tage für den Export verfügbar und werden dann gelöscht (aus Backups spätestens innerhalb von 90 Tagen), sofern das Gesetz nichts anderes verlangt.",
-            "Vor der Schließung des Kontos muss der Nutzer die Belege exportieren, die er aufbewahren muss (Steuerbelege in der Regel 10 Jahre). Nach Ablauf der Exportfrist kann der Betreiber sie nicht wiederherstellen. Die Wiederherstellung von Daten, die der Nutzer selbst gelöscht hat, ist nicht garantiert.",
+            "Vor der Schließung des Kontos muss der Nutzer die Belege exportieren, die er aufbewahren muss (so lange, wie es das Recht seines Landes vorschreibt; in Tschechien und der Slowakei Steuerbelege in der Regel 10 Jahre). Nach Ablauf der Exportfrist kann der Betreiber sie nicht wiederherstellen. Die Wiederherstellung von Daten, die der Nutzer selbst gelöscht hat, ist nicht garantiert.",
             "Wechsel zu einem anderen Anbieter (EU Data Act). Der Nutzer kann jederzeit zu einem anderen Anbieter wechseln oder seine Daten in eigene Systeme übertragen (Verordnung (EU) 2023/2854). Dazu genügt eine E-Mail an den Betreiber. Die Kündigungsfrist beträgt höchstens 2 Monate, und auf Wunsch des Nutzers kann der Wechsel früher beginnen.",
             "Nach der Kündigungsfrist folgt ein Übergangszeitraum von 30 Tagen. In dieser Zeit funktioniert der Dienst weiter, der Nutzer kann alle seine Daten exportieren, und der Betreiber hilft angemessen beim Wechsel. Danach wird das Konto geschlossen, und die Daten bleiben, wie oben beschrieben, weitere 30 Tage für den Export verfügbar. Für den Wechsel und den Datenexport berechnet der Betreiber keine Gebühren.",
             "Der Nutzer kann exportieren: Belege als PDF, ISDOC und UBL (sowie XRechnung oder ZUGFeRD, wo der Dienst sie anbietet), Rechnungen und Ausgaben als CSV, Dateien für die Buchhaltungsprogramme Pohoda und Money S3 (in den Tarifen, die sie enthalten) und eine vollständige Sicherung aller Daten des Unternehmens als SQLite-Datenbank oder JSON-Datei, die in allen Tarifen verfügbar ist, als Download oder in einen eigenen Speicher. Das umfasst alle Daten, die der Nutzer und sein Team in den Dienst eingegeben oder darin erstellt haben, nicht aber interne Daten des Betreibers wie Sicherheitsprotokolle.",
@@ -4821,7 +4822,8 @@
           "title": "Paddle als Wiederverkäufer und Erstattungen",
           "body": [
             "Unser Bestellprozess wird von unserem Online-Wiederverkäufer Paddle.com durchgeführt. Bei Bestellungen, die im Paddle-Checkout bezahlt werden, ist Paddle.com der Merchant of Record: Paddle verkauft dem Nutzer das Abo, nimmt die Zahlung entgegen, stellt die Rechnung aus und bearbeitet Fragen zur Zahlung sowie Erstattungen. Für diese Zahlung gelten die Käuferbedingungen von Paddle (Buyer Terms). Für die Nutzung des Dienstes selbst gelten weiterhin diese Bedingungen.",
-            "Zahlungen, die nicht über den Paddle-Checkout laufen (zum Beispiel eine Kartenzahlung über Stripe oder eine Banküberweisung), gehen direkt an den Betreiber.",
+            "Bei diesen Bestellungen berechnet und erhebt Paddle auch die im Land des Nutzers geschuldete USt., GST oder Sales Tax.",
+            "Zahlungen per Banküberweisung auf eine Proformarechnung des Betreibers laufen nicht über Paddle und gehen direkt an den Betreiber.",
             "Erstattungen richten sich nach der auf der Website veröffentlichten Erstattungsrichtlinie, die Bestandteil dieser Bedingungen ist."
           ]
         }
@@ -4864,7 +4866,6 @@
           "body": [
             "Hosting und Datenbank: OVHcloud (OVH Hosting Inc.), ein virtueller Server in einem Rechenzentrum in Kanada. Für Kanada besteht ein Angemessenheitsbeschluss der Europäischen Kommission, siehe Abschnitt 5.",
             "Resend: E-Mail-Versand (Rechnungen, Zahlungserinnerungen, Kontobestätigung).",
-            "Stripe: Kartenzahlungen, die nicht über den Paddle-Checkout laufen, sofern angeboten. Kartendaten werden nur vom Zahlungsdienst verarbeitet; Billanta sieht sie nie.",
             "Cloudflare (Cloudflare, Inc.): das Netzwerk vor der Website. Es schützt die Seite vor Angriffen, speichert öffentliche Seiten zwischen und prüft Formulare auf Bots (Turnstile). Der gesamte Datenverkehr der Website einschließlich IP-Adressen läuft darüber. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert.",
             "Paddle (Paddle.com Market Ltd, Vereinigtes Königreich): Wiederverkäufer und Merchant of Record für Bestellungen, die im Paddle-Checkout bezahlt werden. Paddle erhält Rechnungsname, E-Mail, Land und Zahlungsdaten und verarbeitet sie als eigenständiger Verantwortlicher nach seiner eigenen Datenschutzerklärung. Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der Europäischen Kommission.",
             "Anthropic: KI-Rechnungsentwürfe aus Text und Bildern. OpenAI: Umwandlung von Sprachnachrichten in Text. Beide nur, wenn der Nutzer eine KI-Funktion verwendet.",
@@ -4873,7 +4874,7 @@
             "Microsoft (Clarity): Analyse auf öffentlichen Seiten (nur mit Einwilligung, wo diese erforderlich ist).",
             "Umami (auf unserem eigenen Server): anonyme Besuchsstatistik der öffentlichen Seiten, ohne Cookies.",
             "Google (Google Ireland Ltd. und Google LLC, Google Analytics): Besucherstatistiken auf öffentlichen Seiten (nur mit Einwilligung, wo diese erforderlich ist).",
-            "Darüber hinaus gelangen Daten nur dorthin, wohin der Nutzer sie sendet: an seine Bank oder PayPal über eine von ihm aktivierte Verbindung (Fio, PSD2 über Enable Banking, PayPal), an eigene Webhooks und Backup-Speicher sowie per E-Mail an seine Kunden. Abfragen in öffentlichen Registern (ARES, RPO, VIES und ausländische Register wie Companies House oder das Schweizer UID-Register) enthalten nur die gesuchte Firmennummer, USt-IdNr. oder den gesuchten Firmennamen.",
+            "Darüber hinaus gelangen Daten nur dorthin, wohin der Nutzer sie sendet: an seine Bank, PayPal oder sein Stripe-Konto über eine von ihm aktivierte Verbindung (Fio, PSD2 über Enable Banking, PayPal, Stripe; Kartenzahlungen über Rechnungslinks gehen auf das eigene Stripe-Konto des Nutzers), an eigene Webhooks und Backup-Speicher sowie per E-Mail an seine Kunden. Abfragen in öffentlichen Registern (ARES, RPO, VIES und ausländische Register wie Companies House oder das Schweizer UID-Register) enthalten nur die gesuchte Firmennummer, USt-IdNr. oder den gesuchten Firmennamen.",
             "Die Liste der Auftragsverarbeiter in diesem Abschnitt ist zum oben angegebenen Gültigkeitsdatum aktuell. Über Änderungen informieren wir nach dem Auftragsverarbeitungsvertrag."
           ]
         },
@@ -4881,7 +4882,7 @@
           "title": "Übermittlungen außerhalb der EU",
           "body": [
             "Der Server mit der App und der Datenbank steht in Kanada. Diese Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission für Kanada (2002/2/EG, Art. 45 DSGVO).",
-            "Einige Auftragsverarbeiter (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) können Daten in den USA verarbeiten. Übermittlungen stützen sich auf das EU-US Data Privacy Framework, sofern der Empfänger zertifiziert ist, andernfalls auf die Standardvertragsklauseln der Europäischen Kommission (Art. 46 DSGVO)."
+            "Einige Auftragsverarbeiter (Anthropic, OpenAI, Microsoft, Google, Resend) können Daten in den USA verarbeiten. Übermittlungen stützen sich auf das EU-US Data Privacy Framework, sofern der Empfänger zertifiziert ist, andernfalls auf die Standardvertragsklauseln der Europäischen Kommission (Art. 46 DSGVO)."
           ]
         },
         {
@@ -5038,7 +5039,7 @@
           "body": [
             "Billanta wird betrieben von {operator} (der „Betreiber“).",
             "Unser Bestellprozess wird von unserem Online-Wiederverkäufer Paddle.com durchgeführt. Paddle.com ist der Merchant of Record für jede Bestellung, die im Paddle-Checkout bezahlt wird: Paddle nimmt die Zahlung entgegen, stellt den Beleg oder die Rechnung aus und bearbeitet Fragen zur Zahlung sowie Erstattungen.",
-            "Zahlungen, die nicht über den Paddle-Checkout laufen (zum Beispiel eine Kartenzahlung über Stripe oder eine Banküberweisung auf unsere Proformarechnung), nimmt der Betreiber direkt entgegen und erstattet sie auch selbst."
+            "Zahlungen per Banküberweisung auf unsere Proformarechnung laufen nicht über Paddle. Der Betreiber nimmt sie direkt entgegen und erstattet sie auch selbst."
           ]
         },
         {

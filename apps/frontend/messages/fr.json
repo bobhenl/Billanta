@@ -4655,7 +4655,8 @@
           "title": "Exploitant et champ d’application",
           "body": [
             "Billanta est exploité par {operator} (l’« exploitant »).",
-            "Billanta est une application web (SaaS) permettant d’émettre des factures et des documents associés, de tenir un registre des clients, des paiements et des dépenses, et d’exporter des données. Les présentes conditions régissent la relation entre l’exploitant et toute personne qui crée un compte (l’« utilisateur »)."
+            "Billanta est une application web (SaaS) permettant d’émettre des factures et des documents associés, de tenir un registre des clients, des paiements et des dépenses, et d’exporter des données. Les présentes conditions régissent la relation entre l’exploitant et toute personne qui crée un compte (l’« utilisateur »).",
+            "Le service s’adresse aux entreprises de République tchèque, de Slovaquie, des autres pays de l’UE et des autres pays proposés lors de la création d’une entreprise dans l’application. L’application est disponible en plusieurs langues et les documents peuvent être émis dans différentes langues et devises."
           ]
         },
         {
@@ -4702,7 +4703,7 @@
           "title": "Responsabilité du contenu des documents",
           "body": [
             "L’utilisateur est seul responsable de l’exactitude et de l’exhaustivité de chaque document qu’il émet, envoie ou exporte. Cela comprend les montants, les taux et le régime de TVA, les informations du client, les dates d’émission, de prestation (DUZP) et d’échéance, les séries de numérotation et toutes les mentions exigées par la législation sur la TVA et la comptabilité.",
-            "Il en va de même pour les exports vers les logiciels comptables (ISDOC, UBL, Pohoda, Money S3, CSV), pour les données des déclarations fiscales et du kontrolní hlášení (état de contrôle TVA), ainsi que pour les e-mails et relances envoyés depuis le service. L’utilisateur doit les vérifier avant usage.",
+            "Il en va de même pour les exports vers les logiciels comptables (ISDOC, UBL, Pohoda, Money S3, CSV), pour les données des déclarations fiscales et autres déclarations (par exemple déclarations de TVA, états de contrôle ou états récapitulatifs), ainsi que pour les e-mails et relances envoyés depuis le service. L’utilisateur doit les vérifier avant usage.",
             "Billanta ne dépose ni ne transmet aucune déclaration, aucun rapport ni aucun relevé fiscal à une autorité pour le compte de l’utilisateur. Cela vaut par exemple pour les déclarations de TVA, les relevés de contrôle et les états récapitulatifs, les envois Making Tax Digital (MTD) au Royaume-Uni, le BAS en Australie, les déclarations de GST au Canada, en Nouvelle-Zélande ou à Singapour, les déclarations de taxe sur les ventes aux États-Unis et les déclarations prévues par les règles de facturation électronique (comme InvoiceNow à Singapour). Lorsque le service prépare un fichier pour une déclaration ou pour un système national de facturation électronique (par exemple un fichier XML pour le portail fiscal tchèque ou slovaque, KSeF en Pologne, FatturaPA en Italie ou e-Factura en Roumanie), l’utilisateur le vérifie et le dépose lui-même. Les rappels d’échéances et le calendrier fiscal de l’application sont fournis à titre d’information. Un rappel absent ou tardif ne modifie pas l’échéance de l’utilisateur.",
             "La seule exception est un document que l’utilisateur envoie lui-même au moyen d’une fonction du service, par exemple une facture électronique envoyée via le réseau Peppol, y compris à une administration cliente. L’exploitant le remet, sur instruction de l’utilisateur et par l’intermédiaire de son prestataire Peppol, au destinataire choisi par l’utilisateur. Si les règles d’un pays exigent que les données de facturation soient aussi transmises à l’administration fiscale lors d’un tel envoi, l’utilisateur reste responsable du contenu et du respect de ces règles."
           ]
@@ -4747,7 +4748,7 @@
         {
           "title": "Abonnement et paiements",
           "body": [
-            "Les formules payantes sont réglées d’avance pour la période choisie, par carte via un prestataire de paiement (Paddle ou Stripe) ou, lorsque cela est proposé, par virement bancaire. L’abonnement se renouvelle automatiquement sauf résiliation. L’utilisateur peut résilier à tout moment dans les paramètres, avec effet à la fin de la période payée. Les parties non utilisées d’une période ne sont pas remboursées, sauf dans les cas prévus par la Politique de remboursement (article 20).",
+            "Les formules payantes sont réglées d’avance pour la période choisie, par carte ou par un autre moyen de paiement proposé dans le checkout Paddle ou, lorsque cela est proposé, par virement bancaire en couronnes tchèques (CZK) sur la facture proforma de l’exploitant. L’abonnement se renouvelle automatiquement sauf résiliation. L’utilisateur peut résilier à tout moment dans les paramètres, avec effet à la fin de la période payée. Les parties non utilisées d’une période ne sont pas remboursées, sauf dans les cas prévus par la Politique de remboursement (article 20).",
             "L’exploitant peut modifier le prix, notamment en raison de l’inflation ou de l’évolution des coûts ou du périmètre du service. Toute modification est annoncée au moins 30 jours à l’avance et s’applique à partir de la période de facturation suivante ; le prix d’une période déjà payée ne change pas. L’utilisateur en désaccord peut résilier l’abonnement à la fin de la période en cours.",
             "En cas de retard de paiement de plus de 7 jours, l’exploitant peut passer le compte en mode lecture et export uniquement. Au-delà de 60 jours de retard, l’exploitant peut résilier le contrat. Les données restent disponibles à l’export selon l’article 13.",
             "L’exploitant peut modifier le périmètre et les limites de la formule gratuite. L’utilisation gratuite ne donne aucun droit au maintien d’une fonctionnalité particulière."
@@ -4758,7 +4759,7 @@
           "body": [
             "Les données que l’utilisateur saisit dans le service lui appartiennent, et il peut les exporter à tout moment. L’exploitant traite les données personnelles des clients de l’utilisateur en qualité de sous-traitant selon l’Accord de traitement des données (DPA), qui fait partie des présentes conditions.",
             "L’utilisateur peut fermer son compte à tout moment. L’exploitant peut suspendre ou fermer un compte en cas de violation des présentes conditions, d’abus du service ou de retard de paiement selon l’article 12, et en informe l’utilisateur à l’avance par e-mail, sauf urgence. Après la fermeture, les données restent disponibles à l’export pendant 30 jours, puis elles sont supprimées (des sauvegardes au plus tard sous 90 jours), sauf obligation légale contraire.",
-            "Avant de fermer le compte, l’utilisateur doit exporter les documents qu’il est tenu d’archiver (les documents fiscaux généralement pendant 10 ans). Une fois le délai d’export écoulé, l’exploitant ne peut plus les restaurer. La restauration de données que l’utilisateur a lui-même supprimées n’est pas garantie.",
+            "Avant de fermer le compte, l’utilisateur doit exporter les documents qu’il est tenu d’archiver (pendant la durée fixée par la loi de son pays ; en République tchèque et en Slovaquie, généralement 10 ans pour les documents fiscaux). Une fois le délai d’export écoulé, l’exploitant ne peut plus les restaurer. La restauration de données que l’utilisateur a lui-même supprimées n’est pas garantie.",
             "Changement de fournisseur (règlement européen sur les données). L’utilisateur peut à tout moment passer à un autre fournisseur ou transférer ses données vers ses propres systèmes (règlement (UE) 2023/2854, « Data Act »). Il suffit d’en informer l’exploitant par e-mail. Le préavis est de 2 mois au plus et, si l’utilisateur le souhaite, le changement peut commencer plus tôt.",
             "Le préavis est suivi d’une période de transition de 30 jours. Pendant cette période, le service continue de fonctionner, l’utilisateur peut exporter toutes ses données et l’exploitant l’aide raisonnablement dans le changement. Le compte est ensuite fermé et les données restent disponibles à l’export pendant 30 jours supplémentaires, comme indiqué ci-dessus. L’exploitant ne facture aucuns frais pour le changement ni pour l’export des données.",
             "L’utilisateur peut exporter : les documents en PDF, ISDOC et UBL (et XRechnung ou ZUGFeRD lorsque le service les propose), les factures et dépenses en CSV, des fichiers pour les logiciels comptables Pohoda et Money S3 (dans les formules qui les incluent) et une sauvegarde complète de toutes les données de l’entreprise sous forme de base SQLite ou de fichier JSON, disponible dans toutes les formules, en téléchargement ou vers son propre stockage. Cela couvre toutes les données que l’utilisateur et son équipe ont saisies ou créées dans le service, mais pas les données internes de l’exploitant, comme les journaux de sécurité.",
@@ -4821,7 +4822,8 @@
           "title": "Paddle comme revendeur et remboursements",
           "body": [
             "Notre processus de commande est assuré par notre revendeur en ligne Paddle.com. Pour les commandes payées dans le checkout Paddle, Paddle.com est le Merchant of Record : il vend l’abonnement à l’utilisateur, encaisse le paiement, émet la facture et traite les questions de paiement et les remboursements. Les conditions acheteur de Paddle (Buyer Terms) s’appliquent à ce paiement. L’utilisation du service lui-même reste régie par les présentes conditions.",
-            "Les paiements qui ne passent pas par le checkout Paddle (par exemple un paiement par carte via Stripe ou un virement bancaire) sont versés directement à l’exploitant.",
+            "Pour ces commandes, Paddle calcule et perçoit aussi la TVA, la GST ou la taxe sur les ventes due dans le pays de l’utilisateur.",
+            "Les paiements par virement bancaire sur la facture proforma de l’exploitant ne passent pas par Paddle et sont versés directement à l’exploitant.",
             "Les remboursements suivent la Politique de remboursement publiée sur le site, qui fait partie des présentes conditions."
           ]
         }
@@ -4864,7 +4866,6 @@
           "body": [
             "Hébergement et base de données : OVHcloud (OVH Hosting Inc.), un serveur virtuel dans un centre de données au Canada. Le Canada bénéficie d’une décision d’adéquation de la Commission européenne, voir l’article 5.",
             "Resend : envoi d’e-mails (factures, relances, vérification du compte).",
-            "Stripe : paiements par carte qui ne passent pas par le checkout Paddle, lorsque cela est proposé. Les données de carte sont traitées uniquement par la passerelle de paiement ; Billanta ne les voit jamais.",
             "Cloudflare (Cloudflare, Inc.) : le réseau placé devant le site. Il protège le site contre les attaques, met en cache les pages publiques et vérifie les formulaires contre les robots (Turnstile). Tout le trafic du site, y compris les adresses IP, passe par lui. Cloudflare est certifié au titre du EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Royaume-Uni) : revendeur et Merchant of Record pour les commandes payées dans le checkout Paddle. Paddle reçoit le nom de facturation, l'e-mail, le pays et les données de paiement et les traite en tant que responsable de traitement indépendant, selon sa propre politique de confidentialité. Le Royaume-Uni bénéficie d'une décision d'adéquation de la Commission européenne.",
             "Anthropic : brouillons de facture par IA à partir de textes et d’images. OpenAI : transcription des messages vocaux en texte. Les deux uniquement lorsque l’utilisateur utilise une fonction d’IA.",
@@ -4873,7 +4874,7 @@
             "Microsoft (Clarity) : mesure d’audience sur les pages publiques (uniquement avec consentement là où il est requis).",
             "Umami (sur notre propre serveur) : statistiques de visite anonymes des pages publiques, sans cookies.",
             "Google (Google Ireland Ltd. et Google LLC, Google Analytics) : statistiques de fréquentation des pages publiques (uniquement avec consentement là où il est requis).",
-            "Au-delà, les données ne vont que là où l’utilisateur les envoie : à sa banque ou à PayPal via une connexion qu’il a activée (Fio, PSD2 via Enable Banking, PayPal), à ses propres webhooks et stockages de sauvegarde, et dans les e-mails à ses clients. Les recherches dans les registres publics (ARES, RPO, VIES et registres étrangers comme Companies House ou le registre IDE suisse) ne contiennent que le numéro d’entreprise, le numéro de TVA ou le nom de l’entreprise recherchée.",
+            "Au-delà, les données ne vont que là où l’utilisateur les envoie : à sa banque, à PayPal ou à son compte Stripe via une connexion qu’il a activée (Fio, PSD2 via Enable Banking, PayPal, Stripe ; les paiements par carte depuis les liens de facture vont sur le propre compte Stripe de l’utilisateur), à ses propres webhooks et stockages de sauvegarde, et dans les e-mails à ses clients. Les recherches dans les registres publics (ARES, RPO, VIES et registres étrangers comme Companies House ou le registre IDE suisse) ne contiennent que le numéro d’entreprise, le numéro de TVA ou le nom de l’entreprise recherchée.",
             "La liste des sous-traitants de cet article est à jour à la date d’entrée en vigueur indiquée en haut. Nous annonçons les changements selon l’Accord de traitement des données."
           ]
         },
@@ -4881,7 +4882,7 @@
           "title": "Transferts hors de l’UE",
           "body": [
             "Le serveur qui fait tourner l’application et la base de données se trouve au Canada. Ce transfert repose sur la décision d’adéquation de la Commission européenne concernant le Canada (2002/2/CE, art. 45 du RGPD).",
-            "Certains sous-traitants (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) peuvent traiter des données aux États-Unis. Les transferts reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) lorsque le destinataire est certifié, et à défaut sur les clauses contractuelles types de la Commission européenne (art. 46 du RGPD)."
+            "Certains sous-traitants (Anthropic, OpenAI, Microsoft, Google, Resend) peuvent traiter des données aux États-Unis. Les transferts reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) lorsque le destinataire est certifié, et à défaut sur les clauses contractuelles types de la Commission européenne (art. 46 du RGPD)."
           ]
         },
         {
@@ -5038,7 +5039,7 @@
           "body": [
             "Billanta est exploité par {operator} (l’« exploitant »).",
             "Notre processus de commande est assuré par notre revendeur en ligne Paddle.com. Paddle.com est le Merchant of Record de toute commande payée dans le checkout Paddle : il encaisse le paiement, émet le reçu ou la facture et traite les questions de paiement et les remboursements.",
-            "Les paiements qui ne passent pas par le checkout Paddle (par exemple un paiement par carte via Stripe ou un virement bancaire sur notre facture proforma) sont reçus directement par l’exploitant, qui gère lui-même leur remboursement."
+            "Les paiements par virement bancaire sur notre facture proforma ne passent pas par Paddle. L’exploitant les reçoit directement et gère lui-même leur remboursement."
           ]
         },
         {

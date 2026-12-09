@@ -4654,7 +4654,8 @@
           "title": "Valdytojas ir taikymo sritis",
           "body": [
             "Billanta valdo {operator} (toliau – valdytojas).",
-            "Billanta – žiniatinklio programėlė (SaaS), skirta sąskaitoms ir susijusiems dokumentams išrašyti, klientų, mokėjimų ir išlaidų apskaitai vesti ir duomenims eksportuoti. Šios sąlygos reglamentuoja valdytojo ir kiekvieno paskyrą susikūrusio asmens (toliau – naudotojas) santykius."
+            "Billanta – žiniatinklio programėlė (SaaS), skirta sąskaitoms ir susijusiems dokumentams išrašyti, klientų, mokėjimų ir išlaidų apskaitai vesti ir duomenims eksportuoti. Šios sąlygos reglamentuoja valdytojo ir kiekvieno paskyrą susikūrusio asmens (toliau – naudotojas) santykius.",
+            "Paslauga skirta įmonėms Čekijoje, Slovakijoje, kitose ES šalyse ir kitose šalyse, kurias programėlė siūlo kuriant įmonę. Programėlė veikia keliomis kalbomis, o dokumentus galima išrašyti įvairiomis kalbomis ir valiutomis."
           ]
         },
         {
@@ -4701,7 +4702,7 @@
           "title": "Atsakomybė už dokumentų turinį",
           "body": [
             "Tik naudotojas atsako už kiekvieno savo išrašyto, išsiųsto ar eksportuoto dokumento teisingumą ir išsamumą. Tai apima sumas, PVM tarifus ir apmokestinimą, pirkėjo duomenis, išrašymo, tiekimo ir mokėjimo datas, numerių serijas ir visus PVM bei apskaitos teisės reikalaujamus rekvizitus.",
-            "Tas pats taikoma eksportams į apskaitos programas (ISDOC, UBL, Pohoda, Money S3, CSV), duomenims mokesčių deklaracijoms ir PVM kontrolinėms ataskaitoms bei iš paslaugos siunčiamiems el. laiškams ir priminimams. Naudotojas privalo juos patikrinti prieš naudodamas.",
+            "Tas pats taikoma eksportams į apskaitos programas (ISDOC, UBL, Pohoda, Money S3, CSV), duomenims mokesčių deklaracijoms ir kitoms mokesčių ataskaitoms (pvz., PVM deklaracijoms, kontrolinėms ataskaitoms ar ES pardavimų sąrašams) bei iš paslaugos siunčiamiems el. laiškams ir priminimams. Naudotojas privalo juos patikrinti prieš naudodamas.",
             "Billanta naudotojo vardu neteikia jokių mokesčių deklaracijų, ataskaitų ar pranešimų jokiai institucijai. Tai apima, pvz., PVM deklaracijas, kontrolines ataskaitas ir Bendrijos vidaus tiekimo ataskaitas, Making Tax Digital (MTD) teikimus JK, BAS Australijoje, GST deklaracijas Kanadoje, Naujojoje Zelandijoje ar Singapūre, JAV pardavimo mokesčio deklaracijas ir e. sąskaitų taisyklių reikalaujamas ataskaitas (pvz., InvoiceNow Singapūre). Jei paslauga parengia failą deklaracijai ar nacionalinei e. sąskaitų sistemai (pvz., XML failą Čekijos ar Slovakijos mokesčių portalui, KSeF Lenkijoje, FatturaPA Italijoje ar e-Factura Rumunijoje), naudotojas jį patikrina ir pateikia pats. Mokesčių terminų priminimai ir mokesčių kalendorius programėlėje yra tik informacinio pobūdžio. Neatsiųstas ar pavėluotas priminimas naudotojo termino nekeičia.",
             "Vienintelė išimtis – dokumentas, kurį naudotojas pats siunčia per paslaugos funkciją, pvz., e. sąskaita per Peppol tinklą, taip pat ir viešajai institucijai kaip pirkėjui. Valdytojas jį naudotojo nurodymu per savo Peppol paslaugų teikėją pristato naudotojo pasirinktam gavėjui. Jei šalies taisyklės reikalauja, kad siunčiant sąskaitos duomenys būtų pranešti mokesčių administratoriui, naudotojas lieka atsakingas už turinį ir tų taisyklių laikymąsi."
           ]
@@ -4746,7 +4747,7 @@
         {
           "title": "Prenumerata ir mokėjimai",
           "body": [
-            "Mokami planai apmokami iš anksto už pasirinktą laikotarpį kortele per mokėjimų teikėją (Paddle arba Stripe) arba, jei siūloma, banko pavedimu. Prenumeratos pratęsiamos automatiškai, jei neatšaukiamos. Naudotojas gali bet kada atšaukti nustatymuose, atšaukimas įsigalioja apmokėto laikotarpio pabaigoje. Už nepanaudotą laikotarpio dalį pinigai negrąžinami, išskyrus Pinigų grąžinimo politikoje (20 skirsnis) numatytus atvejus.",
+            "Mokami planai apmokami iš anksto už pasirinktą laikotarpį kortele ar kitu Paddle mokėjimo lange siūlomu būdu arba, jei siūloma, banko pavedimu Čekijos kronomis (CZK) pagal valdytojo išankstinę sąskaitą. Prenumeratos pratęsiamos automatiškai, jei neatšaukiamos. Naudotojas gali bet kada atšaukti nustatymuose, atšaukimas įsigalioja apmokėto laikotarpio pabaigoje. Už nepanaudotą laikotarpio dalį pinigai negrąžinami, išskyrus Pinigų grąžinimo politikoje (20 skirsnis) numatytus atvejus.",
             "Valdytojas gali keisti kainą, visų pirma dėl infliacijos ar išlaidų ar paslaugos apimties pokyčių. Apie pakeitimą pranešama bent prieš 30 dienų, ir jis taikomas nuo kito atsiskaitymo laikotarpio; jau apmokėto laikotarpio kaina nesikeičia. Nesutinkantis naudotojas gali atšaukti prenumeratą einamojo laikotarpio pabaigoje.",
             "Jei mokėjimas vėluoja daugiau nei 7 dienas, valdytojas gali perjungti paskyrą į tik skaitymo ir eksporto režimą. Jei vėluoja daugiau nei 60 dienų, valdytojas gali nutraukti sutartį. Duomenys lieka prieinami eksportui pagal 13 skirsnį.",
             "Valdytojas gali keisti nemokamo plano apimtį ir limitus. Nemokamas naudojimas nesuteikia teisės išlaikyti kurią nors konkrečią funkciją."
@@ -4757,7 +4758,7 @@
           "body": [
             "Duomenys, kuriuos naudotojas įveda į paslaugą, priklauso naudotojui, kuris gali juos bet kada eksportuoti. Naudotojo klientų asmens duomenis valdytojas tvarko kaip duomenų tvarkytojas pagal Duomenų tvarkymo sutartį (DPA), kuri yra šių sąlygų dalis.",
             "Naudotojas gali bet kada uždaryti paskyrą. Valdytojas gali sustabdyti ar uždaryti paskyrą dėl šių sąlygų pažeidimo, piktnaudžiavimo paslauga ar pavėluoto mokėjimo pagal 12 skirsnį ir, išskyrus skubius atvejus, iš anksto praneša el. paštu. Uždarius paskyrą, duomenys 30 dienų lieka prieinami eksportui, po to ištrinami (iš atsarginių kopijų – ne vėliau kaip per 90 dienų), nebent įstatymas reikalauja kitaip.",
-            "Prieš uždarydamas paskyrą naudotojas privalo eksportuoti dokumentus, kuriuos privalo archyvuoti (mokesčių dokumentus paprastai 10 metų). Pasibaigus eksporto laikotarpiui valdytojas jų atkurti negali. Paties naudotojo ištrintų duomenų atkūrimas negarantuojamas.",
+            "Prieš uždarydamas paskyrą naudotojas privalo eksportuoti dokumentus, kuriuos privalo archyvuoti (tiek laiko, kiek nustato jo šalies teisė; Čekijoje ir Slovakijoje mokesčių dokumentus paprastai 10 metų). Pasibaigus eksporto laikotarpiui valdytojas jų atkurti negali. Paties naudotojo ištrintų duomenų atkūrimas negarantuojamas.",
             "Teikėjo keitimas (ES Duomenų aktas). Naudotojas bet kada gali pereiti pas kitą teikėją arba perkelti savo duomenis į savo sistemas (Reglamentas (ES) 2023/2854). Užtenka el. laiško valdytojui. Įspėjimo terminas – ne daugiau kaip 2 mėnesiai, o perėjimas gali prasidėti anksčiau, jei naudotojas to nori.",
             "Pasibaigus įspėjimo terminui prasideda 30 dienų pereinamasis laikotarpis. Jo metu paslauga toliau veikia, naudotojas gali eksportuoti visus savo duomenis, o valdytojas pagrįstai padeda persikelti. Tada paskyra uždaroma, o duomenys, kaip nurodyta pirmiau, dar 30 dienų lieka prieinami eksportui. Valdytojas už teikėjo keitimą ar duomenų eksportą mokesčio neima.",
             "Naudotojas gali eksportuoti: dokumentus kaip PDF, ISDOC ir UBL (bei XRechnung ar ZUGFeRD, jei paslauga juos siūlo), sąskaitas ir išlaidas kaip CSV, failus Pohoda ir Money S3 apskaitos programoms (planuose, kurie juos apima) ir visų įmonės duomenų atsarginę kopiją kaip SQLite duomenų bazę ar JSON failą, prieinamą visuose planuose, atsisiunčiant arba į savo saugyklą. Tai apima visus duomenis, kuriuos naudotojas ir jo komanda įvedė ar sukūrė paslaugoje, bet ne valdytojo vidinius duomenis, pvz., saugumo žurnalus.",
@@ -4820,7 +4821,8 @@
           "title": "Paddle kaip perpardavėjas ir pinigų grąžinimas",
           "body": [
             "Mūsų užsakymų procesą vykdo mūsų internetinis perpardavėjas Paddle.com. Užsakymams, apmokėtiems Paddle mokėjimo lange, Paddle.com yra prekybininkas (Merchant of Record): jis parduoda naudotojui prenumeratą, priima mokėjimą, išrašo sąskaitą ir sprendžia mokėjimų klausimus bei pinigų grąžinimą. Šiam mokėjimui taikomos Paddle pirkėjo sąlygos (Buyer Terms). Pačiam paslaugos naudojimui toliau taikomos šios sąlygos.",
-            "Mokėjimai, kurie neina per Paddle mokėjimo langą (pvz., mokėjimas kortele per Stripe ar banko pavedimas), atliekami tiesiogiai valdytojui.",
+            "Šiems užsakymams Paddle taip pat apskaičiuoja ir surenka naudotojo šalyje mokėtiną PVM, GST arba pardavimo mokestį.",
+            "Mokėjimai banko pavedimu pagal valdytojo išankstinę sąskaitą neina per Paddle ir atliekami tiesiogiai valdytojui.",
             "Pinigai grąžinami pagal svetainėje paskelbtą Pinigų grąžinimo politiką, kuri yra šių sąlygų dalis."
           ]
         }
@@ -4863,7 +4865,6 @@
           "body": [
             "Talpinimas ir duomenų bazė: OVHcloud (OVH Hosting Inc.), virtualus serveris duomenų centre Kanadoje. Kanadai taikomas Europos Komisijos sprendimas dėl tinkamumo, žr. 5 skirsnį.",
             "Resend: el. laiškų siuntimas (sąskaitos, priminimai, paskyros patvirtinimas).",
-            "Stripe: mokėjimai kortele, kurie atliekami ne per Paddle kasą, jei siūloma. Kortelės duomenis tvarko tik mokėjimų sąsaja, Billanta jų niekada nemato.",
             "Cloudflare (Cloudflare, Inc.): tinklas, per kurį veikia svetainė. Jis saugo svetainę nuo atakų, laiko viešus puslapius podėlyje ir tikrina formas dėl robotų (Turnstile). Per jį eina visas svetainės srautas, įskaitant IP adresus. Cloudflare yra sertifikuota pagal EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, Jungtinė Karalystė): perpardavėjas ir Merchant of Record užsakymams, apmokėtiems Paddle kasoje. Paddle gauna atsiskaitymo vardą, el. paštą, šalį ir mokėjimo duomenis ir tvarko juos kaip savarankiškas valdytojas pagal savo privatumo pranešimą. Jungtinei Karalystei taikomas Europos Komisijos sprendimas dėl tinkamumo.",
             "Anthropic: DI sąskaitų juodraščiai iš teksto ir vaizdų. OpenAI: balso žinučių pavertimas tekstu. Abu – tik kai naudotojas naudoja DI funkciją.",
@@ -4872,7 +4873,7 @@
             "Microsoft (Clarity): viešų puslapių analitika (tik gavus sutikimą ten, kur jo reikalaujama).",
             "Umami (mūsų pačių serveryje): anoniminė viešų puslapių lankomumo statistika be slapukų.",
             "Google (Google Ireland Ltd. ir Google LLC, Google Analytics): viešų puslapių lankomumo statistika (tik gavus sutikimą ten, kur jo reikalaujama).",
-            "Be to, duomenys keliauja tik ten, kur juos siunčia pats naudotojas: į jo banką ar PayPal per jo įjungtą jungtį (Fio, PSD2 per Enable Banking, PayPal), į jo paties webhook ir atsarginių kopijų saugyklą bei el. laiškais jo klientams. Paieškose viešuosiuose registruose (ARES, RPO, VIES ir užsienio registruose, pvz., Companies House ar Šveicarijos UID registre) nurodomas tik ieškomas įmonės kodas, PVM mokėtojo kodas ar įmonės pavadinimas.",
+            "Be to, duomenys keliauja tik ten, kur juos siunčia pats naudotojas: į jo banką, PayPal ar Stripe paskyrą per jo įjungtą jungtį (Fio, PSD2 per Enable Banking, PayPal, Stripe; mokėjimai kortele per sąskaitų nuorodas patenka į paties naudotojo Stripe paskyrą), į jo paties webhook ir atsarginių kopijų saugyklą bei el. laiškais jo klientams. Paieškose viešuosiuose registruose (ARES, RPO, VIES ir užsienio registruose, pvz., Companies House ar Šveicarijos UID registre) nurodomas tik ieškomas įmonės kodas, PVM mokėtojo kodas ar įmonės pavadinimas.",
             "Šiame skirsnyje pateiktas duomenų tvarkytojų sąrašas yra aktualus pirmiau nurodytą įsigaliojimo dieną. Apie pakeitimus pranešame, kaip nustatyta Duomenų tvarkymo sutartyje."
           ]
         },
@@ -4880,7 +4881,7 @@
           "title": "Duomenų perdavimas už ES ribų",
           "body": [
             "Serveris, kuriame veikia programėlė ir duomenų bazė, yra Kanadoje. Šis perdavimas grindžiamas Europos Komisijos sprendimu dėl Kanados tinkamumo (2002/2/EB, BDAR 45 straipsnis).",
-            "Kai kurie duomenų tvarkytojai (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) gali tvarkyti duomenis JAV. Perdavimas grindžiamas ES ir JAV duomenų privatumo sistema, jei gavėjas yra sertifikuotas, o kitais atvejais – Europos Komisijos standartinėmis sutarčių sąlygomis (BDAR 46 straipsnis)."
+            "Kai kurie duomenų tvarkytojai (Anthropic, OpenAI, Microsoft, Google, Resend) gali tvarkyti duomenis JAV. Perdavimas grindžiamas ES ir JAV duomenų privatumo sistema, jei gavėjas yra sertifikuotas, o kitais atvejais – Europos Komisijos standartinėmis sutarčių sąlygomis (BDAR 46 straipsnis)."
           ]
         },
         {
@@ -5037,7 +5038,7 @@
           "body": [
             "Billanta valdo {operator} (toliau – valdytojas).",
             "Mūsų užsakymų procesą vykdo mūsų internetinis perpardavėjas Paddle.com. Paddle.com yra prekybininkas (Merchant of Record) kiekvienam Paddle mokėjimo lange apmokėtam užsakymui: jis priima mokėjimą, išrašo kvitą ar sąskaitą ir sprendžia mokėjimų klausimus bei pinigų grąžinimą.",
-            "Mokėjimus, kurie neina per Paddle mokėjimo langą (pvz., mokėjimas kortele per Stripe ar banko pavedimas pagal mūsų išankstinę sąskaitą), valdytojas gauna tiesiogiai ir jų grąžinimą tvarko pats."
+            "Mokėjimai banko pavedimu pagal mūsų išankstinę sąskaitą neina per Paddle. Juos tiesiogiai gauna valdytojas ir jų grąžinimą tvarko pats."
           ]
         },
         {
