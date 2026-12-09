@@ -268,10 +268,11 @@ export function CountryRules({ sample, countryName, className = 'mt-6' }: { samp
  * Nothing for CZ and SK, which those pages describe themselves, nor before
  * the browser's clock sets the day the rules are read for.
  */
-export function VisitorCountryRules({ defaultCountry, className }: { defaultCountry: string; className?: string }) {
+export function VisitorCountryRules({ defaultCountry, today: serverToday, className }: { defaultCountry: string; today?: string; className?: string }) {
   const { country } = useMarketingCountry(defaultCountry);
   const locale = useLocale();
-  const [today, setToday] = useState<string | null>(null);
+  // The server's day, when given, puts the rules in the first HTML; the browser's clock then takes over.
+  const [today, setToday] = useState<string | null>(serverToday ?? null);
   useEffect(() => setToday(isoDay(new Date())), []);
   const lang = locale === 'cs' || locale === 'sk' ? locale : 'en';
   const sample = useMemo(() => (today ? countryInvoiceSample(country, today, lang) : null), [country, today, lang]);

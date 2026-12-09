@@ -12424,8 +12424,16 @@
     "aiReviewed": "Článek jsme připravili s pomocí umělé inteligence, před zveřejněním ho zkontroloval člověk. Pokud najdete chybu, <contact>napište nám</contact>.",
     "toc": "Obsah",
     "abroad": {
-      "lead": "Naše články se věnují českým a slovenským termínům a pravidlům. Jiné země mají vlastní.",
+      "lead": "Články o fakturaci, daních a termínech. Nejdřív ty pro vaši zemi a ty, které platí všude.",
       "section": "České a slovenské články"
+    },
+    "postCountryNote": "Článek popisuje pravidla, která platí v zemi {country}.",
+    "countries": {
+      "other": "Články pro další země",
+      "noneForYou": "Pro zemi {country} zatím články nemáme. Články pro další země najdete níže.",
+      "general": "Pro všechny země",
+      "pageTitle": "Blog: {country}",
+      "pageLead": "Články o fakturaci, daních a termínech pro zemi {country}."
     }
   },
   "adminBlog": {
@@ -12470,7 +12478,10 @@
       "sources": "Zdroje",
       "sourcesPlaceholder": "Název | https://…  (jeden na řádek)",
       "facts": "Fakta",
-      "factsHint": "Podklady pro kontrolu: každé číslo v textu musí být tady nebo v názvu zdroje. Prázdné = bez kontroly čísel."
+      "factsHint": "Podklady pro kontrolu: každé číslo v textu musí být tady nebo v názvu zdroje. Prázdné = bez kontroly čísel.",
+      "country": "Země",
+      "countryPlaceholder": "CZ, DE, US…",
+      "countryHint": "Země, jejíž pravidla článek popisuje. Prázdné pole znamená článek, který platí všude."
     },
     "warningsTitle": "Kontrola našla problémy",
     "warningsAfterSave": "Varování se přepočítají po uložení.",
@@ -12527,7 +12538,8 @@
       "allWritten": "Všechna témata tohoto typu už v tomto jazyce mají článek.",
       "published": "Článek prošel kontrolami a je zveřejněný.",
       "badge": "automaticky"
-    }
+    },
+    "countryAll": "všechny země"
   },
   "unsubscribe": {
     "title": "Odhlásit e-maily",
@@ -14655,16 +14667,16 @@
       "pages": {
         "first": {
           "title": "Vaše první faktura",
-          "body": "Co musí faktura obsahovat v Česku a na Slovensku a jak ji vystavit krok za krokem.",
+          "body": "Co musí faktura obsahovat a jak ji vystavit krok za krokem.",
           "bodyAbroad": "Co musí faktura obsahovat a jak ji vystavit krok za krokem."
         },
         "beginners": {
           "title": "Fakturace pro začátečníky",
-          "body": "Neplátce DPH, první zákazník, číslování, platby a upomínky."
+          "body": "Fakturace bez registrace k dani, první zákazník, číslování, platby a upomínky."
         },
         "advanced": {
           "title": "Fakturace pro pokročilé",
-          "body": "Plátce DPH, přenesená daňová povinnost, zahraničí, opakované faktury a API."
+          "body": "Daň na fakturách, zahraniční zákazníci, opakované faktury a API."
         },
         "schools": {
           "title": "Pro školy",
@@ -14676,7 +14688,7 @@
         },
         "accountants": {
           "title": "Pro účetní",
-          "body": "Přístup ke klientům, exporty pro účetnictví a podklady k DPH na jednom místě."
+          "body": "Přístup ke klientům, exporty pro účetnictví a podklady k dani na jednom místě."
         },
         "owners": {
           "title": "Pro vlastníky firmy",
@@ -16868,7 +16880,7 @@
     "links": {
       "faq": {
         "title": "Časté dotazy",
-        "body": "Ceny, DPH, export pro účetní a další běžné otázky."
+        "body": "Ceny, daně, export pro účetní a další běžné otázky."
       },
       "demo": {
         "title": "Vyzkoušet ukázku",
@@ -17866,7 +17878,7 @@
       },
       {
         "title": "Částky",
-        "body": "Ceny, množství, sazby DPH, slevy, součty a úhrady. Server místo nich ukládá nuly, takže žádný jeho součet skutečnou částku neobsahuje."
+        "body": "Ceny, množství, daňové sazby, slevy, součty a úhrady. Server místo nich ukládá nuly, takže žádný jeho součet skutečnou částku neobsahuje."
       }
     ],
     "hiddenTitle": "Co server nevidí (u zapnutých částí)",
@@ -17874,7 +17886,7 @@
       "Popisy položek a poznámky",
       "Obsah, názvy a typy příloh a účtenek",
       "Jména, adresy, telefony a poznámky kontaktů, volitelně i e-maily",
-      "Ceny, množství, DPH, součty a úhrady",
+      "Ceny, množství, daň, součty a úhrady",
       "Klíč ani heslo, kterým se odemyká"
     ],
     "visibleTitle": "Co server vidí vždy a proč",
@@ -17882,7 +17894,7 @@
       "Číslo dokladu a variabilní symbol – kvůli číslování a párování plateb",
       "Datum vystavení a splatnosti – kvůli upomínkám",
       "Měnu a stav dokladu",
-      "IČO, DIČ a zemi kontaktu – kvůli registrům a kontrole DPH",
+      "Identifikační číslo firmy, daňové číslo a zemi kontaktu – kvůli registrům a ověření daňového čísla",
       "E-mail kontaktu, pokud ho nezašifrujete – aby mohl doklad odeslat",
       "Velikost a datum nahrání souborů",
       "Všechno z částí, které nemáte zapnuté"
@@ -19637,31 +19649,53 @@
     "firstInvoice": {
       "lead": "Co faktura obvykle obsahuje, jak ji krok za krokem vystavit a jakým chybám se vyhnout. Bez právnických výrazů.",
       "steps": {
-        "details": "Vyplňte název firmy, adresu a daňové číslo nebo DIČ, pokud ho máte. Přidejte bankovní účet.",
-        "customer": "Vyplňte jméno a adresu odběratele. U firmy přidejte její DIČ, pokud ho má.",
-        "dates": "Datum vystavení je dnešek, splatnost obvykle za 14 nebo 30 dní. Plátce DPH doplní datum plnění tam, kde to zákon vyžaduje."
+        "details": "Vyplňte název firmy, adresu a daňové číslo, pokud ho máte. Přidejte bankovní účet.",
+        "customer": "Vyplňte jméno a adresu odběratele. U firmy přidejte její daňové číslo, pokud ho má.",
+        "dates": "Datum vystavení je dnešek, splatnost obvykle za 14 nebo 30 dní. Kdo je registrovaný k dani, doplní datum plnění tam, kde to zákon vyžaduje."
       },
       "mistakes": {
-        "buyer": "Překlep ve jméně, adrese nebo DIČ zdrží platbu. Údaje opište z dokladů odběratele.",
-        "dates": "Plátce DPH potřebuje správné datum plnění a musí fakturu vystavit včas. Lhůta záleží na zemi."
-      }
+        "buyer": "Překlep ve jméně, adrese nebo daňovém čísle zdrží platbu. Údaje opište z dokladů odběratele.",
+        "dates": "Kdo je registrovaný k dani, potřebuje správné datum plnění a musí fakturu vystavit včas. Lhůta záleží na zemi."
+      },
+      "contentLead": "Kdo není registrovaný k dani{tax, select, none {} other { ({tax})}}, potřebuje na faktuře obvykle méně údajů. Billanta podle vašeho nastavení hlídá, aby nic nechybělo.",
+      "vatShownTitle": "Daň{tax, select, none {} other { ({tax})}} na faktuře bez registrace",
+      "vatShownBody": "Kdo není registrovaný k dani{tax, select, none {} other { ({tax})}}, daň na fakturu nepíše. Když ji tam přesto uvede, může ji muset odvést finančnímu úřadu."
     },
     "beginners": {
       "topics": {
         "payment": "Uveďte bankovní účet a jako referenci platby číslo faktury. Billanta platbu k faktuře sama přiřadí.",
         "tax": "Faktury jsou podkladem pro daňové přiznání. Schovávejte je spolu s výdaji za celý rok."
       },
-      "vatLead": "Jestli účtujete DPH a od jakého obratu, záleží na vaší zemi. Níže jsou pravidla pro vaše faktury.",
-      "setup": "Název firmy, adresa, daňové číslo, bankovní účet a číselná řada. Zabere to pár minut."
+      "vatLead": "Jestli na faktuře účtujete daň a od jakého obratu, záleží na vaší zemi. Níže jsou pravidla pro vaše faktury.",
+      "setup": "Název firmy, adresa, daňové číslo, bankovní účet a číselná řada. Zabere to pár minut.",
+      "lead": "Základy pro podnikatele a freelancery, kteří nejsou registrovaní k dani{tax, select, none {} other { ({tax})}}: první zákazník, číslování, platby, upomínky a kdy se musíte registrovat.",
+      "nonVatTitle": "Bez registrace k dani{tax, select, none {} other { ({tax})}}",
+      "nonVatBody": "Fakturujete bez daně a na faktuře ji neuvádíte. Některé země chtějí krátkou poznámku proč, Billanta ji doplní tam, kde to zákon žádá.",
+      "vatTitle": "Kdy se musíte registrovat k dani{tax, select, none {} other { ({tax})}}",
+      "faqNote": {
+        "q": "Musím na faktuře uvést, že neúčtuji daň?",
+        "a": "Záleží na zemi. Kde zákon poznámku vyžaduje, třeba u osvobození malých podniků, doplní ji Billanta na fakturu sama."
+      }
     },
     "advanced": {
-      "vat": "Sazby, data plnění a součty podle sazeb pro přiznání k DPH.",
+      "vat": "Sazby, data plnění a součty podle sazeb pro daňové přiznání.",
       "switch": "Převeďte kontakty a vystavené faktury z exportu CSV. Číslování pokračuje tam, kde jste skončili.",
-      "foreignCurrency": "Ano. Na faktuře zvolíte měnu a kurz ke dni plnění, který můžete upravit ručně."
+      "foreignCurrency": "Ano. Na faktuře zvolíte měnu a kurz ke dni plnění, který můžete upravit ručně.",
+      "lead": "Pro rostoucí firmy: daň na fakturách, zahraniční zákazníci, opakované faktury, párování plateb, API, více firem a role v týmu.",
+      "vatTitle": "Daň na fakturách",
+      "foreign": "Faktury v cizí měně s kurzem k datu plnění, který můžete ručně upravit. Faktura může být i dvojjazyčná.",
+      "reverseCharge": "U některých plnění a u firemních zákazníků z jiné země EU odvádí daň zákazník. Billanta vyžádá jeho daňové číslo a doplní povinnou větu.",
+      "reverseChargeFaq": "U zákazníka s daňovým číslem z jiné země EU ji nabídne a číslo ověří ve VIES. U domácích případů, které zná váš zákon, ji zapnete u faktury."
     },
     "search": {
       "reminder": "upomínka",
       "recurring": "opakovaná faktura"
+    },
+    "about": {
+      "lead": "Billanta je online fakturace pro lidi na volné noze a malé firmy. Vznikla ve střední Evropě a dnes ji mohou používat i firmy z dalších 20 zemí.",
+      "whatBody": "Billanta vystavuje faktury s daňovými sazbami a daňovými čísly vaší země, hlídá číselné řady, páruje platby z banky a upomene odběratele, kteří neplatí. Fakturu můžete i nadiktovat přímo v aplikaci: AI připraví návrh a vystavená je až ve chvíli, kdy ji potvrdíte.",
+      "whoBody": "Stavíme ji pro lidi na volné noze a malé firmy, které si fakturují samy mezi schůzkami, ne pro účetní oddělení s vlastním IT.",
+      "whyBody": "Fakturace nám vždycky zabrala víc času, než by měla: ruční opisování údajů o zákaznících, hlídání číselné řady, notebook kvůli jedné položce. Chtěli jsme nástroj, který to udělá za nás a nám nechá jen kontrolu, jestli je faktura v pořádku."
     }
   },
   "featureCountry": {

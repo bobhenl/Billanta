@@ -13,6 +13,8 @@ export interface BlogListItem {
   title: string;
   description: string;
   kind: BlogKind;
+  /** The country the post is about (ISO code), null = every country; missing from an older backend (lib/blog-country.ts). */
+  country?: string | null;
   publishedAt: string;
 }
 
@@ -29,6 +31,7 @@ export interface BlogPost extends BlogListItem {
 export interface BlogSitemapItem {
   locale: string;
   slug: string;
+  country?: string | null;
   translationKey: string;
   updatedAt: string;
 }
@@ -53,7 +56,7 @@ async function getJson<T>(path: string, fallback: T): Promise<T> {
 /** Everything but a hand-written post was drafted by AI (EU AI Act art. 50 asks us to say so). */
 export const isAiWritten = (kind: BlogKind) => kind !== 'manual';
 
-export const fetchBlogPosts =(locale: string) => getJson<BlogListItem[]>(`/${locale}`, []);
+export const fetchBlogPosts = (locale: string) => getJson<BlogListItem[]>(`/${locale}`, []);
 
 export const fetchBlogPost = (locale: string, slug: string) =>
   /^[a-z0-9-]{1,100}$/.test(slug) ? getJson<BlogPost | null>(`/${locale}/${slug}`, null) : Promise.resolve(null);
