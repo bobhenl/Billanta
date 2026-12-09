@@ -2267,6 +2267,8 @@ export const blogPosts = pgTable("blog_posts", {
   locale: varchar("locale", { length: 2 }).$type<"cs" | "sk" | "en">().notNull(),
   slug: varchar("slug", { length: 100 }).notNull(),
   translationKey: varchar("translation_key", { length: 100 }).notNull(),
+  /** ISO code of the country the post is about; null = every country (/blog lists the visitor's first). */
+  country: varchar("country", { length: 2 }),
   title: text("title").notNull(),
   description: text("description").notNull(),
   /** Restricted markdown: `## ` headings, `- ` lists, **bold**, [links](https://…). */

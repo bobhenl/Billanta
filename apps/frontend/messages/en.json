@@ -12398,8 +12398,16 @@
     "aiReviewed": "This article was drafted with the help of AI and reviewed by a person before publishing. If you spot a mistake, <contact>let us know</contact>.",
     "toc": "Contents",
     "abroad": {
-      "lead": "Our articles cover Czech and Slovak deadlines and rules. Other countries have their own.",
+      "lead": "Articles on invoicing, taxes and deadlines. The ones for your country and the ones that hold everywhere come first.",
       "section": "Czech and Slovak articles"
+    },
+    "postCountryNote": "This article describes the rules in {country}.",
+    "countries": {
+      "other": "Articles for other countries",
+      "noneForYou": "No articles about {country} yet. Articles for other countries are listed below.",
+      "general": "For every country",
+      "pageTitle": "Blog: {country}",
+      "pageLead": "Articles on invoicing, taxes and deadlines in {country}."
     }
   },
   "adminBlog": {
@@ -12444,7 +12452,10 @@
       "sources": "Sources",
       "sourcesPlaceholder": "Title | https://…  (one per line)",
       "facts": "Facts",
-      "factsHint": "Material for the checks: every number in the text must appear here or in a source title. Empty = numbers not checked."
+      "factsHint": "Material for the checks: every number in the text must appear here or in a source title. Empty = numbers not checked.",
+      "country": "Country",
+      "countryPlaceholder": "CZ, DE, US…",
+      "countryHint": "The country whose rules the article describes. Leave empty for an article that holds everywhere."
     },
     "warningsTitle": "The checks found problems",
     "warningsAfterSave": "Warnings are recomputed when you save.",
@@ -12501,7 +12512,8 @@
       "allWritten": "Every topic of this type already has a post in that language.",
       "published": "The post passed every check and is live.",
       "badge": "auto"
-    }
+    },
+    "countryAll": "all countries"
   },
   "unsubscribe": {
     "title": "Unsubscribe",
@@ -14629,15 +14641,15 @@
       "pages": {
         "first": {
           "title": "Your first invoice",
-          "body": "What an invoice must contain in Czechia and Slovakia, and how to issue one step by step."
+          "body": "What an invoice must contain and how to issue one step by step."
         },
         "beginners": {
           "title": "Invoicing for beginners",
-          "body": "Not a VAT payer, the first customer, numbering, payments and reminders."
+          "body": "Invoicing without tax registration, the first customer, numbering, payments and reminders."
         },
         "advanced": {
           "title": "Invoicing for advanced users",
-          "body": "VAT payers, reverse charge, foreign customers, recurring invoices and the API."
+          "body": "Tax on invoices, foreign customers, recurring invoices and the API."
         },
         "schools": {
           "title": "For schools",
@@ -19514,7 +19526,10 @@
       "mistakes": {
         "buyer": "A typo in the name, address or VAT number delays payment. Copy the details from the customer's own documents.",
         "dates": "A VAT-registered business needs the right supply date and must issue the invoice on time. The deadline depends on the country."
-      }
+      },
+      "contentLead": "A business that is not registered for {tax} usually needs fewer details on its invoices. Billanta checks against your settings that nothing is missing.",
+      "vatShownTitle": "{tax} on an invoice without registration",
+      "vatShownBody": "If you are not registered for {tax}, leave it off the invoice. Charge it anyway and you may have to pay it to the tax office."
     },
     "beginners": {
       "topics": {
@@ -19522,12 +19537,23 @@
         "tax": "Your invoices are the basis of your tax return. Keep them together with your expenses for the whole year."
       },
       "vatLead": "Whether you charge VAT, and from what turnover, depends on your country. Below are the rules for your invoices.",
-      "setup": "Business name, address, tax number, bank account and number series. It takes a few minutes."
+      "setup": "Business name, address, tax number, bank account and number series. It takes a few minutes.",
+      "lead": "The basics for freelancers and sole traders who are not registered for {tax}: the first customer, numbering, payments, reminders and when you have to register.",
+      "nonVatTitle": "Not registered for {tax}",
+      "nonVatBody": "You invoice without tax and leave it off the invoice. Some countries ask for a short note saying why; Billanta adds it where the law asks for one.",
+      "vatTitle": "When you have to register for {tax}",
+      "faqNote": {
+        "q": "Do I have to say on the invoice that I do not charge tax?",
+        "a": "It depends on your country. Where the law asks for a note, for example under a small business exemption, Billanta adds it to the invoice for you."
+      }
     },
     "advanced": {
       "vat": "Rates, supply dates and totals by rate for your VAT return.",
       "switch": "Bring contacts and issued invoices over from a CSV export. Numbering carries on where you left off.",
-      "foreignCurrency": "Yes. Pick the currency on the invoice and the exchange rate for the supply date, which you can adjust by hand."
+      "foreignCurrency": "Yes. Pick the currency on the invoice and the exchange rate for the supply date, which you can adjust by hand.",
+      "lead": "For growing companies: tax on invoices, foreign customers, recurring invoices, payment matching, the API, several companies and team roles.",
+      "vatTitle": "Tax on your invoices",
+      "foreign": "Invoices in other currencies, with the exchange rate for the supply date that you can adjust by hand. Invoices can be bilingual too."
     },
     "search": {
       "reminder": "payment reminder",

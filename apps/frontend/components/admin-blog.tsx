@@ -249,6 +249,7 @@ export function BlogPostEditor({ post }: { post: AdminBlogPost }) {
     locale: post.locale as string,
     slug: post.slug,
     translation_key: post.translationKey,
+    country: post.country ?? '',
     title: post.title,
     description: post.description,
     body: post.body,
@@ -273,7 +274,12 @@ export function BlogPostEditor({ post }: { post: AdminBlogPost }) {
   }
 
   const save = () =>
-    saveBlogPost(post.id, { ...form, sources: parseSources(form.sources), facts: form.facts.trim() ? form.facts : null });
+    saveBlogPost(post.id, {
+      ...form,
+      country: form.country.trim() ? form.country.trim().toUpperCase() : null,
+      sources: parseSources(form.sources),
+      facts: form.facts.trim() ? form.facts : null
+    });
 
   return (
     <div className="space-y-4">
@@ -327,6 +333,17 @@ export function BlogPostEditor({ post }: { post: AdminBlogPost }) {
               <input value={form.translation_key} onChange={set('translation_key')} className={inputClass} />
             </label>
           </div>
+          <label className="block sm:max-w-xs">
+            <span className={label}>{t('fields.country')}</span>
+            <input
+              value={form.country}
+              onChange={set('country')}
+              maxLength={2}
+              placeholder={t('fields.countryPlaceholder')}
+              className={`${inputClass} uppercase`}
+            />
+            <span className="mt-1 block text-xs text-muted-foreground">{t('fields.countryHint')}</span>
+          </label>
           <label className="block">
             <span className={label}>{t('fields.title')}</span>
             <input value={form.title} onChange={set('title')} className={inputClass} />

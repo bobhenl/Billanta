@@ -12416,8 +12416,16 @@
     "aiReviewed": "Článok sme pripravili s pomocou umelej inteligencie, pred zverejnením ho skontroloval človek. Ak nájdete chybu, <contact>napíšte nám</contact>.",
     "toc": "Obsah",
     "abroad": {
-      "lead": "Naše články sa venujú českým a slovenským termínom a pravidlám. Iné krajiny majú vlastné.",
+      "lead": "Články o fakturácii, daniach a termínoch. Najskôr tie pre vašu krajinu a tie, ktoré platia všade.",
       "section": "České a slovenské články"
+    },
+    "postCountryNote": "Článok opisuje pravidlá, ktoré platia v krajine {country}.",
+    "countries": {
+      "other": "Články pre ďalšie krajiny",
+      "noneForYou": "Pre krajinu {country} zatiaľ články nemáme. Články pre ďalšie krajiny nájdete nižšie.",
+      "general": "Pre všetky krajiny",
+      "pageTitle": "Blog: {country}",
+      "pageLead": "Články o fakturácii, daniach a termínoch pre krajinu {country}."
     }
   },
   "adminBlog": {
@@ -12462,7 +12470,10 @@
       "sources": "Zdroje",
       "sourcesPlaceholder": "Názov | https://…  (jeden na riadok)",
       "facts": "Fakty",
-      "factsHint": "Podklady na kontrolu: každé číslo v texte musí byť tu alebo v názve zdroja. Prázdne = bez kontroly čísel."
+      "factsHint": "Podklady na kontrolu: každé číslo v texte musí byť tu alebo v názve zdroja. Prázdne = bez kontroly čísel.",
+      "country": "Krajina",
+      "countryPlaceholder": "CZ, DE, US…",
+      "countryHint": "Krajina, ktorej pravidlá článok opisuje. Prázdne pole znamená článok, ktorý platí všade."
     },
     "warningsTitle": "Kontrola našla problémy",
     "warningsAfterSave": "Upozornenia sa prepočítajú po uložení.",
@@ -12519,7 +12530,8 @@
       "allWritten": "Všetky témy tohto typu už v tomto jazyku majú článok.",
       "published": "Článok prešiel kontrolami a je zverejnený.",
       "badge": "automaticky"
-    }
+    },
+    "countryAll": "všetky krajiny"
   },
   "unsubscribe": {
     "title": "Odhlásiť e-maily",
@@ -14647,15 +14659,15 @@
       "pages": {
         "first": {
           "title": "Vaša prvá faktúra",
-          "body": "Čo musí faktúra obsahovať na Slovensku a v Česku a ako ju vystaviť krok za krokom."
+          "body": "Čo musí faktúra obsahovať a ako ju vystaviť krok za krokom."
         },
         "beginners": {
           "title": "Fakturácia pre začiatočníkov",
-          "body": "Neplatiteľ DPH, prvý zákazník, číslovanie, platby a upomienky."
+          "body": "Fakturácia bez registrácie pre daň, prvý zákazník, číslovanie, platby a upomienky."
         },
         "advanced": {
           "title": "Fakturácia pre pokročilých",
-          "body": "Platiteľ DPH, prenesenie daňovej povinnosti, zahraničie, opakované faktúry a API."
+          "body": "Daň na faktúrach, zahraniční zákazníci, opakované faktúry a API."
         },
         "schools": {
           "title": "Pre školy",
@@ -14667,7 +14679,7 @@
         },
         "accountants": {
           "title": "Pre účtovníkov",
-          "body": "Prístup ku klientom, exporty pre účtovníctvo a podklady k DPH na jednom mieste."
+          "body": "Prístup ku klientom, exporty pre účtovníctvo a podklady k dani na jednom mieste."
         },
         "owners": {
           "title": "Pre vlastníkov firmy",
@@ -19531,7 +19543,10 @@
       "mistakes": {
         "buyer": "Preklep v mene, adrese alebo IČ DPH zdrží platbu. Údaje si odpíšte z dokladov odberateľa.",
         "dates": "Platiteľ DPH potrebuje správny dátum dodania a faktúru musí vyhotoviť včas. Lehota závisí od krajiny."
-      }
+      },
+      "contentLead": "Kto nie je registrovaný pre {tax}, potrebuje na faktúre zvyčajne menej údajov. Billanta podľa vášho nastavenia stráži, aby nič nechýbalo.",
+      "vatShownTitle": "{tax} na faktúre bez registrácie",
+      "vatShownBody": "Kto nie je registrovaný pre {tax}, daň na faktúru nepíše. Ak ju tam aj tak uvedie, môže ju musieť odviesť daňovému úradu."
     },
     "beginners": {
       "topics": {
@@ -19539,12 +19554,23 @@
         "tax": "Faktúry sú podkladom pre daňové priznanie. Odkladajte si ich spolu s výdavkami za celý rok."
       },
       "vatLead": "Či účtujete DPH a od akého obratu, závisí od vašej krajiny. Nižšie sú pravidlá pre vaše faktúry.",
-      "setup": "Názov firmy, adresa, daňové číslo, bankový účet a číselný rad. Zaberie to pár minút."
+      "setup": "Názov firmy, adresa, daňové číslo, bankový účet a číselný rad. Zaberie to pár minút.",
+      "lead": "Základy pre podnikateľov a freelancerov, ktorí nie sú registrovaní pre {tax}: prvý zákazník, číslovanie, platby, upomienky a kedy sa musíte registrovať.",
+      "nonVatTitle": "Bez registrácie pre {tax}",
+      "nonVatBody": "Fakturujete bez dane a na faktúre ju neuvádzate. Niektoré krajiny chcú krátku poznámku prečo, Billanta ju doplní tam, kde to zákon vyžaduje.",
+      "vatTitle": "Kedy sa musíte registrovať pre {tax}",
+      "faqNote": {
+        "q": "Musím na faktúre uviesť, že neúčtujem daň?",
+        "a": "Závisí to od krajiny. Kde zákon poznámku vyžaduje, napríklad pri oslobodení malých podnikov, doplní ju Billanta na faktúru sama."
+      }
     },
     "advanced": {
       "vat": "Sadzby, dátumy dodania a súčty podľa sadzieb pre daňové priznanie k DPH.",
       "switch": "Preneste kontakty a vystavené faktúry z exportu CSV. Číslovanie pokračuje tam, kde ste skončili.",
-      "foreignCurrency": "Áno. Na faktúre zvolíte menu a kurz ku dňu dodania, ktorý môžete upraviť ručne."
+      "foreignCurrency": "Áno. Na faktúre zvolíte menu a kurz ku dňu dodania, ktorý môžete upraviť ručne.",
+      "lead": "Pre rastúce firmy: daň na faktúrach, zahraniční zákazníci, opakované faktúry, párovanie platieb, API, viac firiem a roly v tíme.",
+      "vatTitle": "Daň na faktúrach",
+      "foreign": "Faktúry v cudzej mene s kurzom k dátumu dodania, ktorý môžete ručne upraviť. Faktúra môže byť aj dvojjazyčná."
     },
     "search": {
       "reminder": "upomienka",
