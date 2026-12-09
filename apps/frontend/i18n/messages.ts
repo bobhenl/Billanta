@@ -1,4 +1,5 @@
 import type { AbstractIntlMessages } from 'next-intl';
+import { chatBotsLive, withChatVariants } from '../lib/chat-bots';
 import { FULL_LOCALES, type AppLocale } from './locales';
 
 type Messages = AbstractIntlMessages;
@@ -38,13 +39,18 @@ async function load(locale: AppLocale): Promise<Messages> {
  * The message catalog of `locale`. cs, sk and en are complete and load as
  * they are. A newer locale (de, pl, uk, hu, ro, fr, es, it, nl, pt, sv, da, fi, et, lv, lt, ja) may be translated in part,
  * so its file is merged over en.json and any key it lacks shows in English
- * instead of as a missing-message error.
+ * instead of as a missing-message error. The `<key>Chat` texts about the
+ * Telegram and WhatsApp bots replace `<key>` here only while the bots are
+ * live (lib/chat-bots.ts).
  */
 export function loadMessages(locale: AppLocale): Promise<Messages> {
-  let messages = cache.get(locale);
+  // CHAT_BOTS_LIVE is read per call (runtime config); each state has its own catalog.
+  const live = chatBotsLive();
+  const key = `${locale}:${live}`;
+  let messages = cache.get(key);
   if (!messages) {
-    messages = load(locale);
-    cache.set(locale, messages);
+    messages = load(locale).then((m) => withChatVariants(m, live));
+    cache.set(key, messages);
   }
   return messages;
 }

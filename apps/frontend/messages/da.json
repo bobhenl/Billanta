@@ -111,8 +111,10 @@
         "description": "Fakturaer i ISDOC-format, klar til din revisor og skattemyndighederne – ingen manuel indtastning."
       },
       "aiVoice": {
-        "title": "Faktura fra en talebesked",
-        "description": "Send en talebesked på Telegram eller WhatsApp, så laver AI et udkast, som du kan gennemse."
+        "title": "Diktér en faktura",
+        "titleChat": "Faktura fra en talebesked",
+        "description": "Diktér fakturaen i appen, så laver AI et udkast, du kan gennemse.",
+        "descriptionChat": "Send en talebesked på Telegram eller WhatsApp, så laver AI et udkast, som du kan gennemse."
       },
       "compliance": {
         "title": "Tjek af obligatoriske oplysninger",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Diktér eller skriv det",
-          "description": "En talebesked på Telegram eller WhatsApp, et foto af en kvittering eller en enkelt sætning. AI udfylder kunden fra ARES og varelinjerne.",
+          "description": "Dikteret i appen, et foto af en kvittering eller en enkelt sætning. AI udfylder kunden fra ARES og linjerne.",
+          "descriptionChat": "En talebesked på Telegram eller WhatsApp, et foto af en kvittering eller en enkelt sætning. AI udfylder kunden fra ARES og varelinjerne.",
           "highlight": "AI også på gratisplanen"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Kan jeg diktere en faktura?",
-          "a": "Ja. Send en talebesked via Telegram eller WhatsApp, så laver AI et fakturaudkast ud fra den. Den bliver først endelig, når du selv har gennemset og bekræftet den."
+          "a": "Ja. Tryk på mikrofonen i fakturaformularen, og sig, hvem du fakturerer, og for hvad. AI udfylder et udkast ud fra det. Den bliver først endelig, når du selv har gennemset og udstedt den.",
+          "aChat": "Ja. Send en talebesked via Telegram eller WhatsApp, så laver AI et fakturaudkast ud fra den. Den bliver først endelig, når du selv har gennemset og bekræftet den."
         },
         "data": {
           "q": "Hvad sker der med mine data?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Forbundne kanaler",
       "description": "Opret fakturaer med en talebesked fra Telegram.",
+      "unavailable": "Det er endnu ikke muligt at forbinde chatapps. Du kan diktere en faktura direkte i fakturaformularen.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Forbundet",
@@ -5145,7 +5150,8 @@
     "title": "Om Billanta",
     "lead": "Billanta er et onlineværktøj til fakturering for freelancere og små virksomheder. Det startede i Tjekkiet og Slovakiet, bygget på de åbne standarder, som lokal fakturering allerede kører på, og er nu åbent for virksomheder fra 20 andre lande.",
     "whatTitle": "Hvad Billanta gør",
-    "whatBody": "Billanta udsteder fakturaer med dit lands momssatser og skattenumre, holder din nummerering konsekvent, matcher bankbetalinger og minder kunder, der ikke har betalt. Du kan også diktere en faktura via Telegram eller WhatsApp: talebeskeden bliver til et udkast, og den udstedes først, når du bekræfter den. Tjekkiske og slovakiske virksomheder får desuden ISDOC-eksport og firmaoplysninger fra registrene ARES og RPO.",
+    "whatBody": "Billanta udsteder fakturaer med dit lands momssatser og skattenumre, holder din nummerering konsekvent, matcher bankbetalinger og minder kunder, der ikke har betalt. Du kan også diktere en faktura direkte i appen: AI laver et udkast, og fakturaen udstedes først, når du bekræfter den. Tjekkiske og slovakiske virksomheder får desuden ISDOC-eksport og firmaoplysninger fra registrene ARES og RPO.",
+    "whatBodyChat": "Billanta udsteder fakturaer med dit lands momssatser og skattenumre, holder din nummerering konsekvent, matcher bankbetalinger og minder kunder, der ikke har betalt. Du kan også diktere en faktura via Telegram eller WhatsApp: talebeskeden bliver til et udkast, og den udstedes først, når du bekræfter den. Tjekkiske og slovakiske virksomheder får desuden ISDOC-eksport og firmaoplysninger fra registrene ARES og RPO.",
     "whoTitle": "Hvem det er til",
     "whoBody": "Vi bygger det til freelancere og små virksomheder, der selv står for faktureringen mellem kundemøderne, ikke til en økonomiafdeling med egen IT.",
     "whyTitle": "Hvorfor vi byggede det",
@@ -5205,7 +5211,8 @@
     "breadcrumbBrowse": "Byer og kommuner",
     "heading": "Faktureringsprogram til {name}",
     "lead": "Udsted fakturaer, hold styr på momsen, og eksportér til ISDOC – uanset om du driver virksomhed i {name} eller et andet sted i Tjekkiet og Slovakiet.",
-    "body": "Billanta udsteder fakturaer i ISDOC, udfylder kunden fra ARES og holder din nummerering og dine momssatser korrekte. Du kan også diktere en faktura via Telegram eller WhatsApp: den bliver til et udkast og udstedes først, når du bekræfter den.",
+    "body": "Billanta udsteder fakturaer i ISDOC, udfylder kunden fra ARES og holder din nummerering og dine momssatser korrekte. Du kan også diktere en faktura direkte i appen: den bliver et udkast og udstedes først, når du har bekræftet den.",
+    "bodyChat": "Billanta udsteder fakturaer i ISDOC, udfylder kunden fra ARES og holder din nummerering og dine momssatser korrekte. Du kan også diktere en faktura via Telegram eller WhatsApp: den bliver til et udkast og udstedes først, når du bekræfter den.",
     "localNote": "ISDOC, ARES og momssatser fungerer ens i hele Tjekkiet og Slovakiet – også i {district}. Billanta kræver ingen lokal opsætning eller særskilt konto.",
     "cta": "Opret en gratis konto",
     "browseCta": "Se alle byer og kommuner i {region}",
@@ -6196,7 +6203,8 @@
       "source": "Oprettet via",
       "sources": {
         "manual": "Manuelt",
-        "ai": "AI (stemme, Telegram/WhatsApp)",
+        "ai": "AI (stemme, tekst)",
+        "aiChat": "AI (stemme, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Gentagen faktura",
         "import": "Import",
@@ -7108,21 +7116,49 @@
       },
       "voice": {
         "name": "Faktura med stemmen",
-        "title": "Opret fakturaer med stemmen via Telegram",
-        "description": "Diktér en faktura ind i din telefon. AI gør talebeskeden til et fakturaudkast, som du bare skal gennemse.",
-        "lead": "På farten og skal fakturere nogen? Send en talebesked, så venter udkastet i appen.",
+        "title": "Fakturaer med stemmen i appen",
+        "titleChat": "Opret fakturaer med stemmen via Telegram",
+        "description": "Diktér en faktura på din telefon eller computer. AI gør det, du siger, til et fakturaudkast, som du bare gennemser.",
+        "descriptionChat": "Diktér en faktura ind i din telefon. AI gør talebeskeden til et fakturaudkast, som du bare skal gennemse.",
+        "lead": "På farten og skal fakturere? Åbn fakturaformularen, tryk på mikrofonen, og sig det. Udkastet er klar på få sekunder.",
+        "leadChat": "På farten og skal fakturere nogen? Send en talebesked, så venter udkastet i appen.",
         "points": [
+          "Diktering direkte i fakturaformularen, på telefon og computer",
+          "AI finder kundens navn, linjer, antal og priser",
+          "Der laves et udkast – intet udstedes eller sendes uden din gennemgang",
+          "Talegenkendelse på appens sprog"
+        ],
+        "pointsChat": [
           "Talebeskeder via en forbundet Telegram-konto",
           "AI finder kundens navn, varer, antal og priser",
           "Der oprettes et udkast – intet udstedes eller sendes uden din gennemgang",
           "Lavet til tjekkisk og slovakisk tale"
         ],
         "steps": [
+          "Åbn en ny faktura, og tryk på Diktér i feltet Udfyld med AI.",
+          "Sig, hvem du fakturerer, og for hvad, og stop dikteringen.",
+          "Tjek den udfyldte kunde og linjerne, og udsted fakturaen."
+        ],
+        "stepsChat": [
           "En ejer eller administrator forbinder Telegram under Indstillinger → Telegram og WhatsApp.",
           "Send botten en talebesked: hvem du fakturerer, og for hvad.",
           "Åbn udkastet under Fakturaer, tjek kunden og varelinjerne, og udsted det."
         ],
         "faq": [
+          {
+            "q": "Kan en faktura gå ud uden min gennemgang?",
+            "a": "Nej. Dikteringen udfylder kun formularen. Intet gemmes, før du har gennemset den og gemt eller udstedt den."
+          },
+          {
+            "q": "Skal jeg tale formelt?",
+            "a": "Nej, almindelig tale er fint."
+          },
+          {
+            "q": "Bruger diktering AI-kreditter?",
+            "a": "Ja. Med Billantas AI koster hver udfyldning én kredit, ligesom skrevet tekst. Med din egen AI-nøgle er der ingen grænse."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Bliver en faktura sendt uden min gennemgang?",
             "a": "Nej. En talebesked opretter altid kun et udkast, som du bekræfter."
@@ -7137,6 +7173,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Hvad der sker med det, du siger",
+            "text": [
+              "Din browser laver talen om til tekst (Chrome, Edge og Safari kan det; i Firefox skriver du teksten). Kun den tekst går til vores AI, som finder det, en faktura skal bruge: kundens navn, CVR-nummeret, hvis du siger det, linjerne med antal og stykpris, momssatsen, hvis du nævner den, valutaen og forfaldsdatoen. Firmanummeret tjekkes i virksomhedsregistret.",
+              "Resultatet udfylder fakturaformularen. Tjek kunden, beløbene og forfaldsdatoen, og gem fakturaen som udkast eller udsted den med det samme."
+            ]
+          },
+          {
+            "title": "Hvad den ikke gør",
+            "text": [
+              "Dikteringen udsteder, nummererer eller sender aldrig en faktura. Udstedelse er altid et klik fra et menneske i appen. Uden konto kan du prøve den på dikteringssiden, som laver en pdf og ikke gemmer noget."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Hvad der sker med din talebesked",
             "text": [
@@ -8272,7 +8323,8 @@
       "run": "Udfyld",
       "remaining": "{remaining} af {limit} gratis forsøg tilbage",
       "applied": "Færdig, AI har udfyldt formularen. Tjek venligst oplysningerne.",
-      "exhausted": "Du har brugt dagens gratis AI-forsøg. Med en konto kan du bruge AI (også fra en talebesked på Telegram) hver dag.",
+      "exhausted": "Du har brugt dagens gratis AI-forsøg. Med en konto har du AI (også diktering) hver dag.",
+      "exhaustedChat": "Du har brugt dagens gratis AI-forsøg. Med en konto kan du bruge AI (også fra en talebesked på Telegram) hver dag.",
       "signupCta": "Opret en gratis konto",
       "errors": {
         "ai_guest_limit": "Du har brugt dine AI-forsøg for i dag.",
@@ -8301,8 +8353,10 @@
           "text": "Kontoudtog matches med fakturaer efter variabelt symbol."
         },
         "ai": {
-          "title": "AI og talebeskeder",
-          "text": "En faktura ud fra en sætning eller en talebesked på Telegram, udgifter ud fra et billede af kvitteringen."
+          "title": "AI og diktering",
+          "titleChat": "AI og talebeskeder",
+          "text": "En faktura ud fra en sætning eller en diktering, udgifter ud fra et foto af en kvittering.",
+          "textChat": "En faktura ud fra en sætning eller en talebesked på Telegram, udgifter ud fra et billede af kvitteringen."
         },
         "exports": {
           "title": "Eksport til din revisor",
@@ -9102,7 +9156,8 @@
       },
       "voice": {
         "label": "Faktura via stemme / besked",
-        "billanta": "Ja, Telegram og WhatsApp",
+        "billanta": "Ja, diktering i appen",
+        "billantaChat": "Ja, Telegram og WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9340,7 +9395,8 @@
           },
           {
             "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
-            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Fakturoid. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Fakturoid. Du kan diktere en faktura direkte i appen på alle planer, også den gratis. AI laver et udkast, og du udsteder det selv.",
+            "aChat": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Fakturoid. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
           }
         ]
       },
@@ -9393,7 +9449,8 @@
           },
           {
             "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
-            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har iDoklad. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har iDoklad. Du kan diktere en faktura direkte i appen på alle planer, også den gratis. AI laver et udkast, og du udsteder det selv.",
+            "aChat": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har iDoklad. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
           }
         ]
       },
@@ -9402,6 +9459,12 @@
         "title": "Billanta eller SuperFaktura?",
         "lead": "SuperFaktura kommer fra Slovakiet og har også en tjekkisk version. Billanta er en nyere faktureringsapp til begge lande med AI inkluderet. Hvor adskiller de sig, og hvornår er hver af dem det værd?",
         "suitsUs": [
+          "Du fakturerer mere end fem kunder og vil ikke betale med det samme.",
+          "Du vil have gentagne fakturaer uden en højere plan.",
+          "Du har brug for API'et på en almindelig betalt plan, ikke kun den øverste.",
+          "Du vil diktere en faktura på telefonen."
+        ],
+        "suitsUsChat": [
           "Du fakturerer mere end fem kunder og vil ikke betale med det samme.",
           "Du vil have gentagne fakturaer uden en højere plan.",
           "Du har brug for API'et på en almindelig betalt plan, ikke kun den øverste.",
@@ -9442,7 +9505,8 @@
           },
           {
             "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
-            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har SuperFaktura. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har SuperFaktura. Du kan diktere en faktura direkte i appen på alle planer, også den gratis. AI laver et udkast, og du udsteder det selv.",
+            "aChat": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har SuperFaktura. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
           },
           {
             "q": "Sender Billanta rykkere?",
@@ -9495,7 +9559,8 @@
           },
           {
             "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
-            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Vyfakturuj. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Vyfakturuj. Du kan diktere en faktura direkte i appen på alle planer, også den gratis. AI laver et udkast, og du udsteder det selv.",
+            "aChat": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Vyfakturuj. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
           },
           {
             "q": "Kan Billanta fakturere i udenlandsk valuta?",
@@ -9552,7 +9617,8 @@
           },
           {
             "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
-            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne. Du kan diktere en faktura direkte i appen på alle planer, også den gratis. AI laver et udkast, og du udsteder det selv.",
+            "aChat": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
           }
         ]
       },
@@ -9561,6 +9627,13 @@
         "title": "Billanta eller KROS Fakturácia?",
         "lead": "KROS Fakturácia er faktureringsprogrammet fra KROS, et slovakisk firma, der også laver regnskabsprogrammer. Billanta er en nyere faktureringsapp til Slovakiet og Tjekkiet med AI inkluderet. Hvor adskiller de sig, og hvornår giver hver af dem mening?",
         "suitsUs": [
+          "Du er momsregistreret og vil starte gratis. KROS' gratisplan er kun for ikke-momsregistrerede.",
+          "Du fakturerer mere end fem kunder og vil ikke betale med det samme.",
+          "Du vil have gentagne fakturaer og API'et med i planens pris, ikke som tilkøb.",
+          "Du vil have den slovakiske momsangivelse, kontrolerklæring og EU-salgsliste udarbejdet direkte fra dine fakturaer.",
+          "Du vil diktere en faktura på telefonen."
+        ],
+        "suitsUsChat": [
           "Du er momsregistreret og vil starte gratis. KROS' gratisplan er kun for ikke-momsregistrerede.",
           "Du fakturerer mere end fem kunder og vil ikke betale med det samme.",
           "Du vil have gentagne fakturaer og API'et med i planens pris, ikke som tilkøb.",
@@ -9602,7 +9675,8 @@
           },
           {
             "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
-            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne. Du kan diktere en faktura direkte i appen på alle planer, også den gratis. AI laver et udkast, og du udsteder det selv.",
+            "aChat": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
           },
           {
             "q": "Udarbejder Billanta de slovakiske momsangivelser?",
@@ -9615,6 +9689,13 @@
         "title": "Billanta eller Billdu?",
         "lead": "Billdu er en slovakisk faktureringsapp bygget primært til mobilen, som også bruges i udlandet. Billanta er en nyere faktureringsapp til Slovakiet og Tjekkiet med AI inkluderet. Hvor adskiller de sig, og hvornår giver hver af dem mening?",
         "suitsUs": [
+          "Du vil fakturere gratis for altid, ikke kun i en prøveperiode.",
+          "Du har mere end ti kunder og vil ikke have en højere plan bare af den grund.",
+          "Du vil have gentagne fakturaer og API'et uden den øverste plan.",
+          "Du vil have matchning af bankbetalinger, PAY by square og den slovakiske momsangivelse med kontrolerklæring.",
+          "Du vil diktere en faktura på telefonen."
+        ],
+        "suitsUsChat": [
           "Du vil fakturere gratis for altid, ikke kun i en prøveperiode.",
           "Du har mere end ti kunder og vil ikke have en højere plan bare af den grund.",
           "Du vil have gentagne fakturaer og API'et uden den øverste plan.",
@@ -9660,7 +9741,8 @@
           },
           {
             "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
-            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Billdu. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Billdu. Du kan diktere en faktura direkte i appen på alle planer, også den gratis. AI laver et udkast, og du udsteder det selv.",
+            "aChat": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Billdu. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
           }
         ]
       }
@@ -14039,8 +14121,10 @@
             "text": "Kontrol af momsnummer i VIES og omvendt betalingspligt på fakturaen."
           },
           {
-            "title": "Faktura fra en talebesked",
-            "text": "Indtal den på Telegram eller WhatsApp. Billanta laver et udkast, og du tjekker det."
+            "title": "Faktura med stemmen",
+            "titleChat": "Faktura fra en talebesked",
+            "text": "Diktér den i appen. Billanta laver udkastet, du tjekker det.",
+            "textChat": "Indtal den på Telegram eller WhatsApp. Billanta laver et udkast, og du tjekker det."
           }
         ]
       },
@@ -17051,6 +17135,11 @@
           "Rykkere, det ugentlige overblik og forfaldne totaler i e-mails udelader beløbet"
         ],
         "how": [
+          "Hver linje krypteres i din browser som én helhed: antal, pris, momssats og rabat. Dokumenttotalerne får deres egen kuvert. Alt under dokumentets nøgle, så kundelinket også åbner dem.",
+          "Serveren gemmer nuller i stedet for tallene, så ingen af dens summer indeholder et reelt beløb.",
+          "Tidligere dokumenter forbliver læsbare, indtil du krypterer dem med knappen Kryptér eksisterende beløb."
+        ],
+        "howChat": [
           "Hver linje krypteres i din browser som én helhed: antal, pris, momssats og rabat. Dokumenttotalerne får deres egen kuvert. Alt under dokumentets nøgle, så kundelinket også åbner dem.",
           "Serveren gemmer nuller i stedet for tallene, så ingen af dens summer indeholder et reelt beløb.",
           "Dokumenter fra AI (Telegram, WhatsApp) beholder læsbare beløb, indtil du gemmer dem i editoren.",

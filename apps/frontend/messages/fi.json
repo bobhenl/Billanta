@@ -111,8 +111,10 @@
         "description": "Laskut ISDOC-muodossa valmiina kirjanpitäjälle ja veroviranomaisille – ei käsin uudelleen syöttämistä."
       },
       "aiVoice": {
-        "title": "Lasku ääniviestistä",
-        "description": "Lähetä ääniviesti Telegramissa tai WhatsAppissa, niin tekoäly valmistelee luonnoksen tarkistettavaksi."
+        "title": "Sanele lasku",
+        "titleChat": "Lasku ääniviestistä",
+        "description": "Sanele lasku sovelluksessa, niin tekoäly valmistelee luonnoksen tarkistettavaksi.",
+        "descriptionChat": "Lähetä ääniviesti Telegramissa tai WhatsAppissa, niin tekoäly valmistelee luonnoksen tarkistettavaksi."
       },
       "compliance": {
         "title": "Pakollisten tietojen tarkistus",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Sanele tai kirjoita",
-          "description": "Ääniviesti Telegramissa tai WhatsAppissa, kuva kuitista tai yksi lause. Tekoäly täyttää asiakkaan tiedot ARES-rekisteristä ja laskurivit.",
+          "description": "Sanelu sovelluksessa, kuva kuitista tai yksi lause. Tekoäly täyttää asiakkaan ARESista ja rivit.",
+          "descriptionChat": "Ääniviesti Telegramissa tai WhatsAppissa, kuva kuitista tai yksi lause. Tekoäly täyttää asiakkaan tiedot ARES-rekisteristä ja laskurivit.",
           "highlight": "Tekoäly myös ilmaispaketissa"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Voinko sanella laskun?",
-          "a": "Kyllä. Lähetä ääniviesti Telegramissa tai WhatsAppissa, niin tekoäly valmistelee siitä laskuluonnoksen. Lasku on lopullinen vasta, kun olet itse tarkistanut ja vahvistanut sen."
+          "a": "Kyllä. Napauta laskulomakkeessa mikrofonia ja kerro, kenelle ja mistä laskutat. Tekoäly täyttää siitä luonnoksen. Lasku on lopullinen vasta, kun olet itse tarkistanut ja lähettänyt sen.",
+          "aChat": "Kyllä. Lähetä ääniviesti Telegramissa tai WhatsAppissa, niin tekoäly valmistelee siitä laskuluonnoksen. Lasku on lopullinen vasta, kun olet itse tarkistanut ja vahvistanut sen."
         },
         "data": {
           "q": "Mitä tiedoilleni tapahtuu?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Yhdistetyt kanavat",
       "description": "Luo laskuja ääniviestillä Telegramista.",
+      "unavailable": "Chat-sovellusten yhdistäminen ei ole vielä käytettävissä. Voit sanella laskun suoraan laskulomakkeessa.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Yhdistetty",
@@ -5145,7 +5150,8 @@
     "title": "Tietoa Billantasta",
     "lead": "Billanta on verkkolaskutustyökalu freelancereille ja pienyrityksille. Se sai alkunsa Tšekissä ja Slovakiassa, ja se rakentuu niille avoimille standardeille, joihin paikallinen laskutus jo perustuu. Nyt se on avoinna yrityksille 20 muusta maasta.",
     "whatTitle": "Mitä Billanta tekee",
-    "whatBody": "Billanta laatii laskut maasi ALV-kannoilla ja verotunnisteilla, pitää numeroinnin johdonmukaisena, kohdistaa pankkimaksut ja muistuttaa asiakkaita, jotka eivät ole maksaneet. Voit myös sanella laskun Telegramissa tai WhatsAppissa: ääniviestistä tulee luonnos, ja se vahvistetaan vasta, kun hyväksyt sen. Tšekkiläiset ja slovakialaiset yritykset saavat lisäksi ISDOC-viennin ja yritystiedot ARES- ja RPO-rekistereistä.",
+    "whatBody": "Billanta laatii laskut maasi ALV-kannoilla ja verotunnisteilla, pitää numeroinnin johdonmukaisena, kohdistaa pankkimaksut ja muistuttaa asiakkaita, jotka eivät ole maksaneet. Voit myös sanella laskun suoraan sovelluksessa: tekoäly valmistelee luonnoksen, ja lasku laaditaan vasta, kun vahvistat sen. Tšekkiläiset ja slovakialaiset yritykset saavat lisäksi ISDOC-viennin ja yritystiedot ARES- ja RPO-rekistereistä.",
+    "whatBodyChat": "Billanta laatii laskut maasi ALV-kannoilla ja verotunnisteilla, pitää numeroinnin johdonmukaisena, kohdistaa pankkimaksut ja muistuttaa asiakkaita, jotka eivät ole maksaneet. Voit myös sanella laskun Telegramissa tai WhatsAppissa: ääniviestistä tulee luonnos, ja se vahvistetaan vasta, kun hyväksyt sen. Tšekkiläiset ja slovakialaiset yritykset saavat lisäksi ISDOC-viennin ja yritystiedot ARES- ja RPO-rekistereistä.",
     "whoTitle": "Kenelle se on tarkoitettu",
     "whoBody": "Teemme sitä freelancereille ja pienyrityksille, jotka hoitavat laskutuksensa itse asiakastapaamisten välissä, emme talousosastolle, jolla on oma IT-tiimi.",
     "whyTitle": "Miksi teimme tämän",
@@ -5205,7 +5211,8 @@
     "breadcrumbBrowse": "Kaupungit ja kunnat",
     "heading": "Laskutusohjelma – {name}",
     "lead": "Laadi laskuja, seuraa ALV:tä ja vie tiedot ISDOC-muodossa – teitpä liiketoimintaa paikassa {name} tai missä tahansa muualla Tšekissä ja Slovakiassa.",
-    "body": "Billanta laatii laskut ISDOC-muodossa, hakee asiakkaan tiedot ARES-rekisteristä ja pitää numeroinnin ja ALV-kannat oikeina. Voit myös sanella laskun Telegramissa tai WhatsAppissa: siitä tulee luonnos, joka vahvistetaan vasta, kun hyväksyt sen.",
+    "body": "Billanta laatii laskut ISDOC-muodossa, hakee asiakkaan tiedot ARES-rekisteristä ja pitää numeroinnin ja ALV-kannat oikeina. Voit myös sanella laskun suoraan sovelluksessa: siitä tulee luonnos, joka laaditaan vasta vahvistuksesi jälkeen.",
+    "bodyChat": "Billanta laatii laskut ISDOC-muodossa, hakee asiakkaan tiedot ARES-rekisteristä ja pitää numeroinnin ja ALV-kannat oikeina. Voit myös sanella laskun Telegramissa tai WhatsAppissa: siitä tulee luonnos, joka vahvistetaan vasta, kun hyväksyt sen.",
     "localNote": "ISDOC, ARES ja ALV-kannat toimivat samalla tavalla koko Tšekissä ja Slovakiassa – myös piirissä {district}. Billanta ei vaadi paikallisia asetuksia eikä erillistä tiliä.",
     "cta": "Luo ilmainen tili",
     "browseCta": "Näytä kaikki kaupungit ja kunnat – alue {region}",
@@ -6196,7 +6203,8 @@
       "source": "Luotu",
       "sources": {
         "manual": "Käsin",
-        "ai": "Tekoäly (ääni, Telegram/WhatsApp)",
+        "ai": "Tekoäly (ääni, teksti)",
+        "aiChat": "Tekoäly (ääni, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Toistuva lasku",
         "import": "Tuonti",
@@ -7108,21 +7116,49 @@
       },
       "voice": {
         "name": "Lasku äänellä",
-        "title": "Luo laskuja äänellä Telegramin kautta",
-        "description": "Sanele lasku puhelimeesi. Tekoäly muuttaa ääniviestin laskuluonnokseksi, jonka vain tarkistat.",
-        "lead": "Liikkeellä ja pitää laskuttaa? Lähetä ääniviesti, niin luonnos odottaa sovelluksessa.",
+        "title": "Laskut äänellä sovelluksessa",
+        "titleChat": "Luo laskuja äänellä Telegramin kautta",
+        "description": "Sanele lasku puhelimeen tai tietokoneelle. Tekoäly tekee sanomastasi laskuluonnoksen, jonka vain tarkistat.",
+        "descriptionChat": "Sanele lasku puhelimeesi. Tekoäly muuttaa ääniviestin laskuluonnokseksi, jonka vain tarkistat.",
+        "lead": "Liikkeellä ja pitää laskuttaa? Avaa laskulomake, napauta mikrofonia ja sano se. Luonnos on valmis sekunneissa.",
+        "leadChat": "Liikkeellä ja pitää laskuttaa? Lähetä ääniviesti, niin luonnos odottaa sovelluksessa.",
         "points": [
+          "Sanelu suoraan laskulomakkeessa, puhelimella ja tietokoneella",
+          "Tekoäly poimii asiakkaan nimen, rivit, määrät ja hinnat",
+          "Syntyy luonnos – mitään ei laadita eikä lähetetä ilman tarkistustasi",
+          "Puheentunnistus sovelluksen kielellä"
+        ],
+        "pointsChat": [
           "Ääniviestit yhdistetyn Telegram-tilin kautta",
           "Tekoäly poimii asiakkaan nimen, rivit, määrät ja hinnat",
           "Se luo luonnoksen – mitään ei vahvisteta tai lähetetä ilman tarkistustasi",
           "Tehty tšekin- ja slovakinkieliselle puheelle"
         ],
         "steps": [
+          "Avaa uusi lasku ja napauta Esitäytä tekoälyllä -kentässä Sanele.",
+          "Kerro, kenelle ja mistä laskutat, ja lopeta sanelu.",
+          "Tarkista täytetty asiakas ja rivit ja laadi lasku."
+        ],
+        "stepsChat": [
           "Omistaja tai ylläpitäjä yhdistää Telegramin kohdassa Asetukset → Telegram & WhatsApp.",
           "Lähetä botille ääniviesti: ketä laskutat ja mistä.",
           "Avaa luonnos Laskut-osiossa, tarkista asiakas ja rivit ja vahvista lasku."
         ],
         "faq": [
+          {
+            "q": "Lähteekö lasku ilman tarkistustani?",
+            "a": "Ei. Sanelu vain täyttää lomakkeen. Mitään ei tallenneta ennen kuin tarkistat sen ja tallennat tai laadit sen."
+          },
+          {
+            "q": "Pitääkö puhua kirjakieltä?",
+            "a": "Ei, arkikieli riittää."
+          },
+          {
+            "q": "Kuluttaako sanelu tekoälykrediittejä?",
+            "a": "Kyllä. Billantan tekoälyllä jokainen täyttö kuluttaa yhden krediitin, kuten kirjoitettu teksti. Omalla tekoälyavaimella rajaa ei ole."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Lähteekö lasku ilman tarkistustani?",
             "a": "Ei. Ääniviesti luo aina vain luonnoksen, jonka sinä vahvistat."
@@ -7137,6 +7173,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Mitä sanomallesi tapahtuu",
+            "text": [
+              "Selaimesi muuttaa puheen tekstiksi (Chrome, Edge ja Safari osaavat sen; Firefoxissa kirjoita teksti). Vain tämä teksti menee tekoälyllemme, joka poimii siitä, mitä lasku tarvitsee: asiakkaan nimen, Y-tunnuksen, jos sanot sen, rivit määrineen ja yksikköhintoineen, ALV-kannan, jos mainitset sen, valuutan ja eräpäivän. Yritystunnus tarkistetaan kaupparekisteristä.",
+              "Tulos täyttää laskulomakkeen. Tarkista asiakas, summat ja eräpäivä ja tallenna lasku luonnoksena tai laadi se heti."
+            ]
+          },
+          {
+            "title": "Mitä se ei tee",
+            "text": [
+              "Sanelu ei koskaan laadi, numeroi eikä lähetä laskua. Laatiminen on aina ihmisen napsautus sovelluksessa. Ilman tiliä voit kokeilla sitä saneluiden sivulla, joka tekee PDF:n eikä tallenna mitään."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Mitä ääniviestillesi tapahtuu",
             "text": [
@@ -8272,7 +8323,8 @@
       "run": "Täytä",
       "remaining": "{remaining}/{limit} ilmaista yritystä jäljellä",
       "applied": "Valmis, tekoäly täytti lomakkeen. Tarkista tiedot.",
-      "exhausted": "Olet käyttänyt tämän päivän ilmaiset tekoälyyritykset. Tilin kanssa tekoäly (myös Telegramin ääniviestistä) on käytettävissä joka päivä.",
+      "exhausted": "Olet käyttänyt tämän päivän ilmaiset tekoälykokeilut. Tilin kanssa tekoäly (myös sanelu) on käytössäsi joka päivä.",
+      "exhaustedChat": "Olet käyttänyt tämän päivän ilmaiset tekoälyyritykset. Tilin kanssa tekoäly (myös Telegramin ääniviestistä) on käytettävissä joka päivä.",
       "signupCta": "Luo ilmainen tili",
       "errors": {
         "ai_guest_limit": "Olet käyttänyt tämän päivän tekoälyyritykset.",
@@ -8301,8 +8353,10 @@
           "text": "Tiliotteet kohdistetaan laskuihin viitenumeron (VS) perusteella."
         },
         "ai": {
-          "title": "Tekoäly ja ääniviestit",
-          "text": "Lasku yhdestä lauseesta tai Telegramin ääniviestistä, kulut kuitin valokuvasta."
+          "title": "Tekoäly ja sanelu",
+          "titleChat": "Tekoäly ja ääniviestit",
+          "text": "Lasku yhdestä lauseesta tai sanelusta, kulut kuitin kuvasta.",
+          "textChat": "Lasku yhdestä lauseesta tai Telegramin ääniviestistä, kulut kuitin valokuvasta."
         },
         "exports": {
           "title": "Viennit kirjanpitäjälle",
@@ -9102,7 +9156,8 @@
       },
       "voice": {
         "label": "Lasku äänellä tai viestillä",
-        "billanta": "Kyllä, Telegram ja WhatsApp",
+        "billanta": "Kyllä, sanelu sovelluksessa",
+        "billantaChat": "Kyllä, Telegram ja WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9340,7 +9395,8 @@
           },
           {
             "q": "Voinko laskuttaa Billantalla puhelimesta, jopa äänellä?",
-            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; Fakturoidilla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
+            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; Fakturoidilla on. Voit sanella laskun suoraan sovelluksessa kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse.",
+            "aChat": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; Fakturoidilla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
           }
         ]
       },
@@ -9393,7 +9449,8 @@
           },
           {
             "q": "Voinko laskuttaa Billantalla puhelimesta, jopa äänellä?",
-            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; iDokladilla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
+            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; iDokladilla on. Voit sanella laskun suoraan sovelluksessa kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse.",
+            "aChat": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; iDokladilla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
           }
         ]
       },
@@ -9402,6 +9459,12 @@
         "title": "Billanta vai SuperFaktura?",
         "lead": "SuperFaktura on lähtöisin Slovakiasta, ja siitä on myös tšekkiläinen versio. Billanta on uudempi laskutusohjelma molempiin maihin, ja tekoäly kuuluu hintaan. Missä ne eroavat ja milloin kumpikin kannattaa?",
         "suitsUs": [
+          "Laskutat useampaa kuin viittä asiakasta etkä halua maksaa heti.",
+          "Haluat toistuvat laskut ilman ylempää pakettia.",
+          "Tarvitset API:n tavallisessa maksullisessa paketissa, et vain ylimmässä.",
+          "Haluat sanella laskun puhelimeen."
+        ],
+        "suitsUsChat": [
           "Laskutat useampaa kuin viittä asiakasta etkä halua maksaa heti.",
           "Haluat toistuvat laskut ilman ylempää pakettia.",
           "Tarvitset API:n tavallisessa maksullisessa paketissa, et vain ylimmässä.",
@@ -9442,7 +9505,8 @@
           },
           {
             "q": "Voinko laskuttaa Billantalla puhelimesta, jopa äänellä?",
-            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; SuperFakturalla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
+            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; SuperFakturalla on. Voit sanella laskun suoraan sovelluksessa kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse.",
+            "aChat": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; SuperFakturalla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
           },
           {
             "q": "Lähettääkö Billanta muistutuksia?",
@@ -9495,7 +9559,8 @@
           },
           {
             "q": "Voinko laskuttaa Billantalla puhelimesta, jopa äänellä?",
-            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; Vyfakturujlla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
+            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; Vyfakturujlla on. Voit sanella laskun suoraan sovelluksessa kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse.",
+            "aChat": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; Vyfakturujlla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
           },
           {
             "q": "Voiko Billantalla laskuttaa ulkomaan valuutassa?",
@@ -9552,7 +9617,8 @@
           },
           {
             "q": "Voinko laskuttaa Billantalla puhelimesta, jopa äänellä?",
-            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
+            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta. Voit sanella laskun suoraan sovelluksessa kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse.",
+            "aChat": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
           }
         ]
       },
@@ -9561,6 +9627,13 @@
         "title": "Billanta vai KROS Fakturácia?",
         "lead": "KROS Fakturácia on laskutusohjelma slovakialaiselta KROS-yhtiöltä, joka tekee myös kirjanpito-ohjelmia. Billanta on uudempi laskutusohjelma Slovakiaan ja Tšekkiin, ja tekoäly kuuluu hintaan. Missä ne eroavat ja milloin kumpikin on järkevä?",
         "suitsUs": [
+          "Olet ALV-velvollinen ja haluat aloittaa ilmaiseksi. KROSin ilmaispaketti on vain ei ALV-velvollisille.",
+          "Laskutat useampaa kuin viittä asiakasta etkä halua maksaa heti.",
+          "Haluat toistuvat laskut ja API:n paketin hintaan, et lisäosina.",
+          "Haluat Slovakian ALV-ilmoituksen, kontrolli-ilmoituksen ja yhteenvetoilmoituksen valmiiksi suoraan laskuistasi.",
+          "Haluat sanella laskun puhelimeen."
+        ],
+        "suitsUsChat": [
           "Olet ALV-velvollinen ja haluat aloittaa ilmaiseksi. KROSin ilmaispaketti on vain ei ALV-velvollisille.",
           "Laskutat useampaa kuin viittä asiakasta etkä halua maksaa heti.",
           "Haluat toistuvat laskut ja API:n paketin hintaan, et lisäosina.",
@@ -9602,7 +9675,8 @@
           },
           {
             "q": "Voinko laskuttaa Billantalla puhelimesta, jopa äänellä?",
-            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
+            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta. Voit sanella laskun suoraan sovelluksessa kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse.",
+            "aChat": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
           },
           {
             "q": "Valmisteleeko Billanta Slovakian ALV-ilmoitukset?",
@@ -9615,6 +9689,13 @@
         "title": "Billanta vai Billdu?",
         "lead": "Billdu on mobiili edellä suunniteltu slovakialainen laskutusohjelma, jota käytetään myös ulkomailla. Billanta on uudempi laskutusohjelma Slovakiaan ja Tšekkiin, ja tekoäly kuuluu hintaan. Missä ne eroavat ja milloin kumpikin on järkevä?",
         "suitsUs": [
+          "Haluat laskuttaa ilmaiseksi pysyvästi, et vain kokeilujakson ajan.",
+          "Sinulla on yli kymmenen asiakasta etkä halua ylempää pakettia pelkästään sen takia.",
+          "Haluat toistuvat laskut ja API:n ilman ylintä pakettia.",
+          "Haluat pankkimaksujen täsmäytyksen, PAY by square -maksun sekä Slovakian ALV-ilmoituksen kontrolli-ilmoituksineen.",
+          "Haluat sanella laskun puhelimeen."
+        ],
+        "suitsUsChat": [
           "Haluat laskuttaa ilmaiseksi pysyvästi, et vain kokeilujakson ajan.",
           "Sinulla on yli kymmenen asiakasta etkä halua ylempää pakettia pelkästään sen takia.",
           "Haluat toistuvat laskut ja API:n ilman ylintä pakettia.",
@@ -9660,7 +9741,8 @@
           },
           {
             "q": "Voinko laskuttaa Billantalla puhelimesta, jopa äänellä?",
-            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; Billdulla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
+            "a": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; Billdulla on. Voit sanella laskun suoraan sovelluksessa kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse.",
+            "aChat": "Kyllä. Billanta on verkkosovellus, jonka asennat iPhonen tai Android-puhelimen kotinäytölle. Sovelluskaupoissa sillä ei vielä ole natiivisovellusta; Billdulla on. Voit sanella laskun tai lähettää sen Telegram- tai WhatsApp-viestinä kaikissa paketeissa, myös ilmaisessa. Tekoäly valmistelee luonnoksen, ja sinä vahvistat sen itse."
           }
         ]
       }
@@ -14039,8 +14121,10 @@
             "text": "ALV-tunnisteen tarkistus VIES-järjestelmästä ja käännetty verovelvollisuus laskussa."
           },
           {
-            "title": "Lasku ääniviestistä",
-            "text": "Sanele se Telegramiin tai WhatsAppiin. Billanta tekee luonnoksen, sinä tarkistat sen."
+            "title": "Lasku äänellä",
+            "titleChat": "Lasku ääniviestistä",
+            "text": "Sanele se sovelluksessa. Billanta tekee luonnoksen, sinä tarkistat sen.",
+            "textChat": "Sanele se Telegramiin tai WhatsAppiin. Billanta tekee luonnoksen, sinä tarkistat sen."
           }
         ]
       },
@@ -17051,6 +17135,11 @@
           "Muistutukset, viikkokooste ja erääntyneiden summat sähköposteissa jättävät summan pois"
         ],
         "how": [
+          "Jokainen laskurivi salataan selaimessasi yhtenä kokonaisuutena: määrä, hinta, ALV-kanta ja alennus. Asiakirjan loppusummat saavat oman kuorensa. Kaikki asiakirjan avaimella, joten asiakaslinkki avaa myös ne.",
+          "Palvelin tallentaa lukujen sijaan nollia, joten mikään sen laskemista summista ei sisällä todellista summaa.",
+          "Aiemmat asiakirjat pysyvät luettavina, kunnes salaat ne painikkeella Salaa nykyiset summat."
+        ],
+        "howChat": [
           "Jokainen laskurivi salataan selaimessasi yhtenä kokonaisuutena: määrä, hinta, ALV-kanta ja alennus. Asiakirjan loppusummat saavat oman kuorensa. Kaikki asiakirjan avaimella, joten asiakaslinkki avaa myös ne.",
           "Palvelin tallentaa lukujen sijaan nollia, joten mikään sen laskemista summista ei sisällä todellista summaa.",
           "Tekoälyn luomissa asiakirjoissa (Telegram, WhatsApp) summat pysyvät luettavina, kunnes tallennat ne editorissa.",

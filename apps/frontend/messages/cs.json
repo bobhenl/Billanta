@@ -111,8 +111,10 @@
         "description": "Faktury ve formátu ISDOC připravené pro účetní i státní správu, bez ručního přepisování."
       },
       "aiVoice": {
-        "title": "Faktura z hlasové zprávy",
-        "description": "Pošlete hlasovku do Telegramu nebo WhatsAppu, AI připraví koncept ke kontrole."
+        "title": "Nadiktujte fakturu",
+        "titleChat": "Faktura z hlasové zprávy",
+        "description": "Nadiktujte fakturu v aplikaci, AI připraví koncept ke kontrole.",
+        "descriptionChat": "Pošlete hlasovku do Telegramu nebo WhatsAppu, AI připraví koncept ke kontrole."
       },
       "compliance": {
         "title": "Kontrola povinných údajů",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Nadiktujte nebo napište",
-          "description": "Hlasovka do Telegramu či WhatsAppu, fotka účtenky nebo jedna věta. AI doplní odběratele z ARES i položky.",
+          "description": "Diktování v aplikaci, fotka účtenky nebo jedna věta. AI doplní odběratele z ARES i položky.",
+          "descriptionChat": "Hlasovka do Telegramu či WhatsAppu, fotka účtenky nebo jedna věta. AI doplní odběratele z ARES i položky.",
           "highlight": "AI i v tarifu zdarma"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Můžu fakturu nadiktovat hlasem?",
-          "a": "Ano. Pošlete hlasovou zprávu přes Telegram nebo WhatsApp a umělá inteligence z ní připraví koncept faktury. Konečná je teprve tehdy, když ji sami zkontrolujete a potvrdíte."
+          "a": "Ano. Ve formuláři faktury klepněte na mikrofon a řekněte, komu a za co fakturujete. AI z toho připraví koncept. Konečná je faktura teprve tehdy, když ji sami zkontrolujete a vystavíte.",
+          "aChat": "Ano. Pošlete hlasovou zprávu přes Telegram nebo WhatsApp a umělá inteligence z ní připraví koncept faktury. Konečná je teprve tehdy, když ji sami zkontrolujete a potvrdíte."
         },
         "data": {
           "q": "Co se stane s mými daty?",
@@ -1609,6 +1613,7 @@
     "channels": {
       "title": "Propojené kanály",
       "description": "Vytvářejte faktury hlasovou zprávou z Telegramu.",
+      "unavailable": "Propojení s chatovacími aplikacemi zatím není k dispozici. Fakturu můžete nadiktovat přímo ve formuláři faktury.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Propojeno",
@@ -3046,7 +3051,7 @@
         },
         "draft_ready": {
           "label": "Nový návrh ke kontrole",
-          "hint": "AI připravila fakturu z hlasovky nebo zprávy (Telegram, WhatsApp), nebo pravidelná faktura nechala koncept, a čeká na schválení."
+          "hint": "AI připravila fakturu z hlasovky nebo zprávy, nebo pravidelná faktura nechala koncept, a čeká na schválení."
         },
         "bank_import": {
           "label": "Import bankovního výpisu",
@@ -5212,7 +5217,8 @@
     "title": "O Billantě",
     "lead": "Billanta je online fakturace pro OSVČ a malé firmy. Vznikla v Česku a na Slovensku nad otevřenými standardy, na kterých tu fakturace už běží, a dnes ji mohou používat i firmy z dalších 20 zemí.",
     "whatTitle": "Co Billanta dělá",
-    "whatBody": "Billanta vystavuje faktury se sazbami DPH a daňovými čísly vaší země, hlídá číselné řady, páruje platby z banky a upomene odběratele, kteří neplatí. Fakturu můžete i nadiktovat přes Telegram nebo WhatsApp: z hlasovky vznikne návrh a vystavená je až ve chvíli, kdy ji potvrdíte. České a slovenské firmy mají navíc export do ISDOC a údaje z registrů ARES a RPO.",
+    "whatBody": "Billanta vystavuje faktury se sazbami DPH a daňovými čísly vaší země, hlídá číselné řady, páruje platby z banky a upomene odběratele, kteří neplatí. Fakturu můžete i nadiktovat přímo v aplikaci: AI připraví návrh a vystavená je až ve chvíli, kdy ji potvrdíte. České a slovenské firmy mají navíc export do ISDOC a údaje z registrů ARES a RPO.",
+    "whatBodyChat": "Billanta vystavuje faktury se sazbami DPH a daňovými čísly vaší země, hlídá číselné řady, páruje platby z banky a upomene odběratele, kteří neplatí. Fakturu můžete i nadiktovat přes Telegram nebo WhatsApp: z hlasovky vznikne návrh a vystavená je až ve chvíli, kdy ji potvrdíte. České a slovenské firmy mají navíc export do ISDOC a údaje z registrů ARES a RPO.",
     "whoTitle": "Pro koho je Billanta",
     "whoBody": "Stavíme ji pro OSVČ a malé firmy, které si fakturují samy mezi schůzkami, ne pro účetní oddělení s vlastním IT.",
     "whyTitle": "Proč jsme to postavili",
@@ -5272,7 +5278,8 @@
     "breadcrumbBrowse": "Města a obce",
     "heading": "{name}: fakturace pro živnostníky a firmy",
     "lead": "{name} i kdekoli jinde v Česku a na Slovensku: vystavujte faktury, hlídejte DPH a exportujte do ISDOC.",
-    "body": "Billanta vystavuje faktury v ISDOC, načte údaje o odběrateli z ARES a hlídá číselné řady i sazby DPH. Fakturu můžete i nadiktovat přes Telegram nebo WhatsApp: vznikne návrh a vystavená je až po vašem potvrzení.",
+    "body": "Billanta vystavuje faktury v ISDOC, načte údaje o odběrateli z ARES a hlídá číselné řady i sazby DPH. Fakturu můžete i nadiktovat přímo v aplikaci: vznikne návrh a vystavená je až po vašem potvrzení.",
+    "bodyChat": "Billanta vystavuje faktury v ISDOC, načte údaje o odběrateli z ARES a hlídá číselné řady i sazby DPH. Fakturu můžete i nadiktovat přes Telegram nebo WhatsApp: vznikne návrh a vystavená je až po vašem potvrzení.",
     "localNote": "ISDOC, ARES i sazby DPH platí stejně po celém Česku a na Slovensku – {district} nevyjímaje. Billanta nevyžaduje žádné místní nastavení ani nový účet navíc.",
     "cta": "Založit účet zdarma",
     "browseCta": "Všechna města a obce – {region} →",
@@ -6267,7 +6274,8 @@
       "source": "Vznik",
       "sources": {
         "manual": "Ručně",
-        "ai": "AI (hlas, Telegram/WhatsApp)",
+        "ai": "AI (hlas, text)",
+        "aiChat": "AI (hlas, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Pravidelná faktura",
         "import": "Import",
@@ -7184,21 +7192,49 @@
       },
       "voice": {
         "name": "Faktura hlasem",
-        "title": "Vystavení faktury hlasem přes Telegram",
-        "description": "Namluvte fakturu do telefonu. Umělá inteligence z hlasové zprávy připraví koncept faktury, který jen zkontrolujete.",
-        "lead": "Jste na cestě a potřebujete vystavit fakturu? Pošlete hlasovou zprávu a koncept bude čekat v aplikaci.",
+        "title": "Vystavení faktury hlasem v aplikaci",
+        "titleChat": "Vystavení faktury hlasem přes Telegram",
+        "description": "Nadiktujte fakturu do telefonu nebo počítače. Umělá inteligence z toho, co řeknete, připraví koncept faktury, který jen zkontrolujete.",
+        "descriptionChat": "Namluvte fakturu do telefonu. Umělá inteligence z hlasové zprávy připraví koncept faktury, který jen zkontrolujete.",
+        "lead": "Jste na cestě a potřebujete vystavit fakturu? Otevřete formulář faktury, klepněte na mikrofon a řekněte to. Koncept je hotový za pár vteřin.",
+        "leadChat": "Jste na cestě a potřebujete vystavit fakturu? Pošlete hlasovou zprávu a koncept bude čekat v aplikaci.",
         "points": [
+          "Diktování přímo ve formuláři faktury, v telefonu i v počítači",
+          "AI z něj vytáhne jméno odběratele, položky, množství a ceny",
+          "Vznikne koncept – bez vaší kontroly se nic nevystaví ani neodešle",
+          "Rozpoznávání řeči v jazyce aplikace"
+        ],
+        "pointsChat": [
           "Hlasové zprávy přes propojený účet v Telegramu",
           "AI z nich vytáhne jméno odběratele, položky, množství a ceny",
           "Vznikne koncept – bez vaší kontroly se nic nevystaví ani neodešle",
           "Počítá s češtinou a slovenštinou"
         ],
         "steps": [
+          "Otevřete novou fakturu a v poli Předvyplnit pomocí AI klepněte na Nadiktovat.",
+          "Řekněte, komu a za co fakturujete, a diktování ukončete.",
+          "Zkontrolujte doplněného odběratele a položky a fakturu vystavte."
+        ],
+        "stepsChat": [
           "Majitel nebo správce propojí Telegram v Nastavení → Telegram a WhatsApp.",
           "Pošlete botovi hlasovou zprávu: komu a za co fakturujete.",
           "Otevřete koncept ve Fakturách, zkontrolujte odběratele a položky a fakturu vystavte."
         ],
         "faq": [
+          {
+            "q": "Odejde faktura bez mé kontroly?",
+            "a": "Ne. Diktování jen vyplní formulář. Nic se neuloží, dokud ho nezkontrolujete a neuložíte nebo nevystavíte."
+          },
+          {
+            "q": "Musím mluvit spisovně?",
+            "a": "Ne, stačí běžná řeč."
+          },
+          {
+            "q": "Spotřebuje diktování AI kredity?",
+            "a": "Ano. S AI od Billanty stojí každé vyplnění jeden kredit, stejně jako napsaný text. S vlastním AI klíčem je bez omezení."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Odejde faktura bez mé kontroly?",
             "a": "Ne. Z hlasové zprávy vznikne vždy jen koncept, který potvrdíte."
@@ -7213,6 +7249,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Co se s diktátem stane",
+            "text": [
+              "Řeč převede na text váš prohlížeč (umí to Chrome, Edge a Safari, ve Firefoxu text napište). K naší AI jde jen tento text a ta z něj vytáhne, co faktura potřebuje: jméno odběratele, jeho IČO, pokud ho řeknete, položky s množstvím a jednotkovou cenou, sazbu DPH, pokud ji zmíníte, měnu a splatnost. IČO aplikace ověří v registru ARES.",
+              "Výsledek vyplní formulář faktury. Zkontrolujte odběratele, částky a splatnost a fakturu uložte jako koncept, nebo ji rovnou vystavte."
+            ]
+          },
+          {
+            "title": "Co neumí",
+            "text": [
+              "Diktování fakturu nikdy nevystaví, neočísluje ani neodešle. Vystavení je vždy kliknutí člověka v aplikaci. Bez účtu si ho vyzkoušíte na stránce pro diktování faktury, která vytvoří PDF a nic neukládá."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Co se s hlasovou zprávou stane",
             "text": [
@@ -8348,7 +8399,8 @@
       "run": "Vyplnit",
       "remaining": "Zbývá {remaining} z {limit} zdarma",
       "applied": "Hotovo, AI vyplnila formulář. Zkontrolujte prosím údaje.",
-      "exhausted": "Pokusy s AI zdarma jsou pro dnešek vyčerpané. S účtem máte AI (i z hlasové zprávy na Telegramu) k dispozici každý den.",
+      "exhausted": "Pokusy s AI zdarma jsou pro dnešek vyčerpané. S účtem máte AI (i diktování) k dispozici každý den.",
+      "exhaustedChat": "Pokusy s AI zdarma jsou pro dnešek vyčerpané. S účtem máte AI (i z hlasové zprávy na Telegramu) k dispozici každý den.",
       "signupCta": "Založit účet zdarma",
       "errors": {
         "ai_guest_limit": "Vyčerpali jste pokusy s AI na dnešek.",
@@ -8377,8 +8429,10 @@
           "text": "Výpis z banky spárujeme s fakturami podle variabilního symbolu."
         },
         "ai": {
-          "title": "AI a hlasové zprávy",
-          "text": "Fakturu z věty nebo z hlasovky na Telegramu, výdaje z fotky účtenky."
+          "title": "AI a diktování",
+          "titleChat": "AI a hlasové zprávy",
+          "text": "Fakturu z věty nebo z diktátu, výdaje z fotky účtenky.",
+          "textChat": "Fakturu z věty nebo z hlasovky na Telegramu, výdaje z fotky účtenky."
         },
         "exports": {
           "title": "Exporty pro účetní",
@@ -9178,7 +9232,8 @@
       },
       "voice": {
         "label": "Faktura hlasem / zprávou",
-        "billanta": "Ano, i Telegram a WhatsApp",
+        "billanta": "Ano, diktování v aplikaci",
+        "billantaChat": "Ano, i Telegram a WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9416,7 +9471,8 @@
           },
           {
             "q": "Dá se v Billantě fakturovat z mobilu, i hlasem?",
-            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to Fakturoid má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
+            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to Fakturoid má. Fakturu můžete nadiktovat přímo v aplikaci, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy.",
+            "aChat": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to Fakturoid má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
           }
         ]
       },
@@ -9469,7 +9525,8 @@
           },
           {
             "q": "Dá se v Billantě fakturovat z mobilu, i hlasem?",
-            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to iDoklad má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
+            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to iDoklad má. Fakturu můžete nadiktovat přímo v aplikaci, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy.",
+            "aChat": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to iDoklad má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
           }
         ]
       },
@@ -9478,6 +9535,12 @@
         "title": "Billanta, nebo SuperFaktura?",
         "lead": "SuperFaktura pochází ze Slovenska a má i českou verzi. Billanta je novější fakturace pro Česko i Slovensko s AI v ceně. Kde se liší a kdy se vyplatí která?",
         "suitsUs": [
+          "Fakturujete víc než pěti odběratelům a nechcete hned platit.",
+          "Opakované faktury chcete i bez vyššího tarifu.",
+          "API potřebujete v běžném placeném tarifu, ne až v nejvyšším.",
+          "Chcete fakturu nadiktovat do telefonu."
+        ],
+        "suitsUsChat": [
           "Fakturujete víc než pěti odběratelům a nechcete hned platit.",
           "Opakované faktury chcete i bez vyššího tarifu.",
           "API potřebujete v běžném placeném tarifu, ne až v nejvyšším.",
@@ -9518,7 +9581,8 @@
           },
           {
             "q": "Dá se v Billantě fakturovat z mobilu, i hlasem?",
-            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to SuperFaktura má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
+            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to SuperFaktura má. Fakturu můžete nadiktovat přímo v aplikaci, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy.",
+            "aChat": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to SuperFaktura má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
           },
           {
             "q": "Posílá Billanta upomínky?",
@@ -9571,7 +9635,8 @@
           },
           {
             "q": "Dá se v Billantě fakturovat z mobilu, i hlasem?",
-            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to Vyfakturuj má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
+            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to Vyfakturuj má. Fakturu můžete nadiktovat přímo v aplikaci, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy.",
+            "aChat": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to Vyfakturuj má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
           },
           {
             "q": "Umí Billanta faktury v cizí měně?",
@@ -9628,7 +9693,8 @@
           },
           {
             "q": "Dá se v Billantě fakturovat z mobilu, i hlasem?",
-            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
+            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá. Fakturu můžete nadiktovat přímo v aplikaci, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy.",
+            "aChat": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
           }
         ]
       },
@@ -9637,6 +9703,13 @@
         "title": "Billanta, nebo KROS Fakturácia?",
         "lead": "KROS Fakturácia je fakturační program slovenské firmy KROS, která dělá i účetnictví. Billanta je novější fakturace pro Slovensko i Česko s AI v ceně. V čem se liší a kdy se vyplatí která?",
         "suitsUs": [
+          "Jste plátce DPH a chcete začít zdarma. Tarif zdarma v KROS je jen pro neplátce.",
+          "Fakturujete víc než pěti odběratelům a nechcete hned platit.",
+          "Opakované faktury a API chcete v ceně tarifu, ne jako doplňky.",
+          "Slovenské přiznání k DPH, kontrolní a souhrnný výkaz chcete připravit přímo z faktur.",
+          "Chcete fakturu nadiktovat do telefonu."
+        ],
+        "suitsUsChat": [
           "Jste plátce DPH a chcete začít zdarma. Tarif zdarma v KROS je jen pro neplátce.",
           "Fakturujete víc než pěti odběratelům a nechcete hned platit.",
           "Opakované faktury a API chcete v ceně tarifu, ne jako doplňky.",
@@ -9678,7 +9751,8 @@
           },
           {
             "q": "Dá se v Billantě fakturovat z mobilu, i hlasem?",
-            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
+            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá. Fakturu můžete nadiktovat přímo v aplikaci, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy.",
+            "aChat": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
           },
           {
             "q": "Připraví Billanta slovenské výkazy DPH?",
@@ -9691,6 +9765,13 @@
         "title": "Billanta, nebo Billdu?",
         "lead": "Billdu je slovenská fakturační aplikace postavená hlavně na mobil, kterou používají i v zahraničí. Billanta je novější fakturace pro Slovensko i Česko s AI v ceně. V čem se liší a kdy se vyplatí která?",
         "suitsUs": [
+          "Chcete fakturovat zdarma natrvalo, ne jen během zkušební verze.",
+          "Máte víc než deset odběratelů a nechcete kvůli tomu vyšší tarif.",
+          "Opakované faktury a API chcete i bez nejvyššího tarifu.",
+          "Chcete párování plateb z banky, PAY by square a slovenské přiznání k DPH s kontrolním výkazem.",
+          "Chcete fakturu nadiktovat do telefonu."
+        ],
+        "suitsUsChat": [
           "Chcete fakturovat zdarma natrvalo, ne jen během zkušební verze.",
           "Máte víc než deset odběratelů a nechcete kvůli tomu vyšší tarif.",
           "Opakované faktury a API chcete i bez nejvyššího tarifu.",
@@ -9736,7 +9817,8 @@
           },
           {
             "q": "Dá se v Billantě fakturovat z mobilu, i hlasem?",
-            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to Billdu má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
+            "a": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to Billdu má. Fakturu můžete nadiktovat přímo v aplikaci, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy.",
+            "aChat": "Ano. Billanta je webová aplikace, kterou si nainstalujete na plochu telefonu s iOS i Androidem. Nativní aplikaci v obchodě zatím nemá, to Billdu má. Fakturu můžete nadiktovat nebo poslat zprávou přes Telegram či WhatsApp, v každém tarifu včetně zdarma. AI z ní připraví koncept a vystavíte ho až vy."
           }
         ]
       }
@@ -14178,8 +14260,10 @@
             "text": "Ověření DIČ ve VIES a přenesená daňová povinnost na faktuře."
           },
           {
-            "title": "Faktura z hlasové zprávy",
-            "text": "Nadiktujte ji do Telegramu nebo WhatsAppu. Billanta připraví koncept, vy ho zkontrolujete."
+            "title": "Faktura hlasem",
+            "titleChat": "Faktura z hlasové zprávy",
+            "text": "Nadiktujte ji v aplikaci. Billanta připraví koncept, vy ho zkontrolujete.",
+            "textChat": "Nadiktujte ji do Telegramu nebo WhatsAppu. Billanta připraví koncept, vy ho zkontrolujete."
           }
         ]
       },
@@ -17207,6 +17291,11 @@
           "Upomínky, týdenní souhrn a součty po splatnosti v e-mailech částku neuvedou"
         ],
         "how": [
+          "Každá položka se ve vašem prohlížeči zašifruje jako celek: množství, cena, sazba DPH a sleva. Součty dokladu mají vlastní obálku. Vše pod klíčem dokladu, takže je otevře i odkaz pro klienta.",
+          "Server místo čísel ukládá nuly, takže žádný jeho součet neobsahuje skutečnou částku.",
+          "Dřívější doklady zůstanou čitelné, dokud je nezašifrujete tlačítkem Zašifrovat stávající částky."
+        ],
+        "howChat": [
           "Každá položka se ve vašem prohlížeči zašifruje jako celek: množství, cena, sazba DPH a sleva. Součty dokladu mají vlastní obálku. Vše pod klíčem dokladu, takže je otevře i odkaz pro klienta.",
           "Server místo čísel ukládá nuly, takže žádný jeho součet neobsahuje skutečnou částku.",
           "Doklady z AI (Telegram, WhatsApp) mají částky čitelné, dokud je neuložíte v editoru.",

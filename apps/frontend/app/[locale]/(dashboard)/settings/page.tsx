@@ -3,6 +3,7 @@ import { Bell, BellRing, Blocks, Bot, Braces, Briefcase, Building2, Calculator, 
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { countryFeatures } from '@faktur/cz-compliance';
+import { chatBotsLive } from '@/lib/chat-bots';
 import { canManage, fetchMyAccess, fetchTenant, forbiddenSettings, taxCountryOf } from '@/lib/tenant';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -78,6 +79,8 @@ export default async function SettingsPage() {
   const hidden = new Set<string>(forbiddenSettings(access));
   if (access && !access.modules.reports) hidden.add('exports');
   if (access && !access.modules.ai) hidden.add('ai');
+  // No bot answers yet (CHAT_BOTS_LIVE), so there is nothing to link.
+  if (!chatBotsLive()) hidden.add('channels');
   // EET is a Czech register; a Slovak or pack-country company has nothing to set there.
   const features = tenant ? countryFeatures(taxCountryOf(tenant)) : null;
   if (features && !features.eet) hidden.add('eet');

@@ -111,8 +111,10 @@
         "description": "Rechnungen im ISDOC-Format, bereit für Ihre Buchhaltung und das Finanzamt – ohne manuelles Abtippen."
       },
       "aiVoice": {
-        "title": "Rechnung per Sprachnachricht",
-        "description": "Diktieren Sie eine Rechnung über Telegram oder WhatsApp, und die KI erstellt einen Entwurf zur schnellen Prüfung."
+        "title": "Rechnung diktieren",
+        "titleChat": "Rechnung per Sprachnachricht",
+        "description": "Diktieren Sie die Rechnung in der App, und die KI erstellt einen Entwurf zur Prüfung.",
+        "descriptionChat": "Diktieren Sie eine Rechnung über Telegram oder WhatsApp, und die KI erstellt einen Entwurf zur schnellen Prüfung."
       },
       "compliance": {
         "title": "Prüfung der Pflichtangaben",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Diktieren oder eintippen",
-          "description": "Eine Sprachnachricht über Telegram oder WhatsApp, ein Foto eines Belegs oder ein einziger Satz. Die KI ergänzt den Kunden aus ARES und die Positionen.",
+          "description": "In der App diktiert, ein Foto vom Beleg oder ein Satz. Die KI ergänzt den Kunden aus ARES und die Positionen.",
+          "descriptionChat": "Eine Sprachnachricht über Telegram oder WhatsApp, ein Foto eines Belegs oder ein einziger Satz. Die KI ergänzt den Kunden aus ARES und die Positionen.",
           "highlight": "KI auch im kostenlosen Tarif"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Kann ich eine Rechnung diktieren?",
-          "a": "Ja. Senden Sie eine Sprachnachricht über Telegram oder WhatsApp, und die KI erstellt daraus einen Rechnungsentwurf. Endgültig wird er erst, wenn Sie ihn selbst geprüft und bestätigt haben."
+          "a": "Ja. Tippen Sie im Rechnungsformular auf das Mikrofon und sagen Sie, wem Sie was berechnen. Die KI füllt daraus einen Entwurf aus. Endgültig wird die Rechnung erst, wenn Sie sie selbst geprüft und ausgestellt haben.",
+          "aChat": "Ja. Senden Sie eine Sprachnachricht über Telegram oder WhatsApp, und die KI erstellt daraus einen Rechnungsentwurf. Endgültig wird er erst, wenn Sie ihn selbst geprüft und bestätigt haben."
         },
         "data": {
           "q": "Was passiert mit meinen Daten?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Verknüpfte Kanäle",
       "description": "Verknüpfen Sie Telegram oder WhatsApp, um Rechnungen direkt aus einer Sprachnachricht zu erstellen.",
+      "unavailable": "Die Verknüpfung mit Chat-Apps ist noch nicht verfügbar. Sie können eine Rechnung direkt im Rechnungsformular diktieren.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Verknüpft",
@@ -5146,7 +5151,8 @@
     "title": "Über Billanta",
     "lead": "Billanta ist ein Online-Rechnungsprogramm für Freelancer und kleine Unternehmen. Es entstand in Tschechien und der Slowakei auf den offenen Standards, auf denen die Rechnungsstellung dort schon läuft, und steht heute auch Firmen aus 20 weiteren Ländern offen.",
     "whatTitle": "Was Billanta macht",
-    "whatBody": "Billanta stellt Rechnungen mit den Steuersätzen und Steuernummern Ihres Landes aus, hält Ihre Nummernkreise sauber, gleicht Bankzahlungen ab und erinnert Kunden, die nicht bezahlt haben. Sie können eine Rechnung auch über Telegram oder WhatsApp diktieren: Aus der Sprachnachricht wird ein Entwurf, ausgestellt wird er erst, wenn Sie ihn bestätigen. Tschechische und slowakische Firmen bekommen zusätzlich den ISDOC-Export und Firmendaten aus den Registern ARES und RPO.",
+    "whatBody": "Billanta stellt Rechnungen mit den Steuersätzen und Steuernummern Ihres Landes aus, hält Ihre Nummernkreise sauber, gleicht Bankzahlungen ab und erinnert Kunden, die nicht bezahlt haben. Sie können eine Rechnung auch direkt in der App diktieren: Die KI erstellt einen Entwurf, und ausgestellt wird sie erst, wenn Sie sie bestätigen. Tschechische und slowakische Firmen bekommen zusätzlich den ISDOC-Export und Firmendaten aus den Registern ARES und RPO.",
+    "whatBodyChat": "Billanta stellt Rechnungen mit den Steuersätzen und Steuernummern Ihres Landes aus, hält Ihre Nummernkreise sauber, gleicht Bankzahlungen ab und erinnert Kunden, die nicht bezahlt haben. Sie können eine Rechnung auch über Telegram oder WhatsApp diktieren: Aus der Sprachnachricht wird ein Entwurf, ausgestellt wird er erst, wenn Sie ihn bestätigen. Tschechische und slowakische Firmen bekommen zusätzlich den ISDOC-Export und Firmendaten aus den Registern ARES und RPO.",
     "whoTitle": "Für wen es gedacht ist",
     "whoBody": "Wir bauen es für Freelancer und kleine Unternehmen, die ihre Rechnungen zwischen zwei Kundenterminen selbst schreiben, nicht für eine Finanzabteilung mit eigener IT.",
     "whyTitle": "Warum wir es entwickelt haben",
@@ -5206,7 +5212,8 @@
     "breadcrumbBrowse": "Städte und Gemeinden",
     "heading": "Rechnungsprogramm für {name}",
     "lead": "Stellen Sie Rechnungen aus, behalten Sie die USt. im Blick und exportieren Sie nach ISDOC – ob Sie in {name} tätig sind oder irgendwo sonst in Tschechien und der Slowakei.",
-    "body": "Billanta stellt Rechnungen im ISDOC-Format aus, übernimmt die Daten Ihrer Geschäftspartner direkt aus dem Handelsregister ARES und hält Ihren Nummernkreis und die USt.-Sätze konsistent. Über Telegram oder WhatsApp senden Sie einfach eine Sprachnachricht, und Billanta macht daraus einen Rechnungsentwurf zur kurzen Prüfung – endgültig wird er erst, wenn Sie ihn selbst bestätigen.",
+    "body": "Billanta stellt Rechnungen im ISDOC-Format aus, übernimmt die Daten Ihrer Geschäftspartner direkt aus dem Handelsregister ARES und hält Ihren Nummernkreis und die USt.-Sätze konsistent. Sie können eine Rechnung auch direkt in der App diktieren: Es entsteht ein Entwurf, der erst nach Ihrer Bestätigung ausgestellt wird.",
+    "bodyChat": "Billanta stellt Rechnungen im ISDOC-Format aus, übernimmt die Daten Ihrer Geschäftspartner direkt aus dem Handelsregister ARES und hält Ihren Nummernkreis und die USt.-Sätze konsistent. Über Telegram oder WhatsApp senden Sie einfach eine Sprachnachricht, und Billanta macht daraus einen Rechnungsentwurf zur kurzen Prüfung – endgültig wird er erst, wenn Sie ihn selbst bestätigen.",
     "localNote": "ISDOC, ARES und USt.-Sätze funktionieren in ganz Tschechien und der Slowakei gleich – auch im Bezirk {district}. Billanta braucht keine lokale Einrichtung und kein separates Konto.",
     "cta": "Kostenloses Konto erstellen",
     "browseCta": "Alle Städte und Gemeinden in {region} anzeigen",
@@ -6197,7 +6204,8 @@
       "source": "Erstellt über",
       "sources": {
         "manual": "Manuell",
-        "ai": "KI (Sprache, Telegram/WhatsApp)",
+        "ai": "KI (Sprache, Text)",
+        "aiChat": "KI (Sprache, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Wiederkehrende Rechnung",
         "import": "Import",
@@ -7109,21 +7117,49 @@
       },
       "voice": {
         "name": "Rechnung per Sprache",
-        "title": "Rechnungen per Sprache über Telegram erstellen",
-        "description": "Diktieren Sie eine Rechnung ins Handy. Die KI macht aus der Sprachnachricht einen Rechnungsentwurf, den Sie nur noch prüfen.",
-        "lead": "Unterwegs und müssen jemandem etwas in Rechnung stellen? Senden Sie eine Sprachnachricht, und der Entwurf wartet in der App auf Sie.",
+        "title": "Rechnungen per Sprache in der App erstellen",
+        "titleChat": "Rechnungen per Sprache über Telegram erstellen",
+        "description": "Diktieren Sie eine Rechnung in Ihr Handy oder Ihren Computer. Die KI macht aus dem Gesagten einen Rechnungsentwurf, den Sie nur noch prüfen.",
+        "descriptionChat": "Diktieren Sie eine Rechnung ins Handy. Die KI macht aus der Sprachnachricht einen Rechnungsentwurf, den Sie nur noch prüfen.",
+        "lead": "Unterwegs und Sie müssen etwas abrechnen? Öffnen Sie das Rechnungsformular, tippen Sie auf das Mikrofon und sprechen Sie. Der Entwurf steht in Sekunden.",
+        "leadChat": "Unterwegs und müssen jemandem etwas in Rechnung stellen? Senden Sie eine Sprachnachricht, und der Entwurf wartet in der App auf Sie.",
         "points": [
+          "Diktieren direkt im Rechnungsformular, auf dem Handy oder am Computer",
+          "Die KI erkennt Kundennamen, Positionen, Mengen und Preise",
+          "Es entsteht ein Entwurf – ohne Ihre Prüfung wird nichts ausgestellt oder versendet",
+          "Spracherkennung in der Sprache der App"
+        ],
+        "pointsChat": [
           "Sprachnachrichten über ein verknüpftes Telegram-Konto",
           "Die KI erkennt Kundennamen, Positionen, Mengen und Preise",
           "Es entsteht ein Entwurf – nichts wird ohne Ihre Prüfung ausgestellt oder verschickt",
           "Für Tschechisch und Slowakisch gemacht"
         ],
         "steps": [
+          "Öffnen Sie eine neue Rechnung und tippen Sie im Feld Mit KI vorausfüllen auf Diktieren.",
+          "Sagen Sie, wem Sie was berechnen, und beenden Sie das Diktat.",
+          "Prüfen Sie den eingetragenen Kunden und die Positionen und stellen Sie die Rechnung aus."
+        ],
+        "stepsChat": [
           "Ein Inhaber oder Admin verknüpft Telegram unter Einstellungen → Telegram & WhatsApp.",
           "Schicken Sie dem Bot eine Sprachnachricht: wem Sie was in Rechnung stellen.",
           "Öffnen Sie den Entwurf unter Rechnungen, prüfen Sie Kunde und Positionen und stellen Sie die Rechnung aus."
         ],
         "faq": [
+          {
+            "q": "Geht eine Rechnung ohne meine Prüfung hinaus?",
+            "a": "Nein. Das Diktat füllt nur das Formular aus. Gespeichert wird erst, wenn Sie es geprüft und gespeichert oder ausgestellt haben."
+          },
+          {
+            "q": "Muss ich förmlich sprechen?",
+            "a": "Nein, Alltagssprache genügt."
+          },
+          {
+            "q": "Verbraucht das Diktieren KI-Guthaben?",
+            "a": "Ja. Mit der KI von Billanta kostet jedes Ausfüllen ein Guthaben, genau wie getippter Text. Mit Ihrem eigenen KI-Schlüssel gibt es keine Grenze."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Geht eine Rechnung ohne meine Prüfung raus?",
             "a": "Nein. Eine Sprachnachricht erstellt immer nur einen Entwurf, den Sie bestätigen."
@@ -7138,6 +7174,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Was mit dem Gesagten passiert",
+            "text": [
+              "Ihr Browser wandelt die Sprache in Text um (Chrome, Edge und Safari können das; in Firefox tippen Sie den Text). Nur dieser Text geht an unsere KI, die herausliest, was eine Rechnung braucht: den Namen des Kunden, seine Firmennummer, wenn Sie sie nennen, die Positionen mit Menge und Einzelpreis, den Steuersatz, wenn Sie ihn erwähnen, die Währung und das Zahlungsziel. Eine Firmennummer wird im Firmenregister geprüft.",
+              "Das Ergebnis füllt das Rechnungsformular aus. Prüfen Sie Kunden, Beträge und Zahlungsziel und speichern Sie die Rechnung als Entwurf oder stellen Sie sie gleich aus."
+            ]
+          },
+          {
+            "title": "Was es nicht tut",
+            "text": [
+              "Das Diktat stellt nie eine Rechnung aus, vergibt keine Nummer und versendet nichts. Ausgestellt wird immer mit einem Klick einer Person in der App. Ohne Konto können Sie es auf der Diktierseite ausprobieren, die ein PDF erstellt und nichts speichert."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Was mit Ihrer Sprachnachricht passiert",
             "text": [
@@ -8273,7 +8324,8 @@
       "run": "Ausfüllen",
       "remaining": "Noch {remaining} von {limit} kostenlosen Versuchen",
       "applied": "Fertig, die KI hat das Formular ausgefüllt. Bitte prüfen Sie die Angaben.",
-      "exhausted": "Sie haben die kostenlosen KI-Versuche für heute aufgebraucht. Mit einem Konto steht die KI (auch per Telegram-Sprachnachricht) jeden Tag zur Verfügung.",
+      "exhausted": "Ihre kostenlosen KI-Versuche für heute sind aufgebraucht. Mit einem Konto steht Ihnen die KI (auch per Diktat) jeden Tag zur Verfügung.",
+      "exhaustedChat": "Sie haben die kostenlosen KI-Versuche für heute aufgebraucht. Mit einem Konto steht die KI (auch per Telegram-Sprachnachricht) jeden Tag zur Verfügung.",
       "signupCta": "Kostenloses Konto erstellen",
       "errors": {
         "ai_guest_limit": "Sie haben Ihre KI-Versuche für heute aufgebraucht.",
@@ -8302,8 +8354,10 @@
           "text": "Kontoauszüge werden Rechnungen über das Variable Symbol zugeordnet."
         },
         "ai": {
-          "title": "KI und Sprachnachrichten",
-          "text": "Eine Rechnung aus einem Satz oder einer Telegram-Sprachnachricht, Ausgaben aus dem Foto eines Kassenbons."
+          "title": "KI und Diktat",
+          "titleChat": "KI und Sprachnachrichten",
+          "text": "Eine Rechnung aus einem Satz oder einem Diktat, Ausgaben aus dem Foto eines Belegs.",
+          "textChat": "Eine Rechnung aus einem Satz oder einer Telegram-Sprachnachricht, Ausgaben aus dem Foto eines Kassenbons."
         },
         "exports": {
           "title": "Exporte für Ihre Buchhaltung",
@@ -9103,7 +9157,8 @@
       },
       "voice": {
         "label": "Rechnung per Sprache / Nachricht",
-        "billanta": "Ja, Telegram und WhatsApp",
+        "billanta": "Ja, per Diktat in der App",
+        "billantaChat": "Ja, Telegram und WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9341,7 +9396,8 @@
           },
           {
             "q": "Kann ich mit Billanta vom Handy aus Rechnungen stellen, sogar per Sprache?",
-            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei Fakturoid schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
+            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei Fakturoid schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, direkt in der App diktieren. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst.",
+            "aChat": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei Fakturoid schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
           }
         ]
       },
@@ -9394,7 +9450,8 @@
           },
           {
             "q": "Kann ich mit Billanta vom Handy aus Rechnungen stellen, sogar per Sprache?",
-            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei iDoklad schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
+            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei iDoklad schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, direkt in der App diktieren. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst.",
+            "aChat": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei iDoklad schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
           }
         ]
       },
@@ -9403,6 +9460,12 @@
         "title": "Billanta oder SuperFaktura?",
         "lead": "SuperFaktura stammt aus der Slowakei und hat auch eine tschechische Version. Billanta ist eine neuere Rechnungssoftware für beide Länder mit KI inklusive. Worin unterscheiden sie sich, und wann lohnt sich welche?",
         "suitsUs": [
+          "Sie stellen mehr als fünf Kunden Rechnungen und möchten nicht sofort zahlen.",
+          "Sie möchten wiederkehrende Rechnungen ohne höheren Tarif.",
+          "Sie brauchen die API in einem normalen Bezahltarif, nicht nur im höchsten.",
+          "Sie möchten eine Rechnung ins Handy diktieren."
+        ],
+        "suitsUsChat": [
           "Sie stellen mehr als fünf Kunden Rechnungen und möchten nicht sofort zahlen.",
           "Sie möchten wiederkehrende Rechnungen ohne höheren Tarif.",
           "Sie brauchen die API in einem normalen Bezahltarif, nicht nur im höchsten.",
@@ -9443,7 +9506,8 @@
           },
           {
             "q": "Kann ich mit Billanta vom Handy aus Rechnungen stellen, sogar per Sprache?",
-            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei SuperFaktura schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
+            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei SuperFaktura schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, direkt in der App diktieren. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst.",
+            "aChat": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei SuperFaktura schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
           },
           {
             "q": "Versendet Billanta Zahlungserinnerungen?",
@@ -9496,7 +9560,8 @@
           },
           {
             "q": "Kann ich mit Billanta vom Handy aus Rechnungen stellen, sogar per Sprache?",
-            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei Vyfakturuj schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
+            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei Vyfakturuj schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, direkt in der App diktieren. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst.",
+            "aChat": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei Vyfakturuj schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
           },
           {
             "q": "Kann Billanta Rechnungen in Fremdwährung stellen?",
@@ -9553,7 +9618,8 @@
           },
           {
             "q": "Kann ich mit Billanta vom Handy aus Rechnungen stellen, sogar per Sprache?",
-            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
+            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, direkt in der App diktieren. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst.",
+            "aChat": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
           }
         ]
       },
@@ -9562,6 +9628,13 @@
         "title": "Billanta oder KROS Fakturácia?",
         "lead": "KROS Fakturácia ist das Rechnungsprogramm von KROS, einem slowakischen Unternehmen, das auch Buchhaltungssoftware herstellt. Billanta ist eine neuere Rechnungssoftware für die Slowakei und Tschechien mit KI inklusive. Worin unterscheiden sie sich, und wann ist welche sinnvoll?",
         "suitsUs": [
+          "Sie sind USt.-pflichtig und möchten kostenlos starten. Der kostenlose KROS-Tarif gilt nur für Nicht-USt.-Pflichtige.",
+          "Sie stellen mehr als fünf Kunden Rechnungen und möchten nicht sofort zahlen.",
+          "Sie möchten wiederkehrende Rechnungen und die API im Tarifpreis, nicht als Zusatzmodule.",
+          "Sie möchten die slowakische USt.-Erklärung, die Kontrollmeldung und die Zusammenfassende Meldung direkt aus Ihren Rechnungen erstellen.",
+          "Sie möchten eine Rechnung ins Handy diktieren."
+        ],
+        "suitsUsChat": [
           "Sie sind USt.-pflichtig und möchten kostenlos starten. Der kostenlose KROS-Tarif gilt nur für Nicht-USt.-Pflichtige.",
           "Sie stellen mehr als fünf Kunden Rechnungen und möchten nicht sofort zahlen.",
           "Sie möchten wiederkehrende Rechnungen und die API im Tarifpreis, nicht als Zusatzmodule.",
@@ -9603,7 +9676,8 @@
           },
           {
             "q": "Kann ich mit Billanta vom Handy aus Rechnungen stellen, sogar per Sprache?",
-            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
+            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, direkt in der App diktieren. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst.",
+            "aChat": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
           },
           {
             "q": "Erstellt Billanta die slowakischen USt.-Meldungen?",
@@ -9616,6 +9690,13 @@
         "title": "Billanta oder Billdu?",
         "lead": "Billdu ist eine auf Mobilgeräte ausgerichtete slowakische Rechnungssoftware, die auch im Ausland genutzt wird. Billanta ist eine neuere Rechnungssoftware für die Slowakei und Tschechien mit KI inklusive. Worin unterscheiden sie sich, und wann ist welche sinnvoll?",
         "suitsUs": [
+          "Sie möchten dauerhaft kostenlos Rechnungen stellen, nicht nur in einer Testphase.",
+          "Sie haben mehr als zehn Kunden und möchten dafür keinen höheren Tarif.",
+          "Sie möchten wiederkehrende Rechnungen und die API ohne den höchsten Tarif.",
+          "Sie möchten Bankabgleich, PAY by square und die slowakische USt.-Erklärung mit Kontrollmeldung.",
+          "Sie möchten eine Rechnung ins Handy diktieren."
+        ],
+        "suitsUsChat": [
           "Sie möchten dauerhaft kostenlos Rechnungen stellen, nicht nur in einer Testphase.",
           "Sie haben mehr als zehn Kunden und möchten dafür keinen höheren Tarif.",
           "Sie möchten wiederkehrende Rechnungen und die API ohne den höchsten Tarif.",
@@ -9661,7 +9742,8 @@
           },
           {
             "q": "Kann ich mit Billanta vom Handy aus Rechnungen stellen, sogar per Sprache?",
-            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei Billdu schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
+            "a": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei Billdu schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, direkt in der App diktieren. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst.",
+            "aChat": "Ja. Billanta ist eine Web-App, die Sie auf dem Startbildschirm eines iPhones oder Android-Handys installieren. Eine native App in den Stores gibt es noch nicht, bei Billdu schon. Sie können eine Rechnung in jedem Tarif, auch im kostenlosen, diktieren oder als Telegram- oder WhatsApp-Nachricht senden. Die KI bereitet einen Entwurf vor, und ausstellen tun Sie ihn selbst."
           }
         ]
       }
@@ -13581,8 +13663,10 @@
             "text": "Prüfung der USt-IdNr. in VIES und Reverse Charge auf der Rechnung."
           },
           {
-            "title": "Rechnung per Sprachnachricht",
-            "text": "Diktieren Sie sie in Telegram oder WhatsApp. Billanta erstellt einen Entwurf, Sie prüfen ihn."
+            "title": "Rechnung per Sprache",
+            "titleChat": "Rechnung per Sprachnachricht",
+            "text": "In der App diktieren. Billanta erstellt den Entwurf, Sie prüfen ihn.",
+            "textChat": "Diktieren Sie sie in Telegram oder WhatsApp. Billanta erstellt einen Entwurf, Sie prüfen ihn."
           }
         ]
       },
@@ -16601,6 +16685,11 @@
           "Mahnungen, die Wochenübersicht und überfällige Summen in E-Mails nennen keinen Betrag"
         ],
         "how": [
+          "Jede Position wird in Ihrem Browser als Ganzes verschlüsselt: Menge, Preis, MwSt.-Satz und Rabatt. Die Belegsummen bekommen einen eigenen Umschlag. Alles unter dem Belegschlüssel, damit auch der Kundenlink sie öffnet.",
+          "Der Server speichert statt der Zahlen Nullen, daher enthält keine seiner Summen einen echten Betrag.",
+          "Frühere Belege bleiben lesbar, bis Sie sie mit der Schaltfläche Vorhandene Beträge verschlüsseln verschlüsseln."
+        ],
+        "howChat": [
           "Jede Position wird in Ihrem Browser als Ganzes verschlüsselt: Menge, Preis, MwSt.-Satz und Rabatt. Die Belegsummen bekommen einen eigenen Umschlag. Alles unter dem Belegschlüssel, damit auch der Kundenlink sie öffnet.",
           "Der Server speichert statt der Zahlen Nullen, daher enthält keine seiner Summen einen echten Betrag.",
           "Belege aus der KI (Telegram, WhatsApp) haben lesbare Beträge, bis Sie sie im Editor speichern.",

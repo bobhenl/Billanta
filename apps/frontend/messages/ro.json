@@ -111,8 +111,10 @@
         "description": "Facturi în format ISDOC, gata pentru contabil și pentru autoritățile fiscale – fără reintroducere manuală."
       },
       "aiVoice": {
-        "title": "Factură dintr-un mesaj vocal",
-        "description": "Dictați o factură pe Telegram sau WhatsApp, iar AI pregătește o ciornă pentru o verificare rapidă."
+        "title": "Dictați factura",
+        "titleChat": "Factură dintr-un mesaj vocal",
+        "description": "Dictați factura în aplicație, iar AI pregătește o ciornă de verificat.",
+        "descriptionChat": "Dictați o factură pe Telegram sau WhatsApp, iar AI pregătește o ciornă pentru o verificare rapidă."
       },
       "compliance": {
         "title": "Verificarea elementelor obligatorii",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Dictați sau scrieți",
-          "description": "Un mesaj vocal pe Telegram sau WhatsApp, fotografia unui bon sau o singură propoziție. AI completează clientul din ARES și articolele.",
+          "description": "Dictare în aplicație, o fotografie a bonului sau o singură propoziție. AI completează clientul din ARES și articolele.",
+          "descriptionChat": "Un mesaj vocal pe Telegram sau WhatsApp, fotografia unui bon sau o singură propoziție. AI completează clientul din ARES și articolele.",
           "highlight": "AI și pe planul gratuit"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Pot dicta o factură?",
-          "a": "Da. Trimiteți un mesaj vocal pe Telegram sau WhatsApp, iar AI pregătește din el o ciornă de factură. Devine definitivă doar după ce ați verificat-o și confirmat-o dumneavoastră."
+          "a": "Da. În formularul facturii atingeți microfonul și spuneți cui și pentru ce facturați. AI completează din asta o ciornă. Devine definitivă doar după ce ați verificat-o și emis-o dumneavoastră.",
+          "aChat": "Da. Trimiteți un mesaj vocal pe Telegram sau WhatsApp, iar AI pregătește din el o ciornă de factură. Devine definitivă doar după ce ați verificat-o și confirmat-o dumneavoastră."
         },
         "data": {
           "q": "Ce se întâmplă cu datele mele?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Canale conectate",
       "description": "Conectați Telegram sau WhatsApp pentru a crea facturi direct dintr-un mesaj vocal.",
+      "unavailable": "Conectarea aplicațiilor de chat nu este încă disponibilă. Puteți dicta factura direct în formularul facturii.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Conectat",
@@ -5146,7 +5151,8 @@
     "title": "Despre Billanta",
     "lead": "Billanta este un instrument de facturare online pentru independenți și firme mici. A pornit în Cehia și Slovacia, pe standardele deschise pe care se bazează deja facturarea de acolo, și acum este deschis și firmelor din alte 20 de țări.",
     "whatTitle": "Ce face Billanta",
-    "whatBody": "Billanta emite facturi cu cotele de TVA și codurile fiscale ale țării dvs., ține numerotarea în ordine, potrivește plățile bancare și le reamintește clienților care nu au plătit. Puteți și dicta o factură pe Telegram sau WhatsApp: din mesajul vocal se face o ciornă, iar factura este emisă doar după ce o confirmați. Firmele cehe și slovace au în plus export ISDOC și date din registrele ARES și RPO.",
+    "whatBody": "Billanta emite facturi cu cotele de TVA și codurile fiscale ale țării dvs., ține numerotarea în ordine, potrivește plățile bancare și le reamintește clienților care nu au plătit. Puteți și dicta factura direct în aplicație: AI pregătește o ciornă, iar factura este emisă doar când o confirmați. Firmele cehe și slovace au în plus export ISDOC și date din registrele ARES și RPO.",
+    "whatBodyChat": "Billanta emite facturi cu cotele de TVA și codurile fiscale ale țării dvs., ține numerotarea în ordine, potrivește plățile bancare și le reamintește clienților care nu au plătit. Puteți și dicta o factură pe Telegram sau WhatsApp: din mesajul vocal se face o ciornă, iar factura este emisă doar după ce o confirmați. Firmele cehe și slovace au în plus export ISDOC și date din registrele ARES și RPO.",
     "whoTitle": "Pentru cine este",
     "whoBody": "Îl construim pentru independenți și firme mici care își fac singuri facturile între întâlnirile cu clienții, nu pentru un departament financiar cu IT propriu.",
     "whyTitle": "De ce am construit-o",
@@ -5206,7 +5212,8 @@
     "breadcrumbBrowse": "Orașe și comune",
     "heading": "Program de facturare pentru {name}",
     "lead": "Emiteți facturi, urmăriți TVA-ul și exportați în ISDOC – fie că aveți afaceri în {name}, fie oriunde altundeva în Cehia și Slovacia.",
-    "body": "Billanta emite facturi în format ISDOC, preia datele partenerilor direct din registrul comercial ARES și păstrează consecvente seria de numerotare și cotele de TVA. Prin Telegram sau WhatsApp trimiteți doar un mesaj vocal, iar Billanta îl transformă într-o ciornă de factură pregătită pentru o verificare rapidă – devine definitivă doar după ce o confirmați dumneavoastră.",
+    "body": "Billanta emite facturi în format ISDOC, preia datele partenerilor direct din registrul comercial ARES și păstrează consecvente seria de numerotare și cotele de TVA. Puteți și dicta factura direct în aplicație: devine ciornă și este emisă doar după confirmarea dumneavoastră.",
+    "bodyChat": "Billanta emite facturi în format ISDOC, preia datele partenerilor direct din registrul comercial ARES și păstrează consecvente seria de numerotare și cotele de TVA. Prin Telegram sau WhatsApp trimiteți doar un mesaj vocal, iar Billanta îl transformă într-o ciornă de factură pregătită pentru o verificare rapidă – devine definitivă doar după ce o confirmați dumneavoastră.",
     "localNote": "ISDOC, ARES și cotele de TVA funcționează la fel în toată Cehia și Slovacia – inclusiv în districtul {district}. Billanta nu are nevoie de nicio configurare locală sau de un cont separat.",
     "cta": "Creați un cont gratuit",
     "browseCta": "Vedeți toate orașele și comunele din {region}",
@@ -6197,7 +6204,8 @@
       "source": "Creat prin",
       "sources": {
         "manual": "Manual",
-        "ai": "AI (voce, Telegram/WhatsApp)",
+        "ai": "AI (voce, text)",
+        "aiChat": "AI (voce, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Factură recurentă",
         "import": "Import",
@@ -7109,21 +7117,49 @@
       },
       "voice": {
         "name": "Factură prin voce",
-        "title": "Creați facturi prin voce în Telegram",
-        "description": "Dictați o factură în telefon. AI-ul transformă mesajul vocal într-o ciornă de factură pe care doar o verificați.",
-        "lead": "Sunteți pe drum și trebuie să facturați cuiva? Trimiteți un mesaj vocal, iar ciorna vă așteaptă în aplicație.",
+        "title": "Facturi prin voce în aplicație",
+        "titleChat": "Creați facturi prin voce în Telegram",
+        "description": "Dictați o factură în telefon sau în calculator. AI transformă ce spuneți într-o ciornă de factură pe care doar o verificați.",
+        "descriptionChat": "Dictați o factură în telefon. AI-ul transformă mesajul vocal într-o ciornă de factură pe care doar o verificați.",
+        "lead": "Sunteți pe drum și trebuie să facturați? Deschideți formularul facturii, atingeți microfonul și spuneți. Ciorna e gata în câteva secunde.",
+        "leadChat": "Sunteți pe drum și trebuie să facturați cuiva? Trimiteți un mesaj vocal, iar ciorna vă așteaptă în aplicație.",
         "points": [
+          "Dictare direct în formularul facturii, pe telefon și pe calculator",
+          "AI extrage numele clientului, articolele, cantitățile și prețurile",
+          "Se creează o ciornă – fără verificarea dumneavoastră nimic nu se emite și nu se trimite",
+          "Recunoașterea vorbirii în limba aplicației"
+        ],
+        "pointsChat": [
           "Mesaje vocale printr-un cont Telegram conectat",
           "AI-ul extrage numele clientului, produsele, cantitățile și prețurile",
           "Se creează o ciornă – nimic nu se emite și nu se trimite fără verificarea ta",
           "Făcut pentru limba cehă și slovacă vorbită"
         ],
         "steps": [
+          "Deschideți o factură nouă și, în caseta Precompletare cu AI, atingeți Dictați.",
+          "Spuneți cui și pentru ce facturați, apoi opriți dictarea.",
+          "Verificați clientul și articolele completate și emiteți factura."
+        ],
+        "stepsChat": [
           "Proprietarul sau un administrator conectează Telegram în Setări → Telegram și WhatsApp.",
           "Trimite botului un mesaj vocal: cui facturezi și pentru ce.",
           "Deschide ciorna în Facturi, verifică clientul și produsele și emite factura."
         ],
         "faq": [
+          {
+            "q": "Pleacă o factură fără verificarea mea?",
+            "a": "Nu. Dictarea doar completează formularul. Nimic nu se salvează până nu îl verificați și îl salvați sau îl emiteți."
+          },
+          {
+            "q": "Trebuie să vorbesc formal?",
+            "a": "Nu, vorbirea obișnuită e suficientă."
+          },
+          {
+            "q": "Consumă dictarea credite AI?",
+            "a": "Da. Cu AI-ul Billanta fiecare completare costă un credit, la fel ca textul scris. Cu propria cheie AI nu există limită."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Poate pleca o factură fără să o verific?",
             "a": "Nu. Un mesaj vocal creează mereu doar o ciornă pe care o confirmi tu."
@@ -7138,6 +7174,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Ce se întâmplă cu ce spuneți",
+            "text": [
+              "Browserul transformă vorbirea în text (Chrome, Edge și Safari pot face asta; în Firefox scrieți textul). Doar acest text ajunge la AI-ul nostru, care extrage ce îi trebuie facturii: numele clientului, codul firmei, dacă îl spuneți, articolele cu cantitate și preț unitar, cota de TVA, dacă o menționați, moneda și scadența. Codul firmei este verificat în registrul firmelor.",
+              "Rezultatul completează formularul facturii. Verificați clientul, sumele și scadența, apoi salvați factura ca ciornă sau emiteți-o direct."
+            ]
+          },
+          {
+            "title": "Ce nu face",
+            "text": [
+              "Dictarea nu emite, nu numerotează și nu trimite niciodată o factură. Emiterea este întotdeauna un clic al unei persoane în aplicație. Fără cont o puteți încerca pe pagina de dictare a facturii, care creează un PDF și nu stochează nimic."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Ce se întâmplă cu mesajul tău vocal",
             "text": [
@@ -8273,7 +8324,8 @@
       "run": "Completați",
       "remaining": "Mai aveți {remaining} din {limit} încercări gratuite",
       "applied": "Gata, AI a completat formularul. Verificați datele.",
-      "exhausted": "Ați folosit încercările AI gratuite de azi. Cu un cont, AI (chiar și dintr-un mesaj vocal pe Telegram) este disponibil zilnic.",
+      "exhausted": "Ați folosit încercările AI gratuite de azi. Cu un cont, AI (inclusiv dictarea) este disponibil în fiecare zi.",
+      "exhaustedChat": "Ați folosit încercările AI gratuite de azi. Cu un cont, AI (chiar și dintr-un mesaj vocal pe Telegram) este disponibil zilnic.",
       "signupCta": "Creați un cont gratuit",
       "errors": {
         "ai_guest_limit": "Ați folosit încercările AI pentru azi.",
@@ -8302,8 +8354,10 @@
           "text": "Extrasele bancare se asociază cu facturile după simbolul variabil."
         },
         "ai": {
-          "title": "AI și mesaje vocale",
-          "text": "O factură dintr-o propoziție sau dintr-o notă vocală pe Telegram, cheltuieli dintr-o fotografie a bonului."
+          "title": "AI și dictare",
+          "titleChat": "AI și mesaje vocale",
+          "text": "O factură dintr-o propoziție sau din dictare, cheltuieli din fotografia unui bon.",
+          "textChat": "O factură dintr-o propoziție sau dintr-o notă vocală pe Telegram, cheltuieli dintr-o fotografie a bonului."
         },
         "exports": {
           "title": "Exporturi pentru contabil",
@@ -9103,7 +9157,8 @@
       },
       "voice": {
         "label": "Factură prin voce / mesaj",
-        "billanta": "Da, Telegram și WhatsApp",
+        "billanta": "Da, dictare în aplicație",
+        "billantaChat": "Da, Telegram și WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9341,7 +9396,8 @@
           },
           {
             "q": "Pot factura de pe telefon cu Billanta, chiar și vocal?",
-            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; Fakturoid are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
+            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; Fakturoid are. Puteți dicta factura direct în aplicație în orice plan, inclusiv cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră.",
+            "aChat": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; Fakturoid are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
           }
         ]
       },
@@ -9394,7 +9450,8 @@
           },
           {
             "q": "Pot factura de pe telefon cu Billanta, chiar și vocal?",
-            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; iDoklad are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
+            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; iDoklad are. Puteți dicta factura direct în aplicație în orice plan, inclusiv cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră.",
+            "aChat": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; iDoklad are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
           }
         ]
       },
@@ -9403,6 +9460,12 @@
         "title": "Billanta sau SuperFaktura?",
         "lead": "SuperFaktura vine din Slovacia și are și o versiune cehă. Billanta este o aplicație de facturare mai nouă pentru ambele țări, cu AI inclus. Prin ce se deosebesc și când merită fiecare?",
         "suitsUs": [
+          "Facturați mai mult de cinci clienți și nu vreți să plătiți imediat.",
+          "Vreți facturi recurente fără un plan superior.",
+          "Aveți nevoie de API pe un plan plătit obișnuit, nu doar pe cel mai scump.",
+          "Vreți să dictați factura în telefon."
+        ],
+        "suitsUsChat": [
           "Facturați mai mult de cinci clienți și nu vreți să plătiți imediat.",
           "Vreți facturi recurente fără un plan superior.",
           "Aveți nevoie de API pe un plan plătit obișnuit, nu doar pe cel mai scump.",
@@ -9443,7 +9506,8 @@
           },
           {
             "q": "Pot factura de pe telefon cu Billanta, chiar și vocal?",
-            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; SuperFaktura are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
+            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; SuperFaktura are. Puteți dicta factura direct în aplicație în orice plan, inclusiv cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră.",
+            "aChat": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; SuperFaktura are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
           },
           {
             "q": "Billanta trimite remindere?",
@@ -9496,7 +9560,8 @@
           },
           {
             "q": "Pot factura de pe telefon cu Billanta, chiar și vocal?",
-            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; Vyfakturuj are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
+            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; Vyfakturuj are. Puteți dicta factura direct în aplicație în orice plan, inclusiv cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră.",
+            "aChat": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; Vyfakturuj are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
           },
           {
             "q": "Poate Billanta factura în monedă străină?",
@@ -9553,7 +9618,8 @@
           },
           {
             "q": "Pot factura de pe telefon cu Billanta, chiar și vocal?",
-            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
+            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine. Puteți dicta factura direct în aplicație în orice plan, inclusiv cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră.",
+            "aChat": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
           }
         ]
       },
@@ -9562,6 +9628,13 @@
         "title": "Billanta sau KROS Fakturácia?",
         "lead": "KROS Fakturácia este programul de facturare al KROS, o companie slovacă ce produce și programe de contabilitate. Billanta este o aplicație de facturare mai nouă pentru Slovacia și Cehia, cu AI inclus. Prin ce se deosebesc și când are sens fiecare?",
         "suitsUs": [
+          "Sunteți plătitor de TVA și vreți să începeți gratuit. Planul gratuit KROS este doar pentru neplătitorii de TVA.",
+          "Facturați mai mult de cinci clienți și nu vreți să plătiți imediat.",
+          "Vreți facturile recurente și API-ul incluse în prețul planului, nu ca suplimente.",
+          "Vreți decontul de TVA, declarația de control și declarația recapitulativă slovace pregătite direct din facturi.",
+          "Vreți să dictați factura în telefon."
+        ],
+        "suitsUsChat": [
           "Sunteți plătitor de TVA și vreți să începeți gratuit. Planul gratuit KROS este doar pentru neplătitorii de TVA.",
           "Facturați mai mult de cinci clienți și nu vreți să plătiți imediat.",
           "Vreți facturile recurente și API-ul incluse în prețul planului, nu ca suplimente.",
@@ -9603,7 +9676,8 @@
           },
           {
             "q": "Pot factura de pe telefon cu Billanta, chiar și vocal?",
-            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
+            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine. Puteți dicta factura direct în aplicație în orice plan, inclusiv cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră.",
+            "aChat": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
           },
           {
             "q": "Pregătește Billanta declarațiile de TVA slovace?",
@@ -9616,6 +9690,13 @@
         "title": "Billanta sau Billdu?",
         "lead": "Billdu este o aplicație slovacă de facturare gândită în primul rând pentru mobil, folosită și în străinătate. Billanta este o aplicație de facturare mai nouă pentru Slovacia și Cehia, cu AI inclus. Prin ce se deosebesc și când are sens fiecare?",
         "suitsUs": [
+          "Vreți să facturați gratuit definitiv, nu doar într-o perioadă de probă.",
+          "Aveți mai mult de zece clienți și nu vreți un plan superior doar pentru asta.",
+          "Vreți facturi recurente și API fără planul cel mai scump.",
+          "Vreți potrivirea plăților bancare, PAY by square și decontul de TVA slovac cu declarația de control.",
+          "Vreți să dictați factura în telefon."
+        ],
+        "suitsUsChat": [
           "Vreți să facturați gratuit definitiv, nu doar într-o perioadă de probă.",
           "Aveți mai mult de zece clienți și nu vreți un plan superior doar pentru asta.",
           "Vreți facturi recurente și API fără planul cel mai scump.",
@@ -9661,7 +9742,8 @@
           },
           {
             "q": "Pot factura de pe telefon cu Billanta, chiar și vocal?",
-            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; Billdu are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
+            "a": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; Billdu are. Puteți dicta factura direct în aplicație în orice plan, inclusiv cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră.",
+            "aChat": "Da. Billanta este o aplicație web pe care o instalați pe ecranul principal al unui iPhone sau al unui telefon Android. Încă nu are aplicație nativă în magazine; Billdu are. Puteți dicta o factură sau o puteți trimite ca mesaj pe Telegram ori WhatsApp pe toate planurile, inclusiv pe cel gratuit. AI pregătește o ciornă, iar factura o emiteți dumneavoastră."
           }
         ]
       }
@@ -13312,8 +13394,10 @@
             "text": "Verificarea codului de TVA în VIES și taxare inversă pe factură."
           },
           {
-            "title": "Factură dintr-un mesaj vocal",
-            "text": "Dictați-o pe Telegram sau WhatsApp. Billanta pregătește ciorna, dumneavoastră o verificați."
+            "title": "Factură prin voce",
+            "titleChat": "Factură dintr-un mesaj vocal",
+            "text": "Dictați-o în aplicație. Billanta pregătește ciorna, dumneavoastră o verificați.",
+            "textChat": "Dictați-o pe Telegram sau WhatsApp. Billanta pregătește ciorna, dumneavoastră o verificați."
           }
         ]
       },
@@ -16332,6 +16416,11 @@
           "Mementourile, rezumatul săptămânal și totalurile restante din e-mailuri nu includ suma"
         ],
         "how": [
+          "Fiecare poziție se criptează în browserul dvs. ca întreg: cantitate, preț, cotă TVA și reducere. Totalurile documentului au propriul plic. Totul sub cheia documentului, astfel încât și linkul pentru client le deschide.",
+          "Serverul stochează zerouri în locul cifrelor, așa că niciuna dintre sumele lui nu conține o sumă reală.",
+          "Documentele anterioare rămân lizibile până când le criptați cu butonul Criptează sumele existente."
+        ],
+        "howChat": [
           "Fiecare poziție se criptează în browserul dvs. ca întreg: cantitate, preț, cotă TVA și reducere. Totalurile documentului au propriul plic. Totul sub cheia documentului, astfel încât și linkul pentru client le deschide.",
           "Serverul stochează zerouri în locul cifrelor, așa că niciuna dintre sumele lui nu conține o sumă reală.",
           "Documentele din AI (Telegram, WhatsApp) au sume lizibile până când le salvați în editor.",

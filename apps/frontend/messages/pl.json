@@ -111,8 +111,10 @@
         "description": "Faktury w formacie ISDOC, gotowe dla księgowej i urzędu skarbowego – bez ręcznego przepisywania."
       },
       "aiVoice": {
-        "title": "Faktura z wiadomości głosowej",
-        "description": "Podyktuj fakturę przez Telegram lub WhatsApp, a AI przygotuje szkic do szybkiego sprawdzenia."
+        "title": "Podyktuj fakturę",
+        "titleChat": "Faktura z wiadomości głosowej",
+        "description": "Podyktuj fakturę w aplikacji, a AI przygotuje szkic do sprawdzenia.",
+        "descriptionChat": "Podyktuj fakturę przez Telegram lub WhatsApp, a AI przygotuje szkic do szybkiego sprawdzenia."
       },
       "compliance": {
         "title": "Kontrola obowiązkowych danych",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Podyktuj lub wpisz",
-          "description": "Notatka głosowa w Telegramie lub WhatsAppie, zdjęcie paragonu albo jedno zdanie. AI uzupełni klienta z ARES i pozycje.",
+          "description": "Dyktowanie w aplikacji, zdjęcie paragonu albo jedno zdanie. AI uzupełni klienta z ARES i pozycje.",
+          "descriptionChat": "Notatka głosowa w Telegramie lub WhatsAppie, zdjęcie paragonu albo jedno zdanie. AI uzupełni klienta z ARES i pozycje.",
           "highlight": "AI także w darmowym planie"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Czy mogę podyktować fakturę?",
-          "a": "Tak. Wyślij wiadomość głosową przez Telegram lub WhatsApp, a AI przygotuje z niej szkic faktury. Ostateczna staje się dopiero wtedy, gdy sam ją sprawdzisz i potwierdzisz."
+          "a": "Tak. W formularzu faktury dotknij mikrofonu i powiedz, komu i za co wystawiasz fakturę. AI wypełni na tej podstawie szkic. Ostateczna staje się dopiero wtedy, gdy sam ją sprawdzisz i wystawisz.",
+          "aChat": "Tak. Wyślij wiadomość głosową przez Telegram lub WhatsApp, a AI przygotuje z niej szkic faktury. Ostateczna staje się dopiero wtedy, gdy sam ją sprawdzisz i potwierdzisz."
         },
         "data": {
           "q": "Co dzieje się z moimi danymi?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Połączone kanały",
       "description": "Połącz Telegram lub WhatsApp, aby tworzyć faktury bezpośrednio z wiadomości głosowej.",
+      "unavailable": "Łączenie z komunikatorami nie jest jeszcze dostępne. Fakturę możesz podyktować bezpośrednio w formularzu faktury.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Połączono",
@@ -5146,7 +5151,8 @@
     "title": "O Billancie",
     "lead": "Billanta to narzędzie do fakturowania online dla freelancerów i małych firm. Powstała w Czechach i na Słowacji, na otwartych standardach, na których działa tam fakturowanie, a dziś mogą z niej korzystać także firmy z 20 kolejnych krajów.",
     "whatTitle": "Co robi Billanta",
-    "whatBody": "Billanta wystawia faktury ze stawkami VAT i numerami podatkowymi Twojego kraju, pilnuje numeracji, paruje płatności z banku i przypomina klientom, którzy nie zapłacili. Fakturę możesz też podyktować przez Telegram lub WhatsApp: z wiadomości głosowej powstaje szkic, a wystawiona jest dopiero wtedy, gdy ją zatwierdzisz. Czeskie i słowackie firmy mają dodatkowo eksport ISDOC i dane z rejestrów ARES i RPO.",
+    "whatBody": "Billanta wystawia faktury ze stawkami VAT i numerami podatkowymi Twojego kraju, pilnuje numeracji, paruje płatności z banku i przypomina klientom, którzy nie zapłacili. Fakturę możesz też podyktować bezpośrednio w aplikacji: AI przygotuje szkic, a wystawiona zostanie dopiero wtedy, gdy ją potwierdzisz. Czeskie i słowackie firmy mają dodatkowo eksport ISDOC i dane z rejestrów ARES i RPO.",
+    "whatBodyChat": "Billanta wystawia faktury ze stawkami VAT i numerami podatkowymi Twojego kraju, pilnuje numeracji, paruje płatności z banku i przypomina klientom, którzy nie zapłacili. Fakturę możesz też podyktować przez Telegram lub WhatsApp: z wiadomości głosowej powstaje szkic, a wystawiona jest dopiero wtedy, gdy ją zatwierdzisz. Czeskie i słowackie firmy mają dodatkowo eksport ISDOC i dane z rejestrów ARES i RPO.",
     "whoTitle": "Dla kogo jest",
     "whoBody": "Tworzymy ją dla freelancerów i małych firm, które same wystawiają faktury między spotkaniami z klientami, a nie dla działu finansowego z własnym IT.",
     "whyTitle": "Dlaczego ją stworzyliśmy",
@@ -5206,7 +5212,8 @@
     "breadcrumbBrowse": "Miasta i gminy",
     "heading": "Program do fakturowania dla miejscowości {name}",
     "lead": "Wystawiaj faktury, pilnuj VAT i eksportuj do ISDOC – niezależnie od tego, czy prowadzisz działalność w miejscowości {name}, czy gdziekolwiek indziej w Czechach i na Słowacji.",
-    "body": "Billanta wystawia faktury w formacie ISDOC, pobiera dane kontrahentów bezpośrednio z rejestru przedsiębiorców ARES i pilnuje spójności numeracji oraz stawek VAT. Przez Telegram lub WhatsApp wystarczy wysłać notatkę głosową, a Billanta zamieni ją w szkic faktury gotowy do szybkiego sprawdzenia – ostateczny staje się dopiero wtedy, gdy sam go zatwierdzisz.",
+    "body": "Billanta wystawia faktury w formacie ISDOC, pobiera dane kontrahentów bezpośrednio z rejestru przedsiębiorców ARES i pilnuje spójności numeracji oraz stawek VAT. Fakturę możesz też podyktować bezpośrednio w aplikacji: powstanie szkic, który zostanie wystawiony dopiero po Twoim potwierdzeniu.",
+    "bodyChat": "Billanta wystawia faktury w formacie ISDOC, pobiera dane kontrahentów bezpośrednio z rejestru przedsiębiorców ARES i pilnuje spójności numeracji oraz stawek VAT. Przez Telegram lub WhatsApp wystarczy wysłać notatkę głosową, a Billanta zamieni ją w szkic faktury gotowy do szybkiego sprawdzenia – ostateczny staje się dopiero wtedy, gdy sam go zatwierdzisz.",
     "localNote": "ISDOC, ARES i stawki VAT działają tak samo w całych Czechach i na Słowacji – również w powiecie {district}. Billanta nie wymaga żadnych lokalnych ustawień ani osobnego konta.",
     "cta": "Załóż bezpłatne konto",
     "browseCta": "Zobacz wszystkie miasta i gminy w regionie {region}",
@@ -6197,7 +6204,8 @@
       "source": "Sposób utworzenia",
       "sources": {
         "manual": "Ręcznie",
-        "ai": "AI (głos, Telegram/WhatsApp)",
+        "ai": "AI (głos, tekst)",
+        "aiChat": "AI (głos, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Faktura cykliczna",
         "import": "Import",
@@ -7109,21 +7117,49 @@
       },
       "voice": {
         "name": "Faktura głosem",
-        "title": "Twórz faktury głosem przez Telegram",
-        "description": "Podyktuj fakturę do telefonu. AI zamieni wiadomość głosową w szkic faktury, który tylko sprawdzasz.",
-        "lead": "Jesteś w drodze i musisz komuś wystawić fakturę? Wyślij wiadomość głosową, a szkic będzie czekał w aplikacji.",
+        "title": "Faktury głosem w aplikacji",
+        "titleChat": "Twórz faktury głosem przez Telegram",
+        "description": "Podyktuj fakturę do telefonu lub komputera. AI zamieni to, co powiesz, w szkic faktury, który tylko sprawdzasz.",
+        "descriptionChat": "Podyktuj fakturę do telefonu. AI zamieni wiadomość głosową w szkic faktury, który tylko sprawdzasz.",
+        "lead": "Jesteś w drodze i musisz wystawić fakturę? Otwórz formularz faktury, dotknij mikrofonu i powiedz to. Szkic jest gotowy w kilka sekund.",
+        "leadChat": "Jesteś w drodze i musisz komuś wystawić fakturę? Wyślij wiadomość głosową, a szkic będzie czekał w aplikacji.",
         "points": [
+          "Dyktowanie bezpośrednio w formularzu faktury, na telefonie i komputerze",
+          "AI wyciąga nazwę klienta, pozycje, ilości i ceny",
+          "Powstaje szkic – bez Twojej kontroli nic nie zostanie wystawione ani wysłane",
+          "Rozpoznawanie mowy w języku aplikacji"
+        ],
+        "pointsChat": [
           "Wiadomości głosowe przez połączone konto Telegram",
           "AI rozpoznaje nazwę klienta, pozycje, ilości i ceny",
           "Powstaje szkic – nic nie zostanie wystawione ani wysłane bez Twojego sprawdzenia",
           "Stworzone z myślą o języku czeskim i słowackim"
         ],
         "steps": [
+          "Otwórz nową fakturę i w polu Wypełnij za pomocą AI dotknij Dyktuj.",
+          "Powiedz, komu i za co wystawiasz fakturę, i zakończ dyktowanie.",
+          "Sprawdź uzupełnionego klienta i pozycje i wystaw fakturę."
+        ],
+        "stepsChat": [
           "Właściciel lub administrator łączy Telegram w Ustawienia → Telegram i WhatsApp.",
           "Wyślij botowi wiadomość głosową: komu i za co wystawiasz fakturę.",
           "Otwórz szkic w Fakturach, sprawdź klienta i pozycje, a potem wystaw fakturę."
         ],
         "faq": [
+          {
+            "q": "Czy faktura wyjdzie bez mojej kontroli?",
+            "a": "Nie. Dyktowanie tylko wypełnia formularz. Nic nie zostanie zapisane, dopóki go nie sprawdzisz i nie zapiszesz lub nie wystawisz."
+          },
+          {
+            "q": "Czy muszę mówić oficjalnie?",
+            "a": "Nie, wystarczy zwykła mowa."
+          },
+          {
+            "q": "Czy dyktowanie zużywa kredyty AI?",
+            "a": "Tak. Z AI Billanty każde wypełnienie kosztuje jeden kredyt, tak samo jak wpisany tekst. Z własnym kluczem AI nie ma limitu."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Czy faktura wyjdzie bez mojego sprawdzenia?",
             "a": "Nie. Wiadomość głosowa zawsze tworzy tylko szkic, który zatwierdzasz."
@@ -7138,6 +7174,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Co się dzieje z tym, co mówisz",
+            "text": [
+              "Twoja przeglądarka zamienia mowę na tekst (potrafią to Chrome, Edge i Safari; w Firefoksie wpisz tekst). Do naszej AI trafia tylko ten tekst, a ona wyciąga z niego to, czego potrzebuje faktura: nazwę klienta, jego numer firmy, jeśli go podasz, pozycje z ilością i ceną jednostkową, stawkę VAT, jeśli ją wspomnisz, walutę i termin płatności. Numer firmy jest sprawdzany w rejestrze firm.",
+              "Wynik wypełnia formularz faktury. Sprawdź klienta, kwoty i termin płatności, a potem zapisz fakturę jako szkic albo od razu ją wystaw."
+            ]
+          },
+          {
+            "title": "Czego nie robi",
+            "text": [
+              "Dyktowanie nigdy nie wystawia, nie numeruje ani nie wysyła faktury. Wystawienie to zawsze kliknięcie człowieka w aplikacji. Bez konta wypróbujesz je na stronie dyktowania faktury, która tworzy PDF i niczego nie zapisuje."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Co dzieje się z Twoją wiadomością głosową",
             "text": [
@@ -8273,7 +8324,8 @@
       "run": "Uzupełnij",
       "remaining": "Zostało {remaining} z {limit} darmowych prób",
       "applied": "Gotowe, AI uzupełniło formularz. Sprawdź dane.",
-      "exhausted": "Wykorzystałeś dzisiejsze darmowe próby AI. Z kontem AI (także z wiadomości głosowej na Telegramie) jest dostępne codziennie.",
+      "exhausted": "Wykorzystałeś dzisiejsze darmowe próby AI. Z kontem AI (także dyktowanie) masz do dyspozycji każdego dnia.",
+      "exhaustedChat": "Wykorzystałeś dzisiejsze darmowe próby AI. Z kontem AI (także z wiadomości głosowej na Telegramie) jest dostępne codziennie.",
       "signupCta": "Załóż darmowe konto",
       "errors": {
         "ai_guest_limit": "Wykorzystałeś już dzisiejsze próby AI.",
@@ -8302,8 +8354,10 @@
           "text": "Wyciągi bankowe parujemy z fakturami po symbolu zmiennym."
         },
         "ai": {
-          "title": "AI i wiadomości głosowe",
-          "text": "Faktura ze zdania lub z wiadomości głosowej na Telegramie, wydatki ze zdjęcia paragonu."
+          "title": "AI i dyktowanie",
+          "titleChat": "AI i wiadomości głosowe",
+          "text": "Faktura z jednego zdania albo z dyktowania, wydatki ze zdjęcia paragonu.",
+          "textChat": "Faktura ze zdania lub z wiadomości głosowej na Telegramie, wydatki ze zdjęcia paragonu."
         },
         "exports": {
           "title": "Eksporty dla księgowej",
@@ -9103,7 +9157,8 @@
       },
       "voice": {
         "label": "Faktura głosem / wiadomością",
-        "billanta": "Tak, Telegram i WhatsApp",
+        "billanta": "Tak, dyktowanie w aplikacji",
+        "billantaChat": "Tak, Telegram i WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9341,7 +9396,8 @@
           },
           {
             "q": "Czy w Billancie mogę fakturować z telefonu, nawet głosem?",
-            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; Fakturoid ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
+            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; Fakturoid ją ma. Fakturę możesz podyktować bezpośrednio w aplikacji w każdym planie, także darmowym. AI przygotuje szkic, a wystawiasz go sam.",
+            "aChat": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; Fakturoid ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
           }
         ]
       },
@@ -9394,7 +9450,8 @@
           },
           {
             "q": "Czy w Billancie mogę fakturować z telefonu, nawet głosem?",
-            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; iDoklad ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
+            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; iDoklad ją ma. Fakturę możesz podyktować bezpośrednio w aplikacji w każdym planie, także darmowym. AI przygotuje szkic, a wystawiasz go sam.",
+            "aChat": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; iDoklad ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
           }
         ]
       },
@@ -9403,6 +9460,12 @@
         "title": "Billanta czy SuperFaktura?",
         "lead": "SuperFaktura pochodzi ze Słowacji i ma też wersję czeską. Billanta to nowsza aplikacja do fakturowania dla obu krajów z AI w cenie. Czym się różnią i kiedy opłaca się każda z nich?",
         "suitsUs": [
+          "Wystawiasz faktury więcej niż pięciu klientom i nie chcesz od razu płacić.",
+          "Chcesz faktur cyklicznych bez wyższego planu.",
+          "Potrzebujesz API w zwykłym płatnym planie, a nie tylko w najwyższym.",
+          "Chcesz podyktować fakturę do telefonu."
+        ],
+        "suitsUsChat": [
           "Wystawiasz faktury więcej niż pięciu klientom i nie chcesz od razu płacić.",
           "Chcesz faktur cyklicznych bez wyższego planu.",
           "Potrzebujesz API w zwykłym płatnym planie, a nie tylko w najwyższym.",
@@ -9443,7 +9506,8 @@
           },
           {
             "q": "Czy w Billancie mogę fakturować z telefonu, nawet głosem?",
-            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; SuperFaktura ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
+            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; SuperFaktura ją ma. Fakturę możesz podyktować bezpośrednio w aplikacji w każdym planie, także darmowym. AI przygotuje szkic, a wystawiasz go sam.",
+            "aChat": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; SuperFaktura ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
           },
           {
             "q": "Czy Billanta wysyła przypomnienia?",
@@ -9496,7 +9560,8 @@
           },
           {
             "q": "Czy w Billancie mogę fakturować z telefonu, nawet głosem?",
-            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; Vyfakturuj ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
+            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; Vyfakturuj ją ma. Fakturę możesz podyktować bezpośrednio w aplikacji w każdym planie, także darmowym. AI przygotuje szkic, a wystawiasz go sam.",
+            "aChat": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; Vyfakturuj ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
           },
           {
             "q": "Czy Billanta umie fakturować w walucie obcej?",
@@ -9553,7 +9618,8 @@
           },
           {
             "q": "Czy w Billancie mogę fakturować z telefonu, nawet głosem?",
-            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
+            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach. Fakturę możesz podyktować bezpośrednio w aplikacji w każdym planie, także darmowym. AI przygotuje szkic, a wystawiasz go sam.",
+            "aChat": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
           }
         ]
       },
@@ -9562,6 +9628,13 @@
         "title": "Billanta czy KROS Fakturácia?",
         "lead": "KROS Fakturácia to program do fakturowania firmy KROS, słowackiego producenta, który tworzy też oprogramowanie księgowe. Billanta to nowsza aplikacja do fakturowania dla Słowacji i Czech z AI w cenie. Czym się różnią i kiedy która ma sens?",
         "suitsUs": [
+          "Jesteś podatnikiem VAT i chcesz zacząć za darmo. Darmowy plan KROS jest tylko dla niebędących podatnikami VAT.",
+          "Wystawiasz faktury więcej niż pięciu klientom i nie chcesz od razu płacić.",
+          "Chcesz faktur cyklicznych i API w cenie planu, a nie jako dodatków.",
+          "Chcesz słowackiej deklaracji VAT, kontrolnego zestawienia i informacji podsumowującej przygotowanych bezpośrednio z Twoich faktur.",
+          "Chcesz podyktować fakturę do telefonu."
+        ],
+        "suitsUsChat": [
           "Jesteś podatnikiem VAT i chcesz zacząć za darmo. Darmowy plan KROS jest tylko dla niebędących podatnikami VAT.",
           "Wystawiasz faktury więcej niż pięciu klientom i nie chcesz od razu płacić.",
           "Chcesz faktur cyklicznych i API w cenie planu, a nie jako dodatków.",
@@ -9603,7 +9676,8 @@
           },
           {
             "q": "Czy w Billancie mogę fakturować z telefonu, nawet głosem?",
-            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
+            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach. Fakturę możesz podyktować bezpośrednio w aplikacji w każdym planie, także darmowym. AI przygotuje szkic, a wystawiasz go sam.",
+            "aChat": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
           },
           {
             "q": "Czy Billanta przygotowuje słowackie rozliczenia VAT?",
@@ -9616,6 +9690,13 @@
         "title": "Billanta czy Billdu?",
         "lead": "Billdu to słowacka aplikacja do fakturowania stawiająca na urządzenia mobilne, używana także za granicą. Billanta to nowsza aplikacja do fakturowania dla Słowacji i Czech z AI w cenie. Czym się różnią i kiedy która ma sens?",
         "suitsUs": [
+          "Chcesz fakturować za darmo na stałe, a nie tylko w okresie próbnym.",
+          "Masz więcej niż dziesięciu klientów i nie chcesz wyższego planu tylko z tego powodu.",
+          "Chcesz faktur cyklicznych i API bez najwyższego planu.",
+          "Chcesz parowania płatności z bankiem, PAY by square oraz słowackiej deklaracji VAT z kontrolnym zestawieniem.",
+          "Chcesz podyktować fakturę do telefonu."
+        ],
+        "suitsUsChat": [
           "Chcesz fakturować za darmo na stałe, a nie tylko w okresie próbnym.",
           "Masz więcej niż dziesięciu klientów i nie chcesz wyższego planu tylko z tego powodu.",
           "Chcesz faktur cyklicznych i API bez najwyższego planu.",
@@ -9661,7 +9742,8 @@
           },
           {
             "q": "Czy w Billancie mogę fakturować z telefonu, nawet głosem?",
-            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; Billdu ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
+            "a": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; Billdu ją ma. Fakturę możesz podyktować bezpośrednio w aplikacji w każdym planie, także darmowym. AI przygotuje szkic, a wystawiasz go sam.",
+            "aChat": "Tak. Billanta to aplikacja webowa, którą instalujesz na ekranie głównym iPhone’a lub telefonu z Androidem. Nie ma jeszcze natywnej aplikacji w sklepach; Billdu ją ma. W każdym planie, także darmowym, możesz podyktować fakturę albo wysłać ją jako wiadomość na Telegramie lub WhatsAppie. AI przygotuje szkic, a wystawiasz go sam."
           }
         ]
       }
@@ -13312,8 +13394,10 @@
             "text": "Weryfikacja NIP UE w VIES i odwrotne obciążenie na fakturze."
           },
           {
-            "title": "Faktura z wiadomości głosowej",
-            "text": "Podyktuj ją na Telegramie lub WhatsAppie. Billanta przygotuje szkic, Ty go sprawdzisz."
+            "title": "Faktura głosem",
+            "titleChat": "Faktura z wiadomości głosowej",
+            "text": "Podyktuj ją w aplikacji. Billanta przygotuje szkic, Ty go sprawdzisz.",
+            "textChat": "Podyktuj ją na Telegramie lub WhatsAppie. Billanta przygotuje szkic, Ty go sprawdzisz."
           }
         ]
       },
@@ -16332,6 +16416,11 @@
           "Przypomnienia, cotygodniowe podsumowanie i sumy zaległości w e-mailach nie podają kwoty"
         ],
         "how": [
+          "Każda pozycja jest szyfrowana w Twojej przeglądarce w całości: ilość, cena, stawka VAT i rabat. Sumy dokumentu mają własną kopertę. Wszystko kluczem dokumentu, więc link dla klienta też je otworzy.",
+          "Serwer zamiast liczb zapisuje zera, więc żadna jego suma nie zawiera prawdziwej kwoty.",
+          "Wcześniejsze dokumenty pozostaną czytelne, dopóki nie zaszyfrujesz ich przyciskiem Zaszyfruj istniejące kwoty."
+        ],
+        "howChat": [
           "Każda pozycja jest szyfrowana w Twojej przeglądarce w całości: ilość, cena, stawka VAT i rabat. Sumy dokumentu mają własną kopertę. Wszystko kluczem dokumentu, więc link dla klienta też je otworzy.",
           "Serwer zamiast liczb zapisuje zera, więc żadna jego suma nie zawiera prawdziwej kwoty.",
           "Dokumenty z AI (Telegram, WhatsApp) mają czytelne kwoty, dopóki nie zapiszesz ich w edytorze.",

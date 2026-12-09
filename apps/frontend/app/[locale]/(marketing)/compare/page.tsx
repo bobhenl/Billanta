@@ -12,6 +12,9 @@ import { ComparedCountriesOnly, CompareForCountry } from '@/components/compare-c
 import { compareMarketCountry } from '@/lib/marketing-copy';
 import { SITE_NAME } from '@/lib/site';
 
+// The voice copy follows CHAT_BOTS_LIVE, a run-time value the image is built without.
+export const revalidate = 3600;
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'comparePage' });

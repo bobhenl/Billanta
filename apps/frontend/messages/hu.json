@@ -111,8 +111,10 @@
         "description": "Számlák ISDOC formátumban, készen a könyvelőnek és az adóhatóságnak – kézi újragépelés nélkül."
       },
       "aiVoice": {
-        "title": "Számla hangüzenetből",
-        "description": "Mondja tollba a számlát Telegramon vagy WhatsAppon, az MI pedig elkészíti a piszkozatot, amelyet gyorsan átnézhet."
+        "title": "Számla diktálással",
+        "titleChat": "Számla hangüzenetből",
+        "description": "Diktálja be a számlát az alkalmazásban, és az MI piszkozatot készít ellenőrzésre.",
+        "descriptionChat": "Mondja tollba a számlát Telegramon vagy WhatsAppon, az MI pedig elkészíti a piszkozatot, amelyet gyorsan átnézhet."
       },
       "compliance": {
         "title": "Kötelező adatok ellenőrzése",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Mondja tollba vagy írja be",
-          "description": "Hangüzenet Telegramon vagy WhatsAppon, egy fotó a nyugtáról vagy egyetlen mondat. Az MI kitölti a vevőt az ARES-ből és a tételeket.",
+          "description": "Diktálás az alkalmazásban, egy fotó a nyugtáról vagy egyetlen mondat. Az MI kitölti a vevőt az ARES-ből és a tételeket.",
+          "descriptionChat": "Hangüzenet Telegramon vagy WhatsAppon, egy fotó a nyugtáról vagy egyetlen mondat. Az MI kitölti a vevőt az ARES-ből és a tételeket.",
           "highlight": "MI az ingyenes csomagban is"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Tollba mondhatok egy számlát?",
-          "a": "Igen. Küldjön hangüzenetet Telegramon vagy WhatsAppon, és az MI számlapiszkozatot készít belőle. Véglegessé csak akkor válik, ha Ön átnézte és jóváhagyta."
+          "a": "Igen. A számlaűrlapon koppintson a mikrofonra, és mondja el, kinek és miért számláz. Az MI ebből kitölt egy piszkozatot. Véglegessé csak akkor válik, ha Ön átnézte és kiállította.",
+          "aChat": "Igen. Küldjön hangüzenetet Telegramon vagy WhatsAppon, és az MI számlapiszkozatot készít belőle. Véglegessé csak akkor válik, ha Ön átnézte és jóváhagyta."
         },
         "data": {
           "q": "Mi történik az adataimmal?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Összekapcsolt csatornák",
       "description": "Kapcsolja össze a Telegramot vagy a WhatsAppot, és hozzon létre számlát közvetlenül hangüzenetből.",
+      "unavailable": "A csevegőalkalmazások összekapcsolása még nem érhető el. A számlát közvetlenül a számlaűrlapon diktálhatja.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Összekapcsolva",
@@ -5146,7 +5151,8 @@
     "title": "A Billantáról",
     "lead": "A Billanta online számlázó eszköz szabadúszóknak és kisvállalkozásoknak. Csehországban és Szlovákiában indult, az ott már működő nyílt szabványokra építve, és ma már további 20 ország cégei is használhatják.",
     "whatTitle": "Mit csinál a Billanta",
-    "whatBody": "A Billanta az Ön országának áfakulcsaival és adószámaival állítja ki a számlákat, rendben tartja a sorszámozást, párosítja a banki befizetéseket, és emlékezteti a nem fizető vevőket. Számlát Telegramon vagy WhatsAppon is lediktálhat: a hangüzenetből piszkozat lesz, és csak akkor állítjuk ki, amikor jóváhagyja. A cseh és szlovák cégek ezen felül ISDOC-exportot és az ARES és RPO nyilvántartásból betöltött cégadatokat is kapnak.",
+    "whatBody": "A Billanta az Ön országának áfakulcsaival és adószámaival állítja ki a számlákat, rendben tartja a sorszámozást, párosítja a banki befizetéseket, és emlékezteti a nem fizető vevőket. A számlát közvetlenül az alkalmazásban is lediktálhatja: az MI piszkozatot készít, és csak akkor lesz kiállítva, amikor Ön jóváhagyja. A cseh és szlovák cégek ezen felül ISDOC-exportot és az ARES és RPO nyilvántartásból betöltött cégadatokat is kapnak.",
+    "whatBodyChat": "A Billanta az Ön országának áfakulcsaival és adószámaival állítja ki a számlákat, rendben tartja a sorszámozást, párosítja a banki befizetéseket, és emlékezteti a nem fizető vevőket. Számlát Telegramon vagy WhatsAppon is lediktálhat: a hangüzenetből piszkozat lesz, és csak akkor állítjuk ki, amikor jóváhagyja. A cseh és szlovák cégek ezen felül ISDOC-exportot és az ARES és RPO nyilvántartásból betöltött cégadatokat is kapnak.",
     "whoTitle": "Kinek szól",
     "whoBody": "Szabadúszóknak és kisvállalkozásoknak készítjük, akik maguk számláznak két ügyféltalálkozó között, nem saját informatikával rendelkező pénzügyi osztályoknak.",
     "whyTitle": "Miért készítettük",
@@ -5206,7 +5212,8 @@
     "breadcrumbBrowse": "Városok és települések",
     "heading": "Számlázó program – {name}",
     "lead": "Állítson ki számlákat, kövesse az ÁFÁ-t, és exportáljon ISDOC formátumba – akár itt működik: {name}, akár Csehország vagy Szlovákia bármely más részén.",
-    "body": "A Billanta ISDOC formátumban állít ki számlákat, a partnerek adatait közvetlenül az ARES cégnyilvántartásból tölti be, és egységesen kezeli a számozási sorozatot és az ÁFA-kulcsokat. Telegramon vagy WhatsAppon elég egy hangüzenetet küldenie, a Billanta pedig számlapiszkozatot készít belőle gyors ellenőrzésre – végleges csak akkor lesz, ha Ön maga jóváhagyja.",
+    "body": "A Billanta ISDOC formátumban állít ki számlákat, a partnerek adatait közvetlenül az ARES cégnyilvántartásból tölti be, és egységesen kezeli a számozási sorozatot és az ÁFA-kulcsokat. A számlát közvetlenül az alkalmazásban is lediktálhatja: piszkozat készül, és csak az Ön jóváhagyása után lesz kiállítva.",
+    "bodyChat": "A Billanta ISDOC formátumban állít ki számlákat, a partnerek adatait közvetlenül az ARES cégnyilvántartásból tölti be, és egységesen kezeli a számozási sorozatot és az ÁFA-kulcsokat. Telegramon vagy WhatsAppon elég egy hangüzenetet küldenie, a Billanta pedig számlapiszkozatot készít belőle gyors ellenőrzésre – végleges csak akkor lesz, ha Ön maga jóváhagyja.",
     "localNote": "Az ISDOC, az ARES és az ÁFA-kulcsok Csehország és Szlovákia egész területén ugyanúgy működnek – a(z) {district} járásban is. A Billantához nincs szükség helyi beállításra vagy külön fiókra.",
     "cta": "Ingyenes fiók létrehozása",
     "browseCta": "Összes város és település – {region}",
@@ -6197,7 +6204,8 @@
       "source": "Létrehozás módja",
       "sources": {
         "manual": "Kézzel",
-        "ai": "MI (hang, Telegram/WhatsApp)",
+        "ai": "MI (hang, szöveg)",
+        "aiChat": "MI (hang, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Ismétlődő számla",
         "import": "Importálás",
@@ -7109,21 +7117,49 @@
       },
       "voice": {
         "name": "Számla hanggal",
-        "title": "Számlák létrehozása hanggal Telegramon",
-        "description": "Mondja tollba a számlát a telefonjába. Az MI a hangüzenetből számlapiszkozatot készít, Önnek csak át kell néznie.",
-        "lead": "Úton van, és ki kell számláznia valamit? Küldjön hangüzenetet, és a piszkozat már várja az alkalmazásban.",
+        "title": "Számla hanggal az alkalmazásban",
+        "titleChat": "Számlák létrehozása hanggal Telegramon",
+        "description": "Diktálja be a számlát a telefonjába vagy a számítógépébe. Az MI abból, amit mond, számlapiszkozatot készít, amelyet Önnek csak át kell néznie.",
+        "descriptionChat": "Mondja tollba a számlát a telefonjába. Az MI a hangüzenetből számlapiszkozatot készít, Önnek csak át kell néznie.",
+        "lead": "Úton van, és számláznia kell? Nyissa meg a számlaűrlapot, koppintson a mikrofonra, és mondja el. A piszkozat másodpercek alatt elkészül.",
+        "leadChat": "Úton van, és ki kell számláznia valamit? Küldjön hangüzenetet, és a piszkozat már várja az alkalmazásban.",
         "points": [
+          "Diktálás közvetlenül a számlaűrlapon, telefonon és számítógépen",
+          "Az MI kiszedi a vevő nevét, a tételeket, a mennyiségeket és az árakat",
+          "Piszkozat készül – az Ön ellenőrzése nélkül semmi nem lesz kiállítva vagy elküldve",
+          "Beszédfelismerés az alkalmazás nyelvén"
+        ],
+        "pointsChat": [
           "Hangüzenetek egy összekapcsolt Telegram-fiókon keresztül",
           "Az AI kiszedi az ügyfél nevét, a tételeket, a mennyiségeket és az árakat",
           "Piszkozat készül – semmi nem kerül kiállításra vagy elküldésre az Ön ellenőrzése nélkül",
           "Cseh és szlovák beszédre készült"
         ],
         "steps": [
+          "Nyisson új számlát, és az Előkitöltés AI-jal mezőben koppintson a Diktálás gombra.",
+          "Mondja el, kinek és miért számláz, majd állítsa le a diktálást.",
+          "Ellenőrizze a kitöltött vevőt és tételeket, és állítsa ki a számlát."
+        ],
+        "stepsChat": [
           "A tulajdonos vagy egy adminisztrátor összekapcsolja a Telegramot a Beállítások → Telegram és WhatsApp menüben.",
           "Küldjön a botnak hangüzenetet: kinek és miért számláz.",
           "Nyissa meg a piszkozatot a Számlák között, ellenőrizze az ügyfelet és a tételeket, majd állítsa ki."
         ],
         "faq": [
+          {
+            "q": "Elmegy a számla az ellenőrzésem nélkül?",
+            "a": "Nem. A diktálás csak kitölti az űrlapot. Semmi nem mentődik, amíg át nem nézi, és el nem menti vagy ki nem állítja."
+          },
+          {
+            "q": "Hivatalosan kell beszélnem?",
+            "a": "Nem, a hétköznapi beszéd is megfelel."
+          },
+          {
+            "q": "Fogyaszt a diktálás MI-krediteket?",
+            "a": "Igen. A Billanta MI-jével minden kitöltés egy kreditbe kerül, ugyanúgy, mint a begépelt szöveg. Saját MI-kulccsal nincs korlát."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Kimehet számla az ellenőrzésem nélkül?",
             "a": "Nem. A hangüzenet mindig csak piszkozatot hoz létre, amelyet Ön hagy jóvá."
@@ -7138,6 +7174,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Mi történik azzal, amit mond",
+            "text": [
+              "A böngészője szöveggé alakítja a beszédet (a Chrome, az Edge és a Safari tudja ezt; Firefoxban gépelje be a szöveget). Csak ez a szöveg jut el az MI-hez, amely kiszedi belőle, amire a számlának szüksége van: a vevő nevét, a cégazonosítóját, ha megmondja, a tételeket mennyiséggel és egységárral, az áfakulcsot, ha említi, a pénznemet és a fizetési határidőt. A cégazonosítót a cégnyilvántartásban ellenőrizzük.",
+              "Az eredmény kitölti a számlaűrlapot. Ellenőrizze a vevőt, az összegeket és a határidőt, majd mentse a számlát piszkozatként, vagy állítsa ki rögtön."
+            ]
+          },
+          {
+            "title": "Mit nem csinál",
+            "text": [
+              "A diktálás soha nem állít ki, nem számoz és nem küld el számlát. A kiállítás mindig egy ember kattintása az alkalmazásban. Fiók nélkül a számladiktáló oldalon próbálhatja ki, amely PDF-et készít, és semmit nem tárol."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Mi történik a hangüzenetével",
             "text": [
@@ -8273,7 +8324,8 @@
       "run": "Kitöltés",
       "remaining": "{limit} ingyenes próbálkozásból {remaining} maradt",
       "applied": "Kész, az AI kitöltötte az űrlapot. Kérjük, ellenőrizze az adatokat.",
-      "exhausted": "Elhasználta a mai ingyenes AI-próbálkozásokat. Fiókkal az AI (akár Telegram-hangüzenetből is) minden nap elérhető.",
+      "exhausted": "Elhasználta a mai ingyenes MI-próbálkozásokat. Fiókkal az MI (a diktálás is) minden nap elérhető.",
+      "exhaustedChat": "Elhasználta a mai ingyenes AI-próbálkozásokat. Fiókkal az AI (akár Telegram-hangüzenetből is) minden nap elérhető.",
       "signupCta": "Ingyenes fiók létrehozása",
       "errors": {
         "ai_guest_limit": "Elhasználta a mai AI-próbálkozásait.",
@@ -8302,8 +8354,10 @@
           "text": "A bankszámlakivonatokat változó szimbólum alapján párosítjuk a számlákhoz."
         },
         "ai": {
-          "title": "AI és hangüzenetek",
-          "text": "Számla egy mondatból vagy Telegram-hangüzenetből, költség a nyugta fotójából."
+          "title": "MI és diktálás",
+          "titleChat": "AI és hangüzenetek",
+          "text": "Számla egy mondatból vagy diktálásból, kiadások a nyugta fotójából.",
+          "textChat": "Számla egy mondatból vagy Telegram-hangüzenetből, költség a nyugta fotójából."
         },
         "exports": {
           "title": "Exportok a könyvelőnek",
@@ -9103,7 +9157,8 @@
       },
       "voice": {
         "label": "Számla hanggal / üzenettel",
-        "billanta": "Igen, Telegram és WhatsApp",
+        "billanta": "Igen, diktálás az alkalmazásban",
+        "billantaChat": "Igen, Telegram és WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9341,7 +9396,8 @@
           },
           {
             "q": "Számlázhatok a Billantával telefonról, akár hanggal is?",
-            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a Fakturoidnak van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
+            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a Fakturoidnak van. A számlát közvetlenül az alkalmazásban is lediktálhatja minden csomagban, az ingyenesben is. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga.",
+            "aChat": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a Fakturoidnak van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
           }
         ]
       },
@@ -9394,7 +9450,8 @@
           },
           {
             "q": "Számlázhatok a Billantával telefonról, akár hanggal is?",
-            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; az iDokladnak van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
+            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; az iDokladnak van. A számlát közvetlenül az alkalmazásban is lediktálhatja minden csomagban, az ingyenesben is. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga.",
+            "aChat": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; az iDokladnak van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
           }
         ]
       },
@@ -9403,6 +9460,12 @@
         "title": "Billanta vagy SuperFaktura?",
         "lead": "A SuperFaktura szlovákiai eredetű, és cseh változata is van. A Billanta újabb számlázóprogram mindkét országnak, beépített AI-jal. Miben különböznek, és mikor melyik éri meg?",
         "suitsUs": [
+          "Ötnél több vevőnek számláz, és nem akar rögtön fizetni.",
+          "Ismétlődő számlákat szeretne magasabb csomag nélkül.",
+          "Az API-ra egy átlagos fizetős csomagban van szüksége, nem csak a legfelsőben.",
+          "Szeretné a számlát a telefonjába diktálni."
+        ],
+        "suitsUsChat": [
           "Ötnél több vevőnek számláz, és nem akar rögtön fizetni.",
           "Ismétlődő számlákat szeretne magasabb csomag nélkül.",
           "Az API-ra egy átlagos fizetős csomagban van szüksége, nem csak a legfelsőben.",
@@ -9443,7 +9506,8 @@
           },
           {
             "q": "Számlázhatok a Billantával telefonról, akár hanggal is?",
-            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a SuperFakturának van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
+            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a SuperFakturának van. A számlát közvetlenül az alkalmazásban is lediktálhatja minden csomagban, az ingyenesben is. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga.",
+            "aChat": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a SuperFakturának van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
           },
           {
             "q": "Küld a Billanta emlékeztetőket?",
@@ -9496,7 +9560,8 @@
           },
           {
             "q": "Számlázhatok a Billantával telefonról, akár hanggal is?",
-            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a Vyfakturujnak van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
+            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a Vyfakturujnak van. A számlát közvetlenül az alkalmazásban is lediktálhatja minden csomagban, az ingyenesben is. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga.",
+            "aChat": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a Vyfakturujnak van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
           },
           {
             "q": "Tud a Billanta devizában számlázni?",
@@ -9553,7 +9618,8 @@
           },
           {
             "q": "Számlázhatok a Billantával telefonról, akár hanggal is?",
-            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
+            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása. A számlát közvetlenül az alkalmazásban is lediktálhatja minden csomagban, az ingyenesben is. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga.",
+            "aChat": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
           }
         ]
       },
@@ -9562,6 +9628,13 @@
         "title": "Billanta vagy KROS Fakturácia?",
         "lead": "A KROS Fakturácia a KROS számlázóprogramja; a szlovák cég könyvelőszoftvereket is fejleszt. A Billanta újabb számlázóprogram Szlovákiának és Csehországnak, beépített AI-jal. Miben különböznek, és mikor melyiknek van értelme?",
         "suitsUs": [
+          "ÁFA-alany, és ingyen szeretne kezdeni. A KROS ingyenes csomagja csak nem ÁFA-alanyoknak szól.",
+          "Ötnél több vevőnek számláz, és nem akar rögtön fizetni.",
+          "Az ismétlődő számlákat és az API-t a csomag árában szeretné, nem kiegészítőként.",
+          "Szeretné, ha a szlovák ÁFA-bevallás, az összesítő jelentés és az összesítő nyilatkozat közvetlenül a számláiból készülne el.",
+          "Szeretné a számlát a telefonjába diktálni."
+        ],
+        "suitsUsChat": [
           "ÁFA-alany, és ingyen szeretne kezdeni. A KROS ingyenes csomagja csak nem ÁFA-alanyoknak szól.",
           "Ötnél több vevőnek számláz, és nem akar rögtön fizetni.",
           "Az ismétlődő számlákat és az API-t a csomag árában szeretné, nem kiegészítőként.",
@@ -9603,7 +9676,8 @@
           },
           {
             "q": "Számlázhatok a Billantával telefonról, akár hanggal is?",
-            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
+            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása. A számlát közvetlenül az alkalmazásban is lediktálhatja minden csomagban, az ingyenesben is. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga.",
+            "aChat": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
           },
           {
             "q": "Elkészíti a Billanta a szlovák ÁFA-bejelentéseket?",
@@ -9616,6 +9690,13 @@
         "title": "Billanta vagy Billdu?",
         "lead": "A Billdu elsősorban mobilra épülő szlovák számlázóprogram, amelyet külföldön is használnak. A Billanta újabb számlázóprogram Szlovákiának és Csehországnak, beépített AI-jal. Miben különböznek, és mikor melyiknek van értelme?",
         "suitsUs": [
+          "Tartósan ingyen szeretne számlázni, nem csak a próbaidőszak alatt.",
+          "Tíznél több vevője van, és emiatt nem akar magasabb csomagot.",
+          "Ismétlődő számlákat és API-t szeretne a legfelső csomag nélkül.",
+          "Banki befizetés-párosítást, PAY by square-t és szlovák ÁFA-bevallást szeretne összesítő jelentéssel.",
+          "Szeretné a számlát a telefonjába diktálni."
+        ],
+        "suitsUsChat": [
           "Tartósan ingyen szeretne számlázni, nem csak a próbaidőszak alatt.",
           "Tíznél több vevője van, és emiatt nem akar magasabb csomagot.",
           "Ismétlődő számlákat és API-t szeretne a legfelső csomag nélkül.",
@@ -9661,7 +9742,8 @@
           },
           {
             "q": "Számlázhatok a Billantával telefonról, akár hanggal is?",
-            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a Billdunak van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
+            "a": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a Billdunak van. A számlát közvetlenül az alkalmazásban is lediktálhatja minden csomagban, az ingyenesben is. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga.",
+            "aChat": "Igen. A Billanta webalkalmazás, amelyet iPhone vagy Android telefon kezdőképernyőjére telepíthet. Az áruházakban még nincs natív alkalmazása; a Billdunak van. Minden csomagban, az ingyenesben is, diktálhat számlát, vagy elküldheti Telegram- vagy WhatsApp-üzenetként. Az AI piszkozatot készít, a kiállítás pedig az Ön dolga."
           }
         ]
       }
@@ -13312,8 +13394,10 @@
             "text": "Közösségi adószám ellenőrzése a VIES-ben és fordított adózás a számlán."
           },
           {
-            "title": "Számla hangüzenetből",
-            "text": "Diktálja be Telegramon vagy WhatsAppon. A Billanta elkészíti a piszkozatot, Ön ellenőrzi."
+            "title": "Számla hanggal",
+            "titleChat": "Számla hangüzenetből",
+            "text": "Diktálja be az alkalmazásban. A Billanta elkészíti a piszkozatot, Ön ellenőrzi.",
+            "textChat": "Diktálja be Telegramon vagy WhatsAppon. A Billanta elkészíti a piszkozatot, Ön ellenőrzi."
           }
         ]
       },
@@ -16332,6 +16416,11 @@
           "A felszólítások, a heti összefoglaló és a lejárt összegek az e-mailekben nem tartalmaznak összeget"
         ],
         "how": [
+          "Minden tétel egyben titkosul a böngészőjében: mennyiség, ár, ÁFA-kulcs és kedvezmény. A bizonylat végösszegei saját borítékot kapnak. Mind a bizonylat kulcsával, így az ügyfél linkje is megnyitja őket.",
+          "A szerver a számok helyett nullákat tárol, így egyik összege sem tartalmaz valódi összeget.",
+          "A korábbi bizonylatok olvashatók maradnak, amíg nem titkosítja őket a Meglévő összegek titkosítása gombbal."
+        ],
+        "howChat": [
           "Minden tétel egyben titkosul a böngészőjében: mennyiség, ár, ÁFA-kulcs és kedvezmény. A bizonylat végösszegei saját borítékot kapnak. Mind a bizonylat kulcsával, így az ügyfél linkje is megnyitja őket.",
           "A szerver a számok helyett nullákat tárol, így egyik összege sem tartalmaz valódi összeget.",
           "Az MI-ből érkező bizonylatok (Telegram, WhatsApp) összegei olvashatók, amíg el nem menti őket a szerkesztőben.",

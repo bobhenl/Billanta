@@ -69,6 +69,9 @@ export function generateStaticParams() {
 // No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
 // answer every prerendered slug with a cached 404. Unknown slugs hit notFound() below.
 
+// The voice copy follows CHAT_BOTS_LIVE, a run-time value the image is built without.
+export const revalidate = 3600;
+
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale, slug } = await params;
   const feature = getFeaturePage(slug);

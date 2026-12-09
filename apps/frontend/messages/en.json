@@ -111,8 +111,10 @@
         "description": "Invoices in ISDOC format, ready for your accountant and the tax authorities – no manual re-entry."
       },
       "aiVoice": {
-        "title": "Invoice from a voice message",
-        "description": "Send a voice message on Telegram or WhatsApp and AI prepares a draft for review."
+        "title": "Dictate an invoice",
+        "titleChat": "Invoice from a voice message",
+        "description": "Dictate the invoice in the app and AI prepares a draft for review.",
+        "descriptionChat": "Send a voice message on Telegram or WhatsApp and AI prepares a draft for review."
       },
       "compliance": {
         "title": "Mandatory details check",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Dictate or type it",
-          "description": "A voice note on Telegram or WhatsApp, a photo of a receipt or one sentence. AI fills in the customer from ARES and the items.",
+          "description": "Dictate it in the app, take a photo of a receipt or type one sentence. AI fills in the customer from ARES and the items.",
+          "descriptionChat": "A voice note on Telegram or WhatsApp, a photo of a receipt or one sentence. AI fills in the customer from ARES and the items.",
           "highlight": "AI on the free plan too"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Can I dictate an invoice?",
-          "a": "Yes. Send a voice message over Telegram or WhatsApp and AI prepares a draft invoice from it. It only becomes final once you have reviewed and confirmed it yourself."
+          "a": "Yes. Tap the microphone in the invoice form and say who you are billing and for what. AI fills in a draft from it. It only becomes final once you have reviewed and issued it yourself.",
+          "aChat": "Yes. Send a voice message over Telegram or WhatsApp and AI prepares a draft invoice from it. It only becomes final once you have reviewed and confirmed it yourself."
         },
         "data": {
           "q": "What happens to my data?",
@@ -1609,6 +1613,7 @@
     "channels": {
       "title": "Linked channels",
       "description": "Create invoices with a voice message from Telegram.",
+      "unavailable": "Linking chat apps isn’t available yet. You can dictate an invoice right in the invoice form.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Linked",
@@ -5212,7 +5217,8 @@
     "title": "About Billanta",
     "lead": "Billanta is an online invoicing tool for freelancers and small businesses. It started in Czechia and Slovakia, on top of the open standards local invoicing already runs on, and is now open to companies from 20 more countries.",
     "whatTitle": "What Billanta does",
-    "whatBody": "Billanta issues invoices with your country's VAT rates and tax IDs, keeps your numbering consistent, matches bank payments and reminds customers who have not paid. You can also dictate an invoice over Telegram or WhatsApp: the voice note becomes a draft, and it is issued only once you confirm it. Czech and Slovak companies also get ISDOC export and company details from the ARES and RPO registers.",
+    "whatBody": "Billanta issues invoices with your country's VAT rates and tax IDs, keeps your numbering consistent, matches bank payments and reminds customers who have not paid. You can also dictate an invoice in the app: AI prepares a draft, and it is issued only once you confirm it. Czech and Slovak companies also get ISDOC export and company details from the ARES and RPO registers.",
+    "whatBodyChat": "Billanta issues invoices with your country's VAT rates and tax IDs, keeps your numbering consistent, matches bank payments and reminds customers who have not paid. You can also dictate an invoice over Telegram or WhatsApp: the voice note becomes a draft, and it is issued only once you confirm it. Czech and Slovak companies also get ISDOC export and company details from the ARES and RPO registers.",
     "whoTitle": "Who it's for",
     "whoBody": "We build it for freelancers and small businesses who do their own invoicing between client meetings, not for a finance department with its own IT.",
     "whyTitle": "Why we built this",
@@ -5272,7 +5278,8 @@
     "breadcrumbBrowse": "Towns & municipalities",
     "heading": "Invoicing software for {name}",
     "lead": "Issue invoices, track VAT, and export to ISDOC – whether you do business in {name} or anywhere else in Czechia and Slovakia.",
-    "body": "Billanta issues invoices in ISDOC, fills in the client from ARES and keeps your numbering and VAT rates right. You can also dictate an invoice over Telegram or WhatsApp: it becomes a draft and is issued only once you confirm it.",
+    "body": "Billanta issues invoices in ISDOC, fills in the client from ARES and keeps your numbering and VAT rates right. You can also dictate an invoice in the app: it becomes a draft and is issued only once you confirm it.",
+    "bodyChat": "Billanta issues invoices in ISDOC, fills in the client from ARES and keeps your numbering and VAT rates right. You can also dictate an invoice over Telegram or WhatsApp: it becomes a draft and is issued only once you confirm it.",
     "localNote": "ISDOC, ARES, and VAT rates work the same way across all of Czechia and Slovakia – {district} included. Billanta doesn't need any local setup or a separate account.",
     "cta": "Create a free account",
     "browseCta": "View all towns and municipalities in {region}",
@@ -6267,7 +6274,8 @@
       "source": "Created via",
       "sources": {
         "manual": "Manually",
-        "ai": "AI (voice, Telegram/WhatsApp)",
+        "ai": "AI (voice, text)",
+        "aiChat": "AI (voice, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Recurring invoice",
         "import": "Import",
@@ -7184,21 +7192,49 @@
       },
       "voice": {
         "name": "Invoice by voice",
-        "title": "Create invoices by voice via Telegram",
-        "description": "Dictate an invoice into your phone. AI turns the voice message into a draft invoice that you just review.",
-        "lead": "On the road and need to bill someone? Send a voice message and the draft will be waiting in the app.",
+        "title": "Create invoices by voice in the app",
+        "titleChat": "Create invoices by voice via Telegram",
+        "description": "Dictate an invoice into your phone or computer. AI turns what you say into a draft invoice that you just review.",
+        "descriptionChat": "Dictate an invoice into your phone. AI turns the voice message into a draft invoice that you just review.",
+        "lead": "On the road and need to bill someone? Open the invoice form, tap the microphone and say it. The draft is ready in seconds.",
+        "leadChat": "On the road and need to bill someone? Send a voice message and the draft will be waiting in the app.",
         "points": [
+          "Dictation right in the invoice form, on your phone or computer",
+          "AI picks out the customer name, items, quantities and prices",
+          "It creates a draft – nothing is issued or sent without your review",
+          "Speech recognition in the language of the app"
+        ],
+        "pointsChat": [
           "Voice messages through a linked Telegram account",
           "AI picks out the customer name, items, quantities and prices",
           "It creates a draft – nothing is issued or sent without your review",
           "Made for Czech and Slovak speech"
         ],
         "steps": [
+          "Open a new invoice and tap Dictate in the Pre-fill with AI box.",
+          "Say who you are billing and for what, then stop.",
+          "Check the customer and items it filled in, and issue the invoice."
+        ],
+        "stepsChat": [
           "An owner or admin links Telegram under Settings → Telegram & WhatsApp.",
           "Send the bot a voice message: who you are billing and for what.",
           "Open the draft in Invoices, check the customer and items, and issue it."
         ],
         "faq": [
+          {
+            "q": "Will an invoice go out without my review?",
+            "a": "No. Dictation only fills in the form. Nothing is saved until you check it and save or issue it."
+          },
+          {
+            "q": "Do I need to speak formally?",
+            "a": "No, everyday speech is fine."
+          },
+          {
+            "q": "Does dictation use my AI credits?",
+            "a": "Yes. On Billanta’s AI each fill-in uses one credit, the same as typed text. With your own AI key there is no limit."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Will an invoice go out without my review?",
             "a": "No. A voice message only ever creates a draft that you confirm."
@@ -7213,6 +7249,21 @@
           }
         ],
         "details": [
+          {
+            "title": "What happens to what you say",
+            "text": [
+              "Your browser turns your speech into text (Chrome, Edge and Safari can do it; in Firefox, type the text instead). Only that text goes to our AI, which picks out what an invoice needs: the customer’s name, their company ID if you say it, the items with quantity and unit price, the VAT rate if you mention one, the currency and the due date. A company ID is checked in the company register.",
+              "The result fills in the invoice form. Check the customer, the amounts and the due date, then save it as a draft or issue it."
+            ]
+          },
+          {
+            "title": "What it doesn’t do",
+            "text": [
+              "Dictation never issues, numbers or sends an invoice. Issuing is always a click by a person in the app. Without an account you can try it on the dictation page, which makes a PDF and stores nothing."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "What happens to your voice message",
             "text": [
@@ -8348,7 +8399,8 @@
       "run": "Fill in",
       "remaining": "{remaining} of {limit} free tries left",
       "applied": "Done, AI filled in the form. Please check the details.",
-      "exhausted": "You've used today's free AI tries. With an account, AI (even from a Telegram voice message) is available every day.",
+      "exhausted": "You've used today's free AI tries. With an account, AI (dictation included) is available every day.",
+      "exhaustedChat": "You've used today's free AI tries. With an account, AI (even from a Telegram voice message) is available every day.",
       "signupCta": "Create a free account",
       "errors": {
         "ai_guest_limit": "You've used your AI tries for today.",
@@ -8377,8 +8429,10 @@
           "text": "Bank statements are matched to invoices by variable symbol."
         },
         "ai": {
-          "title": "AI and voice messages",
-          "text": "An invoice from a sentence or a Telegram voice note, expenses from a receipt photo."
+          "title": "AI and dictation",
+          "titleChat": "AI and voice messages",
+          "text": "An invoice from a sentence or from dictation, expenses from a receipt photo.",
+          "textChat": "An invoice from a sentence or a Telegram voice note, expenses from a receipt photo."
         },
         "exports": {
           "title": "Exports for your accountant",
@@ -9178,7 +9232,8 @@
       },
       "voice": {
         "label": "Invoice by voice / message",
-        "billanta": "Yes, Telegram and WhatsApp",
+        "billanta": "Yes, dictation in the app",
+        "billantaChat": "Yes, Telegram and WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9416,7 +9471,8 @@
           },
           {
             "q": "Can I invoice from my phone with Billanta, even by voice?",
-            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; Fakturoid does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
+            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; Fakturoid does. You can dictate an invoice in the app on every plan, the free one included. AI prepares a draft and you issue it yourself.",
+            "aChat": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; Fakturoid does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
           }
         ]
       },
@@ -9469,7 +9525,8 @@
           },
           {
             "q": "Can I invoice from my phone with Billanta, even by voice?",
-            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; iDoklad does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
+            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; iDoklad does. You can dictate an invoice in the app on every plan, the free one included. AI prepares a draft and you issue it yourself.",
+            "aChat": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; iDoklad does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
           }
         ]
       },
@@ -9478,6 +9535,12 @@
         "title": "Billanta or SuperFaktura?",
         "lead": "SuperFaktura comes from Slovakia and also has a Czech version. Billanta is a newer invoicing app for both countries with AI included. Where do they differ, and when is each worth it?",
         "suitsUs": [
+          "You invoice more than five customers and don’t want to pay straight away.",
+          "You want recurring invoices without a higher plan.",
+          "You need the API on a regular paid plan, not only the top one.",
+          "You want to dictate an invoice into your phone."
+        ],
+        "suitsUsChat": [
           "You invoice more than five customers and don’t want to pay straight away.",
           "You want recurring invoices without a higher plan.",
           "You need the API on a regular paid plan, not only the top one.",
@@ -9518,7 +9581,8 @@
           },
           {
             "q": "Can I invoice from my phone with Billanta, even by voice?",
-            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; SuperFaktura does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
+            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; SuperFaktura does. You can dictate an invoice in the app on every plan, the free one included. AI prepares a draft and you issue it yourself.",
+            "aChat": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; SuperFaktura does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
           },
           {
             "q": "Does Billanta send reminders?",
@@ -9571,7 +9635,8 @@
           },
           {
             "q": "Can I invoice from my phone with Billanta, even by voice?",
-            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; Vyfakturuj does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
+            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; Vyfakturuj does. You can dictate an invoice in the app on every plan, the free one included. AI prepares a draft and you issue it yourself.",
+            "aChat": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; Vyfakturuj does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
           },
           {
             "q": "Can Billanta invoice in a foreign currency?",
@@ -9628,7 +9693,8 @@
           },
           {
             "q": "Can I invoice from my phone with Billanta, even by voice?",
-            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
+            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet. You can dictate an invoice in the app on every plan, the free one included. AI prepares a draft and you issue it yourself.",
+            "aChat": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
           }
         ]
       },
@@ -9637,6 +9703,13 @@
         "title": "Billanta or KROS Fakturácia?",
         "lead": "KROS Fakturácia is the invoicing program of KROS, a Slovak company that also makes accounting software. Billanta is a newer invoicing app for Slovakia and Czechia with AI included. Where do they differ and when does each make sense?",
         "suitsUs": [
+          "You are a VAT payer and want to start free. The KROS free plan is for non-VAT payers only.",
+          "You invoice more than five customers and do not want to pay straight away.",
+          "You want recurring invoices and the API in the plan price, not as add-ons.",
+          "You want the Slovak VAT return, control statement and EC sales list prepared straight from your invoices.",
+          "You want to dictate an invoice into your phone."
+        ],
+        "suitsUsChat": [
           "You are a VAT payer and want to start free. The KROS free plan is for non-VAT payers only.",
           "You invoice more than five customers and do not want to pay straight away.",
           "You want recurring invoices and the API in the plan price, not as add-ons.",
@@ -9678,7 +9751,8 @@
           },
           {
             "q": "Can I invoice from my phone with Billanta, even by voice?",
-            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
+            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet. You can dictate an invoice in the app on every plan, the free one included. AI prepares a draft and you issue it yourself.",
+            "aChat": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
           },
           {
             "q": "Does Billanta prepare the Slovak VAT filings?",
@@ -9691,6 +9765,13 @@
         "title": "Billanta or Billdu?",
         "lead": "Billdu is a mobile-first Slovak invoicing app that is also used abroad. Billanta is a newer invoicing app for Slovakia and Czechia with AI included. Where do they differ and when does each make sense?",
         "suitsUs": [
+          "You want to invoice for free for good, not just during a trial.",
+          "You have more than ten customers and do not want a higher plan just for that.",
+          "You want recurring invoices and the API without the top plan.",
+          "You want bank payment matching, PAY by square and the Slovak VAT return with the control statement.",
+          "You want to dictate an invoice into your phone."
+        ],
+        "suitsUsChat": [
           "You want to invoice for free for good, not just during a trial.",
           "You have more than ten customers and do not want a higher plan just for that.",
           "You want recurring invoices and the API without the top plan.",
@@ -9736,7 +9817,8 @@
           },
           {
             "q": "Can I invoice from my phone with Billanta, even by voice?",
-            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; Billdu does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
+            "a": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; Billdu does. You can dictate an invoice in the app on every plan, the free one included. AI prepares a draft and you issue it yourself.",
+            "aChat": "Yes. Billanta is a web app you install on the home screen of an iPhone or Android phone. It has no native app in the stores yet; Billdu does. You can dictate an invoice or send it as a Telegram or WhatsApp message on every plan, the free one included. AI prepares a draft and you issue it yourself."
           }
         ]
       }
@@ -14178,8 +14260,10 @@
             "text": "VAT ID check in VIES and reverse charge on the invoice."
           },
           {
-            "title": "Invoice from a voice message",
-            "text": "Dictate it to Telegram or WhatsApp. Billanta drafts it, you check it."
+            "title": "Invoice by voice",
+            "titleChat": "Invoice from a voice message",
+            "text": "Dictate it in the app. Billanta drafts it, you check it.",
+            "textChat": "Dictate it to Telegram or WhatsApp. Billanta drafts it, you check it."
           }
         ]
       },
@@ -17207,6 +17291,11 @@
           "Reminders, the weekly digest and overdue totals in e-mails leave out the amount"
         ],
         "how": [
+          "Each line item is encrypted in your browser as one piece: quantity, price, VAT rate and discount. The document totals get their own envelope. All under the document key, so the client link opens them too.",
+          "The server stores zeros instead of the numbers, so none of its sums contains a real amount.",
+          "Earlier documents stay readable until you encrypt them with the Encrypt existing amounts button."
+        ],
+        "howChat": [
           "Each line item is encrypted in your browser as one piece: quantity, price, VAT rate and discount. The document totals get their own envelope. All under the document key, so the client link opens them too.",
           "The server stores zeros instead of the numbers, so none of its sums contains a real amount.",
           "Documents from AI (Telegram, WhatsApp) keep readable amounts until you save them in the editor.",

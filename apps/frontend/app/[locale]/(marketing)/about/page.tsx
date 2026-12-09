@@ -4,6 +4,9 @@ import { ClosingCta } from '@/components/audience-page';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
+// The voice copy follows CHAT_BOTS_LIVE, a run-time value the image is built without.
+export const revalidate = 3600;
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'about' });
@@ -14,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * Real marketing copy (unlike the `legal/` placeholders) – see
  * apps/frontend/README.md for the distinction. Covers what Faktur is
  * (CZ/SK invoicing SaaS built on ARES/ISDOC, with an AI voice-to-invoice
- * feature via Telegram/WhatsApp per blueprint §6), who it's for, and a
+ * feature: in-app dictation, plus Telegram/WhatsApp once CHAT_BOTS_LIVE is on), who it's for, and a
  * short "why we built this" narrative.
  */
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

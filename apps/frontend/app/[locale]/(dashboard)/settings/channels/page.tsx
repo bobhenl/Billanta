@@ -5,6 +5,7 @@ import { Banner } from '@/components/banner';
 import { InfoHint } from '@/components/info-hint';
 import { SettingsHeader } from '@/components/settings-header';
 import { apiFetch, NotSignedInError } from '@/lib/api-client';
+import { chatBotsLive } from '@/lib/chat-bots';
 import { canManage, fetchMyRole } from '@/lib/tenant';
 import { cn } from '@/lib/utils';
 import { LinkTelegramButton, UnlinkButton } from './link-telegram-button';
@@ -28,6 +29,15 @@ export default async function ChannelsSettingsPage() {
   const gate = await settingsGate('channels');
   if (gate) return gate;
   const t = await getTranslations('settings.channels');
+  // The hub hides this page while no bot answers; opened by URL it says so instead of offering a link that cannot work.
+  if (!chatBotsLive()) {
+    return (
+      <div className="mx-auto max-w-3xl">
+        <SettingsHeader title={t('title')} />
+        <Banner tone="info" className="mt-4">{t('unavailable')}</Banner>
+      </div>
+    );
+  }
   const locale = await getLocale();
   const dateFormatter = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
   // Bot registered with BotFather; the deep link opens it with the code.

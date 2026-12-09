@@ -227,8 +227,10 @@
         "description": "Arved ISDOC-vormingus, valmis sinu raamatupidajale ja maksuametile – ilma käsitsi ümber trükkimata."
       },
       "aiVoice": {
-        "title": "Arve häälsõnumist",
-        "description": "Saada Telegramis või WhatsAppis häälsõnum ja AI koostab ülevaatamiseks mustandi."
+        "title": "Dikteeri arve",
+        "titleChat": "Arve häälsõnumist",
+        "description": "Dikteeri arve rakenduses ja AI koostab kontrollimiseks mustandi.",
+        "descriptionChat": "Saada Telegramis või WhatsAppis häälsõnum ja AI koostab ülevaatamiseks mustandi."
       },
       "compliance": {
         "title": "Kohustuslike andmete kontroll",
@@ -320,7 +322,8 @@
       "steps": {
         "capture": {
           "title": "Dikteeri või kirjuta",
-          "description": "Häälsõnum Telegramis või WhatsAppis, foto kviitungist või üks lause. AI täidab kliendi registrist ARES ja arve read.",
+          "description": "Dikteerimine rakenduses, foto tšekist või üks lause. AI täidab kliendi ARES-ist ja read.",
+          "descriptionChat": "Häälsõnum Telegramis või WhatsAppis, foto kviitungist või üks lause. AI täidab kliendi registrist ARES ja arve read.",
           "highlight": "AI ka tasuta paketis"
         },
         "draft": {
@@ -373,7 +376,8 @@
         },
         "voice": {
           "q": "Kas saan arve dikteerida?",
-          "a": "Jah. Saada Telegramis või WhatsAppis häälsõnum ja AI koostab selle põhjal arve mustandi. Lõplikuks muutub see alles siis, kui oled selle ise üle vaadanud ja kinnitanud."
+          "a": "Jah. Puuduta arve vormil mikrofoni ja ütle, kellele ja mille eest arve teed. AI täidab selle põhjal mustandi. Lõplikuks muutub see alles siis, kui oled selle ise üle vaadanud ja väljastanud.",
+          "aChat": "Jah. Saada Telegramis või WhatsAppis häälsõnum ja AI koostab selle põhjal arve mustandi. Lõplikuks muutub see alles siis, kui oled selle ise üle vaadanud ja kinnitanud."
         },
         "data": {
           "q": "Mis saab minu andmetest?",
@@ -997,21 +1001,49 @@
       },
       "voice": {
         "name": "Arve häälega",
-        "title": "Koosta arveid häälega Telegrami kaudu",
-        "description": "Dikteeri arve telefoni. AI muudab häälsõnumi arve mustandiks, mille sa vaid üle vaatad.",
-        "lead": "Oled teel ja pead kellelegi arve tegema? Saada häälsõnum ja mustand ootab sind rakenduses.",
+        "title": "Arved häälega rakenduses",
+        "titleChat": "Koosta arveid häälega Telegrami kaudu",
+        "description": "Dikteeri arve telefoni või arvutisse. AI teeb öeldust arve mustandi, mille sa ainult üle vaatad.",
+        "descriptionChat": "Dikteeri arve telefoni. AI muudab häälsõnumi arve mustandiks, mille sa vaid üle vaatad.",
+        "lead": "Oled teel ja pead arve tegema? Ava arve vorm, puuduta mikrofoni ja ütle see. Mustand on mõne sekundiga valmis.",
+        "leadChat": "Oled teel ja pead kellelegi arve tegema? Saada häälsõnum ja mustand ootab sind rakenduses.",
         "points": [
+          "Dikteerimine otse arve vormil, telefonis ja arvutis",
+          "AI leiab kliendi nime, read, kogused ja hinnad",
+          "Tekib mustand – sinu kontrollita ei väljastata ega saadeta midagi",
+          "Kõnetuvastus rakenduse keeles"
+        ],
+        "pointsChat": [
           "Häälsõnumid seotud Telegrami konto kaudu",
           "AI leiab üles kliendi nime, read, kogused ja hinnad",
           "See loob mustandi – midagi ei väljastata ega saadeta ilma sinu ülevaatuseta",
           "Loodud tšehhi ja slovaki kõne jaoks"
         ],
         "steps": [
+          "Ava uus arve ja puuduta väljal Eeltäida AI-ga nuppu Dikteeri.",
+          "Ütle, kellele ja mille eest arve teed, ja lõpeta dikteerimine.",
+          "Kontrolli täidetud klienti ja ridu ning väljasta arve."
+        ],
+        "stepsChat": [
           "Omanik või administraator seob Telegrami jaotises Seaded → Telegram ja WhatsApp.",
           "Saada botile häälsõnum: kellele ja mille eest arve teed.",
           "Ava mustand jaotises Arved, kontrolli klienti ja ridu ning väljasta."
         ],
         "faq": [
+          {
+            "q": "Kas arve võib minna välja ilma minu kontrollita?",
+            "a": "Ei. Dikteerimine ainult täidab vormi. Midagi ei salvestata enne, kui oled selle üle vaadanud ja salvestanud või väljastanud."
+          },
+          {
+            "q": "Kas pean rääkima ametlikult?",
+            "a": "Ei, tavaline kõne sobib."
+          },
+          {
+            "q": "Kas dikteerimine kulutab AI krediite?",
+            "a": "Jah. Billanta AI-ga maksab iga täitmine ühe krediidi, nagu ka trükitud tekst. Oma AI võtmega piirangut pole."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Kas arve võib välja minna ilma minu ülevaatuseta?",
             "a": "Ei. Häälsõnum loob alati ainult mustandi, mille sa kinnitad."
@@ -1026,6 +1058,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Mis juhtub sinu öelduga",
+            "text": [
+              "Sinu brauser teeb kõnest teksti (Chrome, Edge ja Safari oskavad seda; Firefoxis trüki tekst). Meie AI-ni jõuab ainult see tekst ja see leiab sealt, mida arve vajab: kliendi nime, registrikoodi, kui selle ütled, read koguse ja ühikuhinnaga, käibemaksumäära, kui seda mainid, valuuta ja maksetähtaja. Registrikood kontrollitakse äriregistrist.",
+              "Tulemus täidab arve vormi. Kontrolli klienti, summasid ja maksetähtaega ning salvesta arve mustandina või väljasta see kohe."
+            ]
+          },
+          {
+            "title": "Mida see ei tee",
+            "text": [
+              "Dikteerimine ei väljasta, nummerda ega saada kunagi arvet. Väljastamine on alati inimese klõps rakenduses. Kontota saad seda proovida arve dikteerimise lehel, mis teeb PDF-i ega salvesta midagi."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Mis sinu häälsõnumiga juhtub",
             "text": [
@@ -2118,7 +2165,8 @@
       },
       "voice": {
         "label": "Arve häälega / sõnumiga",
-        "billanta": "Jah, Telegram ja WhatsApp",
+        "billanta": "Jah, dikteerimine rakenduses",
+        "billantaChat": "Jah, Telegram ja WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -2290,7 +2338,8 @@
           },
           {
             "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
-            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Fakturoidil on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Fakturoidil on. Arve saad dikteerida otse rakenduses igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise.",
+            "aChat": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Fakturoidil on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
           }
         ]
       },
@@ -2322,7 +2371,8 @@
           },
           {
             "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
-            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; iDokladil on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; iDokladil on. Arve saad dikteerida otse rakenduses igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise.",
+            "aChat": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; iDokladil on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
           }
         ],
         "seoTitle": "iDokladi alternatiiv: kuidas Billanta võrdleb",
@@ -2371,7 +2421,8 @@
           },
           {
             "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
-            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; SuperFaktural on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; SuperFaktural on. Arve saad dikteerida otse rakenduses igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise.",
+            "aChat": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; SuperFaktural on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
           },
           {
             "q": "Kas Billanta saadab meeldetuletusi?",
@@ -2387,6 +2438,12 @@
         "title": "Billanta või SuperFaktura?",
         "lead": "SuperFaktura on pärit Slovakkiast ja sellel on ka Tšehhi versioon. Billanta on uuem arveldusrakendus mõlema riigi jaoks, AI hinna sees. Mille poolest need erinevad ja millal kumb end ära tasub?",
         "suitsUs": [
+          "Esitad arveid enam kui viiele kliendile ega taha kohe maksma hakata.",
+          "Soovid korduvaid arveid ilma kõrgema paketita.",
+          "Vajad API-t tavalises tasulises paketis, mitte ainult kõrgeimas.",
+          "Tahad arve telefoni dikteerida."
+        ],
+        "suitsUsChat": [
           "Esitad arveid enam kui viiele kliendile ega taha kohe maksma hakata.",
           "Soovid korduvaid arveid ilma kõrgema paketita.",
           "Vajad API-t tavalises tasulises paketis, mitte ainult kõrgeimas.",
@@ -2424,7 +2481,8 @@
           },
           {
             "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
-            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Vyfakturujil on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Vyfakturujil on. Arve saad dikteerida otse rakenduses igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise.",
+            "aChat": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Vyfakturujil on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
           },
           {
             "q": "Kas Billanta saab esitada arveid välisvaluutas?",
@@ -2502,7 +2560,8 @@
           },
           {
             "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
-            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole. Arve saad dikteerida otse rakenduses igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise.",
+            "aChat": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
           }
         ]
       },
@@ -2530,7 +2589,8 @@
           },
           {
             "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
-            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole. Arve saad dikteerida otse rakenduses igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise.",
+            "aChat": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
           },
           {
             "q": "Kas Billanta koostab Slovakkia käibemaksudeklaratsioonid?",
@@ -2541,6 +2601,13 @@
         "title": "Billanta või KROS Fakturácia?",
         "lead": "KROS Fakturácia on Slovakkia ettevõtte KROS arveldusprogramm; KROS teeb ka raamatupidamistarkvara. Billanta on uuem arveldusrakendus Slovakkia ja Tšehhi jaoks, AI hinna sees. Mille poolest need erinevad ja millal kumb on mõistlik?",
         "suitsUs": [
+          "Oled käibemaksukohustuslane ja soovid alustada tasuta. KROSi tasuta pakett on ainult mittekäibemaksukohustuslastele.",
+          "Esitad arveid enam kui viiele kliendile ega taha kohe maksma hakata.",
+          "Soovid korduvaid arveid ja API-t paketi hinna sees, mitte lisateenustena.",
+          "Soovid Slovakkia käibedeklaratsiooni, kontrollaruannet ja ühendusesisese käibe aruannet otse oma arvetest.",
+          "Tahad arve telefoni dikteerida."
+        ],
+        "suitsUsChat": [
           "Oled käibemaksukohustuslane ja soovid alustada tasuta. KROSi tasuta pakett on ainult mittekäibemaksukohustuslastele.",
           "Esitad arveid enam kui viiele kliendile ega taha kohe maksma hakata.",
           "Soovid korduvaid arveid ja API-t paketi hinna sees, mitte lisateenustena.",
@@ -2588,10 +2655,18 @@
           },
           {
             "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
-            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Billdul on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Billdul on. Arve saad dikteerida otse rakenduses igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise.",
+            "aChat": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Billdul on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
           }
         ],
         "suitsUs": [
+          "Soovid esitada arveid tasuta jäädavalt, mitte ainult prooviperioodi ajal.",
+          "Sul on rohkem kui kümme klienti ega taha ainult selle pärast kõrgemat paketti.",
+          "Soovid korduvaid arveid ja API-t ilma kõrgeima paketita.",
+          "Soovid pangamaksete sidumist, PAY by square’i ja Slovakkia käibedeklaratsiooni koos kontrollaruandega.",
+          "Tahad arve telefoni dikteerida."
+        ],
+        "suitsUsChat": [
           "Soovid esitada arveid tasuta jäädavalt, mitte ainult prooviperioodi ajal.",
           "Sul on rohkem kui kümme klienti ega taha ainult selle pärast kõrgemat paketti.",
           "Soovid korduvaid arveid ja API-t ilma kõrgeima paketita.",
@@ -3020,7 +3095,8 @@
       "run": "Täida",
       "remaining": "Tasuta katseid jäänud: {remaining}/{limit}",
       "applied": "Valmis, AI täitis vormi. Palun kontrolli andmed üle.",
-      "exhausted": "Oled tänased tasuta AI-katsed ära kasutanud. Kontoga on AI (isegi Telegrami häälsõnumist) saadaval iga päev.",
+      "exhausted": "Oled tänased tasuta AI katsed ära kasutanud. Kontoga on AI (ka dikteerimine) sulle iga päev saadaval.",
+      "exhaustedChat": "Oled tänased tasuta AI-katsed ära kasutanud. Kontoga on AI (isegi Telegrami häälsõnumist) saadaval iga päev.",
       "errors": {
         "ai_guest_limit": "Oled tänased AI-katsed ära kasutanud.",
         "ai_global_limit": "Tänane tasuta AI on kõigi jaoks otsas. Proovi homme või loo konto.",
@@ -3129,8 +3205,10 @@
           "text": "Pangaväljavõtted seotakse arvetega viitenumbri järgi."
         },
         "ai": {
-          "title": "AI ja häälsõnumid",
-          "text": "Arve lausest või Telegrami häälsõnumist, kulud kviitungi fotost."
+          "title": "AI ja dikteerimine",
+          "titleChat": "AI ja häälsõnumid",
+          "text": "Arve ühest lausest või dikteerimisest, kulud tšeki fotost.",
+          "textChat": "Arve lausest või Telegrami häälsõnumist, kulud kviitungi fotost."
         },
         "exports": {
           "title": "Ekspordid raamatupidajale",
@@ -9340,6 +9418,7 @@
     "channels": {
       "title": "Ühendatud kanalid",
       "description": "Loo arveid Telegrami häälsõnumiga.",
+      "unavailable": "Vestlusrakenduste ühendamine pole veel saadaval. Arve saad dikteerida otse arve vormil.",
       "statusLinked": "Ühendatud",
       "statusNotLinked": "Ühendamata",
       "linkedAs": "Ühendatud kontoga {handle}",
@@ -12026,7 +12105,8 @@
       "source": "Loodud kaudu",
       "sources": {
         "manual": "Käsitsi",
-        "ai": "AI (hääl, Telegram/WhatsApp)",
+        "ai": "AI (hääl, tekst)",
+        "aiChat": "AI (hääl, Telegram/WhatsApp)",
         "recurring": "Korduvarve",
         "profile_order": "Profiili tellimus",
         "marketplace": "Turuplats",
@@ -13535,6 +13615,11 @@
         "how": [
           "Iga rida krüpteeritakse sinu brauseris ühe tervikuna: kogus, hind, käibemaksumäär ja allahindlus. Dokumendi kogusummad saavad oma ümbriku. Kõik dokumendi võtmega, nii et kliendi link avab ka need.",
           "Server salvestab numbrite asemel nullid, nii et ükski selle summa ei sisalda tegelikku summat.",
+          "Varasemad dokumendid jäävad loetavaks, kuni krüpteerid need nupuga Krüpteeri olemasolevad summad."
+        ],
+        "howChat": [
+          "Iga rida krüpteeritakse sinu brauseris ühe tervikuna: kogus, hind, käibemaksumäär ja allahindlus. Dokumendi kogusummad saavad oma ümbriku. Kõik dokumendi võtmega, nii et kliendi link avab ka need.",
+          "Server salvestab numbrite asemel nullid, nii et ükski selle summa ei sisalda tegelikku summat.",
           "AI-st (Telegram, WhatsApp) tulnud dokumentidel jäävad summad loetavaks, kuni need redaktoris salvestad.",
           "Varasemad dokumendid jäävad loetavaks, kuni krüpteerid need nupuga Krüpteeri olemasolevad summad."
         ],
@@ -14102,7 +14187,8 @@
     "title": "Billantast",
     "lead": "Billanta on veebipõhine arveldustööriist vabakutselistele ja väikeettevõtetele. See sai alguse Tšehhis ja Slovakkias, nende avatud standardite peal, millel kohalik arveldus juba töötab, ja on nüüd avatud ettevõtetele veel 20 riigist.",
     "whatTitle": "Mida Billanta teeb",
-    "whatBody": "Billanta väljastab arveid sinu riigi käibemaksumäärade ja maksukohustuslase numbritega, hoiab numeratsiooni järjepidevana, seob pangamakseid ja tuletab maksmata klientidele meelde. Arve saad dikteerida ka Telegrami või WhatsAppi kaudu: häälsõnumist saab mustand ja see väljastatakse alles siis, kui sa kinnitad. Tšehhi ja Slovakkia ettevõtted saavad ka ISDOC-ekspordi ning ettevõtte andmed registritest ARES ja RPO.",
+    "whatBody": "Billanta väljastab arveid sinu riigi käibemaksumäärade ja maksukohustuslase numbritega, hoiab numeratsiooni järjepidevana, seob pangamakseid ja tuletab maksmata klientidele meelde. Arve saad dikteerida ka otse rakenduses: AI koostab mustandi ja arve väljastatakse alles siis, kui selle kinnitad. Tšehhi ja Slovakkia ettevõtted saavad ka ISDOC-ekspordi ning ettevõtte andmed registritest ARES ja RPO.",
+    "whatBodyChat": "Billanta väljastab arveid sinu riigi käibemaksumäärade ja maksukohustuslase numbritega, hoiab numeratsiooni järjepidevana, seob pangamakseid ja tuletab maksmata klientidele meelde. Arve saad dikteerida ka Telegrami või WhatsAppi kaudu: häälsõnumist saab mustand ja see väljastatakse alles siis, kui sa kinnitad. Tšehhi ja Slovakkia ettevõtted saavad ka ISDOC-ekspordi ning ettevõtte andmed registritest ARES ja RPO.",
     "whoTitle": "Kellele see on",
     "whoBody": "Teeme seda vabakutselistele ja väikeettevõtetele, kes teevad arveid ise klientide kohtumiste vahel, mitte oma IT-ga finantsosakonnale.",
     "whyTitle": "Miks me selle tegime",
@@ -17118,8 +17204,10 @@
             "text": "KMKR numbri kontroll VIES-is ja pöördmaksustamine arvel."
           },
           {
-            "title": "Arve häälsõnumist",
-            "text": "Dikteeri see Telegrami või WhatsAppi. Billanta koostab mustandi, sina kontrollid."
+            "title": "Arve häälega",
+            "titleChat": "Arve häälsõnumist",
+            "text": "Dikteeri see rakenduses. Billanta koostab mustandi, sina kontrollid.",
+            "textChat": "Dikteeri see Telegrami või WhatsAppi. Billanta koostab mustandi, sina kontrollid."
           }
         ]
       },
@@ -17893,7 +17981,8 @@
     "breadcrumbBrowse": "Linnad ja vallad",
     "heading": "Arveldustarkvara: {name}",
     "lead": "Väljasta arveid, jälgi käibemaksu ja ekspordi ISDOC-i – olenemata sellest, kas teed äri kohas {name} või kusagil mujal Tšehhis ja Slovakkias.",
-    "body": "Billanta väljastab arveid ISDOC-vormingus, täidab kliendi andmed ARES-ist ning hoiab sinu numeratsiooni ja käibemaksumäärad õigena. Arve saad dikteerida ka Telegramis või WhatsAppis: sellest saab mustand, mis väljastatakse alles siis, kui selle kinnitad.",
+    "body": "Billanta väljastab arveid ISDOC-vormingus, täidab kliendi andmed ARES-ist ning hoiab sinu numeratsiooni ja käibemaksumäärad õigena. Arve saad dikteerida ka otse rakenduses: sellest saab mustand, mis väljastatakse alles pärast sinu kinnitust.",
+    "bodyChat": "Billanta väljastab arveid ISDOC-vormingus, täidab kliendi andmed ARES-ist ning hoiab sinu numeratsiooni ja käibemaksumäärad õigena. Arve saad dikteerida ka Telegramis või WhatsAppis: sellest saab mustand, mis väljastatakse alles siis, kui selle kinnitad.",
     "localNote": "ISDOC, ARES ja käibemaksumäärad toimivad kogu Tšehhis ja Slovakkias ühtemoodi – ka ringkonnas {district}. Billanta ei vaja kohalikku seadistust ega eraldi kontot.",
     "cta": "Loo tasuta konto",
     "browseCta": "Vaata kõiki linnu ja valdu piirkonnas {region}",

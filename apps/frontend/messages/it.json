@@ -111,8 +111,10 @@
         "description": "Fatture in formato ISDOC, pronte per il commercialista e per l'amministrazione finanziaria – senza doverle ricopiare a mano."
       },
       "aiVoice": {
-        "title": "Fattura da un messaggio vocale",
-        "description": "Detti una fattura su Telegram o WhatsApp e l'AI prepara una bozza da controllare in un attimo."
+        "title": "Detti una fattura",
+        "titleChat": "Fattura da un messaggio vocale",
+        "description": "Detti la fattura nell’app e l’AI prepara una bozza da controllare.",
+        "descriptionChat": "Detti una fattura su Telegram o WhatsApp e l'AI prepara una bozza da controllare in un attimo."
       },
       "compliance": {
         "title": "Controllo dei dati obbligatori",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "La detti o la scriva",
-          "description": "Un vocale su Telegram o WhatsApp, la foto di uno scontrino o una sola frase. L'AI compila il cliente da ARES e le righe.",
+          "description": "Una dettatura nell’app, la foto di uno scontrino o una sola frase. L’AI compila il cliente da ARES e le righe.",
+          "descriptionChat": "Un vocale su Telegram o WhatsApp, la foto di uno scontrino o una sola frase. L'AI compila il cliente da ARES e le righe.",
           "highlight": "AI anche nel piano gratuito"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Posso dettare una fattura?",
-          "a": "Sì. Invii un messaggio vocale su Telegram o WhatsApp e l'AI ne ricava una bozza di fattura. Diventa definitiva solo dopo che Lei l'ha controllata e confermata."
+          "a": "Sì. Nel modulo della fattura tocchi il microfono e dica a chi fattura e per cosa. L’AI ne ricava una bozza. Diventa definitiva solo dopo che Lei l’ha controllata ed emessa.",
+          "aChat": "Sì. Invii un messaggio vocale su Telegram o WhatsApp e l'AI ne ricava una bozza di fattura. Diventa definitiva solo dopo che Lei l'ha controllata e confermata."
         },
         "data": {
           "q": "Che fine fanno i miei dati?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Canali collegati",
       "description": "Colleghi Telegram o WhatsApp per creare fatture direttamente da un messaggio vocale.",
+      "unavailable": "Il collegamento con le app di chat non è ancora disponibile. Può dettare una fattura direttamente nel modulo della fattura.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Collegato",
@@ -5146,7 +5151,8 @@
     "title": "Chi è Billanta",
     "lead": "Billanta è uno strumento di fatturazione online per freelance e piccole imprese. È nato in Cechia e Slovacchia, sugli standard aperti su cui lì la fatturazione già funziona, e oggi è aperto anche alle aziende di altri 20 paesi.",
     "whatTitle": "Che cosa fa Billanta",
-    "whatBody": "Billanta emette fatture con le aliquote IVA e i codici fiscali del Suo paese, tiene in ordine la numerazione, abbina i pagamenti bancari e sollecita i clienti che non hanno pagato. Può anche dettare una fattura su Telegram o WhatsApp: il messaggio vocale diventa una bozza, emessa solo quando la conferma. Le aziende ceche e slovacche hanno in più l’export ISDOC e i dati dai registri ARES e RPO.",
+    "whatBody": "Billanta emette fatture con le aliquote IVA e i codici fiscali del Suo paese, tiene in ordine la numerazione, abbina i pagamenti bancari e sollecita i clienti che non hanno pagato. Può anche dettare una fattura direttamente nell’app: l’AI prepara una bozza e la fattura viene emessa solo quando Lei la conferma. Le aziende ceche e slovacche hanno in più l’export ISDOC e i dati dai registri ARES e RPO.",
+    "whatBodyChat": "Billanta emette fatture con le aliquote IVA e i codici fiscali del Suo paese, tiene in ordine la numerazione, abbina i pagamenti bancari e sollecita i clienti che non hanno pagato. Può anche dettare una fattura su Telegram o WhatsApp: il messaggio vocale diventa una bozza, emessa solo quando la conferma. Le aziende ceche e slovacche hanno in più l’export ISDOC e i dati dai registri ARES e RPO.",
     "whoTitle": "Per chi è",
     "whoBody": "Lo costruiamo per freelance e piccole imprese che si fanno le fatture da sé tra un incontro e l’altro con i clienti, non per un ufficio amministrativo con un proprio reparto IT.",
     "whyTitle": "Perché l'abbiamo creato",
@@ -5206,7 +5212,8 @@
     "breadcrumbBrowse": "Città e comuni",
     "heading": "Software di fatturazione per {name}",
     "lead": "Emetta fatture, tenga sotto controllo l’IVA ed esporti in ISDOC – che operi a {name} o in qualsiasi altro luogo della Repubblica Ceca e della Slovacchia.",
-    "body": "Billanta emette fatture nel formato ISDOC (lo standard ceco per la fattura elettronica), recupera i dati della controparte direttamente dal registro delle imprese ARES e mantiene coerenti la numerazione e le aliquote IVA. Tramite Telegram o WhatsApp basta inviare un messaggio vocale e Billanta lo trasforma in una bozza di fattura pronta per un rapido controllo – diventa definitiva solo quando la conferma Lei.",
+    "body": "Billanta emette fatture nel formato ISDOC (lo standard ceco per la fattura elettronica), recupera i dati della controparte direttamente dal registro delle imprese ARES e mantiene coerenti la numerazione e le aliquote IVA. Può anche dettare una fattura direttamente nell’app: diventa una bozza e viene emessa solo dopo la Sua conferma.",
+    "bodyChat": "Billanta emette fatture nel formato ISDOC (lo standard ceco per la fattura elettronica), recupera i dati della controparte direttamente dal registro delle imprese ARES e mantiene coerenti la numerazione e le aliquote IVA. Tramite Telegram o WhatsApp basta inviare un messaggio vocale e Billanta lo trasforma in una bozza di fattura pronta per un rapido controllo – diventa definitiva solo quando la conferma Lei.",
     "localNote": "ISDOC, ARES e aliquote IVA funzionano allo stesso modo in tutta la Repubblica Ceca e la Slovacchia – {district} compreso. Billanta non richiede alcuna configurazione locale né un account separato.",
     "cta": "Crei un account gratuito",
     "browseCta": "Vedi tutte le città e i comuni della regione {region}",
@@ -6197,7 +6204,8 @@
       "source": "Creato tramite",
       "sources": {
         "manual": "Manualmente",
-        "ai": "IA (voce, Telegram/WhatsApp)",
+        "ai": "AI (voce, testo)",
+        "aiChat": "IA (voce, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Fattura ricorrente",
         "import": "Importazione",
@@ -7109,21 +7117,49 @@
       },
       "voice": {
         "name": "Fattura a voce",
-        "title": "Crei fatture a voce tramite Telegram",
-        "description": "Detti una fattura al telefono. L’IA trasforma il messaggio vocale in una bozza di fattura che Lei deve solo controllare.",
-        "lead": "È in giro e deve fatturare a qualcuno? Invii un messaggio vocale e la bozza La aspetterà nell’app.",
+        "title": "Fatture a voce nell’app",
+        "titleChat": "Crei fatture a voce tramite Telegram",
+        "description": "Detti una fattura al telefono o al computer. L’AI trasforma ciò che dice in una bozza di fattura che Lei deve solo controllare.",
+        "descriptionChat": "Detti una fattura al telefono. L’IA trasforma il messaggio vocale in una bozza di fattura che Lei deve solo controllare.",
+        "lead": "È in giro e deve fatturare? Apra il modulo della fattura, tocchi il microfono e lo dica. La bozza è pronta in pochi secondi.",
+        "leadChat": "È in giro e deve fatturare a qualcuno? Invii un messaggio vocale e la bozza La aspetterà nell’app.",
         "points": [
+          "Dettatura direttamente nel modulo della fattura, su telefono e computer",
+          "L’AI ricava nome del cliente, righe, quantità e prezzi",
+          "Si crea una bozza – senza il Suo controllo nulla viene emesso o inviato",
+          "Riconoscimento vocale nella lingua dell’app"
+        ],
+        "pointsChat": [
           "Messaggi vocali tramite un account Telegram collegato",
           "L’IA ricava il nome del cliente, le voci, le quantità e i prezzi",
           "Crea una bozza – nulla viene emesso o inviato senza il tuo controllo",
           "Pensato per il ceco e lo slovacco parlati"
         ],
         "steps": [
+          "Apra una nuova fattura e, nel campo Precompila con l’IA, tocchi Detta.",
+          "Dica a chi fattura e per cosa, poi interrompa la dettatura.",
+          "Controlli il cliente e le righe compilati ed emetta la fattura."
+        ],
+        "stepsChat": [
           "Un titolare o un amministratore collega Telegram in Impostazioni → Telegram e WhatsApp.",
           "Manda al bot un messaggio vocale: a chi fatturi e per cosa.",
           "Apri la bozza in Fatture, controlla il cliente e le voci ed emettila."
         ],
         "faq": [
+          {
+            "q": "Una fattura può partire senza il mio controllo?",
+            "a": "No. La dettatura compila solo il modulo. Non viene salvato nulla finché Lei non lo controlla e lo salva o lo emette."
+          },
+          {
+            "q": "Devo parlare in modo formale?",
+            "a": "No, basta il linguaggio di tutti i giorni."
+          },
+          {
+            "q": "La dettatura consuma crediti AI?",
+            "a": "Sì. Con l’AI di Billanta ogni compilazione costa un credito, come il testo scritto. Con la Sua chiave AI non c’è limite."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Una fattura può partire senza il mio controllo?",
             "a": "No. Un messaggio vocale crea sempre e solo una bozza che confermi tu."
@@ -7138,6 +7174,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Cosa succede a ciò che dice",
+            "text": [
+              "Il Suo browser trasforma la voce in testo (Chrome, Edge e Safari lo fanno; in Firefox scriva il testo). Alla nostra AI arriva solo questo testo, da cui ricava ciò che serve alla fattura: il nome del cliente, il suo numero di impresa se lo dice, le righe con quantità e prezzo unitario, l’aliquota IVA se la menziona, la valuta e la scadenza. Il numero di impresa viene verificato nel registro delle imprese.",
+              "Il risultato compila il modulo della fattura. Controlli cliente, importi e scadenza, poi salvi la fattura come bozza o la emetta subito."
+            ]
+          },
+          {
+            "title": "Cosa non fa",
+            "text": [
+              "La dettatura non emette, non numera e non invia mai una fattura. L’emissione è sempre un clic di una persona nell’app. Senza account può provarla nella pagina di dettatura della fattura, che crea un PDF e non salva nulla."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Cosa succede al tuo messaggio vocale",
             "text": [
@@ -8273,7 +8324,8 @@
       "run": "Compila",
       "remaining": "{remaining} di {limit} tentativi gratuiti rimasti",
       "applied": "Fatto, l’AI ha compilato il modulo. Controlli i dati.",
-      "exhausted": "Ha esaurito i tentativi AI gratuiti di oggi. Con un account l’AI (anche da un messaggio vocale su Telegram) è disponibile ogni giorno.",
+      "exhausted": "Ha esaurito i tentativi gratuiti di AI di oggi. Con un account l’AI (dettatura compresa) è disponibile ogni giorno.",
+      "exhaustedChat": "Ha esaurito i tentativi AI gratuiti di oggi. Con un account l’AI (anche da un messaggio vocale su Telegram) è disponibile ogni giorno.",
       "signupCta": "Crea un account gratuito",
       "errors": {
         "ai_guest_limit": "Ha esaurito i tentativi AI di oggi.",
@@ -8302,8 +8354,10 @@
           "text": "Gli estratti conto vengono abbinati alle fatture tramite il simbolo variabile."
         },
         "ai": {
-          "title": "AI e messaggi vocali",
-          "text": "Una fattura da una frase o da un vocale su Telegram, le spese dalla foto di uno scontrino."
+          "title": "AI e dettatura",
+          "titleChat": "AI e messaggi vocali",
+          "text": "Una fattura da una frase o da una dettatura, spese dalla foto di uno scontrino.",
+          "textChat": "Una fattura da una frase o da un vocale su Telegram, le spese dalla foto di uno scontrino."
         },
         "exports": {
           "title": "Esportazioni per il commercialista",
@@ -9103,7 +9157,8 @@
       },
       "voice": {
         "label": "Fattura a voce / via messaggio",
-        "billanta": "Sì, Telegram e WhatsApp",
+        "billanta": "Sì, con la dettatura nell’app",
+        "billantaChat": "Sì, Telegram e WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9341,7 +9396,8 @@
           },
           {
             "q": "Con Billanta si può fatturare dal telefono, anche a voce?",
-            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; Fakturoid sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
+            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; Fakturoid sì. Può dettare una fattura direttamente nell’app con ogni piano, anche quello gratuito. L’AI prepara una bozza e l’emissione resta nelle Sue mani.",
+            "aChat": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; Fakturoid sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
           }
         ]
       },
@@ -9394,7 +9450,8 @@
           },
           {
             "q": "Con Billanta si può fatturare dal telefono, anche a voce?",
-            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; iDoklad sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
+            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; iDoklad sì. Può dettare una fattura direttamente nell’app con ogni piano, anche quello gratuito. L’AI prepara una bozza e l’emissione resta nelle Sue mani.",
+            "aChat": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; iDoklad sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
           }
         ]
       },
@@ -9403,6 +9460,12 @@
         "title": "Billanta o SuperFaktura?",
         "lead": "SuperFaktura nasce in Slovacchia ed esiste anche in versione ceca. Billanta è un’app di fatturazione più recente per entrambi i Paesi, con l’AI inclusa. In cosa si differenziano e quando conviene l’una o l’altra?",
         "suitsUs": [
+          "Fattura a più di cinque clienti e non vuole pagare da subito.",
+          "Vuole le fatture ricorrenti senza un piano superiore.",
+          "Le serve l’API in un normale piano a pagamento, non solo in quello più alto.",
+          "Vuole dettare una fattura al telefono."
+        ],
+        "suitsUsChat": [
           "Fattura a più di cinque clienti e non vuole pagare da subito.",
           "Vuole le fatture ricorrenti senza un piano superiore.",
           "Le serve l’API in un normale piano a pagamento, non solo in quello più alto.",
@@ -9443,7 +9506,8 @@
           },
           {
             "q": "Con Billanta si può fatturare dal telefono, anche a voce?",
-            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; SuperFaktura sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
+            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; SuperFaktura sì. Può dettare una fattura direttamente nell’app con ogni piano, anche quello gratuito. L’AI prepara una bozza e l’emissione resta nelle Sue mani.",
+            "aChat": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; SuperFaktura sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
           },
           {
             "q": "Billanta invia i solleciti?",
@@ -9496,7 +9560,8 @@
           },
           {
             "q": "Con Billanta si può fatturare dal telefono, anche a voce?",
-            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; Vyfakturuj sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
+            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; Vyfakturuj sì. Può dettare una fattura direttamente nell’app con ogni piano, anche quello gratuito. L’AI prepara una bozza e l’emissione resta nelle Sue mani.",
+            "aChat": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; Vyfakturuj sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
           },
           {
             "q": "Billanta può fatturare in valuta estera?",
@@ -9553,7 +9618,8 @@
           },
           {
             "q": "Con Billanta si può fatturare dal telefono, anche a voce?",
-            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
+            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store. Può dettare una fattura direttamente nell’app con ogni piano, anche quello gratuito. L’AI prepara una bozza e l’emissione resta nelle Sue mani.",
+            "aChat": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
           }
         ]
       },
@@ -9562,6 +9628,13 @@
         "title": "Billanta o KROS Fakturácia?",
         "lead": "KROS Fakturácia è il programma di fatturazione di KROS, un’azienda slovacca che produce anche software di contabilità. Billanta è un’app di fatturazione più recente per Slovacchia e Repubblica Ceca, con l’AI inclusa. In cosa si differenziano e quando ha senso l’una o l’altra?",
         "suitsUs": [
+          "È soggetto IVA e vuole iniziare gratis. Il piano gratuito di KROS è riservato ai non soggetti IVA.",
+          "Fattura a più di cinque clienti e non vuole pagare da subito.",
+          "Vuole fatture ricorrenti e API compresi nel prezzo del piano, non come componenti aggiuntivi.",
+          "Vuole la dichiarazione IVA slovacca, la comunicazione di controllo e l’elenco riepilogativo preparati direttamente dalle fatture.",
+          "Vuole dettare una fattura al telefono."
+        ],
+        "suitsUsChat": [
           "È soggetto IVA e vuole iniziare gratis. Il piano gratuito di KROS è riservato ai non soggetti IVA.",
           "Fattura a più di cinque clienti e non vuole pagare da subito.",
           "Vuole fatture ricorrenti e API compresi nel prezzo del piano, non come componenti aggiuntivi.",
@@ -9603,7 +9676,8 @@
           },
           {
             "q": "Con Billanta si può fatturare dal telefono, anche a voce?",
-            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
+            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store. Può dettare una fattura direttamente nell’app con ogni piano, anche quello gratuito. L’AI prepara una bozza e l’emissione resta nelle Sue mani.",
+            "aChat": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
           },
           {
             "q": "Billanta prepara gli adempimenti IVA slovacchi?",
@@ -9616,6 +9690,13 @@
         "title": "Billanta o Billdu?",
         "lead": "Billdu è un’app di fatturazione slovacca pensata innanzitutto per il mobile e usata anche all’estero. Billanta è un’app di fatturazione più recente per Slovacchia e Repubblica Ceca, con l’AI inclusa. In cosa si differenziano e quando ha senso l’una o l’altra?",
         "suitsUs": [
+          "Vuole fatturare gratis per sempre, non solo durante una prova.",
+          "Ha più di dieci clienti e non vuole un piano superiore solo per questo.",
+          "Vuole fatture ricorrenti e API senza il piano più alto.",
+          "Vuole l’abbinamento dei pagamenti bancari, PAY by square (il pagamento QR slovacco) e la dichiarazione IVA slovacca con la comunicazione di controllo.",
+          "Vuole dettare una fattura al telefono."
+        ],
+        "suitsUsChat": [
           "Vuole fatturare gratis per sempre, non solo durante una prova.",
           "Ha più di dieci clienti e non vuole un piano superiore solo per questo.",
           "Vuole fatture ricorrenti e API senza il piano più alto.",
@@ -9661,7 +9742,8 @@
           },
           {
             "q": "Con Billanta si può fatturare dal telefono, anche a voce?",
-            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; Billdu sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
+            "a": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; Billdu sì. Può dettare una fattura direttamente nell’app con ogni piano, anche quello gratuito. L’AI prepara una bozza e l’emissione resta nelle Sue mani.",
+            "aChat": "Sì. Billanta è una web app che si installa sulla schermata Home di un iPhone o di un telefono Android. Non ha ancora un’app nativa negli store; Billdu sì. In ogni piano, compreso quello gratuito, è possibile dettare una fattura o inviarla come messaggio Telegram o WhatsApp. L’AI prepara una bozza e l’emissione resta nelle Sue mani."
           }
         ]
       }
@@ -13312,8 +13394,10 @@
             "text": "Verifica della partita IVA in VIES e inversione contabile in fattura."
           },
           {
-            "title": "Fattura da un messaggio vocale",
-            "text": "La detti su Telegram o WhatsApp. Billanta prepara la bozza, Lei la controlla."
+            "title": "Fattura a voce",
+            "titleChat": "Fattura da un messaggio vocale",
+            "text": "La detti nell’app. Billanta prepara la bozza, Lei la controlla.",
+            "textChat": "La detti su Telegram o WhatsApp. Billanta prepara la bozza, Lei la controlla."
           }
         ]
       },
@@ -16328,6 +16412,11 @@
           "Solleciti, riepilogo settimanale e totali scaduti nelle e-mail non riportano l’importo"
         ],
         "how": [
+          "Ogni riga viene cifrata nel tuo browser come un tutt’uno: quantità, prezzo, aliquota IVA e sconto. I totali del documento hanno una propria busta. Tutto con la chiave del documento, così anche il link per il cliente li apre.",
+          "Il server salva zeri al posto delle cifre, quindi nessuna delle sue somme contiene un importo reale.",
+          "I documenti precedenti restano leggibili finché non li cifri con il pulsante Cifra gli importi esistenti."
+        ],
+        "howChat": [
           "Ogni riga viene cifrata nel tuo browser come un tutt’uno: quantità, prezzo, aliquota IVA e sconto. I totali del documento hanno una propria busta. Tutto con la chiave del documento, così anche il link per il cliente li apre.",
           "Il server salva zeri al posto delle cifre, quindi nessuna delle sue somme contiene un importo reale.",
           "I documenti creati dall’IA (Telegram, WhatsApp) hanno importi leggibili finché non li salvi nell’editor.",

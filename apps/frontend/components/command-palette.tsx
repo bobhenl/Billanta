@@ -141,7 +141,7 @@ const PAGES: Entry[] = [
   { key: 'billing', href: '/billing', icon: CreditCard, label: 'nav.billing', section: 'billing' },
   { key: 'exports', href: '/settings/exports', icon: Download, label: 'settings.hub.items.exports.title', section: 'exports' },
   { key: 'backup', href: '/settings/backup', icon: DatabaseBackup, label: 'settings.hub.items.backup.title', section: 'manage' },
-  { key: 'channels', href: '/settings/channels', icon: MessageCircle, label: 'settings.hub.items.channels.title', section: 'manage' },
+  { key: 'channels', href: '/settings/channels', icon: MessageCircle, label: 'settings.hub.items.channels.title', section: ['manage', 'chatBots'] },
   { key: 'ai', href: '/settings/ai', icon: Bot, label: 'settings.hub.items.ai.title', section: 'aiSettings' },
   { key: 'security', href: '/settings/security', icon: ShieldCheck, label: 'settings.hub.items.security.title' },
   // Personal, like the settings hub has it: every member manages their own ways to unlock.

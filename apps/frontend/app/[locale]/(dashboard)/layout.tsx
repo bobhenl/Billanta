@@ -47,6 +47,7 @@ import { REFERRAL_COOKIE } from '@/lib/referral';
 import { DEMO_TRANSFER_COOKIE } from '@/lib/demo-session';
 import { DEMO_VIEW_ROLES } from '@/lib/demo';
 import { dashboardClientMessages } from '@/lib/client-messages';
+import { chatBotsLive } from '@/lib/chat-bots';
 
 // The signed-in app is never a search result (robots.ts also disallows it).
 export const metadata: Metadata = { robots: NOINDEX };
@@ -137,6 +138,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     // The accountant directory lists Czech and Slovak accountants only.
     if (!countryFeatures(country).accountantDirectory) paletteHidden.push('czSkDirectory');
   }
+  // Linked chats need the bots, which are off until CHAT_BOTS_LIVE (as on the settings hub).
+  if (!chatBotsLive()) paletteHidden.push('chatBots');
   // The account menu's shortcuts follow the settings hub.
   const menuHidden: string[] = [...forbiddenSettings(access)];
   if (paletteHidden.includes('exports')) menuHidden.push('exports');

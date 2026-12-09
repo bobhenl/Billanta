@@ -16,6 +16,7 @@ import { countryName, sortCountries } from '@/lib/tool-countries';
 import { landingCountries, openPackCountries } from '@/lib/open-countries';
 import { REFERRAL_REWARDS } from '@/lib/referral';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { chatBotsLive, withChatVariants } from '@/lib/chat-bots';
 import { staticSitemapPages } from '@/app/sitemap';
 import cs from '@/messages/cs.json';
 import en from '@/messages/en.json';
@@ -34,7 +35,10 @@ type Text = { name: string; description: string };
 type Faq = { q: string; a: string }[];
 type Messages = typeof en;
 
-const MESSAGES: Record<string, Messages> = { cs: cs as Messages, sk: sk as Messages, en };
+// sk has its own compare and calculator lists, so its JSON type only roughly matches en's.
+const CATALOGS: Record<string, Messages> = { cs: cs as Messages, sk: sk as unknown as Messages, en };
+/** A locale's messages with the bot copy resolved the way the pages resolve it (CHAT_BOTS_LIVE, runtime). */
+const messagesFor = (locale: string): Messages => withChatVariants(CATALOGS[locale]!, chatBotsLive());
 const LANGUAGE_NAMES: Record<string, string> = {
   cs: 'Czech', sk: 'Slovak', en: 'English', de: 'German', pl: 'Polish', uk: 'Ukrainian', hu: 'Hungarian',
   ro: 'Romanian', fr: 'French', es: 'Spanish', it: 'Italian', nl: 'Dutch', pt: 'Portuguese'
@@ -102,7 +106,7 @@ function pricingLines(): string[] {
 }
 
 function featureLines(locale: string, detailed: boolean): string[] {
-  const items = MESSAGES[locale]!.featurePages.items as Record<string, Text & { lead?: string; points?: unknown }>;
+  const items = messagesFor(locale).featurePages.items as Record<string, Text & { lead?: string; points?: unknown }>;
   return FEATURE_PAGES.flatMap((f) => {
     const text = items[f.key]!;
     const line = `- [${text.name}](${url(locale, `/features/${f.slug}`)}): ${text.description}`;
@@ -208,7 +212,9 @@ const facts = () => [
   `Documents: invoices, proforma invoices, credit notes and quotes, in any of ${DOCUMENT_LANGUAGES.length} languages, in foreign currencies at the official rates of the company’s country (ČNB in Czechia, the ECB in the euro area, and lists such as HMRC, Riksbank, NBP or ESTV elsewhere; an ECB cross rate where a country has none).`,
   'Exports: UBL e-invoices (Peppol BIS 3.0), XRechnung for German companies and CSV. Czech and Slovak companies also get ISDOC and exports for Pohoda and Money S3. Sending over the Peppol network for the Slovak e-invoicing mandate from 2027 is in progress.',
   'Drafts are checked before sending for the details the law requires: Czech and Slovak VAT and commercial law, or the invoice rules of the company’s country.',
-  'AI: an invoice can be drafted from a voice or text message (Telegram, WhatsApp) and receipts read from a photo. Plans include AI credits, or you can use your own AI key without limits.',
+  chatBotsLive()
+    ? 'AI: an invoice can be drafted from a voice or text message (Telegram, WhatsApp) and receipts read from a photo. Plans include AI credits, or you can use your own AI key without limits.'
+    : 'AI: an invoice can be dictated or typed in the app, and AI prepares a draft that you check and issue yourself; receipts are read from a photo. Plans include AI credits, or you can use your own AI key without limits.',
   'Payments: bank payment matching, Fio bank sync, PayPal sync, reminders, partial payments, a client portal and card payments on invoices (Plus and up).',
   'Tax: VAT threshold tracking, a tax calendar, income tax figures, and on Plus the VAT return, control statement and EC sales list (EPO in Czechia, eDane in Slovakia). Companies in the UK, Ireland, Australia, New Zealand, Canada and Singapore see the box figures for their VAT or GST return.',
   `Accountants: from the Start plan, one accountant gets access to a client's company free of charge.`,
@@ -290,7 +296,7 @@ function comparisonTable(): string[] {
 }
 
 function faqs(locale: string): string[] {
-  const m = MESSAGES[locale]!;
+  const m = messagesFor(locale);
   const currency: PlanCurrency = locale === 'cs' ? 'CZK' : 'EUR';
   const params = {
     // The homepage answer quotes this; the same country logic as the page.

@@ -111,8 +111,10 @@
         "description": "Faturas em formato ISDOC, prontas para o contabilista e para as finanças – sem voltar a introduzir nada à mão."
       },
       "aiVoice": {
-        "title": "Fatura a partir de uma mensagem de voz",
-        "description": "Dite uma fatura no Telegram ou no WhatsApp e a IA prepara um rascunho para uma revisão rápida."
+        "title": "Dite uma fatura",
+        "titleChat": "Fatura a partir de uma mensagem de voz",
+        "description": "Dite a fatura na aplicação e a IA prepara um rascunho para rever.",
+        "descriptionChat": "Dite uma fatura no Telegram ou no WhatsApp e a IA prepara um rascunho para uma revisão rápida."
       },
       "compliance": {
         "title": "Verificação dos elementos obrigatórios",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Dite ou escreva",
-          "description": "Uma nota de voz no Telegram ou no WhatsApp, uma fotografia de um recibo ou uma frase. A IA preenche o cliente a partir do ARES e as linhas da fatura.",
+          "description": "Um ditado na aplicação, uma foto de um recibo ou uma só frase. A IA preenche o cliente a partir do ARES e as linhas.",
+          "descriptionChat": "Uma nota de voz no Telegram ou no WhatsApp, uma fotografia de um recibo ou uma frase. A IA preenche o cliente a partir do ARES e as linhas da fatura.",
           "highlight": "IA também no plano gratuito"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Posso ditar uma fatura?",
-          "a": "Sim. Envie uma mensagem de voz no Telegram ou no WhatsApp e a IA prepara a partir dela um rascunho de fatura. Só se torna definitiva depois de a rever e confirmar."
+          "a": "Sim. No formulário da fatura toque no microfone e diga a quem fatura e porquê. A IA preenche com isso um rascunho. Só se torna definitiva depois de a rever e emitir.",
+          "aChat": "Sim. Envie uma mensagem de voz no Telegram ou no WhatsApp e a IA prepara a partir dela um rascunho de fatura. Só se torna definitiva depois de a rever e confirmar."
         },
         "data": {
           "q": "O que acontece aos meus dados?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Canais associados",
       "description": "Associe o Telegram ou o WhatsApp para criar faturas diretamente a partir de uma mensagem de voz.",
+      "unavailable": "A ligação a aplicações de mensagens ainda não está disponível. Pode ditar uma fatura diretamente no formulário da fatura.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Associado",
@@ -5146,7 +5151,8 @@
     "title": "Sobre a Billanta",
     "lead": "A Billanta é uma ferramenta de faturação online para trabalhadores independentes e pequenas empresas. Nasceu na Chéquia e na Eslováquia, sobre as normas abertas em que a faturação de lá já assenta, e hoje está aberta também a empresas de mais 20 países.",
     "whatTitle": "O que faz a Billanta",
-    "whatBody": "A Billanta emite faturas com as taxas de IVA e os números fiscais do seu país, mantém a numeração em ordem, associa os pagamentos bancários e lembra os clientes que não pagaram. Também pode ditar uma fatura pelo Telegram ou WhatsApp: a mensagem de voz passa a rascunho, e a fatura só é emitida depois de a confirmar. As empresas checas e eslovacas têm ainda a exportação ISDOC e os dados dos registos ARES e RPO.",
+    "whatBody": "A Billanta emite faturas com as taxas de IVA e os números fiscais do seu país, mantém a numeração em ordem, associa os pagamentos bancários e lembra os clientes que não pagaram. Também pode ditar uma fatura diretamente na aplicação: a IA prepara um rascunho e a fatura só é emitida quando a confirmar. As empresas checas e eslovacas têm ainda a exportação ISDOC e os dados dos registos ARES e RPO.",
+    "whatBodyChat": "A Billanta emite faturas com as taxas de IVA e os números fiscais do seu país, mantém a numeração em ordem, associa os pagamentos bancários e lembra os clientes que não pagaram. Também pode ditar uma fatura pelo Telegram ou WhatsApp: a mensagem de voz passa a rascunho, e a fatura só é emitida depois de a confirmar. As empresas checas e eslovacas têm ainda a exportação ISDOC e os dados dos registos ARES e RPO.",
     "whoTitle": "Para quem é",
     "whoBody": "Construímo-la para trabalhadores independentes e pequenas empresas que fazem as suas faturas entre reuniões com clientes, não para um departamento financeiro com informática própria.",
     "whyTitle": "Porque a criámos",
@@ -5206,7 +5212,8 @@
     "breadcrumbBrowse": "Cidades e municípios",
     "heading": "Software de faturação para {name}",
     "lead": "Emita faturas, controle o IVA e exporte para ISDOC – quer tenha o seu negócio em {name}, quer em qualquer outro ponto da Chéquia e da Eslováquia.",
-    "body": "A Billanta emite faturas no formato ISDOC, obtém os dados das contrapartes diretamente do registo comercial ARES e mantém coerentes a sua série de numeração e as taxas de IVA. Pelo Telegram ou WhatsApp, basta enviar uma mensagem de voz e a Billanta transforma-a num rascunho de fatura pronto para uma verificação rápida – só fica definitiva depois de a confirmar você mesmo.",
+    "body": "A Billanta emite faturas no formato ISDOC, obtém os dados das contrapartes diretamente do registo comercial ARES e mantém coerentes a sua série de numeração e as taxas de IVA. Também pode ditar uma fatura diretamente na aplicação: fica como rascunho e só é emitida depois da sua confirmação.",
+    "bodyChat": "A Billanta emite faturas no formato ISDOC, obtém os dados das contrapartes diretamente do registo comercial ARES e mantém coerentes a sua série de numeração e as taxas de IVA. Pelo Telegram ou WhatsApp, basta enviar uma mensagem de voz e a Billanta transforma-a num rascunho de fatura pronto para uma verificação rápida – só fica definitiva depois de a confirmar você mesmo.",
     "localNote": "O ISDOC, o ARES e as taxas de IVA funcionam da mesma forma em toda a Chéquia e Eslováquia – incluindo o distrito de {district}. A Billanta não precisa de configuração local nem de uma conta separada.",
     "cta": "Criar conta grátis",
     "browseCta": "Ver todas as cidades e municípios da região {region}",
@@ -6197,7 +6204,8 @@
       "source": "Criado via",
       "sources": {
         "manual": "Manualmente",
-        "ai": "IA (voz, Telegram/WhatsApp)",
+        "ai": "IA (voz, texto)",
+        "aiChat": "IA (voz, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Fatura recorrente",
         "import": "Importação",
@@ -7109,21 +7117,49 @@
       },
       "voice": {
         "name": "Fatura por voz",
-        "title": "Crie faturas por voz através do Telegram",
-        "description": "Dite uma fatura ao telemóvel. A IA transforma a mensagem de voz num rascunho de fatura que só tem de rever.",
-        "lead": "Está na estrada e precisa de faturar alguém? Envie uma mensagem de voz e o rascunho estará à sua espera na aplicação.",
+        "title": "Faturas por voz na aplicação",
+        "titleChat": "Crie faturas por voz através do Telegram",
+        "description": "Dite uma fatura no telemóvel ou no computador. A IA transforma o que diz num rascunho de fatura que só tem de rever.",
+        "descriptionChat": "Dite uma fatura ao telemóvel. A IA transforma a mensagem de voz num rascunho de fatura que só tem de rever.",
+        "lead": "Está fora e precisa de faturar? Abra o formulário da fatura, toque no microfone e diga. O rascunho fica pronto em segundos.",
+        "leadChat": "Está na estrada e precisa de faturar alguém? Envie uma mensagem de voz e o rascunho estará à sua espera na aplicação.",
         "points": [
+          "Ditado diretamente no formulário da fatura, no telemóvel ou no computador",
+          "A IA identifica o nome do cliente, as linhas, as quantidades e os preços",
+          "É criado um rascunho – nada é emitido nem enviado sem a sua revisão",
+          "Reconhecimento de voz no idioma da aplicação"
+        ],
+        "pointsChat": [
           "Mensagens de voz através de uma conta Telegram associada",
           "A IA identifica o nome do cliente, os itens, as quantidades e os preços",
           "Cria um rascunho – nada é emitido nem enviado sem a sua revisão",
           "Feito para checo e eslovaco falados"
         ],
         "steps": [
+          "Abra uma fatura nova e, no campo Preencher com IA, toque em Ditar.",
+          "Diga a quem fatura e porquê e pare o ditado.",
+          "Confira o cliente e as linhas preenchidos e emita a fatura."
+        ],
+        "stepsChat": [
           "Um proprietário ou administrador associa o Telegram em Definições → Telegram & WhatsApp.",
           "Envie ao bot uma mensagem de voz: a quem vai faturar e porquê.",
           "Abra o rascunho em Faturas, verifique o cliente e os itens e emita a fatura."
         ],
         "faq": [
+          {
+            "q": "Pode sair uma fatura sem a minha revisão?",
+            "a": "Não. O ditado só preenche o formulário. Nada é guardado até o rever e guardar ou emitir."
+          },
+          {
+            "q": "Tenho de falar de forma formal?",
+            "a": "Não, a linguagem do dia a dia chega."
+          },
+          {
+            "q": "O ditado gasta créditos de IA?",
+            "a": "Sim. Com a IA da Billanta cada preenchimento gasta um crédito, tal como o texto escrito. Com a sua própria chave de IA não há limite."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Pode sair alguma fatura sem a minha revisão?",
             "a": "Não. Uma mensagem de voz cria sempre apenas um rascunho, que é o utilizador a confirmar."
@@ -7138,6 +7174,21 @@
           }
         ],
         "details": [
+          {
+            "title": "O que acontece ao que diz",
+            "text": [
+              "O seu navegador transforma a voz em texto (o Chrome, o Edge e o Safari fazem-no; no Firefox, escreva o texto). Só esse texto chega à nossa IA, que tira dele o que a fatura precisa: o nome do cliente, o número da empresa se o disser, as linhas com quantidade e preço unitário, a taxa de IVA se a mencionar, a moeda e o vencimento. O número da empresa é verificado no registo comercial.",
+              "O resultado preenche o formulário da fatura. Confira o cliente, os valores e o vencimento e guarde a fatura como rascunho ou emita-a logo."
+            ]
+          },
+          {
+            "title": "O que não faz",
+            "text": [
+              "O ditado nunca emite, numera nem envia uma fatura. Emitir é sempre um clique de uma pessoa na aplicação. Sem conta pode experimentá-lo na página de ditado de faturas, que cria um PDF e não guarda nada."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "O que acontece à sua mensagem de voz",
             "text": [
@@ -8273,7 +8324,8 @@
       "run": "Preencher",
       "remaining": "Restam {remaining} de {limit} tentativas grátis",
       "applied": "Pronto, a IA preencheu o formulário. Verifique os dados.",
-      "exhausted": "Já usou as tentativas grátis de IA de hoje. Com uma conta, a IA (incluindo a partir de uma mensagem de voz no Telegram) está disponível todos os dias.",
+      "exhausted": "Já usou as tentativas gratuitas de IA de hoje. Com uma conta, a IA (incluindo o ditado) está disponível todos os dias.",
+      "exhaustedChat": "Já usou as tentativas grátis de IA de hoje. Com uma conta, a IA (incluindo a partir de uma mensagem de voz no Telegram) está disponível todos os dias.",
       "signupCta": "Criar conta gratuita",
       "errors": {
         "ai_guest_limit": "Já usou as suas tentativas de IA de hoje.",
@@ -8302,8 +8354,10 @@
           "text": "Os extratos bancários são associados às faturas pelo símbolo variável."
         },
         "ai": {
-          "title": "IA e mensagens de voz",
-          "text": "Uma fatura a partir de uma frase ou de uma nota de voz no Telegram, despesas a partir da fotografia de um recibo."
+          "title": "IA e ditado",
+          "titleChat": "IA e mensagens de voz",
+          "text": "Uma fatura a partir de uma frase ou de um ditado, despesas a partir da foto de um recibo.",
+          "textChat": "Uma fatura a partir de uma frase ou de uma nota de voz no Telegram, despesas a partir da fotografia de um recibo."
         },
         "exports": {
           "title": "Exportações para o contabilista",
@@ -9103,7 +9157,8 @@
       },
       "voice": {
         "label": "Fatura por voz / mensagem",
-        "billanta": "Sim, Telegram e WhatsApp",
+        "billanta": "Sim, por ditado na aplicação",
+        "billantaChat": "Sim, Telegram e WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9341,7 +9396,8 @@
           },
           {
             "q": "Posso faturar pelo telemóvel com a Billanta, até por voz?",
-            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o Fakturoid tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
+            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o Fakturoid tem. Pode ditar uma fatura diretamente na aplicação em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo.",
+            "aChat": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o Fakturoid tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
           }
         ]
       },
@@ -9394,7 +9450,8 @@
           },
           {
             "q": "Posso faturar pelo telemóvel com a Billanta, até por voz?",
-            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o iDoklad tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
+            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o iDoklad tem. Pode ditar uma fatura diretamente na aplicação em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo.",
+            "aChat": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o iDoklad tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
           }
         ]
       },
@@ -9403,6 +9460,12 @@
         "title": "Billanta ou SuperFaktura?",
         "lead": "A SuperFaktura nasceu na Eslováquia e tem também uma versão checa. A Billanta é uma aplicação de faturação mais recente para os dois países, com IA incluída. Em que diferem e quando compensa cada uma?",
         "suitsUs": [
+          "Fatura a mais de cinco clientes e não quer pagar logo de início.",
+          "Quer faturas recorrentes sem subir de plano.",
+          "Precisa da API num plano pago normal, e não só no mais alto.",
+          "Quer ditar uma fatura no telemóvel."
+        ],
+        "suitsUsChat": [
           "Fatura a mais de cinco clientes e não quer pagar logo de início.",
           "Quer faturas recorrentes sem subir de plano.",
           "Precisa da API num plano pago normal, e não só no mais alto.",
@@ -9443,7 +9506,8 @@
           },
           {
             "q": "Posso faturar pelo telemóvel com a Billanta, até por voz?",
-            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; a SuperFaktura tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
+            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; a SuperFaktura tem. Pode ditar uma fatura diretamente na aplicação em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo.",
+            "aChat": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; a SuperFaktura tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
           },
           {
             "q": "A Billanta envia lembretes?",
@@ -9496,7 +9560,8 @@
           },
           {
             "q": "Posso faturar pelo telemóvel com a Billanta, até por voz?",
-            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o Vyfakturuj tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
+            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o Vyfakturuj tem. Pode ditar uma fatura diretamente na aplicação em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo.",
+            "aChat": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o Vyfakturuj tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
           },
           {
             "q": "A Billanta fatura em moeda estrangeira?",
@@ -9553,7 +9618,8 @@
           },
           {
             "q": "Posso faturar pelo telemóvel com a Billanta, até por voz?",
-            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
+            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas. Pode ditar uma fatura diretamente na aplicação em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo.",
+            "aChat": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
           }
         ]
       },
@@ -9562,6 +9628,13 @@
         "title": "Billanta ou KROS Fakturácia?",
         "lead": "O KROS Fakturácia é o programa de faturação da KROS, uma empresa eslovaca que também faz software de contabilidade. A Billanta é uma aplicação de faturação mais recente para a Eslováquia e a Chéquia, com IA incluída. Em que diferem e quando faz sentido cada uma?",
         "suitsUs": [
+          "É sujeito passivo de IVA e quer começar de graça. O plano gratuito da KROS é só para quem não está registado para efeitos de IVA.",
+          "Fatura a mais de cinco clientes e não quer pagar logo de início.",
+          "Quer faturas recorrentes e a API incluídas no preço do plano, e não como extras.",
+          "Quer a declaração de IVA eslovaca, a declaração de controlo e a declaração recapitulativa preparadas diretamente a partir das suas faturas.",
+          "Quer ditar uma fatura no telemóvel."
+        ],
+        "suitsUsChat": [
           "É sujeito passivo de IVA e quer começar de graça. O plano gratuito da KROS é só para quem não está registado para efeitos de IVA.",
           "Fatura a mais de cinco clientes e não quer pagar logo de início.",
           "Quer faturas recorrentes e a API incluídas no preço do plano, e não como extras.",
@@ -9603,7 +9676,8 @@
           },
           {
             "q": "Posso faturar pelo telemóvel com a Billanta, até por voz?",
-            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
+            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas. Pode ditar uma fatura diretamente na aplicação em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo.",
+            "aChat": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
           },
           {
             "q": "A Billanta prepara as declarações de IVA eslovacas?",
@@ -9616,6 +9690,13 @@
         "title": "Billanta ou Billdu?",
         "lead": "O Billdu é uma aplicação eslovaca de faturação pensada primeiro para o telemóvel, usada também noutros países. A Billanta é uma aplicação de faturação mais recente para a Eslováquia e a Chéquia, com IA incluída. Em que diferem e quando faz sentido cada uma?",
         "suitsUs": [
+          "Quer faturar de graça para sempre, e não só durante um período experimental.",
+          "Tem mais de dez clientes e não quer um plano superior só por isso.",
+          "Quer faturas recorrentes e a API sem o plano mais alto.",
+          "Quer conciliação bancária dos pagamentos, PAY by square e a declaração de IVA eslovaca com a declaração de controlo.",
+          "Quer ditar uma fatura no telemóvel."
+        ],
+        "suitsUsChat": [
           "Quer faturar de graça para sempre, e não só durante um período experimental.",
           "Tem mais de dez clientes e não quer um plano superior só por isso.",
           "Quer faturas recorrentes e a API sem o plano mais alto.",
@@ -9661,7 +9742,8 @@
           },
           {
             "q": "Posso faturar pelo telemóvel com a Billanta, até por voz?",
-            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o Billdu tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
+            "a": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o Billdu tem. Pode ditar uma fatura diretamente na aplicação em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo.",
+            "aChat": "Sim. A Billanta é uma aplicação web que se instala no ecrã inicial de um iPhone ou de um telemóvel Android. Ainda não tem aplicação nativa nas lojas; o Billdu tem. Pode ditar uma fatura ou enviá-la como mensagem de Telegram ou WhatsApp em todos os planos, incluindo o gratuito. A IA prepara um rascunho e a emissão fica sempre a seu cargo."
           }
         ]
       }
@@ -13312,8 +13394,10 @@
             "text": "Verificação do número de IVA no VIES e autoliquidação na fatura."
           },
           {
-            "title": "Fatura a partir de uma mensagem de voz",
-            "text": "Dite-a no Telegram ou no WhatsApp. A Billanta prepara o rascunho e você verifica-o."
+            "title": "Fatura por voz",
+            "titleChat": "Fatura a partir de uma mensagem de voz",
+            "text": "Dite-a na aplicação. A Billanta prepara o rascunho, você revê.",
+            "textChat": "Dite-a no Telegram ou no WhatsApp. A Billanta prepara o rascunho e você verifica-o."
           }
         ]
       },
@@ -16328,6 +16412,11 @@
           "Os lembretes, o resumo semanal e os totais em atraso nos e-mails não indicam o valor"
         ],
         "how": [
+          "Cada linha é cifrada no seu navegador como um todo: quantidade, preço, taxa de IVA e desconto. Os totais do documento têm o seu próprio envelope. Tudo com a chave do documento, por isso a ligação do cliente também os abre.",
+          "O servidor guarda zeros em vez dos números, pelo que nenhuma das suas somas contém um valor real.",
+          "Os documentos anteriores continuam legíveis até os cifrar com o botão Cifrar valores existentes."
+        ],
+        "howChat": [
           "Cada linha é cifrada no seu navegador como um todo: quantidade, preço, taxa de IVA e desconto. Os totais do documento têm o seu próprio envelope. Tudo com a chave do documento, por isso a ligação do cliente também os abre.",
           "O servidor guarda zeros em vez dos números, pelo que nenhuma das suas somas contém um valor real.",
           "Os documentos criados por IA (Telegram, WhatsApp) têm valores legíveis até os guardar no editor.",

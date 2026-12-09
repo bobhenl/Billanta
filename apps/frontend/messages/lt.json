@@ -111,8 +111,10 @@
         "description": "Sąskaitos ISDOC formatu, paruoštos buhalteriui ir mokesčių institucijoms – nieko nereikia perrašinėti ranka."
       },
       "aiVoice": {
-        "title": "Sąskaita iš balso žinutės",
-        "description": "Išsiųskite balso žinutę per Telegram arba WhatsApp, o DI paruoš juodraštį peržiūrai."
+        "title": "Padiktuokite sąskaitą",
+        "titleChat": "Sąskaita iš balso žinutės",
+        "description": "Padiktuokite sąskaitą programėlėje, ir DI paruoš juodraštį peržiūrai.",
+        "descriptionChat": "Išsiųskite balso žinutę per Telegram arba WhatsApp, o DI paruoš juodraštį peržiūrai."
       },
       "compliance": {
         "title": "Privalomų rekvizitų patikra",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Padiktuokite arba įrašykite",
-          "description": "Balso žinutė per Telegram ar WhatsApp, čekio nuotrauka arba vienas sakinys. DI užpildo pirkėją iš ARES ir eilutes.",
+          "description": "Diktavimas programėlėje, kvito nuotrauka arba vienas sakinys. DI užpildo klientą iš ARES ir eilutes.",
+          "descriptionChat": "Balso žinutė per Telegram ar WhatsApp, čekio nuotrauka arba vienas sakinys. DI užpildo pirkėją iš ARES ir eilutes.",
           "highlight": "DI ir nemokamame plane"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Ar galiu sąskaitą padiktuoti?",
-          "a": "Taip. Išsiųskite balso žinutę per Telegram arba WhatsApp, ir DI iš jos paruoš sąskaitos juodraštį. Galutine ji tampa tik tada, kai pats ją peržiūrite ir patvirtinate."
+          "a": "Taip. Sąskaitos formoje palieskite mikrofoną ir pasakykite, kam ir už ką išrašote sąskaitą. DI iš to užpildo juodraštį. Galutine ji tampa tik tada, kai pats ją peržiūrite ir išrašote.",
+          "aChat": "Taip. Išsiųskite balso žinutę per Telegram arba WhatsApp, ir DI iš jos paruoš sąskaitos juodraštį. Galutine ji tampa tik tada, kai pats ją peržiūrite ir patvirtinate."
         },
         "data": {
           "q": "Kas nutinka su mano duomenimis?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Susieti kanalai",
       "description": "Kurkite sąskaitas balso žinute iš Telegram.",
+      "unavailable": "Pokalbių programėlių susiejimas dar neprieinamas. Sąskaitą galite padiktuoti tiesiai sąskaitos formoje.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Susieta",
@@ -5145,7 +5150,8 @@
     "title": "Apie Billanta",
     "lead": "Billanta – internetinis sąskaitų išrašymo įrankis laisvai samdomiems specialistams ir smulkiam verslui. Jis pradėjo Čekijoje ir Slovakijoje, remdamasis atvirais standartais, kuriais ten jau veikia sąskaitų išrašymas, o dabar atviras ir įmonėms iš dar 20 šalių.",
     "whatTitle": "Ką daro Billanta",
-    "whatBody": "Billanta išrašo sąskaitas su jūsų šalies PVM tarifais ir mokesčių kodais, prižiūri nuoseklią numeraciją, susieja banko mokėjimus ir primena nesumokėjusiems klientams. Sąskaitą galite ir padiktuoti per Telegram ar WhatsApp: balso žinutė tampa juodraščiu, o išrašoma tik jums patvirtinus. Čekijos ir Slovakijos įmonės dar gauna ISDOC eksportą ir įmonių duomenis iš ARES ir RPO registrų.",
+    "whatBody": "Billanta išrašo sąskaitas su jūsų šalies PVM tarifais ir mokesčių kodais, prižiūri nuoseklią numeraciją, susieja banko mokėjimus ir primena nesumokėjusiems klientams. Sąskaitą taip pat galite padiktuoti tiesiai programėlėje: DI paruošia juodraštį, o sąskaita išrašoma tik tada, kai ją patvirtinate. Čekijos ir Slovakijos įmonės dar gauna ISDOC eksportą ir įmonių duomenis iš ARES ir RPO registrų.",
+    "whatBodyChat": "Billanta išrašo sąskaitas su jūsų šalies PVM tarifais ir mokesčių kodais, prižiūri nuoseklią numeraciją, susieja banko mokėjimus ir primena nesumokėjusiems klientams. Sąskaitą galite ir padiktuoti per Telegram ar WhatsApp: balso žinutė tampa juodraščiu, o išrašoma tik jums patvirtinus. Čekijos ir Slovakijos įmonės dar gauna ISDOC eksportą ir įmonių duomenis iš ARES ir RPO registrų.",
     "whoTitle": "Kam jis skirtas",
     "whoBody": "Kuriame jį laisvai samdomiems specialistams ir smulkiam verslui, kurie sąskaitas išrašo patys tarp susitikimų su klientais, o ne finansų skyriui su savo IT.",
     "whyTitle": "Kodėl jį sukūrėme",
@@ -5205,7 +5211,8 @@
     "breadcrumbBrowse": "Miestai ir savivaldybės",
     "heading": "Sąskaitų išrašymo programa – {name}",
     "lead": "Išrašykite sąskaitas, sekite PVM ir eksportuokite į ISDOC – nesvarbu, ar verslą vykdote čia ({name}), ar bet kur kitur Čekijoje ir Slovakijoje.",
-    "body": "Billanta išrašo sąskaitas ISDOC formatu, užpildo kliento duomenis iš ARES ir prižiūri, kad numeracija ir PVM tarifai būtų teisingi. Sąskaitą galite padiktuoti ir per Telegram ar WhatsApp: ji tampa juodraščiu ir išrašoma tik jums patvirtinus.",
+    "body": "Billanta išrašo sąskaitas ISDOC formatu, užpildo kliento duomenis iš ARES ir prižiūri, kad numeracija ir PVM tarifai būtų teisingi. Sąskaitą taip pat galite padiktuoti tiesiai programėlėje: ji tampa juodraščiu ir išrašoma tik po jūsų patvirtinimo.",
+    "bodyChat": "Billanta išrašo sąskaitas ISDOC formatu, užpildo kliento duomenis iš ARES ir prižiūri, kad numeracija ir PVM tarifai būtų teisingi. Sąskaitą galite padiktuoti ir per Telegram ar WhatsApp: ji tampa juodraščiu ir išrašoma tik jums patvirtinus.",
     "localNote": "ISDOC, ARES ir PVM tarifai visoje Čekijoje ir Slovakijoje veikia vienodai, taip pat ir rajone {district}. Billanta nereikia jokių vietinių nustatymų ar atskiros paskyros.",
     "cta": "Sukurti nemokamą paskyrą",
     "browseCta": "Visi miestai ir savivaldybės – {region}",
@@ -6191,7 +6198,8 @@
       "source": "Sukurta per",
       "sources": {
         "manual": "Rankiniu būdu",
-        "ai": "DI (balsas, Telegram/WhatsApp)",
+        "ai": "DI (balsas, tekstas)",
+        "aiChat": "DI (balsas, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Periodinė sąskaita",
         "import": "Importas",
@@ -7103,21 +7111,49 @@
       },
       "voice": {
         "name": "Sąskaita balsu",
-        "title": "Sąskaitų kūrimas balsu per Telegram",
-        "description": "Padiktuokite sąskaitą į telefoną. DI balso žinutę paverčia sąskaitos juodraščiu, kurį jums lieka tik peržiūrėti.",
-        "lead": "Esate kelyje ir reikia kam nors išrašyti sąskaitą? Išsiųskite balso žinutę, ir juodraštis jūsų lauks programoje.",
+        "title": "Sąskaitos balsu programėlėje",
+        "titleChat": "Sąskaitų kūrimas balsu per Telegram",
+        "description": "Padiktuokite sąskaitą į telefoną ar kompiuterį. DI paverčia tai, ką sakote, sąskaitos juodraščiu, kurį jums tereikia peržiūrėti.",
+        "descriptionChat": "Padiktuokite sąskaitą į telefoną. DI balso žinutę paverčia sąskaitos juodraščiu, kurį jums lieka tik peržiūrėti.",
+        "lead": "Esate kelyje ir reikia išrašyti sąskaitą? Atidarykite sąskaitos formą, palieskite mikrofoną ir pasakykite. Juodraštis paruoštas per kelias sekundes.",
+        "leadChat": "Esate kelyje ir reikia kam nors išrašyti sąskaitą? Išsiųskite balso žinutę, ir juodraštis jūsų lauks programoje.",
         "points": [
+          "Diktavimas tiesiai sąskaitos formoje, telefone ir kompiuteryje",
+          "DI atpažįsta kliento pavadinimą, eilutes, kiekius ir kainas",
+          "Sukuriamas juodraštis – be jūsų peržiūros niekas neišrašoma ir nesiunčiama",
+          "Kalbos atpažinimas programėlės kalba"
+        ],
+        "pointsChat": [
           "Balso žinutės per susietą Telegram paskyrą",
           "DI atpažįsta pirkėjo pavadinimą, eilutes, kiekius ir kainas",
           "Sukuriamas juodraštis – be jūsų peržiūros niekas neišrašoma ir neišsiunčiama",
           "Pritaikyta čekų ir slovakų kalbai"
         ],
         "steps": [
+          "Atidarykite naują sąskaitą ir lauke Užpildyti su DI palieskite Diktuoti.",
+          "Pasakykite, kam ir už ką išrašote sąskaitą, ir baikite diktuoti.",
+          "Patikrinkite užpildytą klientą ir eilutes ir išrašykite sąskaitą."
+        ],
+        "stepsChat": [
           "Savininkas arba administratorius susieja Telegram skiltyje Nustatymai → Telegram ir WhatsApp.",
           "Išsiųskite botui balso žinutę: kam ir už ką išrašote sąskaitą.",
           "Atidarykite juodraštį skiltyje Sąskaitos, patikrinkite pirkėją ir eilutes ir išrašykite."
         ],
         "faq": [
+          {
+            "q": "Ar sąskaita gali išeiti be mano peržiūros?",
+            "a": "Ne. Diktavimas tik užpildo formą. Niekas neišsaugoma, kol jos nepatikrinate ir neišsaugote arba neišrašote."
+          },
+          {
+            "q": "Ar reikia kalbėti oficialiai?",
+            "a": "Ne, užtenka kasdienės kalbos."
+          },
+          {
+            "q": "Ar diktavimas naudoja DI kreditus?",
+            "a": "Taip. Su Billanta DI kiekvienas užpildymas kainuoja vieną kreditą, kaip ir įvestas tekstas. Su savo DI raktu ribos nėra."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Ar sąskaita išeis be mano peržiūros?",
             "a": "Ne. Balso žinutė visada sukuria tik juodraštį, kurį patvirtinate."
@@ -7132,6 +7168,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Kas nutinka su tuo, ką sakote",
+            "text": [
+              "Jūsų naršyklė paverčia kalbą tekstu (tai moka Chrome, Edge ir Safari; Firefox naršyklėje įveskite tekstą). Mūsų DI gauna tik šį tekstą ir atrenka tai, ko reikia sąskaitai: kliento pavadinimą, įmonės kodą, jei jį pasakote, eilutes su kiekiu ir vieneto kaina, PVM tarifą, jei jį paminite, valiutą ir mokėjimo terminą. Įmonės kodas tikrinamas juridinių asmenų registre.",
+              "Rezultatas užpildo sąskaitos formą. Patikrinkite klientą, sumas ir terminą, tada išsaugokite sąskaitą kaip juodraštį arba iškart išrašykite."
+            ]
+          },
+          {
+            "title": "Ko jis nedaro",
+            "text": [
+              "Diktavimas niekada neišrašo, nenumeruoja ir nesiunčia sąskaitos. Išrašymas visada yra žmogaus paspaudimas programėlėje. Be paskyros jį galite išbandyti sąskaitos diktavimo puslapyje, kuris sukuria PDF ir nieko nesaugo."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Kas nutinka su jūsų balso žinute",
             "text": [
@@ -8267,7 +8318,8 @@
       "run": "Užpildyti",
       "remaining": "Liko nemokamų bandymų: {remaining} iš {limit}",
       "applied": "Atlikta, DI užpildė formą. Patikrinkite duomenis.",
-      "exhausted": "Šiandienos nemokamus DI bandymus išnaudojote. Su paskyra DI (net iš Telegram balso žinutės) prieinamas kasdien.",
+      "exhausted": "Išnaudojote šiandienos nemokamus DI bandymus. Su paskyra DI (ir diktavimas) prieinamas kasdien.",
+      "exhaustedChat": "Šiandienos nemokamus DI bandymus išnaudojote. Su paskyra DI (net iš Telegram balso žinutės) prieinamas kasdien.",
       "signupCta": "Sukurti nemokamą paskyrą",
       "errors": {
         "ai_guest_limit": "Šiandienos DI bandymus išnaudojote.",
@@ -8296,8 +8348,10 @@
           "text": "Banko išrašai susiejami su sąskaitomis pagal kintamąjį simbolį."
         },
         "ai": {
-          "title": "DI ir balso žinutės",
-          "text": "Sąskaita iš vieno sakinio ar Telegram balso žinutės, išlaidos iš čekio nuotraukos."
+          "title": "DI ir diktavimas",
+          "titleChat": "DI ir balso žinutės",
+          "text": "Sąskaita iš vieno sakinio ar diktavimo, išlaidos iš kvito nuotraukos.",
+          "textChat": "Sąskaita iš vieno sakinio ar Telegram balso žinutės, išlaidos iš čekio nuotraukos."
         },
         "exports": {
           "title": "Eksportai buhalteriui",
@@ -9097,7 +9151,8 @@
       },
       "voice": {
         "label": "Sąskaita balsu / žinute",
-        "billanta": "Taip, Telegram ir WhatsApp",
+        "billanta": "Taip, diktavimas programėlėje",
+        "billantaChat": "Taip, Telegram ir WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9335,7 +9390,8 @@
           },
           {
             "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
-            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Fakturoid turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Fakturoid turi. Sąskaitą galite padiktuoti tiesiai programėlėje bet kuriame plane, taip pat nemokamame. DI paruošia juodraštį, o išrašote jį patys.",
+            "aChat": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Fakturoid turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
           }
         ]
       },
@@ -9388,7 +9444,8 @@
           },
           {
             "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
-            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; iDoklad turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; iDoklad turi. Sąskaitą galite padiktuoti tiesiai programėlėje bet kuriame plane, taip pat nemokamame. DI paruošia juodraštį, o išrašote jį patys.",
+            "aChat": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; iDoklad turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
           }
         ]
       },
@@ -9397,6 +9454,12 @@
         "title": "Billanta ar SuperFaktura?",
         "lead": "SuperFaktura kilusi iš Slovakijos ir turi čekišką versiją. Billanta – naujesnė sąskaitų programa abiem šalims su DI. Kuo jos skiriasi ir kada kuri apsimoka?",
         "suitsUs": [
+          "Išrašote sąskaitas daugiau nei penkiems pirkėjams ir nenorite mokėti iš karto.",
+          "Norite periodinių sąskaitų be aukštesnio plano.",
+          "Jums reikia API įprastame mokamame plane, o ne tik aukščiausiame.",
+          "Norite padiktuoti sąskaitą į telefoną."
+        ],
+        "suitsUsChat": [
           "Išrašote sąskaitas daugiau nei penkiems pirkėjams ir nenorite mokėti iš karto.",
           "Norite periodinių sąskaitų be aukštesnio plano.",
           "Jums reikia API įprastame mokamame plane, o ne tik aukščiausiame.",
@@ -9437,7 +9500,8 @@
           },
           {
             "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
-            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; SuperFaktura turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; SuperFaktura turi. Sąskaitą galite padiktuoti tiesiai programėlėje bet kuriame plane, taip pat nemokamame. DI paruošia juodraštį, o išrašote jį patys.",
+            "aChat": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; SuperFaktura turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
           },
           {
             "q": "Ar Billanta siunčia priminimus?",
@@ -9490,7 +9554,8 @@
           },
           {
             "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
-            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Vyfakturuj turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Vyfakturuj turi. Sąskaitą galite padiktuoti tiesiai programėlėje bet kuriame plane, taip pat nemokamame. DI paruošia juodraštį, o išrašote jį patys.",
+            "aChat": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Vyfakturuj turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
           },
           {
             "q": "Ar Billanta gali išrašyti sąskaitą užsienio valiuta?",
@@ -9547,7 +9612,8 @@
           },
           {
             "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
-            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi. Sąskaitą galite padiktuoti tiesiai programėlėje bet kuriame plane, taip pat nemokamame. DI paruošia juodraštį, o išrašote jį patys.",
+            "aChat": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
           }
         ]
       },
@@ -9556,6 +9622,13 @@
         "title": "Billanta ar KROS Fakturácia?",
         "lead": "KROS Fakturácia – sąskaitų programa iš Slovakijos įmonės KROS, kuri kuria ir apskaitos programas. Billanta – naujesnė sąskaitų programa Slovakijai ir Čekijai su DI. Kuo jos skiriasi ir kada kuri prasminga?",
         "suitsUs": [
+          "Esate PVM mokėtojas ir norite pradėti nemokamai. KROS nemokamas planas skirtas tik PVM nemokėtojams.",
+          "Išrašote sąskaitas daugiau nei penkiems pirkėjams ir nenorite mokėti iš karto.",
+          "Norite periodinių sąskaitų ir API plano kainoje, o ne kaip priedų.",
+          "Norite Slovakijos PVM deklaracijos, kontrolinės ataskaitos ir ES pardavimų sąrašo tiesiai iš savo sąskaitų.",
+          "Norite padiktuoti sąskaitą į telefoną."
+        ],
+        "suitsUsChat": [
           "Esate PVM mokėtojas ir norite pradėti nemokamai. KROS nemokamas planas skirtas tik PVM nemokėtojams.",
           "Išrašote sąskaitas daugiau nei penkiems pirkėjams ir nenorite mokėti iš karto.",
           "Norite periodinių sąskaitų ir API plano kainoje, o ne kaip priedų.",
@@ -9597,7 +9670,8 @@
           },
           {
             "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
-            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi. Sąskaitą galite padiktuoti tiesiai programėlėje bet kuriame plane, taip pat nemokamame. DI paruošia juodraštį, o išrašote jį patys.",
+            "aChat": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
           },
           {
             "q": "Ar Billanta paruošia Slovakijos PVM ataskaitas?",
@@ -9610,6 +9684,13 @@
         "title": "Billanta ar Billdu?",
         "lead": "Billdu – Slovakijos sąskaitų programa, sukurta pirmiausia telefonui ir naudojama ir užsienyje. Billanta – naujesnė sąskaitų programa Slovakijai ir Čekijai su DI. Kuo jos skiriasi ir kada kuri prasminga?",
         "suitsUs": [
+          "Norite sąskaitas išrašyti nemokamai visam laikui, ne tik bandomuoju laikotarpiu.",
+          "Turite daugiau nei dešimt pirkėjų ir nenorite vien dėl to aukštesnio plano.",
+          "Norite periodinių sąskaitų ir API be aukščiausio plano.",
+          "Norite banko mokėjimų priskyrimo, PAY by square ir Slovakijos PVM deklaracijos su kontroline ataskaita.",
+          "Norite padiktuoti sąskaitą į telefoną."
+        ],
+        "suitsUsChat": [
           "Norite sąskaitas išrašyti nemokamai visam laikui, ne tik bandomuoju laikotarpiu.",
           "Turite daugiau nei dešimt pirkėjų ir nenorite vien dėl to aukštesnio plano.",
           "Norite periodinių sąskaitų ir API be aukščiausio plano.",
@@ -9655,7 +9736,8 @@
           },
           {
             "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
-            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Billdu turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Billdu turi. Sąskaitą galite padiktuoti tiesiai programėlėje bet kuriame plane, taip pat nemokamame. DI paruošia juodraštį, o išrašote jį patys.",
+            "aChat": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Billdu turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
           }
         ]
       }
@@ -14034,8 +14116,10 @@
             "text": "PVM kodo patikra VIES ir atvirkštinis apmokestinimas sąskaitoje."
           },
           {
-            "title": "Sąskaita iš balso žinutės",
-            "text": "Padiktuokite ją Telegram ar WhatsApp. Billanta paruošia juodraštį, jūs patikrinate."
+            "title": "Sąskaita balsu",
+            "titleChat": "Sąskaita iš balso žinutės",
+            "text": "Padiktuokite ją programėlėje. Billanta paruošia juodraštį, jūs patikrinate.",
+            "textChat": "Padiktuokite ją Telegram ar WhatsApp. Billanta paruošia juodraštį, jūs patikrinate."
           }
         ]
       },
@@ -17014,6 +17098,11 @@
           "Priminimuose, savaitinėje suvestinėje ir pradelstų sumų laiškuose suma nenurodoma"
         ],
         "how": [
+          "Kiekviena eilutė jūsų naršyklėje užšifruojama kaip viena dalis: kiekis, kaina, PVM tarifas ir nuolaida. Dokumento sumos gauna savo voką. Viskas dokumento raktu, todėl jas atveria ir kliento nuoroda.",
+          "Serveris vietoj skaičių saugo nulius, todėl jokioje jo sumoje nėra tikros sumos.",
+          "Ankstesni dokumentai lieka įskaitomi, kol neužšifruosite jų mygtuku „Užšifruoti esamas sumas“."
+        ],
+        "howChat": [
           "Kiekviena eilutė jūsų naršyklėje užšifruojama kaip viena dalis: kiekis, kaina, PVM tarifas ir nuolaida. Dokumento sumos gauna savo voką. Viskas dokumento raktu, todėl jas atveria ir kliento nuoroda.",
           "Serveris vietoj skaičių saugo nulius, todėl jokioje jo sumoje nėra tikros sumos.",
           "Dokumentai iš DI (Telegram, WhatsApp) išlaiko įskaitomas sumas, kol neišsaugosite jų redaktoriuje.",

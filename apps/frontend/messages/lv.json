@@ -111,8 +111,10 @@
         "description": "Rēķini ISDOC formātā, gatavi jūsu grāmatvedim un nodokļu iestādēm – nekas nav jāievada no jauna."
       },
       "aiVoice": {
-        "title": "Rēķins no balss ziņas",
-        "description": "Nosūtiet balss ziņu Telegram vai WhatsApp, un AI sagatavos melnrakstu pārbaudei."
+        "title": "Diktējiet rēķinu",
+        "titleChat": "Rēķins no balss ziņas",
+        "description": "Diktējiet rēķinu lietotnē, un AI sagatavos melnrakstu pārbaudei.",
+        "descriptionChat": "Nosūtiet balss ziņu Telegram vai WhatsApp, un AI sagatavos melnrakstu pārbaudei."
       },
       "compliance": {
         "title": "Obligāto rekvizītu pārbaude",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Nodiktējiet vai uzrakstiet",
-          "description": "Balss ziņa Telegram vai WhatsApp, čeka foto vai viens teikums. AI aizpilda klientu no ARES un pozīcijas.",
+          "description": "Diktēšana lietotnē, čeka foto vai viens teikums. AI aizpilda klientu no ARES un rindas.",
+          "descriptionChat": "Balss ziņa Telegram vai WhatsApp, čeka foto vai viens teikums. AI aizpilda klientu no ARES un pozīcijas.",
           "highlight": "AI arī bezmaksas plānā"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Vai rēķinu var nodiktēt?",
-          "a": "Jā. Nosūtiet balss ziņu Telegram vai WhatsApp, un AI no tās sagatavos rēķina melnrakstu. Galīgs tas kļūst tikai pēc tam, kad pats to pārbaudāt un apstiprināt."
+          "a": "Jā. Rēķina formā pieskarieties mikrofonam un pasakiet, kam un par ko izrakstāt rēķinu. AI no tā aizpilda melnrakstu. Galīgs tas kļūst tikai pēc tam, kad pats to pārbaudāt un izrakstāt.",
+          "aChat": "Jā. Nosūtiet balss ziņu Telegram vai WhatsApp, un AI no tās sagatavos rēķina melnrakstu. Galīgs tas kļūst tikai pēc tam, kad pats to pārbaudāt un apstiprināt."
         },
         "data": {
           "q": "Kas notiek ar maniem datiem?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Piesaistītie kanāli",
       "description": "Veidojiet rēķinus ar balss ziņu no Telegram.",
+      "unavailable": "Tērzēšanas lietotņu sasaiste vēl nav pieejama. Rēķinu varat diktēt tieši rēķina formā.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Piesaistīts",
@@ -5145,7 +5150,8 @@
     "title": "Par Billanta",
     "lead": "Billanta ir tiešsaistes rēķinu rīks ārštata speciālistiem un maziem uzņēmumiem. Tā sāka darbu Čehijā un Slovākijā, balstoties uz atvērtajiem standartiem, uz kuriem tur jau darbojas rēķinu izrakstīšana, un tagad ir pieejama uzņēmumiem vēl no 20 valstīm.",
     "whatTitle": "Ko Billanta dara",
-    "whatBody": "Billanta izraksta rēķinus ar jūsu valsts PVN likmēm un nodokļu numuriem, uztur vienotu numerāciju, sasaista bankas maksājumus un atgādina klientiem, kuri nav samaksājuši. Rēķinu varat arī nodiktēt Telegram vai WhatsApp: balss ziņa kļūst par melnrakstu, un rēķins tiek izrakstīts tikai pēc jūsu apstiprinājuma. Čehijas un Slovākijas uzņēmumi saņem arī ISDOC eksportu un uzņēmumu datus no ARES un RPO reģistriem.",
+    "whatBody": "Billanta izraksta rēķinus ar jūsu valsts PVN likmēm un nodokļu numuriem, uztur vienotu numerāciju, sasaista bankas maksājumus un atgādina klientiem, kuri nav samaksājuši. Rēķinu varat arī diktēt tieši lietotnē: AI sagatavo melnrakstu, un rēķins tiek izrakstīts tikai tad, kad to apstiprināt. Čehijas un Slovākijas uzņēmumi saņem arī ISDOC eksportu un uzņēmumu datus no ARES un RPO reģistriem.",
+    "whatBodyChat": "Billanta izraksta rēķinus ar jūsu valsts PVN likmēm un nodokļu numuriem, uztur vienotu numerāciju, sasaista bankas maksājumus un atgādina klientiem, kuri nav samaksājuši. Rēķinu varat arī nodiktēt Telegram vai WhatsApp: balss ziņa kļūst par melnrakstu, un rēķins tiek izrakstīts tikai pēc jūsu apstiprinājuma. Čehijas un Slovākijas uzņēmumi saņem arī ISDOC eksportu un uzņēmumu datus no ARES un RPO reģistriem.",
     "whoTitle": "Kam tā paredzēta",
     "whoBody": "Mēs to veidojam ārštata speciālistiem un maziem uzņēmumiem, kuri rēķinus izraksta paši starp tikšanos ar klientiem, nevis finanšu nodaļai ar savu IT.",
     "whyTitle": "Kāpēc mēs to izveidojām",
@@ -5205,7 +5211,8 @@
     "breadcrumbBrowse": "Pilsētas un pašvaldības",
     "heading": "Rēķinu programma uzņēmējiem: {name}",
     "lead": "Izrakstiet rēķinus, sekojiet PVN un eksportējiet ISDOC formātā – neatkarīgi no tā, vai strādājat šeit ({name}) vai jebkur citur Čehijā un Slovākijā.",
-    "body": "Billanta izraksta rēķinus ISDOC formātā, aizpilda klienta datus no ARES un uztur pareizu numerāciju un PVN likmes. Rēķinu varat arī nodiktēt Telegram vai WhatsApp: no tā tiek izveidots melnraksts, ko izraksta tikai pēc jūsu apstiprinājuma.",
+    "body": "Billanta izraksta rēķinus ISDOC formātā, aizpilda klienta datus no ARES un uztur pareizu numerāciju un PVN likmes. Rēķinu varat arī diktēt tieši lietotnē: tas kļūst par melnrakstu un tiek izrakstīts tikai pēc jūsu apstiprinājuma.",
+    "bodyChat": "Billanta izraksta rēķinus ISDOC formātā, aizpilda klienta datus no ARES un uztur pareizu numerāciju un PVN likmes. Rēķinu varat arī nodiktēt Telegram vai WhatsApp: no tā tiek izveidots melnraksts, ko izraksta tikai pēc jūsu apstiprinājuma.",
     "localNote": "ISDOC, ARES un PVN likmes visā Čehijā un Slovākijā darbojas vienādi – arī rajonā {district}. Billanta nav nepieciešami nekādi vietējie iestatījumi vai atsevišķs konts.",
     "cta": "Izveidot bezmaksas kontu",
     "browseCta": "Skatīt visas pilsētas un pašvaldības reģionā {region}",
@@ -6196,7 +6203,8 @@
       "source": "Izveidots ar",
       "sources": {
         "manual": "Manuāli",
-        "ai": "AI (balss, Telegram/WhatsApp)",
+        "ai": "AI (balss, teksts)",
+        "aiChat": "AI (balss, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Periodiskais rēķins",
         "import": "Imports",
@@ -7108,21 +7116,49 @@
       },
       "voice": {
         "name": "Rēķins ar balsi",
-        "title": "Rēķinu izveide ar balsi caur Telegram",
-        "description": "Nodiktējiet rēķinu tālrunī. AI pārvērš balss ziņu rēķina melnrakstā, kas jums tikai jāpārbauda.",
-        "lead": "Esat ceļā un jāizraksta rēķins? Nosūtiet balss ziņu, un melnraksts jūs gaidīs lietotnē.",
+        "title": "Rēķini ar balsi lietotnē",
+        "titleChat": "Rēķinu izveide ar balsi caur Telegram",
+        "description": "Diktējiet rēķinu telefonā vai datorā. AI no teiktā izveido rēķina melnrakstu, kas jums tikai jāpārbauda.",
+        "descriptionChat": "Nodiktējiet rēķinu tālrunī. AI pārvērš balss ziņu rēķina melnrakstā, kas jums tikai jāpārbauda.",
+        "lead": "Esat ceļā un jāizraksta rēķins? Atveriet rēķina formu, pieskarieties mikrofonam un pasakiet to. Melnraksts ir gatavs dažās sekundēs.",
+        "leadChat": "Esat ceļā un jāizraksta rēķins? Nosūtiet balss ziņu, un melnraksts jūs gaidīs lietotnē.",
         "points": [
+          "Diktēšana tieši rēķina formā, telefonā un datorā",
+          "AI atrod klienta nosaukumu, rindas, daudzumus un cenas",
+          "Tiek izveidots melnraksts – bez jūsu pārbaudes nekas netiek izrakstīts vai nosūtīts",
+          "Runas atpazīšana lietotnes valodā"
+        ],
+        "pointsChat": [
           "Balss ziņas caur piesaistītu Telegram kontu",
           "AI atpazīst klienta vārdu, pozīcijas, daudzumus un cenas",
           "Tiek izveidots melnraksts – bez jūsu pārbaudes nekas netiek izrakstīts vai nosūtīts",
           "Pielāgots čehu un slovāku runai"
         ],
         "steps": [
+          "Atveriet jaunu rēķinu un laukā Aizpildīt ar AI pieskarieties Diktēt.",
+          "Pasakiet, kam un par ko izrakstāt rēķinu, un beidziet diktēšanu.",
+          "Pārbaudiet aizpildīto klientu un rindas un izrakstiet rēķinu."
+        ],
+        "stepsChat": [
           "Īpašnieks vai administrators piesaista Telegram sadaļā Iestatījumi → Telegram un WhatsApp.",
           "Nosūtiet botam balss ziņu: kam un par ko izrakstāt rēķinu.",
           "Atveriet melnrakstu sadaļā Rēķini, pārbaudiet klientu un pozīcijas un izrakstiet to."
         ],
         "faq": [
+          {
+            "q": "Vai rēķins var aiziet bez manas pārbaudes?",
+            "a": "Nē. Diktēšana tikai aizpilda formu. Nekas netiek saglabāts, kamēr to nepārbaudāt un nesaglabājat vai neizrakstāt."
+          },
+          {
+            "q": "Vai jārunā oficiāli?",
+            "a": "Nē, pietiek ar ikdienas valodu."
+          },
+          {
+            "q": "Vai diktēšana patērē AI kredītus?",
+            "a": "Jā. Ar Billanta AI katra aizpildīšana maksā vienu kredītu, tāpat kā rakstīts teksts. Ar savu AI atslēgu ierobežojuma nav."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Vai rēķins var aiziet bez manas pārbaudes?",
             "a": "Nē. Balss ziņa vienmēr izveido tikai melnrakstu, ko jūs apstiprināt."
@@ -7137,6 +7173,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Kas notiek ar teikto",
+            "text": [
+              "Jūsu pārlūks pārvērš runu tekstā (to prot Chrome, Edge un Safari; Firefox ierakstiet tekstu). Mūsu AI saņem tikai šo tekstu un atrod tajā to, kas vajadzīgs rēķinam: klienta nosaukumu, reģistrācijas numuru, ja to pasakāt, rindas ar daudzumu un vienības cenu, PVN likmi, ja to pieminat, valūtu un apmaksas termiņu. Reģistrācijas numurs tiek pārbaudīts uzņēmumu reģistrā.",
+              "Rezultāts aizpilda rēķina formu. Pārbaudiet klientu, summas un termiņu un saglabājiet rēķinu kā melnrakstu vai izrakstiet to uzreiz."
+            ]
+          },
+          {
+            "title": "Ko tā nedara",
+            "text": [
+              "Diktēšana nekad neizraksta, nenumurē un nenosūta rēķinu. Izrakstīšana vienmēr ir cilvēka klikšķis lietotnē. Bez konta to varat izmēģināt rēķina diktēšanas lapā, kas izveido PDF un neko neglabā."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Kas notiek ar jūsu balss ziņu",
             "text": [
@@ -8272,7 +8323,8 @@
       "run": "Aizpildīt",
       "remaining": "Atlikuši {remaining} no {limit} bezmaksas mēģinājumiem",
       "applied": "Gatavs, AI aizpildīja veidlapu. Lūdzu, pārbaudiet datus.",
-      "exhausted": "Šodienas bezmaksas AI mēģinājumi ir izmantoti. Ar kontu AI (arī no Telegram balss ziņas) ir pieejams katru dienu.",
+      "exhausted": "Esat izmantojis šodienas bezmaksas AI mēģinājumus. Ar kontu AI (arī diktēšana) ir pieejams katru dienu.",
+      "exhaustedChat": "Šodienas bezmaksas AI mēģinājumi ir izmantoti. Ar kontu AI (arī no Telegram balss ziņas) ir pieejams katru dienu.",
       "signupCta": "Izveidot bezmaksas kontu",
       "errors": {
         "ai_guest_limit": "Šodienas AI mēģinājumi ir izmantoti.",
@@ -8301,8 +8353,10 @@
           "text": "Bankas izraksti tiek sasaistīti ar rēķiniem pēc variabilā simbola."
         },
         "ai": {
-          "title": "AI un balss ziņas",
-          "text": "Rēķins no viena teikuma vai Telegram balss ziņas, izdevumi no čeka fotoattēla."
+          "title": "AI un diktēšana",
+          "titleChat": "AI un balss ziņas",
+          "text": "Rēķins no viena teikuma vai diktāta, izdevumi no čeka foto.",
+          "textChat": "Rēķins no viena teikuma vai Telegram balss ziņas, izdevumi no čeka fotoattēla."
         },
         "exports": {
           "title": "Eksports grāmatvedim",
@@ -9102,7 +9156,8 @@
       },
       "voice": {
         "label": "Rēķins ar balsi / ziņu",
-        "billanta": "Jā, Telegram un WhatsApp",
+        "billanta": "Jā, diktēšana lietotnē",
+        "billantaChat": "Jā, Telegram un WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9340,7 +9395,8 @@
           },
           {
             "q": "Vai ar Billanta varu izrakstīt rēķinus no tālruņa, pat ar balsi?",
-            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, Fakturoid tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
+            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, Fakturoid tāda ir. Rēķinu varat diktēt tieši lietotnē jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši.",
+            "aChat": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, Fakturoid tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
           }
         ]
       },
@@ -9393,7 +9449,8 @@
           },
           {
             "q": "Vai ar Billanta varu izrakstīt rēķinus no tālruņa, pat ar balsi?",
-            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, iDoklad tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
+            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, iDoklad tāda ir. Rēķinu varat diktēt tieši lietotnē jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši.",
+            "aChat": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, iDoklad tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
           }
         ]
       },
@@ -9402,6 +9459,12 @@
         "title": "Billanta vai SuperFaktura?",
         "lead": "SuperFaktura nāk no Slovākijas, un tai ir arī čehu versija. Billanta ir jaunāka rēķinu lietotne abām valstīm ar iekļautu AI. Kur ir atšķirības un kad kura no tām atmaksājas?",
         "suitsUs": [
+          "Jūs izrakstāt rēķinus vairāk nekā pieciem klientiem un negribat uzreiz maksāt.",
+          "Jūs gribat periodiskos rēķinus bez augstāka plāna.",
+          "Jums vajag API parastā maksas plānā, ne tikai augstākajā.",
+          "Vēlaties diktēt rēķinu telefonā."
+        ],
+        "suitsUsChat": [
           "Jūs izrakstāt rēķinus vairāk nekā pieciem klientiem un negribat uzreiz maksāt.",
           "Jūs gribat periodiskos rēķinus bez augstāka plāna.",
           "Jums vajag API parastā maksas plānā, ne tikai augstākajā.",
@@ -9442,7 +9505,8 @@
           },
           {
             "q": "Vai ar Billanta varu izrakstīt rēķinus no tālruņa, pat ar balsi?",
-            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, SuperFaktura tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
+            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, SuperFaktura tāda ir. Rēķinu varat diktēt tieši lietotnē jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši.",
+            "aChat": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, SuperFaktura tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
           },
           {
             "q": "Vai Billanta sūta atgādinājumus?",
@@ -9495,7 +9559,8 @@
           },
           {
             "q": "Vai ar Billanta varu izrakstīt rēķinus no tālruņa, pat ar balsi?",
-            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, Vyfakturuj tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
+            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, Vyfakturuj tāda ir. Rēķinu varat diktēt tieši lietotnē jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši.",
+            "aChat": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, Vyfakturuj tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
           },
           {
             "q": "Vai Billanta var izrakstīt rēķinu ārvalstu valūtā?",
@@ -9552,7 +9617,8 @@
           },
           {
             "q": "Vai ar Billanta varu izrakstīt rēķinus no tālruņa, pat ar balsi?",
-            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
+            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav. Rēķinu varat diktēt tieši lietotnē jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši.",
+            "aChat": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
           }
         ]
       },
@@ -9561,6 +9627,13 @@
         "title": "Billanta vai KROS Fakturácia?",
         "lead": "KROS Fakturácia ir rēķinu programma no KROS – Slovākijas uzņēmuma, kas izstrādā arī grāmatvedības programmatūru. Billanta ir jaunāka rēķinu lietotne Slovākijai un Čehijai ar iekļautu AI. Kur ir atšķirības un kad kura no tām ir piemērotāka?",
         "suitsUs": [
+          "Jūs esat PVN maksātājs un gribat sākt bez maksas. KROS bezmaksas plāns ir tikai tiem, kas nav PVN maksātāji.",
+          "Jūs izrakstāt rēķinus vairāk nekā pieciem klientiem un negribat uzreiz maksāt.",
+          "Jūs gribat periodiskos rēķinus un API plāna cenā, nevis kā papildu pakalpojumus.",
+          "Jūs gribat, lai Slovākijas PVN deklarācija, kontrolziņojums un kopsavilkuma ziņojums tiktu sagatavoti tieši no jūsu rēķiniem.",
+          "Vēlaties diktēt rēķinu telefonā."
+        ],
+        "suitsUsChat": [
           "Jūs esat PVN maksātājs un gribat sākt bez maksas. KROS bezmaksas plāns ir tikai tiem, kas nav PVN maksātāji.",
           "Jūs izrakstāt rēķinus vairāk nekā pieciem klientiem un negribat uzreiz maksāt.",
           "Jūs gribat periodiskos rēķinus un API plāna cenā, nevis kā papildu pakalpojumus.",
@@ -9602,7 +9675,8 @@
           },
           {
             "q": "Vai ar Billanta varu izrakstīt rēķinus no tālruņa, pat ar balsi?",
-            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
+            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav. Rēķinu varat diktēt tieši lietotnē jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši.",
+            "aChat": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
           },
           {
             "q": "Vai Billanta sagatavo Slovākijas PVN atskaites?",
@@ -9615,6 +9689,13 @@
         "title": "Billanta vai Billdu?",
         "lead": "Billdu ir Slovākijas rēķinu lietotne, kas veidota galvenokārt mobilajiem tālruņiem un tiek lietota arī ārzemēs. Billanta ir jaunāka rēķinu lietotne Slovākijai un Čehijai ar iekļautu AI. Kur ir atšķirības un kad kura no tām ir piemērotāka?",
         "suitsUs": [
+          "Jūs gribat izrakstīt rēķinus bez maksas pastāvīgi, ne tikai izmēģinājuma periodā.",
+          "Jums ir vairāk nekā desmit klientu, un negribat tikai tāpēc augstāku plānu.",
+          "Jūs gribat periodiskos rēķinus un API bez augstākā plāna.",
+          "Jūs gribat maksājumu sasaisti ar banku, PAY by square un Slovākijas PVN deklarāciju ar kontrolziņojumu.",
+          "Vēlaties diktēt rēķinu telefonā."
+        ],
+        "suitsUsChat": [
           "Jūs gribat izrakstīt rēķinus bez maksas pastāvīgi, ne tikai izmēģinājuma periodā.",
           "Jums ir vairāk nekā desmit klientu, un negribat tikai tāpēc augstāku plānu.",
           "Jūs gribat periodiskos rēķinus un API bez augstākā plāna.",
@@ -9660,7 +9741,8 @@
           },
           {
             "q": "Vai ar Billanta varu izrakstīt rēķinus no tālruņa, pat ar balsi?",
-            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, Billdu tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
+            "a": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, Billdu tāda ir. Rēķinu varat diktēt tieši lietotnē jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši.",
+            "aChat": "Jā. Billanta ir tīmekļa lietotne, ko instalējat iPhone vai Android tālruņa sākuma ekrānā. Vietējās lietotnes veikalos tai vēl nav, Billdu tāda ir. Rēķinu varat iediktēt vai nosūtīt kā Telegram vai WhatsApp ziņu jebkurā plānā, arī bezmaksas. AI sagatavo melnrakstu, un izrakstāt to jūs paši."
           }
         ]
       }
@@ -14039,8 +14121,10 @@
             "text": "PVN numura pārbaude VIES un apgrieztā PVN maksāšanas kārtība rēķinā."
           },
           {
-            "title": "Rēķins no balss ziņas",
-            "text": "Nodiktējiet to Telegram vai WhatsApp. Billanta sagatavo melnrakstu, jūs to pārbaudāt."
+            "title": "Rēķins ar balsi",
+            "titleChat": "Rēķins no balss ziņas",
+            "text": "Diktējiet to lietotnē. Billanta sagatavo melnrakstu, jūs to pārbaudāt.",
+            "textChat": "Nodiktējiet to Telegram vai WhatsApp. Billanta sagatavo melnrakstu, jūs to pārbaudāt."
           }
         ]
       },
@@ -17051,6 +17135,11 @@
           "Atgādinājumos, iknedēļas kopsavilkumā un kavēto summu kopsummās e-pastos summa netiek norādīta"
         ],
         "how": [
+          "Katra pozīcija jūsu pārlūkā tiek šifrēta kā viens veselums: daudzums, cena, PVN likme un atlaide. Dokumenta kopsummām ir sava aploksne. Viss zem dokumenta atslēgas, tāpēc tās atver arī klienta saite.",
+          "Serveris skaitļu vietā glabā nulles, tāpēc nevienā tā summā nav īstas summas.",
+          "Agrākie dokumenti paliek salasāmi, līdz tos šifrējat ar pogu „Šifrēt esošās summas”."
+        ],
+        "howChat": [
           "Katra pozīcija jūsu pārlūkā tiek šifrēta kā viens veselums: daudzums, cena, PVN likme un atlaide. Dokumenta kopsummām ir sava aploksne. Viss zem dokumenta atslēgas, tāpēc tās atver arī klienta saite.",
           "Serveris skaitļu vietā glabā nulles, tāpēc nevienā tā summā nav īstas summas.",
           "No AI (Telegram, WhatsApp) saņemtiem dokumentiem summas paliek salasāmas, līdz tos saglabājat redaktorā.",

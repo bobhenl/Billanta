@@ -111,8 +111,10 @@
         "description": "Facturen in ISDOC-formaat, klaar voor je boekhouder en de belastingdienst – zonder iets over te typen."
       },
       "aiVoice": {
-        "title": "Factuur uit een spraakbericht",
-        "description": "Dicteer een factuur via Telegram of WhatsApp en laat AI een concept klaarzetten dat je snel nakijkt."
+        "title": "Dicteer een factuur",
+        "titleChat": "Factuur uit een spraakbericht",
+        "description": "Dicteer de factuur in de app en AI maakt een concept om na te kijken.",
+        "descriptionChat": "Dicteer een factuur via Telegram of WhatsApp en laat AI een concept klaarzetten dat je snel nakijkt."
       },
       "compliance": {
         "title": "Controle van verplichte gegevens",
@@ -204,7 +206,8 @@
       "steps": {
         "capture": {
           "title": "Dicteer of typ het",
-          "description": "Een spraakbericht via Telegram of WhatsApp, een foto van een bonnetje of één zin. AI vult de klant uit ARES en de regels in.",
+          "description": "Gedicteerd in de app, een foto van een bon of één zin. AI vult de klant uit ARES en de regels in.",
+          "descriptionChat": "Een spraakbericht via Telegram of WhatsApp, een foto van een bonnetje of één zin. AI vult de klant uit ARES en de regels in.",
           "highlight": "AI ook in het gratis abonnement"
         },
         "draft": {
@@ -315,7 +318,8 @@
         },
         "voice": {
           "q": "Kan ik een factuur dicteren?",
-          "a": "Ja. Stuur een spraakbericht via Telegram of WhatsApp en AI maakt er een conceptfactuur van. Die wordt pas definitief als je hem zelf hebt nagekeken en bevestigd."
+          "a": "Ja. Tik in het factuurformulier op de microfoon en zeg aan wie je factureert en waarvoor. AI vult daarmee een concept in. Die wordt pas definitief als je hem zelf hebt nagekeken en uitgegeven.",
+          "aChat": "Ja. Stuur een spraakbericht via Telegram of WhatsApp en AI maakt er een conceptfactuur van. Die wordt pas definitief als je hem zelf hebt nagekeken en bevestigd."
         },
         "data": {
           "q": "Wat gebeurt er met mijn gegevens?",
@@ -1575,6 +1579,7 @@
     "channels": {
       "title": "Gekoppelde kanalen",
       "description": "Koppel Telegram of WhatsApp om facturen rechtstreeks vanuit een spraakbericht te maken.",
+      "unavailable": "Chat-apps koppelen is nog niet beschikbaar. Je kunt een factuur direct in het factuurformulier dicteren.",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "statusLinked": "Gekoppeld",
@@ -5146,7 +5151,8 @@
     "title": "Over Billanta",
     "lead": "Billanta is een online facturatietool voor freelancers en kleine bedrijven. Het begon in Tsjechië en Slowakije, op de open standaarden waarop facturatie daar al draait, en staat nu ook open voor bedrijven uit 20 andere landen.",
     "whatTitle": "Wat Billanta doet",
-    "whatBody": "Billanta maakt facturen met de btw-tarieven en fiscale nummers van je land, houdt je nummering op orde, koppelt bankbetalingen en herinnert klanten die niet hebben betaald. Je kunt een factuur ook inspreken via Telegram of WhatsApp: het spraakbericht wordt een concept, dat pas wordt uitgegeven als je het bevestigt. Tsjechische en Slowaakse bedrijven krijgen daarnaast de ISDOC-export en gegevens uit de registers ARES en RPO.",
+    "whatBody": "Billanta maakt facturen met de btw-tarieven en fiscale nummers van je land, houdt je nummering op orde, koppelt bankbetalingen en herinnert klanten die niet hebben betaald. Je kunt een factuur ook direct in de app dicteren: AI maakt een concept, en de factuur wordt pas uitgegeven als je hem bevestigt. Tsjechische en Slowaakse bedrijven krijgen daarnaast de ISDOC-export en gegevens uit de registers ARES en RPO.",
+    "whatBodyChat": "Billanta maakt facturen met de btw-tarieven en fiscale nummers van je land, houdt je nummering op orde, koppelt bankbetalingen en herinnert klanten die niet hebben betaald. Je kunt een factuur ook inspreken via Telegram of WhatsApp: het spraakbericht wordt een concept, dat pas wordt uitgegeven als je het bevestigt. Tsjechische en Slowaakse bedrijven krijgen daarnaast de ISDOC-export en gegevens uit de registers ARES en RPO.",
     "whoTitle": "Voor wie het is",
     "whoBody": "We bouwen het voor freelancers en kleine bedrijven die hun facturen zelf maken tussen klantafspraken door, niet voor een financiële afdeling met een eigen IT-team.",
     "whyTitle": "Waarom we dit hebben gebouwd",
@@ -5206,7 +5212,8 @@
     "breadcrumbBrowse": "Steden en gemeenten",
     "heading": "Factuursoftware voor {name}",
     "lead": "Geef facturen uit, houd de btw bij en exporteer naar ISDOC – of je nu zaken doet in {name} of ergens anders in Tsjechië en Slowakije.",
-    "body": "Billanta geeft facturen uit in ISDOC, vult de klant in vanuit ARES en houdt je nummering en btw-tarieven op orde. Je kunt een factuur ook dicteren via Telegram of WhatsApp: er komt een concept van, dat pas wordt uitgegeven als jij het bevestigt.",
+    "body": "Billanta geeft facturen uit in ISDOC, vult de klant in vanuit ARES en houdt je nummering en btw-tarieven op orde. Je kunt een factuur ook direct in de app dicteren: er ontstaat een concept dat pas na jouw bevestiging wordt uitgegeven.",
+    "bodyChat": "Billanta geeft facturen uit in ISDOC, vult de klant in vanuit ARES en houdt je nummering en btw-tarieven op orde. Je kunt een factuur ook dicteren via Telegram of WhatsApp: er komt een concept van, dat pas wordt uitgegeven als jij het bevestigt.",
     "localNote": "ISDOC, ARES en de btw-tarieven werken in heel Tsjechië en Slowakije op dezelfde manier – ook in {district}. Billanta heeft geen lokale instellingen of apart account nodig.",
     "cta": "Maak een gratis account aan",
     "browseCta": "Alle steden en gemeenten in {region} bekijken",
@@ -6197,7 +6204,8 @@
       "source": "Aangemaakt via",
       "sources": {
         "manual": "Handmatig",
-        "ai": "AI (spraak, Telegram/WhatsApp)",
+        "ai": "AI (spraak, tekst)",
+        "aiChat": "AI (spraak, Telegram/WhatsApp)",
         "api": "API",
         "recurring": "Terugkerende factuur",
         "import": "Import",
@@ -7109,21 +7117,49 @@
       },
       "voice": {
         "name": "Factuur met je stem",
-        "title": "Facturen maken met je stem via Telegram",
-        "description": "Spreek een factuur in op je telefoon. AI maakt van het spraakbericht een conceptfactuur die je alleen nog controleert.",
-        "lead": "Onderweg en moet je iemand factureren? Stuur een spraakbericht en het concept staat klaar in de app.",
+        "title": "Facturen met je stem in de app",
+        "titleChat": "Facturen maken met je stem via Telegram",
+        "description": "Dicteer een factuur in je telefoon of computer. AI maakt van wat je zegt een conceptfactuur die je alleen nog nakijkt.",
+        "descriptionChat": "Spreek een factuur in op je telefoon. AI maakt van het spraakbericht een conceptfactuur die je alleen nog controleert.",
+        "lead": "Onderweg en moet je iets factureren? Open het factuurformulier, tik op de microfoon en zeg het. Het concept staat er binnen een paar seconden.",
+        "leadChat": "Onderweg en moet je iemand factureren? Stuur een spraakbericht en het concept staat klaar in de app.",
         "points": [
+          "Dicteren direct in het factuurformulier, op je telefoon of computer",
+          "AI haalt er de klantnaam, regels, aantallen en prijzen uit",
+          "Er ontstaat een concept – zonder jouw controle wordt niets uitgegeven of verstuurd",
+          "Spraakherkenning in de taal van de app"
+        ],
+        "pointsChat": [
           "Spraakberichten via een gekoppeld Telegram-account",
           "AI haalt de klantnaam, artikelen, aantallen en prijzen eruit",
           "Er ontstaat een concept – niets wordt uitgegeven of verstuurd zonder jouw controle",
           "Gemaakt voor Tsjechische en Slowaakse spraak"
         ],
         "steps": [
+          "Open een nieuwe factuur en tik in het veld Vooraf invullen met AI op Dicteren.",
+          "Zeg aan wie je factureert en waarvoor, en stop het dicteren.",
+          "Controleer de ingevulde klant en regels en geef de factuur uit."
+        ],
+        "stepsChat": [
           "Een eigenaar of beheerder koppelt Telegram via Instellingen → Telegram & WhatsApp.",
           "Stuur de bot een spraakbericht: wie je factureert en waarvoor.",
           "Open het concept in Facturen, controleer de klant en de artikelen en geef de factuur uit."
         ],
         "faq": [
+          {
+            "q": "Gaat er een factuur weg zonder mijn controle?",
+            "a": "Nee. Dicteren vult alleen het formulier in. Er wordt niets opgeslagen tot je het hebt nagekeken en opgeslagen of uitgegeven."
+          },
+          {
+            "q": "Moet ik formeel praten?",
+            "a": "Nee, gewone spreektaal is prima."
+          },
+          {
+            "q": "Kost dicteren AI-tegoed?",
+            "a": "Ja. Met de AI van Billanta kost elke invulling één tegoed, net als getypte tekst. Met je eigen AI-sleutel is er geen limiet."
+          }
+        ],
+        "faqChat": [
           {
             "q": "Gaat er een factuur de deur uit zonder dat ik die heb gecontroleerd?",
             "a": "Nee. Een spraakbericht maakt altijd alleen een concept aan dat jij bevestigt."
@@ -7138,6 +7174,21 @@
           }
         ],
         "details": [
+          {
+            "title": "Wat er met je woorden gebeurt",
+            "text": [
+              "Je browser zet je spraak om in tekst (Chrome, Edge en Safari kunnen dat; typ in Firefox de tekst). Alleen die tekst gaat naar onze AI, die eruit haalt wat een factuur nodig heeft: de naam van de klant, zijn bedrijfsnummer als je het noemt, de regels met aantal en stuksprijs, het btw-tarief als je het noemt, de valuta en de vervaldatum. Een bedrijfsnummer wordt gecontroleerd in het handelsregister.",
+              "Het resultaat vult het factuurformulier in. Controleer de klant, de bedragen en de vervaldatum en sla de factuur op als concept of geef hem meteen uit."
+            ]
+          },
+          {
+            "title": "Wat het niet doet",
+            "text": [
+              "Dicteren geeft nooit een factuur uit, nummert hem niet en verstuurt niets. Uitgeven is altijd een klik van een mens in de app. Zonder account probeer je het op de dicteerpagina, die een pdf maakt en niets bewaart."
+            ]
+          }
+        ],
+        "detailsChat": [
           {
             "title": "Wat er met je spraakbericht gebeurt",
             "text": [
@@ -8273,7 +8324,8 @@
       "run": "Invullen",
       "remaining": "Nog {remaining} van {limit} gratis pogingen",
       "applied": "Klaar, AI heeft het formulier ingevuld. Controleer de gegevens.",
-      "exhausted": "Je hebt de gratis AI-pogingen van vandaag gebruikt. Met een account kun je AI (ook via een Telegram-spraakbericht) elke dag gebruiken.",
+      "exhausted": "Je hebt de gratis AI-pogingen van vandaag gebruikt. Met een account heb je AI (ook dicteren) elke dag tot je beschikking.",
+      "exhaustedChat": "Je hebt de gratis AI-pogingen van vandaag gebruikt. Met een account kun je AI (ook via een Telegram-spraakbericht) elke dag gebruiken.",
       "signupCta": "Maak een gratis account",
       "errors": {
         "ai_guest_limit": "Je hebt je AI-pogingen voor vandaag gebruikt.",
@@ -8302,8 +8354,10 @@
           "text": "Bankafschriften worden via het variabel symbool aan facturen gekoppeld."
         },
         "ai": {
-          "title": "AI en spraakberichten",
-          "text": "Een factuur uit één zin of een Telegram-spraakbericht, uitgaven uit een foto van het bonnetje."
+          "title": "AI en dicteren",
+          "titleChat": "AI en spraakberichten",
+          "text": "Een factuur uit één zin of een dictaat, uitgaven uit een foto van een bon.",
+          "textChat": "Een factuur uit één zin of een Telegram-spraakbericht, uitgaven uit een foto van het bonnetje."
         },
         "exports": {
           "title": "Exports voor je boekhouder",
@@ -9103,7 +9157,8 @@
       },
       "voice": {
         "label": "Factuur via spraak / bericht",
-        "billanta": "Ja, Telegram en WhatsApp",
+        "billanta": "Ja, dicteren in de app",
+        "billantaChat": "Ja, Telegram en WhatsApp",
         "fakturoid": "–",
         "idoklad": "–",
         "superfaktura": "–",
@@ -9341,7 +9396,8 @@
           },
           {
             "q": "Kan ik met Billanta vanaf mijn telefoon factureren, zelfs met mijn stem?",
-            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; Fakturoid heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
+            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; Fakturoid heeft die wel. Je kunt een factuur op elk abonnement, ook het gratis, direct in de app dicteren. AI maakt een concept en jij geeft het zelf uit.",
+            "aChat": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; Fakturoid heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
           }
         ]
       },
@@ -9394,7 +9450,8 @@
           },
           {
             "q": "Kan ik met Billanta vanaf mijn telefoon factureren, zelfs met mijn stem?",
-            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; iDoklad heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
+            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; iDoklad heeft die wel. Je kunt een factuur op elk abonnement, ook het gratis, direct in de app dicteren. AI maakt een concept en jij geeft het zelf uit.",
+            "aChat": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; iDoklad heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
           }
         ]
       },
@@ -9403,6 +9460,12 @@
         "title": "Billanta of SuperFaktura?",
         "lead": "SuperFaktura komt uit Slowakije en heeft ook een Tsjechische versie. Billanta is een nieuwere factuurapp voor beide landen, met AI inbegrepen. Waarin verschillen ze, en wanneer is welke de moeite waard?",
         "suitsUs": [
+          "Je factureert meer dan vijf klanten en wilt niet meteen betalen.",
+          "Je wilt terugkerende facturen zonder hoger abonnement.",
+          "Je hebt de API nodig in een gewoon betaald abonnement, niet alleen in het hoogste.",
+          "Je wilt een factuur in je telefoon dicteren."
+        ],
+        "suitsUsChat": [
           "Je factureert meer dan vijf klanten en wilt niet meteen betalen.",
           "Je wilt terugkerende facturen zonder hoger abonnement.",
           "Je hebt de API nodig in een gewoon betaald abonnement, niet alleen in het hoogste.",
@@ -9443,7 +9506,8 @@
           },
           {
             "q": "Kan ik met Billanta vanaf mijn telefoon factureren, zelfs met mijn stem?",
-            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; SuperFaktura heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
+            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; SuperFaktura heeft die wel. Je kunt een factuur op elk abonnement, ook het gratis, direct in de app dicteren. AI maakt een concept en jij geeft het zelf uit.",
+            "aChat": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; SuperFaktura heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
           },
           {
             "q": "Verstuurt Billanta herinneringen?",
@@ -9496,7 +9560,8 @@
           },
           {
             "q": "Kan ik met Billanta vanaf mijn telefoon factureren, zelfs met mijn stem?",
-            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; Vyfakturuj heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
+            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; Vyfakturuj heeft die wel. Je kunt een factuur op elk abonnement, ook het gratis, direct in de app dicteren. AI maakt een concept en jij geeft het zelf uit.",
+            "aChat": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; Vyfakturuj heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
           },
           {
             "q": "Kan Billanta in een vreemde valuta factureren?",
@@ -9553,7 +9618,8 @@
           },
           {
             "q": "Kan ik met Billanta vanaf mijn telefoon factureren, zelfs met mijn stem?",
-            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
+            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores. Je kunt een factuur op elk abonnement, ook het gratis, direct in de app dicteren. AI maakt een concept en jij geeft het zelf uit.",
+            "aChat": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
           }
         ]
       },
@@ -9562,6 +9628,13 @@
         "title": "Billanta of KROS Fakturácia?",
         "lead": "KROS Fakturácia is het factuurprogramma van KROS, een Slowaaks bedrijf dat ook boekhoudsoftware maakt. Billanta is een nieuwere factuurapp voor Slowakije en Tsjechië, met AI inbegrepen. Waarin verschillen ze en wanneer is welke logisch?",
         "suitsUs": [
+          "Je bent btw-plichtig en wilt gratis beginnen. Het gratis abonnement van KROS is alleen voor niet-btw-plichtigen.",
+          "Je factureert meer dan vijf klanten en wilt niet meteen betalen.",
+          "Je wilt terugkerende facturen en de API in de abonnementsprijs, niet als add-ons.",
+          "Je wilt de Slowaakse btw-aangifte, controleaangifte en ICP-opgaaf direct uit je facturen laten maken.",
+          "Je wilt een factuur in je telefoon dicteren."
+        ],
+        "suitsUsChat": [
           "Je bent btw-plichtig en wilt gratis beginnen. Het gratis abonnement van KROS is alleen voor niet-btw-plichtigen.",
           "Je factureert meer dan vijf klanten en wilt niet meteen betalen.",
           "Je wilt terugkerende facturen en de API in de abonnementsprijs, niet als add-ons.",
@@ -9603,7 +9676,8 @@
           },
           {
             "q": "Kan ik met Billanta vanaf mijn telefoon factureren, zelfs met mijn stem?",
-            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
+            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores. Je kunt een factuur op elk abonnement, ook het gratis, direct in de app dicteren. AI maakt een concept en jij geeft het zelf uit.",
+            "aChat": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
           },
           {
             "q": "Maakt Billanta de Slowaakse btw-aangiften klaar?",
@@ -9616,6 +9690,13 @@
         "title": "Billanta of Billdu?",
         "lead": "Billdu is een Slowaakse factuurapp die in de eerste plaats voor mobiel is gemaakt en ook in het buitenland wordt gebruikt. Billanta is een nieuwere factuurapp voor Slowakije en Tsjechië, met AI inbegrepen. Waarin verschillen ze en wanneer is welke logisch?",
         "suitsUs": [
+          "Je wilt voorgoed gratis factureren, niet alleen tijdens een proefperiode.",
+          "Je hebt meer dan tien klanten en wilt daar niet alleen voor een hoger abonnement nemen.",
+          "Je wilt terugkerende facturen en de API zonder het hoogste abonnement.",
+          "Je wilt bankbetalingen koppelen, PAY by square en de Slowaakse btw-aangifte met de controleaangifte.",
+          "Je wilt een factuur in je telefoon dicteren."
+        ],
+        "suitsUsChat": [
           "Je wilt voorgoed gratis factureren, niet alleen tijdens een proefperiode.",
           "Je hebt meer dan tien klanten en wilt daar niet alleen voor een hoger abonnement nemen.",
           "Je wilt terugkerende facturen en de API zonder het hoogste abonnement.",
@@ -9661,7 +9742,8 @@
           },
           {
             "q": "Kan ik met Billanta vanaf mijn telefoon factureren, zelfs met mijn stem?",
-            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; Billdu heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
+            "a": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; Billdu heeft die wel. Je kunt een factuur op elk abonnement, ook het gratis, direct in de app dicteren. AI maakt een concept en jij geeft het zelf uit.",
+            "aChat": "Ja. Billanta is een webapp die je op het beginscherm van een iPhone of Android-telefoon installeert. Er is nog geen native app in de stores; Billdu heeft die wel. Je kunt in elk abonnement, ook het gratis abonnement, een factuur dicteren of als Telegram- of WhatsApp-bericht sturen. AI maakt een concept en jij geeft het zelf uit."
           }
         ]
       }
@@ -13362,8 +13444,10 @@
             "text": "Controle van het btw-nummer in VIES en btw verlegd op de factuur."
           },
           {
-            "title": "Factuur uit een spraakbericht",
-            "text": "Spreek het in via Telegram of WhatsApp. Billanta maakt een concept, jij controleert het."
+            "title": "Factuur met je stem",
+            "titleChat": "Factuur uit een spraakbericht",
+            "text": "Dicteer hem in de app. Billanta maakt het concept, jij kijkt het na.",
+            "textChat": "Spreek het in via Telegram of WhatsApp. Billanta maakt een concept, jij controleert het."
           }
         ]
       },
@@ -16378,6 +16462,11 @@
           "Herinneringen, het weekoverzicht en achterstallige totalen in e-mails noemen geen bedrag"
         ],
         "how": [
+          "Elke regel wordt in je browser als geheel versleuteld: aantal, prijs, btw-tarief en korting. De documenttotalen krijgen een eigen envelop. Alles met de documentsleutel, zodat ook de klantlink ze opent.",
+          "De server slaat nullen op in plaats van de getallen, dus geen enkele som van de server bevat een echt bedrag.",
+          "Eerdere documenten blijven leesbaar tot je ze versleutelt met de knop Bestaande bedragen versleutelen."
+        ],
+        "howChat": [
           "Elke regel wordt in je browser als geheel versleuteld: aantal, prijs, btw-tarief en korting. De documenttotalen krijgen een eigen envelop. Alles met de documentsleutel, zodat ook de klantlink ze opent.",
           "De server slaat nullen op in plaats van de getallen, dus geen enkele som van de server bevat een echt bedrag.",
           "Documenten uit AI (Telegram, WhatsApp) hebben leesbare bedragen tot je ze in de editor opslaat.",
