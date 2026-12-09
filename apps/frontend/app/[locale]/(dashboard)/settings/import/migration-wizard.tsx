@@ -7,6 +7,8 @@ import { Banner } from '@/components/banner';
 import { InfoHint } from '@/components/info-hint';
 import { toast } from '@/components/toaster';
 import { Link } from '@/i18n/navigation';
+import { isLegacyCountry } from '@faktur/cz-compliance';
+import { importSourcesFor, importTemplateCsv } from '@/lib/country-ui';
 import { cn } from '@/lib/utils';
 import { updateCompany } from '../actions';
 import { isSource, SOURCES, type Source } from './import-sources';
@@ -59,11 +61,6 @@ type SellerUpdate = {
 };
 type ContactSkip = { line: number; reason: string; name: string };
 
-/** A header our mapper reads – handed out as a template for hand-made files. */
-const TEMPLATE =
-  'Číslo faktury;Odběratel;IČO;DIČ;E-mail;Datum vystavení;Datum splatnosti;DUZP;Celkem bez DPH;Celkem s DPH;Měna;Stav;Datum úhrady\n' +
-  '2025-0001;Příklad s.r.o.;12345678;CZ12345678;fakturace@priklad.cz;2.1.2025;16.1.2025;2.1.2025;1000,00;1210,00;CZK;Zaplaceno;10.1.2025\n';
-
 const card = 'rounded-xl border border-border bg-card p-4 sm:p-5';
 const button =
   'inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-semibold hover:bg-secondary disabled:opacity-60';
@@ -74,17 +71,30 @@ const primary =
  * "Stěhování" in three steps: how to export from the old system, contacts,
  * then invoice history (preview first, import on confirmation).
  */
-export function MigrationWizard({ readOnly, initialSource }: { readOnly: boolean; initialSource?: Source }) {
+export function MigrationWizard({
+  readOnly,
+  initialSource,
+  country = 'CZ',
+  currency = 'CZK'
+}: {
+  readOnly: boolean;
+  initialSource?: Source;
+  /** The company's tax country: the Czech and Slovak apps are offered only there. */
+  country?: string;
+  currency?: string;
+}) {
   const t = useTranslations('settings.import');
-  const [source, setSource] = useState<Source>(initialSource ?? 'fakturoid');
+  const sources = importSourcesFor(SOURCES, country);
+  const [source, setSource] = useState<Source>(initialSource ?? sources[0] ?? 'excel');
   const steps = t.raw(`sources.${source}.steps`) as string[];
 
   const downloadTemplate = () => {
-    const blob = new Blob(['﻿', TEMPLATE], { type: 'text/csv;charset=utf-8' });
+    const legacy = isLegacyCountry(country);
+    const blob = new Blob(['﻿', importTemplateCsv(country, currency)], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'faktury-sablona.csv';
+    a.download = legacy ? 'faktury-sablona.csv' : 'invoices-template.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -94,7 +104,7 @@ export function MigrationWizard({ readOnly, initialSource }: { readOnly: boolean
       <section className={card}>
         <StepTitle n={1} title={t('step1.title')} hint={t('step1.hint')} />
         <div className="mt-3 flex flex-wrap gap-2" role="tablist">
-          {SOURCES.map((s) => (
+          {sources.map((s) => (
             <button
               key={s}
               type="button"

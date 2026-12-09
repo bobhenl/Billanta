@@ -126,13 +126,14 @@ const VAT_CHECK_RETRY_MS = 10 * 60 * 1000;
 /**
  * Which register a country's companies are looked up in. CZ (the default
  * country of every form) stays "auto" so a Slovak company typed into a
- * fresh form is still found; unknown or blank countries search everything.
+ * fresh form is still found; a blank country searches CZ + SK, and a country
+ * outside the EU with no register of its own goes to the global LEI index.
  */
 export function registryForCountry(country: string | null | undefined): CompanyRegistry {
   const c = (country ?? "").trim().toUpperCase();
   if (!c || c === "CZ") return "auto";
   if ((COMPANY_REGISTRIES as readonly string[]).includes(c)) return c as CompanyRegistry;
-  return isEuCountry(c) ? "EU" : "auto";
+  return isEuCountry(c) ? "EU" : "WORLD";
 }
 
 @Injectable()

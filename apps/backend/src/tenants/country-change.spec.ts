@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressCountryAfter, countryChange, documentLanguageAfter, holidayRegionValue, taxIdValues } from "./country-change";
+import { addressCountryAfter, countryChange, documentLanguageAfter, dueDaysAfter, holidayRegionValue, taxIdValues } from "./country-change";
 
 describe("addressCountryAfter", () => {
   const de = { country: "DE" };
@@ -28,6 +28,23 @@ describe("documentLanguageAfter", () => {
     expect(documentLanguageAfter({ country: "CH" }, "CZ", "en", undefined)).toBeUndefined();
     expect(documentLanguageAfter({ country: "CH" }, "CZ", "cs", "fr")).toBeUndefined();
     expect(documentLanguageAfter(null, "CZ", "cs", undefined)).toBeUndefined();
+  });
+});
+
+describe("dueDaysAfter", () => {
+  it("moves the Czech 14 days to the new country's usual term", () => {
+    expect(dueDaysAfter({ country: "IE" }, "CZ", 14, undefined)).toBe(30);
+    expect(dueDaysAfter({ country: "NZ" }, "SK", 14, undefined)).toBe(20);
+    expect(dueDaysAfter({ country: "CZ" }, "IE", 30, undefined)).toBe(14);
+  });
+  it("leaves the term where the new country has the same one or no default of its own", () => {
+    expect(dueDaysAfter({ country: "AU" }, "CZ", 14, undefined)).toBeUndefined();
+    expect(dueDaysAfter({ country: "JP" }, "CZ", 14, undefined)).toBeUndefined();
+  });
+  it("keeps a term the company picked or the patch sets", () => {
+    expect(dueDaysAfter({ country: "IE" }, "CZ", 21, undefined)).toBeUndefined();
+    expect(dueDaysAfter({ country: "IE" }, "CZ", 14, 7)).toBeUndefined();
+    expect(dueDaysAfter(null, "CZ", 14, undefined)).toBeUndefined();
   });
 });
 

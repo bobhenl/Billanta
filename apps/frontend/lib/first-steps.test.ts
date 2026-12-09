@@ -42,6 +42,14 @@ describe('firstSteps', () => {
     assert.equal(done(firstSteps(input({}, { addressCity: ' ' }))).company, false);
   });
 
+  it('promises the payment QR only where the country prints one', () => {
+    const bankHint = (country: string) => firstSteps(input({ country }))?.find((s) => s.id === 'bank')?.hint;
+    assert.equal(bankHint('CZ'), undefined);
+    assert.equal(bankHint('IE'), undefined);
+    assert.equal(bankHint('JP'), 'hintNoQr');
+    assert.equal(bankHint('US'), 'hintNoQr');
+  });
+
   it('hides itself when all is done, when hidden, and in the demo', () => {
     const all = input({ usage: { documents: { invoices: 1, proformas: 0 }, contactCount: 1 } }, { bankAccountNumber: '123', hasLogo: true });
     assert.equal(firstSteps(all), null);

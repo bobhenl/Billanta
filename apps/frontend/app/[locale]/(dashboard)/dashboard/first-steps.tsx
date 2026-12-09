@@ -80,7 +80,7 @@ export function FirstSteps({ steps }: { steps: FirstStep[] }) {
                 <Icon className={cn('h-5 w-5 shrink-0', step.done || step.id === next ? 'text-primary' : 'text-muted-foreground')} aria-hidden="true" />
                 <span className="min-w-0 flex-1">
                   <span className={cn('block text-sm font-semibold', step.done && 'line-through decoration-muted-foreground/50')}>{t(`steps.${step.id}.title`)}</span>
-                  {!step.done && <span className="block text-xs text-muted-foreground">{t(`steps.${step.id}.hint`)}</span>}
+                  {!step.done && <span className="block text-xs text-muted-foreground">{t(`steps.${step.id}.${step.hint ?? 'hint'}`)}</span>}
                 </span>
                 <span className="sr-only">{step.done ? t('done') : t('todo')}</span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

@@ -196,7 +196,7 @@ export const listInvoicesQuerySchema = z.object({
   custom_value: z.string().max(200).optional(),
   // Team member who issued the document.
   issued_by: z.string().uuid().optional(),
-  // Customer's country (ISO 3166-1 alpha-2); "foreign" = anything but CZ/SK.
+  // Customer's country (ISO 3166-1 alpha-2); "foreign" = outside the company's home market (CZ/SK, or its own country).
   country: z.string().regex(/^([A-Z]{2}|foreign)$/).optional(),
   // Flagged for review (AI drafts with low confidence etc.).
   needs_attention: z.enum(["yes", "no"]).optional(),

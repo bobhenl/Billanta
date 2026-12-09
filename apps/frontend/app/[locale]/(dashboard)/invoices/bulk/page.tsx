@@ -9,6 +9,7 @@ import type { Contact } from '../new/types';
 import type { SavedTemplateRow } from '../templates/template-gallery';
 import { BulkForm } from './bulk-form';
 import { writeGate } from '@/components/write-gate';
+import { fetchTaxCountry } from '@/lib/tenant';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('bulk');
@@ -22,9 +23,10 @@ export default async function BulkInvoicePage(props: { searchParams: Promise<{ t
   if (gate) return gate;
   const t = await getTranslations('bulk');
   const tTpl = await getTranslations('templates');
-  const [templates, contacts] = await Promise.all([
+  const [templates, contacts, taxCountry] = await Promise.all([
     apiFetch<SavedTemplateRow[]>('/api/v1/invoice-templates').catch(() => [] as SavedTemplateRow[]),
-    apiFetch<Contact[]>('/api/v1/contacts').catch(() => [] as Contact[])
+    apiFetch<Contact[]>('/api/v1/contacts').catch(() => [] as Contact[]),
+    fetchTaxCountry()
   ]);
   const initial = templates.find((tpl) => tpl.id === searchParams.template)?.id ?? templates[0]?.id ?? null;
 
@@ -46,7 +48,7 @@ export default async function BulkInvoicePage(props: { searchParams: Promise<{ t
           </Link>
         </div>
       ) : (
-        <BulkForm templates={templates} contacts={contacts} initialTemplateId={initial} />
+        <BulkForm templates={templates} contacts={contacts} initialTemplateId={initial} country={taxCountry} />
       )}
     </div>
   );

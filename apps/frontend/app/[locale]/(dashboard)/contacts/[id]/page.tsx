@@ -6,7 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { VatStatusBadge } from '@/components/vat-status-badge';
-import { isSealed } from '@faktur/cz-compliance';
+import { isLegacyCountry, isSealed } from '@faktur/cz-compliance';
 import { ConfidentialJoin, ConfidentialLink } from '@/components/vault/confidential-join';
 import { ConfidentialText } from '@/components/vault/confidential-text';
 import { MoneySum } from '@/components/vault/sealed-amounts';
@@ -14,7 +14,8 @@ import { apiFetch, ApiError, NotSignedInError } from '@/lib/api-client';
 import { formatDate, formatMoney, type InvoiceRow } from '@/lib/invoice-ui';
 import { EXPENSE_STATE_CLASSES, expenseState, type ExpensePage } from '@/lib/expense-ui';
 import { cn } from '@/lib/utils';
-import { fetchMyRole, fetchUsage, hasTeam } from '@/lib/tenant';
+import { fetchMyRole, fetchTaxCountry, fetchUsage, hasTeam } from '@/lib/tenant';
+import { partyIdLabeler } from '@/lib/country-ui';
 import { auth } from '@/auth';
 import { lockOf } from '@/lib/usage';
 import type { Contact } from '../../invoices/new/types';
@@ -57,6 +58,8 @@ export default async function ContactDetailPage(props: { params: Promise<{ id: s
   }
   if (!contact) notFound();
 
+  const [taxCountry, tEditor] = await Promise.all([fetchTaxCountry(), getTranslations('contacts.editor')]);
+  const idLabel = partyIdLabeler(taxCountry, locale, { ico: tEditor('companyId'), dic: tEditor('vatId') });
   const [invoices, expensePage, usage, role, session, team] = await Promise.all([
     apiFetch<InvoiceRow[]>(`/api/v1/invoices?contact_id=${contact.id}`).catch(() => [] as InvoiceRow[]),
     apiFetch<ExpensePage>('/api/v1/expenses?limit=100&page=1').catch(() => null),
@@ -145,7 +148,9 @@ export default async function ContactDetailPage(props: { params: Promise<{ id: s
             {contact.aresVerifiedAt && <BadgeCheck className="h-5 w-5 shrink-0 text-primary" aria-label={t('aresVerified')} />}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {[contact.ico && `IČO ${contact.ico}`, contact.dic && `DIČ ${contact.dic}`].filter(Boolean).join(' · ') || (contact.isPerson ? t('person') : t('noIco'))}
+            {[contact.ico && `${idLabel('ico', contact.addressCountry)} ${contact.ico}`, contact.dic && `${idLabel('dic', contact.addressCountry)} ${contact.dic}`]
+              .filter(Boolean)
+              .join(' · ') || (contact.isPerson ? t('person') : isLegacyCountry(taxCountry) ? t('noIco') : t('noCompanyId'))}
           </p>
           {contact.dic && !contact.isPerson && <VatStatusBadge dic={contact.dic} className="mt-2" />}
         </div>

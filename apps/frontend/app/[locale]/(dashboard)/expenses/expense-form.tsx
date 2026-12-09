@@ -144,6 +144,9 @@ export function ExpenseForm({
   const domesticCodes = countryFeatures(country).domesticReverseChargeCodes;
   // The KH / KV wording (§ 92a, sections B.1 / A.2) fits CZ and SK; a pack company gets the plain words.
   const legacy = country === 'CZ' || country === 'SK';
+  // The supplier ID field takes an 8-digit IČO only (the API checks it), so a pack company
+  // sees it only on an expense that already has one.
+  const showIco = legacy || Boolean(src?.supplierIco);
   const rcLabel =
     rcOrigin === 'eu' ? tDetail('reverseChargeEu') : rcOrigin === 'third_country' ? tDetail('reverseChargeThird') : domesticCodes ? t('reverseChargeLabel') : t('reverseChargeLabelGeneric');
   const [moreOpen, setMoreOpen] = useState(
@@ -277,7 +280,8 @@ export function ExpenseForm({
     const input: ExpenseInput = {
       supplierContactId,
       supplierNameRaw: sealedSupplier(supplierContactId) ? null : supplierName.trim() || null,
-      supplierIco: supplierIco.trim() || null,
+      // A pack contact's own ID (CRO number, KVK…) is not an IČO; the API takes only the 8 digits.
+      supplierIco: /^\d{8}$/.test(supplierIco.trim()) ? supplierIco.trim() : null,
       supplierDic: supplierDic.trim() || null,
       documentNumber: documentNumber.trim() || null,
       variableSymbol: variableSymbol.trim() || null,
@@ -414,7 +418,7 @@ export function ExpenseForm({
         <section className="rounded-xl border border-border bg-card p-4">
           <h2 className="mb-3 text-sm font-bold">{t('supplierSection')}</h2>
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className="block sm:col-span-2">
+            <label className={cn('block', showIco ? 'sm:col-span-2' : 'sm:col-span-3')}>
               <span className={label}>
                 {t('supplierNameLabel')}
                 {/* In the label row rather than under the input, so the row keeps the IČO field's height. */}
@@ -441,17 +445,19 @@ export function ExpenseForm({
                 ))}
               </datalist>
             </label>
-            <label className="block">
-              <span className={label}>{t('icoLabel')}</span>
-              <input
-                className={field}
-                inputMode="numeric"
-                pattern="\d{8}"
-                maxLength={8}
-                value={supplierIco}
-                onChange={(e) => setSupplierIco(e.target.value.replace(/\D/g, ''))}
-              />
-            </label>
+            {showIco && (
+              <label className="block">
+                <span className={label}>{t('icoLabel')}</span>
+                <input
+                  className={field}
+                  inputMode="numeric"
+                  pattern="\d{8}"
+                  maxLength={8}
+                  value={supplierIco}
+                  onChange={(e) => setSupplierIco(e.target.value.replace(/\D/g, ''))}
+                />
+              </label>
+            )}
           </div>
         </section>
 

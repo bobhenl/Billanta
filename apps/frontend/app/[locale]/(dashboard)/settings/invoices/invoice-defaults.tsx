@@ -7,6 +7,7 @@ import { InfoHint } from '@/components/info-hint';
 import { buttonClass, inputClass } from '@/components/modal';
 import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { cn } from '@/lib/utils';
+import { partyIdLabeler } from '@/lib/country-ui';
 import { searchCustomers } from '../../invoices/new/actions';
 import type { Contact, DocLanguage } from '../../invoices/new/types';
 import { ConfidentialText } from '@/components/vault/confidential-text';
@@ -73,6 +74,8 @@ export function InvoiceDefaultsFields({
   const vatRates = vatRatesOn(country, today).map(String);
   const defaultVat = String(defaultLineVatRate(country, vatPayer, today) ?? '');
   const locale = useLocale();
+  const tEditor = useTranslations('contacts.editor');
+  const idLabel = partyIdLabeler(country, locale, { ico: tEditor('companyId'), dic: tEditor('vatId') });
   // The shared list the API accepts (INVOICE_CURRENCIES), home currency first.
   const currencies = invoiceCurrencyOptions(home, locale);
   const setItem = (i: number, patch: Partial<ItemDraft>) => set('items', value.items.map((item, j) => (j === i ? { ...item, ...patch } : item)));
@@ -152,7 +155,7 @@ export function InvoiceDefaultsFields({
           <div className="mt-1 flex items-center justify-between gap-3 rounded-lg bg-secondary px-3 py-2">
             <span className="min-w-0 break-words">
               <ConfidentialText value={value.contact.legalName} className="font-semibold" compact />
-              {value.contact.ico && <span className="text-muted-foreground"> · IČO {value.contact.ico}</span>}
+              {value.contact.ico && <span className="text-muted-foreground"> · {idLabel('ico', value.contact.addressCountry)} {value.contact.ico}</span>}
             </span>
             {!readOnly && (
               <button
@@ -185,7 +188,7 @@ export function InvoiceDefaultsFields({
             renderItem={(c) => (
               <span>
                 <ConfidentialText value={c.legalName} className="font-semibold" compact />
-                {c.ico && <span className="text-muted-foreground"> · IČO {c.ico}</span>}
+                {c.ico && <span className="text-muted-foreground"> · {idLabel('ico', c.addressCountry)} {c.ico}</span>}
               </span>
             )}
           />

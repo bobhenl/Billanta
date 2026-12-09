@@ -1,5 +1,7 @@
 // Client-safe (no next/headers): the dashboard's "První kroky" checklist.
 
+import { countryFeatures } from '@faktur/cz-compliance';
+
 export const FIRST_STEP_IDS = ['company', 'bank', 'logo', 'contact', 'invoice'] as const;
 export type FirstStepId = (typeof FIRST_STEP_IDS)[number];
 
@@ -7,6 +9,8 @@ export interface FirstStep {
   id: FirstStepId;
   href: string;
   done: boolean;
+  /** Another hint than the step's usual one (no payment QR to promise in this country). */
+  hint?: 'hintNoQr';
 }
 
 /** A company younger than this still gets the card once it has issued an invoice. */
@@ -59,8 +63,13 @@ export function firstSteps({ tenant, country, usage, can, show, now = new Date()
       href: '/settings/company',
       done: filled(tenant.legalName) && filled(tenant.addressStreet) && filled(tenant.addressCity) && (filled(tenant.ico) || !ICO_COUNTRIES.has(country))
     });
-    // The account is what the QR payment on every invoice is built from.
-    steps.push({ id: 'bank', href: '/settings/company#bank', done: filled(tenant.bankAccountNumber) || filled(tenant.bankAccountIban) });
+    // The account is what the QR payment on every invoice is built from, where the country has one.
+    steps.push({
+      id: 'bank',
+      href: '/settings/company#bank',
+      done: filled(tenant.bankAccountNumber) || filled(tenant.bankAccountIban),
+      ...(countryFeatures(country).paymentQr ? {} : { hint: 'hintNoQr' as const })
+    });
     steps.push({ id: 'logo', href: '/settings/company', done: tenant.hasLogo });
   }
   if (can.contacts) steps.push({ id: 'contact', href: '/contacts?new=1', done: usage.contactCount > 0 });

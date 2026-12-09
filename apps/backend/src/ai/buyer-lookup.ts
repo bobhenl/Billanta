@@ -50,8 +50,9 @@ export function planBuyerLookup(ids: BuyerIds, sellerCountry: string): BuyerLook
   const query = companyId || vatId;
   if (!query) return { kind: "none" };
   const registry = registryForCountry(country);
-  // "auto" is ARES and "EU" has no ID search of its own: neither knows a company of this country.
-  if (registry === "auto" || registry === "EU" || registry === "none") return { kind: "none" };
+  // "auto" is ARES, "EU" has no ID search of its own and the LEI index ("WORLD") knows no local
+  // company number: none of them finds a company of this country by its ID.
+  if (registry === "auto" || registry === "EU" || registry === "WORLD" || registry === "none") return { kind: "none" };
   return { kind: "registry", query: query.replace(/\s*(MWST|TVA|IVA)$/i, ""), registry };
 }
 

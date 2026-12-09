@@ -12,6 +12,7 @@ import {
   generateIsdocXml,
   generateUblInvoiceXml,
   generateXRechnungXml,
+  homeMarketCountries,
   isLegacyCountry,
   parsePeppolParticipantId,
   validatePeppolInvoice,
@@ -533,7 +534,8 @@ export class InvoicesService {
     }
     if (query.order_number) conditions.push(ilike(schema.invoices.orderNumber, `%${query.order_number}%`));
     if (query.issued_by) conditions.push(eq(schema.invoices.issuedByUserId, query.issued_by));
-    if (query.country === "foreign") conditions.push(notInArray(schema.contacts.addressCountry, ["CZ", "SK"]));
+    // "Abroad" is relative to the company: outside CZ/SK for a Czech or Slovak one, outside its own country for a pack one.
+    if (query.country === "foreign") conditions.push(notInArray(schema.contacts.addressCountry, homeMarketCountries(await this.taxCountry(db))));
     else if (query.country) conditions.push(eq(schema.contacts.addressCountry, query.country));
     if (query.needs_attention) conditions.push(eq(schema.invoices.needsAttention, query.needs_attention === "yes"));
     if (query.has_custom_fields === "yes") conditions.push(sql`jsonb_array_length(${schema.invoices.customFields}) > 0`);

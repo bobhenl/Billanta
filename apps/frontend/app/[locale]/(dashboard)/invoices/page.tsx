@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
 import { CalendarRange, Check, ChevronDown, LayoutTemplate, Plus, Repeat, Search, Users, X } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { invoiceCountryFilters } from '@/lib/country-ui';
 import { Link, redirect } from '@/i18n/navigation';
 import { DOCUMENT_LANGUAGES, currencyOptionLabel, invoiceCurrencyOptions, vatRatesOn, type DocumentLanguage, type HomeCurrency } from '@faktur/cz-compliance';
 import { docLanguageLabel } from '@/lib/doc-languages';
@@ -49,7 +50,6 @@ function customValueOf(raw: string | undefined): [string, string] | null {
   }
   return null;
 }
-const COUNTRIES = ['CZ', 'SK', 'foreign'] as const;
 const PARTNER_ID = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -153,6 +153,11 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
   const tDoc = await getTranslations('doc');
   const tColors = await getTranslations('contacts.colors');
   const locale = await getLocale();
+  // CZ / SK / abroad for a Czech or Slovak company; its own country / abroad for anyone else.
+  const taxCountry = await fetchTaxCountry();
+  const COUNTRIES = invoiceCountryFilters(taxCountry);
+  const legacyHome = COUNTRIES.length > 2;
+  const regionName = (code: string) => new Intl.DisplayNames([locale], { type: 'region' }).of(code) ?? code;
 
   const filters: Filters = {
     type: pick(DOCUMENT_TYPES, searchParams.type),
@@ -275,7 +280,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
   const currencyOptions = invoiceCurrencyOptions(home, locale, filters.currency);
 
   // Today's rates of the tax country, plus 0 and a rate picked from an older link.
-  const vatRateOptions = [...new Set([0, ...vatRatesOn(await fetchTaxCountry(), new Date().toISOString().slice(0, 10)), ...(filters.vat_rate ? [Number(filters.vat_rate)] : [])])]
+  const vatRateOptions = [...new Set([0, ...vatRatesOn(taxCountry, new Date().toISOString().slice(0, 10)), ...(filters.vat_rate ? [Number(filters.vat_rate)] : [])])]
     .sort((a, b) => a - b)
     .map(String);
 
@@ -605,7 +610,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
               <option value="">{tDoc('filters.any')}</option>
               {COUNTRIES.map((c) => (
                 <option key={c} value={c}>
-                  {tDoc(`filters.countries.${c}`)}
+                  {legacyHome ? tDoc(`filters.countries.${c}`) : c === 'foreign' ? tDoc('filters.countries.foreignOf', { country: regionName(taxCountry) }) : regionName(c)}
                 </option>
               ))}
             </select>

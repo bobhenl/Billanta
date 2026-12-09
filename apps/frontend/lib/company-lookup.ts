@@ -30,13 +30,13 @@ const EU = new Set(['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 
  * Which register to ask for a country picked in the form (same rule as the
  * backend's `registryForCountry`): Czechia or nothing picked = CZ + SK
  * together, a country with its own register = that one, the rest of the EU =
- * VIES, anything else = CZ + SK.
+ * VIES, anything else = the global LEI index (ARES and RPO know no such company).
  */
 export function registryForCountry(country: string | null | undefined): CompanyRegistry {
   const c = (country ?? '').trim().toUpperCase();
   if (!c || c === 'CZ') return 'auto';
   if (REGISTRIES.includes(c)) return c as CompanyRegistry;
-  return EU.has(c) ? 'EU' : 'auto';
+  return EU.has(c) ? 'EU' : 'WORLD';
 }
 
 /**

@@ -134,6 +134,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     if (country !== 'CZ') paletteHidden.push('czFilings');
     if (homeCurrencyForCountry(country) !== 'CZK') paletteHidden.push('czNetIncome');
     if (!countryFeatures(country).selfEmployedTaxTools) paletteHidden.push('taxReturn');
+    // The accountant directory lists Czech and Slovak accountants only.
+    if (!countryFeatures(country).accountantDirectory) paletteHidden.push('czSkDirectory');
   }
   // The account menu's shortcuts follow the settings hub.
   const menuHidden: string[] = [...forbiddenSettings(access)];
@@ -163,7 +165,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
               <div className="flex items-center gap-1.5">
                 <OfflineIndicator />
-                <CommandPalette hidden={paletteHidden} />
+                <CommandPalette hidden={paletteHidden} country={tenant ? taxCountryOf(tenant) : undefined} />
                 <AmountsToggle />
                 <WhatsNew />
                 <NotificationBell />

@@ -8,6 +8,7 @@ import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
+import { partyIdLabeler } from '@/lib/country-ui';
 import type { Contact } from '../new/types';
 import { templateSealed, type SavedTemplateRow } from '../templates/template-gallery';
 import { bulkInvoice } from '../templates/actions';
@@ -19,16 +20,21 @@ const MAX_CONTACTS = 200;
 export function BulkForm({
   templates,
   contacts,
-  initialTemplateId
+  initialTemplateId,
+  country = 'CZ'
 }: {
   templates: SavedTemplateRow[];
   contacts: (Contact & { isStarred?: boolean })[];
   initialTemplateId: string | null;
+  /** The company's tax country, for the ID label. */
+  country?: string;
 }) {
   const t = useTranslations('bulk');
   const tDoc = useTranslations('doc');
   const tSealed = useTranslations('vault.amounts');
   const locale = useLocale();
+  const tEditor = useTranslations('contacts.editor');
+  const idLabel = partyIdLabeler(country, locale, { ico: tEditor('companyId'), dic: tEditor('vatId') });
   const router = useRouter();
   const [templateId, setTemplateId] = useState(initialTemplateId ?? templates[0]?.id ?? '');
   const [query, setQuery] = useState('');
@@ -172,7 +178,7 @@ export function BulkForm({
                     {c.isStarred && <Star className="h-3.5 w-3.5 shrink-0 fill-warning text-warning" aria-hidden="true" />}
                     <span className="min-w-0 flex-1 truncate font-medium">{c.legalName}</span>
                     <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">
-                      {[c.ico && `IČO ${c.ico}`, c.email ?? t('noEmail')].filter(Boolean).join(' · ')}
+                      {[c.ico && `${idLabel('ico', c.addressCountry)} ${c.ico}`, c.email ?? t('noEmail')].filter(Boolean).join(' · ')}
                     </span>
                   </label>
                 </li>

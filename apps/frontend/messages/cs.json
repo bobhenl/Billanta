@@ -562,7 +562,8 @@
         },
         "bank": {
           "title": "Zadejte bankovní účet",
-          "hint": "Z něj se na fakturách vytvoří QR kód pro platbu."
+          "hint": "Z něj se na fakturách vytvoří QR kód pro platbu.",
+          "hintNoQr": "Bude na každé faktuře, aby zákazníci věděli, kam platit."
         },
         "logo": {
           "title": "Nahrajte logo",
@@ -1294,7 +1295,8 @@
       "providers": {
         "psd2": {
           "title": "Banka přes PSD2",
-          "text": "ČSOB, KB, Česká spořitelna, Revolut a další banky v EHP."
+          "text": "ČSOB, KB, Česká spořitelna, Revolut a další banky v EHP.",
+          "textGeneric": "Vaše banka a další banky v EHP, jen ke čtení."
         },
         "fio": {
           "title": "Fio banka",
@@ -1323,7 +1325,8 @@
         "save": "Uložit",
         "filterMoved": "Co se z tohoto účtu stahuje, nově nastavíte v pravidlech pro platby.",
         "filterRule": "Nastavit pravidlo „Stahovat jen…“"
-      }
+      },
+      "emptyNoFio": "Zatím žádný účet. Připojte PayPal nebo Stripe, nebo nahrajte výpis ze své banky."
     },
     "fee": "poplatek {amount}",
     "netReceived": "připsáno {amount}",
@@ -1532,7 +1535,8 @@
           "visibility_would_hide": "Tím byste klienta sami přestali vidět. Předat zamčeného klienta může jen vlastník firmy.",
           "owner_not_member": "Vybraný člověk už není v týmu."
         }
-      }
+      },
+      "noCompanyId": "Bez identifikačního čísla"
     },
     "csv": {
       "import": "Import CSV",
@@ -1971,7 +1975,8 @@
         },
         "import": {
           "title": "Import z jiného systému",
-          "description": "Z Fakturoidu, iDokladu, Excelu…"
+          "description": "Z Fakturoidu, iDokladu, Excelu…",
+          "descriptionGeneric": "Z Invoice Ninja, Billdu, Excelu…"
         },
         "companies": {
           "title": "Moje firmy a živnosti",
@@ -2104,7 +2109,8 @@
         "bank": "Bankovní účet",
         "bankHint": "Na faktuře se z něj vytvoří QR platba.",
         "defaults": "Výchozí hodnoty faktur",
-        "defaultsHint": "Předvyplní se u každé nové faktury, lze je pak změnit."
+        "defaultsHint": "Předvyplní se u každé nové faktury, lze je pak změnit.",
+        "identityHintGeneric": "Název, identifikátory a adresa firmy, jak se tisknou na každou fakturu."
       },
       "ico": "IČO",
       "dic": "DIČ",
@@ -2286,7 +2292,8 @@
       "taxIdInvalid": "{label} nemá platný formát.",
       "holidayRegion": "Svátky podle regionu",
       "holidayRegionNational": "Jen celostátní svátky",
-      "holidayRegionHint": "Spolková země nebo kanton s vlastními svátky. Podle nich posouváme splatnost a daňové termíny na další pracovní den."
+      "holidayRegionHint": "Spolková země nebo kanton s vlastními svátky. Podle nich posouváme splatnost a daňové termíny na další pracovní den.",
+      "registryLoaded": "Načteno z registru – zkontrolujte a uložte."
     },
     "team": {
       "title": "Tým",
@@ -2935,7 +2942,9 @@
       "paymentDraftLineHint": "Použije se, když platba (třeba z PayPalu) neobsahuje názvy položek. Např. „Software services“ nebo „Konzultace“.",
       "paymentDraftLinePlaceholder": "Platba PayPal",
       "paymentDraftLineAlways": "Použít vždy, i když platba názvy položek má",
-      "paymentDraftLineAlwaysHint": "Položky z PayPalu se ignorují a každý koncept dostane tento popis. Při další synchronizaci se přepíšou i čekající koncepty, pokud v nich ještě je text z platby."
+      "paymentDraftLineAlwaysHint": "Položky z PayPalu se ignorují a každý koncept dostane tento popis. Při další synchronizaci se přepíšou i čekající koncepty, pokud v nich ještě je text z platby.",
+      "pdfQrHintPack": "Platební QR kód tiskneme, když ho váš účet a měna faktury dovolí. Odkaz na fakturu online otevře stránku, kde zákazník zaplatí bankou, kartou nebo jinak.",
+      "pdfQrModeAutoPack": "Automaticky (platební QR, když to jde)"
     },
     "modules": {
       "title": "Moduly a typ podnikání",
@@ -5736,7 +5745,11 @@
       "starred": "Oblíbení zákazníci",
       "searchingRegisters": "Hledám v obchodních rejstřících…",
       "internalNote": "Interní poznámka ke kontaktu",
-      "contactPerson": "Kontaktní osoba"
+      "contactPerson": "Kontaktní osoba",
+      "hintGeneric": "Hledejte podle názvu, identifikačního čísla nebo DIČ. Našeptávač ukáže vaše kontakty a firmy z registru vybraného vpravo; firma z registru se při uložení faktury přidá do kontaktů i s adresou.",
+      "placeholderGeneric": "Název firmy, ID nebo DIČ",
+      "emptyGeneric": "Nic nenalezeno. Dopište celé slovo názvu, zkuste identifikační číslo nebo jiný registr vpravo.",
+      "fromRegistersGeneric": "Obchodní rejstříky"
     },
     "dates": {
       "issue": "Vystaveno",
@@ -6288,7 +6301,8 @@
       "countries": {
         "CZ": "Česko",
         "SK": "Slovensko",
-        "foreign": "Zahraničí (mimo CZ/SK)"
+        "foreign": "Zahraničí (mimo CZ/SK)",
+        "foreignOf": "Zahraničí (mimo {country})"
       },
       "issuedBy": "Vystavil(a)",
       "related": "Navázaný doklad",
@@ -6911,7 +6925,10 @@
     "countryHint": "Podle země nastavíme sazby DPH, měnu účetnictví a registry. Po vystavení první faktury ji už nezměníte.",
     "countrySoon": "Připravujeme",
     "countryLocked": "Země je pevně daná, protože už máte vystavenou fakturu.",
-    "countryNotSupported": "Tuto zemi zatím nepodporujeme."
+    "countryNotSupported": "Tuto zemi zatím nepodporujeme.",
+    "searchLabelGeneric": "Firma, jméno nebo identifikační číslo",
+    "searchPlaceholderGeneric": "Název firmy, vaše jméno nebo identifikační číslo",
+    "searchEmptyGeneric": "Nic jsme nenašli. Zkuste jiný název nebo identifikační číslo, nebo jiný registr."
   },
   "registry": {
     "label": "Registr firem",
@@ -6932,7 +6949,8 @@
       "FI": "Finsko",
       "DK": "Dánsko",
       "CH": "Švýcarsko"
-    }
+    },
+    "autoCountry": "Auto ({country})"
   },
   "featurePages": {
     "indexTitle": "Funkce fakturace",

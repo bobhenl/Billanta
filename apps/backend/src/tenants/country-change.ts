@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException } from "@nestjs/common";
 import {
   countryDocumentLanguage,
+  countryPaymentTermsDays,
   homeCurrencyForCountry,
   isEnabledCountry,
   isPackHolidayRegion,
@@ -79,6 +80,24 @@ export function documentLanguageAfter(
   const current = (currentLanguage ?? "").trim().toLowerCase();
   const previous = countryDocumentLanguage(previousTaxCountry ?? "CZ");
   return current === "" || current === previous ? countryDocumentLanguage(change.country) : undefined;
+}
+
+/**
+ * The default payment term after a tax-country change. The column defaults
+ * to the Czech 14 days; it follows the new country's usual term (the pack's
+ * `defaults.paymentTermsDays`: IE 30, NZ 20) when the patch does not set it
+ * and it still held the old country's term. A term the company chose stays.
+ */
+export function dueDaysAfter(
+  change: { country: string } | null,
+  previousTaxCountry: string | null | undefined,
+  currentDays: number | null | undefined,
+  requestedDays: number | undefined,
+): number | undefined {
+  if (requestedDays !== undefined || !change) return undefined;
+  const next = countryPaymentTermsDays(change.country);
+  if (currentDays != null && currentDays !== countryPaymentTermsDays(previousTaxCountry ?? "CZ")) return undefined;
+  return currentDays === next ? undefined : next;
 }
 
 /**

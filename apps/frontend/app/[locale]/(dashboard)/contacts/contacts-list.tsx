@@ -11,6 +11,7 @@ import { useOpenedContacts } from '@/components/vault/opened-contacts';
 import { MoneySum } from '@/components/vault/sealed-amounts';
 import { useCanWrite } from '@/components/access-provider';
 import { Link, useRouter } from '@/i18n/navigation';
+import { partyIdLabeler } from '@/lib/country-ui';
 import { fuzzyScore } from '@/lib/fuzzy';
 import { formatDate, formatMoney } from '@/lib/invoice-ui';
 import { readJson, writeJson } from '@/lib/invoice-list-prefs';
@@ -89,6 +90,7 @@ export function ContactsList({
 }) {
   const t = useTranslations('contacts');
   const locale = useLocale();
+  const idLabel = partyIdLabeler(country, locale, { ico: t('editor.companyId'), dic: t('editor.vatId') });
   const [sort, setSort] = useState<SortKey>('name');
   useEffect(() => {
     const saved = readJson<string>(SORT_KEY, 'name');
@@ -271,7 +273,7 @@ export function ContactsList({
                   <LockBadge level={row.accessLock} />
                 </p>
                 <p className="truncate text-xs text-muted-foreground">
-                  {[row.ico && `IČO ${row.ico}`, row.addressCity, row.email].filter((v) => v && !isSealed(v)).join(' · ')}
+                  {[row.ico && `${idLabel('ico', row.addressCountry)} ${row.ico}`, row.addressCity, row.email].filter((v) => v && !isSealed(v)).join(' · ')}
                 </p>
               </div>
               {row.stats && (

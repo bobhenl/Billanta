@@ -70,7 +70,9 @@ export default async function ExportsPage() {
           <AnnualFilings prefill={prefill} usage={features?.income_tax_export} />
         </div>
       )}
-      {/* Exports are what people hand to an accountant, so this is where the question comes up. */}
+      {/* Exports are what people hand to an accountant, so this is where the question comes up.
+          The directory lists Czech and Slovak accountants only. */}
+      {cz.accountantDirectory && (
       <aside className="mt-5 flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 sm:flex-row sm:items-center">
         <UserSearch className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
         <div className="flex-1">
@@ -81,6 +83,7 @@ export default async function ExportsPage() {
           {tDir('cta')}
         </Link>
       </aside>
+      )}
     </div>
   );
 }

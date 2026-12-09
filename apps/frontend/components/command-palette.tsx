@@ -61,6 +61,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { SHORTCUTS_EVENT } from '@/components/keyboard-shortcuts';
+import { partyIdLabel } from '@/lib/country-ui';
 import { fuzzyScore } from '@/lib/fuzzy';
 import { invoiceQueryHref, parseInvoiceQuery } from '@/lib/nl-search';
 import { loadPaletteData, type PaletteContact, type PaletteInvoice } from '@/lib/search-actions';
@@ -154,7 +155,7 @@ const PAGES: Entry[] = [
   { key: 'variables', href: '/settings/variables', icon: Braces, label: 'settings.hub.items.variables.title', section: 'manage' },
   { key: 'paymentMethods', href: '/settings/payment-methods', icon: Wallet, label: 'settings.hub.items.paymentMethods.title', section: 'manage' },
   { key: 'publicProfile', href: '/settings/public-profile', icon: Globe, label: 'settings.hub.items.publicProfile.title', section: 'manage' },
-  { key: 'accountantProfile', href: '/settings/accountant-profile', icon: Calculator, label: 'settings.hub.items.accountantProfile.title', section: 'manage' },
+  { key: 'accountantProfile', href: '/settings/accountant-profile', icon: Calculator, label: 'settings.hub.items.accountantProfile.title', section: ['manage', 'czSkDirectory'] },
   { key: 'import', href: '/settings/import', icon: FolderInput, label: 'settings.hub.items.import.title', section: 'manage' },
   { key: 'payoutImports', href: '/settings/payout-imports', icon: Coins, label: 'settings.hub.items.payoutImports.title', section: 'manage' },
   { key: 'integrations', href: '/settings/integrations', icon: Webhook, label: 'settings.hub.items.integrations.title', section: 'integrations' },
@@ -214,7 +215,7 @@ const CONTACT_FIELDS = ['name', 'email'] as const;
  * opening; `hidden` drops what this member can't use or the company
  * switched off (same keys as the nav, plus create*, quotes, exports, ai).
  */
-export function CommandPalette({ hidden = [] }: { hidden?: string[] }) {
+export function CommandPalette({ hidden = [], country = 'CZ' }: { hidden?: string[]; /** The company's tax country, for the ID label. */ country?: string }) {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
@@ -406,7 +407,14 @@ export function CommandPalette({ hidden = [] }: { hidden?: string[] }) {
           id: `con:${c.id}`,
           group: 'contacts' as const,
           label: c.name,
-          hint: [c.ico && `IČO ${c.ico}`, c.email].filter(Boolean).join(' · ') || undefined,
+          hint:
+            [
+              c.ico &&
+                `${partyIdLabel({ column: 'ico', partyCountry: c.country, tenantCountry: country, locale, generic: { ico: t('contacts.editor.companyId'), dic: t('contacts.editor.vatId') } })} ${c.ico}`,
+              c.email
+            ]
+              .filter(Boolean)
+              .join(' · ') || undefined,
           icon: Users,
           run: () => go(`/contacts/${c.id}`)
         }))
@@ -418,7 +426,7 @@ export function CommandPalette({ hidden = [] }: { hidden?: string[] }) {
     const aiFirst = aiMode || out.filter((i) => i.group !== 'ai').length === 0 || out.some((i) => i.id === 'ai:search');
     const order = aiFirst ? GROUP_ORDER : [...GROUP_ORDER.slice(1), 'ai' as const];
     return out.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group));
-  }, [query, data, t, locale, isHidden, go, aiMode]);
+  }, [query, data, t, locale, isHidden, go, aiMode, country]);
 
   useEffect(() => setActive(0), [query]);
   useEffect(() => {

@@ -562,7 +562,8 @@
         },
         "bank": {
           "title": "Add your bank account",
-          "hint": "Invoices use it for the QR payment code."
+          "hint": "Invoices use it for the QR payment code.",
+          "hintNoQr": "It goes on every invoice, so customers know where to pay."
         },
         "logo": {
           "title": "Upload your logo",
@@ -1294,7 +1295,8 @@
       "providers": {
         "psd2": {
           "title": "Bank over PSD2",
-          "text": "ČSOB, KB, Tatra banka, Revolut and other EEA banks."
+          "text": "ČSOB, KB, Tatra banka, Revolut and other EEA banks.",
+          "textGeneric": "Your bank and others across the EEA, read-only."
         },
         "fio": {
           "title": "Fio banka",
@@ -1323,7 +1325,8 @@
         "save": "Save",
         "filterMoved": "What this account downloads is now set in the bank rules.",
         "filterRule": "Set up an “Only download” rule"
-      }
+      },
+      "emptyNoFio": "No account yet. Connect PayPal or Stripe, or upload a statement from your bank."
     },
     "fee": "fee {amount}",
     "netReceived": "credited {amount}",
@@ -1532,7 +1535,8 @@
           "visibility_would_hide": "You would stop seeing the client yourself. Only the company owner can hand over a locked client.",
           "owner_not_member": "That person is no longer on the team."
         }
-      }
+      },
+      "noCompanyId": "No company ID"
     },
     "csv": {
       "import": "Import CSV",
@@ -1971,7 +1975,8 @@
         },
         "import": {
           "title": "Import from another system",
-          "description": "From Fakturoid, iDoklad, Excel…"
+          "description": "From Fakturoid, iDoklad, Excel…",
+          "descriptionGeneric": "From Invoice Ninja, Billdu, Excel…"
         },
         "companies": {
           "title": "My businesses",
@@ -2104,7 +2109,8 @@
         "bank": "Bank account",
         "bankHint": "Used for the QR payment code on invoices.",
         "defaults": "Invoice defaults",
-        "defaultsHint": "Prefilled on every new invoice; can be changed per invoice."
+        "defaultsHint": "Prefilled on every new invoice; can be changed per invoice.",
+        "identityHintGeneric": "Your company's name, IDs and address as they go on every invoice."
       },
       "ico": "Company ID (IČO)",
       "dic": "VAT ID (DIČ)",
@@ -2286,7 +2292,8 @@
       "taxIdInvalid": "{label} is not valid.",
       "holidayRegion": "Regional holidays",
       "holidayRegionNational": "National holidays only",
-      "holidayRegionHint": "The federal state or canton with its own holidays. Due dates and tax deadlines move to the next working day around them."
+      "holidayRegionHint": "The federal state or canton with its own holidays. Due dates and tax deadlines move to the next working day around them.",
+      "registryLoaded": "Loaded from the register – check and save."
     },
     "team": {
       "title": "Team",
@@ -2935,7 +2942,9 @@
       "paymentDraftLineHint": "Used when a payment (from PayPal, for example) names no items. For example \"Software services\" or \"Consulting\".",
       "paymentDraftLinePlaceholder": "PayPal payment",
       "paymentDraftLineAlways": "Always use it, even when the payment names its items",
-      "paymentDraftLineAlwaysHint": "Item names from PayPal are ignored and every draft gets this line. The next sync also rewrites waiting drafts that still show the payment's text."
+      "paymentDraftLineAlwaysHint": "Item names from PayPal are ignored and every draft gets this line. The next sync also rewrites waiting drafts that still show the payment's text.",
+      "pdfQrHintPack": "We print a payment QR code when your account and the invoice currency allow one. The online invoice link opens a page where the customer can pay by bank, card or another way.",
+      "pdfQrModeAutoPack": "Automatic (payment QR when possible)"
     },
     "modules": {
       "title": "Modules & business type",
@@ -5736,7 +5745,11 @@
       "starred": "Starred customers",
       "searchingRegisters": "Searching company registers…",
       "internalNote": "Internal note on this contact",
-      "contactPerson": "Contact person"
+      "contactPerson": "Contact person",
+      "hintGeneric": "Search by name, company ID or VAT ID. Suggestions show your contacts and companies from the register picked on the right; a company from a register is added to your contacts, with its address, when you save.",
+      "placeholderGeneric": "Company name, ID or VAT ID",
+      "emptyGeneric": "Nothing found. Finish typing a whole word, try the company ID or another register on the right.",
+      "fromRegistersGeneric": "Company registers"
     },
     "dates": {
       "issue": "Issued",
@@ -6288,7 +6301,8 @@
       "countries": {
         "CZ": "Czechia",
         "SK": "Slovakia",
-        "foreign": "Abroad (not CZ/SK)"
+        "foreign": "Abroad (not CZ/SK)",
+        "foreignOf": "Abroad (outside {country})"
       },
       "issuedBy": "Issued by",
       "related": "Linked document",
@@ -6911,7 +6925,10 @@
     "countryHint": "The country sets VAT rates, the currency of your books and the registers we search. It can't change after your first issued invoice.",
     "countrySoon": "Coming soon",
     "countryLocked": "The country is fixed because you have already issued an invoice.",
-    "countryNotSupported": "We don't support this country yet."
+    "countryNotSupported": "We don't support this country yet.",
+    "searchLabelGeneric": "Company, name or company ID",
+    "searchPlaceholderGeneric": "Company name, your name or company ID",
+    "searchEmptyGeneric": "Nothing found. Try another name or company ID, or another register."
   },
   "registry": {
     "label": "Company register",
@@ -6932,7 +6949,8 @@
       "FI": "Finland",
       "DK": "Denmark",
       "CH": "Switzerland"
-    }
+    },
+    "autoCountry": "Auto ({country})"
   },
   "featurePages": {
     "indexTitle": "Invoicing features",

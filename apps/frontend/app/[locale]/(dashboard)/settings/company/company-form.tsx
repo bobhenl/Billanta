@@ -172,7 +172,7 @@ export function CompanyForm({
       return;
     }
     fill(result.data);
-    toast({ text: t('aresLoaded'), tone: 'ok' });
+    toast({ text: t(pack ? 'registryLoaded' : 'aresLoaded'), tone: 'ok' });
   };
 
   const save = () => {
@@ -271,7 +271,7 @@ export function CompanyForm({
         save();
       }}
     >
-      <Section icon={Building2} title={t('sections.identity')} hint={t('sections.identityHint')}>
+      <Section icon={Building2} title={t('sections.identity')} hint={t(pack ? 'sections.identityHintGeneric' : 'sections.identityHint')}>
         <LogoUpload hasLogo={tenant.hasLogo} readOnly={readOnly} />
         <div className="grid gap-3 sm:grid-cols-2">
           {!readOnly && (
@@ -286,13 +286,13 @@ export function CompanyForm({
                   onPick={(hit) => {
                     fill(hit);
                     setSearch('');
-                    toast({ text: t('aresLoaded'), tone: 'ok' });
+                    toast({ text: t(pack ? 'registryLoaded' : 'aresLoaded'), tone: 'ok' });
                   }}
                   fetchHits={fetchHits}
                   registry={effectiveRegistry}
                   placeholder={t('registrySearchPlaceholder')}
                 />
-                <RegistryPicker value={registry} onChange={setRegistry} />
+                <RegistryPicker value={registry} onChange={setRegistry} country={values.addressCountry} />
               </div>
             </div>
           )}
