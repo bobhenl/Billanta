@@ -61,22 +61,26 @@ export class ClassroomTeachersService {
     if (existing?.teacher.status === "approved") throw new ConflictException("classroom_already_teacher");
     if (existing?.teacher.status === "pending") throw new ConflictException("classroom_application_pending");
 
-    await db
-      .insert(schema.classroomSchools)
-      .values({
-        country: dto.country,
-        ico: dto.ico,
-        name: dto.schoolName,
-        level: dto.level,
-        legalForm: dto.legalForm || null,
-        address: dto.address || null,
-        webUrl: dto.webUrl || null,
-      })
-      .onConflictDoNothing();
-    const [school] = await db
-      .select()
-      .from(schema.classroomSchools)
-      .where(and(eq(schema.classroomSchools.country, dto.country), eq(schema.classroomSchools.ico, dto.ico)));
+    const values = {
+      country: dto.country,
+      ico: dto.ico,
+      name: dto.schoolName,
+      level: dto.level,
+      legalForm: dto.legalForm || null,
+      address: dto.address || null,
+      webUrl: dto.webUrl || null,
+    };
+    let school: School;
+    if (dto.ico) {
+      await db.insert(schema.classroomSchools).values(values).onConflictDoNothing();
+      [school] = await db
+        .select()
+        .from(schema.classroomSchools)
+        .where(and(eq(schema.classroomSchools.country, dto.country), eq(schema.classroomSchools.ico, dto.ico)));
+    } else {
+      // A school abroad without an official ID: nothing to match it by, so a row of its own that staff review.
+      [school] = await db.insert(schema.classroomSchools).values(values).returning();
+    }
 
     const email = user.email.toLowerCase();
     const proven = user.verified || (await this.hasGoogle(userId));
@@ -221,7 +225,7 @@ export class ClassroomTeachersService {
   }
 
   private async notifyStaff(teacherName: string, school: School) {
-    const mail = staffApplicationMail(classroomConfig().siteUrl, teacherName, school.name, school.ico);
+    const mail = staffApplicationMail(classroomConfig().siteUrl, teacherName, school.name, school.country, school.ico);
     for (const to of platformAdminEmails()) await this.send(to, mail);
   }
 

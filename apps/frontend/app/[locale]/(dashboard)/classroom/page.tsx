@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
+import { defaultCountryFor, isLegacyCountry, localized, taxIdFields } from '@faktur/cz-compliance';
 import { notFound } from 'next/navigation';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { auth } from '@/auth';
@@ -7,12 +9,33 @@ import { Banner } from '@/components/banner';
 import { InfoHint } from '@/components/info-hint';
 import { ApiError, apiFetch, NotSignedInError } from '@/lib/api-client';
 import { classroomEnabled, type ClassSummary, type TeacherStatus } from '@/lib/classroom';
-import { ApplyForm } from './apply-form';
+import { intlLocale } from '@/i18n/locales';
+import { readCountryCookie } from '@/lib/marketing-country';
+import { countryName, liveCountries, sortCountries } from '@/lib/tool-countries';
+import { ApplyForm, type ApplyCountry } from './apply-form';
 import { CreateClassForm, InviteColleagueForm } from './teacher-forms';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('classroom');
   return { title: t('title') };
+}
+
+/**
+ * Where a school may be: CZ, SK and every country this deployment opened
+ * (EXTRA_COUNTRIES, read per request like the backend's check). The ID field
+ * abroad takes the country pack's company-number label. The first pick is the
+ * country the visitor chose on the public site, else the language's country.
+ */
+async function applyCountries(locale: string): Promise<{ countries: ApplyCountry[]; initialCountry: string }> {
+  const live = liveCountries();
+  const intl = intlLocale(locale);
+  const countries = sortCountries(live, intl).map((code) => {
+    const id = isLegacyCountry(code) ? null : taxIdFields(code).find((f) => f.kind === 'company');
+    return { code, name: countryName(code, intl), idLabel: id ? localized(id.label, locale) : null };
+  });
+  const picked = readCountryCookie((await cookies()).toString());
+  const initialCountry = picked && live.includes(picked) ? picked : defaultCountryFor(locale, live);
+  return { countries, initialCountry };
 }
 
 /**
@@ -50,7 +73,7 @@ export default async function ClassroomPage() {
       <div className="mx-auto max-w-2xl">
         {intro}
         {teacher?.status === 'rejected' && <Banner tone="err" title={t('rejected.title')} className="mt-5">{t('rejected.body')}</Banner>}
-        <ApplyForm />
+        <ApplyForm {...await applyCountries(locale)} />
       </div>
     );
   }

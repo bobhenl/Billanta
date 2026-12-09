@@ -17,6 +17,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AudienceHero, SectionTitle } from '@/components/audience-page';
 import { NumberedSteps } from '@/components/learn-page';
 import { contactMailto, faqLd, FaqList, IconCards } from '@/components/segment-page';
+import { ByVisitorMarket, CountryResourcesBox, HomeMarketSection } from '@/components/country-resources';
+import { SchoolsAbroadNote } from '@/components/schools-abroad';
 import { SchoolsCountryNote } from '@/components/schools-country-note';
 import { ShareQr } from '@/components/share-qr';
 import { Link } from '@/i18n/navigation';
@@ -41,6 +43,11 @@ const PRACTICE = [
   { icon: Flag, key: 'czsk' },
   { icon: Users, key: 'roles' }
 ] as const;
+
+/** For a teacher from another country: the foreign customer without the EU view, their own rules instead of CZ vs. SK. */
+const PRACTICE_ABROAD = PRACTICE.map(({ icon, key }) =>
+  key === 'foreign' ? { icon, key: 'practiceAbroad.foreign' } : key === 'czsk' ? { icon, key: 'practiceAbroad.yourCountry' } : { icon, key: `practice.${key}` }
+);
 
 const SAFEGUARDS = [
   { icon: School, key: 'practice' },
@@ -88,14 +95,18 @@ export default async function SchoolsPage({ params }: { params: Promise<{ locale
       />
       <AudienceHero
         title={t('title')}
-        lead={t('lead')}
+        lead={<ByVisitorMarket home={t('lead')} abroad={t('leadAbroad')} />}
         primary={mailto ? { href: mailto, label: t('access.cta') } : { href: TEACHER_SIGNUP_HREF, label: t('access.signup') }}
         secondary={{ href: '/for-schools/lessons', label: t('lessonsLink') }}
       />
 
       <SectionTitle title={t('practiceTitle')} lead={t('practiceLead')} />
-      <IconCards items={PRACTICE.map(({ icon, key }) => ({ icon, title: t(`practice.${key}.title`), body: t(`practice.${key}.body`) }))} />
-      <SchoolsCountryNote />
+      {/* The server HTML keeps the Czech / Slovak page that the metadata and the FAQ describe. */}
+      <ByVisitorMarket
+        home={<IconCards items={PRACTICE.map(({ icon, key }) => ({ icon, title: t(`practice.${key}.title`), body: t(`practice.${key}.body`) }))} />}
+        abroad={<IconCards items={PRACTICE_ABROAD.map(({ icon, key }) => ({ icon, title: t(`${key}.title`), body: t(`${key}.body`) }))} />}
+      />
+      <ByVisitorMarket home={<SchoolsCountryNote />} abroad={<SchoolsAbroadNote lessonsLink />} />
 
       <SectionTitle title={t('access.title')} lead={t('access.lead')} />
       <NumberedSteps
@@ -122,6 +133,7 @@ export default async function SchoolsPage({ params }: { params: Promise<{ locale
       </p>
 
       <SectionTitle title={t('resourcesTitle')} lead={t('resourcesLead')} />
+      <CountryResourcesBox className="mt-4" />
       <ul className="mt-4 grid gap-2 sm:grid-cols-2">
         <li>
           <Link href="/for-schools/lessons" className="flex gap-2 rounded-lg border border-primary/40 bg-card p-3 text-sm font-semibold hover:border-primary">
@@ -129,26 +141,31 @@ export default async function SchoolsPage({ params }: { params: Promise<{ locale
             {t('lessonsLink')}
           </Link>
         </li>
-        {RESOURCES.map(({ href, key }) => (
-          <li key={key}>
-            <Link href={href} className="flex gap-2 rounded-lg border border-border bg-card p-3 text-sm hover:border-primary/40">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              {t(`resources.${key}`)}
-            </Link>
-          </li>
-        ))}
       </ul>
-      {guides.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {guides.map((g) => (
-            <li key={g.slug}>
-              <Link href={`/guides/${g.slug}`} className="text-muted-foreground hover:text-primary hover:underline">
-                {tTools(`guides.items.${g.key}.name`)}
+      {/* These pages explain Czech and Slovak rules; a teacher from elsewhere gets them folded away. */}
+      <HomeMarketSection label={t('resourcesHome')} className="mt-4">
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {RESOURCES.map(({ href, key }) => (
+            <li key={key}>
+              <Link href={href} className="flex gap-2 rounded-lg border border-border bg-card p-3 text-sm hover:border-primary/40">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                {t(`resources.${key}`)}
               </Link>
             </li>
           ))}
         </ul>
-      )}
+        {guides.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="text-muted-foreground hover:text-primary hover:underline">
+                  {tTools(`guides.items.${g.key}.name`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </HomeMarketSection>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-primary">
         <Link href="/calculators" className="inline-flex items-center gap-1.5 hover:underline">
           {tTools('common.allCalculators')}

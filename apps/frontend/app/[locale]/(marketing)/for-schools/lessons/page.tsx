@@ -2,6 +2,8 @@ import { FULL_LOCALES } from '@/i18n/locales';
 import type { Metadata } from 'next';
 import { ArrowRight, Clock } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { ByVisitorMarket } from '@/components/country-resources';
+import { SchoolsAbroadNote } from '@/components/schools-abroad';
 import { LessonTrackTabs } from '@/components/school-lessons/track-tabs';
 import { Link } from '@/i18n/navigation';
 import { LESSON_MINUTES, LESSON_TRACKS, SCHOOL_LESSONS, lessonContent, lessonPublishedIn } from '@/lib/school-lessons';
@@ -47,8 +49,12 @@ export default async function SchoolLessonsIndex({ params }: { params: Promise<P
         <span className="text-foreground">{t('indexName')}</span>
       </nav>
       <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexTitle')}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{t('indexLead')}</p>
+      {/* The server HTML keeps the lead the metadata describes; a teacher from elsewhere gets a neutral one and the note. */}
+      <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+        <ByVisitorMarket home={t('indexLead')} abroad={t('indexLeadAbroad')} />
+      </p>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{t('lawBasis')}</p>
+      <SchoolsAbroadNote />
 
       <LessonTrackTabs
         label={t('levelNav')}
@@ -97,7 +103,8 @@ export default async function SchoolLessonsIndex({ params }: { params: Promise<P
             <li key={h}>{h}</li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-muted-foreground">{t('rvpNote')}</p>
+        {/* The curricula are Czech; abroad the note above already says what the lessons follow. */}
+        <ByVisitorMarket home={<p className="mt-4 text-sm text-muted-foreground">{t('rvpNote')}</p>} abroad={null} />
         <Link href="/demo" className={`${buttonClass.primary} mt-6 px-5 py-2.5`}>
           {t('demoCta')}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

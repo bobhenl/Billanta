@@ -22,8 +22,8 @@ export interface AdminTeacher {
   emailVerified: string | null;
   school: {
     id: string;
-    country: 'CZ' | 'SK';
-    ico: string;
+    country: string;
+    ico: string | null;
     name: string;
     level: string;
     address: string | null;
@@ -151,7 +151,9 @@ function TeacherCard({ teacher: x }: { teacher: AdminTeacher }) {
         <div className={row}>
           <dt className="text-muted-foreground">{t('fields.school')}</dt>
           <dd>
-            {s.name} ({s.country}, {t('ico')} {s.ico}) · {tLevels.has(s.level) ? tLevels(s.level) : s.level}
+            {s.name} ({s.country}{s.ico ? `, ${t('ico')} ${s.ico}` : ''}) · {tLevels.has(s.level) ? tLevels(s.level) : s.level}
+            {/* No registry stands behind a school abroad: the name, ID and website are only what the teacher typed. */}
+            {s.country !== 'CZ' && s.country !== 'SK' && <span className="mt-1 block text-xs text-warning">{t('abroad')}</span>}
           </dd>
         </div>
         {s.address && (

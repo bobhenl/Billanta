@@ -12913,7 +12913,14 @@
       "expectedStudents": "Kolik žáků přibližně čekáte",
       "terms": "Odesláním souhlasíte s <link>podmínkami pro školy</link> včetně zpracovatelské smlouvy. Nic se nepodepisuje.",
       "emailHint": "Školní e-mail urychlí schválení. Kolegové ze stejné domény pak projdou bez čekání.",
-      "submit": "Odeslat žádost"
+      "submit": "Odeslat žádost",
+      "officialId": "{label} nebo jiné úřední číslo školy (nepovinné)",
+      "officialIdGeneric": "Úřední číslo školy (nepovinné)",
+      "officialIdHint": "Pokud ho škola má. Pomůže nám školu najít a přiřadit k ní kolegy.",
+      "abroad": {
+        "title": "Školy mimo Česko a Slovensko",
+        "body": "Školu ověříme ručně podle jejího webu, obvykle do několika pracovních dnů. Cvičné firmy i lekce vycházejí z českého a slovenského práva; studenti si na nich procvičí obecné kroky fakturace."
+      }
     },
     "create": {
       "title": "Nová třída",
@@ -13212,7 +13219,8 @@
     "unsuspended": "Škola obnovena.",
     "failed": "Nepovedlo se",
     "rejectConfirm": "Zamítnout učitele {name}? Jeho třídy skončí a zůstanou 30 dní jen ke čtení, z ostatních tříd bude odebrán.",
-    "manage": "Spravovat"
+    "manage": "Spravovat",
+    "abroad": "Škola v zahraničí: bez dohledání v registru. Název a číslo ověřte podle webu."
   },
   "offline": {
     "offline": "Offline",
@@ -13381,7 +13389,25 @@
       }
     ],
     "otherCountries": "Demo má i firmy ze zemí {countries} s jejich měnou, sazbami daně a čísly firem. Úlohy z lekcí v nich fungují také, kromě těch o českých a slovenských pravidlech.",
-    "otherCountriesLink": "Vybrat zemi v demu"
+    "otherCountriesLink": "Vybrat zemi v demu",
+    "leadAbroad": "Ve výuce je Billanta zdarma. Studenti si na cvičných firmách projdou celý život faktury: vystavení, opravu, upomínku i fakturu pro zákazníka v zahraničí.",
+    "practiceAbroad": {
+      "foreign": {
+        "title": "Zahraniční zákazník",
+        "body": "Faktura v jiné měně, kurz ke dni plnění a dvojjazyčný doklad pro zákazníka z jiné země."
+      },
+      "yourCountry": {
+        "title": "Pravidla vaší země",
+        "body": "V demu jsou i firmy z vaší země, s její měnou, sazbami daně a identifikačními čísly. Studenti si na nich vyzkouší stejné kroky."
+      }
+    },
+    "abroad": {
+      "title": "Učíte mimo Česko a Slovensko?",
+      "body": "Lekce i cvičné firmy ve školním režimu vycházejí z českého a slovenského práva, takže sazby DPH, lhůty a odkazy na zákony v nich nejsou ty vaše. Co ve vaší třídě funguje i tak: obecné kroky (vystavit, opravit a upomenout fakturu), demo s firmou z vaší země a v každé lekci část „Stejné cvičení pro jinou zemi“, která se ptá podle pravidel vaší země.",
+      "demo": "Otevřít demo s vaší zemí",
+      "lessons": "Projít lekce"
+    },
+    "resourcesHome": "Materiály k českým a slovenským pravidlům"
   },
   "creators": {
     "seoTitle": "Fakturace pro tvůrce a influencery – značky, agentury, eura",
@@ -16587,6 +16613,12 @@
         "einvoicing_from": "Od {date}.",
         "einvoicing_none": "Taková povinnost zatím neplatí."
       }
+    },
+    "indexLeadAbroad": "Vyučovací hodiny po 45 minutách pro tři úrovně: cíle, poznámky pro učitele, úkol v demu bez registrace a pracovní list s řešením. Jsou psané pro české školy a vycházejí z českého práva; každá lekce má i stejné cvičení s pravidly jiné země. Zdarma, k tisku i na projektor.",
+    "abroadNote": {
+      "body": "Tato lekce vychází z českého práva. Pro třídu v jiné zemi:",
+      "demo": "demo s firmou z vaší země",
+      "quiz": "stejné cvičení s pravidly vaší země"
     }
   },
   "coworkingPoster": {

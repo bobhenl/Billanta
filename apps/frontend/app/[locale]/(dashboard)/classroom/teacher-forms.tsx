@@ -12,7 +12,7 @@ import { DEMO_KINDS } from '@/lib/demo';
 import { createClass, inviteColleague } from './actions';
 
 /** The tracks' default company kinds, as the backend picks them (src/classroom/tracks.ts). */
-function trackKinds(track: ClassroomTrack, country: 'CZ' | 'SK'): string[] {
+function trackKinds(track: ClassroomTrack, country: string): string[] {
   if (track === 'basic') return ['cz_freelancer', 'cz_pausal'];
   if (track === 'standard') return country === 'SK' ? ['sk_vat_sro', 'cz_vat_sro'] : ['cz_vat_sro', 'cz_freelancer'];
   return [...DEMO_KINDS];
@@ -23,7 +23,7 @@ function trackKinds(track: ClassroomTrack, country: 'CZ' | 'SK'): string[] {
  * students' language and which practice companies they may pick. The
  * track also fixes the modules; the backend keeps AI off.
  */
-export function CreateClassForm({ suggestedTrack, defaultLanguage, country }: { suggestedTrack: ClassroomTrack; defaultLanguage: string; country: 'CZ' | 'SK' }) {
+export function CreateClassForm({ suggestedTrack, defaultLanguage, country }: { suggestedTrack: ClassroomTrack; defaultLanguage: string; country: string }) {
   const t = useTranslations('classroom.create');
   const tTracks = useTranslations('classroom.tracks');
   const tErr = useTranslations('classroom.errors');
@@ -109,7 +109,8 @@ export function CreateClassForm({ suggestedTrack, defaultLanguage, country }: { 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-sm font-medium">
           {t('language')}
-          <select name="language" defaultValue={defaultLanguage} className={`${inputClass} mt-1`}>
+          {/* Classes run in cs, sk or en; a teacher on another UI language (or from a school abroad) starts on English. */}
+          <select name="language" defaultValue={['cs', 'sk', 'en'].includes(defaultLanguage) ? defaultLanguage : 'en'} className={`${inputClass} mt-1`}>
             <option value="cs">Čeština</option>
             <option value="sk">Slovenčina</option>
             <option value="en">English</option>

@@ -12913,7 +12913,14 @@
       "expectedStudents": "Roughly how many students",
       "terms": "By sending this you agree to the <link>terms for schools</link>, including the data processing agreement. Nothing to sign.",
       "emailHint": "A school e-mail speeds up approval. Colleagues on the same domain then get in without waiting.",
-      "submit": "Send application"
+      "submit": "Send application",
+      "officialId": "{label} or another official school number (optional)",
+      "officialIdGeneric": "Official school number (optional)",
+      "officialIdHint": "If the school has one. It helps us find the school and match colleagues from it.",
+      "abroad": {
+        "title": "Schools outside Czechia and Slovakia",
+        "body": "We check your school by hand against its website, usually within a few working days. The practice companies and lessons follow Czech and Slovak law; students practise the general steps of invoicing on them."
+      }
     },
     "create": {
       "title": "New class",
@@ -13212,7 +13219,8 @@
     "unsuspended": "School restored.",
     "failed": "Failed",
     "rejectConfirm": "Reject {name}? Their classes end and stay read-only for 30 days, and they are removed from other classes.",
-    "manage": "Manage"
+    "manage": "Manage",
+    "abroad": "School abroad: no registry lookup. Check the name and number against the website."
   },
   "offline": {
     "offline": "Offline",
@@ -13381,7 +13389,25 @@
       }
     ],
     "otherCountries": "The demo also has companies from {countries}, with their currency, tax rates and business numbers. The lesson tasks work there too, except the ones about Czech and Slovak rules.",
-    "otherCountriesLink": "Pick a country in the demo"
+    "otherCountriesLink": "Pick a country in the demo",
+    "leadAbroad": "Billanta is free for teaching. On practice companies, students go through the whole life of an invoice: issuing it, correcting it, chasing it and billing a customer abroad.",
+    "practiceAbroad": {
+      "foreign": {
+        "title": "Foreign customer",
+        "body": "An invoice in another currency, the exchange rate on the day and a bilingual document for a customer in another country."
+      },
+      "yourCountry": {
+        "title": "Your country’s rules",
+        "body": "The demo has companies from your country too, with its currency, tax rates and business numbers. Students can take the same steps there."
+      }
+    },
+    "abroad": {
+      "title": "Teaching outside Czechia and Slovakia?",
+      "body": "The lessons and the classroom practice companies follow Czech and Slovak law, so the VAT rates, deadlines and legal references in them are not your country’s. What works for your class anyway: the general steps (issuing, correcting and chasing an invoice), the demo with a company from your country, and the “Same exercise for another country” part of each lesson, which asks the questions with your country’s rules.",
+      "demo": "Open the demo with your country",
+      "lessons": "Browse the lessons"
+    },
+    "resourcesHome": "Materials on Czech and Slovak rules"
   },
   "creators": {
     "seoTitle": "Invoicing for creators and influencers – brands, agencies, euros",
@@ -16587,6 +16613,12 @@
         "einvoicing_from": "From {date}.",
         "einvoicing_none": "There is no such obligation yet."
       }
+    },
+    "indexLeadAbroad": "45-minute invoicing lessons at three levels, with goals, teacher notes, a task in the no-signup demo and a worksheet with answers. They are written for Czech schools and follow Czech law; each lesson also has the same exercise with another country’s rules. Free, for print or the projector.",
+    "abroadNote": {
+      "body": "This lesson follows Czech law. For a class in another country:",
+      "demo": "the demo with a company from your country",
+      "quiz": "the same exercise with your country’s rules"
     }
   },
   "coworkingPoster": {

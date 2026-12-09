@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { approvedMail, dueReminder, endingMail, inviteMail, rejectedMail } from "./classroom-mail";
+import { approvedMail, dueReminder, endingMail, inviteMail, mailLanguage, rejectedMail, staffApplicationMail } from "./classroom-mail";
 
 describe("classroom mail", () => {
   const end = new Date("2027-08-31T21:59:59Z");
@@ -31,5 +31,20 @@ describe("classroom mail", () => {
       ];
       for (const m of all) expect(`${m.title}${m.body}`).not.toContain("—");
     }
+  });
+});
+
+describe("schools abroad", () => {
+  it("writes to a school outside Czechia and Slovakia in English", () => {
+    expect(mailLanguage("CZ")).toBe("cs");
+    expect(mailLanguage("SK")).toBe("sk");
+    expect(mailLanguage("IE")).toBe("en");
+    expect(mailLanguage("JP")).toBe("en");
+  });
+
+  it("tells staff when a school has no registry check behind it", () => {
+    expect(staffApplicationMail("https://x.test", "Jana", "OA Praha", "CZ", "12345678").body).toContain("(IČO 12345678)");
+    expect(staffApplicationMail("https://x.test", "Aoife", "St. Brigid's", "IE", "61234A").body).toContain("(IE, ID 61234A, ruční kontrola)");
+    expect(staffApplicationMail("https://x.test", "Aoife", "St. Brigid's", "IE", null).body).toContain("(IE, bez ID, ruční kontrola)");
   });
 });
