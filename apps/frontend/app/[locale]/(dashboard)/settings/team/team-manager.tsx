@@ -3,6 +3,7 @@
 import { Fragment, useState, useTransition, type ReactNode } from 'react';
 import { ChevronDown, ChevronRight, Copy, Loader2, Lock, Mail, SlidersHorizontal, Trash2, UserPlus, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { exampleDomain } from '@/lib/country-ui';
 import { useRouter } from '@/i18n/navigation';
 import { buttonClass, inputClass, Modal } from '@/components/modal';
 import { InfoHint } from '@/components/info-hint';
@@ -348,7 +349,8 @@ export function TeamManager({
   canManage,
   isOwner = false,
   currentUserId,
-  accountants
+  accountants,
+  country = 'CZ'
 }: {
   team: TeamData;
   canManage: boolean;
@@ -356,6 +358,8 @@ export function TeamManager({
   isOwner?: boolean;
   currentUserId: string;
   accountants: PublicAccountant[];
+  /** The company's tax country, for the example address. */
+  country?: string;
 }) {
   const t = useTranslations('settings.team');
   const locale = useLocale();
@@ -610,7 +614,7 @@ export function TeamManager({
           <div className="space-y-4">
             <label className="block">
               <span className="mb-1 block font-medium">{t('email')}</span>
-              <input type="email" className={inputClass} value={email} autoFocus onChange={(e) => setEmail(e.target.value)} placeholder="ucetni@example.cz" />
+              <input type="email" className={inputClass} value={email} autoFocus onChange={(e) => setEmail(e.target.value)} placeholder={`${t('emailExampleUser')}@${exampleDomain(country)}`} />
             </label>
             <fieldset>
               <legend className="mb-1.5 font-medium">{t('role')}</legend>

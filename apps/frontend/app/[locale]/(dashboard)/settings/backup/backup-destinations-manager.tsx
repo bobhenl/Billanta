@@ -4,6 +4,7 @@ import { type FormEvent, type ReactNode, useState } from 'react';
 import { Check, Copy, Download } from 'lucide-react';
 import { toast } from '@/components/toaster';
 import { useLocale, useTranslations } from 'next-intl';
+import { exampleDomain } from '@/lib/country-ui';
 import { cn } from '@/lib/utils';
 import { InfoHint } from '@/components/info-hint';
 import { copyText, downloadText } from '@/lib/clipboard';
@@ -89,10 +90,13 @@ function saveBlob(blob: Blob, filename: string): void {
  */
 export function BackupDestinationsManager({
   initialDestinations,
-  readOnly = false
+  readOnly = false,
+  country = 'CZ'
 }: {
   initialDestinations: BackupDestinationListItem[];
   readOnly?: boolean;
+  /** The company's tax country, for the example host name. */
+  country?: string;
 }) {
   const t = useTranslations('settings.backup');
   const locale = useLocale();
@@ -561,7 +565,7 @@ export function BackupDestinationsManager({
                         id="sftpHost"
                         required
                         spellCheck={false}
-                        placeholder="nas.example.cz"
+                        placeholder={`nas.${exampleDomain(country)}`}
                         value={sftp.host}
                         onChange={(event) => setSftp({ ...sftp, host: event.target.value })}
                         className={inputClass}

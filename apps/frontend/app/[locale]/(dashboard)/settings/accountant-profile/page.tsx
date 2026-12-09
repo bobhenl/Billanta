@@ -5,7 +5,9 @@ import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { settingsGate } from '@/components/settings-gate';
 import { apiFetch, NotSignedInError } from '@/lib/api-client';
-import { canManage, fetchMyRole } from '@/lib/tenant';
+import { countryFeatures } from '@faktur/cz-compliance';
+import { NotAvailableInCountry } from '@/components/not-available-in-country';
+import { canManage, fetchMyRole, fetchTaxCountry } from '@/lib/tenant';
 import { ListingForm, type OwnListing } from './listing-form';
 import { PartnerRequest } from './partner-request';
 
@@ -24,6 +26,9 @@ export default async function AccountantProfilePage() {
   if (gate) return gate;
   const locale = await getLocale();
   const t = await getTranslations('accountantDirectory.profile');
+  // Opened by URL from a company outside CZ / SK: the directory lists Czech and Slovak accountants only.
+  const country = await fetchTaxCountry();
+  if (!countryFeatures(country).accountantDirectory) return <NotAvailableInCountry title={t('title')} country={country} />;
 
   let own: OwnListing;
   let role: string | null;

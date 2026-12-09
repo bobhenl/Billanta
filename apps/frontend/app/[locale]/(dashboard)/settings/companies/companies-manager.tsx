@@ -2,7 +2,9 @@
 
 import { type FormEvent, useState, useTransition } from 'react';
 import { Check, Plus } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { isLegacyCountry } from '@faktur/cz-compliance';
+import { namePlaceholderParts } from '@/lib/country-ui';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { useLeaveOffline } from '@/components/offline-sync';
@@ -17,8 +19,24 @@ const MAX_OWNED = 10;
 const ROLES = ['owner', 'admin', 'accountant', 'viewer'];
 
 /** The account's companies (switch with one click) and the "add a company" form. */
-export function CompaniesManager({ companies, activeId }: { companies: CurrentTenant[]; activeId: string }) {
+export function CompaniesManager({
+  companies,
+  activeId,
+  country: activeCountry = 'CZ',
+  countries = ['CZ', 'SK']
+}: {
+  companies: CurrentTenant[];
+  activeId: string;
+  /** The active company's tax country, the default for the new one. */
+  country?: string;
+  /** Countries a company can be created in (CZ, SK, open packs). */
+  countries?: string[];
+}) {
   const t = useTranslations('settings.companies');
+  const locale = useLocale();
+  const [country, setCountry] = useState(activeCountry);
+  const regionName = (code: string) => new Intl.DisplayNames([locale], { type: 'region' }).of(code) ?? code;
+  const sample = namePlaceholderParts(country);
   const leaveOffline = useLeaveOffline();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -44,9 +62,9 @@ export function CompaniesManager({ companies, activeId }: { companies: CurrentTe
     setError(null);
     startTransition(async () => {
       if (!(await leaveOffline())) return;
-      const result = await createTenant(name, tos);
+      const result = await createTenant(name, tos, country);
       if (!result.ok) return setError(result.error);
-      router.push('/settings/company');
+      router.push(result.countryNotSet ? '/welcome' : '/settings/company');
       router.refresh();
     });
   }
@@ -94,7 +112,7 @@ export function CompaniesManager({ companies, activeId }: { companies: CurrentTe
 
       <section id="new" className="rounded-xl border border-border bg-card p-4 sm:p-5">
         <InfoHint hint={t('add.hint', { max: MAX_OWNED })}>
-          <h2 className="font-bold">{t('add.title')}</h2>
+          <h2 className="font-bold">{t(isLegacyCountry(activeCountry) ? 'add.title' : 'add.titleGeneric')}</h2>
         </InfoHint>
         <p className="mt-1 text-sm text-muted-foreground">{t('add.description')}</p>
         {/* Company-slot add-ons raise the cap; the backend knows how many there are, so the form stays. */}
@@ -118,11 +136,32 @@ export function CompaniesManager({ companies, activeId }: { companies: CurrentTe
               aria-describedby="companyNameHint"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder={t('add.namePlaceholder')}
+              placeholder={sample ? t('add.namePlaceholderGeneric', sample) : t('add.namePlaceholder')}
               className={inputClass}
             />
-            <p id="companyNameHint" className="text-xs text-muted-foreground">{t('add.nameHint')}</p>
+            <p id="companyNameHint" className="text-xs text-muted-foreground">{t(sample ? 'add.nameHintGeneric' : 'add.nameHint')}</p>
           </div>
+          {countries.length > 1 && (
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="companyCountry" className="text-sm font-medium">
+                {t('add.countryLabel')}
+              </label>
+              <select
+                id="companyCountry"
+                aria-describedby="companyCountryHint"
+                value={country}
+                onChange={(event) => setCountry(event.target.value)}
+                className={inputClass}
+              >
+                {countries.map((code) => (
+                  <option key={code} value={code}>
+                    {regionName(code)}
+                  </option>
+                ))}
+              </select>
+              <p id="companyCountryHint" className="text-xs text-muted-foreground">{t('add.countryHint')}</p>
+            </div>
+          )}
           <label className="flex items-start gap-2 text-sm text-muted-foreground">
             <input
               type="checkbox"

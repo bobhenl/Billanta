@@ -8,7 +8,7 @@ import { useAbroadCountry } from '@/components/country-resources';
 import { useTurnstile } from '@/components/turnstile';
 import { Link } from '@/i18n/navigation';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
-import { NEWSLETTER_TOPICS, type NewsletterCountry, type NewsletterSource, type NewsletterTopic } from '@/lib/newsletter';
+import { LEGACY_NEWSLETTER_TOPICS as NEWSLETTER_TOPICS, type NewsletterCountry, type NewsletterSource, type NewsletterTopic } from '@/lib/newsletter';
 
 /**
  * Newsletter signup for the public pages (blog, guides, calculators, the SK

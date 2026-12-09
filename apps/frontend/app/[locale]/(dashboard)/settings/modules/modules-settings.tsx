@@ -7,7 +7,7 @@ import { useRouter } from '@/i18n/navigation';
 import { InfoHint } from '@/components/info-hint';
 import { buttonClass } from '@/lib/ui-classes';
 import { toast } from '@/components/toaster';
-import { BUSINESS_PRESETS, presetForModules, sameModules, TOGGLEABLE_MODULES, type ModuleSet, type ToggleableModule } from '@/lib/business-presets';
+import { BUSINESS_PRESETS, moduleCopyKey, presetForModules, sameModules, TOGGLEABLE_MODULES, type ModuleSet, type ToggleableModule } from '@/lib/business-presets';
 import { cn } from '@/lib/utils';
 import { updateModules } from '../actions';
 
@@ -20,7 +20,7 @@ const ICONS: Record<ToggleableModule, LucideIcon> = {
   ai: Bot
 };
 
-export function ModulesSettings({ initial, readOnly }: { initial: ModuleSet; readOnly: boolean }) {
+export function ModulesSettings({ initial, readOnly, country = 'CZ' }: { initial: ModuleSet; readOnly: boolean; country?: string }) {
   const t = useTranslations('settings.modules');
   const router = useRouter();
   const [modules, setModules] = useState<ModuleSet>(initial);
@@ -69,8 +69,8 @@ export function ModulesSettings({ initial, readOnly }: { initial: ModuleSet; rea
                 {active === p.key && <Check className="h-3 w-3" />}
               </span>
               <span>
-                <span className="block text-sm font-semibold">{t(`presets.${p.key}.title`)}</span>
-                <span className="block text-xs text-muted-foreground">{t(`presets.${p.key}.description`)}</span>
+                <span className="block text-sm font-semibold">{t(moduleCopyKey(`presets.${p.key}`, 'title', country))}</span>
+                <span className="block text-xs text-muted-foreground">{t(moduleCopyKey(`presets.${p.key}`, 'description', country))}</span>
               </span>
             </button>
           ))}
@@ -90,8 +90,8 @@ export function ModulesSettings({ initial, readOnly }: { initial: ModuleSet; rea
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold">{t(`items.${m}.title`)}</span>
-                    <span className="block text-xs text-muted-foreground">{t(`items.${m}.description`)}</span>
+                    <span className="block text-sm font-semibold">{t(moduleCopyKey(`items.${m}`, 'title', country))}</span>
+                    <span className="block text-xs text-muted-foreground">{t(moduleCopyKey(`items.${m}`, 'description', country))}</span>
                   </span>
                   <input
                     type="checkbox"

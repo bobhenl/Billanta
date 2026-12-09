@@ -990,7 +990,8 @@
       "dicLabel": "DIČ",
       "reverseChargeLabelGeneric": "Přenesená daňová povinnost",
       "reverseChargeHintGeneric": "Zadejte částku bez DPH. Daň přiznáte i odečtete sami v přiznání k DPH své země.",
-      "reverseChargeRequiredHintGeneric": "U přenesené daňové povinnosti si uložte DIČ dodavatele a číslo dokladu."
+      "reverseChargeRequiredHintGeneric": "U přenesené daňové povinnosti si uložte DIČ dodavatele a číslo dokladu.",
+      "dicLabelGeneric": "DIČ (VAT ID)"
     },
     "noTenant": "Nejdřív je potřeba založit firmu.",
     "loadError": "Výdaje se nepodařilo načíst",
@@ -1920,7 +1921,8 @@
         },
         "company": {
           "title": "Fakturační údaje",
-          "description": "Adresa, IČO, bankovní účet"
+          "description": "Adresa, IČO, bankovní účet",
+          "descriptionGeneric": "Adresa, identifikační čísla, bankovní účet"
         },
         "team": {
           "title": "Tým",
@@ -2025,7 +2027,8 @@
         },
         "payoutImports": {
           "title": "Výplaty z platforem",
-          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…",
+          "descriptionGeneric": "Tebex, BuiltByBit, Paddle, Gumroad…"
         },
         "connectedApps": {
           "title": "Propojené aplikace",
@@ -2464,7 +2467,8 @@
         "refused": "Tohle může změnit jen vlastník firmy.",
         "summaryOwn": "jen své: {list}",
         "summaryEditOwn": "upravuje jen své: {list}"
-      }
+      },
+      "emailExampleUser": "ucetni"
     },
     "exports": {
       "title": "Exporty pro účetní",
@@ -2976,15 +2980,18 @@
         },
         "flatTax": {
           "title": "Paušalista / freelancer",
-          "description": "Bez evidence výdajů, s kontrolou plateb v bance a nabídkami."
+          "description": "Bez evidence výdajů, s kontrolou plateb v bance a nabídkami.",
+          "titleGeneric": "Freelancer"
         },
         "tradesman": {
           "title": "Živnostník s výdaji",
-          "description": "Faktury, výdaje a účtenky, banka i cenové nabídky."
+          "description": "Faktury, výdaje a účtenky, banka i cenové nabídky.",
+          "titleGeneric": "Podnikatel s výdaji"
         },
         "withAccountant": {
           "title": "Firma s účetní",
-          "description": "Všechno včetně exportů pro účetní (Pohoda, Money S3, CSV)."
+          "description": "Všechno včetně exportů pro účetní (Pohoda, Money S3, CSV).",
+          "descriptionGeneric": "Všechno včetně exportů pro účetní (CSV)."
         },
         "eshop": {
           "title": "E-shop",
@@ -3007,7 +3014,8 @@
         },
         "reports": {
           "title": "Exporty pro účetní",
-          "description": "CSV a XML pro Pohodu a Money S3 za měsíc, kvartál nebo rok."
+          "description": "CSV a XML pro Pohodu a Money S3 za měsíc, kvartál nebo rok.",
+          "descriptionGeneric": "Exporty CSV pro účetní za měsíc, kvartál nebo rok."
         },
         "ai": {
           "title": "AI asistent",
@@ -3816,7 +3824,12 @@
         "submit": "Založit firmu",
         "creating": "Zakládám…",
         "nameHint": "U živnosti (OSVČ) stačí vaše jméno a příjmení.",
-        "buySlots": "Přikoupit 10 dalších firem"
+        "buySlots": "Přikoupit 10 dalších firem",
+        "titleGeneric": "Přidat další firmu",
+        "namePlaceholderGeneric": "{person} nebo {company}",
+        "nameHintGeneric": "Podnikáte sami na sebe? Stačí vaše jméno a příjmení.",
+        "countryLabel": "Země sídla",
+        "countryHint": "Podle ní nastavíme daně, měnu a registry. Po vystavení první faktury ji už nezměníte."
       },
       "errors": {
         "generic": "Něco se pokazilo. Zkuste to prosím znovu.",
@@ -3825,7 +3838,8 @@
         "name_too_long": "Název je příliš dlouhý.",
         "tos_required": "Je potřeba souhlasit s podmínkami.",
         "tenant_limit": "Dosáhli jste limitu {max} vlastních firem."
-      }
+      },
+      "titleGeneric": "Moje firmy"
     },
     "numbering": {
       "title": "Číslování dokladů",
@@ -4422,7 +4436,8 @@
         "hint": "Rejstřík, ve kterém se hledá jako první, když přidáváte odběratele. Platí pro všechny ve firmě místo toho, co si pamatuje každý prohlížeč.",
         "auto": "Automaticky (podle země)"
       }
-    }
+    },
+    "notAvailableIn": "Tato část není pro firmy ze země {country} k dispozici."
   },
   "billing": {
     "title": "Tarif a platby",
@@ -4705,7 +4720,9 @@
       "aboutYouLegend": "O vás (nepovinné)",
       "managesClientsLabel": "Spravuji účetnictví pro klienty",
       "isTeacherLabel": "Jsem učitel/ka",
-      "trialNote": "{days, plural, one {# den} few {# dny} other {# dní}} {plan} zdarma, bez karty. Začne, až vyplníte IČO, a pak pokračujete na tarifu Zdarma."
+      "trialNote": "{days, plural, one {# den} few {# dny} other {# dní}} {plan} zdarma, bez karty. Začne, až vyplníte IČO, a pak pokračujete na tarifu Zdarma.",
+      "companyNamePlaceholderGeneric": "{person} nebo {company}",
+      "companyNameHintGeneric": "Podnikáte sami na sebe? Stačí vaše jméno a příjmení. Identifikační čísla a fakturační údaje doplníte v dalším kroku."
     },
     "login": {
       "title": "Přihlásit se",
@@ -6216,7 +6233,8 @@
       "previewPdf": "Náhled PDF (koncept, bez čísla a QR platby)",
       "ksefHint": "Soubor faktury ve struktuře FA(3). Nahrajete ho sami v Aplikaci Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodesílá.",
       "hybridPdfHint": "PDF faktury s vloženým XML e-faktury (EN 16931). Německý odběratel ho přijme jako e-fakturu a strojově si ho načte. Pro úřad s Leitweg-ID ve variantě XRECHNUNG.",
-      "makeRecurring": "Opakovat pravidelně"
+      "makeRecurring": "Opakovat pravidelně",
+      "ublHintGeneric": "Také jako soubor e-faktury UBL (Peppol BIS 3.0). Odesílání přes síť Peppol připravujeme."
     },
     "confirm": {
       "back": "Zpět",
@@ -6470,7 +6488,8 @@
         "precedingMissing": "dobropis neodkazuje na původní fakturu, kterou opravuje"
       },
       "sealedTitle": "Tento doklad přes Peppol neodejde",
-      "sealed": "Obsahuje údaje zašifrované ve vašem prohlížeči. Zákon vyžaduje, aby odeslaná e-faktura (XML) zůstala čitelně archivovaná na serveru, a to u zašifrovaného dokladu nejde. Pošlete ho e-mailem nebo odkazem; přes Peppol jde jen doklad bez zašifrovaných údajů."
+      "sealed": "Obsahuje údaje zašifrované ve vašem prohlížeči. Zákon vyžaduje, aby odeslaná e-faktura (XML) zůstala čitelně archivovaná na serveru, a to u zašifrovaného dokladu nejde. Pošlete ho e-mailem nebo odkazem; přes Peppol jde jen doklad bez zašifrovaných údajů.",
+      "introGeneric": "Doklad můžete chtít poslat jako e-fakturu UBL přes síť Peppol. Přístupový bod by ji odmítl nebo označil kvůli těmto bodům:"
     },
     "requirements": {
       "title": "Před vystavením doplňte povinné údaje",
@@ -15454,7 +15473,8 @@
         "tax_rates": "Sazby daní a DPH",
         "limits": "Limity (DPH, paušál, hotovost)",
         "deadlines": "Daňové termíny",
-        "sk_einvoicing": "E-fakturace na Slovensku 2027"
+        "sk_einvoicing": "E-fakturace na Slovensku 2027",
+        "einvoicing": "E-fakturace mimo Česko a Slovensko"
       },
       "consent": "Souhlasím se zasíláním e-mailových novinek Billanty o změnách daní, limitů, termínů a e-fakturace na zadanou adresu. Souhlas mohu kdykoli odvolat odkazem v každém e-mailu.",
       "privacy": "Zpracování popisují <link>Zásady ochrany osobních údajů</link>. Odběr začne až po potvrzení odkazem v e-mailu.",
@@ -15497,6 +15517,14 @@
         "consent_required": "Pro zapnutí odběru je potřeba souhlas.",
         "user_not_found": "Účet se nepodařilo najít.",
         "failed": "Uložení se nepovedlo."
+      },
+      "hintGeneric": "Krátký e-mail, když se ve vaší zemi mění sazby daně, limity, daňové termíny nebo pravidla e-fakturace. Je to obchodní sdělení, proto chodí jen se souhlasem.",
+      "topicsPack": {
+        "tax_rates": "Sazby {tax}",
+        "limits": "Limity pro registraci k {tax}",
+        "deadlines": "Daňové termíny",
+        "einvoicing": "Pravidla e-fakturace ({country})",
+        "sk_einvoicing": "E-fakturace na Slovensku 2027"
       }
     }
   },
