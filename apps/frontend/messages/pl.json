@@ -18313,5 +18313,14 @@
     "missingTransaction": "Ten link do płatności jest nieprawidłowy. Zacznij od nowa na stronie subskrypcji.",
     "notConfigured": "Płatności kartą są teraz wyłączone.",
     "merchantNote": "Płatność obsługuje Paddle.com, nasz sprzedawca (merchant of record). Fakturę i VAT obsługuje Paddle."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "Opisy na fakturze PDF mogą być w dwóch językach, np. „{example}”. Możesz wybrać spośród 18 języków, w tym angielskiego, niemieckiego, francuskiego i hiszpańskiego."
+        }
+      }
+    }
   }
 }

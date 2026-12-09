@@ -14,6 +14,7 @@ import {
   homeFeatureKeys,
   outsideScope,
   qrVariant,
+  registryVariant,
   templateLawCountry,
   vatVariant
 } from '@/lib/marketing-copy';
@@ -161,6 +162,24 @@ describe('marketingCountryFacts (real country packs)', async () => {
     assert.deepEqual([facts.GB!.qr, facts.GB!.bank, facts.GB!.vat], [null, 'other', { kind: 'pack', form: 'VAT100' }]);
   });
 
+  it('names the registers the lookup really reaches there', () => {
+    // FR: VIES + its own register; DE: VIES only (Handelsregister needs no key we hold);
+    // NO: own register outside the EU; US: nothing but LEI.
+    assert.deepEqual([facts.FR!.registry, facts.DE!.registry, facts.NO!.registry, facts.US!.registry], ['intl', 'eu', 'national', 'lei']);
+  });
+
+  it('pairs the country’s own invoice language with English, never Czech abroad', () => {
+    assert.equal(facts.CZ!.labelPair, 'Datum vystavení / Issue date');
+    assert.equal(facts.SK!.labelPair, 'Dátum vystavenia / Issue date');
+    assert.equal(facts.DE!.labelPair, 'Rechnungsdatum / Issue date');
+    assert.equal(facts.FR!.labelPair, 'Date de facture / Issue date');
+    assert.equal(facts.US!.labelPair, 'Issue date / Fecha de expedición');
+    assert.equal(facts.GB!.labelPair, 'Issue date / Rechnungsdatum');
+    for (const code of Object.keys(facts)) {
+      if (code !== 'CZ' && code !== 'SK') assert.doesNotMatch(facts[code]!.labelPair, /Datum vystavení|Dátum vystavenia/, code);
+    }
+  });
+
   it('writes the sample amount in the country’s currency and number format', () => {
     assert.match(facts.CZ!.amount, /^14\s520\sKč$/);
     assert.match(facts.GB!.amount, /^£/);
@@ -222,6 +241,32 @@ describe('featureVariant', () => {
     assert.equal(featureVariant('bankMatching', 'IE', epc), 'intl');
     assert.equal(featureVariant('registry', 'us', none), 'intl');
     assert.equal(featureVariant('recurring', 'US', none), 'home');
+  });
+
+  it('picks the registry copy from the registers the country has', () => {
+    assert.equal(registryVariant('fr', true), 'intl');
+    assert.equal(registryVariant('DE', true), 'eu');
+    assert.equal(registryVariant('NO', false), 'national');
+    assert.equal(registryVariant('US', false), 'lei');
+    assert.equal(featureVariant('registry', 'US', { ...none, registry: 'lei' }), 'lei');
+    assert.equal(featureVariant('registry', 'CZ', { ...none, registry: 'lei' }), 'home');
+  });
+
+  it('has a full registry and bilingual overlay in cs, sk and en', async () => {
+    const fs = await import('node:fs');
+    for (const locale of ['cs', 'sk', 'en']) {
+      const m = JSON.parse(fs.readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8'));
+      for (const v of ['intl', 'eu', 'national', 'lei']) {
+        const copy = m.featureCountry.items.registry[v];
+        // A field the overlay leaves out falls back to the Czech copy (ARES, IČO), so every one is required.
+        for (const field of ['name', 'title', 'description', 'lead', 'points', 'steps', 'faq']) assert.ok(copy?.[field], `${locale} registry.${v}.${field}`);
+        // Only the EU variants may promise VIES.
+        assert.equal(/VIES/.test(JSON.stringify(copy)), v === 'intl' || v === 'eu', `${locale} registry.${v} VIES`);
+      }
+      const bilingual = JSON.stringify(m.featureCountry.items.bilingual.intl);
+      assert.equal(bilingual.match(/\{example\}/g)?.length, 2, `${locale} bilingual: {example} in the description and the details`);
+      assert.doesNotMatch(bilingual, /Datum vystavení|Odběratel|ISDOC/);
+    }
   });
 });
 

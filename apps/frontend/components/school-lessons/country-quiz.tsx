@@ -30,11 +30,11 @@ export function LessonCountryQuiz({
   initial: string;
   labels: CountryQuizLabels;
 }) {
-  const [code, setCode] = useState(initial);
-  const [picked, setPicked] = useState(false);
-  const teacher = useIsTeacher();
   // A teacher from one of the listed countries starts on their own, unless they already picked another.
   const { chosen } = useMarketingCountry(initial);
+  const [code, setCode] = useState(() => (chosen && countries.some((c) => c.code === chosen) ? chosen : initial));
+  const [picked, setPicked] = useState(false);
+  const teacher = useIsTeacher();
   useEffect(() => {
     if (!picked && chosen && countries.some((c) => c.code === chosen)) setCode(chosen);
   }, [chosen, picked, countries]);

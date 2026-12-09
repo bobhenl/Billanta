@@ -18313,5 +18313,14 @@
     "missingTransaction": "Ez a fizetési link érvénytelen. Kezdje újra az előfizetés oldalán.",
     "notConfigured": "A kártyás fizetés most nincs bekapcsolva.",
     "merchantNote": "A fizetést a Paddle.com kezeli, viszonteladónk (merchant of record). A számlát és az áfát a Paddle intézi."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "A PDF-számla feliratai két nyelven is szerepelhetnek, pl. „{example}”. 18 nyelv közül választhat, köztük az angol, a német, a francia és a spanyol."
+        }
+      }
+    }
   }
 }

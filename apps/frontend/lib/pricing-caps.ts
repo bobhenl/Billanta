@@ -1,14 +1,19 @@
-import { countryFeatures, countryPack, defaultCountryFor, homeCurrencyForCountry, isEuCountry, isLegacyCountry, packReturnSummary, platformVatTreatment } from '@faktur/cz-compliance';
+import { countryFeatures, countryPack, homeCurrencyForCountry, isEuCountry, isLegacyCountry, packReturnSummary, platformVatTreatment } from '@faktur/cz-compliance';
 import { marketOf } from './competitors';
+import { marketDefaultCountry } from './market-variant';
 import { formatPlanPrice, PLANS } from './plans';
 import { openPackCountries } from './open-countries';
 import { pricingTerms } from './plan-currencies';
 import { fromPrice, initialCurrency, planPrice, type PricingCaps } from './pricing-country';
 
-/** The countries /pricing offers in its picker, and the one it opens with for `locale`. */
+/**
+ * The countries /pricing offers in its picker, and the one it opens with for
+ * `locale`: the default country of the public pages (marketDefaultCountry),
+ * which the middleware also falls back to.
+ */
 export function pricingCountries(locale: string): { countries: string[]; defaultCountry: string } {
   const countries = ['CZ', 'SK', ...openPackCountries()];
-  return { countries, defaultCountry: defaultCountryFor(locale, countries) };
+  return { countries, defaultCountry: marketDefaultCountry(locale, countries) };
 }
 
 /**

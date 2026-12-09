@@ -9,6 +9,9 @@ import { MarketingTabBar } from '@/components/marketing-tab-bar';
 import { SiteBanner } from '@/components/site-banner';
 import { AttributionCookie } from '@/components/signup-attribution';
 import { Umami } from '@/components/umami';
+import { intlLocale } from '@/i18n/locales';
+import { sortByName } from '@/lib/marketing-country';
+import { pricingCountries } from '@/lib/pricing-caps';
 
 /**
  * Shared chrome for every public, indexable page (home, pricing, about,
@@ -18,12 +21,27 @@ import { Umami } from '@/components/umami';
  * Every layout and page here calls `setRequestLocale`, which lets Next
  * render them statically (ISR). Without it next-intl reads the locale from
  * the request headers and every visit renders on the server again.
+ *
+ * `marketCountry` is the visitor's country, chosen by the middleware
+ * (lib/market-variant.ts). It goes to the client provider and nowhere else:
+ * the pages' metadata and structured data never read it, so they are the
+ * same in every country variant of a URL.
  */
-export default async function MarketingLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
-  setRequestLocale((await params).locale);
+export default async function MarketingLayout({
+  children,
+  params
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string; marketCountry: string }>;
+}) {
+  const { locale, marketCountry } = await params;
+  setRequestLocale(locale);
+  const { countries } = pricingCountries(locale);
+  const display = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' });
+  const names = Object.fromEntries(countries.map((c) => [c, display.of(c) ?? c]));
   // The country context wraps everything, so the header picker and the page copy switch together.
   return (
-    <MarketingCountryProvider>
+    <MarketingCountryProvider initialCountry={marketCountry} initialCountries={sortByName(countries, names, locale)} names={names}>
       <div className="flex min-h-screen flex-col">
         <MarketingNavbar />
         {/* Empty until the browser has fetched an active banner, so the static HTML never carries one. */}

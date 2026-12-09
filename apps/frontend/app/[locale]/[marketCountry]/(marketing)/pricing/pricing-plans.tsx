@@ -115,7 +115,10 @@ export function PricingPlans({
   trial: { plan: string; label: string } | null;
 }) {
   const [yearly, setYearly] = useState(true);
-  const [country, setCountry] = useState(initialCountry);
+  // The header's country (the visitor's pick, else where the request came from), already known on
+  // the server, so the first HTML shows its prices. Display only: checkout charges by the registered country.
+  const shown = useMarketingCountry(initialCountry);
+  const [country, setCountry] = useState(() => (caps[shown.country] ? shown.country : initialCountry));
   const c = caps[country] ?? caps[initialCountry]!;
   const [currency, setCurrency] = useState<PricingCurrency>(() => initialCurrency(c));
 
@@ -125,9 +128,7 @@ export function PricingPlans({
     setCountry(next);
     setCurrency(initialCurrency(nextCaps));
   }
-  // The header's country (the visitor's pick, else where the request came from) wins over the
-  // language's guess once the browser knows it. Display only: checkout charges by the registered country.
-  const shown = useMarketingCountry(initialCountry);
+  // A pick in the header (or on another picker) moves the plans along.
   useEffect(() => {
     if (shown.chosen && shown.chosen !== country) pickCountry(shown.chosen);
     // eslint-disable-next-line react-hooks/exhaustive-deps

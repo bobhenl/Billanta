@@ -16,7 +16,7 @@ async function run<T>(path: string, method: string, body?: unknown): Promise<Adm
       ...(body === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     });
     revalidatePath('/[locale]/(dashboard)/admin/feedback', 'page');
-    revalidatePath('/[locale]/(marketing)/feedback', 'page');
+    revalidatePath('/[locale]/[marketCountry]/(marketing)/feedback', 'page');
     return { ok: true, data };
   } catch (error) {
     return { ok: false, error: backendMessage(error) };

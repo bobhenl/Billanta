@@ -11,7 +11,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
  * Google Analytics 4, loaded on the same terms as Clarity (clarity.tsx):
  * only with `NEXT_PUBLIC_GA_ID` set, only once analytics is on, and never on
  * the pupils' pages. Mounted on the public marketing pages only
- * (app/[locale]/(marketing)/layout.tsx), never in the dashboard.
+ * (app/[locale]/[marketCountry]/(marketing)/layout.tsx), never in the dashboard.
  *
  * The App Router does not reload between pages, so each new path sends its
  * own page_view; the first one is sent when the tag loads. The logic lives

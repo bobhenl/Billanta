@@ -19188,5 +19188,14 @@
     "missingTransaction": "Dette betalingslink er ikke gyldigt. Start forfra fra abonnementssiden.",
     "notConfigured": "Kortbetalinger er ikke slået til lige nu.",
     "merchantNote": "Betalinger håndteres af Paddle.com, vores forhandler og merchant of record. Paddle udsteder fakturaen og håndterer momsen."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "Etiketterne på PDF-fakturaen kan være på to sprog, fx “{example}”. Du kan vælge mellem 18 sprog, herunder engelsk, tysk, fransk og spansk."
+        }
+      }
+    }
   }
 }

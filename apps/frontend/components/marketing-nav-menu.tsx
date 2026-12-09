@@ -21,12 +21,19 @@ export interface NavMenuItem {
   homeOnly?: boolean;
   /** The hint for a visitor from another country. */
   abroadHint?: string;
+  /**
+   * For a visitor from another country: when one of the pages about their
+   * country lives under this path (`/guides/` for the crypto tax page), its
+   * title is the hint instead of abroadHint.
+   */
+  ownHintUnder?: string;
 }
 
 /**
  * With `countryItem`, a visitor from outside CZ / SK gets the overview of
  * their own country at the top instead of the Czech and Slovak items. The
- * server HTML is the home view.
+ * server HTML already has the visitor's country; the links about it load in
+ * the browser.
  */
 export function MarketingNavMenu({ label, items, countryItem = false }: { label: string; items: NavMenuItem[]; countryItem?: boolean }) {
   const ref = useRef<HTMLDetailsElement>(null);
@@ -34,11 +41,13 @@ export function MarketingNavMenu({ label, items, countryItem = false }: { label:
   const locale = useLocale();
   const tCountry = useTranslations('countryResources');
   const abroad = useAbroadCountry() != null && countryItem;
-  const own = useCountryResources()?.links[0];
+  const ownLinks = useCountryResources()?.links ?? [];
+  const own = ownLinks[0];
+  const ownHint = (prefix: string | undefined) => (prefix ? ownLinks.find((l) => l.href.startsWith(prefix))?.label : undefined);
   const shown = abroad
     ? [
         ...(own ? [{ href: own.href, label: own.label, hint: tCountry('menuHint') }] : []),
-        ...items.filter((i) => !i.homeOnly).map((i) => ({ ...i, hint: i.abroadHint ?? i.hint }))
+        ...items.filter((i) => !i.homeOnly).map((i) => ({ ...i, hint: ownHint(i.ownHintUnder) ?? i.abroadHint ?? i.hint }))
       ]
     : items;
 

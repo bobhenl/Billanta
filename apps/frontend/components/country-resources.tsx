@@ -15,9 +15,11 @@ import { cn } from '@/lib/utils';
  * another one gets the pages about their own country first, and the Czech
  * and Slovak material folded away under a label that says whose rules it is.
  *
- * The server HTML always renders the Czech / Slovak view: that is what the
- * pages are about and what crawlers index, so nothing changes for search.
- * The switch happens in the browser once the country is known.
+ * The server HTML is already in the visitor's country (lib/market-variant.ts),
+ * so a crawler on /en from the US gets the folded view. The Czech and Slovak
+ * material stays in the DOM inside the `<details>`, so it is still indexed
+ * and the structured data still matches the page. The links about the
+ * visitor's own country load in the browser.
  */
 
 export interface CountryResources {
@@ -44,7 +46,7 @@ function loadResources(country: string, locale: string): Promise<CountryResource
 
 /** The visitor's country when it is outside Czechia and Slovakia; null while unknown or at home. */
 export function useAbroadCountry(): string | null {
-  // 'CZ' is only the stand-in until the browser knows: before that, the home view.
+  // 'CZ' only stands in outside the public pages (the 404 page), which show the home view.
   const { chosen } = useMarketingCountry('CZ');
   return chosen && !isHomeMarket(chosen) ? chosen : null;
 }
@@ -68,7 +70,7 @@ export function useCountryResources(): CountryResources | null {
   return data;
 }
 
-/** `home` for Czech and Slovak visitors (and in the server HTML), `abroad` for everyone else. */
+/** `home` for Czech and Slovak visitors, `abroad` for everyone else. */
 export function ByVisitorMarket({ home, abroad }: { home: ReactNode; abroad: ReactNode }) {
   return <>{useAbroadCountry() ? abroad : home}</>;
 }

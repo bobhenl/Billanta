@@ -19151,5 +19151,14 @@
     "missingTransaction": "Ši mokėjimo nuoroda negalioja. Pradėkite iš naujo prenumeratos puslapyje.",
     "notConfigured": "Mokėjimai kortele šiuo metu neįjungti.",
     "merchantNote": "Mokėjimus tvarko Paddle.com – mūsų perpardavėjas ir pardavėjas (merchant of record). Paddle išrašo sąskaitą ir tvarko PVM."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "PDF sąskaitos antraštės gali būti dviem kalbomis, pvz., „{example}“. Galite rinktis iš 18 kalbų, įskaitant anglų, vokiečių, prancūzų ir ispanų."
+        }
+      }
+    }
   }
 }

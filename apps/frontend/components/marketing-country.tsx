@@ -4,49 +4,73 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { Check, ChevronDown, MapPin } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { intlLocale } from '@/i18n/locales';
-import { COUNTRY_EVENT, resolveMarketingCountry } from '@/lib/marketing-country';
+import { COUNTRY_EVENT, sortByName } from '@/lib/marketing-country';
 import { readPublicCountry, writePublicCountry } from '@/lib/public-country';
 import { cn } from '@/lib/utils';
 
 type CountryContext = {
-  /** Null until the browser knows: the server-rendered page shows the locale's default until then. */
+  /** Null outside the public pages (the 404 page draws the header without the provider). */
   country: string | null;
   countries: string[];
+  /** Region names from the server, so the picker's text cannot differ from the HTML (ICU versions disagree). */
+  names: Record<string, string>;
   pick: (code: string) => void;
 };
 
-const Ctx = createContext<CountryContext>({ country: null, countries: [], pick: () => {} });
+const Ctx = createContext<CountryContext>({ country: null, countries: [], names: {}, pick: () => {} });
 
 /**
- * The country the public pages describe (lib/marketing-country.ts). The pages
- * stay static and render the locale's default country, which is what crawlers
- * and the structured data get. In the browser this asks the server once for
- * the open countries and a guess from the CDN header, applies the visitor's
- * own pick on top, and the country-aware parts re-render.
+ * The country the public pages describe (lib/marketing-country.ts). The
+ * middleware picks it per request (lib/market-variant.ts) and the layout
+ * passes it in, so the server-rendered HTML is already in the visitor's
+ * country and nothing switches on load. A pick in the picker sets the cookie
+ * and re-renders here at once; the next page the browser loads comes from
+ * the server in the picked country.
+ *
+ * The list of open countries is refreshed once from the server, since a
+ * page cached at build time may predate a country being opened.
  */
-export function MarketingCountryProvider({ children }: { children: ReactNode }) {
+export function MarketingCountryProvider({
+  initialCountry,
+  initialCountries,
+  names: initialNames,
+  children
+}: {
+  initialCountry: string;
+  initialCountries: string[];
+  names: Record<string, string>;
+  children: ReactNode;
+}) {
   const locale = useLocale();
-  const [countries, setCountries] = useState<string[]>([]);
-  const [country, setCountry] = useState<string | null>(null);
+  const [countries, setCountries] = useState<string[]>(initialCountries);
+  const [names, setNames] = useState<Record<string, string>>(initialNames);
+  const [country, setCountry] = useState<string>(initialCountry);
+
+  // A client-side navigation can bring a layout rendered for another country (a pick made since).
+  useEffect(() => setCountry(initialCountry), [initialCountry]);
 
   useEffect(() => {
     let live = true;
     fetch(`/api/public/country-context?locale=${encodeURIComponent(locale)}`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { countries: string[]; localeDefault: string; guess: string | null } | null) => {
+      .then((data: { countries: string[] } | null) => {
         if (!live || !data) return;
-        setCountries(data.countries);
-        setCountry(
-          resolveMarketingCountry({ cookie: readPublicCountry(), header: data.guess, localeDefault: data.localeDefault, supported: data.countries })
-            .country
-        );
+        const display = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' });
+        const named = Object.fromEntries(data.countries.map((c) => [c, initialNames[c] ?? display.of(c) ?? c]));
+        setNames(named);
+        setCountries(sortByName(data.countries, named, locale));
+        // The middleware applied the cookie already; this only catches a page from a stale cache.
+        const own = readPublicCountry();
+        if (own && own !== initialCountry && data.countries.includes(own)) setCountry(own);
       })
-      // Offline or blocked: the page keeps the locale's default and the picker stays hidden.
+      // Offline or blocked: the server's list stays.
       .catch(() => {});
     return () => {
       live = false;
     };
-  }, [locale]);
+    // initialNames is a fresh object on every render of the layout; the locale and country decide.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale, initialCountry]);
 
   // A pick on /pricing or in the guest invoice form moves the header too.
   useEffect(() => {
@@ -58,11 +82,15 @@ export function MarketingCountryProvider({ children }: { children: ReactNode }) 
     return () => window.removeEventListener(COUNTRY_EVENT, follow);
   }, [countries]);
 
-  const value = useMemo<CountryContext>(() => ({ country, countries, pick: (code) => writePublicCountry(code) }), [country, countries]);
+  const value = useMemo<CountryContext>(() => ({ country, countries, names, pick: (code) => writePublicCountry(code) }), [country, countries, names]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-/** The country to show, falling back to what the server rendered with, so hydration never mismatches. */
+/**
+ * The country to show. Inside the public pages that is the server's choice
+ * from the first render on; `serverDefault` only serves a component used
+ * outside them. `chosen` is the same country, or null outside the provider.
+ */
 export function useMarketingCountry(serverDefault: string): { country: string; pick: (code: string) => void; chosen: string | null } {
   const { country, pick } = useContext(Ctx);
   return { country: country ?? serverDefault, pick, chosen: country };
@@ -70,13 +98,14 @@ export function useMarketingCountry(serverDefault: string): { country: string; p
 
 /**
  * Header dropdown next to the language switcher, in the same `<details>` style.
- * Rendered only once the open countries are known, since the static HTML
- * cannot know them; a fixed-width slot keeps the header from shifting.
+ * The list and its names come from the server in the page's own order, so
+ * the HTML and the browser agree; a fixed-width slot stands in where there
+ * is nothing to pick (one country, or the 404 page outside the provider).
  */
 export function CountryPicker({ className, align = 'right' }: { className?: string; align?: 'left' | 'right' }) {
   const t = useTranslations('marketing.countryPicker');
   const locale = useLocale();
-  const { country, countries, pick } = useContext(Ctx);
+  const { country, countries, names, pick } = useContext(Ctx);
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -93,11 +122,6 @@ export function CountryPicker({ className, align = 'right' }: { className?: stri
     };
   }, []);
 
-  const names = useMemo(() => new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }), [locale]);
-  const sorted = useMemo(
-    () => [...countries].sort((a, b) => (names.of(a) ?? a).localeCompare(names.of(b) ?? b, intlLocale(locale))),
-    [countries, names, locale]
-  );
 
   if (!country || countries.length < 2) return <span className={cn('hidden w-[3.25rem] shrink-0 sm:block', className)} aria-hidden="true" />;
 
@@ -111,7 +135,7 @@ export function CountryPicker({ className, align = 'right' }: { className?: stri
         {/* Hidden text instead of aria-label, so the spoken name still contains the visible code (WCAG 2.5.3). */}
         <span className="sr-only normal-case">{t('label')}: </span>
         {country}
-        <span className="sr-only normal-case"> ({names.of(country) ?? country})</span>
+        <span className="sr-only normal-case"> ({names[country] ?? country})</span>
         <ChevronDown className="hidden h-3.5 w-3.5 transition-transform group-open:rotate-180 sm:block" aria-hidden="true" />
       </summary>
       <div
@@ -122,7 +146,7 @@ export function CountryPicker({ className, align = 'right' }: { className?: stri
       >
         <p className="px-2.5 pb-1.5 pt-2 text-xs text-muted-foreground">{t('hint')}</p>
         <ul className="max-h-[60vh] overflow-y-auto">
-          {sorted.map((code) => {
+          {countries.map((code) => {
             const active = code === country;
             return (
               <li key={code}>
@@ -140,7 +164,7 @@ export function CountryPicker({ className, align = 'right' }: { className?: stri
                 >
                   <span className="flex items-center gap-2">
                     <span className="w-5 text-[11px] font-bold uppercase text-muted-foreground">{code}</span>
-                    {names.of(code) ?? code}
+                    {names[code] ?? code}
                   </span>
                   {active && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
                 </button>

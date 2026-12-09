@@ -18607,5 +18607,14 @@
     "attribution": "Städtenamen, Einwohnerzahlen und Koordinaten: {geonames}, Lizenz {license}.",
     "citiesTitle": "Rechnungen in Städten: {country}",
     "citiesMore": "{n, plural, one {# weitere Stadt} other {# weitere Städte}}"
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "Die Beschriftungen auf der PDF-Rechnung können zweisprachig sein, z. B. „{example}“. Sie können aus 18 Sprachen wählen, darunter Englisch, Deutsch, Französisch und Spanisch."
+        }
+      }
+    }
   }
 }

@@ -18313,5 +18313,14 @@
     "missingTransaction": "Acest link de plată nu este valid. Începeți din nou de pe pagina abonamentului.",
     "notConfigured": "Plata cu cardul nu este activată acum.",
     "merchantNote": "Plata este procesată de Paddle.com, revânzătorul nostru (merchant of record). Factura și TVA-ul sunt gestionate de Paddle."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "Etichetele de pe factura PDF pot fi în două limbi, de exemplu „{example}”. Poți alege dintre 18 limbi, printre care engleza, germana, franceza și spaniola."
+        }
+      }
+    }
   }
 }

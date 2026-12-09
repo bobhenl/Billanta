@@ -18313,5 +18313,14 @@
     "missingTransaction": "Este enlace de pago no es válido. Empieza de nuevo desde la página de suscripción.",
     "notConfigured": "El pago con tarjeta no está activado ahora mismo.",
     "merchantNote": "El pago lo gestiona Paddle.com, nuestro revendedor (merchant of record). Paddle emite la factura y gestiona el IVA."
+  },
+  "featureCountry": {
+    "items": {
+      "bilingual": {
+        "intl": {
+          "description": "Las etiquetas de la factura en PDF pueden estar en dos idiomas, p. ej. “{example}”. Puedes elegir entre 18 idiomas, entre ellos inglés, alemán, francés y español."
+        }
+      }
+    }
   }
 }
