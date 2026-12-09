@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { BellRing, Handshake, Hash, PlayCircle, QrCode, ReceiptText, Scale } from 'lucide-react';
+import { CountryOnly, CountryVariants } from '@/components/marketing-country-gate';
+import { VisitorCountryRules } from '@/components/public-tools/country-sample-invoice';
+import { templateLawCountry } from '@/lib/marketing-copy';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CheckList, NextPages, NumberedSteps, PageIntro, ToolLinks } from '@/components/learn-page';
 import { faqLd, FaqList, IconCards } from '@/components/segment-page';
@@ -27,14 +31,37 @@ const TOPICS = [
   { icon: Scale, key: 'tax' }
 ] as const;
 
+/** Topics whose body speaks of the variable symbol, QR Platba or the flat tax get a general one elsewhere. */
+const OTHER_TOPICS = { payment: true, tax: true };
+const FLAT_TAX_FAQ = 2;
+
 /** The basics for a new sole trader who is not a VAT payer and has a first customer. */
 export default async function BeginnersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('learnPages.beginners');
   const tc = await getTranslations('learnPages.common');
+  const ta = await getTranslations('countryAware.beginners');
   const faq = t.raw('faq') as { q: string; a: string }[];
-  const countries = locale === 'sk' ? (['sk', 'cz'] as const) : (['cz', 'sk'] as const);
+  const month = t.raw('month') as { title: string; body: string }[];
+  const defaultCountry = templateLawCountry(locale);
+  const CzSk = ({ children, otherwise }: { children: ReactNode; otherwise: ReactNode }) => (
+    <CountryOnly countries={['CZ', 'SK']} defaultCountry={defaultCountry} otherwise={otherwise}>
+      {children}
+    </CountryOnly>
+  );
+  const topicCards = (other: boolean) =>
+    TOPICS.map(({ icon, key }) => ({ icon, title: t(`topics.${key}.title`), body: other && key in OTHER_TOPICS ? ta(`topics.${key}`) : t(`topics.${key}.body`) }));
+  const VatCards = ({ order }: { order: readonly ('cz' | 'sk')[] }) => (
+    <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      {order.map((country) => (
+        <div key={country} className="rounded-xl border border-border bg-card p-5">
+          <h3 className="font-bold">{t(`vat.${country}.title`)}</h3>
+          <CheckList className="mt-3" items={t.raw(`vat.${country}.points`) as string[]} />
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <section className="container max-w-5xl py-12 sm:py-16">
@@ -60,29 +87,53 @@ export default async function BeginnersPage({ params }: { params: Promise<{ loca
       </PageIntro>
 
       <h2 className="mt-12 text-xl font-bold tracking-tight">{t('topicsTitle')}</h2>
-      <IconCards items={TOPICS.map(({ icon, key }) => ({ icon, title: t(`topics.${key}.title`), body: t(`topics.${key}.body`) }))} />
+      <CzSk otherwise={<IconCards items={topicCards(true)} />}>
+        <IconCards items={topicCards(false)} />
+      </CzSk>
 
       <h2 className="mt-12 text-xl font-bold tracking-tight">{t('vatTitle')}</h2>
-      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{t('vatLead')}</p>
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        {countries.map((country) => (
-          <div key={country} className="rounded-xl border border-border bg-card p-5">
-            <h3 className="font-bold">{t(`vat.${country}.title`)}</h3>
-            <CheckList className="mt-3" items={t.raw(`vat.${country}.points`) as string[]} />
-          </div>
-        ))}
-      </div>
+      {/* The CZ / SK thresholds for Czech and Slovak visitors (their own first), the visitor's own country's rules from the pack otherwise. */}
+      <CountryVariants
+        defaultCountry={defaultCountry}
+        variantOf={{ CZ: 'cz', SK: 'sk' }}
+        fallback="other"
+        variants={{
+          cz: (
+            <>
+              <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{t('vatLead')}</p>
+              <VatCards order={['cz', 'sk']} />
+            </>
+          ),
+          sk: (
+            <>
+              <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{t('vatLead')}</p>
+              <VatCards order={['sk', 'cz']} />
+            </>
+          ),
+          other: (
+            <>
+              <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{ta('vatLead')}</p>
+              <VisitorCountryRules defaultCountry={defaultCountry} className="mt-4" />
+            </>
+          )
+        }}
+      />
 
       <h2 className="mt-12 text-xl font-bold tracking-tight">{t('monthTitle')}</h2>
-      <NumberedSteps steps={t.raw('month') as { title: string; body: string }[]} className="lg:grid-cols-2" />
+      <CzSk otherwise={<NumberedSteps steps={month.map((s, i) => (i === 0 ? { ...s, body: ta('setup') } : s))} className="lg:grid-cols-2" />}>
+        <NumberedSteps steps={month} className="lg:grid-cols-2" />
+      </CzSk>
 
-      <ToolLinks
-        locale={locale}
-        title={tc('toolsTitle')}
-        lead={tc('toolsLead')}
-        calculators={['flat-tax', 'self-employed-tax', 'slovak-self-employed-tax', 'minimum-advances', 'due-date']}
-        features={['payment-reminders', 'qr-payments', 'quotes-and-proforma-invoices']}
-      />
+      {/* Czech and Slovak tax calculators only. */}
+      <CzSk otherwise={null}>
+        <ToolLinks
+          locale={locale}
+          title={tc('toolsTitle')}
+          lead={tc('toolsLead')}
+          calculators={['flat-tax', 'self-employed-tax', 'slovak-self-employed-tax', 'minimum-advances', 'due-date']}
+          features={['payment-reminders', 'qr-payments', 'quotes-and-proforma-invoices']}
+        />
+      </CzSk>
 
       <NextPages
         title={tc('nextTitle')}
@@ -94,7 +145,10 @@ export default async function BeginnersPage({ params }: { params: Promise<{ loca
         ]}
       />
 
-      <FaqList title={tc('faqTitle')} faq={faq} />
+      {/* The FAQPage data keeps the full list; the flat-tax answer is Czech (Slovak: flat-rate expenses) only. */}
+      <CzSk otherwise={<FaqList title={tc('faqTitle')} faq={faq.filter((_, i) => i !== FLAT_TAX_FAQ)} />}>
+        <FaqList title={tc('faqTitle')} faq={faq} />
+      </CzSk>
     </section>
   );
 }

@@ -19197,5 +19197,55 @@
     "menuHint": "VAT, invoice rules and tax deadlines",
     "calculatorsHint": "VAT, invoice rules and exchange rates by country",
     "guidesHint": "Crypto tax by country, Czech and Slovak VAT"
+  },
+  "countryAware": {
+    "accountants": {
+      "lead": "Accountants and bookkeeping firms that work with Billanta. So far they are all based in Czechia and Slovakia; many of them also work remotely. Pick a service and contact them directly."
+    },
+    "directory": {
+      "otherTitle": "Only Czech and Slovak companies for now",
+      "otherBody": "The directory lists companies registered in Czechia and Slovakia. You can still invoice from Billanta in your country – the directory will follow once it opens for more countries."
+    },
+    "templates": {
+      "legacyTitle": "Invoice templates for {country}",
+      "legacyLead": "The templates on this page follow the law of another country. The version for {country} is in the matching language.",
+      "legacyCta": "Templates for {country}",
+      "packTitle": "Invoices in {country}",
+      "packLead": "The templates here follow Czech and Slovak law. Below is what an invoice in {country} must contain, with a sample. Billanta fills in these details for you."
+    },
+    "reminders": {
+      "indexLead": "Letters for an overdue invoice, from a friendly reminder to a firm demand for payment. The generator below fills them in for you – copy the text into an email or download a PDF. No sign-up.",
+      "rulesNote": "The letters are general and not legal advice. Late-payment interest, fees and deadlines differ by country, so check your local rules before you rely on them.",
+      "accountPh": "IBAN"
+    },
+    "firstInvoice": {
+      "lead": "What an invoice usually contains, how to issue one step by step, and which mistakes to avoid. No legal jargon.",
+      "steps": {
+        "details": "Enter your business name, address and tax or VAT number, if you have one. Add your bank account.",
+        "customer": "Enter the customer's name and address. For a business, add their VAT number if they have one.",
+        "dates": "The issue date is today, the due date usually 14 or 30 days later. A VAT-registered business adds the supply date where the law asks for it."
+      },
+      "mistakes": {
+        "buyer": "A typo in the name, address or VAT number delays payment. Copy the details from the customer's own documents.",
+        "dates": "A VAT-registered business needs the right supply date and must issue the invoice on time. The deadline depends on the country."
+      }
+    },
+    "beginners": {
+      "topics": {
+        "payment": "Give your bank account and the invoice number as the payment reference. Billanta matches the payment to the invoice.",
+        "tax": "Your invoices are the basis of your tax return. Keep them together with your expenses for the whole year."
+      },
+      "vatLead": "Whether you charge VAT, and from what turnover, depends on your country. Below are the rules for your invoices.",
+      "setup": "Business name, address, tax number, bank account and number series. It takes a few minutes."
+    },
+    "advanced": {
+      "vat": "Rates, supply dates and totals by rate for your VAT return.",
+      "switch": "Bring contacts and issued invoices over from a CSV export. Numbering carries on where you left off.",
+      "foreignCurrency": "Yes. Pick the currency on the invoice and the exchange rate for the supply date, which you can adjust by hand."
+    },
+    "search": {
+      "reminder": "payment reminder",
+      "recurring": "recurring invoice"
+    }
   }
 }

@@ -7,6 +7,8 @@ import { LawLink } from '@/components/public-tools/invoice-template';
 import { CzOnlyNotice, RelatedTools, ToolHeader } from '@/components/public-tools/parts';
 import { AutoRemindersBox, ReminderTabs, reminderMetadata } from '@/components/public-tools/payment-reminder';
 import { ReminderGenerator } from '@/components/public-tools/reminder-generator';
+import { CountryOnly } from '@/components/marketing-country-gate';
+import { templateLawCountry } from '@/lib/marketing-copy';
 import { getReminder, isPublishedIn, REMINDERS } from '@/lib/public-tools';
 import { breadcrumbLd, jsonLd, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
@@ -53,6 +55,8 @@ export default async function PaymentReminderPage({ params }: { params: Promise<
   const letters = REMINDERS.filter((r) => isPublishedIn(r, locale));
   const others = letters.filter((r) => r.slug !== slug);
   const pill = 'text-sm hover:text-primary hover:underline';
+  const tc = await getTranslations('countryAware.reminders');
+  const law = templateLawCountry(locale);
 
   return (
     <article className="container py-12 sm:py-16">
@@ -89,11 +93,13 @@ export default async function PaymentReminderPage({ params }: { params: Promise<
                   <p className="font-semibold">{f.name}</p>
                   <p className="mt-1 text-muted-foreground">{f.text}</p>
                   {f.rule && (
-                    <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                      {f.rule.split(',').map((rule) => (
-                        <LawLink key={rule} rule={rule.trim()} />
-                      ))}
-                    </p>
+                    <CountryOnly countries={[law]} defaultCountry={law}>
+                      <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                        {f.rule.split(',').map((rule) => (
+                          <LawLink key={rule} rule={rule.trim()} />
+                        ))}
+                      </p>
+                    </CountryOnly>
                   )}
                 </li>
               ))}
@@ -106,7 +112,9 @@ export default async function PaymentReminderPage({ params }: { params: Promise<
               ))}
             </ul>
           </GuideSection>
-          <p className="text-xs text-muted-foreground">{t('common.rulesNote')}</p>
+          <CountryOnly countries={[law]} defaultCountry={law} otherwise={<p className="text-xs text-muted-foreground">{tc('rulesNote')}</p>}>
+            <p className="text-xs text-muted-foreground">{t('common.rulesNote')}</p>
+          </CountryOnly>
         </div>
       </div>
 

@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Check, Copy, Download, Loader2 } from 'lucide-react';
+import { homeCurrencyForCountry } from '@faktur/cz-compliance';
+import { useMarketingCountry } from '@/components/marketing-country';
 import { AmountField, parseAmount, Segmented, SelectField, TextField } from '@/components/public-tools/fields';
+import { templateLawCountry } from '@/lib/marketing-copy';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -12,7 +15,8 @@ type Tone = 'polite' | 'firm';
 type Letter = { greeting: string; body: string[] };
 
 const DEADLINES = ['7', '10', '14', '15', '30'];
-const CURRENCIES = ['CZK', 'EUR'] as const;
+/** Always offered, after the visitor's own country's currency. */
+const BASE_CURRENCIES = ['CZK', 'EUR'] as const;
 
 const toInput = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function fromInput(v: string): Date | null {
@@ -29,17 +33,33 @@ const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), 
  * links to the law. Empty fields show as [placeholders], so the preview
  * reads as a letter from the first keystroke.
  */
-export function ReminderGenerator({ kinds, initialKind }: { kinds: readonly ReminderKind[]; initialKind: ReminderKind }) {
+export function ReminderGenerator({ kinds: published, initialKind }: { kinds: readonly ReminderKind[]; initialKind: ReminderKind }) {
   const t = useTranslations('reminderGenerator');
+  const tc = useTranslations('countryAware.reminders');
   const format = useFormatter();
   const locale = useLocale();
+  // The letters follow the page language's law (cs / en Czech, sk Slovak); the pre-action
+  // notice is a Czech court rule, so a visitor from another country does not get it.
+  const law = templateLawCountry(locale);
+  const { country } = useMarketingCountry(law);
+  // The pre-action notice's own page keeps it: the page is about that Czech letter.
+  const kinds = country === 'CZ' || initialKind === 'preAction' ? published : published.filter((k) => k !== 'preAction');
   const [kind, setKind] = useState<ReminderKind>(initialKind);
   const [tone, setTone] = useState<Tone>(initialKind === 'reminder' ? 'polite' : 'firm');
   const [creditor, setCreditor] = useState('');
   const [debtor, setDebtor] = useState('');
   const [invoice, setInvoice] = useState('');
   const [amount, setAmount] = useState('');
-  const [currency, setCurrency] = useState<(typeof CURRENCIES)[number]>(locale === 'sk' ? 'EUR' : 'CZK');
+  const [currency, setCurrency] = useState<string>(homeCurrencyForCountry(law));
+  const currencyTouched = useRef(false);
+  const currencies = [...new Set([homeCurrencyForCountry(country), ...BASE_CURRENCIES])];
+  // The visitor's country arrives after mount (and with a later header pick): its currency, unless picked here.
+  useEffect(() => {
+    if (!currencyTouched.current) setCurrency(homeCurrencyForCountry(country));
+  }, [country]);
+  useEffect(() => {
+    if (!kinds.includes(kind)) setKind(kinds.includes('demand') ? 'demand' : kinds[0]!);
+  }, [kinds, kind]);
   const [due, setDue] = useState('');
   const [account, setAccount] = useState('');
   const [deadline, setDeadline] = useState('7');
@@ -129,8 +149,23 @@ export function ReminderGenerator({ kinds, initialKind }: { kinds: readonly Remi
           <TextField label={t('fields.invoice')} value={invoice} onChange={setInvoice} placeholder="2026-0042" maxLength={40} />
           <TextField label={t('fields.due')} type="date" value={due} onChange={setDue} />
           <AmountField label={t('fields.amount')} value={amount} onChange={setAmount} />
-          <SelectField label={t('fields.currency')} value={currency} onChange={setCurrency} options={CURRENCIES.map((c) => ({ value: c, label: c }))} />
-          <TextField label={t('fields.account')} value={account} onChange={setAccount} placeholder={t('fields.accountPh')} hint={t('fields.accountHint')} maxLength={60} />
+          <SelectField
+            label={t('fields.currency')}
+            value={currency}
+            onChange={(c) => {
+              currencyTouched.current = true;
+              setCurrency(c);
+            }}
+            options={currencies.map((c) => ({ value: c, label: c }))}
+          />
+          <TextField
+            label={t('fields.account')}
+            value={account}
+            onChange={setAccount}
+            placeholder={country === law ? t('fields.accountPh') : tc('accountPh')}
+            hint={t('fields.accountHint')}
+            maxLength={60}
+          />
           <SelectField
             label={t('fields.deadline')}
             value={deadline}

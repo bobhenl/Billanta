@@ -15,7 +15,7 @@ type Icon = ComponentType<{ className?: string }>;
  * server-only `learnPages` namespace; the cards and FAQ come from
  * components/segment-page.tsx.
  */
-export function PageIntro({ eyebrow, title, lead, children }: { eyebrow: string; title: string; lead: string; children?: React.ReactNode }) {
+export function PageIntro({ eyebrow, title, lead, children }: { eyebrow: string; title: string; lead: React.ReactNode; children?: React.ReactNode }) {
   return (
     <>
       <p className="text-sm font-bold uppercase tracking-wider text-primary">{eyebrow}</p>
@@ -129,7 +129,7 @@ export async function ToolLinks({
 }
 
 /** "Where to next" between the level and role pages. */
-export function NextPages({ title, items }: { title: string; items: { href: string; title: string; body: string }[] }) {
+export function NextPages({ title, items }: { title: string; items: { href: string; title: string; body: React.ReactNode }[] }) {
   return (
     <>
       <h2 className="mt-12 text-xl font-bold tracking-tight">{title}</h2>

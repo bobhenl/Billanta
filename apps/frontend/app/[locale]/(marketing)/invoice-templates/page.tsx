@@ -5,9 +5,9 @@ import { Link } from '@/i18n/navigation';
 import { RemindersLink } from '@/components/public-tools/payment-reminder';
 import { TemplateTabs } from '@/components/public-tools/invoice-template';
 import { CountrySampleInvoice } from '@/components/public-tools/country-sample-invoice';
-import { TemplatesCountryNote } from '@/components/marketing-country-scope';
+import { CountryOnly } from '@/components/marketing-country-gate';
+import { TemplatesElsewhere } from '@/components/public-tools/templates-elsewhere';
 import { templateLawCountry } from '@/lib/marketing-copy';
-import { pricingCountries } from '@/lib/pricing-caps';
 import { isPublishedIn, TEMPLATES } from '@/lib/public-tools';
 import { toolPageMetadata } from '@/lib/public-tool-meta';
 import { routing } from '@/i18n/routing';
@@ -41,6 +41,7 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
   const t = await getTranslations('invoiceTemplates');
   const templates = TEMPLATES.filter((x) => isPublishedIn(x, locale));
   const how = t.raw('how') as string[];
+  const law = templateLawCountry(locale);
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -58,9 +59,10 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
     <section className="container py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(itemList)} />
       <TemplateTabs />
+      {/* The server HTML is the law country's page, as the metadata says; a visitor from elsewhere gets their own country's instead. */}
+      <CountryOnly countries={[law]} defaultCountry={law} otherwise={<TemplatesElsewhere law={law} variant="hub" />}>
       <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexTitle')}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('indexLead')}</p>
-      <TemplatesCountryNote defaultCountry={pricingCountries(locale).defaultCountry} law={templateLawCountry(locale)} className="mt-4 max-w-2xl" />
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {templates.map((x) => {
           const Icon = x.icon;
@@ -82,6 +84,7 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
           );
         })}
       </ul>
+      </CountryOnly>
       {/* The templates above follow Czech (cs / en) or Slovak (sk) law; this one follows a country this deployment opened, or shows nothing. */}
       <CountrySampleInvoice />
 
@@ -99,7 +102,9 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
           {t('common.useButton')}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <p className="mt-6 text-xs text-muted-foreground">{t('common.rulesNote')}</p>
+        <CountryOnly countries={[law]} defaultCountry={law}>
+          <p className="mt-6 text-xs text-muted-foreground">{t('common.rulesNote')}</p>
+        </CountryOnly>
       </div>
 
       <div className="mt-12 grid gap-4 md:grid-cols-2">
