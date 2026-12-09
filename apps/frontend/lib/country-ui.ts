@@ -1,0 +1,92 @@
+// Client-safe (no next/headers): what the dashboard offers a company of a
+// given tax country. Every rule reads the country pack (countryFeatures,
+// taxIdLabel) so a new pack country needs no change here.
+import { countryFeatures, homeMarketCountries, isLegacyCountry, taxIdLabel } from '@faktur/cz-compliance';
+import type { CompanyRegistry } from '@/components/registry-picker';
+import { registryForCountry } from './company-lookup';
+
+const upper = (code: string | null | undefined) => (code ?? '').trim().toUpperCase();
+
+/**
+ * The label in front of a party's company or VAT ID on a detail row. A Czech
+ * or Slovak party keeps IČO / DIČ, a pack-country party gets its pack's name
+ * (CRO number, Corporate number…). A party from anywhere else gets IČO / DIČ
+ * at a Czech or Slovak company, where everyone reads them, and the generic
+ * label elsewhere.
+ */
+export function partyIdLabel(opts: {
+  column: 'ico' | 'dic';
+  /** The contact's own country; blank falls back to the company's. */
+  partyCountry?: string | null;
+  tenantCountry: string;
+  locale: string;
+  generic: { ico: string; dic: string };
+}): string {
+  const country = upper(opts.partyCountry) || upper(opts.tenantCountry);
+  if (isLegacyCountry(country)) return opts.column === 'ico' ? 'IČO' : 'DIČ';
+  const own = taxIdLabel(country, opts.column, opts.locale);
+  if (own) return own;
+  if (isLegacyCountry(opts.tenantCountry)) return opts.column === 'ico' ? 'IČO' : 'DIČ';
+  return opts.generic[opts.column];
+}
+
+/** `partyIdLabel` bound to one company and locale, for lists that label many rows. */
+export const partyIdLabeler =
+  (tenantCountry: string, locale: string, generic: { ico: string; dic: string }) =>
+  (column: 'ico' | 'dic', partyCountry?: string | null) =>
+    partyIdLabel({ column, partyCountry, tenantCountry, locale, generic });
+
+/** The import wizard's apps that exist only on the Czech and Slovak market. */
+const CZ_SK_IMPORT_SOURCES = new Set(['fakturoid', 'idoklad', 'superfaktura', 'vyfakturuj', 'kros', 'bitfaktura', 'faktorio']);
+
+/** The import sources a company of this country can come from, in the given order. */
+export function importSourcesFor<S extends string>(sources: readonly S[], country: string): S[] {
+  if (countryFeatures(country).czSkImportSources) return [...sources];
+  return sources.filter((s) => !CZ_SK_IMPORT_SOURCES.has(s));
+}
+
+/**
+ * The hand-made CSV template of the import wizard. Czech headers and dates
+ * for a Czech or Slovak company, English ones (which the importer reads as
+ * well) with ISO dates and the home currency elsewhere.
+ */
+export function importTemplateCsv(country: string, currency: string): string {
+  if (isLegacyCountry(country)) {
+    return (
+      'Číslo faktury;Odběratel;IČO;DIČ;E-mail;Datum vystavení;Datum splatnosti;DUZP;Celkem bez DPH;Celkem s DPH;Měna;Stav;Datum úhrady\n' +
+      '2025-0001;Příklad s.r.o.;12345678;CZ12345678;fakturace@priklad.cz;2.1.2025;16.1.2025;2.1.2025;1000,00;1210,00;CZK;Zaplaceno;10.1.2025\n'
+    );
+  }
+  return (
+    'Invoice number;Customer;Company ID;VAT ID;Email;Issue date;Due date;Total;Currency;Status;Paid date\n' +
+    `2025-0001;Example Ltd;;;billing@example.com;2025-01-02;2025-01-16;1000.00;${upper(currency) || 'EUR'};Paid;2025-01-10\n`
+  );
+}
+
+export type BankProvider = 'psd2' | 'fio' | 'paypal' | 'stripe';
+
+/** The bank connections offered on /bank: PSD2 where it runs, Fio only to a Czech or Slovak company. */
+export function bankProvidersFor(country: string, psd2Available: boolean): BankProvider[] {
+  const fio = countryFeatures(country).fioBank;
+  return [...(psd2Available ? (['psd2'] as const) : []), ...(fio ? (['fio'] as const) : []), 'paypal', 'stripe'];
+}
+
+/** The PSD2 country preselected: the company's own when its banks are listed, else the first. */
+export function psd2DefaultCountry(countries: readonly string[], tenantCountry: string): string {
+  const own = upper(tenantCountry);
+  return countries.includes(own) ? own : (countries[0] ?? own) || 'CZ';
+}
+
+/**
+ * The register the customer search asks. "auto" means CZ + SK (ARES and RPO)
+ * for a Czech or Slovak company; elsewhere it follows the company's own
+ * country, since its customers are mostly at home and ARES knows none of them.
+ */
+export function customerSearchRegistry(picked: CompanyRegistry, sellerCountry: string): CompanyRegistry {
+  return picked === 'auto' && !isLegacyCountry(sellerCountry) ? registryForCountry(sellerCountry) : picked;
+}
+
+/** The customer-country options of the invoice list filter: the home market's countries, then "abroad". */
+export function invoiceCountryFilters(country: string): string[] {
+  return [...homeMarketCountries(country), 'foreign'];
+}

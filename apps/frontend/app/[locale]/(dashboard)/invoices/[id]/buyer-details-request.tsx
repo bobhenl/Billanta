@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from 'react';
 import { CheckCircle2, Clock, Copy, Link2, LockKeyhole, Send, UserPen, UserSearch, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { partyIdLabel } from '@/lib/country-ui';
 import { Link, useRouter } from '@/i18n/navigation';
 import { buttonClass, inputClass, Modal } from '@/components/modal';
 import { InfoHint } from '@/components/info-hint';
@@ -35,6 +36,8 @@ interface Props {
   variant?: 'block' | 'inline';
   /** The inline variant is shown elsewhere on the page, so skip the start button here. */
   hideStart?: boolean;
+  /** The company's tax country, for the ID label. */
+  country?: string;
 }
 
 const sameSet = (a: Field[], b: Field[]) => a.length === b.length && a.every((f) => b.includes(f));
@@ -56,9 +59,12 @@ export function BuyerDetailsRequest({
   required,
   defaultRequired,
   variant = 'block',
-  hideStart = false
+  hideStart = false,
+  country = 'CZ'
 }: Props) {
   const t = useTranslations('invoices.buyerDetails');
+  const tEditor = useTranslations('contacts.editor');
+  const locale = useLocale();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [to, setTo] = useState(email ?? contactEmail ?? '');
@@ -246,7 +252,12 @@ export function BuyerDetailsRequest({
               <div className="mt-2 rounded-lg bg-muted/50 p-3">
                 <p className="font-medium">
                   {outcome.pending.legalName}
-                  {outcome.pending.ico && <span className="text-muted-foreground"> · IČO {outcome.pending.ico}</span>}
+                  {outcome.pending.ico && (
+                    <span className="text-muted-foreground">
+                      {' '}
+                      · {partyIdLabel({ column: 'ico', partyCountry: outcome.pending.addressCountry, tenantCountry: country, locale, generic: { ico: tEditor('companyId'), dic: tEditor('vatId') } })} {outcome.pending.ico}
+                    </span>
+                  )}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">{t('pendingSeal.hint')}</p>
                 <button type="button" className={`${buttonClass.primary} mt-2`} disabled={pending} onClick={sealPending}>

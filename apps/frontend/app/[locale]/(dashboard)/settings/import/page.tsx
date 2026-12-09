@@ -4,8 +4,9 @@ import { redirect } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { NotSignedInError } from '@/lib/api-client';
-import { canManage, fetchMyRole } from '@/lib/tenant';
-import { isSource } from './import-sources';
+import { importSourcesFor } from '@/lib/country-ui';
+import { canManage, fetchHomeCurrency, fetchMyRole, fetchTaxCountry } from '@/lib/tenant';
+import { isSource, SOURCES } from './import-sources';
 import { MigrationWizard } from './migration-wizard';
 import { settingsGate } from '@/components/settings-gate';
 
@@ -32,6 +33,8 @@ export default async function ImportSettingsPage({ searchParams }: { searchParam
     if (error instanceof NotSignedInError) redirect({ href: '/login', locale });
     role = null;
   }
+  // The Czech and Slovak apps are no source for a company elsewhere.
+  const [country, currency] = await Promise.all([fetchTaxCountry(), fetchHomeCurrency()]);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -41,7 +44,12 @@ export default async function ImportSettingsPage({ searchParams }: { searchParam
           {t('readOnly')}
         </Banner>
       )}
-      <MigrationWizard readOnly={!canManage(role)} initialSource={isSource(source) ? source : undefined} />
+      <MigrationWizard
+        readOnly={!canManage(role)}
+        country={country}
+        currency={currency}
+        initialSource={isSource(source) && importSourcesFor(SOURCES, country).includes(source) ? source : undefined}
+      />
     </div>
   );
 }

@@ -202,6 +202,14 @@ export interface CountryFeatures {
   xrechnung: boolean;
   /** The hybrid PDF/A-3 with CII inside (factur-x.ts): ZUGFeRD in Germany, Factur-X in France. Null elsewhere. */
   hybridPdf: HybridFlavor | null;
+  /** Fio banka's own API connection: a Czech / Slovak bank, of no use to an account elsewhere. */
+  fioBank: boolean;
+  /** The CZ / SK accountant directory and an accountant's public listing in it. */
+  accountantDirectory: boolean;
+  /** Imports from the Czech / Slovak invoicing apps (Fakturoid, iDoklad, SuperFaktura…). */
+  czSkImportSources: boolean;
+  /** The invoice can print a payment QR code: SPAYD / PAY by square in CZ / SK, EPC or the Swiss QR-bill where the pack lists them. */
+  paymentQr: boolean;
 }
 
 /** Every e-invoice format the pack lists in any of its mandates. */
@@ -231,7 +239,29 @@ export function countryFeatures(code: string | null | undefined): CountryFeature
     ksefFile: upper === 'PL',
     xrechnung: formats.has('xrechnung'),
     hybridPdf: formats.has('zugferd') ? 'zugferd' : formats.has('facturx') ? 'facturx' : null,
+    fioBank: legacy,
+    accountantDirectory: legacy,
+    czSkImportSources: legacy,
+    // Only the codes the invoice prints: FPS (HK) or PayNow (SG) are listed in their packs but not generated.
+    paymentQr: legacy || (packFor(upper)?.payments.qr ?? []).some((q) => q === 'epc' || q === 'swiss_qr'),
   };
+}
+
+/**
+ * The customer countries a company counts as home, for the "abroad" filter of
+ * its invoice list: CZ and SK together for a Czech or Slovak company (one
+ * market, long shared), only its own country for a pack company.
+ */
+export function homeMarketCountries(code: string | null | undefined): string[] {
+  const upper = (code ?? '').trim().toUpperCase();
+  return !upper || isActiveCountry(upper) ? ['CZ', 'SK'] : [upper];
+}
+
+/** The usual payment term in days: 14 in CZ / SK, else the pack's default, else 14. */
+export function countryPaymentTermsDays(code: string | null | undefined): number {
+  const upper = (code ?? '').trim().toUpperCase();
+  if (!upper || isActiveCountry(upper)) return 14;
+  return countryPack(upper)?.defaults?.paymentTermsDays ?? 14;
 }
 
 /**

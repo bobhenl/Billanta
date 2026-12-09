@@ -21,6 +21,7 @@ import { hasSlowRegistryPart, type RegistryPart } from '@/lib/company-lookup';
 import { DOCUMENT_LANGUAGES, REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, currencyOptionLabel, homeCurrencyForCountry, homeRateSource, invoiceCurrencyOptions, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
+import { customerSearchRegistry, partyIdLabeler } from '@/lib/country-ui';
 import { fieldKey, formattedVars, resolveVars } from '@/lib/custom-fields';
 import { InvoicePreview } from './invoice-preview';
 import { NetEstimate } from '@/components/net-estimate';
@@ -283,6 +284,8 @@ export function InvoiceForm({
   const [editReason, setEditReason] = useState(mode.kind === 'edit' ? mode.reason ?? '' : '');
   const { vatPayer } = defaults;
   const legacySeller = isLegacyCountry(sellerCountry);
+  const tEditor = useTranslations('contacts.editor');
+  const idLabel = partyIdLabeler(sellerCountry, locale, { ico: tEditor('companyId'), dic: tEditor('vatId') });
   // A new line starts on the tax country's standard rate today (21 % CZ, 23 % SK, 19 % DE…).
   const defaultVat = String(defaultLineVatRate(sellerCountry, vatPayer, today()) ?? '');
   // A blank new invoice (no copy, no template; a chosen customer alone still
@@ -333,6 +336,8 @@ export function InvoiceForm({
     return openedContacts.current;
   };
   const [registry, setRegistry] = useCompanyRegistry();
+  // "Auto" searches the seller's own register (ARES for CZ, the CRO for IE…), not ARES for everyone.
+  const searchRegistry = customerSearchRegistry(registry, sellerCountry);
   const [issueDate, setIssueDate] = useState(() => isoDate(template?.issueDate) || today());
   const [dueDate, setDueDate] = useState(
     () => isoDate(template?.dueDate) || addDays(isoDate(template?.issueDate) || today(), template?.dueInDays ?? defaults.dueDays)
@@ -653,16 +658,16 @@ export function InvoiceForm({
     return [{ label: t('customer.yourContacts'), items: contacts.map((contact) => ({ kind: 'contact' as const, contact })) }];
   };
   const registryPart = (part: RegistryPart) => async (q: string): Promise<TypeaheadGroup<CustomerOption>[]> => {
-    if (part === 'slow' && !hasSlowRegistryPart(q, registry)) return [];
+    if (part === 'slow' && !hasSlowRegistryPart(q, searchRegistry)) return [];
     if (contactsLocal) {
-      // Only an exact IČO goes out, once; a known one is already among the own contacts.
+      // Only an exact Czech IČO goes out (to ARES), once; a known one is already among the own contacts.
       const ico = q.replace(/\s+/g, '');
-      if (part === 'slow' || !/^\d{8}$/.test(ico) || (await localContacts()).some((c) => c.ico === ico)) return [];
+      if (!legacySeller || part === 'slow' || !/^\d{8}$/.test(ico) || (await localContacts()).some((c) => c.ico === ico)) return [];
       const hit = await lookupPrefillByIco(ico);
-      return hit ? [{ label: t('customer.fromAres'), items: [{ kind: 'ares' as const, ares: hit }] }] : [];
+      return hit ? [{ label: t(legacySeller ? 'customer.fromAres' : 'customer.fromRegistersGeneric'), items: [{ kind: 'ares' as const, ares: hit }] }] : [];
     }
-    const { ares } = await fetchContactSearch(q, registry, part);
-    return [{ label: t('customer.fromAres'), items: ares.map((a) => ({ kind: 'ares' as const, ares: a })) }];
+    const { ares } = await fetchContactSearch(q, searchRegistry, part);
+    return [{ label: t(legacySeller ? 'customer.fromAres' : 'customer.fromRegistersGeneric'), items: ares.map((a) => ({ kind: 'ares' as const, ares: a })) }];
   };
   // ARES first, the Slovak RPO name search (seconds) after it, appended under the same heading.
   const registryFetchers = [registryPart('fast'), registryPart('slow')];
@@ -993,7 +998,7 @@ export function InvoiceForm({
       ['dueDate', isQuote ? t('dates.validUntil') : t('dates.due'), sec.dates],
       ['paymentMethod', tDoc('fields.paymentMethod'), sec.payment],
       ['currency', t('dates.currency'), sec.payment],
-      ['exchangeRate', t('payment.exchangeRate', { pair: home === 'EUR' ? `${currency}/EUR` : `CZK/${currency}` }), sec.payment, currency !== home],
+      ['exchangeRate', t('payment.exchangeRate', { pair: home === 'EUR' ? `${currency}/EUR` : `${home}/${currency}` }), sec.payment, currency !== home],
       ['bankAccount', t('payment.bankAccount'), sec.payment, paymentMethod === 'bank_transfer' && defaults.bankAccounts.length > 0],
       ['variableSymbol', tDoc('fields.variableSymbol'), sec.payment],
       ['symbols', t('fields.symbols'), sec.payment],
@@ -1207,7 +1212,7 @@ export function InvoiceForm({
           <InfoHint
             hint={
               <>
-                <p>{t('customer.hint')}</p>
+                <p>{t(legacySeller ? 'customer.hint' : 'customer.hintGeneric')}</p>
                 {!issuedEdit && <p className="mt-1">{t('customer.draftWithout')}</p>}
               </>
             }
@@ -1216,7 +1221,7 @@ export function InvoiceForm({
           </InfoHint>
           {customer ? (
             <div className="mt-3 flex items-start justify-between gap-3 rounded-lg bg-secondary p-3">
-              <CustomerSummary customer={customer} />
+              <CustomerSummary customer={customer} idLabel={idLabel} />
               <button
                 type="button"
                 onClick={() => setCustomer(null)}
@@ -1263,8 +1268,8 @@ export function InvoiceForm({
                 value={customerQuery}
                 onChange={setCustomerQuery}
                 ariaLabel={t('customer.title')}
-                placeholder={t('customer.placeholder')}
-                emptyHint={t('customer.empty')}
+                placeholder={t(legacySeller ? 'customer.placeholder' : 'customer.placeholderGeneric')}
+                emptyHint={t(legacySeller ? 'customer.empty' : 'customer.emptyGeneric')}
                 fetchGroups={fetchCustomers}
                 fetchMoreGroups={registryFetchers}
                 moreLoadingHint={[t('customer.searchingRegisters'), tLookup('searchingSlovak')]}
@@ -1276,7 +1281,7 @@ export function InvoiceForm({
                   // Foreign register hits have no IČO – show their VAT / registration number instead.
                   const foreignId = o.kind === 'ares' && !o.ares.ico ? (o.ares.dic ?? o.ares.regNumber) : null;
                   const country = o.kind === 'contact' ? o.contact.addressCountry : o.ares.addressCountry;
-                  const city = [o.kind === 'contact' ? o.contact.addressCity : o.ares.addressCity, country && country !== 'CZ' ? country : null]
+                  const city = [o.kind === 'contact' ? o.contact.addressCity : o.ares.addressCity, country && country !== sellerCountry ? country : null]
                     .filter(Boolean)
                     .join(', ');
                   return (
@@ -1287,12 +1292,12 @@ export function InvoiceForm({
                         <Building2 className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                       )}
                       <ConfidentialText value={name} className="min-w-0 flex-1 truncate font-medium" />
-                      <span className="shrink-0 text-xs text-muted-foreground">{[ico && `IČO ${ico}`, foreignId, city].filter(Boolean).join(' · ')}</span>
+                      <span className="shrink-0 text-xs text-muted-foreground">{[ico && `${idLabel('ico', country)} ${ico}`, foreignId, city].filter(Boolean).join(' · ')}</span>
                     </span>
                   );
                 }}
               />
-              <RegistryPicker value={registry} onChange={setRegistry} />
+              <RegistryPicker value={registry} onChange={setRegistry} country={sellerCountry} />
               </div>
             </>
           )}
@@ -1707,7 +1712,7 @@ export function InvoiceForm({
                   const c = customer ? (customer.kind === 'contact' ? customer.contact : customer.ares) : null;
                   // Until an encrypted customer is opened, the preview shows only what is readable.
                   return c
-                    ? [c.legalName, [c.ico && `IČO ${c.ico}`, c.dic && `DIČ ${c.dic}`].filter(Boolean).join(' · '), [c.addressStreet, [c.addressPostalCode, c.addressCity].filter(Boolean).join(' ')].filter(Boolean).join(', ')].filter((line) => line && !line.includes('enc:v1:'))
+                    ? [c.legalName, [c.ico && `${idLabel('ico', c.addressCountry)} ${c.ico}`, c.dic && `${idLabel('dic', c.addressCountry)} ${c.dic}`].filter(Boolean).join(' · '), [c.addressStreet, [c.addressPostalCode, c.addressCity].filter(Boolean).join(' ')].filter(Boolean).join(', ')].filter((line) => line && !line.includes('enc:v1:'))
                     : [];
                 })()}
                 dates={[
@@ -1835,7 +1840,7 @@ export function InvoiceForm({
           )}
           {currency !== home && (
             <div data-field="exchangeRate" className="space-y-1.5">
-              <span className="text-sm font-medium">{t('payment.exchangeRate', { pair: home === 'EUR' ? `${currency}/EUR` : `CZK/${currency}` })}</span>
+              <span className="text-sm font-medium">{t('payment.exchangeRate', { pair: home === 'EUR' ? `${currency}/EUR` : `${home}/${currency}` })}</span>
               <div className="flex gap-2">
                 <input
                   inputMode="decimal"
@@ -2219,7 +2224,7 @@ function Collapsible({
   );
 }
 
-function CustomerSummary({ customer }: { customer: SelectedCustomer }) {
+function CustomerSummary({ customer, idLabel }: { customer: SelectedCustomer; idLabel: (column: 'ico' | 'dic', country?: string | null) => string }) {
   const t = useTranslations('invoiceForm.customer');
   const c = customer.kind === 'contact' ? customer.contact : customer.ares;
   const address = [c.addressStreet, [c.addressPostalCode, c.addressCity].filter(Boolean).join(' ')].filter(Boolean).join(', ');
@@ -2234,7 +2239,7 @@ function CustomerSummary({ customer }: { customer: SelectedCustomer }) {
           </span>
         )}
       </p>
-      <p className="text-muted-foreground">{[c.ico && `IČO ${c.ico}`, c.dic && `DIČ ${c.dic}`].filter(Boolean).join(' · ')}</p>
+      <p className="text-muted-foreground">{[c.ico && `${idLabel('ico', c.addressCountry)} ${c.ico}`, c.dic && `${idLabel('dic', c.addressCountry)} ${c.dic}`].filter(Boolean).join(' · ')}</p>
       {address && !isSealed(c.addressStreet) && !isSealed(c.addressCity) && <p className="text-muted-foreground">{address}</p>}
       {customer.kind === 'contact' && customer.contact.email && !isSealed(customer.contact.email) && <p className="truncate text-muted-foreground" title={customer.contact.email}>{customer.contact.email}</p>}
       {customer.kind === 'contact' && customer.contact.internalNote && (

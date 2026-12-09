@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Globe } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { isLegacyCountry } from '@faktur/cz-compliance';
 import { cn } from '@/lib/utils';
 
 /** Company registers the customer typeahead can ask (mirrors the backend's COMPANY_REGISTRIES). */
@@ -37,11 +38,14 @@ export function useCompanyRegistry(): [CompanyRegistry, (r: CompanyRegistry) => 
 export function RegistryPicker({
   value,
   onChange,
-  className
+  className,
+  country
 }: {
   value: CompanyRegistry;
   onChange: (r: CompanyRegistry) => void;
   className?: string;
+  /** The company's tax country: outside CZ / SK "auto" searches that country's own register. */
+  country?: string;
 }) {
   const t = useTranslations('registry');
   return (
@@ -56,7 +60,7 @@ export function RegistryPicker({
       >
         {COMPANY_REGISTRIES.map((r) => (
           <option key={r} value={r}>
-            {t(`options.${r}`)}
+            {r === 'auto' && country && !isLegacyCountry(country) ? t('autoCountry', { country: country.toUpperCase() }) : t(`options.${r}`)}
           </option>
         ))}
       </select>

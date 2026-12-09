@@ -6,6 +6,7 @@ import { InfoHint } from '@/components/info-hint';
 import { apiFetch } from '@/lib/api-client';
 import type { InvoiceRow } from '@/lib/invoice-ui';
 import { fetchHomeCurrency, fetchTaxCountry } from '@/lib/tenant';
+import { countryFeatures } from '@faktur/cz-compliance';
 import { ContactsList, type ContactRow } from './contacts-list';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -143,7 +144,8 @@ export default async function ContactsPage(props: { searchParams: Promise<Filter
               </FilterField>
               {yesNo('starred', t('filters.starred'))}
               {yesNo('vat', t('filters.vatPayer'))}
-              {yesNo('ares', t('filters.ares'))}
+              {/* ARES / RPO verification; a company outside CZ / SK has nothing to filter by (unless the link already asks). */}
+              {(countryFeatures(country).registryLookup || filters.ares) && yesNo('ares', t('filters.ares'))}
               {yesNo('email', t('filters.email'))}
               {countries.length > 1 && (
                 <FilterField label={t('filters.country')}>

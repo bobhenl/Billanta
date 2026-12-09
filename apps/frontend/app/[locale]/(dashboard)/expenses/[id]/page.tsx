@@ -15,6 +15,7 @@ import { RecordLock } from '@/components/record-lock';
 import { mayChangeLock } from '@/lib/record-lock';
 import { fetchHasTeam, fetchMyRole, fetchTenant, taxCountryOf } from '@/lib/tenant';
 import { auth } from '@/auth';
+import { partyIdLabeler } from '@/lib/country-ui';
 import { ConfidentialText } from '@/components/vault/confidential-text';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -28,6 +29,7 @@ interface ContactRow {
   addressStreet: string | null;
   addressCity: string | null;
   addressPostalCode: string | null;
+  addressCountry?: string | null;
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -72,6 +74,9 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
   const contact = expense.supplierContactId
     ? ((await apiFetch<ContactRow[]>(`/api/v1/contacts/${expense.supplierContactId}`).catch(() => []))[0] ?? null)
     : null;
+
+  const tEditor = await getTranslations('contacts.editor');
+  const idLabel = partyIdLabeler(taxCountryOf(tenant), locale, { ico: tEditor('companyId'), dic: tEditor('vatId') });
 
   const amount = Number(expense.amount);
   const rate = Number(expense.vatRate);
@@ -218,8 +223,8 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
               {(expense.supplierIco ?? contact?.ico ?? expense.supplierDic ?? contact?.dic) && (
                 <div className="mt-1 text-xs text-muted-foreground">
                   {[
-                    (expense.supplierIco ?? contact?.ico) && `IČO ${expense.supplierIco ?? contact?.ico}`,
-                    (expense.supplierDic ?? contact?.dic) && `DIČ ${expense.supplierDic ?? contact?.dic}`
+                    (expense.supplierIco ?? contact?.ico) && `${idLabel('ico', contact?.addressCountry)} ${expense.supplierIco ?? contact?.ico}`,
+                    (expense.supplierDic ?? contact?.dic) && `${idLabel('dic', contact?.addressCountry)} ${expense.supplierDic ?? contact?.dic}`
                   ]
                     .filter(Boolean)
                     .join(' · ')}

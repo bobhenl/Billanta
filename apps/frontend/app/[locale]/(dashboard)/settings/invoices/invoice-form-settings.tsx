@@ -25,7 +25,7 @@ import {
 import { updateInvoiceFormPrefs } from '../actions';
 import { InvoiceDefaultsFields, parseNumber, type DefaultsDraft } from './invoice-defaults';
 import { annualRatesOf, ExchangeRateSettings, type AnnualRateDraft, type UniformYear } from './exchange-rate-settings';
-import { DOCUMENT_LANGUAGES, type HomeCurrency, type VatStatus } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGES, countryFeatures, isLegacyCountry, type HomeCurrency, type VatStatus } from '@faktur/cz-compliance';
 import { docLanguageLabel } from '@/lib/doc-languages';
 import { PlanLock } from '@/components/plan-lock';
 import type { PaidPlanKey } from '@/lib/plan';
@@ -97,6 +97,11 @@ export function InvoiceFormSettings({
   const [brandCredit, setBrandCredit] = useState(prefs.brandCredit);
   const [pdfQr, setPdfQr] = useState<PdfQrMode>(prefs.pdfQr);
   const [pdfQrDueDate, setPdfQrDueDate] = useState(prefs.pdfQrDueDate);
+  // QR Faktura is Czech and a payment QR exists only where the pack prints one (EPC, Swiss QR);
+  // without one only the online link is left to offer (a saved choice stays listed).
+  const legacyQr = isLegacyCountry(country);
+  const qrFeatures = countryFeatures(country);
+  const qrModes = qrFeatures.paymentQr ? PDF_QR_MODES : PDF_QR_MODES.filter((m) => m === 'link' || m === 'off' || m === prefs.pdfQr);
   const [paymentLine, setPaymentLine] = useState(prefs.paymentDraftDescription ?? '');
   const [paymentLineAlways, setPaymentLineAlways] = useState(prefs.paymentDraftDescriptionAlways);
   const [reminders, setReminders] = useState(prefs.remindersEnabled);
@@ -370,7 +375,7 @@ export function InvoiceFormSettings({
             </select>
           </label>
           <label className="block max-w-md">
-            <InfoHint hint={t('pdfQrHint')}>
+            <InfoHint hint={t(legacyQr ? 'pdfQrHint' : 'pdfQrHintPack')}>
               <span className="text-sm font-medium">{t('pdfQr')}</span>
             </InfoHint>
             <select
@@ -379,13 +384,14 @@ export function InvoiceFormSettings({
               disabled={readOnly}
               onChange={(e) => setPdfQr(e.target.value as PdfQrMode)}
             >
-              {PDF_QR_MODES.map((m) => (
+              {qrModes.map((m) => (
                 <option key={m} value={m}>
-                  {t(`pdfQrModes.${m}`)}
+                  {m === 'auto' && !legacyQr ? t('pdfQrModeAutoPack') : t(`pdfQrModes.${m}`)}
                 </option>
               ))}
             </select>
           </label>
+          {qrFeatures.paymentQr && (
           <InfoHint hint={t('pdfQrDueDateHint')} className={cn('-mt-2 text-sm', (readOnly || pdfQr === 'off' || pdfQr === 'link') && 'opacity-70')}>
             <label className="flex items-center gap-2.5">
               <input
@@ -398,6 +404,7 @@ export function InvoiceFormSettings({
               <span>{t('pdfQrDueDate')}</span>
             </label>
           </InfoHint>
+          )}
           <label className="block max-w-md">
             <InfoHint hint={t('paymentDraftLineHint')}>
               <span className="text-sm font-medium">{t('paymentDraftLine')}</span>

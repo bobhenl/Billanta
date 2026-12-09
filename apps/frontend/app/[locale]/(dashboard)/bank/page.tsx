@@ -22,7 +22,7 @@ import {
   type TransactionStatus
 } from '@/lib/bank-ui';
 import { presetRange } from '@/lib/period-presets';
-import { canManage, fetchCanWrite, fetchHomeCurrency, fetchMyRole } from '@/lib/tenant';
+import { canManage, fetchCanWrite, fetchHomeCurrency, fetchMyRole, fetchTaxCountry } from '@/lib/tenant';
 import { cn } from '@/lib/utils';
 import { buttonClass } from '@/lib/ui-classes';
 import type { BankRule } from '@/lib/bank-rules';
@@ -73,7 +73,7 @@ export default async function BankReconciliationPage(props: {
   let connections: BankConnection[];
   let psd2: { available: boolean; countries: string[] };
   let ruleNames: Pick<BankRule, 'id' | 'name' | 'action' | 'enabled' | 'conditions' | 'connectionId'>[];
-  const [home, canEdit, role] = await Promise.all([fetchHomeCurrency(), fetchCanWrite('bank'), fetchMyRole().catch(() => null)]);
+  const [home, canEdit, role, taxCountry] = await Promise.all([fetchHomeCurrency(), fetchCanWrite('bank'), fetchMyRole().catch(() => null), fetchTaxCountry()]);
   try {
     [transactions, invoices, connections, psd2, ruleNames] = await Promise.all([
       apiFetch<BankTransaction[]>('/api/v1/bank-reconciliation/transactions'),
@@ -211,7 +211,7 @@ export default async function BankReconciliationPage(props: {
         </Banner>
       )}
       <TwoFactorNotice className="mt-6" />
-      <BankConnections connections={connections} psd2={psd2} canManage={canManage(role)} importRules={ruleNames} />
+      <BankConnections connections={connections} psd2={psd2} country={taxCountry} canManage={canManage(role)} importRules={ruleNames} />
       {canEdit && (
         <SealedBankMatches
           transactions={transactions

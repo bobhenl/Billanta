@@ -1,7 +1,7 @@
 import { ForbiddenException, NotFoundException } from "@nestjs/common";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { DbService } from "../db/db.service";
-import { ContactsService, hasSlowPart } from "./contacts.service";
+import { ContactsService, hasSlowPart, registryForCountry } from "./contacts.service";
 import type { SkCompaniesService } from "./sk-companies/sk-companies.service";
 
 const { getSubjectByIcoMock, getRpoSubjectByIcoMock, getRuzSubjectByIcoMock, searchRpoSubjectsMock, searchSubjectsTypeaheadMock } = vi.hoisted(() => ({
@@ -421,5 +421,20 @@ describe("ContactsService.setPortal – plan", () => {
     await service.setPortal(db({ portalToken: "old" }) as never, "t1", "c1", true);
     await service.setPortal(db({ portalToken: "old" }) as never, "t1", "c1", false);
     expect(planLimits.assertPlanFeature).not.toHaveBeenCalled();
+  });
+});
+
+describe("registryForCountry", () => {
+  it("keeps CZ and a blank country on ARES + RPO", () => {
+    expect(registryForCountry("CZ")).toBe("auto");
+    expect(registryForCountry("")).toBe("auto");
+    expect(registryForCountry("SK")).toBe("SK");
+  });
+
+  it("sends a company outside the EU with no register of its own to the LEI index, never to ARES", () => {
+    expect(registryForCountry("JP")).toBe("WORLD");
+    expect(registryForCountry("nz")).toBe("WORLD");
+    expect(registryForCountry("IE")).toBe("EU");
+    expect(registryForCountry("GB")).toBe("GB");
   });
 });

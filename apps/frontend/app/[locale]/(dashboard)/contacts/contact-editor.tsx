@@ -10,6 +10,7 @@ import { useVault } from '@/components/vault/vault-provider';
 import { contactIsSealed, contactsConfidential, openContact, sealContact, sealsContacts } from '@/lib/vault/contacts';
 import { useLocale, useTranslations } from 'next-intl';
 import { useActionError } from '@/lib/use-action-error';
+import { partyIdLabel } from '@/lib/country-ui';
 import { InfoHint } from '@/components/info-hint';
 import { VatStatusBadge } from '@/components/vat-status-badge';
 import { lookupCompanyById } from '@/lib/company-lookup-actions';
@@ -108,6 +109,9 @@ export function ContactEditor({
   const legacyBuyer = isLegacyCountry(buyerCountry);
   const icoLabel = legacyBuyer ? 'IČO' : (taxIdLabel(buyerCountry, 'ico', locale) ?? t('companyId'));
   const dicLabel = legacyBuyer ? 'DIČ' : (taxIdLabel(buyerCountry, 'dic', locale) ?? t('vatId'));
+  // A register hit is named by its own country (an ARES hit is an IČO, a GLEIF one is not).
+  const hitIdLabel = (country: string | null | undefined) =>
+    partyIdLabel({ column: 'ico', partyCountry: country, tenantCountry: defaultCountry ?? 'CZ', locale, generic: { ico: t('companyId'), dic: t('vatId') } });
   const [opened, setOpened] = useState<'locked' | 'open' | 'failed'>(storedSealed ? 'locked' : 'open');
 
   useEffect(() => {
@@ -389,7 +393,7 @@ export function ContactEditor({
                   <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{a.legalName}</span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    {[a.ico ? `IČO ${a.ico}` : (a.dic ?? a.regNumber), [a.addressCity, a.addressCountry].filter(Boolean).join(', ')]
+                    {[a.ico ? `${hitIdLabel(a.addressCountry)} ${a.ico}` : (a.dic ?? a.regNumber), [a.addressCity, a.addressCountry].filter(Boolean).join(', ')]
                       .filter(Boolean)
                       .join(' · ')}
                   </span>
@@ -397,7 +401,7 @@ export function ContactEditor({
                 </span>
               )}
             />
-            <RegistryPicker value={registry} onChange={setRegistry} />
+            <RegistryPicker value={registry} onChange={setRegistry} country={form.addressCountry} />
           </div>
         </div>
         )}

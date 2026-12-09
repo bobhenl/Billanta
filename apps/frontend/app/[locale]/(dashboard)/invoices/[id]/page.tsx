@@ -41,6 +41,7 @@ import { InvoiceLockBar, UnlockInvoice } from './invoice-lock';
 import { RecordLock } from '@/components/record-lock';
 import { mayChangeLock } from '@/lib/record-lock';
 import { auth } from '@/auth';
+import { partyIdLabeler } from '@/lib/country-ui';
 import { BuyerDetailsRequest } from './buyer-details-request';
 import { PublicLinkPanel } from './public-link-panel';
 import { PartnerSplit } from './partner-split';
@@ -136,6 +137,8 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
   const partners = (await fetchTaxModelAccess())?.model?.partners ?? [];
   // The buyer as printed on the document (issue-date snapshot); older backends send only `contact`.
   const buyer = detail.buyer ?? contact;
+  const tEditor = await getTranslations('contacts.editor');
+  const idLabel = partyIdLabeler(homeCountry ?? 'CZ', locale, { ico: tEditor('companyId'), dic: tEditor('vatId') });
   // Mandatory-content check (CZ/SK law; Peppol for an issued invoice to a foreign buyer).
   const checkIssues =
     invoice.status !== 'cancelled'
@@ -406,6 +409,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
             required={invoice.buyerDetailsRequired ?? defaultRequired}
             defaultRequired={defaultRequired}
             hideStart={customerMissing}
+            country={homeCountry}
           />
         )}
       </div>
@@ -461,6 +465,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
               outcome={null}
               contactEmail={null}
               required={defaultRequired}
+              country={homeCountry}
               defaultRequired={defaultRequired}
             />
           )}
@@ -651,7 +656,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
                   <ConfidentialJoin parts={[buyer.addressPostalCode, buyer.addressCity]} separator=" " />
                 </div>
                 <div className="mt-1 text-xs text-muted-foreground">
-                  {buyer.ico && <>IČO {buyer.ico}</>} {buyer.dic && <>· DIČ {buyer.dic}</>}
+                  {buyer.ico && <>{idLabel('ico', buyer.addressCountry)} {buyer.ico}</>} {buyer.dic && <>· {idLabel('dic', buyer.addressCountry)} {buyer.dic}</>}
                 </div>
                 {buyer.email && <div className="mt-1 text-xs text-muted-foreground"><ConfidentialText value={buyer.email} compact /></div>}
                 {detail.snapshot?.buyerDiffers && <p className="mt-2 text-xs text-muted-foreground">{t('buyerSnapshotNote')}</p>}

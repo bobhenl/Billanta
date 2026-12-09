@@ -10,7 +10,7 @@ import type { EmailLocale } from "../email/email-render";
 import { NotificationsService } from "../notifications/notifications.service";
 import { assertMayDo, sectionsForTenantPatch, type Actor } from "../tenancy/permissions";
 import { findBankAccount, listBankAccounts } from "./bank-accounts";
-import { addressCountryAfter, countryChange, documentLanguageAfter, holidayRegionValue, isCountryLocked, taxIdValues } from "./country-change";
+import { addressCountryAfter, countryChange, documentLanguageAfter, dueDaysAfter, holidayRegionValue, isCountryLocked, taxIdValues } from "./country-change";
 import type { BankAccountDto } from "./dto/bank-account.dto";
 import type { UpdateTenantDto } from "./dto/update-tenant.dto";
 import { getNumberFormats, saveNumberFormats, type NumberFormatsInput } from "./number-formats";
@@ -221,6 +221,8 @@ export class TenantsService {
       if (address) values.addressCountry = address;
       const language = documentLanguageAfter(change, row?.country, row?.defaultLocale, dto.default_locale);
       if (language) values.defaultLocale = language;
+      const dueDays = dueDaysAfter(change, row?.country, row?.defaultDueDays, values.defaultDueDays);
+      if (dueDays !== undefined) values.defaultDueDays = dueDays;
     }
     const holidayRegion = holidayRegionValue(change?.country ?? row?.country ?? "CZ", dto.holiday_region, row?.holidayRegion, Boolean(change));
     if (holidayRegion !== undefined) values.holidayRegion = holidayRegion;

@@ -7,7 +7,9 @@ import { InfoHint } from '@/components/info-hint';
 import { toast } from '@/components/toaster';
 import { useCanDo, useCanWrite } from '@/components/access-provider';
 import { Link, useRouter } from '@/i18n/navigation';
+import { isLegacyCountry } from '@faktur/cz-compliance';
 import { importWordsOf, type BankRule } from '@/lib/bank-rules';
+import { bankProvidersFor, psd2DefaultCountry } from '@/lib/country-ui';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 import { STATEMENT_INPUT_ID } from './bank-import';
@@ -72,11 +74,14 @@ const EXPIRY_WARNING_MS = 14 * 24 * 60 * 60 * 1000;
 export function BankConnections({
   connections,
   psd2,
+  country: taxCountry = 'CZ',
   canManage = false,
   importRules = []
 }: {
   connections: BankConnection[];
   psd2: { available: boolean; countries: string[] };
+  /** The company's tax country: Fio only for CZ / SK, its own banks preselected for PSD2. */
+  country?: string;
   /** The "only download" bank rules, for the "only Google" tag on a PSD2 account. */
   importRules?: Pick<BankRule, 'action' | 'enabled' | 'conditions' | 'connectionId'>[];
   /** Owner/admin: may download PayPal or Stripe history (an accountant may only sync). */
@@ -97,7 +102,9 @@ export function BankConnections({
   const [mode, setMode] = useState<null | 'choose' | 'fio' | 'psd2' | 'paypal' | 'stripe'>(null);
   const [token, setToken] = useState('');
   const [label, setLabel] = useState('');
-  const [country, setCountry] = useState(psd2.countries[0] ?? 'CZ');
+  const [country, setCountry] = useState(() => psd2DefaultCountry(psd2.countries, taxCountry));
+  const providers = bankProvidersFor(taxCountry, psd2.available);
+  const legacy = isLegacyCountry(taxCountry);
   const locale = useLocale();
   const countryName = (code: string) => {
     try {
@@ -291,7 +298,7 @@ export function BankConnections({
       </div>
 
       {connections.length === 0 && mode === null && (
-        <p className="mt-2 text-sm text-muted-foreground">{psd2.available ? t('psd2.empty') : t('empty')}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{psd2.available ? t('psd2.empty') : providers.includes('fio') ? t('empty') : t('emptyNoFio')}</p>
       )}
 
       {mode === 'choose' && (
@@ -300,12 +307,15 @@ export function BankConnections({
           <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {(
               [
-                psd2.available && { key: 'psd2', icon: Building2, title: t('providers.psd2.title'), text: t('providers.psd2.text') },
+                // The PSD2 card names Czech and Slovak banks as examples; elsewhere it stays generic.
+                { key: 'psd2', icon: Building2, title: t('providers.psd2.title'), text: t(legacy ? 'providers.psd2.text' : 'providers.psd2.textGeneric') },
                 { key: 'fio', icon: Landmark, title: t('providers.fio.title'), text: t('providers.fio.text') },
                 { key: 'paypal', icon: Wallet, title: t('providers.paypal.title'), text: t('providers.paypal.text') },
                 { key: 'stripe', icon: CreditCard, title: t('providers.stripe.title'), text: t('providers.stripe.text') }
-              ].filter(Boolean) as { key: 'psd2' | 'fio' | 'paypal' | 'stripe'; icon: typeof Landmark; title: string; text: string }[]
-            ).map(({ key, icon: Icon, title, text }) => (
+              ] as const
+            )
+              .filter((p) => providers.includes(p.key))
+              .map(({ key, icon: Icon, title, text }) => (
               <button
                 key={key}
                 type="button"

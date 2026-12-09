@@ -3,7 +3,9 @@ import {
   buyerHasLeitwegId,
   countryFeatures,
   countryHolidayOn,
+  countryPaymentTermsDays,
   enabledCountries,
+  homeMarketCountries,
   isCountryWorkingDay,
   isEnabledCountry,
   isEuCrossBorderReverseCharge,
@@ -45,14 +47,53 @@ describe('features', () => {
   it('keeps CZ/SK-only features to CZ and SK', () => {
     expect(countryFeatures('CZ')).toMatchObject({ registryLookup: true, vatFilings: true, isdoc: true, eet: true, dataBox: true });
     expect(countryFeatures('SK')).toMatchObject({ registryLookup: true, vatFilings: true, isdoc: true, eet: false, dataBox: false });
-    // DE has its own reviewed tax calendar, its e-invoice formats and reverse charge, none of the CZ/SK features.
+    // DE has its own reviewed tax calendar, its e-invoice formats, reverse charge and the EPC code, none of the CZ/SK features.
     const de = countryFeatures('DE');
-    expect(Object.entries(de).every(([k, v]) => (k === 'hybridPdf' ? v === 'zugferd' : v === (k === 'packTaxCalendar' || k === 'xrechnung' || k === 'reverseCharge')))).toBe(true);
+    const deOwn = ['packTaxCalendar', 'xrechnung', 'reverseCharge', 'paymentQr'];
+    expect(Object.entries(de).every(([k, v]) => (k === 'hybridPdf' ? v === 'zugferd' : v === deOwn.includes(k)))).toBe(true);
     expect(countryFeatures('AT').xrechnung).toBe(false);
     expect(countryFeatures('CZ').xrechnung).toBe(false);
     expect(countryFeatures('PL')).toMatchObject({ ksefFile: true, isdoc: false });
     expect(countryFeatures('CZ').ksefFile).toBe(false);
     expect(countryFeatures('HU').ksefFile).toBe(false);
+  });
+
+  it('keeps Fio, the accountant directory and the CZ/SK import apps to CZ and SK', () => {
+    const czSkOnly = { fioBank: true, accountantDirectory: true, czSkImportSources: true };
+    expect(countryFeatures('CZ')).toMatchObject(czSkOnly);
+    expect(countryFeatures('SK')).toMatchObject(czSkOnly);
+    for (const code of ['IE', 'JP', 'US', 'CH']) {
+      expect(countryFeatures(code)).toMatchObject({ fioBank: false, accountantDirectory: false, czSkImportSources: false });
+    }
+  });
+
+  it('offers a payment QR only where the invoice can print one', () => {
+    expect(countryFeatures('CZ').paymentQr).toBe(true);
+    expect(countryFeatures('IE').paymentQr).toBe(true);
+    expect(countryFeatures('CH').paymentQr).toBe(true);
+    expect(countryFeatures('JP').paymentQr).toBe(false);
+    expect(countryFeatures('US').paymentQr).toBe(false);
+    // FPS is in the HK pack but not printed.
+    expect(countryFeatures('HK').paymentQr).toBe(false);
+  });
+
+  it('counts CZ and SK as one home market, a pack country alone', () => {
+    expect(homeMarketCountries('CZ')).toEqual(['CZ', 'SK']);
+    expect(homeMarketCountries('sk')).toEqual(['CZ', 'SK']);
+    expect(homeMarketCountries(null)).toEqual(['CZ', 'SK']);
+    expect(homeMarketCountries('IE')).toEqual(['IE']);
+    expect(homeMarketCountries('JP')).toEqual(['JP']);
+  });
+
+  it('takes the payment term from the pack, 14 days in CZ/SK', () => {
+    expect(countryPaymentTermsDays('CZ')).toBe(14);
+    expect(countryPaymentTermsDays('SK')).toBe(14);
+    expect(countryPaymentTermsDays('')).toBe(14);
+    expect(countryPaymentTermsDays('ie')).toBe(30);
+    expect(countryPaymentTermsDays('NZ')).toBe(20);
+    expect(countryPaymentTermsDays('AU')).toBe(14);
+    // A pack without a stated default keeps 14.
+    expect(countryPaymentTermsDays('JP')).toBe(14);
   });
 
   it('derives XRechnung and the hybrid PDF from the pack formats', () => {

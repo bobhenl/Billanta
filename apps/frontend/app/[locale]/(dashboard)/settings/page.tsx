@@ -79,7 +79,12 @@ export default async function SettingsPage() {
   if (access && !access.modules.reports) hidden.add('exports');
   if (access && !access.modules.ai) hidden.add('ai');
   // EET is a Czech register; a Slovak or pack-country company has nothing to set there.
-  if (tenant && !countryFeatures(taxCountryOf(tenant)).eet) hidden.add('eet');
+  const features = tenant ? countryFeatures(taxCountryOf(tenant)) : null;
+  if (features && !features.eet) hidden.add('eet');
+  // The accountant directory lists Czech and Slovak accountants only.
+  if (features && !features.accountantDirectory) hidden.add('accountantProfile');
+  // Fakturoid and iDoklad are no source for a company outside CZ / SK.
+  const importDescription = features && !features.czSkImportSources ? 'descriptionGeneric' : 'description';
   const manager = !access || canManage(access.role);
   const groups = GROUPS.map((group) => ({ ...group, items: group.items.filter((item) => !hidden.has(item.key)) })).filter((group) => group.items.length > 0);
 
@@ -99,7 +104,7 @@ export default async function SettingsPage() {
                   <Icon className="h-5 w-5 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-bold">{t(`items.${key}.title`)}</span>
-                    <span className="block truncate text-xs text-muted-foreground">{t(`items.${key}.description`)}</span>
+                    <span className="block truncate text-xs text-muted-foreground">{t(`items.${key}.${key === 'import' ? importDescription : 'description'}`)}</span>
                   </span>
                   <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                 </Link>

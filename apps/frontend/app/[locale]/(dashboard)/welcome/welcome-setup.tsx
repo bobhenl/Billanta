@@ -13,6 +13,8 @@ import { fetchContactSearch } from '@/components/company-lookup';
 import { hasSlowRegistryPart, registryForCountry, type RegistryPart } from '@/lib/company-lookup';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
+import { partyIdLabel } from '@/lib/country-ui';
+import { isLegacyCountry } from '@faktur/cz-compliance';
 import { forgetGuestInvoices, readGuestInvoices, type GuestInvoiceBody } from '@/lib/guest-invoices';
 import type { AresPrefill } from '../invoices/new/types';
 import { updateCompany, updateModules } from '../settings/actions';
@@ -62,6 +64,7 @@ export function WelcomeSetup({
   const t = useTranslations('welcome');
   const tm = useTranslations('settings.modules');
   const tLookup = useTranslations('companyLookup');
+  const tEditor = useTranslations('contacts.editor');
   const locale = useLocale();
   const router = useRouter();
   const [country, setCountry] = useState(suggestedCountry ?? company.country);
@@ -116,6 +119,10 @@ export function WelcomeSetup({
   // Name, own name (OSVČ) or IČO, in ARES, RPO, VIES or a foreign register (same search as a new invoice's customer).
   // ARES hits at once, the slow Slovak name search appended when it answers.
   const effectiveRegistry = registry === 'auto' ? registryForCountry(country) : registry;
+  // IČO is a Czech and Slovak word; elsewhere the search asks for the company ID by its own name.
+  const legacyPick = isLegacyCountry(country);
+  const hitIdLabel = (hitCountry: string | null | undefined) =>
+    partyIdLabel({ column: 'ico', partyCountry: hitCountry, tenantCountry: country, locale, generic: { ico: tEditor('companyId'), dic: tEditor('vatId') } });
   const fetchCompanies = (part: RegistryPart) => async (q: string) => {
     if (part === 'slow' && !hasSlowRegistryPart(q, effectiveRegistry)) return [];
     const { ares } = await fetchContactSearch(q, effectiveRegistry, part);
@@ -250,9 +257,9 @@ export function WelcomeSetup({
               setQuery(v);
               setPicked(null);
             }}
-            ariaLabel={t('searchLabel')}
-            placeholder={t('searchPlaceholder')}
-            emptyHint={t('searchEmpty')}
+            ariaLabel={t(legacyPick ? 'searchLabel' : 'searchLabelGeneric')}
+            placeholder={t(legacyPick ? 'searchPlaceholder' : 'searchPlaceholderGeneric')}
+            emptyHint={t(legacyPick ? 'searchEmpty' : 'searchEmptyGeneric')}
             fetchGroups={fetchCompanies('fast')}
             fetchMoreGroups={fetchCompanies('slow')}
             moreLoadingHint={tLookup('searchingSlovak')}
@@ -263,12 +270,12 @@ export function WelcomeSetup({
                 <BadgeCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate font-medium">{o.legalName}</span>
                 <span className="shrink-0 text-xs text-muted-foreground">
-                  {[o.ico ? `IČO ${o.ico}` : (o.dic ?? o.regNumber), o.addressCity].filter(Boolean).join(' · ')}
+                  {[o.ico ? `${hitIdLabel(o.addressCountry)} ${o.ico}` : (o.dic ?? o.regNumber), o.addressCity].filter(Boolean).join(' · ')}
                 </span>
               </span>
             )}
           />
-          <RegistryPicker value={registry} onChange={setRegistry} />
+          <RegistryPicker value={registry} onChange={setRegistry} country={country} />
         </div>
         {picked && (
           <p className="flex items-center gap-1.5 text-xs text-success">
