@@ -306,7 +306,9 @@
           "aOpen": "Yes. Companies from {countries} can sign up too. Invoices use your country’s tax IDs, VAT rates and language (or English), and you see your country’s tax calendar. Recurring invoices, reminders, payment matching, the client portal and the API work the same everywhere.",
           "aXrechnung": "German companies can download XRechnung files.",
           "aReturns": "In {countries} you see the figures for your return.",
-          "aOnly": "ISDOC, the Czech and Slovak tax forms and the Pohoda and Money S3 exports are for Czech and Slovak companies only."
+          "aOnly": "ISDOC, the Czech and Slovak tax forms and the Pohoda and Money S3 exports are for Czech and Slovak companies only.",
+          "qAbroad": "Which countries can I use Billanta in?",
+          "aOpenAbroad": "Companies from {countries} can sign up. Invoices use your country’s tax IDs, VAT rates and language (or English), and you see your country’s tax calendar. Recurring invoices, reminders, payment matching, the client portal and the API work the same everywhere."
         },
         "isdoc": {
           "q": "What is ISDOC and why do I need it?",
@@ -10009,7 +10011,8 @@
       "toc": "Contents",
       "langOnlyTitle": "This guide is not written in this language yet",
       "langOnlyText": "“{name}” has not been written in this language yet. You can read it in English.",
-      "langOnlyEn": "Open the English version"
+      "langOnlyEn": "Open the English version",
+      "invoiceCtaTextAbroad": "Issue an invoice with the right due date and your customer's details, no account needed. With a Billanta account your invoices are saved, payments are tracked and your accountant gets the records."
     },
     "calculators": {
       "indexTitle": "Calculators and tools for businesses",
@@ -10308,7 +10311,9 @@
             "Names are searched in ARES and RPO. For companies from other countries, pick their register.",
             "In Billanta the customer is filled in from the IČO or VAT number right on the invoice."
           ],
-          "howTitle": "How it works"
+          "howTitle": "How it works",
+          "nameAbroad": "Company lookup by VAT number or name",
+          "descriptionAbroad": "Check a VAT number in the EU VIES register or find a company by name in a business register, before you invoice it."
         },
         "iban": {
           "name": "Account number to IBAN",
@@ -10365,7 +10370,8 @@
             "Holidays are worked out for each year, Good Friday and Easter Monday included.",
             "Between businesses, Czech and Slovak law allow a term over 60 days only when it is expressly agreed and not grossly unfair to the creditor."
           ],
-          "howTitle": "How it works"
+          "howTitle": "How it works",
+          "descriptionAbroad": "Work out an invoice due date from the issue date and the payment term, with weekends and public holidays flagged."
         },
         "szco": {
           "name": "Slovak sole trader tax",
@@ -10721,7 +10727,7 @@
         }
       },
       "abroad": {
-        "section": "Czech and Slovak calculators"
+        "section": "Rules in other countries"
       }
     },
     "guides": {
@@ -11700,8 +11706,9 @@
       },
       "abroad": {
         "title": "Guides",
-        "lead": "Guides for a business anywhere come first, the ones about Czech and Slovak rules below.",
-        "section": "Czech and Slovak guides"
+        "lead": "Guides for a business in {country} and for a business anywhere.",
+        "section": "Rules in other countries",
+        "leadNeutral": "Guides that work for a business anywhere."
       }
     },
     "invoiceChecklist": {
@@ -14624,7 +14631,8 @@
       "pages": {
         "first": {
           "title": "Your first invoice",
-          "body": "What an invoice must contain in Czechia and Slovakia, and how to issue one step by step."
+          "body": "What an invoice must contain in Czechia and Slovakia, and how to issue one step by step.",
+          "bodyAbroad": "What an invoice must contain and how to issue one step by step."
         },
         "beginners": {
           "title": "Invoicing for beginners",
@@ -18656,7 +18664,9 @@
     "checked": "Figures and sources last checked on {date}.",
     "index": {
       "title": "Tools by country",
-      "lead": "Rules differ from country to country. These tools each follow one country's law or one central bank's rate list, and say which one at the top of the page."
+      "lead": "Rules differ from country to country. These tools each follow one country's law or one central bank's rate list, and say which one at the top of the page.",
+      "country": "Country",
+      "choose": "Pick a country"
     },
     "rates": {
       "name": "{bank} exchange rates",

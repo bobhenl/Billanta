@@ -295,6 +295,8 @@ describe('"Outside Czechia and Slovakia?" answer', () => {
       assert.equal(homeCountriesAnswer('en', text), 'NONE');
       process.env.EXTRA_COUNTRIES = 'AT,GB';
       assert.equal(homeCountriesAnswer('en', text), 'OPEN Austria and United Kingdom. RET United Kingdom. ONLY.');
+      // A visitor from outside Czechia and Slovakia reads the answer without the Czech and Slovak extras.
+      assert.equal(homeCountriesAnswer('en', { ...text, aOpenAbroad: 'ABROAD {countries}.' }, true), 'ABROAD Austria and United Kingdom. RET United Kingdom.');
     } finally {
       process.env.EXTRA_COUNTRIES = saved;
     }

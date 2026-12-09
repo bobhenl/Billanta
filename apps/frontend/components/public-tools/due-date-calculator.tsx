@@ -6,6 +6,7 @@ import { AlertTriangle } from 'lucide-react';
 import { countryHolidayOn, isWeekend, nextCountryWorkingDay, type HolidayCountry } from '@faktur/cz-compliance';
 import { ResultRow, SelectField, TextField, toolCard } from '@/components/public-tools/fields';
 import { CountryField, useCountryParam } from '@/components/public-tools/country-select';
+import { useAbroadCountry } from '@/components/country-resources';
 import type { CountryOption } from '@/lib/tool-countries';
 import { cn } from '@/lib/utils';
 
@@ -30,7 +31,11 @@ export function DueDateCalculator({ defaultCountry, countries = [] }: { defaultC
   const tct = useTranslations('tools.countryTools');
   const format = useFormatter();
   // CZ / SK, or any live pack country (its holidays come from the pack, without names).
-  const [country, setCountry] = useState<string>(defaultCountry);
+  // A visitor from a live pack country starts on their own country, with the list in plain name order.
+  const abroad = useAbroadCountry();
+  const own = abroad && countries.some((c) => c.code === abroad) ? abroad : null;
+  const [country, setCountry] = useState<string>(own ?? defaultCountry);
+  const options = abroad ? [...countries].sort((a, b) => a.label.localeCompare(b.label)) : countries;
   useCountryParam<string>(['CZ', 'SK', ...countries.map((c) => c.code)], setCountry);
   const [issued, setIssued] = useState('');
   // Today is filled in after mount: the server's "today" can differ from the visitor's.
@@ -50,7 +55,7 @@ export function DueDateCalculator({ defaultCountry, countries = [] }: { defaultC
         <CountryField<string>
           value={country}
           onChange={setCountry}
-          options={countries}
+          options={options}
           fallback={{ label: t('fields.country'), options: (['CZ', 'SK'] as const).map((c) => ({ value: c, label: t(`countries.${c}`) })) }}
         />
         <TextField label={t('fields.issued')} type="date" value={issued} onChange={setIssued} />

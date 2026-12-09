@@ -5,7 +5,7 @@ import { BellRing, FileSpreadsheet, Mic, QrCode, RefreshCw, Repeat, Receipt, Use
 import { useTranslations } from 'next-intl';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { FaqAccordion } from '@/components/segment-page';
-import { featureDescriptionKey, featureTitleKey, homeFaqKeys, homeFeatureKeys, type HomeFaqKey, type HomeFeatureKey } from '@/lib/marketing-copy';
+import { featureDescriptionKey, featureTitleKey, homeFaqKeys, homeFeatureKeys, isHomeCountry, type HomeFaqKey, type HomeFeatureKey } from '@/lib/marketing-copy';
 import type { MarketingCountryFacts } from '@/lib/marketing-facts';
 
 type Icon = ComponentType<{ className?: string }>;
@@ -68,10 +68,16 @@ export function HomeFeatures(props: Props) {
  * picks another country sees its own price and drops the Czech/Slovak-only
  * questions.
  */
-export function HomeFaq(props: Props & { answers: Partial<Record<HomeFaqKey, string>>; className?: string }) {
+export function HomeFaq(props: Props & { answers: Partial<Record<HomeFaqKey, string>>; answersAbroad: Partial<Record<HomeFaqKey, string>>; className?: string }) {
   const t = useTranslations('marketing.faq.items');
   const { country, f } = useFacts(props);
   // `answers`: the ones the server puts together (the open countries), as the FAQPage markup quotes them.
-  const faq = homeFaqKeys(country).map((key) => ({ q: t(`${key}.q`), a: props.answers[key] ?? t(`${key}.a`, { price: f.fromPrice }) }));
+  // Abroad a question can be worded without Czechia and Slovakia (qAbroad), and its answer leaves out their extras.
+  const home = isHomeCountry(country);
+  const answers = home ? props.answers : props.answersAbroad;
+  const faq = homeFaqKeys(country).map((key) => ({
+    q: !home && t.has(`${key}.qAbroad`) ? t(`${key}.qAbroad`) : t(`${key}.q`),
+    a: answers[key] ?? t(`${key}.a`, { price: f.fromPrice })
+  }));
   return <FaqAccordion faq={faq} className={props.className} />;
 }

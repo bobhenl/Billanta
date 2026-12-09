@@ -1,7 +1,7 @@
 // Checks the per-country marketing variants against a running server
 // (`next start`): the visitor's country is in the server HTML, the response
-// is not shared between visitors, and the canonical, hreflang and JSON-LD are
-// byte-identical whichever variant a request lands on.
+// is not shared between visitors, and the title, description, canonical,
+// hreflang and JSON-LD are byte-identical whichever variant a request lands on.
 //
 //   node scripts/check-country-variants.mjs [baseUrl]
 const base = process.argv[2] ?? 'http://localhost:3100';
@@ -20,7 +20,15 @@ const requests = [
   { path: '/en/features/bilingual-invoices', geo: 'DE', want: 'DE', has: 'Rechnungsdatum / Issue date', lacks: 'Datum vystavení' },
   { path: '/cs/features/bilingual-invoices', geo: 'US', want: 'CZ', has: 'Odběratel / Customer' },
   { path: '/en/pricing', geo: 'US', want: 'US' },
-  { path: '/en/pricing', geo: 'DE', want: 'DE' }
+  { path: '/en/pricing', geo: 'DE', want: 'DE' },
+  // The hubs lead with the visitor's own country; Czech and Slovak rules only for CZ and SK.
+  { path: '/en/guides', geo: 'US', want: 'US', has: 'Guides for a business in the United States', lacks: 'Most guides cover Czech VAT' },
+  { path: '/en/guides', geo: 'DE', want: 'DE', has: 'Guides for a business in Germany', lacks: 'Most guides cover Czech VAT' },
+  { path: '/en/guides', geo: 'US', cookie: 'CZ', want: 'CZ', has: 'Most guides cover Czech VAT', lacks: 'Rules in other countries' },
+  { path: '/en/calculators', geo: 'US', want: 'US', has: 'Rules in other countries' },
+  { path: '/en/calculators', geo: 'US', cookie: 'CZ', want: 'CZ', lacks: 'Rules in other countries' },
+  { path: '/en', geo: 'JP', want: 'JP', has: 'Which countries can I use Billanta in?', lacks: 'outside Czechia and Slovakia' },
+  { path: '/en', geo: 'US', cookie: 'CZ', want: 'CZ', has: 'outside Czechia and Slovakia' }
 ];
 
 async function fetchPage({ path, geo, cookie }) {
@@ -34,6 +42,8 @@ async function fetchPage({ path, geo, cookie }) {
 /** The tags a crawler reads as facts about the page, in document order. */
 function seoTags(html) {
   const tags = [
+    ...html.matchAll(/<title>[\s\S]*?<\/title>/g),
+    ...html.matchAll(/<meta[^>]*(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)"[^>]*>/g),
     ...html.matchAll(/<link[^>]*rel="(?:canonical|alternate)"[^>]*>/g),
     ...html.matchAll(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g)
   ].map((m) => m[0]);

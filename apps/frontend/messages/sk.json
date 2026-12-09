@@ -306,7 +306,9 @@
           "aOpen": "Áno. Zaregistrovať sa môžu aj firmy z týchto krajín: {countries}. Faktúry majú daňové čísla, sadzby DPH a jazyk danej krajiny (alebo angličtinu) a v aplikácii je daňový kalendár tej krajiny. Opakované faktúry, upomienky, párovanie platieb, klientsky portál aj API fungujú všade rovnako.",
           "aXrechnung": "Nemecké firmy si stiahnu súbor XRechnung.",
           "aReturns": "Čísla pre svoje priznanie uvidíte v týchto krajinách: {countries}.",
-          "aOnly": "ISDOC, slovenské a české daňové formuláre a exporty do Pohody a Money S3 sú len pre slovenské a české firmy."
+          "aOnly": "ISDOC, slovenské a české daňové formuláre a exporty do Pohody a Money S3 sú len pre slovenské a české firmy.",
+          "qAbroad": "V ktorých krajinách môžem Billantu používať?",
+          "aOpenAbroad": "Zaregistrovať sa môžu firmy z týchto krajín: {countries}. Faktúry majú daňové čísla, sadzby DPH a jazyk vašej krajiny (alebo angličtinu) a vidíte daňový kalendár svojej krajiny. Opakované faktúry, upomienky, párovanie platieb, klientsky portál a API fungujú všade rovnako."
         },
         "isdoc": {
           "q": "Čo je ISDOC a prečo ho potrebujem?",
@@ -10028,7 +10030,8 @@
       "toc": "Obsah",
       "langOnlyTitle": "Tento návod zatiaľ v tomto jazyku nie je",
       "langOnlyText": "„{name}“ sme v tomto jazyku zatiaľ nenapísali. Môžete si ho prečítať v angličtine.",
-      "langOnlyEn": "Otvoriť anglickú verziu"
+      "langOnlyEn": "Otvoriť anglickú verziu",
+      "invoiceCtaTextAbroad": "Vystavte faktúru so správnou splatnosťou a údajmi odberateľa bez registrácie. S účtom v Billante sa vám faktúry uložia, postrážite úhrady a pošlete podklady účtovníčke."
     },
     "calculators": {
       "indexTitle": "Kalkulačky a nástroje pre podnikateľov",
@@ -10326,7 +10329,9 @@
             "Podľa názvu hľadáme v RPO a ARES. Pre firmy z iných krajín vyberte ich register.",
             "V Billante sa odberateľ podľa IČO alebo IČ DPH doplní sám priamo na faktúre."
           ],
-          "howTitle": "Ako to funguje"
+          "howTitle": "Ako to funguje",
+          "nameAbroad": "Vyhľadanie firmy podľa daňového čísla alebo názvu",
+          "descriptionAbroad": "Overte IČ DPH v európskom registri VIES alebo nájdite firmu podľa názvu v obchodnom registri skôr, než jej vystavíte faktúru."
         },
         "iban": {
           "name": "Prevod čísla účtu na IBAN (CZ)",
@@ -10383,7 +10388,8 @@
             "Sviatky počítame pre každý rok zvlášť vrátane Veľkého piatku a Veľkonočného pondelka. Zohľadňujeme aj to, že 1. september a 17. november už od roku 2025 nie sú dňami pracovného pokoja.",
             "Medzi podnikateľmi možno splatnosť dlhšiu ako 60 dní dohodnúť len výslovne a len vtedy, ak nie je voči veriteľovi hrubo nespravodlivá (§ 340b Obchodného zákonníka)."
           ],
-          "howTitle": "Ako to funguje"
+          "howTitle": "Ako to funguje",
+          "descriptionAbroad": "Vypočítajte splatnosť faktúry z dátumu vystavenia a lehoty, s vyznačenými víkendmi a sviatkami."
         },
         "szco": {
           "name": "Daň a odvody SZČO",
@@ -10739,7 +10745,7 @@
         }
       },
       "abroad": {
-        "section": "České a slovenské kalkulačky"
+        "section": "Pravidlá v iných krajinách"
       }
     },
     "guides": {
@@ -11718,8 +11724,9 @@
       },
       "abroad": {
         "title": "Návody",
-        "lead": "Hore sú návody pre podnikanie kdekoľvek, nižšie tie o českých a slovenských pravidlách.",
-        "section": "České a slovenské návody"
+        "lead": "Návody pre podnikanie v krajine {country} aj kdekoľvek inde.",
+        "section": "Pravidlá v iných krajinách",
+        "leadNeutral": "Návody pre podnikanie kdekoľvek."
       }
     },
     "invoiceChecklist": {
@@ -14642,7 +14649,8 @@
       "pages": {
         "first": {
           "title": "Vaša prvá faktúra",
-          "body": "Čo musí faktúra obsahovať na Slovensku a v Česku a ako ju vystaviť krok za krokom."
+          "body": "Čo musí faktúra obsahovať na Slovensku a v Česku a ako ju vystaviť krok za krokom.",
+          "bodyAbroad": "Čo musí faktúra obsahovať a ako ju vystaviť krok za krokom."
         },
         "beginners": {
           "title": "Fakturácia pre začiatočníkov",
@@ -18673,7 +18681,9 @@
     "checked": "Sumy a zdroje sme naposledy overili {date}.",
     "index": {
       "title": "Nástroje podľa krajín",
-      "lead": "Pravidlá sa v každej krajine líšia. Každý z týchto nástrojov vychádza z práva jednej krajiny alebo z kurzového lístka jednej centrálnej banky a hneď hore na stránke uvádza, o ktorú ide."
+      "lead": "Pravidlá sa v každej krajine líšia. Každý z týchto nástrojov vychádza z práva jednej krajiny alebo z kurzového lístka jednej centrálnej banky a hneď hore na stránke uvádza, o ktorú ide.",
+      "country": "Krajina",
+      "choose": "Vyberte krajinu"
     },
     "rates": {
       "name": "Kurzy {bank}",
