@@ -67,9 +67,16 @@ export class ContactsController {
     summary: "Customer typeahead: own contacts + a company register (ARES/RPO, FR, NO, PL or EU VIES)",
     description: "?part=fast leaves out the Slovak name search that registry=auto adds, ?part=slow returns only it (default: both).",
   })
-  search(@Req() req: TenantScopedRequest, @Query("q") q = "", @Query("registry") registry = "auto", @Query("part") part?: string) {
-    const picked = (COMPANY_REGISTRIES as readonly string[]).includes(registry) ? (registry as CompanyRegistry) : "auto";
-    return this.contactsService.search(req.tenantDb!, q, picked, registryPartOf(part));
+  search(
+    @Req() req: TenantScopedRequest,
+    @Query("q") q = "",
+    @Query("registry") registry?: string,
+    @Query("part") part?: string,
+    @Query("country") country?: string,
+  ) {
+    // No registry named (API, MCP): the company's own country decides, so an Irish company never asks ARES.
+    const picked = registry && (COMPANY_REGISTRIES as readonly string[]).includes(registry) ? (registry as CompanyRegistry) : "seller";
+    return this.contactsService.search(req.tenantDb!, q, picked, registryPartOf(part), country);
   }
 
   @Get("vat-check")

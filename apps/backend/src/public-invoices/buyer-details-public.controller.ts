@@ -99,7 +99,7 @@ export class BuyerDetailsPublicController {
       this.throttle(this.searchLimiter, visitorOf(ip, req));
       await this.buyerDetails.assertOpen(token);
       if (!this.lookupDaily.take()) throw new HttpException({ error: "busy" }, HttpStatus.SERVICE_UNAVAILABLE);
-      const hits = await this.contacts.registrySearch(q, registry, part);
+      const hits = await this.contacts.registrySearch(q, registry, part, country);
       return { hits: hits.slice(0, 8).map(toPublicHit) };
     }
     this.throttle(this.lookupLimiter, visitorOf(ip, req));

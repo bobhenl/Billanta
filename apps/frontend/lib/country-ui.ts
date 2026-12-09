@@ -30,6 +30,17 @@ export function partyIdLabel(opts: {
   return opts.generic[opts.column];
 }
 
+/**
+ * What the company's own IDs are called where a Czech screen says IČO / DIČ
+ * (import wizard hints, template variable labels): null for a Czech or Slovak
+ * company, which keeps that wording, else the pack's names or the generic ones.
+ */
+export function companyIdTerms(country: string, locale: string, generic: { ico: string; dic: string }): { ico: string; dic: string } | null {
+  if (isLegacyCountry(upper(country))) return null;
+  const label = (column: 'ico' | 'dic') => partyIdLabel({ column, tenantCountry: country, locale, generic });
+  return { ico: label('ico'), dic: label('dic') };
+}
+
 /** `partyIdLabel` bound to one company and locale, for lists that label many rows. */
 export const partyIdLabeler =
   (tenantCountry: string, locale: string, generic: { ico: string; dic: string }) =>
@@ -61,6 +72,15 @@ export function importTemplateCsv(country: string, currency: string): string {
     'Invoice number;Customer;Company ID;VAT ID;Email;Issue date;Due date;Total;Currency;Status;Paid date\n' +
     `2025-0001;Example Ltd;;;billing@example.com;2025-01-02;2025-01-16;1000.00;${upper(currency) || 'EUR'};Paid;2025-01-10\n`
   );
+}
+
+/** Czech creator platforms that pay out to Czech and Slovak creators only (backend platforms.ts). */
+const CZ_SK_PAYOUT_PLATFORMS = new Set(['herohero', 'forendors']);
+
+/** The payout-import platforms a company of this country can use, in the given order. */
+export function payoutPlatformsFor<P extends { id: string }>(platforms: readonly P[], country: string): P[] {
+  if (countryFeatures(country).czSkPayoutPlatforms) return [...platforms];
+  return platforms.filter((p) => !CZ_SK_PAYOUT_PLATFORMS.has(p.id));
 }
 
 export type BankProvider = 'psd2' | 'fio' | 'paypal' | 'stripe';

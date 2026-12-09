@@ -1,10 +1,29 @@
 import { describe, expect, it } from "vitest";
 import { INVOICE_CURRENCIES } from "@faktur/cz-compliance";
-import { aiCountryContext, aiDraftCurrencies, aiDraftDocumentFields, aiDraftReverseCharge, isAllowedAiRate } from "./ai-country-context";
+import { aiCountryContext, guestAiCountryContext, aiDraftCurrencies, aiDraftDocumentFields, aiDraftReverseCharge, isAllowedAiRate } from "./ai-country-context";
 import { applyPackRules, packContextLine, packSuggestionSchema, packSystemPrompt } from "./ai-pack-prompt";
 
 const DAY = "2026-12-07";
 const payer = (country: string, extra: Record<string, unknown> = {}) => ({ country, vatStatus: "payer", dicVatPayer: true, ...extra });
+
+describe("guestAiCountryContext", () => {
+  it("follows the visitor's country like a company there", () => {
+    expect(guestAiCountryContext({ country: "CZ", locale: "cs", vatPayer: true }, DAY)).toMatchObject({ country: "CZ", legacy: true, buyerLookup: "ares", vatPayer: true });
+    expect(guestAiCountryContext({ country: "ie", locale: "en", vatPayer: true }, DAY)).toMatchObject({ country: "IE", legacy: false, homeCurrency: "EUR", euVat: true, vatPayer: true });
+    expect(guestAiCountryContext({ country: "DE", locale: "de", vatPayer: false }, DAY)).toMatchObject({ country: "DE", legacy: false, documentLanguage: "de", vatPayer: false });
+    expect(guestAiCountryContext({ country: "JP", locale: "ja", vatPayer: true }, DAY)).toMatchObject({ country: "JP", legacy: false, homeCurrency: "JPY", euVat: false });
+  });
+
+  it("falls back to CZ for no country or one without a pack", () => {
+    expect(guestAiCountryContext({ vatPayer: false }, DAY)).toMatchObject({ country: "CZ", legacy: true });
+    expect(guestAiCountryContext({ country: "ZZ", vatPayer: false }, DAY)).toMatchObject({ country: "CZ", legacy: true });
+  });
+
+  it("expects the page language as input too", () => {
+    expect(guestAiCountryContext({ country: "DE", locale: "cs", vatPayer: true }, DAY).inputLanguages).toContain("cs");
+    expect(guestAiCountryContext({ country: "DE", locale: "de", vatPayer: true }, DAY).inputLanguages.filter((l) => l === "de")).toHaveLength(1);
+  });
+});
 
 describe("aiCountryContext", () => {
   it("keeps a Czech company on the old rules: CZK first, the old currency set, 21/12/0, ARES", () => {

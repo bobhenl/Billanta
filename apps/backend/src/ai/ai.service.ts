@@ -27,9 +27,9 @@ import { packFor, upgradeFor } from "../billing/plans";
 import { remaining, usageLimit, usagePeriod } from "../billing/usage";
 import { consumeWithPacks, packBalances, readUsage, refundSpent } from "../billing/usage.repository";
 import { assertPlainFile } from "../vault/sealed-files";
-import { aiCountryContext, type AiCountryContext } from "./ai-country-context";
+import { aiCountryContext, guestAiCountryContext, type AiCountryContext } from "./ai-country-context";
 import { applyPackRules, packContextLine, packSuggestionSchema, packSystemPrompt } from "./ai-pack-prompt";
-import { findSavedContact, lookupBuyer } from "./buyer-lookup";
+import { findSavedContact, lookupBuyer, lookupBuyerInRegisters } from "./buyer-lookup";
 import { receiptSchema, receiptSystemPrompt, type ReceiptSuggestion } from "./ai-receipt-prompt";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
@@ -228,16 +228,35 @@ export class AiService {
 
   /**
    * Same as suggestInvoice, for the public "invoice without an account"
-   * page: no tenant, always Billanta's key, no saved contacts to match —
-   * only an ARES prefill for a stated IČO. The caller (guest controller)
-   * enforces the per-visitor and global caps.
+   * page: no tenant, always Billanta's key, no saved contacts to match.
+   * The visitor's country (the form's supplier country) picks the same
+   * prompt and buyer lookup the dashboard uses for a company there: ARES for
+   * a stated IČO in CZ / SK, the pack prompt and VIES or the buyer's register
+   * elsewhere. The caller (guest controller) enforces the per-visitor and
+   * global caps.
    */
-  async suggestGuestInvoice(text: string, vatPayer: boolean): Promise<Omit<InvoiceSuggestionResult, "contact">> {
+  async suggestGuestInvoice(
+    text: string,
+    vatPayer: boolean,
+    visitor: { country?: string | null; locale?: string | null } = {},
+  ): Promise<Omit<InvoiceSuggestionResult, "contact">> {
     const input = text.trim().slice(0, 1500);
     if (!input) throw new BadRequestException({ error: "empty_input" });
     if (!this.platformAvailable) throw new ServiceUnavailableException({ error: "ai_platform_unavailable" });
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
     const today = new Date().toISOString().slice(0, 10);
+    const ctx = guestAiCountryContext({ ...visitor, vatPayer }, today);
+    if (!ctx.legacy) {
+      let suggestion: InvoiceSuggestion;
+      try {
+        suggestion = await this.parsePackSuggestion(client, ctx, today, input);
+      } catch (error) {
+        throw mapAnthropicError(error, "platform");
+      }
+      const c = suggestion.customer;
+      const found = await lookupBuyerInRegisters(this.contactsService, { companyId: c.ico, vatId: c.vat_id, country: c.country }, ctx.country);
+      return { suggestion, ares: found.status === "matched" ? found.prefill : null };
+    }
     const context = `Today is ${today}. The issuing business is ${vatPayer ? "a VAT payer" : "NOT a VAT payer, so vat_rate must be null"}.`;
     let parsed: InvoiceSuggestion | null;
     try {

@@ -198,6 +198,61 @@ describe("AiService", () => {
     expect(packContacts.lookupById).not.toHaveBeenCalled();
   });
 
+  describe("guest form", () => {
+    it("keeps the Czech prompt and the ARES prefill for a Czech visitor", async () => {
+      parseMock.mockResolvedValue({ stop_reason: "end_turn", parsed_output: SUGGESTION });
+      const ares = { ico: "27604977", legalName: "Novák Consulting s.r.o." };
+      const czContacts = { aresLookup: vi.fn(async () => ares), lookupById: vi.fn(), registrySearch: vi.fn() } as unknown as ContactsService;
+
+      const result = await new AiService(czContacts).suggestGuestInvoice("faktura pro 27604977, 3h po 1500", true, { country: "CZ", locale: "cs" });
+
+      expect(parseMock.mock.calls[0]![0].system).toContain("Czech/Slovak invoicing app");
+      expect(result.ares).toEqual(ares);
+      expect(czContacts.registrySearch).not.toHaveBeenCalled();
+    });
+
+    it("follows an Irish visitor's country: the pack prompt, VIES for the buyer, never ARES", async () => {
+      parseMock.mockResolvedValue({
+        stop_reason: "end_turn",
+        parsed_output: {
+          customer: { ico: null, vat_id: "IE6388047V", country: "IE", name: "Murphy Ltd" },
+          items: [{ description: "Consulting", quantity: 3, unit_price: 150, vat_rate: 23 }],
+          currency: "EUR",
+          due_in_days: 14,
+          issue_date: null,
+          reverse_charge: false,
+        },
+      });
+      const viesHit = { ico: "", dic: "IE6388047V", legalName: "Murphy Ltd", isVatPayer: true, addressStreet: null, addressCity: "Dublin", addressPostalCode: null, addressCountry: "IE" };
+      const ieContacts = { aresLookup: vi.fn(), lookupById: vi.fn(), registrySearch: vi.fn(async () => [viesHit]) } as unknown as ContactsService;
+
+      const result = await new AiService(ieContacts).suggestGuestInvoice("invoice Murphy Ltd IE6388047V, 3 hours at 150", true, { country: "IE", locale: "en" });
+
+      const request = parseMock.mock.calls[0]![0];
+      expect(request.system).not.toMatch(/Czech|Slovak|CZK/);
+      expect(request.system).toContain("Ireland");
+      expect(result.suggestion.items[0]?.vat_rate).toBe(23);
+      expect(result.ares).toEqual(viesHit);
+      expect(ieContacts.registrySearch).toHaveBeenCalledWith("IE6388047V", "EU", "fast");
+      expect(ieContacts.aresLookup).not.toHaveBeenCalled();
+      expect(ieContacts.lookupById).not.toHaveBeenCalled();
+    });
+
+    it("gives a Japanese visitor the Japanese pack and no ARES for an 8-digit number", async () => {
+      parseMock.mockResolvedValue({
+        stop_reason: "end_turn",
+        parsed_output: { customer: { ico: "27604977", vat_id: null, country: null, name: "山田商事" }, items: [], currency: "JPY", due_in_days: null, issue_date: null, reverse_charge: false },
+      });
+      const jpContacts = { aresLookup: vi.fn(), lookupById: vi.fn(), registrySearch: vi.fn(async () => []) } as unknown as ContactsService;
+
+      await new AiService(jpContacts).suggestGuestInvoice("山田商事 請求書", false, { country: "JP", locale: "ja" });
+
+      expect(parseMock.mock.calls[0]![0].system).toContain("Japan");
+      expect(jpContacts.aresLookup).not.toHaveBeenCalled();
+      expect(jpContacts.lookupById).not.toHaveBeenCalled();
+    });
+  });
+
   it("reads a German company's receipt with the neutral prompt and a Czech one's with the original", async () => {
     parseMock.mockResolvedValue({ stop_reason: "end_turn", parsed_output: { supplier: { ico: null, name: null } } });
     const file = { buffer: Buffer.from("x"), mediaType: "image/png" as const };

@@ -1,10 +1,11 @@
 import { ForbiddenException, NotFoundException } from "@nestjs/common";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { DbService } from "../db/db.service";
-import { ContactsService, hasSlowPart, registryForCountry } from "./contacts.service";
+import { ContactsService, hasSlowPart, registryForCountry, sellerSearchRegistry } from "./contacts.service";
 import type { SkCompaniesService } from "./sk-companies/sk-companies.service";
 
-const { getSubjectByIcoMock, getRpoSubjectByIcoMock, getRuzSubjectByIcoMock, searchRpoSubjectsMock, searchSubjectsTypeaheadMock } = vi.hoisted(() => ({
+const { getSubjectByIcoMock, getRpoSubjectByIcoMock, getRuzSubjectByIcoMock, searchRpoSubjectsMock, searchSubjectsTypeaheadMock, searchGleifMock } = vi.hoisted(() => ({
+  searchGleifMock: vi.fn(),
   getSubjectByIcoMock: vi.fn(),
   getRpoSubjectByIcoMock: vi.fn(),
   getRuzSubjectByIcoMock: vi.fn(),
@@ -20,6 +21,7 @@ vi.mock("@faktur/cz-compliance", async (importOriginal) => ({
   getRuzSubjectByIco: getRuzSubjectByIcoMock,
   searchRpoSubjects: searchRpoSubjectsMock,
   searchSubjectsTypeahead: searchSubjectsTypeaheadMock,
+  searchGleif: searchGleifMock,
 }));
 
 const planLimits = vi.hoisted(() => ({ assertPlanFeature: vi.fn(async () => undefined) }));
@@ -354,7 +356,7 @@ describe("ContactsService Slovak index", () => {
 describe("hasSlowPart", () => {
   it("is only the Slovak name search next to ARES", () => {
     expect(hasSlowPart("kofola", "auto")).toBe(true);
-    expect(hasSlowPart("kofola", "EU")).toBe(true);
+    expect(hasSlowPart("kofola", "EU")).toBe(false);
     expect(hasSlowPart("CZ27604977", "auto")).toBe(true);
     expect(hasSlowPart("kofola", "CZ")).toBe(false);
     expect(hasSlowPart("kofola", "SK")).toBe(false);
@@ -436,5 +438,76 @@ describe("registryForCountry", () => {
     expect(registryForCountry("nz")).toBe("WORLD");
     expect(registryForCountry("IE")).toBe("EU");
     expect(registryForCountry("GB")).toBe("GB");
+  });
+});
+describe("customer name search outside CZ/SK", () => {
+  const GLEIF_HIT = {
+    registry: "GLEIF",
+    regNumber: "123456",
+    vatId: null,
+    name: "Murphy Holdings Limited",
+    street: "1 Main St",
+    city: "Dublin",
+    postalCode: "D01",
+    country: "IE",
+    isVatPayer: null,
+  };
+
+  beforeEach(() => {
+    for (const m of [getSubjectByIcoMock, getRpoSubjectByIcoMock, searchRpoSubjectsMock, searchSubjectsTypeaheadMock, searchGleifMock]) m.mockReset();
+    searchSubjectsTypeaheadMock.mockResolvedValue([SUBJECT]);
+    searchRpoSubjectsMock.mockResolvedValue([]);
+    searchGleifMock.mockResolvedValue([GLEIF_HIT]);
+  });
+
+  /** Tenant db whose contacts query finds nothing and whose tenant row is in `country`. */
+  function tenantDb(country: string) {
+    const select = vi.fn(() => {
+      let table: unknown;
+      const chain: Record<string, unknown> = {};
+      for (const m of ["where", "orderBy", "limit"]) chain[m] = () => chain;
+      chain.from = (t: unknown) => ((table = t), chain);
+      chain.then = (res: (rows: unknown[]) => unknown, rej: (e: unknown) => unknown) =>
+        Promise.resolve(table === schemaTenants ? [{ country }] : []).then(res, rej);
+      return chain;
+    });
+    return { select } as never;
+  }
+  let schemaTenants: unknown;
+  beforeEach(async () => {
+    schemaTenants = (await import("../../drizzle/schema")).tenants;
+  });
+
+  it("picks the seller's own register when the caller names none", () => {
+    expect(sellerSearchRegistry("CZ")).toBe("auto");
+    expect(sellerSearchRegistry("SK")).toBe("auto");
+    expect(sellerSearchRegistry("IE")).toBe("EU");
+    expect(sellerSearchRegistry("DE")).toBe("DE");
+    expect(sellerSearchRegistry("JP")).toBe("WORLD");
+  });
+
+  it("looks a name typed into EU up in the LEI index of that country, never in ARES or RPO", async () => {
+    const hits = await serviceWithEmptyCache().registrySearch("Murphy Holdings", "EU", "all", "IE");
+
+    expect(hits.map((h) => [h.legalName, h.addressCountry])).toEqual([["Murphy Holdings Limited", "IE"]]);
+    expect(searchGleifMock).toHaveBeenCalledWith("Murphy Holdings", "IE");
+    expect(searchSubjectsTypeaheadMock).not.toHaveBeenCalled();
+    expect(searchRpoSubjectsMock).not.toHaveBeenCalled();
+  });
+
+  it("follows an Irish, German or Japanese company's country with no register named, a Czech one keeps ARES", async () => {
+    const service = serviceWithEmptyCache();
+    await service.search(tenantDb("IE"), "Murphy Holdings", "seller");
+    expect(searchGleifMock).toHaveBeenLastCalledWith("Murphy Holdings", "IE");
+    await service.search(tenantDb("DE"), "Siemens Energy", "seller");
+    expect(searchGleifMock).toHaveBeenLastCalledWith("Siemens Energy", "DE");
+    await service.search(tenantDb("JP"), "Toyota Motor", "seller");
+    expect(searchGleifMock).toHaveBeenLastCalledWith("Toyota Motor");
+    expect(searchSubjectsTypeaheadMock).not.toHaveBeenCalled();
+    expect(searchRpoSubjectsMock).not.toHaveBeenCalled();
+
+    const cz = await service.search(tenantDb("CZ"), "Novák Consulting", "seller");
+    expect(cz.ares.map((a) => a.legalName)).toContain("Novák Consulting s.r.o.");
+    expect(searchSubjectsTypeaheadMock).toHaveBeenCalledTimes(1);
   });
 });

@@ -1726,7 +1726,8 @@
         },
         "step3": {
           "title": "Try it",
-          "body": "Ask for example: \"Which invoices are overdue?\" or \"Draft an invoice for Novák s.r.o. for 10 hours of consulting.\" You will find the draft among your invoices with the status Pending review."
+          "body": "Ask for example: \"Which invoices are overdue?\" or \"Draft an invoice for Novák s.r.o. for 10 hours of consulting.\" You will find the draft among your invoices with the status Pending review.",
+          "bodyGeneric": "Ask for example: \"Which invoices are overdue?\" or \"Draft an invoice for {customer} for 10 hours of consulting.\" You will find the draft among your invoices with the status Pending review."
         },
         "can": {
           "title": "What the assistant can do",
@@ -1895,7 +1896,8 @@
         "ai_provider_unavailable": "The key could not be verified right now, try again shortly.",
         "not_allowed": "Only the company owner or an admin can change AI settings.",
         "save_failed": "Saving failed."
-      }
+      },
+      "apiExampleGeneric": "invoice {customer}, {idLabel} {idValue}, 3 hours of consulting at {price}"
     },
     "backToSettings": "Back to settings",
     "hub": {
@@ -3226,7 +3228,8 @@
         "portal_link": "client portal link (when turned on)"
       },
       "whereUsed": "Works in email subjects, texts and signatures and in the notes above/below document items. An unknown variable stays as typed.",
-      "numberHint": "A variable holding a number (e.g. 3.4) can also be used in invoice custom-field formulas."
+      "numberHint": "A variable holding a number (e.g. 3.4) can also be used in invoice custom-field formulas.",
+      "builtinCustomerId": "customer's {idLabel}"
     },
     "integrations": {
       "title": "Integrations",
@@ -3585,7 +3588,8 @@
         "lead": "Optional but recommended: you also bring over contacts you haven't invoiced yet.",
         "upload": "Upload contacts (CSV)",
         "done": "Done: {created} new, {updated} updated",
-        "skipped": "{count, plural, one {# row could not be used} other {# rows could not be used}}."
+        "skipped": "{count, plural, one {# row could not be used} other {# rows could not be used}}.",
+        "hintGeneric": "Contacts are matched by company ID ({idLabel}), otherwise by name. Existing contacts are filled in, nothing is deleted. You can skip this step: the invoice import creates missing customers itself."
       },
       "step3": {
         "title": "Invoices",
@@ -8409,7 +8413,12 @@
         "failed": "We couldn't process that text. Try phrasing it differently."
       },
       "tapToSpeak": "Tap and talk",
-      "noSpeech": "Your browser can't take dictation (Firefox, for one). Type it into the box and click Fill in."
+      "noSpeech": "Your browser can't take dictation (Firefox, for one). Type it into the box and click Fill in.",
+      "placeholderGeneric": {
+        "hours": "E.g. “invoice for {customer}, {idLabel} {idValue}, 12 hours of consulting at {price}, due in 14 days”",
+        "goods": "E.g. “30 mugs at {price} for {customer}, due in 7 days”",
+        "project": "E.g. “logo design for {price2} for {customer}, {idLabel} {idValue}, due in 30 days”"
+      }
     },
     "showcase": {
       "title": "A free account does much more",

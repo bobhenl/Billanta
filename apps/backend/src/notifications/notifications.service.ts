@@ -61,6 +61,14 @@ export interface NotificationPayload {
   link?: string | null;
 }
 
+/** A notification worded for the company's stored locale: Czech, Slovak or English (any other locale). */
+export function notificationPayloadFor(
+  message: NotificationPayload | ((locale: EmailLocale) => NotificationPayload),
+  storedLocale: string | null | undefined,
+): NotificationPayload {
+  return typeof message === "function" ? message(emailLocaleOf(storedLocale)) : message;
+}
+
 /**
  * Member notifications (Settings → Notifikace): the bell in the header, an
  * optional browser popup, and/or an email — per event, per member.
@@ -77,7 +85,8 @@ export class NotificationsService {
     private readonly outbox: EmailOutboxService,
   ) {}
 
-  notify(tenantId: string, kind: NotificationEvent, payload: NotificationPayload): void {
+  /** A function payload is worded in the company's language (cs / sk / en, emailLocaleOf), like notifySecurity. */
+  notify(tenantId: string, kind: NotificationEvent, payload: NotificationPayload | ((locale: EmailLocale) => NotificationPayload)): void {
     void this.deliver(tenantId, kind, payload).catch((err) =>
       this.logger.warn(`Notification ${kind} for tenant ${tenantId} failed: ${err instanceof Error ? err.message : err}`),
     );
@@ -87,12 +96,13 @@ export class NotificationsService {
    * Writes the in-app rows and queues the e-mails (batched per member and
    * held over their quiet hours by the outbox); returns how many were made.
    */
-  async deliver(tenantId: string, kind: NotificationEvent, payload: NotificationPayload): Promise<number> {
+  async deliver(tenantId: string, kind: NotificationEvent, message: NotificationPayload | ((locale: EmailLocale) => NotificationPayload)): Promise<number> {
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100").replace(/\/$/, "");
     let emails = 0;
     let inApp = 0;
     let hooks: { webhooks: unknown; company: string; locale: string | null } | undefined;
     let webhooksOn = false;
+    let payload!: NotificationPayload;
     await this.dbService.sql.begin(async (tx) => {
       await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
       const db = drizzleTx(tx, schema);
@@ -106,14 +116,15 @@ export class NotificationsService {
         .from(schema.tenantMemberships)
         .innerJoin(schema.users, eq(schema.users.id, schema.tenantMemberships.userId))
         .where(eq(schema.tenantMemberships.tenantId, tenantId));
-      const notSeeing = await membersNotSeeing(tx, members.map((m) => m.userId), payload.link);
-      // Webhooks fire on Start and up; a downgraded company keeps them stored.
-      const plan = await loadPlanSummary(db, tenantId);
-      webhooksOn = !plan || planAllows(plan, "webhooks");
       [hooks] = await db
         .select({ webhooks: schema.tenants.webhooks, company: schema.tenants.companyName, locale: schema.tenants.defaultLocale })
         .from(schema.tenants)
         .where(eq(schema.tenants.id, tenantId));
+      payload = notificationPayloadFor(message, hooks?.locale);
+      const notSeeing = await membersNotSeeing(tx, members.map((m) => m.userId), payload.link);
+      // Webhooks fire on Start and up; a downgraded company keeps them stored.
+      const plan = await loadPlanSummary(db, tenantId);
+      webhooksOn = !plan || planAllows(plan, "webhooks");
       const rows: (typeof schema.notifications.$inferInsert)[] = [];
       for (const m of members) {
         if (notSeeing.has(m.userId)) continue;

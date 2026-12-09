@@ -7,10 +7,10 @@ import { readTableFile, TableFileError } from "../common/table-file";
 import { getHomeRateDay, type HomeRate } from "../exports/home-rates";
 import { rateModeOf } from "../invoices/exchange-rate-mode";
 import { computeInvoiceTotal, round2 } from "../invoices/invoice-total.util";
-import { tenantCountry, tenantHomeCurrencyOf } from "../tenants/home-currency";
+import { tenantCountry, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
 import { parsePayoutTable, type PayoutSkip } from "./payout-csv";
 import { buildPayoutPlan, langOf, ratesNeeded, type PlannedGroup } from "./payout-plan";
-import type { PayoutPlatform, PlatformParty } from "./platforms";
+import { payoutPlatformOffered, type PayoutPlatform, type PlatformParty } from "./platforms";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
@@ -251,6 +251,12 @@ export class PayoutImportsService {
   }
 
   private async prepare(db: TenantDb, tenantId: string, platform: PayoutPlatform, buffer: Buffer) {
+    const [tenant] = await db
+      .select({ country: schema.tenants.country, vatStatus: schema.tenants.vatStatus, locale: schema.tenants.defaultLocale })
+      .from(schema.tenants)
+      .where(eq(schema.tenants.id, tenantId));
+    // Herohero and Forendors pay out to Czech and Slovak creators only.
+    if (!payoutPlatformOffered(platform, tenantTaxCountry(tenant))) throw new BadRequestException({ error: "payout_import_unknown_platform" });
     let table: string[][];
     try {
       table = readTableFile(buffer);
@@ -261,10 +267,6 @@ export class PayoutImportsService {
     const parsed = parsePayoutTable(platform, table);
     if (!parsed.ok) throw new BadRequestException(parsed);
 
-    const [tenant] = await db
-      .select({ country: schema.tenants.country, vatStatus: schema.tenants.vatStatus, locale: schema.tenants.defaultLocale })
-      .from(schema.tenants)
-      .where(eq(schema.tenants.id, tenantId));
     const home = tenantHomeCurrencyOf(tenant);
 
     const known = new Map<string, boolean>();

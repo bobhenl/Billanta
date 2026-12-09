@@ -4,7 +4,7 @@ import { redirect } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { apiFetch, NotSignedInError } from '@/lib/api-client';
-import { canDo, fetchMyAccess } from '@/lib/tenant';
+import { canDo, fetchMyAccess, fetchTaxCountry } from '@/lib/tenant';
 import { PayoutImporter, type PendingSelfBilled } from './payout-importer';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,7 +28,7 @@ export default async function PayoutImportsPage() {
   }
   const canImport = canDo(access, 'invoices.create') && canDo(access, 'expenses.create');
   const canRecord = canDo(access, 'invoices.issue');
-  const pending = await apiFetch<PendingSelfBilled[]>('/api/v1/payout-imports/pending').catch(() => []);
+  const [pending, country] = await Promise.all([apiFetch<PendingSelfBilled[]>('/api/v1/payout-imports/pending').catch(() => []), fetchTaxCountry()]);
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -38,7 +38,7 @@ export default async function PayoutImportsPage() {
           {t('readOnly')}
         </Banner>
       )}
-      <PayoutImporter canImport={canImport} canRecord={canRecord} pending={pending} />
+      <PayoutImporter canImport={canImport} canRecord={canRecord} pending={pending} country={country} />
     </div>
   );
 }

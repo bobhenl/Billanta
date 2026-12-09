@@ -1,3 +1,5 @@
+import { countryFeatures } from "@faktur/cz-compliance";
+
 /**
  * Who a creator platform is in the books. The research behind each entry,
  * with sources, is in docs/payout-imports.md; the model decides which drafts
@@ -15,6 +17,14 @@ export const PAYOUT_PLATFORMS = ["tebex", "builtbybit", "voxel", "herohero", "fo
 export type PayoutPlatform = (typeof PAYOUT_PLATFORMS)[number];
 
 export const isPayoutPlatform = (v: unknown): v is PayoutPlatform => typeof v === "string" && (PAYOUT_PLATFORMS as readonly string[]).includes(v);
+
+/** Czech platforms that pay out to Czech and Slovak creators only (countryFeatures().czSkPayoutPlatforms). */
+const CZ_SK_PAYOUT_PLATFORMS: ReadonlySet<PayoutPlatform> = new Set(["herohero", "forendors"]);
+
+/** Whether a company of this tax country can import the platform's payouts. */
+export function payoutPlatformOffered(platform: PayoutPlatform, country: string): boolean {
+  return !CZ_SK_PAYOUT_PLATFORMS.has(platform) || countryFeatures(country).czSkPayoutPlatforms;
+}
 
 export interface PlatformParty {
   legalName: string;

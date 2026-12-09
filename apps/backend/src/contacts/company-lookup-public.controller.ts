@@ -100,7 +100,7 @@ export class CompanyLookupPublicController {
     const part = registryPartOf(rawPart);
     if (part === "slow" && !hasSlowPart(query, picked)) return { hits: [] };
     this.take(this.searchLimiter, ip, req);
-    const hits = await this.contacts.registrySearch(query, picked, part);
+    const hits = await this.contacts.registrySearch(query, picked, part, country);
     return { hits: hits.slice(0, 8).map(toPublicHit) };
   }
 

@@ -40,8 +40,8 @@ export function registryForCountry(country: string | null | undefined): CompanyR
 }
 
 /**
- * Half of a register search (backend `RegistryPart`). A name in "auto" or
- * "EU" asks ARES (well under a second) and the Slovak RPO (several seconds),
+ * Half of a register search (backend `RegistryPart`). A name in "auto"
+ * asks ARES (well under a second) and the Slovak RPO (several seconds),
  * so typeaheads ask for "fast" and "slow" separately and show ARES hits
  * without waiting for RPO.
  */
@@ -54,7 +54,7 @@ export type RegistryPart = 'all' | 'fast' | 'slow';
  */
 export function hasSlowRegistryPart(query: string, registry: CompanyRegistry): boolean {
   const q = query.trim();
-  return (registry === 'auto' || registry === 'EU') && q.length >= 3 && !/^\d+$/.test(q);
+  return registry === 'auto' && q.length >= 3 && !/^\d+$/.test(q);
 }
 
 /** The register's own prefill shape (contacts API) to a hit. */

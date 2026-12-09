@@ -26,6 +26,8 @@ import { forgetGuestInvoices, nextGuestNumber, readGuestInvoices, rememberGuestI
 import { intlLocale } from '@/i18n/locales';
 import { writePublicCountry } from '@/lib/public-country';
 import { useMarketingCountry } from '@/components/marketing-country';
+import { aiExampleFor } from '@/lib/ai-examples';
+import { guestAiBody } from '@/lib/guest-ai';
 import { countryPack, defaultCountryFor, homeCurrencyForCountry, invoiceCurrencyOptions, isLegacyCountry, localized, sampleTaxId, standardVatRate, taxIdFields, vatRatesOn } from '@faktur/cz-compliance';
 import { useOpenCountries } from '@/lib/use-open-countries';
 
@@ -613,7 +615,7 @@ export function GuestInvoiceForm({
         <span className="w-full text-xs text-muted-foreground">{t('requiredLegend')}</span>
       </div>
 
-      <AiFill vatPayer={vatPayer} billing={profile.billing} onResult={applySuggestion} prominent={dictate} />
+      <AiFill vatPayer={vatPayer} country={sellerCountry} billing={profile.billing} onResult={applySuggestion} prominent={dictate} />
 
       <form onSubmit={submit} className="mt-6 space-y-6">
         <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
@@ -1135,11 +1137,14 @@ type SpeechRecognitionLike = {
 /** `prominent`: one big microphone, and the fill runs as soon as the visitor stops talking. */
 function AiFill({
   vatPayer,
+  country,
   billing,
   onResult,
   prominent = false
 }: {
   vatPayer: boolean;
+  /** The supplier's country (the visitor's pick, else the site's): the AI reads the text the way a company there would. */
+  country: string;
   billing: Billing;
   onResult: (r: AiResult) => void;
   prominent?: boolean;
@@ -1203,7 +1208,7 @@ function AiFill({
       const res = await fetch('/api/public/guest-invoice/ai', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ text: input, vatPayer })
+        body: guestAiBody(input, vatPayer, country, locale)
       });
       const body = (await res.json().catch(() => ({}))) as Partial<AiResult> & { error?: string };
       if (!res.ok) {
@@ -1223,6 +1228,8 @@ function AiFill({
 
   if (quota && !quota.available) return null;
   const exhausted = quota?.remaining === 0;
+  // Outside CZ / SK the example names a customer, ID and prices of the visitor's own country.
+  const example = aiExampleFor(country, locale);
 
   return (
     <section className="mt-6 rounded-xl border border-primary/30 bg-accent/40 p-4 sm:p-6" aria-labelledby="guest-ai">
@@ -1261,7 +1268,7 @@ function AiFill({
           rows={2}
           maxLength={1500}
           className={`${inputClass} h-auto`}
-          placeholder={t(`placeholder.${billing}`)}
+          placeholder={example ? t(`placeholderGeneric.${billing}`, { ...example }) : t(`placeholder.${billing}`)}
           value={text}
           disabled={exhausted}
           onChange={(e) => setText(e.target.value)}

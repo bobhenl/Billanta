@@ -3,13 +3,16 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   bankProvidersFor,
+  companyIdTerms,
   customerSearchRegistry,
   importSourcesFor,
   importTemplateCsv,
   invoiceCountryFilters,
   partyIdLabel,
+  payoutPlatformsFor,
   psd2DefaultCountry
 } from '@/lib/country-ui';
+import { hasSlowRegistryPart } from '@/lib/company-lookup';
 
 const generic = { ico: 'Company ID', dic: 'VAT ID' };
 const label = (column: 'ico' | 'dic', tenantCountry: string, partyCountry?: string | null, locale = 'en') =>
@@ -95,5 +98,39 @@ describe('invoiceCountryFilters', () => {
     assert.deepEqual(invoiceCountryFilters('CZ'), ['CZ', 'SK', 'foreign']);
     assert.deepEqual(invoiceCountryFilters('IE'), ['IE', 'foreign']);
     assert.deepEqual(invoiceCountryFilters('JP'), ['JP', 'foreign']);
+  });
+});
+
+describe('payoutPlatformsFor', () => {
+  const all = ['herohero', 'forendors', 'tebex', 'paddle'].map((id) => ({ id }));
+  const ids = (country: string) => payoutPlatformsFor(all, country).map((p) => p.id);
+
+  it('offers Herohero and Forendors to Czech and Slovak creators only', () => {
+    assert.deepEqual(ids('CZ'), ['herohero', 'forendors', 'tebex', 'paddle']);
+    assert.deepEqual(ids('SK'), ['herohero', 'forendors', 'tebex', 'paddle']);
+    for (const country of ['IE', 'DE', 'JP']) assert.deepEqual(ids(country), ['tebex', 'paddle']);
+  });
+});
+
+describe('companyIdTerms', () => {
+  it('keeps IČO / DIČ for CZ and SK and uses the country\'s own names elsewhere', () => {
+    assert.equal(companyIdTerms('CZ', 'en', generic), null);
+    assert.equal(companyIdTerms('SK', 'sk', generic), null);
+    const de = companyIdTerms('DE', 'de', generic)!;
+    assert.equal(de.dic, label('dic', 'DE', undefined, 'de'));
+    assert.doesNotMatch(`${de.ico} ${de.dic}`, /IČO|DIČ/);
+    for (const country of ['IE', 'JP']) {
+      const terms = companyIdTerms(country, 'en', generic)!;
+      assert.deepEqual(terms, { ico: label('ico', country), dic: label('dic', country) });
+      assert.doesNotMatch(`${terms.ico} ${terms.dic}`, /IČO|DIČ/);
+    }
+  });
+});
+
+describe('hasSlowRegistryPart', () => {
+  it('asks the Slovak register by name only in "auto", never for an EU or LEI search', () => {
+    assert.equal(hasSlowRegistryPart('kofola', 'auto'), true);
+    assert.equal(hasSlowRegistryPart('Murphy Holdings', 'EU'), false);
+    assert.equal(hasSlowRegistryPart('Toyota', 'WORLD'), false);
   });
 });

@@ -7,6 +7,7 @@ import { Banner } from '@/components/banner';
 import { InfoHint } from '@/components/info-hint';
 import { toast } from '@/components/toaster';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
+import type { AiPromptExample } from '@/lib/ai-examples';
 import { cn } from '@/lib/utils';
 import type { AiSettings } from '../../invoices/new/types';
 import { saveAiSettings } from './actions';
@@ -21,7 +22,7 @@ const API_EXAMPLE = (text: string) =>
  * write-only from here: the backend verifies it, stores it encrypted and only
  * ever shows its last four characters back.
  */
-export function AiSettingsForm({ initial }: { initial: AiSettings }) {
+export function AiSettingsForm({ initial, example = null }: { initial: AiSettings; /** The company's country example (aiExampleFor); null keeps the CZ / SK text. */ example?: AiPromptExample | null }) {
   const t = useTranslations('settings.ai');
   const tPlan = useTranslations('planLimits');
   const [settings, setSettings] = useState(initial);
@@ -142,7 +143,7 @@ export function AiSettingsForm({ initial }: { initial: AiSettings }) {
           <h2 className="font-bold">{t('apiTitle')}</h2>
         </InfoHint>
         <pre className="mt-3 overflow-x-auto rounded-lg bg-secondary p-3 text-xs leading-relaxed">
-          <code>{API_EXAMPLE(t('apiExample'))}</code>
+          <code>{API_EXAMPLE(example ? t('apiExampleGeneric', { ...example }) : t('apiExample'))}</code>
         </pre>
       </section>
 

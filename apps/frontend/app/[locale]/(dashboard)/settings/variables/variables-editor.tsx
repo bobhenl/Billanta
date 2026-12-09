@@ -2,12 +2,13 @@
 
 import { useState, useTransition } from 'react';
 import { Braces, Check, ChevronDown, Copy, Loader2, Plus, Save, Sparkles, Trash2 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { toast } from '@/components/toaster';
 import { useRouter } from '@/i18n/navigation';
 import { BUILTIN_GROUPS, BUILTIN_VARS, MAX_TEMPLATE_VARS, PRESET_VARS, sampleValues, VAR_KEY_RE, type TemplateVar } from '@/lib/template-vars';
+import { companyIdTerms } from '@/lib/country-ui';
 import { cn } from '@/lib/utils';
 import { updateTemplateVars } from '../actions';
 import { copyText } from '@/lib/clipboard';
@@ -25,13 +26,23 @@ const slug = (label: string) =>
 export function VariablesEditor({
   initial,
   company,
-  readOnly
+  readOnly,
+  country = 'CZ'
 }: {
   initial: TemplateVar[];
   company: { companyName: string; ico: string | null; dic: string | null; email: string | null };
   readOnly: boolean;
+  /** The company's tax country: outside CZ / SK the ID variables are named the pack's way, not IČO / DIČ. */
+  country?: string;
 }) {
   const t = useTranslations('settings.variables');
+  const tIds = useTranslations('contacts.editor');
+  const idTerms = companyIdTerms(country, useLocale(), { ico: tIds('companyId'), dic: tIds('vatId') });
+  const builtinLabel = (key: string) => {
+    if (idTerms && (key === 'ico' || key === 'dic')) return idTerms[key];
+    if (idTerms && key === 'customer_ico') return t('builtinCustomerId', { idLabel: idTerms.ico });
+    return t(`builtin.${key}`);
+  };
   const router = useRouter();
   const [vars, setVars] = useState<TemplateVar[]>(initial);
   const [saving, startSave] = useTransition();
@@ -201,7 +212,7 @@ export function VariablesEditor({
                       {copied === key ? <Check className="h-3 w-3 text-success" /> : null}
                       {`{${key}}`}
                     </button>
-                    <span className="min-w-0 flex-1 truncate text-muted-foreground">{t(`builtin.${key}`)}</span>
+                    <span className="min-w-0 flex-1 truncate text-muted-foreground">{builtinLabel(key)}</span>
                     {samples[key] && (
                       <span className="hidden max-w-[40%] truncate text-xs text-muted-foreground/70 md:inline" title={samples[key]}>
                         {samples[key]}

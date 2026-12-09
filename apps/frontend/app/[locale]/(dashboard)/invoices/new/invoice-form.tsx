@@ -669,7 +669,7 @@ export function InvoiceForm({
       const hit = await lookupPrefillByIco(ico);
       return hit ? [{ label: t(legacySeller ? 'customer.fromAres' : 'customer.fromRegistersGeneric'), items: [{ kind: 'ares' as const, ares: hit }] }] : [];
     }
-    const { ares } = await fetchContactSearch(q, searchRegistry, part);
+    const { ares } = await fetchContactSearch(q, searchRegistry, part, sellerCountry);
     return [{ label: t(legacySeller ? 'customer.fromAres' : 'customer.fromRegistersGeneric'), items: ares.map((a) => ({ kind: 'ares' as const, ares: a })) }];
   };
   // ARES first, the Slovak RPO name search (seconds) after it, appended under the same heading.

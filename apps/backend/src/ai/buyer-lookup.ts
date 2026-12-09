@@ -105,6 +105,18 @@ export async function lookupBuyer(db: TenantDb, contacts: Pick<ContactsService, 
     };
   }
 
+  return lookupBuyerInRegisters(contacts, ids, sellerCountry);
+}
+
+/**
+ * The register half of lookupBuyer, without saved contacts: also what the
+ * public guest form uses, which has no company and no database.
+ */
+export async function lookupBuyerInRegisters(
+  contacts: Pick<ContactsService, "lookupById" | "registrySearch">,
+  ids: BuyerIds,
+  sellerCountry: string,
+): Promise<BuyerLookupResult> {
   const plan = planBuyerLookup(ids, sellerCountry);
   if (plan.kind === "none") return { status: "skipped" };
   if (plan.kind === "ares") {

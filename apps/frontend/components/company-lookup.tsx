@@ -91,12 +91,15 @@ export function CompanyHitRow({ hit }: { hit: CompanyHit }) {
 export async function fetchContactSearch(
   query: string,
   registry: CompanyRegistry | 'none',
-  part: RegistryPart = 'all'
+  part: RegistryPart = 'all',
+  country?: string | null
 ): Promise<{ contacts: Contact[]; ares: AresPrefill[] }> {
   const q = query.trim();
   if (q.length < 2) return { contacts: [], ares: [] };
   const params = new URLSearchParams({ q: q.slice(0, 120), registry });
   if (part !== 'all') params.set('part', part);
+  // Narrows a name typed into "EU" (no name search in VIES) to that country's companies.
+  if (country) params.set('country', country);
   try {
     const res = await fetch(`/api/contacts/search?${params}`, { cache: 'no-store' });
     if (!res.ok) return { contacts: [], ares: [] };

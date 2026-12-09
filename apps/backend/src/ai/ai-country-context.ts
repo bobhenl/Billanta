@@ -181,6 +181,22 @@ export function aiCountryContext(tenant: AiTenantFields | null | undefined, day:
 }
 
 /**
+ * The country context for the public guest form, which has no company: the
+ * country the visitor picked (or the site's country) and their page language.
+ * A country without a pack falls back to CZ, the form's own default. The
+ * visitor may type in the page language too, so it joins the expected input
+ * languages.
+ */
+export function guestAiCountryContext(opts: { country?: string | null; locale?: string | null; vatPayer: boolean }, day: string): AiCountryContext {
+  const asked = (opts.country ?? "").trim().toUpperCase();
+  const country = isLegacyCountry(asked) || countryPack(asked) ? asked : "CZ";
+  const lang = (opts.locale ?? "").trim().toLowerCase().split("-")[0] ?? "";
+  const ctx = aiCountryContext({ country, defaultLocale: /^[a-z]{2}$/.test(lang) ? lang : null, vatStatus: opts.vatPayer ? "payer" : "non_payer" }, day);
+  if (!ctx.legacy && /^[a-z]{2}$/.test(lang) && !ctx.inputLanguages.includes(lang)) ctx.inputLanguages = [...ctx.inputLanguages, lang];
+  return ctx;
+}
+
+/**
  * Whether an AI draft of a pack-country company starts with reverse charge
  * ticked: an EU cross-border B2B supply to a buyer with a VAT ID, or a
  * reverse charge the speaker asked for where the pack has a domestic one

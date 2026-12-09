@@ -8,7 +8,7 @@ import { InfoHint } from '@/components/info-hint';
 import { toast } from '@/components/toaster';
 import { Link } from '@/i18n/navigation';
 import { isLegacyCountry } from '@faktur/cz-compliance';
-import { importSourcesFor, importTemplateCsv } from '@/lib/country-ui';
+import { companyIdTerms, importSourcesFor, importTemplateCsv } from '@/lib/country-ui';
 import { cn } from '@/lib/utils';
 import { updateCompany } from '../actions';
 import { isSource, SOURCES, type Source } from './import-sources';
@@ -84,6 +84,10 @@ export function MigrationWizard({
   currency?: string;
 }) {
   const t = useTranslations('settings.import');
+  const tIds = useTranslations('contacts.editor');
+  const locale = useLocale();
+  // Outside CZ / SK the hints and field names say the pack's ID names, not IČO / DIČ.
+  const idTerms = companyIdTerms(country, locale, { ico: tIds('companyId'), dic: tIds('vatId') });
   const sources = importSourcesFor(SOURCES, country);
   const [source, setSource] = useState<Source>(initialSource ?? sources[0] ?? 'excel');
   const steps = t.raw(`sources.${source}.steps`) as string[];
@@ -133,8 +137,8 @@ export function MigrationWizard({
         )}
       </section>
 
-      <ContactsStep readOnly={readOnly} />
-      <InvoicesStep readOnly={readOnly} source={source} />
+      <ContactsStep readOnly={readOnly} idTerms={idTerms} />
+      <InvoicesStep readOnly={readOnly} source={source} idTerms={idTerms} />
     </div>
   );
 }
@@ -171,7 +175,9 @@ function FilePicker({ disabled, busy, label, onFile, accept = '.csv,text/csv' }:
   );
 }
 
-function ContactsStep({ readOnly }: { readOnly: boolean }) {
+type IdTerms = { ico: string; dic: string } | null;
+
+function ContactsStep({ readOnly, idTerms }: { readOnly: boolean; idTerms: IdTerms }) {
   const t = useTranslations('settings.import');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<{ created: number; updated: number; skipped: ContactSkip[] } | null>(null);
@@ -197,7 +203,7 @@ function ContactsStep({ readOnly }: { readOnly: boolean }) {
 
   return (
     <section className={card}>
-      <StepTitle n={2} title={t('step2.title')} hint={t('step2.hint')} />
+      <StepTitle n={2} title={t('step2.title')} hint={idTerms ? t('step2.hintGeneric', { idLabel: idTerms.ico }) : t('step2.hint')} />
       <p className="mt-2 text-sm text-muted-foreground">{t('step2.lead')}</p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <FilePicker disabled={readOnly} busy={busy} label={t('step2.upload')} onFile={upload} accept={FILE_ACCEPT} />
@@ -224,7 +230,7 @@ type ImportRequest =
   | { kind: 'bitfaktura'; account: string; apiToken: string; sellerIco?: string }
   | { kind: 'fakturoid'; clientId: string; clientSecret: string; account: string; sellerIco?: string };
 
-function InvoicesStep({ readOnly, source }: { readOnly: boolean; source: Source }) {
+function InvoicesStep({ readOnly, source, idTerms }: { readOnly: boolean; source: Source; idTerms: IdTerms }) {
   const t = useTranslations('settings.import');
   const locale = useLocale();
   const [request, setRequest] = useState<ImportRequest | null>(null);
@@ -309,7 +315,9 @@ function InvoicesStep({ readOnly, source }: { readOnly: boolean; source: Source 
   // No new invoices, but new contacts or empty business details still worth bringing over.
   const hasExtra = (r: { contactsCreated: number; businessFilled?: string[] }) => r.contactsCreated > 0 || (r.businessFilled?.length ?? 0) > 0;
   const businessFields = (keys: string[]) =>
-    [...new Set(keys.map((k) => (k.startsWith('address') ? 'address' : k)))].map((k) => t(`step3.businessFields.${k}`)).join(', ');
+    [...new Set(keys.map((k) => (k.startsWith('address') ? 'address' : k)))]
+      .map((k) => (idTerms && (k === 'ico' || k === 'dic') ? idTerms[k] : t(`step3.businessFields.${k}`)))
+      .join(', ');
   const money = (amount: number, currency: string) =>
     new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 2 }).format(amount);
   const date = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(`${iso}T00:00:00`));
@@ -442,6 +450,7 @@ function InvoicesStep({ readOnly, source }: { readOnly: boolean; source: Source 
               columns={preview.columns}
               missing={preview.mappingRequired ?? []}
               disabled={readOnly || busy !== null}
+              idTerms={idTerms}
               onApply={(mapping) => void check({ ...request, mapping })}
             />
           )}
@@ -663,11 +672,13 @@ function ColumnMapping({
   columns,
   missing,
   disabled,
+  idTerms,
   onApply
 }: {
   columns: ImportColumn[];
   missing: ('number' | 'customer' | 'amount')[];
   disabled: boolean;
+  idTerms: IdTerms;
   onApply: (mapping: (ImportField | null)[]) => void;
 }) {
   const t = useTranslations('settings.import.mapping');
@@ -699,7 +710,7 @@ function ColumnMapping({
               <option value="">{t('ignore')}</option>
               {IMPORT_FIELDS.map((f) => (
                 <option key={f} value={f}>
-                  {t(`fields.${f}`)}
+                  {idTerms && (f === 'ico' || f === 'dic') ? idTerms[f] : t(`fields.${f}`)}
                 </option>
               ))}
             </select>

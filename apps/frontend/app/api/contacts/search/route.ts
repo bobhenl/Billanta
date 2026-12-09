@@ -15,5 +15,7 @@ export function GET(req: NextRequest) {
   if (registry && /^[A-Za-z]{2,5}$/.test(registry)) query.set('registry', registry);
   const part = params.get('part');
   if (part === 'fast' || part === 'slow') query.set('part', part);
+  const country = params.get('country');
+  if (country && /^[A-Za-z]{2}$/.test(country)) query.set('country', country);
   return forwardJson(`/api/v1/contacts/search?${query}`, { signal: AbortSignal.timeout(15000) });
 }

@@ -208,6 +208,8 @@ export interface CountryFeatures {
   accountantDirectory: boolean;
   /** Imports from the Czech / Slovak invoicing apps (Fakturoid, iDoklad, SuperFaktura…). */
   czSkImportSources: boolean;
+  /** Payout imports from the Czech creator platforms (Herohero, Forendors), which pay out to Czech and Slovak creators only. */
+  czSkPayoutPlatforms: boolean;
   /** The invoice can print a payment QR code: SPAYD / PAY by square in CZ / SK, EPC or the Swiss QR-bill where the pack lists them. */
   paymentQr: boolean;
 }
@@ -242,6 +244,7 @@ export function countryFeatures(code: string | null | undefined): CountryFeature
     fioBank: legacy,
     accountantDirectory: legacy,
     czSkImportSources: legacy,
+    czSkPayoutPlatforms: legacy,
     // Only the codes the invoice prints: FPS (HK) or PayNow (SG) are listed in their packs but not generated.
     paymentQr: legacy || (packFor(upper)?.payments.qr ?? []).some((q) => q === 'epc' || q === 'swiss_qr'),
   };

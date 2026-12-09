@@ -6,6 +6,7 @@ import { assertPlanFeature } from "../billing/plan-limits";
 import {
   checkVatPayer,
   isEuCountry,
+  isLegacyCountry,
   type VatPayerCheck,
   getRpoSubjectByIco,
   getRuzSubjectByIco,
@@ -65,9 +66,9 @@ const GLEIF_COUNTRIES = new Set(["DE", "AT", "IT", "US"]);
 export type CompanyRegistry = (typeof COMPANY_REGISTRIES)[number];
 
 /**
- * Which half of a register search to run. A name search in "auto" (and in
- * "EU", which has no name search of its own) asks ARES and the Slovak RPO,
- * and RPO takes several seconds where ARES takes a fraction of one. So the
+ * Which half of a register search to run. A name search in "auto" asks ARES
+ * and the Slovak RPO, and RPO takes several seconds where ARES takes a
+ * fraction of one. So the
  * typeahead asks for the halves separately and shows the ARES hits at once:
  * "fast" is everything but that RPO name search, "slow" is only it, "all" both.
  */
@@ -86,9 +87,9 @@ export function registryPartOf(raw: string | undefined): RegistryPart {
  */
 export function hasSlowPart(rawQuery: string, registry: CompanyRegistry): boolean {
   const q = rawQuery.trim().slice(0, 120);
-  if ((registry !== "auto" && registry !== "EU") || q.length < 3 || /^\d+$/.test(q)) return false;
+  if (registry !== "auto" || q.length < 3 || /^\d+$/.test(q)) return false;
   const vat = parseVatId(q);
-  return !vat || (registry === "auto" && (vat.country === "CZ" || vat.country === "SK"));
+  return !vat || vat.country === "CZ" || vat.country === "SK";
 }
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
@@ -134,6 +135,15 @@ export function registryForCountry(country: string | null | undefined): CompanyR
   if (!c || c === "CZ") return "auto";
   if ((COMPANY_REGISTRIES as readonly string[]).includes(c)) return c as CompanyRegistry;
   return isEuCountry(c) ? "EU" : "WORLD";
+}
+
+/**
+ * The register a customer search asks when the caller names none (API,
+ * MCP): CZ + SK for a Czech or Slovak company, the company's own country's
+ * register for everyone else, whose customers ARES and RPO do not know.
+ */
+export function sellerSearchRegistry(sellerCountry: string): CompanyRegistry {
+  return isLegacyCountry(sellerCountry) ? "auto" : registryForCountry(sellerCountry);
 }
 
 @Injectable()
@@ -461,8 +471,9 @@ export class ContactsService {
   async search(
     db: TenantDb,
     rawQuery: string,
-    registry: CompanyRegistry = "auto",
+    registry: CompanyRegistry | "seller" = "auto",
     part: RegistryPart = "all",
+    customerCountry?: string | null,
   ): Promise<{ contacts: (typeof schema.contacts.$inferSelect)[]; ares: AresContactPrefill[] }> {
     const q = rawQuery.trim().slice(0, 120);
     if (q.length < 2) {
@@ -484,7 +495,16 @@ export class ContactsService {
       .orderBy(desc(schema.contacts.isStarred), asc(schema.contacts.legalName))
       .limit(8);
 
-    const ares = registry === "none" ? [] : await this.registrySearch(q, registry, part);
+    let picked: CompanyRegistry;
+    let country = customerCountry ?? null;
+    if (registry === "seller") {
+      const [tenant] = await db.select({ country: schema.tenants.country }).from(schema.tenants).limit(1);
+      country = tenantTaxCountry(tenant);
+      picked = sellerSearchRegistry(country);
+    } else {
+      picked = registry;
+    }
+    const ares = picked === "none" ? [] : await this.registrySearch(q, picked, part, country);
 
     const known = new Set(contacts.flatMap((c) => [c.ico, c.dic]).filter(Boolean));
     return { contacts, ares: ares.filter((a) => !known.has(a.ico || a.dic)) };
@@ -496,23 +516,30 @@ export class ContactsService {
    * means no hits. Also behind the public company lookup
    * (`v1/public/company-lookup`), so keep it free of tenant data.
    * `part` splits off the slow RPO name search (see `RegistryPart`).
+   * `country` narrows a name typed into "EU" to that country's companies.
    */
-  async registrySearch(rawQuery: string, registry: CompanyRegistry = "auto", part: RegistryPart = "all"): Promise<AresContactPrefill[]> {
+  async registrySearch(
+    rawQuery: string,
+    registry: CompanyRegistry = "auto",
+    part: RegistryPart = "all",
+    country?: string | null,
+  ): Promise<AresContactPrefill[]> {
     const q = rawQuery.trim().slice(0, 120);
     if (q.length < 2 || registry === "none") return [];
+    const euCountry = registry === "EU" && country && /^[A-Za-z]{2}$/.test(country) && isEuCountry(country.toUpperCase()) ? country.toUpperCase() : null;
     if (part === "all") {
-      const [fast, slow] = await Promise.all([this.registrySearch(q, registry, "fast"), this.registrySearch(q, registry, "slow")]);
+      const [fast, slow] = await Promise.all([this.registrySearch(q, registry, "fast", euCountry), this.registrySearch(q, registry, "slow", euCountry)]);
       return [...fast, ...slow];
     }
     if (part === "slow" && !hasSlowPart(q, registry)) return [];
-    const cacheKey = `${part}:${registry}:${q.toLowerCase()}`;
+    const cacheKey = `${part}:${registry}:${euCountry ?? ""}:${q.toLowerCase()}`;
     const cached = this.registryHits.get(cacheKey);
     if (cached && cached.at > Date.now() - REGISTRY_SEARCH_TTL_MS) return cached.hits;
     try {
       const hits =
         part === "slow"
           ? await this.skNameSearch(q, 3)
-          : await this.fastRegistrySearch(q, registry);
+          : await this.fastRegistrySearch(q, registry, euCountry);
       // A timeout or outage throws past this line, so it is never cached as "no hits".
       this.rememberRegistryHits(cacheKey, hits);
       return hits;
@@ -521,15 +548,15 @@ export class ContactsService {
     }
   }
 
-  private async fastRegistrySearch(q: string, registry: CompanyRegistry): Promise<AresContactPrefill[]> {
-    const foreign = await this.foreignLookup(q, registry);
+  private async fastRegistrySearch(q: string, registry: CompanyRegistry, euCountry: string | null = null): Promise<AresContactPrefill[]> {
+    const foreign = await this.foreignLookup(q, registry, euCountry);
     if (foreign) return foreign;
     if (/^\d{8}$/.test(q) || (registry === "SK" && /^\d{6,8}$/.test(q))) {
       const hit = await this.findByIco(q.padStart(8, "0"), registry === "SK" ? "SK" : "CZ");
       return hit ? [hit] : [];
     }
     if (registry === "SK") return this.skNameSearch(q, 6);
-    // "auto", "CZ" and a name typed into "EU" (VIES has no name search) ask ARES here; RPO is the slow half.
+    // "auto" and "CZ" ask ARES here; RPO is the slow half.
     if (q.length >= 3 && !/^\d+$/.test(q)) {
       return (await searchSubjectsTypeahead(q, { limit: 6, pool: this.aresPool })).map(mapAresSubjectToContactPrefill);
     }
@@ -599,7 +626,7 @@ export class ContactsService {
    * ("IT00488410010", "DE…") always goes to VIES; otherwise the picked
    * register decides. Returns null when the CZ/SK path should handle it.
    */
-  private async foreignLookup(q: string, registry: CompanyRegistry): Promise<AresContactPrefill[] | null> {
+  private async foreignLookup(q: string, registry: CompanyRegistry, euCountry: string | null = null): Promise<AresContactPrefill[] | null> {
     const vat = parseVatId(q);
     const czSkVat = vat && (vat.country === "CZ" || vat.country === "SK");
     let hits: RegistryHit[] | null = null;
@@ -607,6 +634,9 @@ export class ContactsService {
       hits = vat.country === "PL" ? await lookupPoland(vat.number) : await lookupVies(q);
     } else if (registry === "EU" && vat) {
       hits = await lookupVies(q);
+    } else if (registry === "EU") {
+      // VIES has no name search, and ARES / RPO know no Irish or Dutch company: the LEI index does.
+      hits = q.length >= 3 && !/^\d+$/.test(q) ? await searchGleif(q, euCountry) : [];
     } else if (registry === "FR") {
       hits = q.length >= 3 ? await searchFrance(q) : [];
     } else if (registry === "NO") {

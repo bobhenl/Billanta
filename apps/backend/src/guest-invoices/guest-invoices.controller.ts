@@ -18,7 +18,13 @@ const LOOKUP_GLOBAL_DAILY = Number(process.env.GUEST_LOOKUP_DAILY_LIMIT ?? 2000)
 /** PDFs rendered at the same time; more get a 503 instead of queueing up. */
 const PDF_CONCURRENCY = 4;
 
-const aiBodySchema = z.object({ text: z.string().trim().min(3).max(1500), vatPayer: z.boolean().default(false) });
+const aiBodySchema = z.object({
+  text: z.string().trim().min(3).max(1500),
+  vatPayer: z.boolean().default(false),
+  // The form's supplier country and page language: the AI follows the visitor's country, not always CZ.
+  country: z.string().trim().regex(/^[A-Za-z]{2}$/).optional(),
+  locale: z.string().trim().max(10).optional(),
+});
 
 /**
  * PUBLIC, unauthenticated "make an invoice without an account" endpoint.
@@ -69,7 +75,7 @@ export class GuestInvoicesController {
     // Counted before the call: a failed or slow request still used a try.
     this.aiTotal++;
     this.aiUses.set(visitor, (this.aiUses.get(visitor) ?? 0) + 1);
-    const result = await this.ai.suggestGuestInvoice(parsed.data.text, parsed.data.vatPayer);
+    const result = await this.ai.suggestGuestInvoice(parsed.data.text, parsed.data.vatPayer, { country: parsed.data.country, locale: parsed.data.locale });
     return { ...result, remaining: this.aiQuota(visitor).remaining };
   }
 

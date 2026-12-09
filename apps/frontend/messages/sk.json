@@ -1726,7 +1726,8 @@
         },
         "step3": {
           "title": "Vyskúšajte to",
-          "body": "Opýtajte sa napríklad: „Ktoré faktúry sú po splatnosti?“ alebo „Priprav faktúru pre firmu Novák s.r.o. za 10 hodín konzultácií.“ Koncept potom nájdete vo faktúrach so stavom Čaká na kontrolu."
+          "body": "Opýtajte sa napríklad: „Ktoré faktúry sú po splatnosti?“ alebo „Priprav faktúru pre firmu Novák s.r.o. za 10 hodín konzultácií.“ Koncept potom nájdete vo faktúrach so stavom Čaká na kontrolu.",
+          "bodyGeneric": "Opýtajte sa napríklad: „Ktoré faktúry sú po splatnosti?“ alebo „Priprav faktúru pre firmu {customer} za 10 hodín konzultácií.“ Koncept potom nájdete vo faktúrach so stavom Čaká na kontrolu."
         },
         "can": {
           "title": "Čo asistent môže",
@@ -1895,7 +1896,8 @@
         "ai_provider_unavailable": "Kľúč sa teraz nepodarilo overiť, skúste to o chvíľu.",
         "not_allowed": "Nastavenia AI môže meniť len vlastník alebo správca firmy.",
         "save_failed": "Uloženie sa nepodarilo."
-      }
+      },
+      "apiExampleGeneric": "faktúra pre {customer}, {idLabel} {idValue}, 3 hodiny konzultácie po {price}"
     },
     "backToSettings": "Späť na nastavenia",
     "hub": {
@@ -3226,7 +3228,8 @@
         "portal_link": "odkaz na klientsky portál (ak je zapnutý)"
       },
       "whereUsed": "Funguje v predmete, texte a podpise e-mailov a v poznámkach nad a pod položkami dokladu. Neznáma premenná zostane, ako je napísaná.",
-      "numberHint": "Premenná s číselnou hodnotou (napr. 3,4) sa dá použiť aj vo vzorcoch vlastných polí faktúry."
+      "numberHint": "Premenná s číselnou hodnotou (napr. 3,4) sa dá použiť aj vo vzorcoch vlastných polí faktúry.",
+      "builtinCustomerId": "{idLabel} zákazníka"
     },
     "integrations": {
       "title": "Integrácie",
@@ -3585,7 +3588,8 @@
         "lead": "Voliteľné, ale odporúčané: prenesiete aj kontakty, ktorým ste zatiaľ nefakturovali.",
         "upload": "Nahrať kontakty (CSV)",
         "done": "Hotovo – nových: {created}, doplnených: {updated}",
-        "skipped": "{count, plural, one {# riadok sa nepodarilo použiť} few {# riadky sa nepodarilo použiť} other {# riadkov sa nepodarilo použiť}}."
+        "skipped": "{count, plural, one {# riadok sa nepodarilo použiť} few {# riadky sa nepodarilo použiť} other {# riadkov sa nepodarilo použiť}}.",
+        "hintGeneric": "Kontakty sa párujú podľa identifikačného čísla ({idLabel}), bez neho podľa názvu. Existujúce kontakty sa doplnia, nič sa nezmaže. Krok môžete preskočiť: import faktúr chýbajúcich odberateľov založí sám."
       },
       "step3": {
         "title": "Faktúry",
@@ -8409,7 +8413,12 @@
         "failed": "Text sa nepodarilo spracovať. Skúste ho napísať inak."
       },
       "tapToSpeak": "Stlačte a hovorte",
-      "noSpeech": "Váš prehliadač diktovanie nepodporuje (napríklad Firefox). Napíšte to do poľa a kliknite na Vyplniť."
+      "noSpeech": "Váš prehliadač diktovanie nepodporuje (napríklad Firefox). Napíšte to do poľa a kliknite na Vyplniť.",
+      "placeholderGeneric": {
+        "hours": "Napr. „faktúra pre {customer}, {idLabel} {idValue}, 12 hodín konzultácií po {price}, splatnosť 14 dní“",
+        "goods": "Napr. „30 hrnčekov po {price} pre {customer}, splatnosť 7 dní“",
+        "project": "Napr. „návrh loga za {price2} pre {customer}, {idLabel} {idValue}, splatnosť 30 dní“"
+      }
     },
     "showcase": {
       "title": "S účtom zdarma toho viete viac",

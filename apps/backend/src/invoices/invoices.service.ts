@@ -48,6 +48,8 @@ import { AiService, type InvoiceSuggestion } from "../ai/ai.service";
 import { EetService, type EetPaymentResult } from "../eet/eet.service";
 import { transcribeVoiceNote } from "../ai/voice-transcription";
 import type { NotificationEvent } from "../notifications/notification-prefs";
+import type { EmailLocale } from "../email/email-render";
+import { draftNotice } from "./draft-notice";
 import type { CreateInvoiceDto, ListInvoicesQuery, UpdateInvoiceDto } from "./dto/create-invoice.dto";
 import type { CreateInvoiceDraftDto } from "./dto/create-invoice-draft.dto";
 import { InvoicePdfService } from "./invoice-pdf.service";
@@ -382,8 +384,15 @@ export class InvoicesService {
   }
 
   /** Settings → Notifikace for one invoice event (fire-and-forget). */
-  private ping(invoice: typeof schema.invoices.$inferSelect, kind: NotificationEvent, title: string, body?: string) {
-    this.notifications?.notify(invoice.tenantId, kind, { title, body, link: `/invoices/${invoice.id}` });
+  /** `title` as a function is worded in the company's language (cs / sk / en) once the notification knows it. */
+  private ping(
+    invoice: typeof schema.invoices.$inferSelect,
+    kind: NotificationEvent,
+    title: string | ((locale: EmailLocale) => { title: string; body?: string }),
+    body?: string,
+  ) {
+    const link = `/invoices/${invoice.id}`;
+    this.notifications?.notify(invoice.tenantId, kind, typeof title === "function" ? (locale) => ({ ...title(locale), link }) : { title, body, link });
   }
 
   /**
@@ -751,7 +760,7 @@ export class InvoicesService {
         .where(eq(schema.invoiceTemplates.id, dto.template_id));
     }
     await this.log(db, invoice, "created");
-    if (opts.review) this.ping(invoice, "draft_ready", "Nový návrh faktury ke kontrole");
+    if (opts.review) this.ping(invoice, "draft_ready", (l) => draftNotice(l, "review"));
     return invoice;
   }
 
@@ -1761,12 +1770,7 @@ export class InvoicesService {
       );
     }
 
-    this.ping(
-      invoice,
-      "draft_ready",
-      "Nový návrh faktury ke kontrole",
-      dto.extracted_data.counterparty_name_raw ? `Odběratel: ${dto.extracted_data.counterparty_name_raw}` : undefined,
-    );
+    this.ping(invoice, "draft_ready", (l) => draftNotice(l, "review", dto.extracted_data.counterparty_name_raw));
     return invoice;
   }
 
@@ -1866,7 +1870,7 @@ export class InvoicesService {
       vatRate: null,
       sortOrder: 0,
     });
-    this.ping(invoice, "draft_ready", "Nový návrh faktury z platby PayPal", payment.payerName ? `Odběratel: ${payment.payerName}` : undefined);
+    this.ping(invoice, "draft_ready", (l) => draftNotice(l, "paypal", payment.payerName));
     return invoice;
   }
 
@@ -1958,7 +1962,7 @@ export class InvoicesService {
         })),
       );
     }
-    this.ping(invoice, "draft_ready", "Nový návrh faktury ke kontrole", suggestion.customer.name ? `Odběratel: ${suggestion.customer.name}` : undefined);
+    this.ping(invoice, "draft_ready", (l) => draftNotice(l, "review", suggestion.customer.name));
     return invoice;
   }
 

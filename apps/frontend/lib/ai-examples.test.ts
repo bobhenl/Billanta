@@ -1,7 +1,7 @@
 // Run with `pnpm --filter @faktur/frontend test` (node --test, scripts/test-alias.mjs).
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { aiPromptExample } from './ai-examples';
+import { aiExampleFor, aiPromptExample } from './ai-examples';
 
 describe('AI prompt example by country', () => {
   it('gives an Irish company an Irish customer, the VAT number and VIES', () => {
@@ -37,5 +37,16 @@ describe('AI prompt example by country', () => {
     const us = aiPromptExample('US', 'en');
     assert.equal(us.idLabel, 'EIN');
     assert.notEqual(us.check, 'vies');
+  });
+});
+
+describe('aiExampleFor (settings and guest form examples)', () => {
+  it('keeps the Czech and Slovak texts for CZ / SK and gives everyone else their own customer and ID', () => {
+    assert.equal(aiExampleFor('CZ', 'cs'), null);
+    assert.equal(aiExampleFor('sk', 'sk'), null);
+    assert.match(aiExampleFor('IE', 'en')!.idValue, /^IE/);
+    assert.match(aiExampleFor('DE', 'en')!.idValue, /^DE/);
+    assert.equal(aiExampleFor('JP', 'ja')!.idLabel, '登録番号');
+    for (const c of ['IE', 'DE', 'JP']) assert.doesNotMatch(aiExampleFor(c, 'en')!.customer, /Novák/);
   });
 });

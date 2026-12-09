@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { ArrowLeft, Check, ShieldAlert, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { settingsGate } from '@/components/settings-gate';
+import { aiExampleFor } from '@/lib/ai-examples';
 import { publicApiBase } from '@/lib/public-api';
+import { fetchTaxCountry } from '@/lib/tenant';
 import { CopyBlock } from './copy-block';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,6 +24,8 @@ export default async function McpGuidePage() {
   if (gate) return gate;
   const t = await getTranslations('settings.apiKeys.mcp');
   const tKeys = await getTranslations('settings.apiKeys');
+  // The sample customer comes from the company's own country (a Czech s.r.o. only in CZ / SK).
+  const example = aiExampleFor(await fetchTaxCountry(), await getLocale());
 
   const url = `${publicApiBase()}/api/v1/mcp`;
   const copy = { copyLabel: tKeys('reveal.copy'), copiedLabel: tKeys('reveal.copied') };
@@ -94,7 +98,7 @@ export default async function McpGuidePage() {
             {step(3)}
             <div className="min-w-0 flex-1">
               <h2 className="font-bold">{t('step3.title')}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{t('step3.body')}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{example ? t('step3.bodyGeneric', { customer: example.customer }) : t('step3.body')}</p>
             </div>
           </div>
         </section>

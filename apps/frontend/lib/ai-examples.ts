@@ -1,4 +1,4 @@
-import { countryPack, localized, samplePrice, sampleNames, sampleTaxId } from '@faktur/cz-compliance';
+import { countryPack, isLegacyCountry, localized, samplePrice, sampleNames, sampleTaxId } from '@faktur/cz-compliance';
 
 /**
  * Values for the "describe the invoice" box's example text outside CZ / SK
@@ -41,4 +41,9 @@ export function aiPromptExample(country: string, locale: string): AiPromptExampl
     price: number(samplePrice(150, pack.currency)),
     price2: number(samplePrice(450, pack.currency)),
   };
+}
+
+/** The example for a company of this country, or null for CZ / SK, which keep their hand-written Czech and Slovak texts. */
+export function aiExampleFor(country: string, locale: string): AiPromptExample | null {
+  return isLegacyCountry(country.trim().toUpperCase()) ? null : aiPromptExample(country, locale);
 }

@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { Banner } from '@/components/banner';
 import { toast } from '@/components/toaster';
 import { Link, useRouter } from '@/i18n/navigation';
+import { payoutPlatformsFor } from '@/lib/country-ui';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 import { recordSelfBilled } from './actions';
@@ -70,7 +71,19 @@ const KNOWN_ERRORS = [
   'payout_draft_not_pending'
 ] as const;
 
-export function PayoutImporter({ canImport, canRecord, pending }: { canImport: boolean; canRecord: boolean; pending: PendingSelfBilled[] }) {
+export function PayoutImporter({
+  canImport,
+  canRecord,
+  pending,
+  country
+}: {
+  canImport: boolean;
+  canRecord: boolean;
+  pending: PendingSelfBilled[];
+  /** The company's tax country: Herohero and Forendors are offered in CZ / SK only. */
+  country: string;
+}) {
+  const platforms = payoutPlatformsFor(PLATFORMS, country);
   const t = useTranslations('settings.payoutImports');
   const format = useFormatter();
   const router = useRouter();
@@ -143,7 +156,7 @@ export function PayoutImporter({ canImport, canRecord, pending }: { canImport: b
         <section className="rounded-xl border border-border bg-card p-4 sm:p-5">
           <h2 className="text-sm font-bold">{t('platformLabel')}</h2>
           <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label={t('platformLabel')}>
-            {PLATFORMS.map((p) => (
+            {platforms.map((p) => (
               <button
                 key={p.id}
                 type="button"

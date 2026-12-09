@@ -59,11 +59,11 @@ describe('features', () => {
   });
 
   it('keeps Fio, the accountant directory and the CZ/SK import apps to CZ and SK', () => {
-    const czSkOnly = { fioBank: true, accountantDirectory: true, czSkImportSources: true };
+    const czSkOnly = { fioBank: true, accountantDirectory: true, czSkImportSources: true, czSkPayoutPlatforms: true };
     expect(countryFeatures('CZ')).toMatchObject(czSkOnly);
     expect(countryFeatures('SK')).toMatchObject(czSkOnly);
-    for (const code of ['IE', 'JP', 'US', 'CH']) {
-      expect(countryFeatures(code)).toMatchObject({ fioBank: false, accountantDirectory: false, czSkImportSources: false });
+    for (const code of ['IE', 'DE', 'JP', 'US', 'CH']) {
+      expect(countryFeatures(code)).toMatchObject({ fioBank: false, accountantDirectory: false, czSkImportSources: false, czSkPayoutPlatforms: false });
     }
   });
 

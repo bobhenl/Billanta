@@ -149,7 +149,7 @@ export function ContactEditor({
   // ARES hits at once, the slow Slovak name search appended when it answers.
   const fetchRegistry = (part: RegistryPart) => async (q: string): Promise<TypeaheadGroup<AresPrefill>[]> => {
     if (part === 'slow' && !hasSlowRegistryPart(q, effectiveRegistry)) return [];
-    const { ares } = await fetchContactSearch(q, effectiveRegistry, part);
+    const { ares } = await fetchContactSearch(q, effectiveRegistry, part, form.addressCountry);
     return [{ label: t('registryResults'), items: ares }];
   };
   const pickRegistry = (a: AresPrefill) => {
