@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterListings, saveListingSchema, type PublicListing } from "./listing";
+import { filterListings, listingEligible, listingForCountry, saveListingSchema, type PublicListing } from "./listing";
 
 const base = {
   displayName: "  Účetnictví   Novák ",
@@ -20,9 +20,8 @@ describe("saveListingSchema", () => {
     expect(v.bio).toBeNull();
   });
 
-  it("needs a region or remote work", () => {
-    expect(saveListingSchema.safeParse({ ...base, regions: [] }).success).toBe(false);
-    expect(saveListingSchema.safeParse({ ...base, regions: [], remote: true }).success).toBe(true);
+  it("leaves the region rule to the company's country", () => {
+    expect(saveListingSchema.safeParse({ ...base, regions: [] }).success).toBe(true);
   });
 
   it("needs a way to make contact", () => {
@@ -38,6 +37,30 @@ describe("saveListingSchema", () => {
   });
 });
 
+describe("listingForCountry", () => {
+  const values = saveListingSchema.parse(base);
+  const noRegion = saveListingSchema.parse({ ...base, regions: [] });
+
+  it("keeps the IČO and region rules for Czech and Slovak companies", () => {
+    expect(listingForCountry(values, { country: "CZ", ico: null })).toEqual({ ok: false, error: "ico_required" });
+    expect(listingForCountry(noRegion, { country: "SK", ico: "12345678" })).toEqual({ ok: false, error: "region_required" });
+    expect(listingForCountry({ ...noRegion, remote: true }, { country: "SK", ico: "12345678" }).ok).toBe(true);
+    expect(listingForCountry(values, { country: "CZ", ico: "12345678" })).toEqual({ ok: true, values });
+  });
+
+  it("lists a company elsewhere without an IČO and without Czech regions", () => {
+    expect(listingForCountry(noRegion, { country: "AU", ico: null })).toEqual({ ok: true, values: noRegion });
+    const result = listingForCountry(values, { country: "de", ico: null });
+    expect(result.ok && result.values.regions).toEqual([]);
+  });
+
+  it("tells the settings page who may submit", () => {
+    expect(listingEligible({ country: "CZ", ico: null })).toBe(false);
+    expect(listingEligible({ country: "CZ", ico: "12345678" })).toBe(true);
+    expect(listingEligible({ country: "US", ico: null })).toBe(true);
+  });
+});
+
 const listing = (over: Partial<PublicListing>): PublicListing => ({
   id: over.name ?? "x",
   name: "x",
@@ -50,6 +73,7 @@ const listing = (over: Partial<PublicListing>): PublicListing => ({
   contactEmail: "a@b.cz",
   website: null,
   profileSlug: null,
+  country: "CZ",
   ...over,
 });
 
@@ -70,6 +94,13 @@ describe("filterListings", () => {
   it("matches a region directly or through remote work in the same country", () => {
     expect(names(filterListings(all, { region: "CZ-64" }))).toEqual(["brno", "online-cz", "online-any"]);
     expect(names(filterListings(all, { region: "SK-KI" }))).toEqual(["online-any", "ba"]);
+  });
+
+  it("filters by the company's country, ignoring malformed codes", () => {
+    const sydney = listing({ name: "syd", country: "AU", remote: true });
+    expect(names(filterListings([...all, sydney], { country: "au" }))).toEqual(["syd"]);
+    expect(names(filterListings([...all, sydney], { country: "CZ" }))).toEqual(names(all));
+    expect(names(filterListings([...all, sydney], { country: "AUS" }))).toEqual(names([...all, sydney]));
   });
 
   it("combines region and service", () => {

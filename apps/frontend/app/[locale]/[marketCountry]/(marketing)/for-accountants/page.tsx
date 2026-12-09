@@ -46,15 +46,18 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
     q,
     a: a.replace('{welcome}', String(credits.welcome)).replace('{reward}', String(credits.reward))
   }));
-  // The export lines name EPO, eDane, ISDOC and Pohoda, which only Czech and Slovak firms get; anyone
-  // else reads the CSV and UBL exports instead. The FAQPage data quotes the answer the server renders.
+  // The export lines name EPO, eDane, ISDOC and Pohoda, and the town pages exist, for Czech and Slovak
+  // firms only; anyone else reads the CSV and UBL exports and the directory of their own country.
+  // The FAQPage data quotes the variant of the locale's default country.
   const tc = await getTranslations('featureCountry.pages.accountants');
   const { defaultCountry } = pricingCountries(locale);
   const EXPORTS_FAQ = 3;
-  const faqForLd = isHomeCountry(defaultCountry) ? faq : faq.map((f, i) => (i === EXPORTS_FAQ ? { ...f, a: tc('exportsAnswer') } : f));
-  const faqShown = faq.map((f, i) =>
-    i === EXPORTS_FAQ ? { ...f, a: <ByCountry defaultCountry={defaultCountry} home={f.a} abroad={tc('exportsAnswer')} /> } : f
-  );
+  const abroadFaq = tc.raw('faq') as Record<string, string | { q: string; a: string }>;
+  const faqAbroad = faq.map((f, i) => {
+    const other = i === EXPORTS_FAQ ? tc('exportsAnswer') : abroadFaq[i];
+    return typeof other === 'string' ? { ...f, a: other } : (other ?? f);
+  });
+  const faqForLd = isHomeCountry(defaultCountry) ? faq : faqAbroad;
   const mailto = CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('shapeCta.mailSubject'))}` : null;
   const signup = { href: '/signup?for=accountant', label: t('cta') };
 
@@ -82,8 +85,8 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
           icon,
           title: t(`benefits.${key}.title`),
           body:
-            key === 'exports' ? (
-              <ByCountry defaultCountry={defaultCountry} home={t('benefits.exports.body')} abroad={tc('exports')} />
+            key === 'exports' || key === 'directory' ? (
+              <ByCountry defaultCountry={defaultCountry} home={t(`benefits.${key}.body`)} abroad={tc(key)} />
             ) : (
               t(`benefits.${key}.body`, { welcome: credits.welcome, reward: credits.reward })
             )
@@ -91,10 +94,21 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
       />
 
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-primary">
-        <Link href="/invoicing" className="inline-flex items-center gap-1.5 hover:underline">
-          {t('directoryCta.example')}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        <ByCountry
+          defaultCountry={defaultCountry}
+          home={
+            <Link href="/invoicing" className="inline-flex items-center gap-1.5 hover:underline">
+              {t('directoryCta.example')}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          }
+          abroad={
+            <Link href="/accountants" className="inline-flex items-center gap-1.5 hover:underline">
+              {tc('directoryLink')}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          }
+        />
         <Link href="/partners" className="inline-flex items-center gap-1.5 hover:underline">
           {t('partnersLink')}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -102,7 +116,12 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
       </div>
 
       <SectionTitle title={t('stepsTitle')} />
-      <NumberedSteps steps={STEPS.map((key) => ({ title: t(`steps.${key}.title`), body: t(`steps.${key}.body`) }))} />
+      <NumberedSteps
+        steps={STEPS.map((key) => ({
+          title: t(`steps.${key}.title`),
+          body: key === 'program' ? <ByCountry defaultCountry={defaultCountry} home={t('steps.program.body')} abroad={tc('program')} /> : t(`steps.${key}.body`)
+        }))}
+      />
 
       <NextPages
         title={tLearn('nextTitle')}
@@ -113,7 +132,7 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
         }))}
       />
 
-      <FaqList title={t('faqTitle')} faq={faqShown} />
+      <ByCountry defaultCountry={defaultCountry} home={<FaqList title={t('faqTitle')} faq={faq} />} abroad={<FaqList title={t('faqTitle')} faq={faqAbroad} />} />
 
       {/* The credit rules matter to few readers, so they stay folded. */}
       <details className="mt-4 rounded-xl border border-border bg-card p-4">

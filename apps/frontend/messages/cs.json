@@ -3507,7 +3507,8 @@
           "eshop": "E-shopy a obchod",
           "cleaning": "Úklid a údržba",
           "other": "Ostatní služby"
-        }
+        },
+        "byCountry": "Vaše firma se v katalogu zobrazí podle země a oboru. Stránky obcí máme jen pro Česko a Slovensko."
       }
     },
     "import": {
@@ -12710,6 +12711,11 @@
         "ico_required": "Nejdřív doplňte IČO firmy v Nastavení → Firma.",
         "generic": "Žádost se nepodařilo odeslat. Zkuste to prosím znovu."
       }
+    },
+    "abroad": {
+      "lead": "Účetní a účetní kanceláře, které pracují s Billantou. Vyberte službu a ozvěte se jim napřímo.",
+      "empty": "Pro zemi {country} tu zatím žádnou účetní nemáme. Jste tam účetní? Buďte první.",
+      "emptyCta": "Zapsat se jako účetní"
     }
   },
   "companyLookup": {
@@ -13669,7 +13675,15 @@
         "Nebo výdajový paušál procentem z příjmů a odhad daně a pojištění přímo v aplikaci.",
         "Na Slovensku paušálne výdavky a odhad dane a odvodov pro SZČO.",
         "Konkrétní situaci si vždy ověřte u účetní, rádi s ní fakturační data sdílíte přímo z Billanty."
-      ]
+      ],
+      "abroad": {
+        "title": "Mějte přehled o limitech",
+        "body": "Billanta ukazuje, kolik jste letos vyfakturovali, takže vidíte, kdy se blížíte k limitu pro DPH nebo daně ve vaší zemi.",
+        "points": [
+          "Jaký daňový režim se vám hodí, záleží na pravidlech vaší země.",
+          "Svou situaci si vždy ověřte s účetní, která vidí vaše fakturační data přímo v Billantě."
+        ]
+      }
     },
     "linksTitle": "K přečtení dál",
     "links": {
@@ -13708,7 +13722,13 @@
         "q": "Jak získám promo kód pro své sledující?",
         "a": "Napište nám. Kódy vydáváme sami, po domluvě na podmínkách, a pak už je stačí sdílet, třeba jako QR kód z této stránky."
       }
-    ]
+    ],
+    "faqAbroad": {
+      "1": {
+        "q": "Můžu zahraniční agentuře fakturovat v jiné měně?",
+        "a": "Ano, pokud se tak domluvíte. Měnu vybíráte u každé faktury. Jaký kurz chtějí pro daně pravidla vaší země, vám řekne účetní."
+      }
+    }
   },
   "events": {
     "seoTitle": "Billanta pro meetupy, coworkingy a komunity",
@@ -13933,7 +13953,10 @@
       ],
       "mailSubject": "Billanta pro náš kurz",
       "contactTitle": "Získejte kód pro další kurz",
-      "contactBody": "Napište nám, kdy kurz začíná a kolik má účastníků. Kód, plakát a lekce pošleme před první hodinou."
+      "contactBody": "Napište nám, kdy kurz začíná a kolik má účastníků. Kód, plakát a lekce pošleme před první hodinou.",
+      "abroad": {
+        "lead": "Pro rekvalifikační kurzy, programy pro začínající podnikatele a inkubátory. Účastníci vystaví první fakturu ještě během kurzu, zdarma, s kódem, který rozdáte na první lekci."
+      }
     },
     "coworkings": {
       "eyebrow": "Pro coworkingy",
@@ -14236,7 +14259,12 @@
       ],
       "mailSubject": "Billanta pro zákazníky našeho hostingu",
       "contactTitle": "Získejte kód pro své zákazníky",
-      "contactBody": "Napište nám o svém hostingu a zákaznících. Pošleme kód, QR a krátký text, který můžete použít."
+      "contactBody": "Napište nám o svém hostingu a zákaznících. Pošleme kód, QR a krátký text, který můžete použít.",
+      "abroad": {
+        "faq": {
+          "0": "Ne. Vítáme každý herní, webový nebo VPS hosting, jehož zákazníci podnikají."
+        }
+      }
     },
     "sellers": {
       "eyebrow": "Pro e-shopové platformy",
@@ -14298,7 +14326,13 @@
       ],
       "mailSubject": "Billanta pro naše obchodníky",
       "contactTitle": "Získejte kód pro své obchodníky",
-      "contactBody": "Napište nám o své platformě a obchodnících. Pošleme kód, QR a krátký text, který můžete použít."
+      "contactBody": "Napište nám o své platformě a obchodnících. Pošleme kód, QR a krátký text, který můžete použít.",
+      "abroad": {
+        "faq": {
+          "0": "Pro e-shopové platformy, marketplacy, platební brány, e-commerce agentury a další, kdo pracuje s obchodníky."
+        },
+        "selling": "Prodej do zahraničí znamená faktury v cizí měně a správný kurz pro DPH."
+      }
     }
   },
   "adminPosters": {
@@ -15216,7 +15250,11 @@
         },
         "contacts": {
           "title": "Kontakty z registru",
-          "body": "Nového zákazníka přidáte podle IČO, údaje se načtou z registru. Žádné přepisování."
+          "body": "Nového zákazníka přidáte podle IČO, údaje se načtou z registru. Žádné přepisování.",
+          "abroad": {
+            "title": "Kontakty zadáte jednou",
+            "body": "Zákazníka zadáte jednou a jeho údaje se doplní do každé další faktury. Žádné přepisování."
+          }
         },
         "tailored": {
           "title": "Aplikace na míru roli",
@@ -15939,6 +15977,11 @@
       "eshop": "Malé e-shopy a obchody – od rukodělných výrobků po specializované zboží.",
       "cleaning": "Úklidové firmy, údržba domů a zahrad, mytí oken a další služby kolem domu.",
       "other": "Další živnostníci a firmy, kteří se do ostatních oborů nevešli."
+    },
+    "abroad": {
+      "lead": "Firmy a podnikatelé, kteří fakturují s {site} a sami se rozhodli zobrazit v katalogu. Hledejte podle země a oboru.",
+      "empty": "Pro zemi {country} zatím v katalogu nikdo není. Fakturujete s Billantou? Buďte první: zapněte si zobrazení v katalogu v Nastavení → Veřejný profil.",
+      "emptyTrade": "Pro zemi {country} v tomto oboru zatím nikdo není. Fakturujete s Billantou? Zapněte si zobrazení v katalogu."
     }
   },
   "invoiceTemplates": {
@@ -19535,13 +19578,6 @@
     "guidesHint": "Daň z kryptoměn podle zemí"
   },
   "countryAware": {
-    "accountants": {
-      "lead": "Účetní a účetní kanceláře, které pracují s Billantou. Zatím všechny sídlí v Česku a na Slovensku, mnohé ale pracují i na dálku. Vyberte službu a ozvěte se jim napřímo."
-    },
-    "directory": {
-      "otherTitle": "Zatím jen české a slovenské firmy",
-      "otherBody": "Katalog uvádí firmy registrované v Česku a na Slovensku. Fakturovat z Billanty můžete i ve své zemi – katalog přijde, až se otevře dalším zemím."
-    },
     "templates": {
       "legacyTitle": "Vzory faktur – {country}",
       "legacyLead": "Vzory na této stránce vycházejí z práva jiné země. Verze pro zemi {country} je v příslušném jazyce.",
@@ -20219,9 +20255,25 @@
     "pages": {
       "accountants": {
         "exports": "CSV faktur a výdajů a e-faktury UBL stáhnete bez přepisování.",
-        "exportsAnswer": "CSV faktur a výdajů pro jakýkoli účetní program a každou fakturu jako e-fakturu UBL (EN 16931)."
+        "exportsAnswer": "CSV faktur a výdajů pro jakýkoli účetní program a každou fakturu jako e-fakturu UBL (EN 16931).",
+        "directory": "Jakmile schválíme váš zápis v Profilu účetního, objeví se vaše kancelář v adresáři účetních pro vaši zemi.",
+        "program": "V Nastavení → Profil účetního vyplňte zápis do adresáře. Každý kontrolujeme ručně, pak vás firmy najdou v adresáři účetních.",
+        "directoryLink": "Projít adresář účetních",
+        "faq": {
+          "1": "Ano. Daňový poradce se do firmy klienta připojí stejně jako účetní, s rolí účetní, a má stejné exporty a přehledy. Partnerský program i zápis do adresáře fungují stejně.",
+          "4": {
+            "q": "Jak se dostanu do adresáře účetních?",
+            "a": "V Nastavení → Profil účetního vyplňte zápis do adresáře a odešlete ho. Každý zápis kontrolujeme ručně. Po schválení se vaše kancelář zobrazí v adresáři účetních pro vaši zemi."
+          }
+        }
       }
     }
+  },
+  "directoryCountry": {
+    "label": "Země",
+    "home": "{cz} a {sk}",
+    "showing": "Zobrazeno:",
+    "others": "Další země"
   },
   "countryTemplates": {
     "hubTitle": "Vzory faktur pro zemi {country}",

@@ -2,10 +2,13 @@ import type { Metadata } from 'next';
 import { ArrowRight, Briefcase, Euro, FileSignature, Globe2, Repeat, Scale } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AudienceHero, SectionTitle } from '@/components/audience-page';
+import { ByCountry } from '@/components/feature-country';
 import { CheckList } from '@/components/learn-page';
 import { contactMailto, faqLd, FaqList, IconCards } from '@/components/segment-page';
 import { ShareQr } from '@/components/share-qr';
 import { Link } from '@/i18n/navigation';
+import { isHomeCountry } from '@/lib/marketing-copy';
+import { pricingCountries } from '@/lib/pricing-caps';
 import { CALCULATORS, GUIDES, isPublishedIn } from '@/lib/public-tools';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
@@ -50,6 +53,18 @@ export default async function CreatorsPage({ params }: { params: Promise<{ local
   const t = await getTranslations('creators');
   const tTools = await getTranslations('tools');
   const faq = t.raw('faq') as { q: string; a: string }[];
+  // The flat-tax regimes and the Czech-agency question are Czech and Slovak; elsewhere a neutral version.
+  // The FAQPage data quotes the variant of the locale's default country.
+  const { defaultCountry } = pricingCountries(locale);
+  const faqAbroadById = t.raw('faqAbroad') as Record<string, { q: string; a: string }>;
+  const faqAbroad = faq.map((f, i) => faqAbroadById[i] ?? f);
+  const flatTax = (base: string) => (
+    <div>
+      <h2 className="text-xl font-bold tracking-tight">{t(`${base}.title`)}</h2>
+      <p className="mt-2 text-sm text-muted-foreground">{t(`${base}.body`)}</p>
+      <CheckList items={t.raw(`${base}.points`) as string[]} className="mt-4" />
+    </div>
+  );
   const mailto = contactMailto(t('partner.mailSubject'));
   const calculators = CALCULATORS.filter((c) => CALCULATOR_SLUGS.includes(c.slug) && isPublishedIn(c, locale));
   const guides = GUIDES.filter((g) => GUIDE_SLUGS.includes(g.slug) && isPublishedIn(g, locale));
@@ -68,7 +83,7 @@ export default async function CreatorsPage({ params }: { params: Promise<{ local
             [SITE_NAME, '/'],
             [t('title'), PATH]
           ]),
-          faqLd(faq)
+          faqLd(isHomeCountry(defaultCountry) ? faq : faqAbroad)
         ])}
       />
       <AudienceHero title={t('title')} lead={t('lead')} primary={{ href: '/signup', label: t('cta') }} secondary={{ href: '/demo', label: t('demo') }} />
@@ -77,11 +92,7 @@ export default async function CreatorsPage({ params }: { params: Promise<{ local
       <IconCards items={TOPICS.map(({ icon, key }) => ({ icon, title: t(`topics.${key}.title`), body: t(`topics.${key}.body`) }))} />
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
-        <div>
-          <h2 className="text-xl font-bold tracking-tight">{t('flatTax.title')}</h2>
-          <p className="mt-2 text-sm text-muted-foreground">{t('flatTax.body')}</p>
-          <CheckList items={t.raw('flatTax.points') as string[]} className="mt-4" />
-        </div>
+        <ByCountry defaultCountry={defaultCountry} home={flatTax('flatTax')} abroad={flatTax('flatTax.abroad')} />
         <div className="rounded-2xl border border-border bg-card p-6">
           <h2 className="text-lg font-bold tracking-tight">{t('linksTitle')}</h2>
           <ul className="mt-3 space-y-2 text-sm">
@@ -109,7 +120,7 @@ export default async function CreatorsPage({ params }: { params: Promise<{ local
         )}
       </div>
 
-      <FaqList title={t('faqTitle')} faq={faq} />
+      <ByCountry defaultCountry={defaultCountry} home={<FaqList title={t('faqTitle')} faq={faq} />} abroad={<FaqList title={t('faqTitle')} faq={faqAbroad} />} />
 
       <ShareQr className="mt-10" />
     </section>

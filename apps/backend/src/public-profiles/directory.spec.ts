@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { publicProfileSchema } from "../tenants/public-profile";
+import { directoryTownMissing, publicProfileSchema } from "../tenants/public-profile";
 import { filterDirectory, toDirectoryListing, type DirectoryRow } from "./directory";
 
 const row = (over: Partial<DirectoryRow> = {}): DirectoryRow => ({
@@ -19,10 +19,18 @@ describe("directory opt-in in publicProfileSchema", () => {
     expect(publicProfileSchema.parse({}).directory).toEqual({ enabled: false, trade: null, town: null });
   });
 
-  it("needs a trade and a town to list", () => {
+  it("needs a trade to list, and a town only where there are town pages", () => {
     expect(publicProfileSchema.safeParse({ directory: { enabled: true } }).success).toBe(false);
-    expect(publicProfileSchema.safeParse({ directory: { enabled: true, trade: "it" } }).success).toBe(false);
-    expect(publicProfileSchema.parse({ directory: { enabled: true, trade: "it", town: " Praha " } }).directory).toEqual({ enabled: true, trade: "it", town: "praha" });
+    const noTown = publicProfileSchema.parse({ directory: { enabled: true, trade: "it" } });
+    expect(noTown.directory).toEqual({ enabled: true, trade: "it", town: null });
+    expect(directoryTownMissing(noTown, "CZ")).toBe(true);
+    expect(directoryTownMissing(noTown, "sk")).toBe(true);
+    expect(directoryTownMissing(noTown, "DE")).toBe(false);
+    expect(directoryTownMissing(noTown, null)).toBe(false);
+    const praha = publicProfileSchema.parse({ directory: { enabled: true, trade: "it", town: " Praha " } });
+    expect(praha.directory).toEqual({ enabled: true, trade: "it", town: "praha" });
+    expect(directoryTownMissing(praha, "CZ")).toBe(false);
+    expect(directoryTownMissing(publicProfileSchema.parse({}), "CZ")).toBe(false);
   });
 
   it("rejects unknown trades and malformed towns", () => {
@@ -43,6 +51,11 @@ describe("toDirectoryListing", () => {
     expect(toDirectoryListing(row({ town: "Brno!" }))).toBeNull();
     expect(toDirectoryListing(row({ trade: "bakery" }))).toBeNull();
   });
+
+  it("keeps a company without a town (outside Czechia and Slovakia)", () => {
+    expect(toDirectoryListing(row({ town: null, country: "de" }))).toMatchObject({ slug: "novak", town: null, country: "DE" });
+    expect(toDirectoryListing(row({ town: "" }))).toMatchObject({ town: null });
+  });
 });
 
 describe("filterDirectory", () => {
@@ -53,6 +66,13 @@ describe("filterDirectory", () => {
     expect(filterDirectory(all, { trade: "it" }).map((l) => l.slug)).toEqual(["it-praha", "it-brno"]);
     expect(filterDirectory(all, { town: "BRNO" }).map((l) => l.slug)).toEqual(["novak", "it-brno"]);
     expect(filterDirectory(all, { trade: "it", town: "brno" }).map((l) => l.slug)).toEqual(["it-brno"]);
+  });
+
+  it("filters by country, with the trade", () => {
+    const berlin = toDirectoryListing(row({ slug: "it-berlin", trade: "it", town: null, country: "DE" }))!;
+    expect(filterDirectory([...all, berlin], { country: "de" }).map((l) => l.slug)).toEqual(["it-berlin"]);
+    expect(filterDirectory([...all, berlin], { country: "CZ", trade: "it" }).map((l) => l.slug)).toEqual(["it-praha", "it-brno"]);
+    expect(filterDirectory([...all, berlin], { country: "DEU" })).toEqual([]);
   });
 
   it("matches nothing for an unknown trade or town", () => {
