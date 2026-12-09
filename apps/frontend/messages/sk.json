@@ -18525,8 +18525,8 @@
     "more": "Viac o fakturácii v krajine {country}"
   },
   "countryLanding": {
-    "metaTitle": "Fakturácia v krajine {country}: {tax}, mena a náležitosti faktúry",
-    "metaDescription": "Čo musí obsahovať faktúra v krajine {country}, sadzby {tax}, čísla firiem a vzor faktúry v {currency}.",
+    "metaTitle": "Fakturačný program pre krajinu {country}: {tax} a náležitosti faktúry",
+    "metaDescription": "Fakturácia pre firmy v krajine {country}: faktúry v {currency} so sadzbami {tax}, povinné náležitosti a vzor faktúry. Začať môžete zadarmo, platené tarify od {price} mesačne.",
     "title": "Fakturácia v krajine {country}",
     "lead": "Zhrnutie pravidiel pre faktúry v krajine {country}: mena, sadzby {tax}, čísla, ktoré firma používa, a čo musí byť na každej faktúre. Nižšie je vzor faktúry s vymyslenými údajmi.",
     "glanceTitle": "Prehľad",
@@ -18642,8 +18642,17 @@
       "title": "Ďalšie informácie pre krajinu {country}",
       "vat": "Sadzby dane a kalkulačka",
       "invoice-requirements": "Čo musí obsahovať faktúra",
-      "tax-calendar": "Daňový kalendár"
-    }
+      "tax-calendar": "Daňový kalendár",
+      "compare": "Billanta a iné fakturačné aplikácie v krajine {country}"
+    },
+    "metaDescriptionFree": "Fakturácia pre firmy v krajine {country}: faktúry v {currency} so sadzbami {tax}, povinné náležitosti a vzor faktúry. Začať môžete zadarmo.",
+    "lookupRow": "Vyhľadanie odberateľa v Billante",
+    "priceTitle": "Koľko stojí Billanta v krajine {country}",
+    "priceFrom": "Začať môžete zadarmo. Platené tarify stoja od {price} mesačne pri ročnej platbe.",
+    "priceCharged": "Predplatné sa platí v {charge}. Vaše faktúry môžu byť v {currency}.",
+    "priceNotOnSale": "Platené tarify v krajine {country} zatiaľ nepredávame. Môžete používať bezplatný tarif.",
+    "pricingLink": "Všetky tarify a ceny",
+    "ctaSignup": "Začať fakturovať zadarmo"
   },
   "returnSummary": {
     "metaTitle": "Podklad pre priznanie k DPH",

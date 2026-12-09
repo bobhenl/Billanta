@@ -18508,8 +18508,8 @@
     "more": "More about invoicing in {country}"
   },
   "countryLanding": {
-    "metaTitle": "Invoicing in {country}: {tax}, currency and invoice rules",
-    "metaDescription": "What an invoice in {country} must show, the {tax} rates, business numbers and a sample invoice in {currency}.",
+    "metaTitle": "Invoicing software for {country}: {tax} and invoice rules",
+    "metaDescription": "Invoice app for businesses in {country}: invoices in {currency} with {tax} rates, what an invoice must show and a sample. Free to start, paid plans from {price} a month.",
     "title": "Invoicing in {country}",
     "lead": "A summary of the invoice rules in {country}: the currency, {tax} rates, the numbers a business uses and what every invoice must show. Below is a sample invoice with made-up details.",
     "glanceTitle": "At a glance",
@@ -18625,8 +18625,17 @@
       "title": "More about {country}",
       "vat": "Tax rates and calculator",
       "invoice-requirements": "What an invoice must contain",
-      "tax-calendar": "Tax calendar"
-    }
+      "tax-calendar": "Tax calendar",
+      "compare": "Billanta and other invoicing apps in {country}"
+    },
+    "metaDescriptionFree": "Invoice app for businesses in {country}: invoices in {currency} with {tax} rates, what an invoice must show and a sample. Free to start.",
+    "lookupRow": "Customer lookup in Billanta",
+    "priceTitle": "What Billanta costs in {country}",
+    "priceFrom": "You can start for free. Paid plans start at {price} a month, billed yearly.",
+    "priceCharged": "The subscription is billed in {charge}. Your invoices can be in {currency}.",
+    "priceNotOnSale": "Paid plans are not on sale in {country} yet. You can use the free plan.",
+    "pricingLink": "All plans and prices",
+    "ctaSignup": "Start invoicing for free"
   },
   "returnSummary": {
     "metaTitle": "VAT / GST return summary",

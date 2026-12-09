@@ -18508,8 +18508,8 @@
     "more": "Více o fakturaci v zemi {country}"
   },
   "countryLanding": {
-    "metaTitle": "Fakturace v zemi {country}: {tax}, měna a náležitosti faktury",
-    "metaDescription": "Co musí obsahovat faktura v zemi {country}, sazby {tax}, čísla firem a vzor faktury v {currency}.",
+    "metaTitle": "Fakturační program pro zemi {country}: {tax} a náležitosti faktury",
+    "metaDescription": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {tax}, povinné náležitosti a vzor faktury. Začít můžete zdarma, placené tarify od {price} měsíčně.",
     "title": "Fakturace v zemi {country}",
     "lead": "Shrnutí pravidel pro faktury v zemi {country}: měna, sazby {tax}, čísla, která firma používá, a co musí být na každé faktuře. Níže je vzor faktury se smyšlenými údaji.",
     "glanceTitle": "Přehled",
@@ -18625,8 +18625,17 @@
       "title": "Další informace pro zemi {country}",
       "vat": "Sazby daně a kalkulačka",
       "invoice-requirements": "Co musí obsahovat faktura",
-      "tax-calendar": "Daňový kalendář"
-    }
+      "tax-calendar": "Daňový kalendář",
+      "compare": "Billanta a jiné fakturační aplikace v zemi {country}"
+    },
+    "metaDescriptionFree": "Fakturace pro firmy v zemi {country}: faktury v {currency} se sazbami {tax}, povinné náležitosti a vzor faktury. Začít můžete zdarma.",
+    "lookupRow": "Vyhledání odběratele v Billantě",
+    "priceTitle": "Kolik stojí Billanta v zemi {country}",
+    "priceFrom": "Začít můžete zdarma. Placené tarify stojí od {price} měsíčně při roční platbě.",
+    "priceCharged": "Předplatné se platí v {charge}. Vaše faktury můžou být v {currency}.",
+    "priceNotOnSale": "Placené tarify v zemi {country} zatím neprodáváme. Můžete používat bezplatný tarif.",
+    "pricingLink": "Všechny tarify a ceny",
+    "ctaSignup": "Začít fakturovat zdarma"
   },
   "returnSummary": {
     "metaTitle": "Podklad pro přiznání k DPH",

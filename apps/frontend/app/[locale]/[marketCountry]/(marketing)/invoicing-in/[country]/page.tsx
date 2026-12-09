@@ -12,6 +12,7 @@ import { UsSalesTaxSection } from '@/components/public-tools/us-sales-tax';
 import { Link } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
 import { landingPath } from '@/lib/country-links';
+import { countryComparePath, countryHomeMetaVars, countryHomePrice, countryLookupRegistry } from '@/lib/country-home';
 import { demoEnabled } from '@/lib/demo';
 import { landingCountries } from '@/lib/open-countries';
 import { jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
@@ -37,6 +38,13 @@ import { cn } from '@/lib/utils';
  * the middle rung labelled from the hub's own title key.
  * The US page adds the sales-tax section (components/public-tools/us-sales-tax.tsx).
  * Below the links: the country's city pages (lib/cities), when it has any.
+ *
+ * This is the one indexable home of each country, so it also carries what
+ * Billanta itself means there (lib/country-home.ts): the price /pricing
+ * opens with for that country, the register the customer lookup asks, and
+ * the competitor comparison next to the country's other pages. The title
+ * and snippet name the country, its tax and that price, and depend on the
+ * country and locale only, not on the visitor's [marketCountry] variant.
  */
 type Params = { locale: string; country: string };
 
@@ -84,10 +92,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!code) return {};
   const t = await getTranslations({ locale, namespace: 'countryLanding' });
   const ts = await getTranslations({ locale, namespace: 'countrySample' });
-  const sample = countryInvoiceSample(code, isoToday(), contentLang(locale));
-  if (!sample) return {};
-  const v = texts(sample, locale, ts('taxFallback'));
-  return publicPageMetadata({ locale, path: `/invoicing-in/${segment}`, title: t('metaTitle', v), description: t('metaDescription', v) });
+  // Country and locale only, never the [marketCountry] variant: every variant gets the same title and snippet.
+  const meta = countryHomeMetaVars(code, locale, ts('taxFallback'), isoToday());
+  if (!meta) return {};
+  const { vars, descriptionKey } = meta;
+  return publicPageMetadata({ locale, path: `/invoicing-in/${segment}`, title: t('metaTitle', vars), description: t(descriptionKey, vars) });
 }
 
 export default async function InvoicingInCountry({ params }: { params: Promise<Params> }) {
@@ -98,6 +107,7 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
   const t = await getTranslations('countryLanding');
   const ts = await getTranslations('countrySample');
   const tHub = await getTranslations('countryHub');
+  const tRegistry = await getTranslations('registry');
   const today = isoToday();
   const sample = countryInvoiceSample(code, today, contentLang(locale));
   const pack = countryPack(code);
@@ -124,6 +134,8 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
     [t('currency'), `${currencyName} (${sample.currency})`],
     [t('taxRates', v), rates],
     ...(ids.length ? [[t('ids'), ids.join(', ')] as [string, ReactNode]] : []),
+    // The register the customer search of a company there asks first, labelled as in the app's own picker.
+    [t('lookupRow'), tRegistry(`options.${countryLookupRegistry(code)}`)],
     ...(sample.registrationThreshold ? [[t('registration', v), money(sample.registrationThreshold)] as [string, ReactNode]] : []),
     ...(pack.invoice.title ? [[t('docTitle'), ownAndEnglish(pack.invoice.title.standard)] as [string, ReactNode]] : []),
     ...glanceLanguage(pack, t('language'), (l) => languages.of(l) ?? l),
@@ -142,6 +154,8 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
     [t('dateFormat'), dateExample]
   ];
 
+  const price = countryHomePrice(code, locale);
+  const compare = countryComparePath(code);
   const deadlines = upcomingDeadlines(code, today);
   const calendar = toolCountries('tax-calendar').includes(code) ? countryToolPath('tax-calendar', code) : null;
 
@@ -236,15 +250,28 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
         ))}
       </ul>
 
-      {demoEnabled() && (
-        <Link href={`/demo?country=${code}`} className={cn(buttonClass.secondary, 'mt-8 px-5 py-2.5')}>
-          {t('ctaDemo', v)}
+      <h2 className="mt-12 text-xl font-bold tracking-tight">{t('priceTitle', v)}</h2>
+      <p className="mt-2 text-sm leading-relaxed">
+        {price.onSale ? t('priceFrom', { price: price.price }) : t('priceNotOnSale', v)}
+        {price.onSale && price.currency !== sample.currency && <> {t('priceCharged', { charge: price.currency, currency: sample.currency })}</>}{' '}
+        <Link href="/pricing" className="font-medium text-primary hover:underline">
+          {t('pricingLink')} →
+        </Link>
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/signup" className={cn(buttonClass.primary, 'px-5 py-2.5')}>
+          {t('ctaSignup')}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-      )}
+        {demoEnabled() && (
+          <Link href={`/demo?country=${code}`} className={cn(buttonClass.secondary, 'px-5 py-2.5')}>
+            {t('ctaDemo', v)}
+          </Link>
+        )}
+      </div>
 
       <div className="mt-12">
-        <CountryMoreLinks code={code} locale={locale} current={landingPath(code)} />
+        <CountryMoreLinks code={code} locale={locale} current={landingPath(code)} extra={compare ? [{ href: compare, label: t('more.compare', v) }] : []} />
       </div>
 
       <CountryCities code={code} country={v.country} />

@@ -1,15 +1,16 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { labelledCountryLinks } from '@/lib/country-links';
+import { labelledCountryLinks, type LabelledCountryLink } from '@/lib/country-links';
 import { countryInText } from '@/lib/tool-countries';
 
 /**
  * "More about <country>": plain, server-rendered links between the public
  * pages of one pack country (lib/country-links.ts), minus the page it sits
- * on. Nothing when there is no other page to point at.
+ * on, plus any `extra` links of the caller (the country page adds its
+ * competitor comparison). Nothing when there is no other page to point at.
  */
-export async function CountryMoreLinks({ code, locale, current }: { code: string; locale: string; current: string }) {
-  const links = (await labelledCountryLinks(code, locale)).filter((l) => l.href !== current);
+export async function CountryMoreLinks({ code, locale, current, extra = [] }: { code: string; locale: string; current: string; extra?: LabelledCountryLink[] }) {
+  const links = [...(await labelledCountryLinks(code, locale)), ...extra].filter((l) => l.href !== current);
   if (links.length === 0) return null;
   const t = await getTranslations('countryLanding.more');
   return (

@@ -10,7 +10,7 @@ import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES, REMINDERS, TEMPLATES } from '@
 import { RATE_SOURCES, SIMPLIFIED_REGIMES } from '@faktur/cz-compliance';
 import { ratePagePath, regimePagePath } from '@/lib/country-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
-import { landingCountries } from '@/lib/open-countries';
+import { countryHomeSitemapEntries } from '@/lib/country-home';
 import { foreignCitySitemapEntries } from '@/lib/cities/foreign-cities';
 import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
 import { SITE_URL } from '@/lib/site';
@@ -239,18 +239,9 @@ async function marketEntries(): Promise<MetadataRoute.Sitemap> {
  * /invoicing-in hub lists the same countries and 404s when there are none,
  * so it is listed under the same condition. The city pages below them
  * (foreignCitySitemapEntries) use the predicate their route uses, see
- * lib/cities/foreign-cities.ts.
+ * lib/cities/foreign-cities.ts. Built in lib/country-home.ts, where a test checks it.
  */
-function countryEntries(): MetadataRoute.Sitemap {
-  const locales = INDEXED_LOCALES.filter(isIndexedLocale);
-  const codes = landingCountries();
-  const paths = codes.length > 0 ? ['/invoicing-in', ...codes.map((c) => `/invoicing-in/${c.toLowerCase()}`)] : [];
-  return paths.flatMap((path) => {
-    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`]));
-    languages['x-default'] = `${SITE_URL}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0]}${path}`;
-    return locales.map((l) => ({ url: `${SITE_URL}/${l}${path}`, changeFrequency: 'monthly' as const, priority: 0.6, alternates: { languages } }));
-  });
-}
+const countryEntries = (): MetadataRoute.Sitemap => countryHomeSitemapEntries();
 
 /**
  * Blog posts come from the backend, so they ride on the first shard instead
