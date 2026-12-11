@@ -13,7 +13,7 @@ import type { AbstractIntlMessages } from 'next-intl';
  */
 
 /** Read only by server components; never sent to the browser. */
-const SERVER_ONLY = [
+export const SERVER_ONLY = [
   'legal',
   'featurePages',
   'featureCountry',
@@ -160,11 +160,18 @@ function trimTools(messages: AbstractIntlMessages): AbstractIntlMessages {
  * The parts of SERVER_ONLY namespaces that client components do read: the
  * country notes and the per-country comparison of /compare, the homepage
  * and /pricing switch with the visitor's country in the browser
- * (components/compare-country-scope.tsx, components/market-comparison.tsx).
+ * (components/compare-country-scope.tsx, components/market-comparison.tsx),
+ * and the notes for a teacher or reader from another country
+ * (components/schools-abroad.tsx, components/schools-country-note.tsx,
+ * components/blog-list.tsx). lib/client-messages.test.ts fails when a client
+ * component reads a key the public provider strips.
  */
 const CLIENT_PICKS: Record<string, string[]> = {
   comparePage: ['countryScope', 'market', 'brand', 'feature', 'notStated', 'verified'],
-  switchPage: ['countryScope']
+  switchPage: ['countryScope'],
+  schools: ['abroad', 'otherCountries', 'otherCountriesLink'],
+  schoolLessons: ['abroadNote'],
+  blog: ['countries', 'postCountryNote']
 };
 
 function addPicks(out: AbstractIntlMessages, messages: AbstractIntlMessages): AbstractIntlMessages {
