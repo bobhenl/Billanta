@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ArrowRight, FileSpreadsheet } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
+import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
@@ -24,6 +26,9 @@ export default async function SwitchHubPage({ params }: { params: Promise<{ loca
   setRequestLocale(locale);
   const t = await getTranslations('switchPage');
   const how = t.raw('how') as string[];
+  const tFaq = await getTranslations('pageFaq');
+  const apps = new Intl.ListFormat(intlLocale(locale), { type: 'conjunction' }).format(switchBrandsFor(locale).map((b) => b.name));
+  const faq = faqEntries(tFaq, 'switch', { apps });
 
   return (
     <section className="container py-12 sm:py-16">
@@ -34,7 +39,8 @@ export default async function SwitchHubPage({ params }: { params: Promise<{ loca
           breadcrumbLd(locale, [
             [SITE_NAME, '/'],
             [t('navTitle'), '/switch']
-          ])
+          ]),
+          faqLd(faq)
         ])}
       />
       <div className="max-w-2xl">
@@ -79,6 +85,10 @@ export default async function SwitchHubPage({ params }: { params: Promise<{ loca
           </li>
         ))}
       </ol>
+
+      <div className="max-w-3xl">
+        <FaqList title={tFaq('title')} faq={faq} />
+      </div>
 
       <SwitchCta className="mt-12" />
     </section>

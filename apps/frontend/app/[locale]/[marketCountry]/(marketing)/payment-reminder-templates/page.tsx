@@ -4,6 +4,9 @@ import { Link } from '@/i18n/navigation';
 import { AutoRemindersBox, ReminderTabs } from '@/components/public-tools/payment-reminder';
 import { ReminderGenerator } from '@/components/public-tools/reminder-generator';
 import { CountryOnly } from '@/components/marketing-country-gate';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
+import { contentLocale } from '@/i18n/locales';
+import { FEATURE_MIN_PLAN } from '@/lib/plans';
 import { templateLawCountry } from '@/lib/marketing-copy';
 import { isPublishedIn, REMINDERS } from '@/lib/public-tools';
 import { toolPageMetadata } from '@/lib/public-tool-meta';
@@ -15,7 +18,9 @@ import { SITE_URL } from '@/lib/site';
  * Hub of the payment reminder templates ("vzor upomínky"): the letters, the
  * generator with every letter published in this language, and the pitch
  * for automatic reminders. Like the other hubs it carries an ItemList and
- * no two-rung BreadcrumbList.
+ * no two-rung BreadcrumbList. The FAQ answers for the law country's rules
+ * (interest, the court route), so it shows only there, and only in cs, sk
+ * and en, where it is written rather than English fallback.
  */
 type Params = { locale: string };
 const HUB = { locales: routing.locales };
@@ -55,6 +60,9 @@ export default async function PaymentRemindersHub({ params }: { params: Promise<
   const tc = await getTranslations('countryAware.reminders');
   const law = templateLawCountry(locale);
   const hasPreAction = letters.some((x) => x.key === 'preAction');
+  const tFaq = await getTranslations('pageFaq');
+  const tPlan = await getTranslations('billing.planNames');
+  const faq = contentLocale(locale) === locale ? faqEntries(tFaq, 'paymentReminders', { plan: tPlan(FEATURE_MIN_PLAN.auto_reminders) }) : [];
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -70,7 +78,7 @@ export default async function PaymentRemindersHub({ params }: { params: Promise<
 
   return (
     <section className="container py-12 sm:py-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(itemList)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faq.length ? [itemList, faqLd(faq)] : itemList)} />
       <ReminderTabs />
       <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexTitle')}</h1>
       {/* The pre-action notice is a Czech court rule: elsewhere the lead and the list stop at the demand. */}
@@ -129,6 +137,14 @@ export default async function PaymentRemindersHub({ params }: { params: Promise<
           </CountryOnly>
         </div>
       </div>
+
+      {faq.length > 0 && (
+        <CountryOnly countries={[law]} defaultCountry={law}>
+          <div className="max-w-3xl">
+            <FaqList title={tFaq('title')} faq={faq} />
+          </div>
+        </CountryOnly>
+      )}
 
       <div className="mt-12">
         <AutoRemindersBox />

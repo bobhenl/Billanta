@@ -54,6 +54,17 @@ export function FaqAccordion({ faq, className }: { faq: { q: string; a: ReactNod
   );
 }
 
+type Translate = { (key: string, values?: Record<string, string | number>): string; raw(key: string): unknown };
+
+/**
+ * The `{ q, a }` list at `key`, each text run through ICU with `values`, so
+ * prices and plan limits come from the code and the page and its FAQPage
+ * data read the same strings.
+ */
+export function faqEntries(t: Translate, key: string, values?: Record<string, string | number>): { q: string; a: string }[] {
+  return (t.raw(key) as unknown[]).map((_, i) => ({ q: t(`${key}.${i}.q`, values), a: t(`${key}.${i}.a`, values) }));
+}
+
 export function faqLd(faq: { q: string; a: string }[]) {
   return {
     '@context': 'https://schema.org',

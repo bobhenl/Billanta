@@ -5733,7 +5733,8 @@
     "accountantsEmpty": "Zatiaľ sa sem nezapísal žiadny účtovník. Ak účtovníka hľadáte, Billanta mu sprístupní vaše doklady bez posielania e-mailov.",
     "accountantsJoin": "Ste účtovník v obci {name} alebo neďaleko? Zapíšte sa zadarmo →",
     "populationCz": "{count, plural, one {# obyvateľ} few {# obyvatelia} other {# obyvateľov}} (ČSÚ, k 1. 1. 2025).",
-    "populationSk": "{count, plural, one {# obyvateľ} few {# obyvatelia} other {# obyvateľov}} (ŠÚ SR, k 30. 6. 2025)."
+    "populationSk": "{count, plural, one {# obyvateľ} few {# obyvatelia} other {# obyvateľov}} (ŠÚ SR, k 30. 6. 2025).",
+    "expandListLabel": "Zobraziť zoznam"
   },
   "mobile": {
     "more": "Viac",
@@ -21539,6 +21540,354 @@
         "ro-micro": "daň mikropodnikov",
         "at-basispauschalierung": "Basispauschalierung",
         "gb-trading-allowance": "trading allowance"
+      }
+    }
+  },
+  "pageFaq": {
+    "title": "Časté otázky",
+    "forPartners": [
+      {
+        "q": "Ako funguje partnerský program Billanty?",
+        "a": "Vaša skupina dostane jeden kód s výhodou pre členov, napríklad obdobím zadarmo, zľavou alebo kreditom navyše. Zdieľate ho ako odkaz, QR kód alebo plagát a každý člen si sám založí firmu a začne fakturovať."
+      },
+      {
+        "q": "Čo získa partner Billanty?",
+        "a": "Kredit za každú firmu, ktorá cez váš kód začne platiť: štandardne až {reward} kreditov podľa jej prvej platby. Jeden kredit má hodnotu 1 Kč."
+      },
+      {
+        "q": "Vidí partner, čo jeho členovia fakturujú?",
+        "a": "Nie. Vidíte len, koľko ľudí sa cez váš kód zaregistrovalo a koľkí z nich platia, nie ich mená ani faktúry. Údaje každej firmy zostávajú súkromné."
+      },
+      {
+        "q": "Kto sa môže stať partnerom Billanty?",
+        "a": "Kurzy, coworkingy, komunity, služby pre cudzincov, školy, tvorcovia, organizátori podujatí, účtovníci, banky, hostingy a e-shopové platformy. Každý typ má vyššie vlastnú stránku s podrobnosťami."
+      },
+      {
+        "q": "Musíme Billantu sami používať, aby sme mohli byť partnerom?",
+        "a": "Nie. Ak ju používate, kredit môžete použiť na vlastné predplatné, a s väčšími skupinami sa dohodneme na inej odmene."
+      },
+      {
+        "q": "Ako začať s partnerstvom?",
+        "a": "Napíšte nám tlačidlom nižšie. Dohodneme s vami výhodu a pošleme kód, odkaz a plagát."
+      }
+    ],
+    "partners": [
+      {
+        "q": "Čo je adresár partnerov Billanty?",
+        "a": "Zoznam účtovníkov, bánk a nástrojov, ktoré s Billantou dobre fungujú. Každá karta vedie na web daného partnera."
+      },
+      {
+        "q": "Sú odkazy na partnerov partnerské?",
+        "a": "Áno. Za preklik alebo registráciu môžeme dostať odmenu, cenu pre vás to nemení."
+      },
+      {
+        "q": "Ako sa moja firma dostane medzi partnerov Billanty?",
+        "a": "Účtovníci a účtovné kancelárie sa zapisujú do adresára účtovníkov. O iných formách spolupráce sa dočítate na stránke partnerských programov, alebo nám napíšte."
+      },
+      {
+        "q": "Môžem dostať kredit za odporúčanie Billanty?",
+        "a": "Áno. Pozvať známych cez odkaz v Nastaveniach môže každá firma a kredity za platiacich klientov sú pre všetkých rovnaké."
+      }
+    ],
+    "accountants": [
+      {
+        "q": "Ako nájdem účtovníka, ktorý pracuje s Billantou?",
+        "a": "Vyberte službu, prípadne kraj, ak ho zoznam ponúka, a účtovníka kontaktujte priamo z jeho profilu."
+      },
+      {
+        "q": "Koľko stojí účtovník z adresára?",
+        "a": "Cenu a podmienky si dohodnete priamo s účtovníkom. Billanta do toho nevstupuje a za zaradenie do adresára nikto neplatí."
+      },
+      {
+        "q": "Kto účtovníkov v adresári kontroluje?",
+        "a": "My: každý zápis pred zverejnením ručne schvaľujeme. Účtovníci sa pridávajú sami v Nastaveniach → Profil účtovníka."
+      },
+      {
+        "q": "Môže môj účtovník vidieť faktúry v Billante?",
+        "a": "Áno, keď ho pozvete. V každom tarife môže firma okrem svojich používateľov pozvať až {seats} účtovníkov."
+      },
+      {
+        "q": "Ako sa zapíšem do adresára ako účtovník?",
+        "a": "Vyplňte profil účtovníka v Nastaveniach. Zápis je zadarmo a v zozname sa objaví po našom schválení."
+      }
+    ],
+    "dictate": [
+      {
+        "q": "Môžem nadiktovať faktúru zadarmo?",
+        "a": "Áno, aj bez účtu. Každý deň máte niekoľko pokusov s AI zadarmo a s bezplatným účtom dostanete {ai} AI kreditov mesačne."
+      },
+      {
+        "q": "Čo mám povedať, keď diktujem faktúru?",
+        "a": "Komu fakturujete (ideálne s IČO), za čo, sumu a splatnosť. AI z toho vyplní odberateľa, položky, ceny aj dátum splatnosti."
+      },
+      {
+        "q": "Vystaví AI faktúru sama?",
+        "a": "Nie. AI len vyplní formulár, každý údaj skontrolujete a PDF si stiahnete sami."
+      },
+      {
+        "q": "Nahrávate alebo ukladáte môj hlas?",
+        "a": "Žiadna nahrávka k nám nepríde. Reč na text prevedie váš prehliadač, AI dostane len ten text a hotová faktúra sa na našom serveri neukladá."
+      },
+      {
+        "q": "Prečo mi nefunguje mikrofón?",
+        "a": "Niektoré prehliadače, napríklad Firefox, diktovanie nepodporujú. Napíšte rovnakú vetu do poľa a kliknite na Vyplniť."
+      }
+    ],
+    "developers": [
+      {
+        "q": "Má Billanta API?",
+        "a": "Áno, REST API s JSON cez HTTPS, opísané v OpenAPI 3. API kľúče sú v tarife {plan} a vyšších a pred vytvorením kľúča musíte mať zapnuté dvojfázové prihlásenie."
+      },
+      {
+        "q": "Koľko požiadaviek na API Billanty môžem poslať?",
+        "a": "V tarife {startName} {start} mesačne, v tarife {plusName} {plus} a v tarife {businessName} {business}. Keď potrebujete viac, balík API pridá {units} požiadaviek za {packPrice} bez DPH."
+      },
+      {
+        "q": "Môže API Billanty vystaviť faktúru?",
+        "a": "Nie, API kľúč zakladá koncepty a vystavenie aj odoslanie zostáva kliknutím v aplikácii. Jedinou výnimkou sú faktúry k objednávkam z platformy, ktoré si firma musí sama zapnúť a môže ich obmedziť počtom aj sumou."
+      },
+      {
+        "q": "Môžem k Billante pripojiť Claude alebo iného AI asistenta?",
+        "a": "Áno, cez MCP server na /api/v1/mcp s API kľúčom. Asistent vie hľadať a zakladať kontakty a výdavky, čítať faktúry a pripravovať koncepty, ale nič nevystaví, neodošle ani nezmaže."
+      },
+      {
+        "q": "Má Billanta oficiálne SDK?",
+        "a": "Zatiaľ nie. Stačí fetch, curl alebo klient vygenerovaný z dokumentu OpenAPI."
+      },
+      {
+        "q": "Posiela Billanta webhooky?",
+        "a": "Áno, v tarife {hooksPlan} a vyšších, vo formáte Discord, Slack alebo JSON. Webhook JSON môže byť podpísaný HMAC-SHA256; každá udalosť odchádza raz a bez opakovania, aktuálny stav si preto čítajte z API."
+      }
+    ],
+    "developersApi": [
+      {
+        "q": "Kde nájdem dokument OpenAPI Billanty?",
+        "a": "Na adrese {url}. Môžete ho importovať do Postmanu, Insomnie alebo generátora klientov."
+      },
+      {
+        "q": "Ktoré endpointy referencia obsahuje?",
+        "a": "Len tie, ktoré môže volať API kľúč alebo token OAuth. Pri každom endpointe je uvedené, aký scope potrebuje: read, write alebo invoices:issue_orders."
+      },
+      {
+        "q": "Môžem požiadavky na API vyskúšať bez písania kódu?",
+        "a": "Áno. Interaktívna konzola (Swagger UI), na ktorú vedie odkaz hore na stránke, posiela požiadavky s vaším vlastným kľúčom."
+      },
+      {
+        "q": "Potrebujem na API Billanty platený tarif?",
+        "a": "Na API kľúč áno: kľúče sú v tarife {plan} a vyšších."
+      }
+    ],
+    "features": [
+      {
+        "q": "Môžem si Billantu vyskúšať bez registrácie?",
+        "a": "Áno. Demo funguje bez účtu, takže si faktúry preklikáte ešte pred registráciou."
+      },
+      {
+        "q": "Čo obsahuje bezplatný tarif Billanty?",
+        "a": "Tarif {free} obsahuje {docs} dokladov a {ai} AI kreditov mesačne a platobnú kartu k nemu nepotrebujete. Čo pridávajú platené tarify, nájdete v cenníku."
+      },
+      {
+        "q": "Funguje Billanta na mobile?",
+        "a": "Áno. Beží v prehliadači a môžete si ju pridať na plochu ako aplikáciu, takže funguje na telefóne, tablete aj počítači bez sťahovania z obchodu s aplikáciami."
+      },
+      {
+        "q": "Vystavuje AI v Billante faktúry sama?",
+        "a": "Nie. AI len pripraví koncept, napríklad z nadiktovanej vety, a faktúra sa vystaví, až keď ju skontrolujete a potvrdíte."
+      },
+      {
+        "q": "Vie Billanta šifrovať údaje tak, aby ich server neprečítal?",
+        "a": "Áno, Dôverný režim v tarife {plan} a vyšších. Texty, prílohy, kontakty a sumy sa šifrujú vo vašom prehliadači a server k nim nemá kľúč."
+      }
+    ],
+    "compare": [
+      {
+        "q": "Čím sa líši bezplatný tarif Billanty od iných fakturačných aplikácií?",
+        "a": "Nemá limit na počet odberateľov. Obsahuje {docs} dokladov mesačne a nad ne platíte za každý ďalší doklad zvlášť, nie za celý tarif; čo ponúkajú zadarmo ostatné aplikácie, ukazuje tabuľka."
+      },
+      {
+        "q": "Koľko stojí Billanta v porovnaní s inými fakturačnými aplikáciami?",
+        "a": "Platené tarify začínajú na {price} mesačne bez DPH pri ročnej platbe. Najlacnejšie tarify ostatných aplikácií sú v tabuľke podľa ich verejných cenníkov ku stavu {date}."
+      },
+      {
+        "q": "Môžem do Billanty preniesť faktúry z inej aplikácie?",
+        "a": "Áno. Billanta spozná exporty CSV a Excel z aplikácií {apps} a z Fakturoidu a BitFaktury vie importovať aj cez ich API. Odberateľom sa nič znova neodošle."
+      },
+      {
+        "q": "Aké aktuálne je toto porovnanie?",
+        "a": "Verejné cenníky sme overili ku stavu {date}. Ceny sa menia, preto si podrobnosti pred rozhodnutím overte u poskytovateľa."
+      },
+      {
+        "q": "Je AI v každom tarife Billanty?",
+        "a": "Áno. Každý tarif vrátane bezplatného má AI kredity, napríklad na diktovanie faktúr alebo načítanie bločku z fotky."
+      }
+    ],
+    "switch": [
+      {
+        "q": "Z ktorých fakturačných aplikácií môžem prejsť do Billanty?",
+        "a": "Postup krok za krokom máme pre {apps}. Každý návod ukazuje, kde v danej aplikácii nájdete export."
+      },
+      {
+        "q": "Môžem prejsť, aj keď moja aplikácia v zozname nie je?",
+        "a": "Áno. Import prečíta aj vlastnú tabuľku alebo export CSV či Excel z inej aplikácie a stĺpce, ktoré nespozná, priradíte v náhľade sami."
+      },
+      {
+        "q": "Čo sa pri prechode do Billanty prenesie?",
+        "a": "Odberatelia s IČO, DIČ, IČ DPH a adresou, vydané faktúry s dátumami, sumami, menou a stavom úhrady a položky faktúr, ak ich export obsahuje. Číslovanie nadviaže na poslednú importovanú faktúru."
+      },
+      {
+        "q": "Dostanú odberatelia importované faktúry znova?",
+        "a": "Nie. Importované faktúry sa znova neodošlú a nepôjdu k nim žiadne upomienky. Odberateľov, ktorých už v Billante máte, spárujeme a nezdvojíme."
+      }
+    ],
+    "about": [
+      {
+        "q": "Čo je Billanta?",
+        "a": "Online fakturácia pre živnostníkov a malé firmy. Vystavuje faktúry, stráži číselný rad, páruje platby z banky a upomína odberateľov, ktorí nezaplatili."
+      },
+      {
+        "q": "Je Billanta zadarmo?",
+        "a": "Áno, je tu bezplatný tarif na {docs} dokladov mesačne bez platobnej karty. Čo pridávajú platené tarify, nájdete v cenníku."
+      },
+      {
+        "q": "Vystavuje AI v Billante faktúry sama?",
+        "a": "Nie. AI pripraví koncept, napríklad z nadiktovanej vety, a faktúra sa vystaví, až keď ju skontrolujete a potvrdíte."
+      },
+      {
+        "q": "Kto vidí moje údaje v Billante?",
+        "a": "Len vaša firma a ľudia, ktorých pozvete. Údaje každej firmy sú v databáze oddelené od ostatných a zálohu si môžete kedykoľvek stiahnuť."
+      },
+      {
+        "q": "Ako kontaktovať Billantu?",
+        "a": "Cez stránku Kontakt, kde nájdete aktuálne spôsoby, ako nás zastihnúť."
+      }
+    ],
+    "security": [
+      {
+        "q": "Môže Billanta v Dôvernom režime čítať moje doklady?",
+        "a": "Časti, ktoré zašifrujete, nie. Kľúč vzniká vo vašom prehliadači a server ukladá len zašifrované údaje a kópie kľúča zamknuté vaším heslom, passkey alebo záchranným kódom."
+      },
+      {
+        "q": "Čo môžem v Billante šifrovať?",
+        "a": "Štyri časti, každú zapnete zvlášť: texty a poznámky dokladov, prílohy a bločky, kontakty a sumy."
+      },
+      {
+        "q": "Čo server v Dôvernom režime vidí aj tak?",
+        "a": "Číslo dokladu a variabilný symbol, dátum vystavenia a splatnosti, menu a stav dokladu a pri kontakte IČO, DIČ a krajinu. Potrebuje ich na číslovanie, upomienky, párovanie platieb a overenie v registroch."
+      },
+      {
+        "q": "Čo keď zabudnem heslo k Dôvernému režimu?",
+        "a": "Odomknúť môžete aj passkey alebo záchranným kódom. Keď zabudnete heslo aj záchranný kód a nemáte passkey, zašifrované údaje nikto neobnoví, ani my."
+      },
+      {
+        "q": "V ktorom tarife Billanty je Dôverný režim?",
+        "a": "V tarife {plan} a vyšších. Ukážku na tejto stránke si vyskúšate aj bez prihlásenia."
+      },
+      {
+        "q": "Čo prestane fungovať, keď údaje zašifrujem?",
+        "a": "Funkcie, ktoré by údaje museli čítať na serveri, napríklad odoslanie cez Peppol alebo platba kartou a čiastočné úhrady pri dokladoch so zašifrovanými sumami. Presný zoznam vám nastavenia ukážu ešte predtým, ako časť zapnete."
+      }
+    ],
+    "invoiceTemplates": [
+      {
+        "q": "Kde nájdem vzor faktúry zadarmo?",
+        "a": "Priamo tu. Vyberte typ dokladu, v editore doplňte svoje údaje a stiahnite PDF, zadarmo a bez registrácie."
+      },
+      {
+        "q": "Aký vzor faktúry potrebujem ako neplatiteľ DPH?",
+        "a": "Vzor pre neplatiteľa DPH, na ktorom je uvedené, že nie ste platiteľ. Ak dodávate služby firmám v inom štáte EÚ, registrujete sa podľa § 7a, pre čo je samostatný vzor."
+      },
+      {
+        "q": "Je zálohová faktúra daňový doklad?",
+        "a": "Nie. Platiteľ DPH po prijatí platby vyhotoví faktúru k prijatej platbe a v konečnej faktúre preddavok odpočíta."
+      },
+      {
+        "q": "Kedy sa vyhotovuje dobropis?",
+        "a": "Pri zľave poskytnutej po vyhotovení faktúry, uznanej reklamácii, vrátení tovaru alebo zrušení časti dodania. Pôvodná faktúra zostáva platná a dobropis zachytáva len rozdiel."
+      },
+      {
+        "q": "Bude na faktúre QR kód na platbu?",
+        "a": "Áno, keď vyplníte číslo účtu. Slovenský IBAN dostane kód PAY by square, ktorý čítajú slovenské banky."
+      }
+    ],
+    "paymentReminders": [
+      {
+        "q": "Ako napísať upomienku k nezaplatenej faktúre?",
+        "a": "Stručne a zdvorilo: číslo faktúry, suma, dátum splatnosti, nová lehota a platobné údaje. Generátor na tejto stránke vám list vyplní."
+      },
+      {
+        "q": "Koľko upomienok poslať, kým sa obrátim na súd?",
+        "a": "Zákon počet nepredpisuje. Zvyčajne najprv príde zdvorilá upomienka, potom výzva na úhradu s novou lehotou, úrokmi z omeškania a paušálnou náhradou 40 eur, a ak nepomôže ani tá, zvážte súd alebo platobný rozkaz."
+      },
+      {
+        "q": "Aké úroky z omeškania môžem na Slovensku účtovať?",
+        "a": "Základnú úrokovú sadzbu ECB platnú k prvému dňu omeškania zvýšenú o 9 percentuálnych bodov ročne. K tomu máte nárok na paušálnu náhradu 40 eur za uplatnenie pohľadávky bez ohľadu na jej výšku."
+      },
+      {
+        "q": "Stačí poslať upomienku e-mailom?",
+        "a": "Áno. Zákon pre upomienku formu nepredpisuje, takže e-mail stačí, ak zo zmluvy nevyplýva niečo iné. Doklad o odoslaní si odložte."
+      },
+      {
+        "q": "Vie Billanta posielať upomienky automaticky?",
+        "a": "Áno, pri faktúrach vystavených v Billante v tarife {plan} a vyšších. Interval aj najvyšší počet upomienok si nastavíte sami a keď je faktúra zaplatená, upomienky prestanú chodiť."
+      }
+    ],
+    "invoiceTemplate": {
+      "fieldsAnswer": "Vzor prechádza tieto údaje: {list}. Pri každom je vyššie vysvetlené, čo presne uviesť a podľa akého predpisu.",
+      "online": {
+        "q": "Môžem tento vzor faktúry vyplniť online?",
+        "a": "Áno. Tlačidlo pri ukážke otvorí editor s nastaveným typom dokladu a PDF si stiahnete zadarmo a bez registrácie."
+      },
+      "items": {
+        "nonPayer": {
+          "when": "Kedy sa používa faktúra bez DPH?",
+          "fields": "Čo musí obsahovať faktúra neplatiteľa DPH?",
+          "mistakes": "Aké chyby sa robia na faktúre neplatiteľa DPH?"
+        },
+        "vatPayer": {
+          "when": "Kedy vyhotoviť faktúru ako platiteľ DPH?",
+          "fields": "Čo musí obsahovať faktúra platiteľa DPH?",
+          "mistakes": "Aké chyby sa robia na faktúre platiteľa DPH?"
+        },
+        "proforma": {
+          "when": "Kedy vystaviť zálohovú faktúru?",
+          "fields": "Čo patrí na zálohovú faktúru?",
+          "mistakes": "Na čo si dať pri zálohovej faktúre pozor?"
+        },
+        "creditNote": {
+          "when": "Kedy vyhotoviť dobropis?",
+          "fields": "Čo musí obsahovať dobropis?",
+          "mistakes": "Aké chyby sa robia pri dobropise?"
+        },
+        "reverseCharge": {
+          "when": "Kedy sa uplatňuje prenesenie daňovej povinnosti?",
+          "fields": "Čo musí obsahovať faktúra s prenesením daňovej povinnosti?",
+          "mistakes": "Aké chyby sa robia pri prenesení daňovej povinnosti?"
+        },
+        "identified": {
+          "when": "Kedy sa treba registrovať podľa § 7a?",
+          "fields": "Čo musí obsahovať faktúra osoby registrovanej podľa § 7a?",
+          "mistakes": "Na čo si má dať pozor osoba registrovaná podľa § 7a?"
+        }
+      }
+    },
+    "paymentReminder": {
+      "fieldsAnswer": "List by mal obsahovať: {list}. Čo presne ku každému bodu napísať, je vysvetlené vyššie.",
+      "items": {
+        "reminder": {
+          "when": "Kedy poslať upomienku?",
+          "fields": "Čo má upomienka obsahovať?",
+          "mistakes": "Akých chýb sa v upomienke vyvarovať?"
+        },
+        "demand": {
+          "when": "Kedy poslať výzvu na úhradu?",
+          "fields": "Čo má výzva na úhradu obsahovať?",
+          "mistakes": "Akých chýb sa vo výzve na úhradu vyvarovať?"
+        },
+        "preAction": {
+          "when": "Kedy poslať predžalobnú výzvu?",
+          "fields": "Čo musí predžalobná výzva obsahovať?",
+          "mistakes": "Akých chýb sa v predžalobnej výzve vyvarovať?"
+        }
       }
     }
   }

@@ -5,6 +5,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { GuideSection } from '@/components/public-tools/guide-page';
 import { CountryOnly } from '@/components/marketing-country-gate';
+import { FaqList, faqLd } from '@/components/segment-page';
+import { contentLocale } from '@/i18n/locales';
+import { guideFaq, type GuideQuestions } from '@/lib/template-faq';
 import { CountryTemplateTabs } from '@/components/public-tools/country-templates';
 import { TemplatesElsewhere } from '@/components/public-tools/templates-elsewhere';
 import { templateLawCountry } from '@/lib/marketing-copy';
@@ -55,6 +58,21 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
   const others = TEMPLATES.filter((x) => x.slug !== slug && isPublishedIn(x, locale));
   const pill = 'text-sm hover:text-primary hover:underline';
   const law = templateLawCountry(locale);
+  // Built from this template's own texts, so every template answers for itself. Only in cs, sk and
+  // en: elsewhere the questions would be English fallback around translated answers.
+  const tFaq = await getTranslations('pageFaq');
+  const faq =
+    contentLocale(locale) === locale
+      ? [
+          ...guideFaq(
+            tFaq.raw(`invoiceTemplate.items.${tpl.key}`) as GuideQuestions,
+            { when, fields, pitfalls },
+            (list) => tFaq('invoiceTemplate.fieldsAnswer', { list }),
+            locale
+          ),
+          { q: tFaq('invoiceTemplate.online.q'), a: tFaq('invoiceTemplate.online.a') }
+        ]
+      : [];
 
   return (
     <article className="container py-12 sm:py-16">
@@ -66,7 +84,9 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
             [SITE_NAME, '/'],
             [t('indexName'), '/invoice-templates'],
             [t(`${k}.name`), path]
-          ])
+          ]),
+          // The FAQ shows for the law country, which is what the server renders.
+          ...(faq.length ? [faqLd(faq)] : [])
         ])}
       />
       {/* Czechia and Slovakia keep the Czech / Slovak template; a pack country gets its own tabs, heading and list of the others (CountryTemplatePage). */}
@@ -120,6 +140,11 @@ export default async function InvoiceTemplatePage({ params }: { params: Promise<
           <p className="text-xs text-muted-foreground">{t('common.rulesNote')}</p>
         </div>
       </div>
+      {faq.length > 0 && (
+        <div className="max-w-3xl">
+          <FaqList title={tFaq('title')} faq={faq} />
+        </div>
+      )}
       </CountryOnly>
 
       <CountryOnly countries={CZ_SK} defaultCountry={law}>

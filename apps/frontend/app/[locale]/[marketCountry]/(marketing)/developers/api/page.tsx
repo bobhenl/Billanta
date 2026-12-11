@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { ArrowLeft, Download, ExternalLink } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
 import { Link } from '@/i18n/navigation';
 import { type Field, groupOperations, inlineParts, isOpenApiDoc, type OpenApiDoc, type Operation, textBlocks, fieldsOf } from '@/lib/openapi-reference';
+import { FEATURE_MIN_PLAN } from '@/lib/plans';
 import { publicApiBase } from '@/lib/public-api';
-import { publicPageMetadata } from '@/lib/seo';
+import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -169,13 +171,17 @@ function OperationCard({ op, t }: { op: Operation; t: Labels }) {
  * The API reference, drawn from the backend's public OpenAPI document so it
  * lists exactly what a key can call (apps/backend/src/openapi). The texts
  * that come from the spec are English, like the API; the page around them
- * is translated. No JSON-LD: the only breadcrumb would be two rungs.
+ * is translated. The only JSON-LD is the FAQ at the end, shown even when the
+ * spec does not load: the only breadcrumb would be two rungs.
  */
 export default async function ApiReferencePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('developersApi');
+  const tFaq = await getTranslations('pageFaq');
+  const tPlan = await getTranslations('billing.planNames');
   const api = publicApiBase();
+  const faq = faqEntries(tFaq, 'developersApi', { url: `${api}${SPEC_PATH}`, plan: tPlan(FEATURE_MIN_PLAN.api_keys) });
   const spec = await loadSpec();
   const groups = spec ? groupOperations(spec, api) : [];
   const webhook = spec ? fieldsOf(spec, spec.components?.schemas?.WebhookEvent) : [];
@@ -215,6 +221,7 @@ export default async function ApiReferencePage({ params }: { params: Promise<{ l
 
   return (
     <article className="container max-w-6xl py-10 sm:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(faq))} />
       <Link href="/developers" className="inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-primary">
         <ArrowLeft className="h-4 w-4" />
         {t('back')}
@@ -281,6 +288,10 @@ export default async function ApiReferencePage({ params }: { params: Promise<{ l
           </div>
         </div>
       )}
+
+      <div className="max-w-3xl">
+        <FaqList title={tFaq('title')} faq={faq} />
+      </div>
     </article>
   );
 }

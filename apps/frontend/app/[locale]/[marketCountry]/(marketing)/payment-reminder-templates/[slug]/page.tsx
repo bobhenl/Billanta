@@ -8,6 +8,9 @@ import { CzOnlyNotice, RelatedTools, ToolHeader } from '@/components/public-tool
 import { AutoRemindersBox, ReminderTabs, reminderMetadata } from '@/components/public-tools/payment-reminder';
 import { PreActionElsewhere, ReminderGenerator } from '@/components/public-tools/reminder-generator';
 import { CountryOnly } from '@/components/marketing-country-gate';
+import { FaqList, faqLd } from '@/components/segment-page';
+import { contentLocale } from '@/i18n/locales';
+import { guideFaq, type GuideQuestions } from '@/lib/template-faq';
 import { templateLawCountry } from '@/lib/marketing-copy';
 import { getReminder, isPublishedIn, REMINDERS } from '@/lib/public-tools';
 import { breadcrumbLd, jsonLd, webPageLd } from '@/lib/seo';
@@ -110,6 +113,27 @@ export default async function PaymentReminderPage({ params }: { params: Promise<
   const neutralTexts = neutralKey
     ? texts(tc.raw(`items.${neutralKey}.when`) as string[], tc.raw(`items.${neutralKey}.fields`) as Field[], tc.raw(`items.${neutralKey}.pitfalls`) as string[], false)
     : null;
+  // The FAQ answers from the same texts as the page above it: the Czech / Slovak ones, which the
+  // server renders and the JSON-LD carries, or the neutral ones for a pack country. Only in cs, sk
+  // and en: elsewhere the questions would be English fallback around translated answers.
+  const tFaq = await getTranslations('pageFaq');
+  const questions = tFaq.raw(`paymentReminder.items.${x.key}`) as GuideQuestions;
+  const fieldsAnswer = (list: string) => tFaq('paymentReminder.fieldsAnswer', { list });
+  const withFaq = contentLocale(locale) === locale;
+  const faq = withFaq ? guideFaq(questions, { when, fields, pitfalls }, fieldsAnswer, locale) : [];
+  const neutralFaq =
+    withFaq && neutralKey
+      ? guideFaq(
+          questions,
+          {
+            when: tc.raw(`items.${neutralKey}.when`) as string[],
+            fields: tc.raw(`items.${neutralKey}.fields`) as Field[],
+            pitfalls: tc.raw(`items.${neutralKey}.pitfalls`) as string[]
+          },
+          fieldsAnswer,
+          locale
+        )
+      : null;
 
   return (
     <article className="container py-12 sm:py-16">
@@ -121,7 +145,8 @@ export default async function PaymentReminderPage({ params }: { params: Promise<
             [SITE_NAME, '/'],
             [t('indexName'), '/payment-reminder-templates'],
             [t(`${k}.name`), path]
-          ])
+          ]),
+          ...(faq.length ? [faqLd(faq)] : [])
         ])}
       />
       <ReminderTabs current={slug} />
@@ -154,6 +179,19 @@ export default async function PaymentReminderPage({ params }: { params: Promise<
         </div>
       </div>
       )}
+
+      {faq.length > 0 &&
+        czSkOnly(
+          <div className="max-w-3xl">
+            {neutralFaq ? (
+              <CountryOnly countries={CZ_SK} defaultCountry={law} otherwise={<FaqList title={tFaq('title')} faq={neutralFaq} />}>
+                <FaqList title={tFaq('title')} faq={faq} />
+              </CountryOnly>
+            ) : (
+              <FaqList title={tFaq('title')} faq={faq} />
+            )}
+          </div>
+        )}
 
       <div className="mt-12">
         <AutoRemindersBox />

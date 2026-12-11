@@ -3,10 +3,14 @@ import { Check } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ClosingCta } from '@/components/audience-page';
 import { ChipRow, chipClass } from '@/components/chip-row';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
+import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { brandsFor, comparedAtLabel, rowsFor } from '@/lib/competitors';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
+import { PLAN_LIMITS } from '@/lib/plans';
 import { compareEntryPrice } from '@/lib/pricing-caps';
+import { switchBrandsFor } from '@/lib/switch';
 import { CompareCountryNote } from '@/components/marketing-country-scope';
 import { ComparedCountriesOnly, CompareForCountry } from '@/components/compare-country-scope';
 import { compareMarketCountry } from '@/lib/marketing-copy';
@@ -39,6 +43,9 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
   const COMPARED_BRANDS = BRANDS.filter((b) => b.key !== 'billanta');
   const COMPETITOR_ROWS = rowsFor(locale);
   const market = compareMarketCountry(locale);
+  const tFaq = await getTranslations('pageFaq');
+  const apps = new Intl.ListFormat(intlLocale(locale), { type: 'conjunction' }).format(switchBrandsFor(locale).map((b) => b.name));
+  const faq = faqEntries(tFaq, 'compare', { docs: PLAN_LIMITS.documents.free, price: entryPrice, date: comparedAt, apps });
 
   return (
     <section className="container py-12 sm:py-16">
@@ -49,7 +56,9 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
           breadcrumbLd(locale, [
             [SITE_NAME, '/'],
             [t('title'), '/compare']
-          ])
+          ]),
+          // The FAQ sits inside the comparison, which the server renders for the default country.
+          faqLd(faq)
         ])}
       />
       <div className="max-w-2xl">
@@ -160,6 +169,9 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
               <p className="mt-1.5 text-sm text-muted-foreground">{r.body}</p>
             </div>
           ))}
+        </div>
+        <div className="max-w-3xl">
+          <FaqList title={tFaq('title')} faq={faq} />
         </div>
       </CompareForCountry>
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowUpRight, Handshake } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ClosingCta } from '@/components/audience-page';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
 import { Link } from '@/i18n/navigation';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
@@ -31,6 +32,8 @@ export default async function PartnersPage({
   setRequestLocale(locale);
   const { category: requested } = await searchParams;
   const t = await getTranslations('partners');
+  const tFaq = await getTranslations('pageFaq');
+  const faq = faqEntries(tFaq, 'partners');
   const category = (PARTNER_CATEGORIES as readonly string[]).includes(requested ?? '') ? (requested as PartnerCategory) : undefined;
   const [partners, all] = await Promise.all([fetchPartners({ category }), category ? fetchPartners() : null]);
   const present = new Set((all ?? partners).map((p) => p.category));
@@ -39,12 +42,13 @@ export default async function PartnersPage({
     <section className="container max-w-5xl py-10 sm:py-14">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd(
+        dangerouslySetInnerHTML={jsonLd([
           breadcrumbLd(locale, [
             [SITE_NAME, '/'],
             [t('title'), '/partners']
-          ])
-        )}
+          ]),
+          faqLd(faq)
+        ])}
       />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead')}</p>
@@ -109,6 +113,8 @@ export default async function PartnersPage({
           ))}
         </ul>
       )}
+
+      <FaqList title={tFaq('title')} faq={faq} />
 
       <ClosingCta
         title={t('become.title')}

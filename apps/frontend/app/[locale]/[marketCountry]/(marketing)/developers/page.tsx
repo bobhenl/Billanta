@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { BookOpen, Download, ExternalLink } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { intlLocale } from '@/i18n/locales';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
 import { Link } from '@/i18n/navigation';
 import { NOTIFICATION_EVENTS } from '@/lib/notifications';
-import { defaultCurrency, PACKS, PLAN_LIMITS, PLANS } from '@/lib/plans';
+import { defaultCurrency, FEATURE_MIN_PLAN, PACKS, PLAN_LIMITS, PLANS } from '@/lib/plans';
 import { publicApiBase } from '@/lib/public-api';
-import { publicPageMetadata } from '@/lib/seo';
+import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { buttonClass } from '@/lib/ui-classes';
 
@@ -41,21 +42,34 @@ function Section({ id, title, children }: { id: string; title: string; children:
  * The developer hub: an API key for one company first (quick start, scopes,
  * limits, errors, MCP), then "Billanta for platforms", how a shop or
  * booking system connects companies over OAuth and sends paid orders as
- * invoices. The endpoint list itself is /developers/api. No JSON-LD: the
- * only honest breadcrumb would be two rungs (site > page), which is worth
- * nothing, and it is not an article or FAQ.
+ * invoices. The endpoint list itself is /developers/api. The only JSON-LD is
+ * the FAQ at the end: a breadcrumb would be two rungs (site > page), which
+ * is worth nothing.
  */
 export default async function DevelopersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('developers');
   const tPlan = await getTranslations('billing.planNames');
+  const tFaq = await getTranslations('pageFaq');
   const api = publicApiBase();
   const authorizeUrl = `${SITE_URL}/${locale}/oauth/authorize`;
   const currency = defaultCurrency(locale);
   const money = (n: number) => new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency, maximumFractionDigits: 0 }).format(n);
   const number = (n: number) => new Intl.NumberFormat(intlLocale(locale)).format(n);
   const pack = PACKS.api_requests;
+  const faq = faqEntries(tFaq, 'developers', {
+    plan: tPlan(FEATURE_MIN_PLAN.api_keys),
+    hooksPlan: tPlan(FEATURE_MIN_PLAN.webhooks),
+    start: number(PLAN_LIMITS.api_requests.start),
+    startName: tPlan('start'),
+    plus: number(PLAN_LIMITS.api_requests.plus),
+    plusName: tPlan('plus'),
+    business: number(PLAN_LIMITS.api_requests.business),
+    businessName: tPlan('business'),
+    units: number(pack.units),
+    packPrice: money(pack.price[currency])
+  });
 
   const firstCurl = `curl ${api}/api/v1/invoices \\
   -H "Authorization: Bearer sk_live_…"`;
@@ -173,6 +187,7 @@ const { issued, draft_reason, invoice } = await res.json();`;
 
   return (
     <article className="container max-w-3xl py-10 sm:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(faq))} />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
       <p className="mt-3 text-lg text-muted-foreground">{t('lead')}</p>
       <div className="mt-5 flex flex-wrap gap-2">
@@ -395,6 +410,8 @@ const { issued, draft_reason, invoice } = await res.json();`;
           </Link>
         </p>
       </Section>
+
+      <FaqList title={tFaq('title')} faq={faq} />
     </article>
   );
 }

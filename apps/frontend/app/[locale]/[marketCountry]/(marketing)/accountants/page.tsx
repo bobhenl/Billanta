@@ -5,9 +5,11 @@ import { ClosingCta, SectionTitle } from '@/components/audience-page';
 import { CountrySections } from '@/components/directory-country';
 import { DirectoryCountryLinks, directorySections } from '@/components/directory-country-links';
 import { CountryOnly } from '@/components/marketing-country-gate';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
 import { Link } from '@/i18n/navigation';
 import { countryParam, groupBySection, sectionOf } from '@/lib/directory-country';
 import { templateLawCountry } from '@/lib/marketing-copy';
+import { ACCOUNTANT_SEATS } from '@/lib/plans';
 import { pricingCountries } from '@/lib/pricing-caps';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import {
@@ -60,6 +62,8 @@ export default async function AccountantsDirectoryPage({ params, searchParams }:
   const chosen = countryParam(query.country, open);
   const filtered = Boolean(region || service);
   const t = await getTranslations('accountantDirectory');
+  const tFaq = await getTranslations('pageFaq');
+  const faq = faqEntries(tFaq, 'accountants', { seats: ACCOUNTANT_SEATS });
   const listings = await fetchAccountants({ region, service });
   const bySection = groupBySection(listings);
   const counts = Object.fromEntries(Object.entries(bySection).map(([code, items]) => [code, items.length]));
@@ -97,7 +101,7 @@ export default async function AccountantsDirectoryPage({ params, searchParams }:
 
   return (
     <section className="container max-w-5xl py-10 sm:py-14">
-      {itemList && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(itemList)} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(itemList ? [itemList, faqLd(faq)] : faqLd(faq))} />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
       <CountryOnly
         countries={['CZ', 'SK']}
@@ -174,6 +178,10 @@ export default async function AccountantsDirectoryPage({ params, searchParams }:
       />
 
       <SectionTitle title={t('howTitle')} lead={t('howBody')} />
+
+      <div className="mx-auto max-w-3xl">
+        <FaqList title={tFaq('title')} faq={faq} />
+      </div>
 
       <ClosingCta title={t('joinTitle')} body={t('joinBody')} primary={{ href: '/for-accountants', label: t('joinCta') }} />
     </section>

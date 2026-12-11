@@ -48,7 +48,8 @@ const SERVER_ONLY = [
   'usSalesTax',
   'countryLanding',
   'returnSummary',
-  'calculatorFaq'
+  'calculatorFaq',
+  'pageFaq'
 ];
 
 /** Used only by client components of the signed-in app; the dashboard layout adds them. */
