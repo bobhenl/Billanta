@@ -4,7 +4,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { GuidePage, GuideSection, guideMetadata } from '@/components/public-tools/guide-page';
 import { glossaryLinker } from '@/components/glossary-linker';
 import { VatDeadlines } from '@/components/public-tools/vat-deadlines';
+import { FaqList, faqLd } from '@/components/segment-page';
+import { guideFaq } from '@/lib/guide-faq';
 import { getGuide, isPublishedIn } from '@/lib/public-tools';
+import { jsonLd } from '@/lib/seo';
 
 const SLUG = 'vat-return-control-statement';
 type Params = { locale: string };
@@ -28,9 +31,13 @@ export default async function VatFilingGuide({ params }: { params: Promise<Param
   const before = t.raw('before') as string[];
   // Glossary terms are linked where they first appear on the page.
   const link = glossaryLinker(locale);
+  const faq = await guideFaq('vatFiling', locale);
+  const tGuides = await getTranslations('tools.guides');
 
   return (
     <GuidePage slug={SLUG} locale={locale}>
+      {/* Exactly the entries of the FaqList at the end. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(faq))} />
       <VatDeadlines />
       {sections.map((s) => (
         <GuideSection key={s.title} title={s.title}>
@@ -57,6 +64,9 @@ export default async function VatFilingGuide({ params }: { params: Promise<Param
           ))}
         </ul>
       </GuideSection>
+      <section>
+        <FaqList title={tGuides('faqTitle')} faq={faq} />
+      </section>
     </GuidePage>
   );
 }

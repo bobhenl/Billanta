@@ -3,23 +3,25 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { countryDeadlineList, countryInvoiceSample, countryPack, type CountryInvoiceSample, type CountryPack } from '@faktur/cz-compliance';
+import { countryDeadlineList, countryInvoiceSample, countryPack, type CountryPack } from '@faktur/cz-compliance';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CountryCities } from '@/components/public-tools/country-cities';
 import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { CountryInvoiceDetails } from '@/components/public-tools/country-sample-invoice';
+import { FaqList, faqLd } from '@/components/segment-page';
 import { UsSalesTaxSection } from '@/components/public-tools/us-sales-tax';
 import { Link } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
 import { landingPath } from '@/lib/country-links';
-import { nativeText, packDeadlineText, packTaxIdLabel } from '@/lib/pack-labels';
+import { countryFacts, countryFaq, type CountryVars } from '@/lib/country-faq';
+import { nativeText, packDeadlineText } from '@/lib/pack-labels';
 import { countryComparePath, countryHomeMetaVars, countryHomePrice, countryLookupRegistry } from '@/lib/country-home';
 import { demoEnabled } from '@/lib/demo';
 import { landingCountries } from '@/lib/open-countries';
 import { jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
-import { taxValues, type TaxForms, type TaxPhrases } from '@/lib/tax-names';
-import { countryInText, countryToolPath, toolCountries } from '@/lib/tool-countries';
+import { taxValues, type TaxPhrases } from '@/lib/tax-names';
+import { countryToolPath, toolCountries } from '@/lib/tool-countries';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -47,6 +49,12 @@ import { cn } from '@/lib/utils';
  * the competitor comparison next to the country's other pages. The title
  * and snippet name the country, its tax and that price, and depend on the
  * country and locale only, not on the visitor's [marketCountry] variant.
+ *
+ * The FAQ at the end answers the questions people put to search and AI
+ * assistants ("Do I need a VAT number to invoice in Germany?"), generated
+ * for every country from the same pack data the sections above print
+ * (lib/country-faq.ts), and its FAQPage node holds exactly the visible entries. It lives here and not on the city pages, which would
+ * repeat the same country answers once per city.
  */
 type Params = { locale: string; country: string };
 
@@ -65,16 +73,6 @@ function landingCode(segment: string): string | null {
 
 const isoToday = () => new Date().toISOString().slice(0, 10);
 const contentLang = (locale: string) => (locale === 'cs' || locale === 'sk' ? locale : 'en');
-
-/**
- * `country` is the name as it reads inside a sentence ("Invoicing in the
- * United States"): every countryLanding string puts it after a preposition.
- * `name` is the bare name, for where it stands alone (the breadcrumb).
- */
-function texts(sample: CountryInvoiceSample, locale: string, taxes: TaxForms & { Tax: string }) {
-  const name = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sample.country) ?? sample.country;
-  return { country: countryInText(sample.country, locale, name), name, ...taxes, currency: sample.currency };
-}
 
 /** Text the pack gives in the country's language and English: the own one first, the English one in brackets when it differs. */
 function ownAndEnglish(text: Record<string, string | undefined> & { en: string }): string {
@@ -118,19 +116,10 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
   if (!sample || !pack) notFound();
   // The tax declined for the page language (lib/tax-names.ts), not the pack's English name.
   const taxes = taxValues(code, locale, (await getTranslations()).raw('taxNames') as TaxPhrases, ts('taxFallback'));
-  const v = texts(sample, locale, taxes);
+  const { v, currencyName, money, rates, ids, einvoicing } = countryFacts({ t, ts, locale, sample, pack, taxes });
   const path = `/invoicing-in/${segment}`;
   const title = t('title', v);
 
-  const currencyName = new Intl.DisplayNames([intlLocale(locale)], { type: 'currency' }).of(sample.currency) ?? sample.currency;
-  const money = (x: { amount: number; currency: string }) => new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency: x.currency, maximumFractionDigits: 0 }).format(x.amount);
-  const rates =
-    sample.taxKind === 'none'
-      ? t('noTax')
-      : sample.rates.length
-        ? sample.rates.map((r) => `${new Intl.NumberFormat(intlLocale(locale)).format(r)} %`).join(', ')
-        : t('noNationalRate');
-  const ids = pack.taxIds.map((spec) => packTaxIdLabel(ts, code, spec, taxes));
   const dateExample = new Intl.DateTimeFormat(sample.formatLocale, { dateStyle: 'short' }).format(new Date(`${today}T12:00:00`));
   const day = (iso: string, style: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale(locale), { ...style, timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
   const languages = new Intl.DisplayNames([intlLocale(locale)], { type: 'language' });
@@ -163,10 +152,13 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
   const compare = countryComparePath(code);
   const deadlines = upcomingDeadlines(code, today);
   const calendar = toolCountries('tax-calendar').includes(code) ? countryToolPath('tax-calendar', code) : null;
+  const faq = countryFaq({ t, ts, locale, today, sample, pack, taxes });
 
   return (
     <div className="container max-w-4xl py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(webPageLd(locale, path, 'WebPage', title, t('lead', v)))} />
+      {/* Exactly the entries of the FaqList below. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(faq))} />
       <Breadcrumbs
         locale={locale}
         label={tHub('breadcrumb')}
@@ -190,17 +182,10 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
       </dl>
 
       <h2 className="mt-10 text-xl font-bold tracking-tight">{t('einvoicingTitle')}</h2>
-      {sample.einvoicing.length > 0 ? (
+      {einvoicing.length > 0 ? (
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-          {sample.einvoicing.map((m) => (
-            <li key={`${m.scope}-${m.model}-${m.from}`}>
-              {t(m.from === 'in_force' ? 'einvoicingInForce' : 'einvoicingFrom', {
-                scope: t(`scope.${m.scope}`),
-                model: t(`model.${m.model}`),
-                from: m.from === 'in_force' ? '' : new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: 'long' }).format(new Date(`${m.from}T12:00:00`))
-              })}
-              {m.platform ? ` (${m.platform})` : ''}
-            </li>
+          {einvoicing.map((line) => (
+            <li key={line}>{line}</li>
           ))}
         </ul>
       ) : (
@@ -279,6 +264,8 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
         <CountryMoreLinks code={code} locale={locale} current={landingPath(code)} extra={compare ? [{ href: compare, label: t('more.compare', v) }] : []} />
       </div>
 
+      <FaqList title={t('faqTitle', v)} faq={faq} />
+
       <CountryCities code={code} country={v.country} />
 
       {pack.sources.length > 0 && (
@@ -308,7 +295,7 @@ function glanceLanguage(pack: CountryPack, label: string, name: (code: string) =
   return [];
 }
 
-type Vars = TaxForms & { country: string; name: string; Tax: string; currency: string };
+type Vars = CountryVars;
 
 /** Every number a business of the country can have, its format and whether the invoice must show it. */
 async function TaxIds({ pack, locale, v }: { pack: CountryPack; locale: string; v: Vars }) {

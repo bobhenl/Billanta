@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { HomeMarketNote } from '@/components/country-resources';
 import { glossaryLinker } from '@/components/glossary-linker';
 import { SignupCta } from '@/components/public-tools/parts';
+import { FaqList, faqLd } from '@/components/segment-page';
 import { GLOSSARY, getGlossaryTerm, glossaryLocales, localeMarket, type GlossaryTerm, type GlossaryTool } from '@/lib/glossary';
 import { glossaryText } from '@/lib/glossary-content';
 import { getFeaturePage } from '@/lib/feature-pages';
@@ -22,6 +23,11 @@ import { cn } from '@/lib/utils';
  * then explanation, example, law, related terms and tools. A Czech-only
  * term on the sk URL (and a Slovak-only one on cs) has no text in that
  * language and shows a pointer to the original instead (noindex,follow).
+ *
+ * The FAQ at the end asks what the term means, how it looks in practice
+ * and (when the term has any) which law sets it out, answered with the
+ * term's own definition, example and law references, so it never says
+ * more than the page. FAQPage holds exactly the visible entries.
  */
 type Params = { locale: string; slug: string };
 
@@ -110,6 +116,12 @@ export default async function GlossaryTermPage({ params }: { params: Promise<Par
     return f ? [{ href: `/features/${f.slug}`, label: tFeatures(`items.${f.key}.name`) }] : [];
   });
 
+  const faq = [
+    { q: t('faq.whatQ', { term: text.term }), a: text.definition },
+    { q: t('faq.exampleQ', { term: text.term }), a: text.example },
+    ...(laws.length ? [{ q: t('faq.lawQ', { term: text.term }), a: t('faq.lawA', { refs: laws.map((l) => `${l.law}, ${l.label}`).join('; ') }) }] : [])
+  ];
+
   const structuredData = [
     breadcrumbLd(locale, [
       [SITE_NAME, '/'],
@@ -126,7 +138,9 @@ export default async function GlossaryTermPage({ params }: { params: Promise<Par
       url,
       inLanguage: locale,
       inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': `${SITE_URL}/${locale}/glossary`, name: t('indexTitle'), url: `${SITE_URL}/${locale}/glossary` }
-    }
+    },
+    // Exactly the entries of the FaqList below.
+    faqLd(faq)
   ];
 
   return (
@@ -217,6 +231,8 @@ export default async function GlossaryTermPage({ params }: { params: Promise<Par
           </ul>
         </Section>
       ) : null}
+
+      <FaqList title={t('faqTitle')} faq={faq} />
 
       <p className="mt-10 text-xs text-muted-foreground">{t('disclaimer')}</p>
       <p className="mt-4 text-sm">

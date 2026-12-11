@@ -11189,7 +11189,15 @@
             "Opravné daňové doklady (dobropisy) patří do období, kdy jste je vystavili nebo obdrželi.",
             "Služby ze zahraničí v režimu reverse charge přiznáte na výstupu a zároveň si je můžete odečíst."
           ],
-          "formsLine": "Popsané formuláře: DPHDP3 verze {dp3}, DPHKH1 verze {kh1}, DPHSHV verze {shv}."
+          "formsLine": "Popsané formuláře: DPHDP3 verze {dp3}, DPHKH1 verze {kh1}, DPHSHV verze {shv}.",
+          "faq": {
+            "emptyQ": "Musím podat přiznání k DPH, i když jsem nic nefakturoval?",
+            "emptyA": "Ano. Plátce DPH podává přiznání za každé zdaňovací období, i když v něm nevystavil ani nepřijal žádnou fakturu.",
+            "controlQ": "Podává se kontrolní hlášení měsíčně, nebo čtvrtletně?",
+            "controlA": "Právnické osoby, například s. r. o., ho podávají vždy měsíčně. Fyzické osoby ho podávají za stejné období jako přiznání k DPH, takže při čtvrtletním přiznání čtvrtletně.",
+            "summaryQ": "Kdo podává souhrnné hlášení?",
+            "onlineQ": "Jak podat přiznání k DPH elektronicky?"
+          }
         },
         "identified": {
           "name": "Identifikovaná osoba k DPH",
@@ -11223,7 +11231,16 @@
           "registrationTitle": "Registrace",
           "registration": "Přihlášku k registraci podejte finančnímu úřadu do 15 dnů ode dne, kdy jste se identifikovanou osobou stali. Dostanete DIČ, které pak uvádíte zahraničním dodavatelům, aby vám fakturovali bez DPH.",
           "exampleTitle": "Příklad",
-          "example": "V březnu zaplatíte reklamu na Facebooku za 10 000 Kč. Meta vám vystaví fakturu bez DPH. Do 25. dubna podáte přiznání k DPH za březen, kde uvedete daň 2 100 Kč, a stejnou částku zaplatíte finančnímu úřadu. V měsících bez takového nákupu nepodáváte nic."
+          "example": "V březnu zaplatíte reklamu na Facebooku za 10 000 Kč. Meta vám vystaví fakturu bez DPH. Do 25. dubna podáte přiznání k DPH za březen, kde uvedete daň 2 100 Kč, a stejnou částku zaplatíte finančnímu úřadu. V měsících bez takového nákupu nepodáváte nic.",
+          "faq": {
+            "whatQ": "Kdo je identifikovaná osoba k DPH?",
+            "adsQ": "Stanu se identifikovanou osobou, když jako neplátce platím reklamu na Googlu nebo Facebooku?",
+            "adsA": "Ano. Když jako neplátce DPH zaplatíte reklamu u Google nebo Meta, kupujete službu od zahraničního dodavatele a stáváte se identifikovanou osobou. Daň z nákupu pak přiznáte a zaplatíte sami a odečíst si ji nemůžete.",
+            "registerQ": "Jak se zaregistrovat jako identifikovaná osoba?",
+            "controlQ": "Podává identifikovaná osoba kontrolní hlášení?",
+            "controlA": "Ne. Identifikovaná osoba podává přiznání k DPH jen za měsíce, kdy jí vznikla povinnost přiznat daň, a souhrnné hlášení, pokud poskytla službu podnikateli v jiném státě EU. Kontrolní hlášení nepodává.",
+            "payerQ": "Kdy se identifikovaná osoba stane plátcem DPH?"
+          }
         },
         "skEinvoicing": {
           "name": "Elektronická fakturace na Slovensku 2027",
@@ -11459,7 +11476,15 @@
             "sourcesTitle": "Oficiální zdroje",
             "hubLink": "Obecná pravidla a další země",
             "otherCountries": "Zdanění kryptoměn v dalších zemích",
-            "disclaimer": "Tato stránka shrnuje pravidla z oficiálních zdrojů výše a není daňovým poradenstvím. Před podáním přiznání si je ověřte nebo se zeptejte daňového poradce."
+            "disclaimer": "Tato stránka shrnuje pravidla z oficiálních zdrojů výše a není daňovým poradenstvím. Před podáním přiznání si je ověřte nebo se zeptejte daňového poradce.",
+            "faqTitle": "Časté otázky ke zdanění kryptoměn v zemi {country}",
+            "faq": {
+              "regimeQ": "Jak se v zemi {country} daní kryptoměny?",
+              "holdingQ": "Platí v zemi {country} pro kryptoměny časový test?",
+              "smallQ": "Je v zemi {country} u kryptoměn nějaká částka osvobozená od daně?",
+              "swapsQ": "Daní se v zemi {country} směna kryptoměn a platba kryptem?",
+              "miningQ": "Jak se v zemi {country} daní těžba a staking?"
+            }
           },
           "countries": {
             "CZ": {
@@ -12118,7 +12143,8 @@
         "lead": "Návody pro podnikání v zemi {country} i kdekoli jinde.",
         "section": "Pravidla v jiných zemích",
         "leadNeutral": "Návody pro podnikání kdekoli."
-      }
+      },
+      "faqTitle": "Časté otázky"
     },
     "invoiceChecklist": {
       "scenario": {
@@ -16299,6 +16325,19 @@
       "title": "Slovník fakturace a DPH",
       "lead": "Tyto pojmy vysvětlují fakturaci a DPH podle českého a slovenského práva. Jiné země mají vlastní pravidla.",
       "section": "České a slovenské pojmy"
+    },
+    "faqTitle": "Časté otázky",
+    "faq": {
+      "terms": {
+        "vat-payer": "Kdo je plátce DPH?",
+        "reverse-charge": "Co je přenesená daňová povinnost (reverse charge)?",
+        "credit-note": "Co je opravný daňový doklad (dobropis)?",
+        "e-invoice": "Co je elektronická faktura?"
+      },
+      "whatQ": "Co znamená „{term}“?",
+      "exampleQ": "Jak vypadá „{term}“ v praxi?",
+      "lawQ": "Který zákon upravuje „{term}“?",
+      "lawA": "Upravuje to: {refs}."
     }
   },
   "businessDirectory": {
@@ -19244,7 +19283,38 @@
     "priceCharged": "Předplatné se platí v {charge}. Vaše faktury můžou být v {currency}.",
     "priceNotOnSale": "Placené tarify v zemi {country} zatím neprodáváme. Můžete používat bezplatný tarif.",
     "pricingLink": "Všechny tarify a ceny",
-    "ctaSignup": "Začít fakturovat zdarma"
+    "ctaSignup": "Začít fakturovat zdarma",
+    "faqTitle": "Časté otázky k fakturaci v zemi {country}",
+    "faq": {
+      "contentQ": "Jak fakturovat na volné noze v zemi {country}?",
+      "contentA": "Vystavte fakturu, na které je: {fields}.",
+      "ratesQ": "Jaké jsou sazby {taxGen} v zemi {country}?",
+      "ratesA": "V zemi {country} platí sazby {taxGen} {rates}.",
+      "ratesNoNationalA": "V zemi {country} není celostátní sazba {taxGen}. Určuje ji stát nebo region.",
+      "registrationA": "Limit pro registraci k {taxDat} je {amount}.",
+      "noTaxQ": "Uvádí se na fakturách v zemi {country} DPH nebo daň z prodeje?",
+      "noTaxA": "Ne. V zemi {country} není DPH ani daň z prodeje, takže faktury žádnou daň neuvádějí.",
+      "idsQ": "Která čísla firmy musí být na faktuře v zemi {country}?",
+      "idsRequiredA": "Na faktuře musí být: {ids}.",
+      "idsOptionalA": "Další čísla, která firma může mít, ale na faktuře být nemusí: {ids}.",
+      "idsNoneRequiredA": "Žádné číslo na faktuře být nemusí. Firma tam může mít: {ids}.",
+      "einvoicingQ": "Je v zemi {country} povinná elektronická fakturace?",
+      "einvoicingA": "Dosud ohlášené povinnosti: {list}.",
+      "filingQ": "Podává Billanta přiznání k {taxDat} v zemi {country}?",
+      "no": "Ne.",
+      "vatIdQ": "Musím mít k fakturaci v zemi {country} registraci k {taxDat}?",
+      "vatIdA": "Ne, dokud je váš roční obrat pod {amount}. Pod tímto limitem se k {taxDat} registrovat nemusíte.",
+      "vatIdShowA": "Po registraci musí být na každé faktuře {id}.",
+      "currencyQ": "V jaké měně se vystavuje faktura v zemi {country}?",
+      "currencyRateQ": "Jakou měnu a jaký kurz použít na faktuře v zemi {country}?",
+      "currencyA": "Místní měnou v zemi {country} je {currencyName} ({code}).",
+      "rateBeforeA": "Pro přepočet {taxGen} použijte kurz {publisher} ({short}) z posledního kurzovního lístku vyhlášeného přede dnem plnění.",
+      "rateOnA": "Pro přepočet {taxGen} použijte kurz {publisher} ({short}) z kurzovního lístku platného ke dni plnění.",
+      "einvoicingFormatQ": "Je v zemi {country} povinná elektronická fakturace a v jakém formátu?",
+      "einvoicingYesA": "Ano, pro {scopes}.",
+      "einvoicingNotYetA": "Zatím ne, ale v zemi {country} už je ohlášená.",
+      "formatsA": "Přijímané formáty: {formats}."
+    }
   },
   "returnSummary": {
     "metaTitle": "Podklad pro přiznání k DPH",
@@ -19594,7 +19664,18 @@
       "mena": "Blízký východ a severní Afrika"
     },
     "line": "{rates} · {currency}",
-    "breadcrumb": "Drobečková navigace"
+    "breadcrumb": "Drobečková navigace",
+    "faqTitle": "Časté otázky",
+    "faq": {
+      "countriesQ": "Pro které země můžu vystavovat faktury v Billantě?",
+      "countriesA": "Vlastní stránku s pravidly fakturace mají tyto země: {names}.",
+      "differQ": "Čím se fakturace v jednotlivých zemích liší?",
+      "differA": "Hlavně daní a jejími sazbami, měnou, čísly firmy, údaji, které musí faktura obsahovat, a povinnou elektronickou fakturací. Stránka každé země to shrnuje a ukazuje vzorovou fakturu.",
+      "filingQ": "Podáte za mě v těchto zemích daňová přiznání?",
+      "filingA": "Ne. Stránky se týkají jen faktur. Přiznání, hlášení a registrace k dani v dané zemi řešíte sami nebo s místním účetním.",
+      "sourcesQ": "Odkud jsou informace o jednotlivých zemích?",
+      "sourcesA": "Každá stránka země uvádí oficiální zdroje a datum, kdy jsme je ověřili. Sazby a pravidla se mění, takže před důležitým rozhodnutím zkontrolujte aktuální stav u zdroje."
+    }
   },
   "usSalesTax": {
     "title": "Daň z prodeje v USA: kdy se musíte registrovat",

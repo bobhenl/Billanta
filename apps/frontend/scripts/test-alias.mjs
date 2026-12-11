@@ -1,6 +1,7 @@
 // Lets `node --test` run the frontend's TypeScript tests without a test
 // framework (Node >= 22.18 strips the types itself): resolves the `@/` alias
-// from tsconfig.json and extensionless imports to the .ts/.tsx file.
+// from tsconfig.json and extensionless imports to the .ts/.tsx file, and
+// loads JSON imports (the message catalogs) without an import attribute.
 import { register } from 'node:module';
 
 const root = new URL('../', import.meta.url).href;
@@ -17,6 +18,10 @@ export async function resolve(specifier, context, next) {
     }
   }
   return next(base, context);
+}
+export async function load(url, context, next) {
+  if (url.endsWith('.json')) return next(url, { ...context, importAttributes: { ...context.importAttributes, type: 'json' } });
+  return next(url, context);
 }
 `;
 

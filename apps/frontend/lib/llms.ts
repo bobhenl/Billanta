@@ -265,11 +265,21 @@ export function buildLlmsTxt(): string {
     '',
     ...INDEXED_LOCALES.map((loc) => `- ${LANGUAGE_NAMES[loc] ?? loc}: ${url(loc, '/')}`),
     '',
+    ...commonQuestions(),
     `## Optional`,
     '',
     `- [Full version](${SITE_URL}/llms-full.txt): feature details, the plan comparison table and FAQs in Czech, Slovak and English`,
     ''
   ].join('\n');
+}
+
+/**
+ * The homepage FAQ in English, word for word: the most common questions
+ * with the answers the site itself gives. The same entries as the "/" block
+ * of llms-full.txt, so the two files can't disagree.
+ */
+function commonQuestions(): string[] {
+  return ['## Common questions', '', ...homeFaq('en').flatMap(({ q, a }) => [`Q: ${q}`, `A: ${a}`, ''])];
 }
 
 function section(title: string, lines: string[]): string[] {
@@ -295,10 +305,10 @@ function comparisonTable(): string[] {
   ];
 }
 
-function faqs(locale: string): string[] {
-  const m = messagesFor(locale);
+/** What the FAQ answers quote, filled the way the pages fill them. */
+function faqParams(locale: string): Record<string, string | number> {
   const currency: PlanCurrency = locale === 'cs' ? 'CZK' : 'EUR';
-  const params = {
+  return {
     // The homepage answer quotes this; the same country logic as the page.
     price: marketingFromPrice(locale),
     percent: BANK_TRANSFER_SURCHARGE_PERCENT,
@@ -306,8 +316,19 @@ function faqs(locale: string): string[] {
     reward: REFERRAL_REWARDS.accountant.reward,
     ...addonFaqParams(currency, locale)
   };
+}
+
+/** The homepage FAQ with its answers filled, for llms.txt's common questions and llms-full.txt. */
+export function homeFaq(locale: string): Faq {
+  const params = faqParams(locale);
+  return homeFaqTexts(locale, messagesFor(locale).marketing.faq.items as unknown as Record<string, { q: string; a?: string }>).map(({ q, a }) => ({ q, a: fill(a, params) }));
+}
+
+function faqs(locale: string): string[] {
+  const m = messagesFor(locale);
+  const params = faqParams(locale);
   const groups: [path: string, faq: Faq][] = [
-    ['/', homeFaqTexts(locale, m.marketing.faq.items as unknown as Record<string, { q: string; a?: string }>)],
+    ['/', homeFaq(locale)],
     ['/pricing', m.pricing.faq.items as Faq],
     ['/create-invoice', m.guestInvoice.faq.items as Faq],
     ['/for-accountants', m.accountants.faq as Faq]
@@ -323,7 +344,8 @@ function faqs(locale: string): string[] {
 /** The long version: everything in llms.txt plus feature details, the plan table and the FAQs in every language. */
 export function buildLlmsFullTxt(): string {
   return [
-    buildLlmsTxt().replace(/\n## Optional\n[\s\S]*$/, ''),
+    // The English homepage FAQ follows under "FAQ in English", so the short file's copy of it goes too.
+    buildLlmsTxt().replace(/\n## Common questions\n[\s\S]*$/, ''),
     '## Plan comparison',
     '',
     ...comparisonTable(),
