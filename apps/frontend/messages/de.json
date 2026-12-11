@@ -2447,6 +2447,14 @@
         "moneyS3": {
           "title": "Money S3 (XML)",
           "hint": "Ausgangs- und Eingangsrechnungen für Money S3 (Datei → Import → XML)."
+        },
+        "datev": {
+          "title": "DATEV (CSV)",
+          "hint": "Ausgangs- und Eingangsbelege als Buchungsstapel für Ihre Steuerberatung (DATEV Rechnungswesen). Beträge in EUR, Steuerschlüssel nach Steuersatz."
+        },
+        "eboekhouden": {
+          "title": "e-Boekhouden (XLSX)",
+          "hint": "Ausgangs- und Eingangsrechnungen für e-Boekhouden.nl (Beheer → Inrichting → Mutaties importeren). Spalten und Relation beim Import zuordnen."
         }
       },
       "accountantHint": "Eine Buchhaltung mit der Rolle „Buchhaltung“ kann die Exporte jederzeit selbst herunterladen.",
@@ -2745,6 +2753,19 @@
         },
         "schemaProblems": "Die Datei wurde heruntergeladen, EPO wird sie aber wahrscheinlich ablehnen, sie entspricht nicht dem offiziellen Schema: {problems}. Schreiben Sie uns, wir beheben es.",
         "beta": "Beta"
+      },
+      "datev": {
+        "chart": "Kontenrahmen",
+        "consultant": "Beraternummer",
+        "client": "Mandantennummer",
+        "fyStart": "Beginn des Wirtschaftsjahres (Monat)",
+        "numbersHint": "Die Nummern erhalten Sie von Ihrer Steuerberatung. Sie werden nur in diesem Browser gespeichert."
+      },
+      "localErrors": {
+        "invalid_datev_options": "Bitte Beraternummer (1001–9999999) und Mandantennummer (1–99999) prüfen.",
+        "period_spans_fiscal_years": "Ein DATEV-Stapel darf nur ein Wirtschaftsjahr umfassen. Bitte einen kürzeren Zeitraum wählen.",
+        "missing_exchange_rate": "Einem Beleg in Fremdwährung fehlt der Kurs. Bitte ergänzen und erneut exportieren.",
+        "amounts_sealed": "Einige Belege haben verschlüsselte Beträge. Diese Datei unterstützt vorerst nur unverschlüsselte Belege."
       }
     },
     "invoices": {

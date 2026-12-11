@@ -130,6 +130,17 @@ CZ/SK and is only used by CZ/SK code paths.
   (`get_public_invoice_supplier_info` now returns `tax_country`).
 - Issuing, numbering, payments, reminders, client portal and CSV exports are
   unchanged and country-neutral.
+- Accounting files of the country's own software, on the `accounting_export`
+  plan gate like Pohoda/Money S3, refused (`country_not_supported`) for any
+  other tax country:
+  - DE: DATEV Buchungsstapel, `GET v1/exports/datev.csv` (EXTF 700,
+    Windows-1252, SKR03/SKR04, 3-digit Steuerschlüssel). Builder and sources in
+    `packages/cz-compliance/src/datev.ts`.
+  - NL: e-Boekhouden.nl Mutaties import, `GET v1/exports/e-boekhouden.xlsx`.
+    Builder and sources in `packages/cz-compliance/src/eboekhouden.ts`.
+    Exact Online, Twinfield and SnelStart publish no import spec outside a
+    login, and Moneybird has only an API, so they are not built.
+  - Both refuse documents with sealed amounts; there is no browser fallback.
 
 ## Tax calendar and invoice content of a pack
 

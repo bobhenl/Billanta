@@ -13,9 +13,13 @@ import {
   annualIncomeOf,
   buildCzVatFiling,
   type SealedIncomeDoc,
+  datevBuchungsstapel,
+  eboekhoudenRows,
+  encodeCp1252,
   moneyS3Xml,
   pohodaXml,
   type AccountingFileInput,
+  type DatevOptions,
   type AccountingFormat,
   type SealedAccountingInputs,
   buildSkVatFiling,
@@ -31,6 +35,7 @@ import {
   type SkVatFilingKind,
 } from "@faktur/cz-compliance";
 import { ReportRates } from "./uniform-rate";
+import { xlsxWorkbook } from "./xlsx-write";
 import { packReturnTotals, type PackExpense, type PackReturnTotals } from "./pack-return";
 import { classifyIssued, submitterFromTenant, type VatExportWarning, type VatPeriod, type VatReceivedDoc } from "./vat-returns";
 import { skSubmitterFromTenant } from "./vat-returns-sk";
@@ -238,6 +243,31 @@ export class ExportsService {
    */
   async moneyS3Xml(db: Db, period: ExportPeriod, tenant: typeof schema.tenants.$inferSelect): Promise<string> {
     return moneyS3Xml(await this.accountingFile(db, period, tenant));
+  }
+
+  /**
+   * DATEV Buchungsstapel (EXTF) for a German company, in Windows-1252 as the
+   * format requires. Sealed amounts are refused (loadInvoices): this file
+   * has no browser fallback.
+   */
+  async datevCsv(
+    db: Db,
+    period: ExportPeriod,
+    tenant: typeof schema.tenants.$inferSelect,
+    options: Omit<DatevOptions, "smallBusiness" | "createdAt">,
+  ): Promise<Buffer> {
+    const { invoices, expenses } = await this.accountingFile(db, period, tenant);
+    // § 19 UStG Kleinunternehmer: a company that charges no VAT books every sale under key 185.
+    const smallBusiness = tenant.vatStatus !== "payer";
+    return Buffer.from(encodeCp1252(datevBuchungsstapel({ period, invoices, expenses }, { ...options, smallBusiness })));
+  }
+
+  /** e-Boekhouden.nl "Mutaties importeren" sheet for a Dutch company. */
+  async eboekhoudenXlsx(db: Db, period: ExportPeriod, tenant: typeof schema.tenants.$inferSelect): Promise<Buffer> {
+    const { invoices, expenses } = await this.accountingFile(db, period, tenant);
+    // KOR (Wet OB art. 25): no VAT charged, none deducted.
+    const smallBusiness = tenant.vatStatus !== "payer";
+    return xlsxWorkbook("Mutaties", eboekhoudenRows({ invoices, expenses, smallBusiness }));
   }
 
   /**

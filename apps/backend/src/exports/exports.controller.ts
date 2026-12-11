@@ -10,7 +10,7 @@ import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { parseReportFilters, type ReportFilters } from "../dashboard/report-filters";
 import { type ExportDateBy, type ExportPeriod, ExportsService, VatRateUnavailableError } from "./exports.service";
 import { ReportRates } from "./uniform-rate";
-import { packReturnSummary } from "@faktur/cz-compliance";
+import { DatevError, EboekhoudenError, datevFileName, packReturnSummary } from "@faktur/cz-compliance";
 import { packReturnCsv } from "./pack-return";
 import type { VatExportWarning, VatPeriod } from "./vat-returns";
 import { FLAT_RATES, paidAdvances, type FlatRate } from "./annual-summary";
@@ -162,6 +162,13 @@ const filingBodySchema = filingsQuerySchema.merge(filingPersonSchema);
 const taxReturnInputsSchema = taxReturnQuerySchema.extend({ file: z.enum(["csv", "pdf"]).optional() });
 const filingsInputsSchema = filingsQuerySchema.extend({ file: z.enum(["dpfdp", "osvc"]).optional() });
 const accountingFormatSchema = z.enum(["pohoda", "money-s3"]);
+// Berater- and Mandantennummer are the adviser's DATEV numbers; ranges per the EXTF header spec.
+const datevQuerySchema = z.object({
+  chart: z.enum(["SKR03", "SKR04"]),
+  consultant: z.coerce.number().int().min(1001).max(9_999_999),
+  client: z.coerce.number().int().min(1).max(99_999),
+  fyStartMonth: z.coerce.number().int().min(1).max(12).optional(),
+});
 
 /** Exports for the accountant. Any member (incl. the accountant role) may download. */
 @ApiTags("exports")
@@ -227,6 +234,53 @@ export class ExportsController {
     const body = await this.exportsService.moneyS3Xml(req.tenantDb!, period, tenant!);
     await this.spend(req, "accounting_export");
     this.send(res, body, "application/xml; charset=utf-8", `money-s3-${period.label}.xml`);
+  }
+
+  @Get("datev.csv")
+  @ApiOperation({
+    summary:
+      "German companies: issued documents + expenses of a period as a DATEV Buchungsstapel (EXTF 700, Windows-1252) (?chart=SKR03|SKR04&consultant=&client=&fyStartMonth= plus the period)",
+  })
+  async datev(@Req() req: TenantScopedRequest, @Query() query: Record<string, string>, @Res() res: Response) {
+    const parsed = datevQuerySchema.safeParse(query);
+    if (!parsed.success) throw new BadRequestException("invalid_datev_options");
+    const period = parsePeriod(query);
+    const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    // German accounts and tax keys; any other country would get wrong postings.
+    if (tenantTaxCountry(tenant) !== "DE") throw new BadRequestException("country_not_supported");
+    const { chart, consultant, client, fyStartMonth } = parsed.data;
+    let body: Buffer;
+    try {
+      body = await this.exportsService.datevCsv(req.tenantDb!, period, tenant!, {
+        chart,
+        consultantNumber: consultant,
+        clientNumber: client,
+        fiscalYearStartMonth: fyStartMonth,
+      });
+    } catch (e) {
+      if (e instanceof DatevError) throw new BadRequestException(e.code);
+      throw e;
+    }
+    await this.spend(req, "accounting_export");
+    this.send(res, body, "text/csv; charset=windows-1252", datevFileName(period.label));
+  }
+
+  @Get("e-boekhouden.xlsx")
+  @ApiOperation({ summary: "Dutch companies: issued documents + expenses of a period as an e-Boekhouden.nl Mutaties import sheet" })
+  async eboekhouden(@Req() req: TenantScopedRequest, @Query() query: Record<string, string>, @Res() res: Response) {
+    const period = parsePeriod(query);
+    const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    // Dutch BTW codes and ledger accounts.
+    if (tenantTaxCountry(tenant) !== "NL") throw new BadRequestException("country_not_supported");
+    let body: Buffer;
+    try {
+      body = await this.exportsService.eboekhoudenXlsx(req.tenantDb!, period, tenant!);
+    } catch (e) {
+      if (e instanceof EboekhoudenError) throw new BadRequestException(e.code);
+      throw e;
+    }
+    await this.spend(req, "accounting_export");
+    this.send(res, body, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", `e-boekhouden-${period.label}.xlsx`);
   }
 
   @Get("accounting-inputs")
@@ -749,7 +803,7 @@ export class ExportsController {
     await spendFeature(req.tenantDb!, req.user!.tenantId, feature);
   }
 
-  private send(res: Response, body: string, type: string, filename: string) {
+  private send(res: Response, body: string | Buffer, type: string, filename: string) {
     res.setHeader("Content-Type", type);
     res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
     res.send(body);

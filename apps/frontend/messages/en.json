@@ -2574,6 +2574,14 @@
         "moneyS3": {
           "title": "Money S3 (XML)",
           "hint": "Issued and received invoices for Money S3 (File → Import → XML)."
+        },
+        "datev": {
+          "title": "DATEV (CSV)",
+          "hint": "Issued and received documents as a Buchungsstapel batch for a German tax adviser (DATEV Rechnungswesen). Amounts in EUR, VAT keys by rate."
+        },
+        "eboekhouden": {
+          "title": "e-Boekhouden (XLSX)",
+          "hint": "Issued and received invoices for e-Boekhouden.nl (Beheer → Inrichting → Mutaties importeren). Map the columns and the relation during the import."
         }
       },
       "accountantHint": "An accountant with the Accountant role can download the exports whenever they need.",
@@ -2872,6 +2880,19 @@
         },
         "schemaProblems": "The file was downloaded, but EPO will probably reject it, it does not match the official schema: {problems}. Let us know and we will fix it.",
         "beta": "Beta"
+      },
+      "datev": {
+        "chart": "Chart of accounts",
+        "consultant": "Consultant number",
+        "client": "Client number",
+        "fyStart": "Fiscal year starts (month)",
+        "numbersHint": "Your tax adviser gives you these numbers. They are saved in this browser only."
+      },
+      "localErrors": {
+        "invalid_datev_options": "Check the consultant number (1001–9999999) and the client number (1–99999).",
+        "period_spans_fiscal_years": "One DATEV batch may cover one fiscal year only. Pick a shorter period.",
+        "missing_exchange_rate": "A foreign-currency document has no stored exchange rate. Add it and try again.",
+        "amounts_sealed": "Some documents have encrypted amounts. This file only works with unencrypted documents for now."
       }
     },
     "invoices": {

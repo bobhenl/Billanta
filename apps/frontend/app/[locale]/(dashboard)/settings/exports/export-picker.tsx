@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { FeatureBadge } from '@/components/plan-lock';
 import { DecryptedExport } from '@/components/vault/decrypted-export';
+import { LocalAccountingExports } from './local-accounting-exports';
 import { useVault } from '@/components/vault/vault-provider';
 import { toast } from '@/components/toaster';
 import { isAmountsSealedRefusal, saveText, sealedAccountingXml, sealedInvoicesCsv } from '@/lib/vault/sealed-exports';
@@ -69,9 +70,20 @@ interface SealedFile {
 
 /**
  * `accounting` is the Pohoda/Money S3 plan access; CSV is on every plan.
- * `czAccounting` false (a pack country) leaves the Czech accounting XML out.
+ * `czAccounting` false (a pack country) leaves the Czech accounting XML out;
+ * `country` picks that country's own accounting file, if there is one.
  */
-export function ExportPicker({ home = 'CZK', accounting, czAccounting = true }: { home?: string; accounting?: FeatureUsage | null; czAccounting?: boolean }) {
+export function ExportPicker({
+  home = 'CZK',
+  accounting,
+  czAccounting = true,
+  country
+}: {
+  home?: string;
+  accounting?: FeatureUsage | null;
+  czAccounting?: boolean;
+  country?: string;
+}) {
   const t = useTranslations('settings.exports');
   const now = new Date();
   const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -197,6 +209,8 @@ export function ExportPicker({ home = 'CZK', accounting, czAccounting = true }: 
           );
         })}
       </div>
+
+      <LocalAccountingExports country={country} query={query} accounting={accounting} />
 
       <DecryptedExport range={periodRange(query)} />
 

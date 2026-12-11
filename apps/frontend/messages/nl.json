@@ -2447,6 +2447,14 @@
         "moneyS3": {
           "title": "Money S3 (XML)",
           "hint": "Uitgegeven en ontvangen facturen voor Money S3 (Bestand → Importeren → XML)."
+        },
+        "datev": {
+          "title": "DATEV (CSV)",
+          "hint": "Verkoop- en inkoopdocumenten als Buchungsstapel voor een Duitse belastingadviseur (DATEV Rechnungswesen). Bedragen in EUR, btw-sleutels per tarief."
+        },
+        "eboekhouden": {
+          "title": "e-Boekhouden (XLSX)",
+          "hint": "Verkoop- en inkoopfacturen voor e-Boekhouden.nl (Beheer → Inrichting → Mutaties importeren). Koppel bij het importeren de kolommen en de relatie."
         }
       },
       "accountantHint": "Een boekhouder met de rol Boekhouder kan de exports downloaden wanneer dat nodig is.",
@@ -2745,6 +2753,19 @@
         },
         "schemaProblems": "Het bestand is gedownload, maar EPO wijst het waarschijnlijk af, het voldoet niet aan het officiële schema: {problems}. Laat het ons weten, dan lossen we het op.",
         "beta": "Bèta"
+      },
+      "datev": {
+        "chart": "Rekeningschema",
+        "consultant": "Beraternummer",
+        "client": "Mandantennummer",
+        "fyStart": "Begin boekjaar (maand)",
+        "numbersHint": "Deze nummers krijgt u van uw belastingadviseur. Ze worden alleen in deze browser bewaard."
+      },
+      "localErrors": {
+        "invalid_datev_options": "Controleer het Beraternummer (1001–9999999) en het Mandantennummer (1–99999).",
+        "period_spans_fiscal_years": "Eén DATEV-stapel mag maar één boekjaar beslaan. Kies een kortere periode.",
+        "missing_exchange_rate": "Bij een document in vreemde valuta ontbreekt de wisselkoers. Vul die aan en probeer het opnieuw.",
+        "amounts_sealed": "Sommige documenten hebben versleutelde bedragen. Dit bestand werkt voorlopig alleen met onversleutelde documenten."
       }
     },
     "invoices": {

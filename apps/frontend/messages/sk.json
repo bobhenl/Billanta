@@ -2574,6 +2574,14 @@
         "moneyS3": {
           "title": "Money S3 (XML)",
           "hint": "Vydané aj prijaté faktúry pre Money S3 (Súbor → Import → XML)."
+        },
+        "datev": {
+          "title": "DATEV (CSV)",
+          "hint": "Vydané a prijaté doklady ako dávka Buchungsstapel pre nemeckého daňového poradcu (DATEV Rechnungswesen). Sumy v EUR, kľúče DPH podľa sadzby."
+        },
+        "eboekhouden": {
+          "title": "e-Boekhouden (XLSX)",
+          "hint": "Vydané a prijaté faktúry na import do e-Boekhouden.nl (Beheer → Inrichting → Mutaties importeren). Pri importe priraďte stĺpce a väzbu na relaciu."
         }
       },
       "accountantHint": "Účtovník s rolou Účtovník si exporty stiahne sám, kedykoľvek potrebuje.",
@@ -2872,6 +2880,19 @@
         },
         "schemaProblems": "Súbor sa stiahol, ale EPO ho pravdepodobne odmietne, nezodpovedá oficiálnej schéme: {problems}. Napíšte nám, opravíme to.",
         "beta": "Beta"
+      },
+      "datev": {
+        "chart": "Účtový rozvrh",
+        "consultant": "Beraternummer",
+        "client": "Mandantennummer",
+        "fyStart": "Začiatok účtovného roka (mesiac)",
+        "numbersHint": "Čísla vám dá daňový poradca. Ukladajú sa len v tomto prehliadači."
+      },
+      "localErrors": {
+        "invalid_datev_options": "Skontrolujte Beraternummer (1001–9999999) a Mandantennummer (1–99999).",
+        "period_spans_fiscal_years": "Jedna dávka DATEV môže pokrývať len jeden účtovný rok. Zvoľte kratšie obdobie.",
+        "missing_exchange_rate": "Doklad v cudzej mene nemá uložený kurz. Doplňte ho a export zopakujte.",
+        "amounts_sealed": "Niektoré doklady majú zašifrované sumy. Tento súbor zatiaľ zvláda len nezašifrované doklady."
       }
     },
     "invoices": {

@@ -21,6 +21,8 @@ function setup(tenant: Record<string, unknown> = TENANT, complete = true, schema
   const service = {
     pohodaXml: vi.fn(async () => "<pohoda/>"),
     moneyS3Xml: vi.fn(async () => "<money/>"),
+    datevCsv: vi.fn(async () => Buffer.from("EXTF")),
+    eboekhoudenXlsx: vi.fn(async () => Buffer.from("PK")),
     vatReturn: vi.fn(async () => ({ body: "<dp3/>", warnings: [] })),
     vatReturnSk: vi.fn(async () => "<dphv25/>"),
     vatInputs: vi.fn(async () => ({ issued: [] })),
@@ -111,6 +113,43 @@ describe("ExportsController plan gates", () => {
     service.vatReturn.mockResolvedValue({ body: null as never, warnings: [] });
     await expect(controller.shv(req as never, { year: "2026", month: "3" }, res as never)).rejects.toBeInstanceOf(NotFoundException);
     expect(limits.spendFeature).not.toHaveBeenCalled();
+  });
+});
+
+describe("ExportsController DATEV and e-Boekhouden", () => {
+  const DATEV = { month: "2026-03", chart: "SKR03", consultant: "29098", client: "55003" };
+
+  it("builds DATEV for a German company with the adviser numbers and spends an accounting export", async () => {
+    const { controller, service, req, res } = setup({ ...TENANT, country: "DE" });
+    await controller.datev(req as never, { ...DATEV, fyStartMonth: "7" }, res as never);
+    expect(service.datevCsv).toHaveBeenCalledWith(req.tenantDb, expect.anything(), expect.objectContaining({ country: "DE" }), {
+      chart: "SKR03",
+      consultantNumber: 29098,
+      clientNumber: 55003,
+      fiscalYearStartMonth: 7,
+    });
+    expect(limits.spendFeature).toHaveBeenCalledWith(req.tenantDb, "t1", "accounting_export");
+    expect(res.setHeader).toHaveBeenCalledWith("Content-Disposition", 'attachment; filename="EXTF_Buchungsstapel_2026-03.csv"');
+  });
+
+  it("refuses DATEV outside Germany and without valid adviser numbers, spending nothing", async () => {
+    const cz = setup();
+    await expect(cz.controller.datev(cz.req as never, DATEV, cz.res as never)).rejects.toThrow("country_not_supported");
+    const de = setup({ ...TENANT, country: "DE" });
+    await expect(de.controller.datev(de.req as never, { ...DATEV, consultant: "999" }, de.res as never)).rejects.toThrow("invalid_datev_options");
+    await expect(de.controller.datev(de.req as never, { ...DATEV, chart: "SKR99" }, de.res as never)).rejects.toThrow("invalid_datev_options");
+    expect(de.service.datevCsv).not.toHaveBeenCalled();
+    expect(limits.spendFeature).not.toHaveBeenCalled();
+  });
+
+  it("builds e-Boekhouden only for a Dutch company", async () => {
+    const nl = setup({ ...TENANT, country: "NL" });
+    await nl.controller.eboekhouden(nl.req as never, { month: "2026-03" }, nl.res as never);
+    expect(nl.service.eboekhoudenXlsx).toHaveBeenCalled();
+    expect(limits.spendFeature).toHaveBeenCalledWith(nl.req.tenantDb, "t1", "accounting_export");
+    const de = setup({ ...TENANT, country: "DE" });
+    await expect(de.controller.eboekhouden(de.req as never, { month: "2026-03" }, de.res as never)).rejects.toThrow("country_not_supported");
+    expect(limits.spendFeature).toHaveBeenCalledTimes(1);
   });
 });
 
