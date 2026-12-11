@@ -53,6 +53,9 @@ ENV SKIP_BUILD_CHECKS=1 NEXT_TELEMETRY_DISABLED=1
 # compiled first (as in apps/backend/Dockerfile).
 COPY packages/cz-compliance packages/cz-compliance
 COPY apps/frontend apps/frontend
+# The message files are over 1 MB per locale and next build ran out of the
+# default V8 heap; the GitHub runner has the RAM to spare.
+ENV NODE_OPTIONS=--max-old-space-size=6144
 # The Next.js build cache survives between builds (BuildKit cache mount).
 RUN --mount=type=cache,id=next-cache,target=/repo/apps/frontend/.next/cache pnpm --filter @faktur/cz-compliance build && pnpm --filter @faktur/frontend build
 
