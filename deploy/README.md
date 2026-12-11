@@ -41,6 +41,34 @@ Port 8090 is opened in ufw for access by IP. Once there is a domain behind
 Cloudflare, switch to the Cloudflare block described in
 `Caddyfile.billanta` and remove that rule.
 
+## Checking the API keys
+
+Run this after editing `.env` (and the `up -d` that follows). It checks
+every key the backend container sees:
+
+```bash
+cd /opt/billanta
+docker cp src/deploy/check-keys.mjs billanta-backend-1:/tmp/k.mjs && docker exec billanta-backend-1 node /tmp/k.mjs
+```
+
+It prints one line per key: `OK`, `FAIL <reason>` or `off (empty)`, and
+exits with 1 if a filled key fails. It never prints a key or a response
+body, only short error codes such as `invalid-input-secret`.
+
+- Every variable named `*KEY*`, `*TOKEN*`, `*SECRET*`, `*PASSWORD*` or
+  `*CLIENT_ID*` is checked for paste junk: terminal bracketed-paste markers
+  (`ESC[200~`), control or invisible characters, surrounding whitespace or
+  quotes. In Dec 2026 such markers broke the Turnstile secret for a week.
+- Turnstile, Resend, Paddle (the API that `PADDLE_ENV` picks), Stripe,
+  OpenAI, Anthropic, Telegram, WhatsApp and Companies House get one
+  read-only request each (10 s timeout). Nothing sends mail or messages,
+  writes or charges.
+- OAuth client pairs, webhook secrets and internal secrets cannot be tested
+  without a user or a signed request, so they only get the format check
+  (`format ok (not live-tested)`). A pair with only one half filled fails.
+
+Tests: `node --test deploy/check-keys.test.mjs < /dev/null`.
+
 ## Cleanup
 
 `deploy/maintenance.sh` runs daily from the `ubuntu` crontab:
