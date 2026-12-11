@@ -656,7 +656,10 @@ RETURNS TABLE (
   -- (false) or as the country pack says (null). Only this one key, not the
   -- whole settings object. An issued document keeps the value of its
   -- supplier snapshot (migration 0155); one issued before it had none.
-  payment_qr boolean
+  payment_qr boolean,
+  -- The Finnish reference type ('national' / 'rf', null = automatic), from
+  -- the same settings, so the page shows the reference the PDF printed.
+  fi_reference text
 )
 LANGUAGE sql
 SECURITY DEFINER
@@ -677,6 +680,9 @@ AS $$
       ELSE coalesce(a.bank_code, CASE WHEN a.id IS NULL THEN t.bank_account_bank_code END) END,
     t.country::text,
     (SELECT CASE WHEN jsonb_typeof(p->'paymentQr') = 'boolean' THEN (p->>'paymentQr')::boolean END
+      FROM (SELECT CASE WHEN jsonb_typeof(i.seller_snapshot) = 'object' THEN coalesce(i.seller_snapshot->'countryPrefs', '{}'::jsonb)
+        ELSE t.country_prefs END AS p) prefs),
+    (SELECT CASE WHEN p->>'fiReference' IN ('national', 'rf') THEN p->>'fiReference' END
       FROM (SELECT CASE WHEN jsonb_typeof(i.seller_snapshot) = 'object' THEN coalesce(i.seller_snapshot->'countryPrefs', '{}'::jsonb)
         ELSE t.country_prefs END AS p) prefs)
   FROM tenants t

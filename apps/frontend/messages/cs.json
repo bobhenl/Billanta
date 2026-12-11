@@ -886,7 +886,9 @@
       "amount": "Částka",
       "copy": "Kopírovat",
       "copied": "Zkopírováno",
-      "copyLabel": "Kopírovat {label}"
+      "copyLabel": "Kopírovat {label}",
+      "fiReference": "Referenční číslo (viitenumero)",
+      "fiBarcode": "Virtuální čárový kód"
     },
     "print": "Tisk / PDF",
     "downloadPdf": "Stáhnout PDF",
@@ -2582,6 +2584,14 @@
         "eboekhouden": {
           "title": "e-Boekhouden (XLSX)",
           "hint": "Vydané a přijaté faktury pro import do e-Boekhouden.nl (Beheer → Inrichting → Mutaties importeren). Při importu přiřaďte sloupce a vazbu na relaci."
+        },
+        "procountor": {
+          "title": "Procountor (CSV)",
+          "hint": "Vydané faktury a dobropisy pro import faktur do Procountoru, označené jako už odeslané."
+        },
+        "netvisor": {
+          "title": "Netvisor (Finvoice)",
+          "hint": "Každá vydaná faktura jako soubor Finvoice 3.0, zabalené do ZIPu, pro XML import faktur v Netvisoru."
         }
       },
       "accountantHint": "Účetní s rolí Účetní si exporty stáhne sama, kdykoli potřebuje.",
@@ -4538,6 +4548,13 @@
         "title": "Hledání odběratelů",
         "hint": "Rejstřík, ve kterém se hledá jako první, když přidáváte odběratele. Platí pro všechny ve firmě místo toho, co si pamatuje každý prohlížeč.",
         "auto": "Automaticky (podle země)"
+      },
+      "fiReference": {
+        "title": "Platební reference",
+        "hint": "Finské banky chtějí u každé platby referenci. Vzniká z čísla faktury a tiskne se na fakturu, do virtuálního čárového kódu i do e-faktury.",
+        "auto": "Automaticky: národní reference pro faktury v eurech do Finska, jinak RF",
+        "national": "Vždy národní reference (viitenumero)",
+        "rf": "Vždy mezinárodní reference RF"
       }
     },
     "notAvailableIn": "Tato část není pro firmy ze země {country} k dispozici.",

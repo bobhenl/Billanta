@@ -22,6 +22,7 @@ import {
   packInvoiceTitle,
   paymentQrScheme,
   countryPrefsOf,
+  finnishPaymentFor,
   paymentQrOn,
   paymentQrSchemeWith,
   swissQrBillOn,
@@ -475,6 +476,17 @@ function countryName(code: string, lang: Lang): string {
   }
 }
 
+/**
+ * The Finnish terms first, since that is what the payer's bank asks for, and
+ * the document language after them. There is no Finnish document language,
+ * so these stay out of the per-language label sets.
+ */
+const FI_PAYMENT_LABELS = {
+  cs: { reference: "Viitenumero / Referenční číslo", barcode: "Virtuaaliviivakoodi / Virtuální čárový kód" },
+  sk: { reference: "Viitenumero / Referenčné číslo", barcode: "Virtuaaliviivakoodi / Virtuálny čiarový kód" },
+  en: { reference: "Viitenumero / Reference", barcode: "Virtuaaliviivakoodi / Virtual bar code" },
+} as const;
+
 /** Stands in for the number on a draft's preview. */
 const DRAFT_NUMBER: Record<Lang, string> = { cs: "(koncept)", sk: "(koncept)", en: "(draft)", ...EXTRA_DRAFT_NUMBER };
 
@@ -642,7 +654,7 @@ export class InvoicePdfService {
       table: this.table(lineItems, invoice, showVat, lumpSum, decimals, markReduced ? (rate) => (reduced(rate) ? reducedMark!.mark : "") : null),
       totals: this.totals(t, totals, invoice, tenantHomeCurrencyOf(tenant), showVat, decimals, homeDecimals),
       payment: {
-        rows: this.bankRows(t, invoice, tenant, contact),
+        rows: [...this.bankRows(t, invoice, tenant, contact), ...this.finnishRows(invoice, tenant, contact, totals, lang, draft)],
         qr: qrSlot,
         linkQr: linkQr ? { label: t.qrLink.toUpperCase(), png: pngDataUrl(linkQr) } : null,
       },
@@ -914,6 +926,13 @@ export class InvoicePdfService {
       iban,
       bic: tenant.bankAccountSwift ?? undefined,
       amount,
+      // A Finnish invoice's reference in the structured field, so the bank pays against it.
+      reference: finnishPaymentFor(tenantTaxCountry(tenant), countryPrefsOf(tenant.countryPrefs), {
+        invoiceNumber: invoice.invoiceNumber,
+        currency: invoice.currency,
+        buyerCountry: contact.addressCountry,
+        amountDue: 0,
+      })?.creditorReference,
       text: invoice.invoiceNumber ?? undefined,
     });
     // EPC069-12 asks for error correction level M.
@@ -1247,6 +1266,31 @@ export class InvoicePdfService {
     const iban = this.iban(tenant);
     if (iban) rows.push(["IBAN", iban]);
     if (tenant.bankAccountSwift) rows.push(["SWIFT", tenant.bankAccountSwift]);
+    return rows;
+  }
+
+
+  /**
+   * A Finnish seller's reference and virtual barcode under the bank details.
+   * A draft has no number yet, so no reference; a demo's account must not
+   * reach a bank; sealed amounts leave the barcode out because its amount is
+   * the placeholder.
+   */
+  private finnishRows(invoice: InvoiceRow, tenant: TenantRow, contact: ContactRow, totals: InvoiceVatBreakdown, lang: Lang, draft: boolean): Array<[string, string]> {
+    if (draft || tenant.isDemo || invoice.documentType === "quote" || invoice.paymentMethod !== "bank_transfer") return [];
+    const due = invoice.status === "paid" ? 0 : Math.max(0, Math.round((totals.totalWithVat - Number(invoice.amountPaid ?? 0)) * 100) / 100);
+    const fi = finnishPaymentFor(tenantTaxCountry(tenant), countryPrefsOf(tenant.countryPrefs), {
+      invoiceNumber: invoice.invoiceNumber,
+      currency: invoice.currency,
+      buyerCountry: contact.addressCountry,
+      iban: this.iban(tenant),
+      amountDue: amountsSealed(invoice) || !asksForPayment(invoice, totals) ? 0 : due,
+      dueDate: invoice.dueDate ? invoice.dueDate.toISOString().slice(0, 10) : null,
+    });
+    if (!fi) return [];
+    const labels = FI_PAYMENT_LABELS[lang as keyof typeof FI_PAYMENT_LABELS] ?? FI_PAYMENT_LABELS.en;
+    const rows: Array<[string, string]> = [[labels.reference, fi.display]];
+    if (fi.virtualBarcode) rows.push([labels.barcode, fi.virtualBarcode]);
     return rows;
   }
 

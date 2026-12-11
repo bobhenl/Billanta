@@ -115,13 +115,19 @@ describe("PublicInvoicesService.findByPublicToken totals", () => {
     customer_country: "CZ",
   });
 
-  function view(reverseCharge: boolean, items: typeof lines = lines, extra: Record<string, unknown> = {}, begin?: () => Promise<unknown>) {
+  function view(
+    reverseCharge: boolean,
+    items: typeof lines = lines,
+    extra: Record<string, unknown> = {},
+    begin?: () => Promise<unknown>,
+    supplier: Record<string, unknown> = {},
+  ) {
     const execute = vi.fn();
     for (const rows of [
       [{ blocked: false }],
       [{ ...header, ...extra }],
       items,
-      [{ company_name: "Dodavatel s.r.o.", bank_account_iban: "CZ6508000000192000145399", bank_account_number: null, bank_account_bank_code: null }],
+      [{ company_name: "Dodavatel s.r.o.", bank_account_iban: "CZ6508000000192000145399", bank_account_number: null, bank_account_bank_code: null, ...supplier }],
       [],
       [qrRow(reverseCharge)],
       [],
@@ -178,6 +184,22 @@ describe("PublicInvoicesService.findByPublicToken totals", () => {
     });
     expect(failed.sealedBuyer).toEqual([]);
     expect(failed.total).toBe(2178);
+  });
+
+  it("gives a Finnish supplier's reference and bar code", async () => {
+    const fi = { tax_country: "FI", bank_account_iban: "FI7944052020036082", fi_reference: "national" };
+    const v = await view(false, lines, { invoice_number: "2026000123", currency: "EUR" }, undefined, fi);
+    // 2178 EUR due 2026-11-15, the national reference as the company chose.
+    expect(v.finnishPayment).toEqual({
+      reference: "20260001230",
+      display: "2 02600 01230",
+      creditorReference: "RF3620260001230",
+      virtualBarcode: "479440520200360820021780000000000000020260001230261115",
+    });
+    // Automatic gives the Czech buyer an RF reference; paid, there is no bar code.
+    const rf = await view(false, lines, { invoice_number: "2026000123", currency: "EUR", status: "paid" }, undefined, { ...fi, fi_reference: null });
+    expect(rf.finnishPayment).toMatchObject({ reference: "RF3620260001230", virtualBarcode: null });
+    expect((await view(false)).finnishPayment).toBeNull();
   });
 
   it("charges no VAT under reverse charge", async () => {

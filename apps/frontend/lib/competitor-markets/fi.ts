@@ -52,10 +52,10 @@ export const market: CompetitorMarket = {
             'Lähetät verkkolaskuja suomalaisille yrityksille. Zervant lähettää ne verkkolaskuverkossa, Billantasta saat vain ladattavan Peppol-tiedoston.'
           ),
           t(
-            'You need invoices in Finnish with a Finnish reference number (viitenumero). Billanta does not print Finnish invoices or generate the reference yet.',
-            'Potřebujete faktury ve finštině s finským referenčním číslem (viitenumero). Billanta zatím finské faktury netiskne a referenční číslo negeneruje.',
-            'Potrebujete faktúry vo fínčine s fínskym referenčným číslom (viitenumero). Billanta zatiaľ fínske faktúry netlačí a referenčné číslo negeneruje.',
-            'Tarvitset suomenkieliset laskut ja suomalaisen viitenumeron. Billanta ei vielä tulosta suomenkielisiä laskuja eikä luo viitenumeroa.'
+            'You need the invoice itself in Finnish. Billanta prints the Finnish reference number (viitenumero) and the virtual bar code, but not Finnish-language invoices yet.',
+            'Potřebujete samotnou fakturu ve finštině. Billanta tiskne finské referenční číslo (viitenumero) i virtuální čárový kód, ale faktury ve finštině zatím ne.',
+            'Potrebujete samotnú faktúru vo fínčine. Billanta tlačí fínske referenčné číslo (viitenumero) aj virtuálny čiarový kód, ale faktúry vo fínčine zatiaľ nie.',
+            'Tarvitset itse laskun suomeksi. Billanta tulostaa viitenumeron ja virtuaaliviivakoodin, mutta ei vielä suomenkielisiä laskuja.'
           ),
           t(
             'You want a native mobile app from the App Store or Google Play.',
@@ -122,10 +122,10 @@ export const market: CompetitorMarket = {
             'Lähetät verkkolaskuja suomalaisille yrityksille: Holvi Prossa niitä sisältyy jopa 500 kuussa, Billantasta saat vain Peppol-tiedoston.'
           ),
           t(
-            'You want invoices in Finnish with a Finnish reference number, which Billanta does not do yet.',
-            'Chcete faktury ve finštině s finským referenčním číslem, což Billanta zatím neumí.',
-            'Chcete faktúry vo fínčine s fínskym referenčným číslom, čo Billanta zatiaľ nevie.',
-            'Haluat suomenkieliset laskut ja suomalaisen viitenumeron, mitä Billanta ei vielä tee.'
+            'You want invoices in Finnish, which Billanta does not do yet.',
+            'Chcete faktury ve finštině, což Billanta zatím neumí.',
+            'Chcete faktúry vo fínčine, čo Billanta zatiaľ nevie.',
+            'Haluat suomenkieliset laskut, mitä Billanta ei vielä tee.'
           )
         ],
         switchSteps: [
@@ -286,7 +286,12 @@ export const market: CompetitorMarket = {
       key: 'reference',
       label: t('Finnish reference number', 'Finské referenční číslo', 'Fínske referenčné číslo', 'Viitenumero'),
       cells: {
-        billanta: t('No', 'Ne', 'Nie', 'Ei'),
+        billanta: t(
+          'Yes, Finnish or RF, with the virtual bar code',
+          'Ano, finský nebo RF formát, s virtuálním čárovým kódem',
+          'Áno, fínsky alebo RF formát, s virtuálnym čiarovým kódom',
+          'Kyllä, suomalainen tai RF-viite ja virtuaaliviivakoodi'
+        ),
         zervant: t(
           'Yes, Finnish or RF reference',
           'Ano, finský nebo RF formát',
@@ -306,7 +311,7 @@ export const market: CompetitorMarket = {
           'Kyllä, maksujen kohdistukseen'
         )
       },
-      good: ['zervant', 'holvi', 'procountor-solo']
+      good: ['billanta', 'zervant', 'holvi', 'procountor-solo']
     },
     {
       key: 'language',

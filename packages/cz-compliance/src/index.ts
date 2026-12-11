@@ -65,6 +65,9 @@ export * from './countries/index.js';
 export { NO_STATE_SALES_TAX, US_ECONOMIC_NEXUS, US_STATES, type UsEconomicNexus } from './countries/us/index.js';
 // Bank holidays per UK nation (the GB pack lists England only), for the city pages.
 export { ukBankHolidays, type UkNation } from './countries/gb/index.js';
+// Finnish reference numbers and the virtual bank barcode.
+export * from './countries/fi/ids.js';
+export * from './countries/fi/payments.js';
 export * from './tenant-country.js';
 export * from './country-profile.js';
 export * from './country-prefs.js';
@@ -98,6 +101,7 @@ export * from './sealed-exports.js';
 export * from './accounting-xml.js';
 export * from './datev.js';
 export * from './eboekhouden.js';
+export * from './fi-accounting.js';
 export * from './annual-filings.js';
 export * from './epo-schema-fixtures.js';
 export * from './tax-return-files.js';

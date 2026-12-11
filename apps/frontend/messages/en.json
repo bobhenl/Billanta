@@ -886,7 +886,9 @@
       "amount": "Amount",
       "copy": "Copy",
       "copied": "Copied",
-      "copyLabel": "Copy {label}"
+      "copyLabel": "Copy {label}",
+      "fiReference": "Reference number",
+      "fiBarcode": "Virtual bar code"
     },
     "print": "Print / PDF",
     "downloadPdf": "Download PDF",
@@ -2582,6 +2584,14 @@
         "eboekhouden": {
           "title": "e-Boekhouden (XLSX)",
           "hint": "Issued and received invoices for e-Boekhouden.nl (Beheer → Inrichting → Mutaties importeren). Map the columns and the relation during the import."
+        },
+        "procountor": {
+          "title": "Procountor (CSV)",
+          "hint": "Issued invoices and credit notes for Procountor’s invoice import, marked as already sent."
+        },
+        "netvisor": {
+          "title": "Netvisor (Finvoice)",
+          "hint": "One Finvoice 3.0 file per issued invoice, zipped, for Netvisor’s invoice XML import."
         }
       },
       "accountantHint": "An accountant with the Accountant role can download the exports whenever they need.",
@@ -4538,6 +4548,13 @@
         "title": "Customer search",
         "hint": "The company register searched first when you add a customer. It applies to everyone in the company, in place of what each browser remembers.",
         "auto": "Automatic (by your country)"
+      },
+      "fiReference": {
+        "title": "Payment reference",
+        "hint": "Finnish banks ask for a reference with every transfer. It is made from the invoice number and printed on the invoice, in the virtual bar code and in the e-invoice.",
+        "auto": "Automatic: national reference for euro invoices to Finland, RF otherwise",
+        "national": "Always the national reference (viitenumero)",
+        "rf": "Always the international RF reference"
       }
     },
     "notAvailableIn": "This part isn't available for companies in {country}.",

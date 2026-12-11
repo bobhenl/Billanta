@@ -1,5 +1,7 @@
 import { type TemplateVar, templateVarsOf } from "../tenants/template-vars";
-import { applyBuyerSnapshot } from "../invoices/party-snapshot";
+import { applyBuyerSnapshot, applySellerSnapshot } from "../invoices/party-snapshot";
+import { listBankAccounts, pickBankAccount, withBankAccount } from "../tenants/bank-accounts";
+import { buildZip } from "../backup-destinations/zip.util";
 import { expenseVatParts } from "../expenses/expense-vat";
 import { matchesFilters, type ReportFilters } from "../dashboard/report-filters";
 import { Injectable } from "@nestjs/common";
@@ -18,6 +20,13 @@ import {
   encodeCp1252,
   moneyS3Xml,
   pohodaXml,
+  countryPrefsOf,
+  encodeLatin9Xml,
+  encodeWindows1252,
+  finnishReferenceFor,
+  netvisorFinvoiceFiles,
+  procountorCsv,
+  type FiAccountingDoc,
   type AccountingFileInput,
   type DatevOptions,
   type AccountingFormat,
@@ -39,7 +48,7 @@ import { xlsxWorkbook } from "./xlsx-write";
 import { packReturnTotals, type PackExpense, type PackReturnTotals } from "./pack-return";
 import { classifyIssued, submitterFromTenant, type VatExportWarning, type VatPeriod, type VatReceivedDoc } from "./vat-returns";
 import { skSubmitterFromTenant } from "./vat-returns-sk";
-import { tenantHomeCurrencyOf } from "../tenants/home-currency";
+import { tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
 import { redactSealedInvoice, redactSealedItem } from "../vault/sealed";
 import { redactSealedContact } from "../vault/sealed-contacts";
 import { amountsSealed, refuseSealedRows, splitSealed } from "../vault/sealed-amounts";
@@ -235,6 +244,58 @@ export class ExportsService {
 
   async pohodaXml(db: Db, period: ExportPeriod, tenant: typeof schema.tenants.$inferSelect): Promise<string> {
     return pohodaXml(await this.accountingFile(db, period, tenant));
+  }
+
+
+  /**
+   * Issued invoices and credit notes of a Finnish company with the seller as
+   * printed on each (snapshot, else today's details and the account the
+   * invoice is paid to) and its payment reference. Sealed amounts are
+   * refused as for Pohoda; expenses are not part of either Finnish import.
+   */
+  private async finnishDocs(db: Db, period: ExportPeriod, tenant: typeof schema.tenants.$inferSelect): Promise<FiAccountingDoc[]> {
+    const invoices = await this.loadInvoices(db, period);
+    const accounts = invoices.length ? await listBankAccounts(db, tenant.id) : [];
+    return invoices.map((doc) => {
+      const seller = applySellerSnapshot(withBankAccount(tenant, pickBankAccount(accounts, doc.invoice)), doc.invoice.sellerSnapshot);
+      const reference = finnishReferenceFor(tenantTaxCountry(seller), countryPrefsOf(seller.countryPrefs), {
+        invoiceNumber: doc.invoice.invoiceNumber,
+        currency: doc.invoice.currency,
+        buyerCountry: doc.contact?.addressCountry,
+      });
+      return {
+        ...doc,
+        seller: {
+          name: seller.legalName || seller.companyName,
+          businessId: seller.ico,
+          vatId: seller.dic,
+          street: seller.addressStreet,
+          city: seller.addressCity,
+          postalCode: seller.addressPostalCode,
+          country: seller.addressCountry,
+          iban: seller.bankAccountIban,
+          bic: seller.bankAccountSwift,
+        },
+        reference: reference?.reference ?? null,
+      };
+    });
+  }
+
+  /** Procountor's invoice import file (Windows-1252 CSV), see `procountorCsv` in @faktur/cz-compliance. */
+  async procountorCsv(db: Db, period: ExportPeriod, tenant: typeof schema.tenants.$inferSelect): Promise<Buffer> {
+    return Buffer.from(encodeWindows1252(procountorCsv(await this.finnishDocs(db, period, tenant))));
+  }
+
+  /**
+   * One Finvoice 3.0 file per invoice for Netvisor's "Invoice/payment XML"
+   * import, zipped. Invoices without a seller IBAN cannot be a Finvoice and
+   * are named in a text file inside the archive.
+   */
+  async netvisorFinvoiceZip(db: Db, period: ExportPeriod, tenant: typeof schema.tenants.$inferSelect): Promise<Buffer> {
+    const { files, skipped } = netvisorFinvoiceFiles(await this.finnishDocs(db, period, tenant));
+    const entries = files.map((f) => ({ name: f.name, data: Buffer.from(encodeLatin9Xml(f.content)) }));
+    if (skipped.length) entries.push({ name: "skipped-no-iban.txt", data: Buffer.from(`${skipped.join("\r\n")}\r\n`, "utf8") });
+    return buildZip(entries);
   }
 
   /**

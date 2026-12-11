@@ -80,6 +80,8 @@ export interface PublicInvoice {
   sealedPayments?: { cipher: string; keyId: string | null }[];
   /** Buyer country (ISO alpha-2); with the IBAN it picks SPAYD or PAY by square. */
   buyerCountry?: string | null;
+  /** A Finnish supplier's viitenumero / RF reference and, while a euro amount is due, the virtual barcode. */
+  finnishPayment?: { reference: string; display: string; creditorReference?: string | null; virtualBarcode: string | null } | null;
   /** Present for quotes: the client's accept/reject state. */
   quote?: { canRespond: boolean; response: 'accepted' | 'rejected' | null; respondedAt: string | null; name: string | null } | null;
   /** The supplier accepts cards (own Stripe account) and something is left to pay. */

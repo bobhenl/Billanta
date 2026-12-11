@@ -17,6 +17,8 @@ export const countryPrefsSchema = z
     cz_sk_apps: z.boolean().nullish(),
     // "auto" is the picker's own default, so it is stored as null.
     customer_registry: z.enum(COMPANY_REGISTRIES).nullish(),
+    // FI only: the reference type on every invoice; "auto" (national at home in EUR, RF otherwise) is stored as null.
+    fi_reference: z.enum(["auto", "national", "rf"]).nullish(),
   })
   .transform(
     (p): CountryPrefs => ({
@@ -25,6 +27,7 @@ export const countryPrefsSchema = z
       einvoiceFormat: p.einvoice_format ?? null,
       czSkApps: p.cz_sk_apps ?? null,
       customerRegistry: p.customer_registry && p.customer_registry !== "auto" ? p.customer_registry : null,
+      fiReference: p.fi_reference && p.fi_reference !== "auto" ? p.fi_reference : null,
     }),
   );
 

@@ -170,6 +170,11 @@ const datevQuerySchema = z.object({
   fyStartMonth: z.coerce.number().int().min(1).max(12).optional(),
 });
 
+/** Procountor and Netvisor are Finnish software with Finnish VAT rows; another tax country gets a clear refusal. */
+function assertFinnish(tenant: Parameters<typeof tenantTaxCountry>[0]): void {
+  if (tenantTaxCountry(tenant) !== "FI") throw new BadRequestException("country_not_supported");
+}
+
 /** Exports for the accountant. Any member (incl. the accountant role) may download. */
 @ApiTags("exports")
 @ApiBearerAuth()
@@ -281,6 +286,28 @@ export class ExportsController {
     }
     await this.spend(req, "accounting_export");
     this.send(res, body, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", `e-boekhouden-${period.label}.xlsx`);
+  }
+
+  @Get("procountor.csv")
+  @ApiOperation({ summary: "Issued invoices and credit notes of a period as a Procountor invoice import CSV (Finnish companies)" })
+  async procountor(@Req() req: TenantScopedRequest, @Query() query: Record<string, string>, @Res() res: Response) {
+    const period = parsePeriod(query);
+    const tenant = await this.tenantOf(req);
+    assertFinnish(tenant);
+    const body = await this.exportsService.procountorCsv(req.tenantDb!, period, tenant);
+    await this.spend(req, "accounting_export");
+    this.sendBytes(res, body, "text/csv; charset=windows-1252", `procountor-${period.label}.csv`);
+  }
+
+  @Get("netvisor-finvoice.zip")
+  @ApiOperation({ summary: "Issued invoices and credit notes of a period as Finvoice 3.0 files for Netvisor's XML import (Finnish companies)" })
+  async netvisor(@Req() req: TenantScopedRequest, @Query() query: Record<string, string>, @Res() res: Response) {
+    const period = parsePeriod(query);
+    const tenant = await this.tenantOf(req);
+    assertFinnish(tenant);
+    const body = await this.exportsService.netvisorFinvoiceZip(req.tenantDb!, period, tenant);
+    await this.spend(req, "accounting_export");
+    this.sendBytes(res, body, "application/zip", `netvisor-finvoice-${period.label}.zip`);
   }
 
   @Get("accounting-inputs")
@@ -801,6 +828,12 @@ export class ExportsController {
 
   private async spend(req: TenantScopedRequest, feature: PlanFeature) {
     await spendFeature(req.tenantDb!, req.user!.tenantId, feature);
+  }
+
+  private sendBytes(res: Response, body: Buffer, type: string, filename: string) {
+    res.setHeader("Content-Type", type);
+    res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+    res.send(body);
   }
 
   private send(res: Response, body: string | Buffer, type: string, filename: string) {

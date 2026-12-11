@@ -48,7 +48,7 @@ export default async function ExportsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <SettingsHeader title={t('title')} description={t('description')} />
-      <ExportPicker home={homeCurrencyForCountry(country)} accounting={features?.accounting_export} czAccounting={cz.accountingExports} country={country} />
+      <ExportPicker home={homeCurrencyForCountry(country)} accounting={features?.accounting_export} czAccounting={cz.accountingExports} country={country} fiAccounting={country === 'FI'} />
       {cz.vatFilings && (
       <div className="mt-5">
         <VatFilings country={sk ? 'SK' : 'CZ'} identified={!sk && vatStatusOf(tenant) === 'identified'} checked={await checkedDate('vat_forms')} usage={features?.vat_filings} />

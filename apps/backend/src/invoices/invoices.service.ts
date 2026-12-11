@@ -12,6 +12,8 @@ import {
   generateCiiXml,
   generateIsdocXml,
   generateUblInvoiceXml,
+  countryPrefsOf,
+  finnishReferenceFor,
   generateXRechnungXml,
   homeMarketCountries,
   isLegacyCountry,
@@ -2842,6 +2844,13 @@ export class InvoicesService {
       // Art. 230: the VAT also in the home currency (BT-6 / BT-111), the same
       // figure the PDF prints, so the XML is a complete tax document on its own.
       taxCurrency: vatAccountingCurrency(input),
+      // A Finnish invoice is paid against its viitenumero / RF reference (BT-83), the one on the PDF.
+      paymentReference:
+        finnishReferenceFor(tenantTaxCountry(tenant), countryPrefsOf(tenant.countryPrefs), {
+          invoiceNumber: invoice.invoiceNumber,
+          currency: invoice.currency,
+          buyerCountry: contact?.addressCountry,
+        })?.reference ?? null,
     };
     return { invoice, input, options, lineItems, related, tenant, contact };
   }

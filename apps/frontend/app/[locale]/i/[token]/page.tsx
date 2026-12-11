@@ -183,7 +183,14 @@ export default async function PublicInvoicePage({
       )
     : null;
   if (iban && showPayment && isTransfer && !amountsSealed && qrScheme === "epc") {
-    const epc = epcQrPayload({ iban, name: supplier?.companyName ?? "", amount: amountToPay, text: invoice.invoiceNumber ?? undefined });
+    // A Finnish invoice's reference goes in the structured field, so the bank pays against it.
+    const epc = epcQrPayload({
+      iban,
+      name: supplier?.companyName ?? "",
+      amount: amountToPay,
+      reference: invoice.finnishPayment?.creditorReference ?? undefined,
+      text: invoice.invoiceNumber ?? undefined,
+    });
     if (epc) {
       qrCodeSvg = await QRCode.toString(epc, { type: "svg", margin: 1 });
       qrEpc = true;
@@ -268,12 +275,17 @@ export default async function PublicInvoicePage({
     : null;
   // Bank apps want a bare number in the amount field, without grouping or currency.
   const plainAmount = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(amountToPay);
+  const fiPayment = invoice.finnishPayment ?? null;
   const paymentRows: PaymentDetailRow[] =
     isTransfer && (iban || accountNumber)
       ? [
           ...(accountNumber ? [{ label: t("pay.account"), value: accountNumber, strong: true }] : []),
           ...(iban ? [{ label: t("pay.iban"), value: iban.replace(/(.{4})(?=.)/g, "$1 "), copy: iban }] : []),
-          ...(invoice.variableSymbol ? [{ label: t("variableSymbolLabel"), value: invoice.variableSymbol, strong: true }] : []),
+          // A Finnish invoice is paid against its reference; a variable symbol beside it would be a second, wrong one.
+          ...(invoice.variableSymbol && !fiPayment ? [{ label: t("variableSymbolLabel"), value: invoice.variableSymbol, strong: true }] : []),
+          // A Finnish bank asks for the reference on every transfer; the barcode fills in account, amount and reference at once.
+          ...(fiPayment ? [{ label: t("pay.fiReference"), value: fiPayment.display, copy: fiPayment.reference, strong: true }] : []),
+          ...(fiPayment?.virtualBarcode ? [{ label: t("pay.fiBarcode"), value: fiPayment.virtualBarcode, copy: fiPayment.virtualBarcode }] : []),
           // A sealed amount joins the rows in the browser (SealedPayment).
           ...(amountsSealed ? [] : [{ label: t("pay.amount"), value: currencyFormatter.format(amountToPay), copy: plainAmount, strong: true }]),
         ]

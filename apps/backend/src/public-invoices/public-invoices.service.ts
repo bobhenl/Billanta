@@ -2,7 +2,7 @@ import { ConflictException, Injectable, Logger, NotFoundException, Optional } fr
 import { asc, eq, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
-import { clientCipher, czechAccountToIban, replaceEnvelopes, sealedQrInvoiceString, type DocumentTaxRounding, type InvoicePdfModel, type SealedQrInvoicePlan } from "@faktur/cz-compliance";
+import { clientCipher, czechAccountToIban, finnishPaymentFor, replaceEnvelopes, sealedQrInvoiceString, type DocumentTaxRounding, type InvoicePdfModel, type SealedQrInvoicePlan } from "@faktur/cz-compliance";
 import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import { InvoicesService } from "../invoices/invoices.service";
@@ -68,6 +68,8 @@ type PublicInvoiceSupplierRow = {
   tax_country?: string | null;
   /** Settings → Country and documents (0155); null = the pack decides. Missing until rls-policies.sql is re-applied. */
   payment_qr?: boolean | null;
+  /** 'national' / 'rf' for a Finnish seller, null = automatic. Missing until rls-policies.sql is re-applied. */
+  fi_reference?: string | null;
 };
 
 type PublicQrDetailsRow = {
@@ -161,6 +163,12 @@ export interface PublicInvoiceView {
   sealedPayments: { cipher: string; keyId: string | null }[];
   /** Buyer's country as on the document; with the IBAN it picks SPAYD or PAY by square. */
   buyerCountry: string | null;
+  /**
+   * A Finnish seller's payment reference (grouped for reading) and virtual
+   * barcode, the same as on the PDF. The barcode only while a euro amount is
+   * left to pay.
+   */
+  finnishPayment: { reference: string; display: string; creditorReference: string | null; virtualBarcode: string | null } | null;
   /** Quotes only: whether the client may still answer, and the answer if given. */
   quote: { canRespond: boolean; response: "accepted" | "rejected" | null; respondedAt: string | null; name: string | null } | null;
   /** The company accepts cards (own Stripe) and something is left to pay: show "Pay by card". */
@@ -420,6 +428,7 @@ export class PublicInvoicesService {
       qrInvoicePlan,
       sealedPayments: sealedPaid?.payments ?? [],
       buyerCountry: qr?.customer_country ?? null,
+      finnishPayment: demo ? null : this.finnishPayment(header, supplierRow, qr, amountsSealed ? null : total),
       quote: quoteRow
         ? {
             canRespond: header.status === "issued" && !quoteRow.client_response,
@@ -438,6 +447,27 @@ export class PublicInvoicesService {
       brandCredit: brandCreditOfRow(creditRows[0]),
       sealedBuyer: header.id && header.tenant_id ? await this.sealedBuyer(header.tenant_id, header.id) : [],
     };
+  }
+
+
+  /** As `InvoicePdfService.finnishRows`: no reference without a number, none for a quote or a non-transfer payment. */
+  private finnishPayment(
+    header: { invoice_number: string | null; currency: string; status: string; payment_method: string | null; amount_paid: string | null; due_date: string | Date | null },
+    supplier: PublicInvoiceSupplierRow | undefined,
+    qr: PublicQrDetailsRow | undefined,
+    total: number | null,
+  ): PublicInvoiceView["finnishPayment"] {
+    if (!supplier || !header.invoice_number || header.payment_method !== "bank_transfer" || qr?.document_type === "quote") return null;
+    const due = total === null || header.status === "paid" || header.status === "cancelled" ? 0 : Math.max(0, Math.round((total - Number(header.amount_paid ?? 0)) * 100) / 100);
+    const fi = finnishPaymentFor(supplier.tax_country, { fiReference: supplier.fi_reference === "national" || supplier.fi_reference === "rf" ? supplier.fi_reference : null }, {
+      invoiceNumber: header.invoice_number,
+      currency: header.currency,
+      buyerCountry: qr?.customer_country,
+      iban: supplier.bank_account_iban,
+      amountDue: due,
+      dueDate: header.due_date ? new Date(header.due_date).toISOString().slice(0, 10) : null,
+    });
+    return fi ? { reference: fi.reference, display: fi.display, creditorReference: fi.creditorReference, virtualBarcode: fi.virtualBarcode } : null;
   }
 
   /**

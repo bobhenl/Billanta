@@ -69,6 +69,7 @@ export default async function CountrySettingsPage() {
         taxStatusNote={taxStatusNoteOptional(country)}
         einvoice={{ formats: einvoiceFormatsFor(country), default: defaultEinvoiceFormat(country) }}
         czSkAppsDefault={countryFeatures(country).czSkImportSources}
+        finnishReference={country === 'FI'}
       />
     </div>
   );

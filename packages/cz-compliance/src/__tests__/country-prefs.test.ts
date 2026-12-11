@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   countryPrefsOf,
+  finnishPaymentFor,
+  finnishReferenceFor,
   czSkAppsOn,
   defaultEinvoiceFormat,
   einvoiceFormatOf,
@@ -19,19 +21,21 @@ const CZ_IBAN = 'CZ6508000000192000145399';
 
 describe('countryPrefsOf', () => {
   it('keeps known values and drops the rest', () => {
-    expect(countryPrefsOf({ paymentQr: false, einvoiceFormat: 'ubl', czSkApps: true, customerRegistry: 'DE', junk: 1 })).toEqual({
+    expect(countryPrefsOf({ paymentQr: false, einvoiceFormat: 'ubl', czSkApps: true, customerRegistry: 'DE', fiReference: 'rf', junk: 1 })).toEqual({
       paymentQr: false,
       taxStatusNote: null,
       einvoiceFormat: 'ubl',
       czSkApps: true,
       customerRegistry: 'DE',
+      fiReference: 'rf',
     });
-    expect(countryPrefsOf({ paymentQr: 'yes', einvoiceFormat: 'fatturapa', customerRegistry: '<x>' })).toEqual({
+    expect(countryPrefsOf({ paymentQr: 'yes', einvoiceFormat: 'fatturapa', customerRegistry: '<x>', fiReference: 'iban' })).toEqual({
       paymentQr: null,
       taxStatusNote: null,
       einvoiceFormat: null,
       czSkApps: null,
       customerRegistry: null,
+      fiReference: null,
     });
     expect(countryPrefsOf(null)).toEqual(countryPrefsOf({}));
     expect(countryPrefsOf([1])).toEqual(countryPrefsOf({}));
@@ -132,5 +136,52 @@ describe('Czech and Slovak apps', () => {
     expect(czSkAppsOn('IE', {})).toBe(false);
     expect(czSkAppsOn('IE', { czSkApps: true })).toBe(true);
     expect(czSkAppsOn('SK', { czSkApps: false })).toBe(false);
+  });
+});
+
+describe('finnishReferenceFor', () => {
+  const input = { invoiceNumber: '2026000123', currency: 'EUR' };
+  it('gives FI companies a reference and nobody else', () => {
+    expect(finnishReferenceFor('FI', {}, input)).toEqual({ kind: 'national', reference: '20260001230' });
+    expect(finnishReferenceFor('EE', {}, input)).toBeNull();
+    expect(finnishReferenceFor(null, {}, input)).toBeNull();
+    expect(finnishReferenceFor('FI', {}, { ...input, invoiceNumber: null })).toBeNull();
+  });
+  it('follows the company choice over the automatic one', () => {
+    expect(finnishReferenceFor('FI', { fiReference: 'rf' }, input)!.kind).toBe('rf');
+    expect(finnishReferenceFor('FI', {}, { ...input, buyerCountry: 'SE' })!.kind).toBe('rf');
+    expect(finnishReferenceFor('FI', { fiReference: 'national' }, { ...input, buyerCountry: 'SE' })!.kind).toBe('national');
+  });
+});
+
+describe('finnishPaymentFor', () => {
+  const input = { invoiceNumber: '2026000123', currency: 'EUR', iban: 'FI79 4405 2020 0360 82', amountDue: 281.65, dueDate: '2026-03-16' };
+
+  it('gives the reference, its RF form for the EPC code and the version 4 bar code', () => {
+    expect(finnishPaymentFor('FI', {}, input)).toEqual({
+      kind: 'national',
+      reference: '20260001230',
+      display: '2 02600 01230',
+      creditorReference: 'RF3620260001230',
+      virtualBarcode: '479440520200360820002816500000000000020260001230260316',
+    });
+  });
+
+  it('uses version 5 for an RF reference', () => {
+    const fi = finnishPaymentFor('FI', { fiReference: 'rf' }, input)!;
+    expect(fi.display).toBe('RF36 2026 0001 230');
+    expect(fi.virtualBarcode).toBe('579440520200360820002816536000000000020260001230260316');
+  });
+
+  it('has no bar code without a euro amount due to a Finnish IBAN', () => {
+    expect(finnishPaymentFor('FI', {}, { ...input, amountDue: 0 })!.virtualBarcode).toBeNull();
+    expect(finnishPaymentFor('FI', {}, { ...input, currency: 'SEK' })!.virtualBarcode).toBeNull();
+    expect(finnishPaymentFor('FI', {}, { ...input, iban: 'DE89370400440532013000' })!.virtualBarcode).toBeNull();
+    expect(finnishPaymentFor('FI', {}, { ...input, iban: null })!.reference).toBe('20260001230');
+  });
+
+  it('is null outside Finland and without a number', () => {
+    expect(finnishPaymentFor('SE', {}, input)).toBeNull();
+    expect(finnishPaymentFor('FI', {}, { ...input, invoiceNumber: null })).toBeNull();
   });
 });

@@ -25,7 +25,8 @@ export function CountrySettings({
   paymentQr,
   taxStatusNote,
   einvoice,
-  czSkAppsDefault
+  czSkAppsDefault,
+  finnishReference = false
 }: {
   country: string;
   prefs: CountryPrefs;
@@ -36,6 +37,8 @@ export function CountrySettings({
   taxStatusNote: boolean;
   einvoice: { formats: EInvoiceFormat[]; default: EInvoiceFormat | null };
   czSkAppsDefault: boolean;
+  /** A Finnish company picks the reference type its invoices carry. */
+  finnishReference?: boolean;
 }) {
   const t = useTranslations('settings.country');
   const tRegistry = useTranslations('registry');
@@ -46,6 +49,7 @@ export function CountrySettings({
   const [format, setFormat] = useState<string>(prefs.einvoiceFormat ?? 'default');
   const [apps, setApps] = useState(choiceOf(prefs.czSkApps));
   const [registry, setRegistry] = useState<string>(prefs.customerRegistry ?? 'auto');
+  const [fiReference, setFiReference] = useState<string>(prefs.fiReference ?? 'auto');
 
   const save = () =>
     startSave(async () => {
@@ -54,7 +58,8 @@ export function CountrySettings({
         tax_status_note: valueOf(note),
         einvoice_format: format === 'default' ? null : (format as EInvoiceFormat | 'none'),
         cz_sk_apps: valueOf(apps),
-        customer_registry: registry === 'auto' ? null : registry
+        customer_registry: registry === 'auto' ? null : registry,
+        fi_reference: fiReference === 'national' || fiReference === 'rf' ? fiReference : null
       });
       toast(result.ok ? { text: t('saved'), tone: 'ok' } : { text: `${t('saveFailed')}: ${result.error}`, tone: 'err' });
       if (result.ok) router.refresh();
@@ -136,6 +141,20 @@ export function CountrySettings({
           ))}
         </select>
       )}
+
+      {finnishReference &&
+        row(
+          'fi-reference',
+          t('fiReference.title'),
+          t('fiReference.hint'),
+          <select id="fi-reference" className={select} value={fiReference} disabled={readOnly} onChange={(e) => setFiReference(e.target.value)}>
+            {(['auto', 'national', 'rf'] as const).map((k) => (
+              <option key={k} value={k}>
+                {t(`fiReference.${k}`)}
+              </option>
+            ))}
+          </select>
+        )}
 
       <p className="text-xs text-muted-foreground">{t('newDocumentsOnly')}</p>
       {!readOnly && (

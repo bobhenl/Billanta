@@ -1095,3 +1095,50 @@ describe("InvoicePdfService Settings → Country and documents", () => {
     expect(await texts(german)).toContain("No VAT charged – small business exemption under § 19 UStG.");
   });
 });
+
+describe("InvoicePdfService – Finnish payment reference", () => {
+  const finnish = (overrides: Partial<TenantRow> = {}) =>
+    makeTenant({
+      country: "FI",
+      addressCountry: "FI",
+      bankAccountNumber: null,
+      bankAccountBankCode: null,
+      bankAccountIban: "FI7944052020036082",
+      ...overrides,
+    } as Partial<TenantRow>);
+  const fiBuyer = makeContact({ addressCountry: "FI" } as Partial<ContactRow>);
+  // 3 × 500 at 21 % = 1 815.00, due 2026-09-23.
+  const rows = async (invoice: Partial<InvoiceRow>, tenant: TenantRow, contact = fiBuyer) => {
+    const items = makeLineItems();
+    const m = await new InvoicePdfService().buildModel(
+      makeInvoice({ invoiceNumber: "2026000123", currency: "EUR", language: "en", ...invoice }),
+      contact,
+      tenant,
+      items,
+      computeVatBreakdown(items),
+    );
+    return m.payment.rows;
+  };
+
+  it("prints the viitenumero and the version 4 virtual bar code", async () => {
+    const r = await rows({}, finnish());
+    expect(r).toContainEqual(["Viitenumero / Reference", "2 02600 01230"]);
+    expect(r).toContainEqual(["Virtuaaliviivakoodi / Virtual bar code", "479440520200360820018150000000000000020260001230260923"]);
+  });
+
+  it("uses the RF reference when the company chose it", async () => {
+    const r = await rows({}, finnish({ countryPrefs: { fiReference: "rf" } } as Partial<TenantRow>));
+    expect(r).toContainEqual(["Viitenumero / Reference", "RF36 2026 0001 230"]);
+    expect(r.find(([l]) => l.startsWith("Virtuaaliviivakoodi"))?.[1]).toMatch(/^5/);
+  });
+
+  it("leaves out the bar code once paid, and both rows on a draft or outside Finland", async () => {
+    const paid = await rows({ status: "paid" }, finnish());
+    expect(paid.map(([l]) => l)).toContain("Viitenumero / Reference");
+    expect(paid.map(([l]) => l)).not.toContain("Virtuaaliviivakoodi / Virtual bar code");
+    expect((await rows({ invoiceNumber: null, status: "draft" }, finnish())).map(([l]) => l)).not.toContain("Viitenumero / Reference");
+    expect((await rows({}, makeTenant({ country: "DE", bankAccountIban: "DE89370400440532013000" } as Partial<TenantRow>))).map(([l]) => l)).not.toContain(
+      "Viitenumero / Reference",
+    );
+  });
+});

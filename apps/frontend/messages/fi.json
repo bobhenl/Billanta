@@ -853,7 +853,9 @@
       "amount": "Summa",
       "copy": "Kopioi",
       "copied": "Kopioitu",
-      "copyLabel": "Kopioi: {label}"
+      "copyLabel": "Kopioi: {label}",
+      "fiReference": "Viitenumero",
+      "fiBarcode": "Virtuaaliviivakoodi"
     },
     "print": "Tulosta / PDF",
     "downloadPdf": "Lataa PDF",
@@ -2447,6 +2449,14 @@
         "moneyS3": {
           "title": "Money S3 (XML)",
           "hint": "Myynti- ja ostolaskut Money S3:een (File → Import → XML)."
+        },
+        "procountor": {
+          "title": "Procountor (CSV)",
+          "hint": "Lähetetyt laskut ja hyvityslaskut Procountorin laskujen tuontiin, merkittyinä jo lähetetyiksi."
+        },
+        "netvisor": {
+          "title": "Netvisor (Finvoice)",
+          "hint": "Jokainen lähetetty lasku omana Finvoice 3.0 -tiedostonaan ZIP-pakettina Netvisorin laskujen XML-tuontiin."
         }
       },
       "accountantHint": "Kirjanpitäjä-roolin saanut kirjanpitäjä voi ladata viennit aina tarvittaessa.",
@@ -4324,6 +4334,15 @@
         "rate_limited": "Kauppapaikka rajoittaa pyyntöjämme toistaiseksi; yritämme uudelleen seuraavalla kerralla.",
         "sync_failed": "Haku epäonnistui.",
         "api_error": "Kauppapaikka palautti virheen."
+      }
+    },
+    "country": {
+      "fiReference": {
+        "title": "Maksun viite",
+        "hint": "Suomalaiset pankit pyytävät viitettä jokaiseen maksuun. Se muodostetaan laskun numerosta ja tulostuu laskulle, virtuaaliviivakoodiin ja verkkolaskuun.",
+        "auto": "Automaattinen: kotimainen viite euromääräisiin laskuihin Suomeen, muuten RF-viite",
+        "national": "Aina kotimainen viitenumero",
+        "rf": "Aina kansainvälinen RF-viite"
       }
     }
   },
