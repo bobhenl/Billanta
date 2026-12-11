@@ -9,6 +9,7 @@ import { calculatorIsHomeMarket, calculatorsForVisitor, guideIsHomeMarket } from
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { CountryToolsSection } from '@/components/public-tools/country-tools-section';
+import { ToolFaq, toolFaq } from '@/components/public-tools/tool-faq';
 
 /**
  * Hub of the public calculators. Indexed in every language: the Slovak copy
@@ -36,6 +37,8 @@ export default async function CalculatorsHub({ params }: { params: Promise<Param
   const guides = GUIDES.filter((g) => isPublishedIn(g, locale));
   // Every calculator in its usual order; MarketSplitList folds the Czech and Slovak ones away for a visitor from elsewhere.
   const all = calculatorsForVisitor(locale, null).primary;
+  // Questions about the calculators as a whole; the same for every visitor's country, like the rest of the markup.
+  const faq = await toolFaq('hub');
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -102,6 +105,8 @@ export default async function CalculatorsHub({ params }: { params: Promise<Param
 
       {/* Only the guides for anywhere: a guide about one country's rules is in that country's group above. */}
       {relatedGuides(guides.filter((g) => !guideIsHomeMarket(g)))}
+
+      <ToolFaq faq={faq} />
 
       <div className="mt-12">
         <SignupCta />

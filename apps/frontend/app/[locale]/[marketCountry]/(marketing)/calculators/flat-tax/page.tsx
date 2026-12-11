@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { Check } from 'lucide-react';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { CZ_TAX_YEAR_LIST, OSVC_PARAM_YEARS } from '@faktur/cz-compliance';
+import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { CZ_TAX_YEAR_LIST, OSVC_PARAM_YEARS, flatTaxYearTotal } from '@faktur/cz-compliance';
 import { CalculatorPage, calculatorMetadata } from '@/components/public-tools/calculator-page';
 import { FlatTaxCalculator } from '@/components/public-tools/flat-tax-calculator';
 import { MyNumbersLink } from '@/components/public-tools/my-numbers-link';
+import { toolFaq } from '@/components/public-tools/tool-faq';
 import { getCalculator, inAppCalculatorPath, isPublishedIn } from '@/lib/public-tools';
 
 const SLUG = 'flat-tax';
@@ -25,10 +26,18 @@ export default async function FlatTaxPage({ params }: { params: Promise<Params> 
   // Only years with both the paušální daň bands and OSVČ parameters to compare against.
   const years = CZ_TAX_YEAR_LIST.filter((y) => OSVC_PARAM_YEARS.includes(y));
   const conditions = t.raw('calculators.items.flatTax.conditions') as string[];
+  // The bands of this year (or the newest the calculator has), as finally settled: the yearly total over
+  // twelve, so a retroactive cut (band 1 in 2026) shows the amount that counts, not the one paid in January.
+  const format = await getFormatter();
+  const thisYear = new Date().getFullYear();
+  const year = years.includes(thisYear) ? thisYear : years[years.length - 1];
+  const band = (b: 1 | 2 | 3) => format.number(Math.round(flatTaxYearTotal(year!, b)! / 12), { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 });
+  const faq = await toolFaq('flatTax', year ? { year, band1: band(1), band2: band(2), band3: band(3) } : {}, (id) => !!year || id !== 'amount');
   return (
     <CalculatorPage
       slug={SLUG}
       locale={locale}
+      faq={faq}
       validity={years.length ? t('common.validFor', { year: years.join(', ') }) : undefined}
       after={
         <div className="max-w-3xl">

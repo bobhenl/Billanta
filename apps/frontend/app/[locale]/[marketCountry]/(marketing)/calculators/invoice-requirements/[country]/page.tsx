@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
-import { countryInvoiceView, indirectTaxName, localized } from '@faktur/cz-compliance';
+import { countryInvoiceView, indirectTaxName, localized, type CountryInvoiceView } from '@faktur/cz-compliance';
 import { CountryToolShell, countryToolMetadata, resolveToolCountry } from '@/components/public-tools/country-tool-parts';
 import { PackInvoiceChecklist } from '@/components/public-tools/pack-invoice-checklist';
-import { countryName, countryOptions } from '@/lib/tool-countries';
+import type { FaqEntry } from '@/components/public-tools/tool-faq';
+import { intlLocale } from '@/i18n/locales';
+import { countryName, countryOptions, toolToday } from '@/lib/tool-countries';
 
 const TOOL = 'invoice-requirements';
 type Params = { locale: string; country: string };
@@ -41,6 +43,7 @@ export default async function CountryInvoiceRequirementsPage({ params }: { param
   const limit = view.simplifiedThreshold
     ? format.number(view.simplifiedThreshold.amount, { style: 'currency', currency: view.simplifiedThreshold.currency, maximumFractionDigits: 0 })
     : null;
+  const faq = await invoiceFaq(view, locale, country, day);
   const sources = [view.source, ...view.einvoicing.map((m) => m.source)].filter((s): s is { title: string; url: string } => !!s);
 
   return (
@@ -53,6 +56,7 @@ export default async function CountryInvoiceRequirementsPage({ params }: { param
       lead={view.statutory ? t('lead') : t('practice', { country })}
       sources={sources}
       verifiedAt={view.verifiedAt}
+      faq={faq}
       after={
         <>
           {(view.title || limit) && (
@@ -111,4 +115,36 @@ export default async function CountryInvoiceRequirementsPage({ params }: { param
       />
     </CountryToolShell>
   );
+}
+
+/**
+ * Questions answered from the same pack view as the checklist and the
+ * sections above, mostly in the very sentences those sections print. The
+ * item list is the unconditional items only: the conditional ones depend on
+ * answers the checklist asks for. Questions name the country and answers
+ * open with the direct answer (yes or no, the number of years).
+ */
+async function invoiceFaq(view: CountryInvoiceView, locale: string, country: string, day: (d: string) => string): Promise<FaqEntry[]> {
+  const t = await getTranslations('tools.countryTools.invoice');
+  const f = await getTranslations('calculatorFaq.invoiceCountry');
+  const always = view.requirements.filter((r) => !r.when && r.minTotal == null).map((r) => t(`fields.${r.field}`));
+  const items = new Intl.ListFormat(intlLocale(locale), { type: 'conjunction' }).format(always);
+  const out: FaqEntry[] = [];
+  if (always.length > 0) {
+    out.push({ q: f('items.q', { country }), a: f(view.statutory ? 'items.a' : 'items.practice', { country, items }) });
+  }
+  const numbering = [
+    view.numbering.gapless ? t('gapless') : t('notGapless'),
+    view.numbering.multipleSeries ? t('multipleSeries') : '',
+    view.numbering.seriesRegistration ? t('seriesRegistration') : ''
+  ].filter(Boolean);
+  out.push({ q: f('numbering.q', { country }), a: `${f(view.numbering.gapless ? 'numbering.gapless' : 'numbering.gaps', { country })} ${numbering.slice(1).join(' ')}`.trim() });
+  out.push({ q: f('retention.q', { country }), a: f('retention.a', { country, years: view.retentionYears }) });
+  const mandates = view.einvoicing.map(
+    (m) => `${t(`scope.${m.scope}`)} (${m.from === 'in_force' ? t('inForce') : t('from', { date: day(m.from) })}): ${t(`model.${m.model}`)}${m.platform ? ` (${m.platform})` : ''}.`
+  );
+  const inForce = view.einvoicing.some((m) => m.from === 'in_force' || m.from <= toolToday());
+  const lead = mandates.length ? f(inForce ? 'einvoicing.yes' : 'einvoicing.planned', { country }) : f('einvoicing.no', { country });
+  out.push({ q: f('einvoicing.q', { country }), a: `${lead} ${mandates.length ? mandates.join(' ') : t('einvoicingNone', { country })}` });
+  return out;
 }

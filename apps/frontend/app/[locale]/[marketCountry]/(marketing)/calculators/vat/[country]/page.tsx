@@ -3,6 +3,7 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { countryVatView, hasCalculableTax, localized, type CountryVatView } from '@faktur/cz-compliance';
 import { CountryToolShell, countryToolMetadata, resolveToolCountry } from '@/components/public-tools/country-tool-parts';
 import { PackVatCalculator } from '@/components/public-tools/pack-vat-calculator';
+import type { FaqEntry } from '@/components/public-tools/tool-faq';
 import { countryName, countryOptions, toolToday } from '@/lib/tool-countries';
 
 const TOOL = 'vat';
@@ -62,6 +63,7 @@ export default async function CountryVatPage({ params }: { params: Promise<Param
   const taxed = hasCalculableTax(view);
   const sources = [view.source, view.smallBusiness?.source].filter((s): s is { title: string; url: string } => !!s);
   const reverse = view.reverseCharge;
+  const faq = await vatFaq(view, { country, tax, amount, day, number: (n) => format.number(n, { maximumFractionDigits: 4 }) });
 
   return (
     <CountryToolShell
@@ -73,6 +75,7 @@ export default async function CountryVatPage({ params }: { params: Promise<Param
       lead={lead}
       sources={sources}
       verifiedAt={view.verifiedAt}
+      faq={faq}
       after={
         taxed && (
           <>
@@ -162,6 +165,69 @@ export default async function CountryVatPage({ params }: { params: Promise<Param
       )}
     </CountryToolShell>
   );
+}
+
+/**
+ * Questions answered from the same pack view as the sections above, and only
+ * for what the page shows: no rate question for a country without the tax,
+ * no threshold question where the pack has no threshold. The notes an
+ * invoice carries are quoted in the wording the page quotes (wording()).
+ * Each question names the country and each answer opens with the figure,
+ * the sentence an assistant quoting the page is likely to lift.
+ */
+async function vatFaq(
+  view: CountryVatView,
+  {
+    country,
+    tax,
+    amount,
+    day,
+    number
+  }: { country: string; tax: string; amount: (n: number, currency: string) => string; day: (d: string) => string; number: (n: number) => string }
+): Promise<FaqEntry[]> {
+  const t = await getTranslations('tools.countryTools.vat');
+  const f = await getTranslations('calculatorFaq.vatCountry');
+  const v = { country, tax };
+  if (!hasCalculableTax(view)) return [{ q: f('none.q', v), a: `${t('none', v)} ${t('noneDetail', v)}` }];
+  const out: FaqEntry[] = [];
+  // Rates come highest first, so without a rate marked standard the highest one stands in.
+  const standard = view.rates.find((r) => r.kind === 'standard') ?? view.rates[0];
+  if (standard) {
+    const others = view.rates.filter((r) => r !== standard);
+    const rates = others.map((r) => `${r.rate} % (${t(`kinds.${r.kind}`)})`).join(', ');
+    const upcoming = view.upcoming
+      ? ` ${t('upcoming', { date: day(view.upcoming.validFrom), rates: view.upcoming.rates.map((r) => `${r.rate} %`).join(', ') })}`
+      : '';
+    const rest = others.length ? ` ${f('rates.others', { rates })}` : '';
+    out.push({ q: f('rates.q', { ...v, year: toolToday().slice(0, 4) }), a: f('rates.a', { ...v, rate: standard.rate }) + rest + upcoming });
+  } else if (view.regions.length > 0) {
+    const all = view.regions.flatMap((r) => r.rates.map((x) => x.rate)).filter((x) => x > 0);
+    out.push({ q: f('regions.q', v), a: f('regions.a', { ...v, min: Math.min(...all), max: Math.max(...all) }) });
+  }
+  if (view.registrationThreshold) {
+    out.push({ q: f('register.q', v), a: f('register.a', { ...v, amount: amount(view.registrationThreshold.amount, view.registrationThreshold.currency) }) });
+  }
+  if (view.smallBusiness) {
+    out.push({
+      q: f('smallBusiness.q', v),
+      a: f('smallBusiness.a', { ...v, amount: amount(view.smallBusiness.threshold, view.smallBusiness.currency), note: wording(view.smallBusiness.invoiceNote) })
+    });
+  }
+  if (view.reverseCharge?.crossBorder) {
+    out.push({ q: f('reverse.q', v), a: f('reverse.a', { ...v, note: wording(view.reverseCharge.crossBorder) }) });
+  }
+  out.push(
+    standard
+      ? { q: f('gross.q', v), a: f('gross.a', { ...v, rate: standard.rate, divisor: number(1 + standard.rate / 100) }) }
+      : { q: f('gross.q', v), a: f('gross.local', v) }
+  );
+  return out;
+}
+
+/** The wording Wording() puts first: the country's own language, else English. */
+function wording(text: Record<string, string | undefined> & { en: string }): string {
+  const own = Object.entries(text).find(([l, v]) => l !== 'en' && v)?.[0];
+  return text[own ?? 'en']!;
 }
 
 function RateTable({ rates, t }: { rates: CountryVatView['rates']; t: Awaited<ReturnType<typeof getTranslations<'tools.countryTools.vat'>>> }) {

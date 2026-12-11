@@ -7,6 +7,7 @@ import { CountryBadge } from '@/components/public-tools/country-badge';
 import { FxConverter } from '@/components/public-tools/fx-converter';
 import { FxDatePicker } from '@/components/public-tools/fx-date-picker';
 import { HowList, RelatedTools, SignupCta, ToolHeader, ToolNote } from '@/components/public-tools/parts';
+import { ToolFaq, type FaqEntry } from '@/components/public-tools/tool-faq';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
 import { countryName, getRateSource, ratePagePath, rateSourceCountry } from '@/lib/country-tools';
 import { jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
@@ -80,6 +81,24 @@ export default async function RateSourcePage({ params, searchParams }: Props) {
   const pack = Object.values(COUNTRY_PACKS).find((p) => p.vatExchangeRate?.source === s.id);
   const vat = pack?.vatExchangeRate;
   const rates: [string, number][] = list ? list.rows.map((r) => [r.code, r.perUnit]) : [];
+  // Answered from the source's own spec, the list shown in the table and the pack's VAT rule, the facts
+  // the page states elsewhere too. The rate question quotes the euro (the dollar on a euro list) from
+  // that same list, so it is only there when the list loaded.
+  const f = await getTranslations('calculatorFaq.rateSource');
+  const quote = list?.rows.find((r) => r.code === (s.base === 'EUR' ? 'USD' : 'EUR'));
+  const faq: FaqEntry[] = [
+    ...(quote && listDate
+      ? [
+          {
+            q: f('rate.q', { ...vars, code: quote.code }),
+            a: f('rate.a', { ...vars, code: quote.code, value: format.number(quote.perUnit, { maximumFractionDigits: 4 }), date: listDate })
+          }
+        ]
+      : []),
+    { q: f('frequency.q', vars), a: f(`frequency.${s.frequency}`, vars) },
+    { q: f('past.q', vars), a: s.earliest ? f('past.a', { ...vars, date: long(s.earliest) }) : t('rates.latestOnly', vars) },
+    { q: f('vat.q', vars), a: vat ? t('rates.vatRule', { ...vars, rule: vat.rule }) : t('rates.noVatRule', vars) }
+  ];
   const number = (n: number, max = 6) => format.number(n, { minimumFractionDigits: 2, maximumFractionDigits: max });
 
   return (
@@ -181,6 +200,8 @@ export default async function RateSourcePage({ params, searchParams }: Props) {
           <p className="mt-3 text-xs text-muted-foreground">{t('checked', { date: long(s.checked), country })}</p>
         </div>
       </div>
+
+      <ToolFaq faq={faq} />
 
       <div className="mt-12">
         <SignupCta />

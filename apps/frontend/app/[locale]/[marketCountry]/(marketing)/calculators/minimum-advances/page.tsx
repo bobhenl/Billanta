@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { ChevronDown } from 'lucide-react';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
-import { minimumPeriods, minimumYears, type MinimumKind } from '@faktur/cz-compliance';
+import { minimumPeriods, minimumsAt, minimumYears, type MinimumKind } from '@faktur/cz-compliance';
 import { CalculatorPage, calculatorMetadata } from '@/components/public-tools/calculator-page';
+import { toolFaq } from '@/components/public-tools/tool-faq';
 
 const SLUG = 'minimum-advances';
 type Params = { locale: string };
@@ -75,8 +76,32 @@ export default async function MinimumsPage({ params }: { params: Promise<Params>
     );
   };
 
+  // The FAQ answers with the amounts in force this month, from the same table as the tables above.
+  // A country whose year is not in the table yet loses its question instead of quoting an old year.
+  const nowMonth = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', timeZone: 'Europe/Prague' }).format(new Date());
+  const money = (n: number | undefined, currency: 'CZK' | 'EUR') =>
+    n == null ? '' : format.number(n, { style: 'currency', currency, minimumFractionDigits: currency === 'CZK' ? 0 : 2, maximumFractionDigits: currency === 'CZK' ? 0 : 2 });
+  const cz = minimumsAt('CZ', nowMonth);
+  const sk = minimumsAt('SK', nowMonth);
+  const czFull = cz?.values.social != null && cz.values.health != null && cz.values.flat_tax != null;
+  const skFull = sk?.values.social != null && sk.values.health != null;
+  const faq = await toolFaq(
+    'minimums',
+    {
+      czFrom: cz ? month(cz.from) : '',
+      czSocial: money(cz?.values.social, 'CZK'),
+      czHealth: money(cz?.values.health, 'CZK'),
+      czFlat: money(cz?.values.flat_tax, 'CZK'),
+      skFrom: sk ? month(sk.from) : '',
+      skSocial: money(sk?.values.social, 'EUR'),
+      skHealth: money(sk?.values.health, 'EUR')
+    },
+    (id) => (id === 'cz' ? czFull : id === 'sk' ? skFull : true)
+  );
+
   return (
     <CalculatorPage
+      faq={faq}
       slug={SLUG}
       locale={locale}
       validity={years.length ? tc('validFor', { year: years.join(', ') }) : undefined}

@@ -4,6 +4,7 @@ import { NewsletterSignup } from '@/components/newsletter-signup';
 import { CzOnlyNotice, HowList, InvoiceCta, RelatedTools, SignupCta, ToolDisclaimer, ToolHeader, ToolNote } from '@/components/public-tools/parts';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
 import { ToolScope } from '@/components/public-tools/country-tool-parts';
+import { ToolFaq, toolFaq, type FaqEntry } from '@/components/public-tools/tool-faq';
 import { glossaryLinker } from '@/components/glossary-linker';
 import { getCalculator, isPublishedIn } from '@/lib/public-tools';
 import { toolPageMetadata } from '@/lib/public-tool-meta';
@@ -24,7 +25,8 @@ export function calculatorMetadata(slug: string, locale: string): Promise<Metada
 /**
  * Shell of one calculator page: header, the interactive widget, the
  * disclaimer with the year the constants apply to, "how it is calculated",
- * the sign-up CTA and related links. Structured data is a plain WebPage
+ * the questions people ask about it (calculatorFaq.<key>), the sign-up CTA
+ * and related links. Structured data is a plain WebPage
  * (a calculator is a tool, there is no richer type that fits); no
  * BreadcrumbList because the visible trail has two rungs (see ToolHeader).
  */
@@ -38,7 +40,8 @@ export async function CalculatorPage({
   cta = 'signup',
   ctaFirst = false,
   ctaTemplates = false,
-  skAlternative
+  skAlternative,
+  faq
 }: {
   slug: string;
   locale: string;
@@ -57,6 +60,8 @@ export async function CalculatorPage({
   ctaTemplates?: boolean;
   /** Slug of the same calculator under Slovak rules, linked from the sk notice. */
   skAlternative?: string;
+  /** The FAQ, when its answers need the page's figures; otherwise calculatorFaq.<key> as written. */
+  faq?: FaqEntry[];
 }) {
   const c = getCalculator(slug)!;
   const t = await getTranslations('tools');
@@ -76,6 +81,7 @@ export async function CalculatorPage({
   const path = `/calculators/${slug}`;
   // Glossary terms are linked where they first appear: lead, then the "how" list.
   const link = glossaryLinker(locale);
+  const questions = faq ?? (await toolFaq(c.key));
   const ctaTitle = t.has(`${k}.ctaTitle`) ? t(`${k}.ctaTitle`) : undefined;
   const ctaText = t.has(`${k}.ctaText`) ? t(`${k}.ctaText`) : undefined;
   const ctaBox =
@@ -96,6 +102,7 @@ export async function CalculatorPage({
           <HowList title={t.has(`${k}.howTitle`) ? t(`${k}.howTitle`) : t('common.howTitle')} items={how} link={link} />
         </div>
       )}
+      <ToolFaq faq={questions} />
       {!ctaFirst && <div className="mt-12">{ctaBox}</div>}
       <div className="mt-12 max-w-3xl">
         <NewsletterSignup source="calculators" />
