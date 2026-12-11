@@ -21,6 +21,8 @@ function setup(tenant: Record<string, unknown> = TENANT, complete = true, schema
   const service = {
     pohodaXml: vi.fn(async () => "<pohoda/>"),
     moneyS3Xml: vi.fn(async () => "<money/>"),
+    procountorCsv: vi.fn(async () => Buffer.from("M;EUR")),
+    netvisorFinvoiceZip: vi.fn(async () => Buffer.from("PK")),
     vatReturn: vi.fn(async () => ({ body: "<dp3/>", warnings: [] })),
     vatReturnSk: vi.fn(async () => "<dphv25/>"),
     vatInputs: vi.fn(async () => ({ issued: [] })),
@@ -69,6 +71,21 @@ describe("ExportsController plan gates", () => {
     expect(limits.spendFeature).toHaveBeenNthCalledWith(1, req.tenantDb, "t1", "accounting_export");
     expect(limits.spendFeature).toHaveBeenNthCalledWith(2, req.tenantDb, "t1", "accounting_export");
     expect(res.send).toHaveBeenCalledTimes(2);
+  });
+
+  it("spends an accounting-export use on the Finnish files, for a Finnish company only", async () => {
+    const { controller, req, res } = setup({ ...TENANT, country: "FI", dic: "FI26174164" });
+    await controller.procountor(req as never, { month: "2026-03" }, res as never);
+    await controller.netvisor(req as never, { month: "2026-03" }, res as never);
+    expect(limits.spendFeature).toHaveBeenCalledTimes(2);
+    expect(limits.spendFeature).toHaveBeenCalledWith(req.tenantDb, "t1", "accounting_export");
+    expect(res.setHeader).toHaveBeenCalledWith("Content-Disposition", 'attachment; filename="netvisor-finvoice-2026-03.zip"');
+
+    const cz = setup();
+    await expect(cz.controller.procountor(cz.req as never, { month: "2026-03" }, cz.res as never)).rejects.toMatchObject({ response: { message: "country_not_supported" } });
+    await expect(cz.controller.netvisor(cz.req as never, { month: "2026-03" }, cz.res as never)).rejects.toMatchObject({ response: { message: "country_not_supported" } });
+    expect(cz.service.procountorCsv).not.toHaveBeenCalled();
+    expect(limits.spendFeature).toHaveBeenCalledTimes(2);
   });
 
   it("sends no file when the plan refuses", async () => {

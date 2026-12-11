@@ -1,6 +1,7 @@
 import { isValidIban } from './bank-account-validator.js';
 import { countryFeatures, hasSwissQrBill, isLegacyCountry, paymentQrSchemeFor, smallBusinessNote } from './country-profile.js';
 import { countryPack } from './countries/index.js';
+import { fiInvoiceReference, fiRfReference, fiVirtualBarcode, formatFiReference, type FiReferenceKind } from './countries/fi/payments.js';
 import type { PaymentQrScheme, PaymentQrSchemeInput } from './payment-qr-scheme.js';
 import { isEuCountry } from './vat-status.js';
 
@@ -22,6 +23,8 @@ export interface CountryPrefs {
   czSkApps?: boolean | null;
   /** The register the customer search starts with (contacts COMPANY_REGISTRIES); null = automatic. */
   customerRegistry?: string | null;
+  /** FI: the national viitenumero or the RF reference on every invoice; null = by currency and buyer. */
+  fiReference?: FiReferenceKind | null;
 }
 
 /** E-invoice files the backend can attach to an e-mail. */
@@ -42,6 +45,7 @@ export function countryPrefsOf(stored: unknown): CountryPrefs {
     einvoiceFormat: format === 'none' || isFormat(format) ? format : null,
     czSkApps: flag(s.czSkApps),
     customerRegistry: registry,
+    fiReference: s.fiReference === 'national' || s.fiReference === 'rf' ? s.fiReference : null,
   };
 }
 
@@ -156,4 +160,54 @@ export function einvoiceFormatOf(country: string | null | undefined, prefs: Coun
 /** Whether the Czech and Slovak apps (Fakturoid, iDoklad… and Herohero, Forendors) are offered. */
 export function czSkAppsOn(country: string | null | undefined, prefs: CountryPrefs | null | undefined): boolean {
   return prefs?.czSkApps ?? countryFeatures(upper(country)).czSkImportSources;
+}
+
+/**
+ * The payment reference an invoice of a Finnish company carries (viitenumero
+ * or RF, derived from the invoice number), null for every other country and
+ * for a number with too few digits. Finnish banks expect one on every bank
+ * transfer, so it is not a setting that can be switched off.
+ */
+export function finnishReferenceFor(
+  country: string | null | undefined,
+  prefs: CountryPrefs | null | undefined,
+  input: { invoiceNumber: string | null | undefined; currency: string; buyerCountry?: string | null }
+): { kind: FiReferenceKind; reference: string } | null {
+  if (upper(country) !== 'FI' || !input.invoiceNumber) return null;
+  return fiInvoiceReference({
+    invoiceNumber: input.invoiceNumber,
+    currency: input.currency,
+    buyerCountry: input.buyerCountry,
+    preference: prefs?.fiReference ?? null,
+  });
+}
+
+/**
+ * What a Finnish invoice prints for the payment: the reference, grouped for
+ * reading, and the virtual barcode (pankkiviivakoodi) the payer types or
+ * pastes into the bank. The barcode is only for a euro amount still to pay
+ * to a Finnish IBAN, the only case the Finanssiala format covers.
+ * `creditorReference` is the same reference in RF form, the only kind the
+ * EPC QR code's structured field takes (a national one converts losslessly).
+ */
+export function finnishPaymentFor(
+  country: string | null | undefined,
+  prefs: CountryPrefs | null | undefined,
+  input: {
+    invoiceNumber: string | null | undefined;
+    currency: string;
+    buyerCountry?: string | null;
+    iban?: string | null;
+    amountDue: number;
+    dueDate?: string | null;
+  }
+): { kind: FiReferenceKind; reference: string; display: string; creditorReference: string | null; virtualBarcode: string | null } | null {
+  const ref = finnishReferenceFor(country, prefs, input);
+  if (!ref) return null;
+  const virtualBarcode =
+    input.currency.toUpperCase() === 'EUR' && input.iban && input.amountDue > 0
+      ? fiVirtualBarcode({ iban: input.iban, amount: input.amountDue, reference: ref.reference, dueDate: input.dueDate ?? null })
+      : null;
+  const creditorReference = ref.kind === 'rf' ? ref.reference : fiRfReference(ref.reference);
+  return { ...ref, display: formatFiReference(ref.reference), creditorReference, virtualBarcode };
 }

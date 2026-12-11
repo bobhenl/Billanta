@@ -53,7 +53,10 @@ const FILES = [
   { key: 'invoices', path: 'invoices.csv', icon: FileSpreadsheet },
   { key: 'expenses', path: 'expenses.csv', icon: Receipt },
   { key: 'pohoda', path: 'pohoda.xml', icon: FileCode2, gated: true },
-  { key: 'moneyS3', path: 'money-s3.xml', icon: FileCode2, gated: true }
+  { key: 'moneyS3', path: 'money-s3.xml', icon: FileCode2, gated: true },
+  // Finnish accounting software, for a company taxed in Finland only.
+  { key: 'procountor', path: 'procountor.csv', icon: FileSpreadsheet, gated: true, fi: true },
+  { key: 'netvisor', path: 'netvisor-finvoice.zip', icon: FileCode2, gated: true, fi: true }
 ] as const;
 
 /** A file the browser builds itself when the server refuses it over sealed amounts. */
@@ -69,9 +72,20 @@ interface SealedFile {
 
 /**
  * `accounting` is the Pohoda/Money S3 plan access; CSV is on every plan.
- * `czAccounting` false (a pack country) leaves the Czech accounting XML out.
+ * `czAccounting` false (a pack country) leaves the Czech accounting XML out;
+ * `fiAccounting` (a Finnish company) adds the Procountor and Netvisor files.
  */
-export function ExportPicker({ home = 'CZK', accounting, czAccounting = true }: { home?: string; accounting?: FeatureUsage | null; czAccounting?: boolean }) {
+export function ExportPicker({
+  home = 'CZK',
+  accounting,
+  czAccounting = true,
+  fiAccounting = false
+}: {
+  home?: string;
+  accounting?: FeatureUsage | null;
+  czAccounting?: boolean;
+  fiAccounting?: boolean;
+}) {
   const t = useTranslations('settings.exports');
   const now = new Date();
   const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -173,7 +187,7 @@ export function ExportPicker({ home = 'CZK', accounting, czAccounting = true }: 
 
       <FeatureBadge usage={accounting} className="-mb-2 justify-end" />
       <div className="grid gap-3 sm:grid-cols-2">
-        {FILES.filter((f) => czAccounting || !('gated' in f)).map(({ key, path, icon: Icon, ...file }) => {
+        {FILES.filter((f) => ('fi' in f ? fiAccounting : czAccounting || !('gated' in f))).map(({ key, path, icon: Icon, ...file }) => {
           const open = !!query && !('gated' in file && accounting?.access === 'locked');
           return (
           <a

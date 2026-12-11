@@ -61,6 +61,13 @@ describe('generateUblInvoiceXml', () => {
     expect(doc['cac:PaymentMeans']['cac:PayeeFinancialAccount']['cbc:ID']).toBe('SK3112000000198742637541');
   });
 
+  it('carries a Finnish reference as PaymentID instead of the variable symbol', () => {
+    const plain = parser.parse(generateUblInvoiceXml(invoice())).Invoice;
+    expect(plain['cac:PaymentMeans']['cbc:PaymentID']).toBe('2027001');
+    const fi = parser.parse(generateUblInvoiceXml(invoice(), { paymentReference: 'RF09 8685 1625 9619 897' })).Invoice;
+    expect(fi['cac:PaymentMeans']['cbc:PaymentID']).toBe('RF098685162596198 97'.replace(' ', ''));
+  });
+
   it('addresses Slovak parties as 0245:DIČ and keeps the IČ DPH in PartyTaxScheme', () => {
     const xml = generateUblInvoiceXml(invoice());
     const doc = parser.parse(xml).Invoice;

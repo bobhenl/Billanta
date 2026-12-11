@@ -100,6 +100,7 @@ export async function updateCountryPrefs(prefs: {
   einvoice_format: 'isdoc' | 'ubl' | 'xrechnung' | 'none' | null;
   cz_sk_apps: boolean | null;
   customer_registry: string | null;
+  fi_reference: 'national' | 'rf' | null;
 }) {
   return run<unknown>('/api/v1/tenants/me', 'PATCH', { country_prefs: prefs });
 }

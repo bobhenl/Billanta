@@ -886,7 +886,9 @@
       "amount": "Suma",
       "copy": "Kopírovať",
       "copied": "Skopírované",
-      "copyLabel": "Kopírovať {label}"
+      "copyLabel": "Kopírovať {label}",
+      "fiReference": "Referenčné číslo (viitenumero)",
+      "fiBarcode": "Virtuálny čiarový kód"
     },
     "print": "Tlač / PDF",
     "downloadPdf": "Stiahnuť PDF",
@@ -2574,6 +2576,14 @@
         "moneyS3": {
           "title": "Money S3 (XML)",
           "hint": "Vydané aj prijaté faktúry pre Money S3 (Súbor → Import → XML)."
+        },
+        "procountor": {
+          "title": "Procountor (CSV)",
+          "hint": "Vystavené faktúry a dobropisy na import faktúr do Procountoru, označené ako už odoslané."
+        },
+        "netvisor": {
+          "title": "Netvisor (Finvoice)",
+          "hint": "Každá vystavená faktúra ako súbor Finvoice 3.0, zbalené do ZIPu, na XML import faktúr v Netvisore."
         }
       },
       "accountantHint": "Účtovník s rolou Účtovník si exporty stiahne sám, kedykoľvek potrebuje.",
@@ -4517,6 +4527,13 @@
         "title": "Hľadanie odberateľov",
         "hint": "Register, v ktorom sa hľadá najprv, keď pridávate odberateľa. Platí pre všetkých vo firme namiesto toho, čo si pamätá každý prehliadač.",
         "auto": "Automaticky (podľa krajiny)"
+      },
+      "fiReference": {
+        "title": "Platobná referencia",
+        "hint": "Fínske banky pri každej platbe vyžadujú referenciu. Vytvára sa z čísla faktúry a tlačí sa na faktúru, do virtuálneho čiarového kódu aj do e-faktúry.",
+        "auto": "Automaticky: národná referencia pre faktúry v eurách do Fínska, inak RF",
+        "national": "Vždy národná referencia (viitenumero)",
+        "rf": "Vždy medzinárodná referencia RF"
       }
     },
     "notAvailableIn": "Táto časť nie je pre firmy z krajiny {country} dostupná.",

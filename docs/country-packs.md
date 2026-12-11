@@ -726,6 +726,34 @@ Billanta builds the file (Italy, Romania).
   https://porezna-uprava.gov.hr/hr/pitanja-i-odgovori-9014/9014, and
   the pages 8149 and 8049 on MIKROeRAČUN and intermediaries).
 
+### Finland – reference number, virtual bar code, Procountor and Netvisor
+
+- Every invoice of a company taxed in Finland carries a payment reference made
+  from its invoice number: the national viitenumero (7-3-1 check digit) or
+  the RF reference (ISO 11649). Automatic picks the national one for a euro
+  invoice to a Finnish or unknown buyer and RF otherwise; Settings → Country
+  and documents can force either (`fiReference` in `country_prefs`). It is
+  printed on the PDF and the public page, goes in the UBL PaymentID (BT-83)
+  and, in RF form, in the EPC QR code's structured reference.
+- The virtual bar code (pankkiviivakoodi, version 4 for a national reference,
+  5 for RF) is printed as digits on the PDF and the public page for a euro
+  amount still due to a Finnish IBAN. The Code 128 bars themselves are not
+  drawn.
+- Exports (Settings → Exports, `accounting_export` gate): `procountor.csv`
+  for Procountor's invoice import and `netvisor-finvoice.zip` with one
+  Finvoice 3.0 file per invoice for Netvisor's XML import. Sales only; sealed
+  amounts are refused, as for Pohoda.
+- Not verified against the products: whether Netvisor takes a ZIP or several
+  invoices in one file, Procountor's 13.5 % row rate and its handling of
+  the total column. No real import was tested.
+- Sources: Finanssiala Bank Bar Code Guide 5.3
+  (https://www.finanssiala.fi/wp-content/uploads/2021/03/Bank_bar_code_guide.pdf),
+  Finvoice 3.0 schema (https://file.finanssiala.fi/finvoice/Finvoice3.0.xsd),
+  Procountor invoice import
+  (https://help.procountor.fi/en/articles/532417-invoice-data-import-file),
+  Netvisor Finvoice import
+  (https://support.netvisor.fi/en/articles/766916-finvoice-import).
+
 ## Prices
 
 `apps/backend/src/billing/plan-currencies.ts` (and the frontend copy

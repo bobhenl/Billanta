@@ -55,6 +55,11 @@ export interface UblOptions {
   paymentMethod?: string;
   paymentMethodLabel?: string | null;
   /**
+   * Remittance information (BT-83) when the country has its own structured
+   * reference (Finnish viitenumero or RF). Replaces the variable symbol there.
+   */
+  paymentReference?: string | null;
+  /**
    * The rest serves national EN 16931 profiles that reuse this generator
    * (see ubl-cius-ro.ts). Left out, the document is plain Peppol BIS.
    *
@@ -459,7 +464,7 @@ export function generateUblInvoiceXml(input: IsdocInvoiceInput, options: UblOpti
     el('cbc:PaymentMeansCode', otherMeans ?? (account?.iban ? '58' : '30')) +
     // A UBL 2.1 CreditNote has no DueDate in its header, so BT-9 goes here.
     (creditNote ? el('cbc:PaymentDueDate', date(input.dueDate)) : '') +
-    opt('cbc:PaymentID', input.variableSymbol) +
+    opt('cbc:PaymentID', options.paymentReference?.replace(/\s+/g, '') || input.variableSymbol) +
     (accountId
       ? '<cac:PayeeFinancialAccount>' +
         el('cbc:ID', escapeXml(accountId)) +

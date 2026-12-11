@@ -9,11 +9,18 @@ describe("countryPrefsSchema", () => {
       einvoiceFormat: "ubl",
       czSkApps: null,
       customerRegistry: "DE",
+      fiReference: null,
     });
   });
 
   it("stores the registry picker's own default as no choice", () => {
     expect(countryPrefsSchema.parse({ customer_registry: "auto" }).customerRegistry).toBeNull();
+  });
+
+  it("stores the Finnish reference choice, automatic as null", () => {
+    expect(countryPrefsSchema.parse({ fi_reference: "rf" }).fiReference).toBe("rf");
+    expect(countryPrefsSchema.parse({ fi_reference: "auto" }).fiReference).toBeNull();
+    expect(countryPrefsSchema.safeParse({ fi_reference: "iso" }).success).toBe(false);
   });
 
   it("rejects an unknown e-invoice format or registry", () => {
