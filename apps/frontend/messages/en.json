@@ -5047,6 +5047,8 @@
       "emailPlaceholder": "you@email.com",
       "passwordLabel": "Password",
       "passwordPlaceholder": "Choose a strong password",
+      "passwordAgainLabel": "Repeat password",
+      "passwordMismatch": "The passwords do not match.",
       "tosLabel": "I am at least 18, act as a business and agree to the <tos>Terms of Service</tos>, including the limitation of liability, and the <dpa>Data Processing Agreement</dpa>.",
       "submit": "Create account",
       "emailTakenError": "An account with this email already exists.",

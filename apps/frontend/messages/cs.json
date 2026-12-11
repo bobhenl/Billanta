@@ -5047,6 +5047,8 @@
       "emailPlaceholder": "vas@email.cz",
       "passwordLabel": "Heslo",
       "passwordPlaceholder": "Zvolte silné heslo",
+      "passwordAgainLabel": "Heslo znovu",
+      "passwordMismatch": "Hesla se neshodují.",
       "tosLabel": "Je mi alespoň 18 let, jednám jako podnikatel a souhlasím s <tos>obchodními podmínkami</tos> včetně omezení odpovědnosti a se <dpa>zpracovatelskou smlouvou</dpa>.",
       "submit": "Vytvořit účet",
       "emailTakenError": "Účet s tímto e-mailem již existuje.",

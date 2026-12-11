@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { signIn } from 'next-auth/react';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -44,16 +44,43 @@ export function SignupForm({ audience = null, country = 'CZ' }: { audience?: 'ac
   const [companyName, setCompanyName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordAgain, setPasswordAgain] = useState('');
   const [tosAccepted, setTosAccepted] = useState(false); // deliberately NOT preselected
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const captcha = useTurnstile('signup');
+  const form = useRef<HTMLFormElement>(null);
+  // A refused captcha is tried once more by itself with a fresh token: the
+  // visitor did nothing wrong (an expired token, or our server too slow to ask
+  // Cloudflare), and on 11 Dec 2026 a real visitor gave up after two
+  // "did not pass" errors. 'waiting' means a new token is on its way.
+  const [autoRetry, setAutoRetry] = useState<'none' | 'waiting' | 'used'>('none');
+
+  useEffect(() => {
+    if (autoRetry !== 'waiting') return;
+    if (captcha.token) {
+      setAutoRetry('used');
+      form.current?.requestSubmit();
+      return;
+    }
+    // Cloudflare wants a tick, or never answers: hand the form back.
+    const giveUp = setTimeout(() => {
+      setAutoRetry('used');
+      setSubmitting(false);
+      setError(captcha.message('expired'));
+    }, 20_000);
+    return () => clearTimeout(giveUp);
+  }, [autoRetry, captcha.token, captcha.message]);
 
   const canSubmit = tosAccepted && !submitting;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!tosAccepted) return; // belt-and-braces guard alongside the disabled submit button
+    if (password !== passwordAgain) {
+      setError(t('passwordMismatch'));
+      return;
+    }
     if (!captcha.ready) {
       setError(captcha.message('pending'));
       return;
@@ -91,6 +118,11 @@ export function SignupForm({ audience = null, country = 'CZ' }: { audience?: 'ac
         const body = (await response.json().catch(() => null)) as { error?: string; reason?: string } | null;
         // A token counts once, whatever the answer was.
         if (captcha.enabled) captcha.reset();
+        if (body?.error === 'captcha_failed' && body.reason !== 'missing' && autoRetry === 'none') {
+          // Keep the button busy; the effect above submits again once the new token arrives.
+          setAutoRetry('waiting');
+          return;
+        }
         setError(
           body?.error === 'captcha_failed'
             ? captcha.message(body.reason)
@@ -126,7 +158,7 @@ export function SignupForm({ audience = null, country = 'CZ' }: { audience?: 'ac
       <p className="mt-1 text-sm text-muted-foreground">{t('subtitle')}</p>
 
       {/* POST so a submit before hydration never puts the fields in the URL. */}
-      <form method="post" className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit}>
+      <form ref={form} method="post" className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit}>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="companyName" className="text-sm font-medium">
             {t('companyNameLabel')}
@@ -179,6 +211,28 @@ export function SignupForm({ audience = null, country = 'CZ' }: { audience?: 'ac
             onChange={(event) => setPassword(event.target.value)}
             className={`min-h-10 ${inputClass}`}
           />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="passwordAgain" className="text-sm font-medium">
+            {t('passwordAgainLabel')}
+          </label>
+          <PasswordInput
+            id="passwordAgain"
+            name="passwordAgain"
+            required
+            minLength={8}
+            maxLength={72}
+            autoComplete="new-password"
+            value={passwordAgain}
+            onChange={(event) => setPasswordAgain(event.target.value)}
+            aria-invalid={passwordAgain.length > 0 && passwordAgain !== password}
+            aria-describedby="passwordAgainHint"
+            className={`min-h-10 ${inputClass}`}
+          />
+          {passwordAgain.length >= password.length && passwordAgain.length > 0 && passwordAgain !== password && (
+            <p id="passwordAgainHint" className="text-xs text-destructive">{t('passwordMismatch')}</p>
+          )}
         </div>
 
         {/* Required, non-preselected ToS acceptance checkbox – blueprint §9

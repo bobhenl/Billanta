@@ -9,6 +9,13 @@ billanta.com {
 		}
 	}
 	encode zstd gzip
+	# The file must exist and belong to caddy before a reload, or the reload fails.
+	log {
+		output file /var/log/caddy/billanta-access.log {
+			roll_size 50MiB
+			roll_keep 3
+		}
+	}
 
 	header {
 		Strict-Transport-Security "max-age=31536000"
@@ -17,6 +24,9 @@ billanta.com {
 		Permissions-Policy "camera=(self), geolocation=(), microphone=(self)"
 		-Server
 	}
+
+	# Wrong-locale town pages, answered without Next.js (deploy/towns-caddy.mjs).
+	import /etc/caddy/billanta-towns.caddy
 
 	# Only the widgets under /embed may sit in an iframe on other sites
 	# (apps/frontend/lib/embeds.ts), which send their own frame-ancestors.

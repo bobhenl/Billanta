@@ -35,7 +35,7 @@ describe("assertTurnstile", () => {
   });
 
   it("rejects when siteverify says no, or cannot be reached", async () => {
-    const no = vi.fn(async () => new Response(JSON.stringify({ success: false, "error-codes": ["invalid-input-response"] })));
+    const no = vi.fn(async () => new Response(JSON.stringify({ success: false, "error-codes": ["invalid-input-secret"] })));
     expect(await reasonOf(assertTurnstile(req({ "x-turnstile-token": "t" }), "newsletter", { TURNSTILE_SECRET_KEY: "s" }, no))).toBe("failed");
     const down = vi.fn(async () => {
       throw new TypeError("fetch failed");

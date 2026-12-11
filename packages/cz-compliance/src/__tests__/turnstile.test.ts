@@ -37,6 +37,13 @@ describe('verifyTurnstileToken', () => {
     expect(await verifyTurnstileToken({ secret: 's', token: 'tok', action: 'signup', fetchImpl })).toEqual({ ok: false, reason: 'failed' });
   });
 
+  it('still calls a bad secret or other error a failure', async () => {
+    expect(await verifyTurnstileToken({ secret: 's', token: 't', fetchImpl: answer({ success: false, 'error-codes': ['invalid-input-secret'] }) })).toEqual({
+      ok: false,
+      reason: 'failed'
+    });
+  });
+
   it('tells an expired or reused token apart from other failures', async () => {
     expect(await verifyTurnstileToken({ secret: 's', token: 't', fetchImpl: answer({ success: false, 'error-codes': ['timeout-or-duplicate'] }) })).toEqual({
       ok: false,
@@ -44,7 +51,7 @@ describe('verifyTurnstileToken', () => {
     });
     expect(await verifyTurnstileToken({ secret: 's', token: 't', fetchImpl: answer({ success: false, 'error-codes': ['invalid-input-response'] }) })).toEqual({
       ok: false,
-      reason: 'failed'
+      reason: 'expired'
     });
   });
 
@@ -56,5 +63,25 @@ describe('verifyTurnstileToken', () => {
       throw new TypeError('fetch failed');
     });
     expect(await verifyTurnstileToken({ secret: 's', token: 't', fetchImpl: down })).toEqual({ ok: false, reason: 'failed' });
+  });
+
+  it('tries once more after our own network error or timeout, with the same idempotency key', async () => {
+    let calls = 0;
+    const flaky = vi.fn(async () => {
+      calls++;
+      if (calls === 1) throw new DOMException('timed out', 'TimeoutError');
+      return new Response(JSON.stringify({ success: true, action: 'signup' }), { status: 200 });
+    });
+    expect(await verifyTurnstileToken({ secret: 's', token: 't', action: 'signup', fetchImpl: flaky })).toEqual({ ok: true, skipped: false });
+    expect(flaky).toHaveBeenCalledTimes(2);
+    const keys = flaky.mock.calls.map((call) => new URLSearchParams(String((call as unknown as [string, RequestInit])[1].body)).get('idempotency_key'));
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).toBe(keys[0]);
+  });
+
+  it('does not retry an answer Cloudflare gave', async () => {
+    const no = answer({ success: false, 'error-codes': ['timeout-or-duplicate'] });
+    await verifyTurnstileToken({ secret: 's', token: 't', fetchImpl: no });
+    expect(no).toHaveBeenCalledTimes(1);
   });
 });
