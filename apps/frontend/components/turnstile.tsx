@@ -27,8 +27,8 @@ declare global {
   }
 }
 
-/** Server reasons (`missing`, `expired`, `failed`) plus the form's own `pending` and `required`. */
-const MESSAGES = ['missing', 'expired', 'failed', 'pending', 'required'] as const;
+/** Server reasons (`missing`, `expired`, `failed`) plus the form's own `pending`, `tickBox` and `required`. */
+const MESSAGES = ['missing', 'expired', 'failed', 'pending', 'tickBox', 'required'] as const;
 
 let scriptLoad: Promise<TurnstileApi> | null = null;
 
@@ -50,11 +50,21 @@ function loadTurnstile(): Promise<TurnstileApi> {
   return scriptLoad;
 }
 
-function TurnstileField({ action, onToken }: { action: string; onToken: (token: string | null) => void }) {
+function TurnstileField({
+  action,
+  onToken,
+  onInteractive
+}: {
+  action: string;
+  onToken: (token: string | null) => void;
+  onInteractive: (shown: boolean) => void;
+}) {
   const t = useTranslations('turnstile');
   const box = useRef<HTMLDivElement>(null);
   const report = useRef(onToken);
   report.current = onToken;
+  const shown = useRef(onInteractive);
+  shown.current = onInteractive;
   const [broken, setBroken] = useState(false);
 
   useEffect(() => {
@@ -73,6 +83,9 @@ function TurnstileField({ action, onToken }: { action: string; onToken: (token: 
             report.current(token);
           },
           'expired-callback': () => report.current(null),
+          // The checkbox appeared: "wait a moment" is then the wrong advice.
+          'before-interactive-callback': () => shown.current(true),
+          'after-interactive-callback': () => shown.current(false),
           'error-callback': () => {
             setBroken(true);
             report.current(null);
@@ -111,16 +124,21 @@ export function useTurnstile(action: string, active = true) {
   const t = useTranslations('turnstile');
   const [token, setToken] = useState<string | null>(null);
   const [round, setRound] = useState(0);
+  const [interactive, setInteractive] = useState(false);
   const enabled = Boolean(SITE_KEY) && active;
 
   const reset = useCallback(() => {
     setToken(null);
+    setInteractive(false);
     setRound((n) => n + 1);
   }, []);
 
   const message = useCallback(
-    (reason?: string | null) => t(MESSAGES.find((key) => key === reason) ?? 'failed'),
-    [t]
+    (reason?: string | null) => {
+      const key = MESSAGES.find((k) => k === reason) ?? 'failed';
+      return t(key === 'pending' && interactive ? 'tickBox' : key);
+    },
+    [t, interactive]
   );
 
   return {
@@ -128,8 +146,10 @@ export function useTurnstile(action: string, active = true) {
     token,
     /** True when the form may be sent: the check is off, or a token is ready. */
     ready: !enabled || Boolean(token),
+    /** Cloudflare shows its checkbox and waits for the visitor to tick it. */
+    interactive: enabled && interactive && !token,
     reset,
     message,
-    widget: enabled ? <TurnstileField key={round} action={action} onToken={setToken} /> : null
+    widget: enabled ? <TurnstileField key={round} action={action} onToken={setToken} onInteractive={setInteractive} /> : null
   };
 }

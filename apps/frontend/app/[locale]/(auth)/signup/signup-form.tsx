@@ -55,6 +55,20 @@ export function SignupForm({ audience = null, country = 'CZ' }: { audience?: 'ac
   // Cloudflare), and on 11 Dec 2026 a real visitor gave up after two
   // "did not pass" errors. 'waiting' means a new token is on its way.
   const [autoRetry, setAutoRetry] = useState<'none' | 'waiting' | 'used'>('none');
+  // Sent before the check finished: the form goes out by itself once the token arrives.
+  const [queued, setQueued] = useState(false);
+
+  useEffect(() => {
+    if (!queued || !captcha.token) return;
+    setQueued(false);
+    setError(null);
+    form.current?.requestSubmit();
+  }, [queued, captcha.token]);
+
+  // While waiting, say what is needed: a tick on Cloudflare's checkbox, or just a moment.
+  useEffect(() => {
+    if (queued || autoRetry === 'waiting') setError(captcha.interactive ? captcha.message('tickBox') : queued ? captcha.message('pending') : null);
+  }, [queued, autoRetry, captcha.interactive, captcha.message]);
 
   useEffect(() => {
     if (autoRetry !== 'waiting') return;
@@ -63,6 +77,8 @@ export function SignupForm({ audience = null, country = 'CZ' }: { audience?: 'ac
       form.current?.requestSubmit();
       return;
     }
+    // The visitor has a checkbox to tick: no deadline, the message above says so.
+    if (captcha.interactive) return;
     // Cloudflare wants a tick, or never answers: hand the form back.
     const giveUp = setTimeout(() => {
       setAutoRetry('used');
@@ -70,7 +86,7 @@ export function SignupForm({ audience = null, country = 'CZ' }: { audience?: 'ac
       setError(captcha.message('expired'));
     }, 20_000);
     return () => clearTimeout(giveUp);
-  }, [autoRetry, captcha.token, captcha.message]);
+  }, [autoRetry, captcha.token, captcha.interactive, captcha.message]);
 
   const canSubmit = tosAccepted && !submitting;
 
@@ -82,7 +98,7 @@ export function SignupForm({ audience = null, country = 'CZ' }: { audience?: 'ac
       return;
     }
     if (!captcha.ready) {
-      setError(captcha.message('pending'));
+      setQueued(true);
       return;
     }
 

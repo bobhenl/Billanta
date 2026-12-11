@@ -19914,6 +19914,7 @@
     "expired": "Ověření vypršelo. Odešlete formulář znovu.",
     "failed": "Ověření, že nejste robot, se nepovedlo. Zkuste to prosím znovu.",
     "pending": "Ještě probíhá ověření, že nejste robot. Chvilku počkejte a odešlete znovu.",
+    "tickBox": "Potvrďte zaškrtnutím políčka od Cloudflare výše, že nejste robot.",
     "required": "Po několika neúspěšných pokusech potvrďte, že nejste robot, a přihlaste se znovu."
   },
   "emailVerify": {

@@ -19914,6 +19914,7 @@
     "expired": "The check expired. Please send the form again.",
     "failed": "The check that you are not a bot did not pass. Please try again.",
     "pending": "Still checking that you are not a bot. Wait a moment and send again.",
+    "tickBox": "Tick the Cloudflare checkbox above to confirm you are not a bot.",
     "required": "After several failed attempts, please confirm you are not a bot and sign in again."
   },
   "emailVerify": {
