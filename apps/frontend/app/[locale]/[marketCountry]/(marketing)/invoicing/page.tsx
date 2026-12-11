@@ -105,23 +105,14 @@ export default async function MunicipalityIndexPage({ params }: { params: Promis
                 </>
               )}
 
-              <details className="mt-4 group">
-                <summary className="cursor-pointer text-sm font-medium text-primary">
-                  {t('expandListLabel')}
-                </summary>
-                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
-                  {group.municipalities.map((m) => (
-                    <li key={m.slug}>
-                      <Link
-                        href={`/invoicing/${m.slug}`} locale={municipalityLocale(m)}
-                        className="text-muted-foreground transition-colors hover:text-foreground hover:underline"
-                      >
-                        {m.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
+              {/* The full list lives on the region page: all of it here made this page 3.5 MB. */}
+              <Link
+                href={`/invoicing/region/${anchorId}`}
+                locale={group.country === 'CZ' ? 'cs' : 'sk'}
+                className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
+              >
+                {t('browseCta', { region: group.region })}
+              </Link>
             </section>
           );
         })}

@@ -116,7 +116,7 @@ export default async function MunicipalityPage({ params }: { params: Promise<Par
   const t = await getTranslations('municipalityPages');
   const countryLabel = municipality.country === 'CZ' ? t('countryCz') : t('countrySk');
   const socialOffice = getSocialSecurityOffice(municipality);
-  const regionHref = `/invoicing#${regionAnchorId(municipality.country, municipality.region)}`;
+  const regionHref = `/invoicing/region/${regionAnchorId(municipality.country, municipality.region)}`;
   const seat = getDistrictSeat(municipality);
   const regionSeat = getRegionSeat(municipality);
   const nearby = getNearbyMunicipalities(municipality, 10);

@@ -13,7 +13,7 @@ import { fetchBlogSitemap } from '@/lib/blog';
 import { blogCountryPages, blogCountryPath } from '@/lib/blog-country';
 import { countryHomeSitemapEntries } from '@/lib/country-home';
 import { foreignCitySitemapEntries } from '@/lib/cities/foreign-cities';
-import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
+import { getAllMunicipalities, getRegionGroups, isIndexedMunicipality, municipalityLocale, regionAnchorId } from '@/lib/municipalities';
 import { SITE_URL } from '@/lib/site';
 import { demoEnabled } from '@/lib/demo';
 import { SWITCH_BRANDS } from '@/lib/switch';
@@ -147,11 +147,18 @@ function buildAllEntries(): UrlEntry[] {
       priority: 0.5,
       locales: [municipalityLocale(m)]
     }));
+  // The region lists the /invoicing hub links to, each in its own language like the towns.
+  const regionEntries: UrlEntry[] = getRegionGroups().map((g) => ({
+    path: `/invoicing/region/${regionAnchorId(g.country, g.region)}`,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+    locales: [g.country === 'CZ' ? 'cs' : 'sk']
+  }));
   // Calculators per country (/calculators/vat/gb): live countries only (EXTRA_COUNTRIES, read at run
   // time, hence here and not in STATIC_ENTRIES), each in the languages it is indexed in.
   const countryToolEntries: UrlEntry[] = countryToolSitemapEntries().map((e) => ({ path: e.path, changeFrequency: 'monthly', priority: 0.6, locales: e.locales }));
   const cryptoEntries: UrlEntry[] = cryptoCountrySitemapEntries().map((e) => ({ path: e.path, changeFrequency: 'monthly', priority: 0.6, locales: e.locales }));
-  return [...STATIC_ENTRIES, ...municipalityEntries, ...countryToolEntries, ...cryptoEntries];
+  return [...STATIC_ENTRIES, ...regionEntries, ...municipalityEntries, ...countryToolEntries, ...cryptoEntries];
 }
 
 function totalUrlCount(): number {
