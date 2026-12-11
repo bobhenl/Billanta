@@ -21068,5 +21068,378 @@
     "example": "Example",
     "required": "required",
     "optional": "optional"
+  },
+  "calculatorFaq": {
+    "title": "Frequently asked questions",
+    "hub": {
+      "free": {
+        "q": "Are the calculators free?",
+        "a": "Yes. They all work without an account or sign-up. Most of them calculate right in your browser, and the lookups ask public registers such as ARES or VIES only when you search."
+      },
+      "current": {
+        "q": "How up to date are the rates and limits?",
+        "a": "Each calculator says which year its figures apply to, and the figures come from the law or the official source named on the page. Exchange rates are loaded from the central banks and refreshed every hour."
+      },
+      "advice": {
+        "q": "Can I use the results for my tax return?",
+        "a": "Use them to plan and to check your own numbers. The tax calculators are estimates that leave out some cases, such as other income or some deductions, so check the final figures against the official forms or with a tax adviser."
+      }
+    },
+    "vat": {
+      "cz": {
+        "q": "What are the VAT rates in the Czech Republic?",
+        "a": "Since {czSince} Czech VAT has these rates: {czRates}. The calculator above offers exactly these."
+      },
+      "sk": {
+        "q": "What are the VAT rates in Slovakia?",
+        "a": "Since {skSince} Slovak VAT has these rates: {skRates}. Pick Slovakia in the calculator to use them."
+      },
+      "gross": {
+        "q": "How do I work out VAT from a price that already includes it?",
+        "a": "Divide the price by 1 plus the rate. At {rate} %: {gross} / {divisor} = {net} without VAT, and the VAT is {tax}. The old Czech coefficient has not been used since 2019."
+      },
+      "invoice": {
+        "q": "Can VAT be calculated on my invoices automatically?",
+        "a": "Yes. In Billanta you pick the rate for each line and the invoice adds up the base and the VAT for each rate by itself."
+      }
+    },
+    "flatTax": {
+      "amount": {
+        "q": "How much is the Czech flat tax in {year}?",
+        "a": "For {year} it works out at {band1} a month in band 1, {band2} in band 2 and {band3} in band 3. The one payment covers income tax, social insurance and health insurance."
+      },
+      "who": {
+        "q": "Who can use the flat tax?",
+        "a": "A sole trader (OSVČ) who is not a VAT payer, has business income of up to CZK 2 million a year and no other income beyond small exceptions. The full conditions, including which band you fall into, are listed on this page."
+      },
+      "worth": {
+        "q": "When does the flat tax pay off?",
+        "a": "When it is lower than what you would pay in the regular regime: income tax plus social and health insurance, after expenses and credits. That depends on your income, expenses and children, so the calculator works out all the options for your numbers."
+      },
+      "join": {
+        "q": "How do I join the flat-tax regime and when do I pay?",
+        "a": "Notify your tax office by 10 January of the year you want to join. The flat tax is then paid every month, by the 20th."
+      }
+    },
+    "osvc": {
+      "tax": {
+        "q": "How is a Czech sole trader’s income tax calculated in {year}?",
+        "a": "Profit is income minus actual or flat-rate expenses. It is taxed at 15 %, the part above {high} a year at 23 %, and the basic taxpayer credit of {credit} is then deducted from the tax."
+      },
+      "insurance": {
+        "q": "How are social and health insurance worked out?",
+        "a": "Both come from the profit. Social insurance is 29.2 % of {socialShare} % of it and health insurance 13.5 % of half of it, each at least from the minimum assessment base."
+      },
+      "low": {
+        "q": "What if my profit is low or I made a loss?",
+        "a": "You still pay insurance at least from the minimum assessment base for every month of your main self-employed activity. The amounts are on the minimum advances page."
+      },
+      "estimate": {
+        "q": "Does the calculator replace the tax return?",
+        "a": "No. It is an estimate for planning: it counts business income and the basic taxpayer credit only, and leaves out children, other deductions and other income."
+      }
+    },
+    "szco": {
+      "tax": {
+        "q": "How is a Slovak sole trader’s (SZČO) income tax calculated?",
+        "a": "Profit is income minus 60 % flat-rate expenses (up to a yearly cap) or minus actual expenses. The social and health insurance paid during the year and the taxpayer allowance come off, and the rest is taxed at 15 % up to the income limit and at higher rates above it."
+      },
+      "social": {
+        "q": "When does a new SZČO start paying social insurance?",
+        "a": "Only from 1 July of the following year, and only if the income for the past year was above the legal threshold. Until then you pay health insurance only."
+      },
+      "health": {
+        "q": "How much health insurance does an SZČO pay?",
+        "a": "During the year you pay advances, at least the minimum. The yearly reconciliation then settles them against the amount worked out from your profit, and the calculator shows that difference."
+      },
+      "expenses": {
+        "q": "Flat-rate or actual expenses: which is better?",
+        "a": "Flat-rate expenses are 60 % of income up to a yearly cap and need no receipts. Actual expenses pay off only when you really spend more than that."
+      }
+    },
+    "minimums": {
+      "cz": {
+        "q": "What are the minimum advances for a Czech OSVČ?",
+        "a": "From {czFrom} the minimum is {czSocial} a month for social insurance and {czHealth} for health insurance, when self-employment is your main activity. In the flat-tax regime you pay only the flat tax, {czFlat} a month in band 1."
+      },
+      "sk": {
+        "q": "What are the minimum advances for a Slovak SZČO?",
+        "a": "From {skFrom} a Slovak SZČO pays at least {skSocial} a month for social insurance and {skHealth} for health insurance. Social insurance applies only once the SZČO has become liable to pay it."
+      },
+      "due": {
+        "q": "When are the advances due?",
+        "a": "In Czechia social insurance is due by the last day of the month it is for, health insurance by the 8th of the next month and the flat tax by the 20th. In Slovakia both social and health insurance are due by the 8th of the next month."
+      },
+      "secondary": {
+        "q": "Do I pay the minimums with a secondary activity?",
+        "a": "In Czechia a secondary activity (next to a job, for example) has a lower social minimum and no health minimum. If its yearly profit stays under the decisive amount, no social insurance is due at all."
+      }
+    },
+    "fx": {
+      "which": {
+        "q": "Which ČNB rate do I use for an invoice in a foreign currency?",
+        "a": "For Czech VAT, the ČNB rate valid on the day the tax became due, usually the date of the taxable supply. For accounting you can use a fixed rate instead if your internal rules say so."
+      },
+      "when": {
+        "q": "When does the ČNB publish exchange rates?",
+        "a": "Every working day after 14:30. A rate stays valid until the next one is published, so on weekends and public holidays the last published rate applies."
+      },
+      "past": {
+        "q": "Can I look up the ČNB rate for a past day?",
+        "a": "Yes. Pick any day back to {earliest} above. For a weekend or holiday the page shows the list that applied on that day."
+      },
+      "invoice": {
+        "q": "Can the ČNB rate be filled in on an invoice automatically?",
+        "a": "Yes. In Billanta an invoice in a foreign currency gets the ČNB rate for its date of taxable supply, and the VAT is converted to CZK at that rate."
+      }
+    },
+    "qrPayment": {
+      "what": {
+        "q": "What is QR Platba?",
+        "a": "The Czech standard for payment QR codes (SPAYD), set by the Czech Banking Association. Every Czech banking app can scan it and fill in the payment."
+      },
+      "private": {
+        "q": "Is my account number sent anywhere?",
+        "a": "No. The code is made in your browser, and the account and amount stay on your device. The account number is checked for typos before the code appears."
+      },
+      "slovakia": {
+        "q": "Does the code work in Slovakia?",
+        "a": "Slovak banking apps use PAY by square, a different format. Billanta puts QR Platba on Czech invoices and PAY by square on Slovak ones by itself."
+      }
+    },
+    "iban": {
+      "format": {
+        "q": "What does a Czech IBAN look like?",
+        "a": "It has 24 characters: CZ, two check digits, the four-digit bank code, a 6-digit prefix and a 10-digit account number, with zeros filling the empty places."
+      },
+      "convert": {
+        "q": "How do I convert a Czech account number to an IBAN?",
+        "a": "Type the account number with its bank code, and the prefix if it has one. The tool fills in the zeros, computes the check digits and shows the IBAN. It works the other way round too."
+      },
+      "exists": {
+        "q": "Does a valid IBAN mean the account exists?",
+        "a": "No. The checksums only show that the number can exist and has no typo. Whether the account is open, and whose it is, only the bank knows."
+      }
+    },
+    "dueDate": {
+      "count": {
+        "q": "How is an invoice due date counted?",
+        "a": "In calendar days from the issue date. Weekends and public holidays count like any other day; the calculator tells you when the last day falls on one."
+      },
+      "weekend": {
+        "q": "What if the due date falls on a weekend or public holiday?",
+        "a": "The calculator flags it and shows the next working day. Using that date as the due date avoids any doubt about when the invoice is overdue."
+      },
+      "none": {
+        "q": "When is an invoice due if it has no due date?",
+        "a": "Without an agreed date the creditor can ask for payment straight away. Between businesses, the customer is late 30 days after receiving the invoice if nothing else was agreed."
+      },
+      "long": {
+        "q": "How long can a payment term be?",
+        "a": "Between businesses, Czech and Slovak law allow more than 60 days only when it is expressly agreed and not grossly unfair to the creditor."
+      },
+      "reminders": {
+        "q": "Can I get a reminder sent when an invoice is overdue?",
+        "a": "Yes. In Billanta, reminders go out to the customer automatically once an invoice is overdue."
+      }
+    },
+    "companyLookup": {
+      "sources": {
+        "q": "Where do the company details come from?",
+        "a": "From the official registers: the Czech ARES, the Slovak register of legal entities (RPO), the EU VIES database for VAT numbers, and the registers of other countries you pick."
+      },
+      "vies": {
+        "q": "How do I check an EU VAT number?",
+        "a": "Enter it with the country code in front, for example DE or AT. We check it in VIES, which says whether the number is valid."
+      },
+      "payer": {
+        "q": "Can I see whether a Czech company is a VAT payer?",
+        "a": "Yes. For a Czech VAT ID (DIČ) we ask the register of VAT payers of the Czech Financial Administration and show whether the company is a VAT payer and whether it is listed as unreliable."
+      }
+    },
+    "vatReliability": {
+      "what": {
+        "q": "What is an unreliable VAT payer?",
+        "a": "A Czech VAT payer that the tax office has marked as unreliable, typically for serious breaches of its VAT duties. The status is public in the register of VAT payers, which this check asks directly."
+      },
+      "liability": {
+        "q": "What happens if I pay an unreliable payer?",
+        "a": "If you are a Czech VAT payer and the supplier is listed as unreliable on the date of the supply or of the payment, you are liable for the VAT it does not pay (§ 109 of the VAT Act). You avoid that by paying the VAT part straight to the supplier’s tax office (§ 109a)."
+      },
+      "account": {
+        "q": "Why does the bank account matter?",
+        "a": "Paying for a supply to an account the payer has not published in the register can also make you liable for its VAT. Enter the account you were given and we compare it with the published ones."
+      },
+      "when": {
+        "q": "When should I run the check?",
+        "a": "Before each payment. The result is valid at the moment of the check, and the status can change between the invoice and the payment."
+      }
+    },
+    "invoiceRequirements": {
+      "payer": {
+        "q": "What must a Czech VAT invoice contain?",
+        "a": "Both parties with their VAT IDs, the document number, the issue date and the date of taxable supply, what was supplied and how much, the unit price, the tax base, the VAT rate and the VAT amount (§ 29 of the Czech VAT Act)."
+      },
+      "nonPayer": {
+        "q": "What must an invoice from a non-VAT payer contain?",
+        "a": "Czech business law requires your name, registered address and company ID (IČO), plus your entry in the public register if you have one (§ 435 of the Civil Code). The number, dates, description, amount and payment details are not prescribed, but an invoice without them is hard to pay."
+      },
+      "slovakia": {
+        "q": "What must a Slovak invoice contain?",
+        "a": "A Slovak VAT payer follows § 74 of the Slovak VAT Act, a non-payer the Commercial Code (§ 3a) and good practice. Pick Slovakia in the checker to see the list for your case."
+      },
+      "proforma": {
+        "q": "Is a pro forma invoice a tax document?",
+        "a": "No. A pro forma only asks for payment. In Czechia a VAT payer who receives an advance payment issues a tax document for it within 15 days."
+      }
+    },
+    "taxCalendar": {
+      "vat": {
+        "q": "When are the VAT return and the control statement due?",
+        "a": "In Czechia by the 25th day after the end of the month or quarter, together with the VAT payment, and the control statement on the same day. In Slovakia the VAT return is also due by the 25th of the following month."
+      },
+      "income": {
+        "q": "When is the income tax return due?",
+        "a": "In Czechia by 1 April, a month later when filed electronically and three months later with a tax adviser. In Slovakia by 31 March, and a notice to the tax office extends it by up to three months."
+      },
+      "weekend": {
+        "q": "What if a deadline falls on a weekend?",
+        "a": "It moves to the next working day (§ 33 of the Czech Tax Code, § 27 of the Slovak Tax Procedure Act). The calendar already shows the moved dates."
+      },
+      "subscribe": {
+        "q": "Can I add the deadlines to my own calendar?",
+        "a": "Yes. Subscribe to the calendar from this page. It needs no sign-up, the address holds only your choices, and it rolls into the new year by itself."
+      }
+    },
+    "isdocViewer": {
+      "what": {
+        "q": "What is an ISDOC file?",
+        "a": "ISDOC is the Czech e-invoice format: an XML file with the invoice data. An .isdocx file is a zip with the invoice plus a PDF and attachments."
+      },
+      "open": {
+        "q": "How do I open an ISDOC file?",
+        "a": "Upload it on this page and it shows as a readable invoice. The file is read in your browser only and nothing goes to a server."
+      },
+      "check": {
+        "q": "What does the check look at?",
+        "a": "The company ID, VAT ID, bank account and IBAN checksums, whether the line and VAT totals add up, and whether any mandatory item is missing."
+      },
+      "export": {
+        "q": "How do I create an ISDOC invoice?",
+        "a": "Billanta exports the invoices of Czech and Slovak companies to ISDOC, ready to import into accounting software."
+      }
+    },
+    "vatCountry": {
+      "none": {
+        "q": "Does {country} have VAT?"
+      },
+      "rates": {
+        "q": "What is the standard {tax} rate in {country} in {year}?",
+        "a": "The standard {tax} rate in {country} is {rate} %.",
+        "others": "The other rates are {rates}."
+      },
+      "regions": {
+        "q": "What is the {tax} rate in {country}?",
+        "a": "{country} has no single {tax} rate: it ranges from {min} % to {max} % depending on the region. Local surcharges of cities or counties can add to that."
+      },
+      "register": {
+        "q": "When do I have to register for {tax} in {country}?",
+        "a": "In {country} you have to register for {tax} once your turnover exceeds {amount}."
+      },
+      "smallBusiness": {
+        "q": "Can a small business in {country} invoice without {tax}?",
+        "a": "Yes. In {country} a small business with turnover below {amount} can stay outside {tax}. Its invoices then carry the note “{note}”."
+      },
+      "reverse": {
+        "q": "Who pays {tax} on an invoice from {country} to a business in another country?",
+        "a": "The customer pays it under the reverse charge, not the supplier. The invoice then says “{note}”."
+      },
+      "gross": {
+        "q": "How do I work out {tax} from a price that includes it in {country}?",
+        "a": "Divide the price by {divisor}, that is 1 plus the standard rate of {rate} %. The difference between the two prices is the {tax}, and the calculator above works it out both ways.",
+        "local": "Divide the price by 1 plus the local rate as a decimal. The difference between the two prices is the {tax}, and the calculator above works it out both ways."
+      }
+    },
+    "invoiceCountry": {
+      "items": {
+        "q": "What must an invoice in {country} contain?",
+        "a": "An invoice in {country} must show {items}. Other items apply only in some cases, and the checklist above asks about yours.",
+        "practice": "The law in {country} does not prescribe a full list, but customers and tax inspectors expect {items}."
+      },
+      "numbering": {
+        "q": "How must invoices in {country} be numbered?",
+        "gapless": "In {country} invoice numbers must form one unbroken series.",
+        "gaps": "In {country} invoice numbers must be unique, but gaps in the series are allowed."
+      },
+      "retention": {
+        "q": "How long must I keep invoices in {country}?",
+        "a": "{years, plural, one {In {country} you must keep invoices for # year.} other {In {country} you must keep invoices for # years.}}"
+      },
+      "einvoicing": {
+        "q": "Is e-invoicing mandatory in {country}?",
+        "yes": "Yes.",
+        "planned": "Not yet, but {country} has announced it.",
+        "no": "No."
+      }
+    },
+    "calendarCountry": {
+      "vat": {
+        "q": "When is the {tax} return due in {country}?",
+        "a": "The next {tax} return in {country} is due on {date} ({title}). {count, plural, one {The calendar above lists # {tax} return date for {year}.} other {The calendar above lists # {tax} return dates for {year}.}}"
+      },
+      "income": {
+        "q": "When is the income tax return due in {country}?",
+        "a": "The next income tax return deadline in {country} is {date} ({title}). The calendar above shows it with the other deadlines of the year."
+      },
+      "next": {
+        "q": "What is the next tax deadline in {country}?",
+        "a": "The next tax deadline in {country} is {date}: {title}."
+      },
+      "count": {
+        "q": "How many tax deadlines does a business in {country} have in {year}?",
+        "a": "{count, plural, one {The calendar lists # deadline in {country} for {year}.} other {The calendar lists # deadlines in {country} for {year}.}} Your own can differ, for example with another tax year or filing frequency."
+      }
+    },
+    "rateSource": {
+      "rate": {
+        "q": "What is the official {code} to {base} exchange rate in {country}?",
+        "a": "1 {code} = {value} {base}, according to {bank} on {date}. The table above lists every currency of that list."
+      },
+      "frequency": {
+        "q": "How often are the official exchange rates in {country} published?",
+        "daily": "{publisher} publishes them every working day, so each working day has its own list.",
+        "monthly": "{publisher} publishes them once a month, and one rate per currency applies for the whole month.",
+        "quarterly": "{publisher} publishes them once a quarter, and one rate per currency applies for the whole quarter."
+      },
+      "past": {
+        "q": "Can I look up a past {bank} exchange rate?",
+        "a": "Yes, back to {date}. Pick the day above; for a day without a list, the last list before it is shown."
+      },
+      "vat": {
+        "q": "Which exchange rate is used for VAT in {country}?"
+      }
+    },
+    "regime": {
+      "what": {
+        "q": "What is {name} in {country}?"
+      },
+      "how": {
+        "q": "How is {name} calculated in {year}?"
+      },
+      "example": {
+        "q": "How much is {name} on {revenue} of revenue?",
+        "a": "{label}: {amount} for tax year {year}, with the starting values of the calculator above. Change them to see your own figure."
+      },
+      "names": {
+        "it-forfettario": "the regime forfettario",
+        "fr-micro": "the micro-entrepreneur regime",
+        "pt-simplificado": "the simplified regime (regime simplificado)",
+        "pl-ryczalt": "the lump-sum tax (ryczałt)",
+        "hu-kata": "KATA",
+        "ro-micro": "the microenterprise tax",
+        "at-basispauschalierung": "the Basispauschalierung",
+        "gb-trading-allowance": "the trading allowance"
+      }
+    }
   }
 }

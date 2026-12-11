@@ -9,6 +9,7 @@ import { NewsletterSignup } from '@/components/newsletter-signup';
 import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { RelatedTools, SignupCta, InvoiceCta, ToolNote } from '@/components/public-tools/parts';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
+import { ToolFaq, type FaqEntry } from '@/components/public-tools/tool-faq';
 import { getCalculator, isPublishedIn } from '@/lib/public-tools';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import {
@@ -88,7 +89,8 @@ export async function CountryToolShell({
   children,
   after,
   sources,
-  verifiedAt
+  verifiedAt,
+  faq = []
 }: {
   tool: CountryTool;
   code: string;
@@ -100,6 +102,8 @@ export async function CountryToolShell({
   after?: React.ReactNode;
   sources: readonly { title: string; url: string }[];
   verifiedAt: string;
+  /** Questions answered from the same country data the page shows. */
+  faq?: FaqEntry[];
 }) {
   const t = await getTranslations('tools');
   const format = await getFormatter();
@@ -142,6 +146,7 @@ export async function CountryToolShell({
       </div>
       <div className="mt-6 sm:mt-8">{children}</div>
       {after && <div className="mt-12 max-w-3xl space-y-10">{after}</div>}
+      <ToolFaq faq={faq} />
       <aside className="mt-12 max-w-3xl space-y-2 rounded-xl border border-border bg-card p-4 text-sm">
         <p className="font-semibold">{t('countryTools.checked', { date: checked })}</p>
         <p className="leading-relaxed text-muted-foreground">{t('countryTools.disclaimer')}</p>

@@ -21085,5 +21085,378 @@
     "example": "Príklad",
     "required": "povinné",
     "optional": "nepovinné"
+  },
+  "calculatorFaq": {
+    "title": "Časté otázky",
+    "hub": {
+      "free": {
+        "q": "Sú kalkulačky zadarmo?",
+        "a": "Áno. Všetky fungujú bez účtu a bez registrácie. Väčšina počíta priamo vo vašom prehliadači a vyhľadávanie sa pýta verejných registrov, ako je ARES alebo VIES, až keď hľadáte."
+      },
+      "current": {
+        "q": "Aké aktuálne sú sadzby a limity?",
+        "a": "Pri každej kalkulačke je uvedené, pre ktorý rok čísla platia, a vychádzajú zo zákona alebo z oficiálneho zdroja uvedeného na stránke. Kurzy načítavame z centrálnych bánk a obnovujeme každú hodinu."
+      },
+      "advice": {
+        "q": "Môžem výsledky použiť do daňového priznania?",
+        "a": "Použite ich na plánovanie a na kontrolu vlastných čísel. Daňové kalkulačky sú odhad, ktorý niektoré prípady vynecháva, napríklad iné príjmy alebo niektoré odpočty. Konečné čísla si overte v oficiálnych tlačivách alebo u daňového poradcu."
+      }
+    },
+    "vat": {
+      "cz": {
+        "q": "Aké sú sadzby DPH v Česku?",
+        "a": "Od {czSince} má česká DPH tieto sadzby: {czRates}. Stačí v kalkulačke vybrať Česko."
+      },
+      "sk": {
+        "q": "Aké sú sadzby DPH na Slovensku?",
+        "a": "Od {skSince} má slovenská DPH tieto sadzby: {skRates}. Kalkulačka vyššie ponúka práve tieto."
+      },
+      "gross": {
+        "q": "Ako vypočítať DPH z ceny, ktorá už DPH obsahuje?",
+        "a": "Cenu vydeľte číslom 1 plus sadzba. Pri {rate} %: {gross} / {divisor} = {net} bez DPH a DPH je {tax}. Starý český koeficient sa od roku 2019 nepoužíva."
+      },
+      "invoice": {
+        "q": "Dá sa DPH na faktúrach počítať automaticky?",
+        "a": "Áno. V Billante pri každej položke vyberiete sadzbu a faktúra sama spočíta základ a DPH pre každú sadzbu."
+      }
+    },
+    "flatTax": {
+      "amount": {
+        "q": "Koľko je česká paušálna daň v roku {year}?",
+        "a": "Na rok {year} vychádza v 1. pásme na {band1} mesačne, v 2. pásme na {band2} a v 3. pásme na {band3}. Jedna platba pokrýva daň z príjmov, sociálne aj zdravotné poistenie."
+      },
+      "who": {
+        "q": "Kto môže platiť českú paušálnu daň?",
+        "a": "Česká OSVČ, ktorá nie je platiteľom DPH, má príjmy z podnikania najviac 2 milióny Kč ročne a okrem drobných výnimiek žiadne iné príjmy. Všetky podmienky vrátane toho, do ktorého pásma patríte, nájdete na tejto stránke."
+      },
+      "worth": {
+        "q": "Kedy sa paušálna daň oplatí?",
+        "a": "Keď je nižšia ako to, čo by ste zaplatili v bežnom režime: daň z príjmov a sociálne a zdravotné poistenie po odpočítaní výdavkov a zliav. To závisí od príjmov, výdavkov aj detí, preto kalkulačka vypočíta všetky varianty pre vaše čísla."
+      },
+      "join": {
+        "q": "Ako sa do paušálneho režimu prihlásiť a kedy sa platí?",
+        "a": "Oznámte to finančnému úradu do 10. januára roka, od ktorého chcete byť v režime. Paušálnu daň potom platíte každý mesiac do 20. dňa."
+      }
+    },
+    "osvc": {
+      "tax": {
+        "q": "Ako sa počíta daň z príjmov českej OSVČ v roku {year}?",
+        "a": "Zisk sú príjmy mínus skutočné výdavky alebo výdavkový paušál. Zdaňuje sa 15 %, časť nad {high} ročne 23 %, a od dane sa potom odpočíta základná zľava na poplatníka {credit}."
+      },
+      "insurance": {
+        "q": "Ako sa počíta sociálne a zdravotné poistenie?",
+        "a": "Oboje zo zisku. Sociálne poistenie je 29,2 % z {socialShare} % zisku, zdravotné 13,5 % z polovice zisku, vždy aspoň z minimálneho vymeriavacieho základu."
+      },
+      "low": {
+        "q": "Čo ak mám nízky zisk alebo stratu?",
+        "a": "Poistenie platíte aj tak, aspoň z minimálneho vymeriavacieho základu za každý mesiac hlavnej samostatnej činnosti. Sumy nájdete na stránke minimálnych preddavkov."
+      },
+      "estimate": {
+        "q": "Nahradí kalkulačka daňové priznanie?",
+        "a": "Nie. Je to odhad na plánovanie: počíta len s príjmami z podnikania a základnou zľavou na poplatníka a vynecháva deti, ďalšie odpočty a iné príjmy."
+      }
+    },
+    "szco": {
+      "tax": {
+        "q": "Ako sa počíta daň z príjmov SZČO?",
+        "a": "Zisk sú príjmy mínus paušálne výdavky 60 % (do ročného stropu) alebo mínus skutočné výdavky. Odpočíta sa sociálne a zdravotné poistenie zaplatené počas roka a nezdaniteľná časť na daňovníka a zvyšok sa zdaní 15 % do limitu príjmov, nad ním vyššími sadzbami."
+      },
+      "social": {
+        "q": "Kedy začne nová SZČO platiť sociálne poistenie?",
+        "a": "Až od 1. júla nasledujúceho roka, a len ak príjmy za minulý rok prekročili zákonnú hranicu. Dovtedy platíte len zdravotné poistenie."
+      },
+      "health": {
+        "q": "Koľko platí SZČO na zdravotnom poistení?",
+        "a": "Počas roka platíte preddavky, aspoň minimálne. Ročné zúčtovanie ich potom porovná so sumou vypočítanou zo zisku a kalkulačka tento rozdiel ukáže."
+      },
+      "expenses": {
+        "q": "Paušálne, alebo skutočné výdavky?",
+        "a": "Paušálne výdavky sú 60 % príjmov do ročného stropu a nepotrebujete k nim doklady. Skutočné výdavky sa oplatia, len keď naozaj miniete viac."
+      }
+    },
+    "minimums": {
+      "sk": {
+        "q": "Aké sú minimálne preddavky SZČO?",
+        "a": "Od {skFrom} platí SZČO najmenej {skSocial} mesačne na sociálne poistenie a {skHealth} na zdravotné. Sociálne poistenie sa týka len SZČO, ktorej už povinnosť platiť ho vznikla."
+      },
+      "cz": {
+        "q": "Aké sú minimálne zálohy českej OSVČ?",
+        "a": "Od {czFrom} je minimum {czSocial} mesačne na sociálne poistenie a {czHealth} na zdravotné, ak podnikáte ako hlavnú činnosť. V paušálnom režime platíte len paušálnu daň, v 1. pásme {czFlat} mesačne."
+      },
+      "due": {
+        "q": "Kedy sú preddavky splatné?",
+        "a": "Na Slovensku sú sociálne aj zdravotné poistenie splatné do 8. dňa nasledujúceho mesiaca. V Česku sa sociálne poistenie platí do konca mesiaca, za ktorý sa platí, zdravotné do 8. dňa nasledujúceho mesiaca a paušálna daň do 20. dňa."
+      },
+      "secondary": {
+        "q": "Platím minimálne zálohy aj pri vedľajšej činnosti?",
+        "a": "V Česku má vedľajšia činnosť (napríklad popri zamestnaní) nižšie minimum sociálneho poistenia a žiadne minimum zdravotného. Ak ročný zisk neprekročí rozhodujúcu sumu, sociálne poistenie sa neplatí vôbec."
+      }
+    },
+    "fx": {
+      "which": {
+        "q": "Aký kurz ČNB použiť na faktúre v cudzej mene?",
+        "a": "Pre českú DPH kurz ČNB platný ku dňu vzniku povinnosti priznať daň, zvyčajne ku dňu uskutočnenia zdaniteľného plnenia. V účtovníctve môžete namiesto denného použiť pevný kurz, ak to určujú vaše vnútorné pravidlá."
+      },
+      "when": {
+        "q": "Kedy ČNB vyhlasuje kurzy?",
+        "a": "Každý pracovný deň po 14:30. Kurz platí, kým nevyjde ďalší, takže cez víkend a vo sviatok platí posledný vyhlásený."
+      },
+      "past": {
+        "q": "Nájdem kurz ČNB za minulý deň?",
+        "a": "Áno. Hore vyberte ľubovoľný deň až do {earliest}. Pre víkend alebo sviatok stránka ukáže lístok, ktorý v ten deň platil."
+      },
+      "invoice": {
+        "q": "Doplní sa kurz ČNB na faktúru sám?",
+        "a": "Áno. V Billante dostane faktúra v cudzej mene kurz ČNB ku dňu uskutočnenia zdaniteľného plnenia a DPH sa týmto kurzom prepočíta na koruny."
+      }
+    },
+    "qrPayment": {
+      "what": {
+        "q": "Čo je QR Platba?",
+        "a": "Český štandard platobných QR kódov (SPAYD) od Českej bankovej asociácie. Načíta ho každá česká banková aplikácia a platbu sama vyplní."
+      },
+      "private": {
+        "q": "Posiela sa moje číslo účtu niekam?",
+        "a": "Nie. Kód vzniká vo vašom prehliadači a účet ani suma nikam neodchádzajú. Číslo účtu sa pred vytvorením kódu skontroluje, aby v ňom nebol preklep."
+      },
+      "slovakia": {
+        "q": "Funguje kód aj na Slovensku?",
+        "a": "Slovenské bankové aplikácie používajú PAY by square, iný formát. Billanta dáva na české faktúry QR Platbu a na slovenské PAY by square sama."
+      }
+    },
+    "iban": {
+      "format": {
+        "q": "Ako vyzerá český IBAN?",
+        "a": "Má 24 znakov: CZ, dve kontrolné číslice, štvormiestny kód banky, šesťmiestne predčíslie a desaťmiestne číslo účtu, prázdne miesta vypĺňajú nuly."
+      },
+      "convert": {
+        "q": "Ako previesť české číslo účtu na IBAN?",
+        "a": "Napíšte číslo účtu s kódom banky, prípadne s predčíslím. Nástroj doplní nuly, vypočíta kontrolné číslice a ukáže IBAN. Funguje to aj opačne."
+      },
+      "exists": {
+        "q": "Znamená platný IBAN, že účet existuje?",
+        "a": "Nie. Kontrolné súčty ukážu len to, že číslo môže existovať a nemá preklep. Či je účet otvorený a komu patrí, vie len banka."
+      }
+    },
+    "dueDate": {
+      "count": {
+        "q": "Ako sa počíta splatnosť faktúry?",
+        "a": "Kalendárnymi dňami od dátumu vystavenia. Víkendy a sviatky sa počítajú ako každý iný deň; kalkulačka upozorní, keď na ne pripadne posledný deň."
+      },
+      "weekend": {
+        "q": "Čo ak splatnosť pripadne na víkend alebo sviatok?",
+        "a": "Kalkulačka na to upozorní a ukáže najbližší pracovný deň. Keď ho uvediete ako dátum splatnosti, nebude pochýb, odkedy je faktúra po splatnosti."
+      },
+      "none": {
+        "q": "Kedy je faktúra splatná, keď na nej splatnosť nie je?",
+        "a": "Bez dohodnutej lehoty môže veriteľ žiadať zaplatenie hneď. Medzi podnikateľmi je odberateľ v omeškaní 30 dní po doručení faktúry, ak sa nedohodli inak."
+      },
+      "long": {
+        "q": "Aká dlhá môže byť splatnosť?",
+        "a": "Medzi podnikateľmi slovenské aj české právo dovoľuje viac ako 60 dní, len keď je to výslovne dohodnuté a nie je to voči veriteľovi hrubo nespravodlivé."
+      },
+      "reminders": {
+        "q": "Môže odberateľovi prísť upomienka, keď faktúra nie je zaplatená?",
+        "a": "Áno. V Billante odchádzajú upomienky odberateľovi automaticky, hneď ako je faktúra po splatnosti."
+      }
+    },
+    "companyLookup": {
+      "sources": {
+        "q": "Odkiaľ sú údaje o firmách?",
+        "a": "Z oficiálnych registrov: slovenského registra právnických osôb (RPO), českého ARES, európskej databázy VIES pre IČ DPH a z registrov ďalších krajín, ktoré vyberiete."
+      },
+      "vies": {
+        "q": "Ako overiť IČ DPH firmy z EÚ?",
+        "a": "Zadajte ho s kódom krajiny na začiatku, napríklad DE alebo AT. Overíme ho vo VIES, ktorý povie, či je číslo platné."
+      },
+      "payer": {
+        "q": "Zistím, či je česká firma platiteľom DPH?",
+        "a": "Áno. Pri českom DIČ sa pýtame registra platiteľov DPH českej Finančnej správy a ukážeme, či je firma platiteľom a či nie je vedená ako nespoľahlivý platiteľ."
+      }
+    },
+    "vatReliability": {
+      "what": {
+        "q": "Čo je nespoľahlivý platiteľ DPH?",
+        "a": "Český platiteľ DPH, ktorého správca dane označil za nespoľahlivého, typicky pre závažné porušenie povinností pri DPH. Stav je verejný v registri platiteľov DPH, ktorého sa táto kontrola pýta priamo."
+      },
+      "liability": {
+        "q": "Čo hrozí, keď zaplatím nespoľahlivému platiteľovi?",
+        "a": "Ak ste platiteľ českej DPH a dodávateľ je ku dňu plnenia alebo platby vedený ako nespoľahlivý, ručíte za daň, ktorú nezaplatí (§ 109 českého zákona o DPH). Vyhnete sa tomu, keď časť zodpovedajúcu DPH zaplatíte priamo jeho finančnému úradu (§ 109a)."
+      },
+      "account": {
+        "q": "Prečo záleží na bankovom účte?",
+        "a": "Ručenie vám môže vzniknúť aj vtedy, keď za plnenie platíte na účet, ktorý platiteľ v registri nezverejnil. Zadajte účet, ktorý ste dostali, a porovnáme ho so zverejnenými."
+      },
+      "when": {
+        "q": "Kedy kontrolu urobiť?",
+        "a": "Pred každou platbou. Výsledok platí v okamihu kontroly a stav sa medzi faktúrou a platbou môže zmeniť."
+      }
+    },
+    "invoiceRequirements": {
+      "slovakia": {
+        "q": "Čo musí obsahovať slovenská faktúra?",
+        "a": "Platiteľ DPH sa riadi § 74 zákona o DPH, neplatiteľ Obchodným zákonníkom (§ 3a) a dobrou praxou. Vyberte v kontrole Slovensko a uvidíte zoznam pre svoj prípad."
+      },
+      "payer": {
+        "q": "Čo musí obsahovať česká faktúra platiteľa DPH?",
+        "a": "Obe strany s DIČ, evidenčné číslo dokladu, dátum vystavenia a dátum uskutočnenia zdaniteľného plnenia, čo a v akom rozsahu sa dodáva, jednotkovú cenu, základ dane, sadzbu a výšku DPH (§ 29 českého zákona o DPH)."
+      },
+      "nonPayer": {
+        "q": "Čo musí obsahovať česká faktúra neplatiteľa DPH?",
+        "a": "České obchodné právo vyžaduje vaše meno alebo názov, sídlo a IČO, pri zapísaných osobách aj údaj o zápise do verejného registra (§ 435 českého Občianskeho zákonníka). Číslo, dátumy, opis, suma a platobné údaje predpísané nie sú, ale faktúra bez nich sa zle platí."
+      },
+      "proforma": {
+        "q": "Je zálohová faktúra daňový doklad?",
+        "a": "Nie. Zálohová faktúra len vyzýva na platbu. V Česku platiteľ DPH, ktorý zálohu prijme, k nej do 15 dní vystaví daňový doklad."
+      }
+    },
+    "taxCalendar": {
+      "vat": {
+        "q": "Kedy sa podáva daňové priznanie k DPH a kontrolný výkaz?",
+        "a": "Na Slovensku do 25. dňa po skončení mesiaca alebo štvrťroka, v rovnakej lehote sa DPH platí a podáva sa kontrolný výkaz. V Česku je priznanie k DPH aj kontrolné hlásenie tiež splatné do 25. dňa."
+      },
+      "income": {
+        "q": "Kedy sa podáva priznanie k dani z príjmov?",
+        "a": "Na Slovensku do 31. marca a oznámením správcovi dane sa lehota predĺži až o tri mesiace. V Česku do 1. apríla, pri elektronickom podaní o mesiac neskôr a s daňovým poradcom o tri mesiace neskôr."
+      },
+      "weekend": {
+        "q": "Čo ak termín pripadne na víkend?",
+        "a": "Posúva sa na najbližší pracovný deň (§ 27 daňového poriadku, v Česku § 33 daňového řádu). Kalendár už ukazuje posunuté termíny."
+      },
+      "subscribe": {
+        "q": "Môžem si termíny pridať do svojho kalendára?",
+        "a": "Áno. Kalendár si odtiaľto predplaťte. Nepotrebuje registráciu, adresa nesie len vaše voľby a do nového roka sa prehupne sám."
+      }
+    },
+    "isdocViewer": {
+      "what": {
+        "q": "Čo je súbor ISDOC?",
+        "a": "ISDOC je český formát elektronickej faktúry: súbor XML s údajmi faktúry. Súbor .isdocx je zip, v ktorom je faktúra spolu s PDF a prílohami."
+      },
+      "open": {
+        "q": "Ako otvoriť súbor ISDOC?",
+        "a": "Nahrajte ho na tejto stránke a zobrazí sa ako čitateľná faktúra. Súbor sa číta len vo vašom prehliadači a na server nič neodchádza."
+      },
+      "check": {
+        "q": "Čo kontrola overuje?",
+        "a": "Kontrolné súčty IČO, DIČ, čísla účtu a IBAN, či sedia súčty riadkov a DPH a či nechýba niektorá povinná náležitosť."
+      },
+      "export": {
+        "q": "Ako vytvoriť faktúru v ISDOC?",
+        "a": "Billanta exportuje faktúry českých a slovenských firiem do ISDOC, pripravené na import do účtovného programu."
+      }
+    },
+    "vatCountry": {
+      "none": {
+        "q": "Má krajina {country} DPH?"
+      },
+      "rates": {
+        "q": "Aká je základná sadzba {tax} v krajine {country} v roku {year}?",
+        "a": "Základná sadzba {tax} v krajine {country} je {rate} %.",
+        "others": "Ďalšie sadzby sú {rates}."
+      },
+      "regions": {
+        "q": "Aká je sadzba {tax} v krajine {country}?",
+        "a": "Krajina {country} nemá jednu sadzbu {tax}: podľa regiónu je od {min} % do {max} %. K tomu môžu pribudnúť miestne prirážky miest alebo okresov."
+      },
+      "register": {
+        "q": "Kedy sa musím v krajine {country} registrovať na {tax}?",
+        "a": "V krajine {country} sa na {tax} musíte registrovať, keď obrat prekročí {amount}."
+      },
+      "smallBusiness": {
+        "q": "Môže malá firma v krajine {country} fakturovať bez {tax}?",
+        "a": "Áno. V krajine {country} môže malá firma s obratom pod {amount} zostať mimo {tax}. Na faktúrach potom uvádza poznámku „{note}“."
+      },
+      "reverse": {
+        "q": "Kto odvádza {tax} z faktúry z krajiny {country} firme v inej krajine?",
+        "a": "Odberateľ v režime prenesenia daňovej povinnosti, nie dodávateľ. Na faktúre sa potom uvádza „{note}“."
+      },
+      "gross": {
+        "q": "Ako v krajine {country} vypočítať {tax} z ceny, ktorá ju už obsahuje?",
+        "a": "Cenu vydeľte číslom {divisor}, teda 1 plus základná sadzba {rate} %. Rozdiel oboch cien je {tax} a kalkulačka vyššie to vypočíta oboma smermi.",
+        "local": "Cenu vydeľte číslom 1 plus miestna sadzba ako desatinné číslo. Rozdiel oboch cien je {tax} a kalkulačka vyššie to vypočíta oboma smermi."
+      }
+    },
+    "invoiceCountry": {
+      "items": {
+        "q": "Čo musí obsahovať faktúra v krajine {country}?",
+        "a": "Faktúra v krajine {country} musí uvádzať: {items}. Ďalšie údaje platia len v niektorých prípadoch a kontrolný zoznam vyššie sa pýta na ten váš.",
+        "practice": "Zákon v krajine {country} úplný zoznam nepredpisuje, ale odberatelia aj daňová kontrola očakávajú: {items}."
+      },
+      "numbering": {
+        "q": "Ako sa v krajine {country} číslujú faktúry?",
+        "gapless": "V krajine {country} musia čísla faktúr tvoriť jeden neprerušený rad.",
+        "gaps": "V krajine {country} musia byť čísla faktúr jedinečné, ale medzery v rade sú povolené."
+      },
+      "retention": {
+        "q": "Ako dlho musím v krajine {country} uchovávať faktúry?",
+        "a": "{years, plural, one {V krajine {country} musíte faktúry uchovávať # rok.} few {V krajine {country} musíte faktúry uchovávať # roky.} other {V krajine {country} musíte faktúry uchovávať # rokov.}}"
+      },
+      "einvoicing": {
+        "q": "Je v krajine {country} povinná elektronická fakturácia?",
+        "yes": "Áno.",
+        "planned": "Zatiaľ nie, ale krajina {country} ju ohlásila.",
+        "no": "Nie."
+      }
+    },
+    "calendarCountry": {
+      "vat": {
+        "q": "Kedy sa v krajine {country} podáva priznanie k {tax}?",
+        "a": "Najbližšie priznanie k {tax} v krajine {country} treba podať do {date} ({title}). {count, plural, one {Kalendár vyššie uvádza na rok {year} # termín priznania k {tax}.} few {Kalendár vyššie uvádza na rok {year} # termíny priznania k {tax}.} other {Kalendár vyššie uvádza na rok {year} # termínov priznania k {tax}.}}"
+      },
+      "income": {
+        "q": "Kedy sa v krajine {country} podáva priznanie k dani z príjmov?",
+        "a": "Najbližší termín priznania k dani z príjmov v krajine {country} je {date} ({title}). Kalendár vyššie ho ukazuje spolu s ostatnými termínmi roka."
+      },
+      "next": {
+        "q": "Aký je najbližší daňový termín v krajine {country}?",
+        "a": "Najbližší daňový termín v krajine {country} je {date}: {title}."
+      },
+      "count": {
+        "q": "Koľko daňových termínov má firma v krajine {country} v roku {year}?",
+        "a": "{count, plural, one {Kalendár uvádza pre krajinu {country} na rok {year} # termín.} few {Kalendár uvádza pre krajinu {country} na rok {year} # termíny.} other {Kalendár uvádza pre krajinu {country} na rok {year} # termínov.}} Vaše termíny sa môžu líšiť, napríklad pri inom daňovom roku alebo inej frekvencii podaní."
+      }
+    },
+    "rateSource": {
+      "rate": {
+        "q": "Aký je oficiálny kurz {code} voči {base} v krajine {country}?",
+        "a": "1 {code} = {value} {base} podľa {bank} ku dňu {date}. Tabuľka vyššie uvádza všetky meny tohto lístka."
+      },
+      "frequency": {
+        "q": "Ako často sa v krajine {country} vyhlasujú oficiálne kurzy?",
+        "daily": "{publisher} ich vyhlasuje každý pracovný deň, takže každý pracovný deň má svoj lístok.",
+        "monthly": "{publisher} ich vyhlasuje raz mesačne a pre každú menu platí jeden kurz na celý mesiac.",
+        "quarterly": "{publisher} ich vyhlasuje raz za štvrťrok a pre každú menu platí jeden kurz na celý štvrťrok."
+      },
+      "past": {
+        "q": "Nájdem kurz {bank} za minulý deň?",
+        "a": "Áno, až do {date}. Vyberte deň hore; pre deň bez lístka sa ukáže posledný lístok pred ním."
+      },
+      "vat": {
+        "q": "Aký kurz sa v krajine {country} používa pre DPH?"
+      }
+    },
+    "regime": {
+      "what": {
+        "q": "{country}: čo je {name}?"
+      },
+      "how": {
+        "q": "Ako sa počíta {name} v roku {year}?"
+      },
+      "example": {
+        "q": "Koľko vychádza {name} pri príjmoch {revenue}?",
+        "a": "{label}: {amount} za daňový rok {year}, pri východiskových hodnotách kalkulačky vyššie. Zmeňte ich a uvidíte vlastné číslo."
+      },
+      "names": {
+        "it-forfettario": "režim forfettario",
+        "fr-micro": "režim micro-entrepreneur",
+        "pt-simplificado": "zjednodušený režim (regime simplificado)",
+        "pl-ryczalt": "paušálna daň ryczałt",
+        "hu-kata": "KATA",
+        "ro-micro": "daň mikropodnikov",
+        "at-basispauschalierung": "Basispauschalierung",
+        "gb-trading-allowance": "trading allowance"
+      }
+    }
   }
 }

@@ -6,6 +6,7 @@ import { SIMPLIFIED_REGIMES } from '@faktur/cz-compliance';
 import { CountryBadge } from '@/components/public-tools/country-badge';
 import { HowList, RelatedTools, SignupCta, ToolDisclaimer, ToolHeader } from '@/components/public-tools/parts';
 import { RegimeCalculator } from '@/components/public-tools/regime-calculator';
+import { ToolFaq, type FaqEntry } from '@/components/public-tools/tool-faq';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
 import { countryName, getRegime, regimePagePath } from '@/lib/country-tools';
 import { jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
@@ -43,6 +44,27 @@ export default async function RegimePage({ params }: { params: Promise<Params> }
   const country = countryName(locale, r.country, tc('euroArea'));
   const checked = format.dateTime(new Date(`${r.checked}T12:00:00Z`), { dateStyle: 'long', timeZone: 'UTC' });
 
+  // The questions come from what the page already says: the lead, the first rules of How it works,
+  // and the calculator's own result for its starting values (the figure a visitor sees first).
+  const f = await getTranslations('calculatorFaq.regime');
+  const name = f(`names.${r.id}`);
+  const how = t.raw('how') as string[];
+  const money = (n: number) => format.number(n, { style: 'currency', currency: r.currency, maximumFractionDigits: 0 });
+  const result = r.compute(r.defaults).lines.find((l) => l.strong);
+  const revenue = Number(r.defaults.revenue);
+  const faq: FaqEntry[] = [
+    { q: f('what.q', { name, country }), a: t('lead') },
+    { q: f('how.q', { name, country, year: r.year }), a: how.slice(0, 2).join(' ') },
+    ...(result && revenue > 0
+      ? [
+          {
+            q: f('example.q', { name, revenue: money(revenue) }),
+            a: f('example.a', { label: t(`lines.${result.key}`), amount: money(result.amount), year: r.year })
+          }
+        ]
+      : [])
+  ];
+
   return (
     <section className="container py-6 sm:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(webPageLd(locale, path, 'WebPage', t('title'), t('description')))} />
@@ -78,6 +100,9 @@ export default async function RegimePage({ params }: { params: Promise<Params> }
           ))}
         </ul>
         <p className="mt-3 text-xs text-muted-foreground">{tc('checked', { date: checked })}</p>
+      </div>
+      <div className="mt-12">
+        <ToolFaq faq={faq} />
       </div>
       <div className="mt-12">
         <SignupCta />

@@ -4,6 +4,7 @@ import { CNB_DAILY_URL, cnbDate, parseCnbDay } from '@faktur/cz-compliance';
 import { CalculatorPage, calculatorMetadata } from '@/components/public-tools/calculator-page';
 import { FxConverter } from '@/components/public-tools/fx-converter';
 import { FxDatePicker } from '@/components/public-tools/fx-date-picker';
+import { toolFaq } from '@/components/public-tools/tool-faq';
 
 const SLUG = 'cnb-exchange-rates';
 /** ČNB publishes the daily list since 1991 (same bound as the backend's parseRateDate). */
@@ -78,8 +79,11 @@ export default async function FxPage({ params, searchParams }: Props) {
   const requested = day ?? today;
   const fallback = data?.date && data.date !== requested ? (day ? t('date.fallback', { day: long(day), date: listDate! }) : t('date.notYet', { date: listDate! })) : null;
 
+  const faq = await toolFaq('fx', { earliest: long(CNB_EARLIEST) });
+
   return (
     <CalculatorPage
+      faq={faq}
       slug={SLUG}
       locale={locale}
       validity={listDate ? t('listDate', { date: listDate }) : undefined}

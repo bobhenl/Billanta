@@ -4,6 +4,7 @@ import { VAT_RATES } from '@faktur/cz-compliance';
 import { EmbedSection } from '@/components/embed-section';
 import { CalculatorPage, calculatorMetadata } from '@/components/public-tools/calculator-page';
 import { CountrySuggestion, CountrySwitchLinks } from '@/components/public-tools/country-tool-parts';
+import { toolFaq } from '@/components/public-tools/tool-faq';
 import { VatCalculator } from '@/components/public-tools/vat-calculator';
 import { countryOptions } from '@/lib/tool-countries';
 
@@ -27,11 +28,26 @@ export default async function VatCalculatorPage({ params }: { params: Promise<Pa
   const validity = (['CZ', 'SK'] as const)
     .map((c) => `${t(`calculators.items.vat.countries.${c}`)}: ${VAT_RATES[c].rates.join(', ')} %. ${t('common.ratesSince', { date: since(VAT_RATES[c].since) })}`)
     .join(' ');
+  // The FAQ quotes the same rate table as the widget and the validity line; the worked example uses the Czech standard rate.
+  const rates = (c: 'CZ' | 'SK') => VAT_RATES[c].rates.map((r) => `${r} %`).join(', ');
+  const standard = VAT_RATES.CZ.rates[0]!;
+  const faq = await toolFaq('vat', {
+    czRates: rates('CZ'),
+    czSince: since(VAT_RATES.CZ.since),
+    skRates: rates('SK'),
+    skSince: since(VAT_RATES.SK.since),
+    rate: standard,
+    gross: format.number(1000 * (1 + standard / 100)),
+    divisor: format.number(1 + standard / 100),
+    net: format.number(1000),
+    tax: format.number(1000 * (standard / 100))
+  });
   return (
     <CalculatorPage
       slug={SLUG}
       locale={locale}
       validity={validity}
+      faq={faq}
       after={
         <>
           <CountrySwitchLinks tool={SLUG} locale={locale} current={locale === 'sk' ? 'SK' : 'CZ'} />

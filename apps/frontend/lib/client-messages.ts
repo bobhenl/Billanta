@@ -47,7 +47,8 @@ const SERVER_ONLY = [
   'countryHub',
   'usSalesTax',
   'countryLanding',
-  'returnSummary'
+  'returnSummary',
+  'calculatorFaq'
 ];
 
 /** Used only by client components of the signed-in app; the dashboard layout adds them. */
