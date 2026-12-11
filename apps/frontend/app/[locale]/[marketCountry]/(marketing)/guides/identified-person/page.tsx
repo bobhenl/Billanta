@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { GuidePage, GuideSection, guideMetadata } from '@/components/public-tools/guide-page';
 import { glossaryLinker } from '@/components/glossary-linker';
+import { FaqList, faqLd } from '@/components/segment-page';
+import { guideFaq } from '@/lib/guide-faq';
 import { getGuide, isPublishedIn } from '@/lib/public-tools';
+import { jsonLd } from '@/lib/seo';
 
 const SLUG = 'identified-person';
 type Params = { locale: string };
@@ -24,9 +27,13 @@ export default async function IdentifiedPersonGuide({ params }: { params: Promis
   const whoList = t.raw('who') as string[];
   // Glossary terms are linked where they first appear on the page.
   const link = glossaryLinker(locale);
+  const faq = await guideFaq('identified', locale);
+  const tGuides = await getTranslations('tools.guides');
 
   return (
     <GuidePage slug={SLUG} locale={locale}>
+      {/* Exactly the entries of the FaqList at the end. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(faq))} />
       <GuideSection title={who!.title}>
         <p>{link(who!.body)}</p>
         <ul className="list-disc space-y-1.5 pl-5">
@@ -51,6 +58,9 @@ export default async function IdentifiedPersonGuide({ params }: { params: Promis
       <GuideSection title={payer!.title}>
         <p>{link(payer!.body)}</p>
       </GuideSection>
+      <section>
+        <FaqList title={tGuides('faqTitle')} faq={faq} />
+      </section>
     </GuidePage>
   );
 }

@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { countryInvoiceSample, countryPack, type Region } from '@faktur/cz-compliance';
 import { Link } from '@/i18n/navigation';
 import { CountryResourcesBox } from '@/components/country-resources';
+import { FaqList, faqLd } from '@/components/segment-page';
 import { intlLocale } from '@/i18n/locales';
 import { landingPath } from '@/lib/country-links';
 import { landingCountries } from '@/lib/open-countries';
@@ -18,6 +19,8 @@ import { countryName } from '@/lib/tool-countries';
  * country. With no country open there is nothing to list: 404, and the
  * sitemap leaves it out on the same test.
  * No breadcrumb: Home > this page is two rungs (components/breadcrumbs.tsx).
+ * A short FAQ at the end (FAQPage = the visible entries); its country list
+ * is the same rows as the page.
  */
 
 // EXTRA_COUNTRIES is read at runtime, like the country pages.
@@ -63,10 +66,14 @@ export default async function InvoicingByCountry({ params }: { params: Promise<{
     region,
     countries: rows.filter((r) => r.region === region).sort((a, b) => a.name.localeCompare(b.name, intlLocale(locale)))
   })).filter((g) => g.countries.length > 0);
+  const names = [...rows].sort((a, b) => a.name.localeCompare(b.name, intlLocale(locale))).map((r) => r.name);
+  const faq = (['countries', 'differ', 'filing', 'sources'] as const).map((k) => ({ q: t(`faq.${k}Q`), a: t(`faq.${k}A`, { names: names.join(', ') }) }));
 
   return (
     <div className="container max-w-4xl py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(webPageLd(locale, PATH, 'CollectionPage', t('title'), t('lead')))} />
+      {/* Exactly the entries of the FaqList below. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(faq))} />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead')}</p>
       {/* The visitor's own country first, when it is one of these. */}
@@ -89,6 +96,8 @@ export default async function InvoicingByCountry({ params }: { params: Promise<{
           </ul>
         </section>
       ))}
+
+      <FaqList title={t('faqTitle')} faq={faq} />
 
       <p className="mt-12 text-sm text-muted-foreground">{t('note')}</p>
     </div>

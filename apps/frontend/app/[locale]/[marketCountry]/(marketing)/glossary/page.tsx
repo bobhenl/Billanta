@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { ChipRow, chipClass } from '@/components/chip-row';
 import { ByVisitorMarket, CountryResourcesBox, HomeMarketSection } from '@/components/country-resources';
 import { SignupCta } from '@/components/public-tools/parts';
+import { FaqList, faqLd } from '@/components/segment-page';
 import { glossaryTermsFor, type GlossaryMarket } from '@/lib/glossary';
 import { GLOSSARY_LOCALES, glossaryText } from '@/lib/glossary-content';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
@@ -18,8 +19,15 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
  * a neutral heading, the pages about their own country, and the terms folded
  * into a labelled section (components/country-resources.tsx). The server
  * HTML stays the Czech / Slovak view.
+ *
+ * The FAQ asks about a few core terms and answers each with that term's own
+ * definition, so it says nothing the term page doesn't. A term without text
+ * in this language is left out.
  */
 type Params = { locale: string };
+
+/** The terms the FAQ asks about; the questions are glossaryPages.faq.terms.<slug>. */
+const FAQ_TERMS = ['vat-payer', 'reverse-charge', 'credit-note', 'e-invoice'] as const;
 
 const GROUPS: { market: GlossaryMarket; key: 'groupBoth' | 'groupCz' | 'groupSk' }[] = [
   { market: 'both', key: 'groupBoth' },
@@ -44,6 +52,10 @@ export default async function GlossaryHub({ params }: { params: Promise<Params> 
   const byName = (a: (typeof terms)[number], b: (typeof terms)[number]) => a.text.term.localeCompare(b.text.term, locale);
   const groups = GROUPS.map((g) => ({ ...g, items: terms.filter((x) => x.term.market === g.market).sort(byName) })).filter((g) => g.items.length > 0);
   const hubUrl = `${SITE_URL}/${locale}/glossary`;
+  const faq = FAQ_TERMS.flatMap((slug) => {
+    const text = terms.find((x) => x.term.slug === slug)?.text;
+    return text ? [{ q: t(`faq.terms.${slug}`), a: text.definition }] : [];
+  });
 
   const structuredData = [
     breadcrumbLd(locale, [
@@ -64,7 +76,9 @@ export default async function GlossaryHub({ params }: { params: Promise<Params> 
         description: text.definition,
         url: `${hubUrl}/${term.slug}`
       }))
-    }
+    },
+    // Exactly the entries of the FaqList below.
+    ...(faq.length ? [faqLd(faq)] : [])
   ];
 
   return (
@@ -119,6 +133,7 @@ export default async function GlossaryHub({ params }: { params: Promise<Params> 
             </ul>
           </div>
         ))}
+        {faq.length > 0 && <FaqList title={t('faqTitle')} faq={faq} />}
       </HomeMarketSection>
 
       <div className="mt-12">

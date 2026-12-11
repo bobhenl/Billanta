@@ -8,6 +8,7 @@ import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { GuideSection } from '@/components/public-tools/guide-page';
 import { GuideSources, RelatedTools, SignupCta } from '@/components/public-tools/parts';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
+import { FaqList, faqLd } from '@/components/segment-page';
 import {
   CRYPTO_TAX_SLUG,
   cryptoCountryLocales,
@@ -20,7 +21,7 @@ import {
 import { guideArticleLd } from '@/lib/public-tool-meta';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { isLegacyCountry } from '@faktur/cz-compliance';
-import { countryName } from '@/lib/tool-countries';
+import { countryInText, countryName } from '@/lib/tool-countries';
 
 type Params = { locale: string; country: string };
 
@@ -31,6 +32,13 @@ export function generateStaticParams() {
 }
 
 const SECTIONS = ['regime', 'holding', 'small', 'swaps', 'mining', 'reporting'] as const;
+/**
+ * The FAQ: a question per section, answered with the page's lead (regime)
+ * or the section's first paragraph, word for word, so the answer is the
+ * checked text and never a second version of it. Its FAQPage node holds
+ * exactly these entries.
+ */
+const FAQ_SECTIONS = ['regime', 'holding', 'small', 'swaps', 'mining'] as const;
 
 /**
  * Lower case is the one URL (upper case redirects); a country without a
@@ -81,12 +89,19 @@ export default async function CryptoTaxCountryPage({ params }: { params: Promise
   const updated = format.dateTime(new Date(`${c.checked}T12:00:00Z`), { dateStyle: 'long', timeZone: 'Europe/Prague' });
   // On another country's page every country by name, CZ and SK among them.
   const others = liveCryptoCountries(locale, isLegacyCountry(c.code)).filter((o) => o.code !== c.code);
+  const inText = countryInText(c.code, locale, country);
+  const faq = FAQ_SECTIONS.flatMap((s) => {
+    const a = s === 'regime' ? t(`countries.${c.code}.lead`) : (t.raw(`countries.${c.code}.${s}`) as string[])[0];
+    return a ? [{ q: t(`country.faq.${s}Q`, { country: inText }), a }] : [];
+  });
 
   return (
     <article className="container py-6 sm:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(guideArticleLd(locale, path, title, description, c.checked))} />
       {/* Same three rungs as the <nav> below. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(locale, crumbs))} />
+      {/* Exactly the entries of the FaqList below. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(faq))} />
       <ToolTabs kind="guides" current={CRYPTO_TAX_SLUG} />
       <nav aria-label="Breadcrumb" className="truncate text-sm text-muted-foreground">
         <Link href="/guides" className="hover:text-foreground">
@@ -131,6 +146,9 @@ export default async function CryptoTaxCountryPage({ params }: { params: Promise
             ))}
           </ul>
         </GuideSection>
+        <section>
+          <FaqList title={t('country.faqTitle', { country: inText })} faq={faq} />
+        </section>
         <p>
           <Link href={hub} className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

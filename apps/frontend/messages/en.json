@@ -11188,7 +11188,15 @@
             "Corrective tax documents (credit notes) belong to the period in which you issued or received them.",
             "Services bought from abroad under reverse charge are declared as output tax and, as a payer, you can claim them back as input tax."
           ],
-          "formsLine": "Forms described: DPHDP3 version {dp3}, DPHKH1 version {kh1}, DPHSHV version {shv}."
+          "formsLine": "Forms described: DPHDP3 version {dp3}, DPHKH1 version {kh1}, DPHSHV version {shv}.",
+          "faq": {
+            "emptyQ": "Do I have to file a VAT return if I issued no invoices?",
+            "emptyA": "Yes. A VAT payer files a return for every tax period, even one with no invoices issued or received.",
+            "controlQ": "Is the control statement filed monthly or quarterly?",
+            "controlA": "Legal entities, such as an s. r. o., always file it monthly. Individuals file it for the same period as their VAT return, so quarterly if they file quarterly.",
+            "summaryQ": "Who files an EC Sales List in Czechia?",
+            "onlineQ": "How do I file a Czech VAT return online?"
+          }
         },
         "identified": {
           "name": "Identified person for Czech VAT",
@@ -11222,7 +11230,16 @@
           "registrationTitle": "Registration",
           "registration": "File the registration with your tax office within 15 days of becoming an identified person. You get a VAT number (DIČ), which you then give to foreign suppliers so they invoice you without VAT.",
           "exampleTitle": "Example",
-          "example": "In March you pay CZK 10,000 for Facebook ads. Meta invoices you without VAT. By 25 April you file a VAT return for March showing tax of CZK 2,100 and pay the same amount to the tax office. In months without such purchases you file nothing."
+          "example": "In March you pay CZK 10,000 for Facebook ads. Meta invoices you without VAT. By 25 April you file a VAT return for March showing tax of CZK 2,100 and pay the same amount to the tax office. In months without such purchases you file nothing.",
+          "faq": {
+            "whatQ": "What is an identified person for VAT in Czechia?",
+            "adsQ": "Do I become an identified person if I pay for Google or Facebook ads as a non-VAT payer?",
+            "adsA": "Yes. When a non-VAT payer pays for Google or Meta ads, they buy a service from a foreign supplier and become an identified person. You then declare and pay the VAT on that purchase yourself and cannot deduct it.",
+            "registerQ": "How do I register as an identified person?",
+            "controlQ": "Does an identified person file a control statement?",
+            "controlA": "No. An identified person files a VAT return only for the months in which they owe VAT, and an EC Sales List if they supplied a service to a business in another EU country. They do not file a control statement.",
+            "payerQ": "When does an identified person become a VAT payer?"
+          }
         },
         "skEinvoicing": {
           "name": "E-invoicing in Slovakia 2027",
@@ -11458,7 +11475,15 @@
             "sourcesTitle": "Official sources",
             "hubLink": "General rules and other countries",
             "otherCountries": "Crypto tax in other countries",
-            "disclaimer": "This page sums up the rules from the official sources above and is not tax advice. Check them, or ask a tax adviser, before you file."
+            "disclaimer": "This page sums up the rules from the official sources above and is not tax advice. Check them, or ask a tax adviser, before you file.",
+            "faqTitle": "Questions about crypto tax in {country}",
+            "faq": {
+              "regimeQ": "How is crypto taxed in {country}?",
+              "holdingQ": "Is there a holding period for crypto in {country}?",
+              "smallQ": "Is there a tax-free amount for crypto in {country}?",
+              "swapsQ": "Are crypto swaps and payments with crypto taxed in {country}?",
+              "miningQ": "How are mining and staking taxed in {country}?"
+            }
           },
           "countries": {
             "CZ": {
@@ -12117,7 +12142,8 @@
         "lead": "Guides for a business in {country} and for a business anywhere.",
         "section": "Rules in other countries",
         "leadNeutral": "Guides that work for a business anywhere."
-      }
+      },
+      "faqTitle": "Frequently asked questions"
     },
     "invoiceChecklist": {
       "scenario": {
@@ -16298,6 +16324,19 @@
       "title": "Invoicing and VAT glossary",
       "lead": "These terms explain invoicing and VAT under Czech and Slovak law. Other countries have their own rules.",
       "section": "Czech and Slovak terms"
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "terms": {
+        "vat-payer": "Who is a VAT payer?",
+        "reverse-charge": "What is reverse charge?",
+        "credit-note": "What is a credit note?",
+        "e-invoice": "What is an e-invoice?"
+      },
+      "whatQ": "What does “{term}” mean?",
+      "exampleQ": "What does “{term}” look like in practice?",
+      "lawQ": "Which law covers “{term}”?",
+      "lawA": "It is set out in: {refs}."
     }
   },
   "businessDirectory": {
@@ -19243,7 +19282,38 @@
     "priceCharged": "The subscription is billed in {charge}. Your invoices can be in {currency}.",
     "priceNotOnSale": "Paid plans are not on sale in {country} yet. You can use the free plan.",
     "pricingLink": "All plans and prices",
-    "ctaSignup": "Start invoicing for free"
+    "ctaSignup": "Start invoicing for free",
+    "faqTitle": "Questions about invoicing in {country}",
+    "faq": {
+      "contentQ": "How do I invoice as a freelancer in {country}?",
+      "contentA": "Issue an invoice that shows: {fields}.",
+      "ratesQ": "What are the {tax} rates in {country}?",
+      "ratesA": "The {tax} rates in {country} are {rates}.",
+      "ratesNoNationalA": "There is no nationwide {tax} rate in {country}. The state or region sets it.",
+      "registrationA": "The {tax} registration limit is {amount}.",
+      "noTaxQ": "Do invoices in {country} include VAT or sales tax?",
+      "noTaxA": "No. There is no VAT or sales tax in {country}, so invoices show no tax.",
+      "idsQ": "Which business numbers must an invoice in {country} show?",
+      "idsRequiredA": "The invoice must show: {ids}.",
+      "idsOptionalA": "Other numbers a business there can have, not required on the invoice: {ids}.",
+      "idsNoneRequiredA": "No number is required on the invoice. A business there can have: {ids}.",
+      "einvoicingQ": "Is e-invoicing mandatory in {country}?",
+      "einvoicingA": "The obligations announced so far: {list}.",
+      "filingQ": "Does Billanta file {tax} returns in {country}?",
+      "no": "No.",
+      "vatIdQ": "Do I need a {tax} number to invoice in {country}?",
+      "vatIdA": "No, not while your yearly turnover is under {amount}. Below that limit you do not have to register for {tax}.",
+      "vatIdShowA": "Once registered, every invoice must show your {id}.",
+      "currencyQ": "Which currency must an invoice in {country} use?",
+      "currencyRateQ": "Which currency and exchange rate must an invoice in {country} use?",
+      "currencyA": "The local currency in {country} is {currencyName} ({code}).",
+      "rateBeforeA": "Convert the {tax} at the {publisher} ({short}) rate from the last list published before the tax point.",
+      "rateOnA": "Convert the {tax} at the {publisher} ({short}) rate from the list valid on the tax point.",
+      "einvoicingFormatQ": "Is e-invoicing mandatory in {country}, and in what format?",
+      "einvoicingYesA": "Yes, for {scopes}.",
+      "einvoicingNotYetA": "Not yet, but it has been announced in {country}.",
+      "formatsA": "Accepted formats: {formats}."
+    }
   },
   "returnSummary": {
     "metaTitle": "VAT / GST return summary",
@@ -19593,7 +19663,18 @@
       "mena": "Middle East and North Africa"
     },
     "line": "{rates} · {currency}",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "countriesQ": "Which countries can I issue invoices for with Billanta?",
+      "countriesA": "These countries have their own page with the invoice rules: {names}.",
+      "differQ": "What differs between countries when invoicing?",
+      "differA": "Mainly the tax and its rates, the currency, the business numbers, the details an invoice must show and any e-invoicing mandate. Each country page sums this up and shows a sample invoice.",
+      "filingQ": "Are tax returns filed for me in these countries?",
+      "filingA": "No. These pages cover invoices only. Tax returns, reports and tax registration in that country are up to you or a local accountant.",
+      "sourcesQ": "Where does the country information come from?",
+      "sourcesA": "Each country page lists the official sources and the date we checked them. Rates and rules change, so check the source before an important decision."
+    }
   },
   "usSalesTax": {
     "title": "Sales tax in the US: when you have to register",
