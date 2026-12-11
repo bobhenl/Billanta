@@ -21068,5 +21068,353 @@
     "example": "Example",
     "required": "required",
     "optional": "optional"
+  },
+  "pageFaq": {
+    "title": "Frequently asked questions",
+    "forPartners": [
+      {
+        "q": "How does the Billanta partner programme work?",
+        "a": "Your group gets one code with a benefit for its members, such as a free period, a discount or extra credit. You share it as a link, a QR code or a poster, and each member sets up their own company and starts invoicing."
+      },
+      {
+        "q": "What does a Billanta partner earn?",
+        "a": "Credit for every company that starts paying through your code: by default up to {reward} credits, based on its first payment. One credit is worth CZK 1."
+      },
+      {
+        "q": "Can a partner see what its members invoice?",
+        "a": "No. You see how many people signed up through your code and how many of them pay, not their names or invoices. Each company’s data stays private."
+      },
+      {
+        "q": "Who can become a Billanta partner?",
+        "a": "Courses, coworkings, communities, expat services, schools, creators, event organisers, accountants, banks, hosting companies and e-commerce platforms. Each type has its own page above with the details."
+      },
+      {
+        "q": "Do we have to use Billanta ourselves to be a partner?",
+        "a": "No. If you do use it, the credit can go towards your own subscription, and for larger groups we agree a different reward."
+      },
+      {
+        "q": "How do we start a partnership?",
+        "a": "Write to us with the button below. We agree the benefit with you and send your code, link and poster."
+      }
+    ],
+    "partners": [
+      {
+        "q": "What is the Billanta partner directory?",
+        "a": "A list of accountants, banks and tools that work well with Billanta. Each card links to the partner’s own website."
+      },
+      {
+        "q": "Are the partner links affiliate links?",
+        "a": "Yes. We may be rewarded for a click or a sign-up, and it does not change the price you pay."
+      },
+      {
+        "q": "How can my company get listed as a Billanta partner?",
+        "a": "Accountants and bookkeeping firms add themselves to the accountant directory. For other kinds of partnership, see the partner programmes page or write to us."
+      },
+      {
+        "q": "Can I earn credit for recommending Billanta?",
+        "a": "Yes. Every company can invite people through the link in Settings, and the credit for paying clients is the same for everyone."
+      }
+    ],
+    "accountants": [
+      {
+        "q": "How do I find an accountant who works with Billanta?",
+        "a": "Pick a service, and a region where the list offers one, then contact the accountant directly from their profile."
+      },
+      {
+        "q": "How much does an accountant from the directory cost?",
+        "a": "You agree the price and terms directly with the accountant. Billanta takes no part in it, and nobody pays to be listed."
+      },
+      {
+        "q": "Who checks the accountants in the directory?",
+        "a": "We do: every listing is approved by hand before it goes public. Accountants add themselves in Settings → Accountant profile."
+      },
+      {
+        "q": "Can my accountant see my invoices in Billanta?",
+        "a": "Yes, once you invite them. On every plan a company can invite up to {seats} accountants on top of its own users."
+      },
+      {
+        "q": "How do I get listed as an accountant?",
+        "a": "Fill in the accountant profile in Settings. The listing is free and appears once we approve it."
+      }
+    ],
+    "dictate": [
+      {
+        "q": "Can I dictate an invoice for free?",
+        "a": "Yes, with no account. You get a few free AI tries a day, and a free account adds {ai} AI credits a month."
+      },
+      {
+        "q": "What should I say when dictating an invoice?",
+        "a": "Say who you are invoicing (ideally with their company ID), what for, the amount and when it is due. The AI fills in the customer, items, prices and due date from that."
+      },
+      {
+        "q": "Does the AI issue the invoice by itself?",
+        "a": "No. It only fills in the form; you check every field and download the PDF yourself."
+      },
+      {
+        "q": "Is my voice recorded or stored?",
+        "a": "No recording ever reaches Billanta. Your browser turns speech into text, only that text goes to the AI, and the finished invoice is not stored on our server."
+      },
+      {
+        "q": "Why doesn’t the microphone work?",
+        "a": "Some browsers, such as Firefox, cannot take dictation. Type the same sentence into the box and click Fill in instead."
+      }
+    ],
+    "developers": [
+      {
+        "q": "Does Billanta have an API?",
+        "a": "Yes, a REST API with JSON over HTTPS, described in OpenAPI 3. API keys come with the {plan} plan and higher, and two-step sign-in has to be on before you create one."
+      },
+      {
+        "q": "How many API requests can I make with Billanta?",
+        "a": "{start} a month on {startName}, {plus} on {plusName} and {business} on {businessName}. If you need more, the API pack adds {units} requests for {packPrice} without VAT."
+      },
+      {
+        "q": "Can the Billanta API issue invoices?",
+        "a": "No, an API key creates drafts, and issuing or sending stays a click in the app. The one exception is order invoices from a platform, which the company has to switch on itself and can cap by count and amount."
+      },
+      {
+        "q": "Can I connect Claude or another AI assistant to Billanta?",
+        "a": "Yes, through the MCP server at /api/v1/mcp with an API key. The assistant can search and create contacts and expenses, read invoices and prepare drafts, but it never issues, sends or deletes anything."
+      },
+      {
+        "q": "Is there an official Billanta SDK?",
+        "a": "Not yet. Use fetch, curl or a client generated from the OpenAPI document."
+      },
+      {
+        "q": "Does Billanta send webhooks?",
+        "a": "Yes, on the {hooksPlan} plan and higher, as Discord, Slack or JSON. JSON webhooks can be signed with HMAC-SHA256; each event is sent once without retries, so read the current state from the API."
+      }
+    ],
+    "developersApi": [
+      {
+        "q": "Where is the Billanta OpenAPI document?",
+        "a": "At {url}. You can import it into Postman, Insomnia or a client generator."
+      },
+      {
+        "q": "Which endpoints does the API reference list?",
+        "a": "Only what an API key or OAuth token can call. Each endpoint shows the scope it needs: read, write or invoices:issue_orders."
+      },
+      {
+        "q": "Can I try API requests without writing code?",
+        "a": "Yes. The interactive console (Swagger UI) linked at the top of this page sends requests with your own key."
+      },
+      {
+        "q": "Do I need a paid plan to use the Billanta API?",
+        "a": "For an API key, yes: keys come with the {plan} plan and higher."
+      }
+    ],
+    "features": [
+      {
+        "q": "Can I try Billanta without signing up?",
+        "a": "Yes. The demo works without an account, so you can click through invoices before you sign up."
+      },
+      {
+        "q": "What does the free Billanta plan include?",
+        "a": "The {free} plan includes {docs} documents and {ai} AI credits a month, and you need no card for it. The pricing page lists what the paid plans add."
+      },
+      {
+        "q": "Does Billanta work on a phone?",
+        "a": "Yes. It runs in the browser and can be added to your home screen as an app, so it works on a phone, tablet or computer without an app store download."
+      },
+      {
+        "q": "Does the AI in Billanta issue invoices on its own?",
+        "a": "No. AI only prepares a draft, for example from a dictated sentence, and the invoice is issued once you have checked and confirmed it."
+      },
+      {
+        "q": "Can Billanta encrypt my data so the server cannot read it?",
+        "a": "Yes, with Confidential mode on the {plan} plan and higher. Texts, attachments, contacts and amounts are encrypted in your browser and the server has no key for them."
+      }
+    ],
+    "compare": [
+      {
+        "q": "How is Billanta’s free plan different from other invoicing apps?",
+        "a": "It has no limit on customers. It covers {docs} documents a month, and above that you pay for each extra document instead of a whole plan; the table shows what the other apps include for free."
+      },
+      {
+        "q": "How much does Billanta cost compared to other invoicing apps?",
+        "a": "Paid plans start at {price} a month without VAT with yearly billing. The other apps’ cheapest plans are in the table, taken from their public price lists as of {date}."
+      },
+      {
+        "q": "Can I move my invoices to Billanta from another app?",
+        "a": "Yes. Billanta recognises CSV and Excel exports from {apps}, and imports from Fakturoid and BitFaktura over their API too. Nothing is sent to your customers again."
+      },
+      {
+        "q": "How up to date is this comparison?",
+        "a": "We checked the public price lists as of {date}. Prices change, so confirm the details with the provider before you decide."
+      },
+      {
+        "q": "Is AI included in every Billanta plan?",
+        "a": "Yes. Every plan, the free one included, has AI credits, for example for dictating invoices or reading a receipt from a photo."
+      }
+    ],
+    "switch": [
+      {
+        "q": "Which invoicing apps can I switch to Billanta from?",
+        "a": "There is a step-by-step guide for {apps}. Each guide shows where to find the export in that app."
+      },
+      {
+        "q": "Can I switch if my app is not on the list?",
+        "a": "Yes. The import also reads your own spreadsheet or a CSV or Excel export from another app, and you assign the columns it does not recognise in the preview."
+      },
+      {
+        "q": "What moves over when I switch to Billanta?",
+        "a": "Customers with their IDs and addresses, issued invoices with dates, amounts, currency and payment status, and invoice items if the export has them. Numbering continues from your last imported invoice."
+      },
+      {
+        "q": "Will my customers get the imported invoices again?",
+        "a": "No. Imported invoices are not sent again and no reminders go out for them. Customers you already have in Billanta are matched, not duplicated."
+      }
+    ],
+    "about": [
+      {
+        "q": "What is Billanta?",
+        "a": "An online invoicing tool for freelancers and small businesses. It issues invoices, keeps the numbering in order, matches bank payments and reminds customers who have not paid."
+      },
+      {
+        "q": "Is Billanta free?",
+        "a": "Yes, there is a free plan with {docs} documents a month and no card needed. The pricing page lists what the paid plans add."
+      },
+      {
+        "q": "Does Billanta’s AI issue invoices on its own?",
+        "a": "No. AI prepares a draft, for example from a dictated sentence, and the invoice is issued only after you check and confirm it."
+      },
+      {
+        "q": "Who can see my data in Billanta?",
+        "a": "Only your company and the people you invite. Each company’s data is kept apart from every other company in the database, and you can download a backup at any time."
+      },
+      {
+        "q": "How do I contact Billanta?",
+        "a": "Through the contact page, which lists the current ways to reach us."
+      }
+    ],
+    "security": [
+      {
+        "q": "Can Billanta read my documents in Confidential mode?",
+        "a": "No, not the parts you encrypt. The key is created in your browser, and the server stores only encrypted data and copies of the key locked with your password, passkey or recovery code."
+      },
+      {
+        "q": "What can I encrypt in Billanta?",
+        "a": "Four parts, each switched on separately: document texts and notes, attachments and receipts, contacts, and amounts."
+      },
+      {
+        "q": "What does the server still see in Confidential mode?",
+        "a": "The document number and payment reference, the issue and due dates, the currency and status, and a contact’s company ID, VAT ID and country. It needs these for numbering, reminders, payment matching and register checks."
+      },
+      {
+        "q": "What happens if I forget my Confidential mode password?",
+        "a": "You can still unlock with a passkey or the recovery code. If you lose both the password and the recovery code and have no passkey, nobody can recover the encrypted data, not even us."
+      },
+      {
+        "q": "Which Billanta plan includes Confidential mode?",
+        "a": "The {plan} plan and higher. You can try the demo on this page without signing in."
+      },
+      {
+        "q": "What stops working when I encrypt my data?",
+        "a": "Features that would need the server to read that data, such as sending via Peppol, or card and partial payments for documents with encrypted amounts. The settings show the exact list before you switch a part on."
+      }
+    ],
+    "invoiceTemplates": [
+      {
+        "q": "Where can I get a free invoice template?",
+        "a": "Right here. Pick a document type, add your details in the editor and download the PDF, free and with no sign-up."
+      },
+      {
+        "q": "Which invoice template do I need if I am not a VAT payer?",
+        "a": "The non-VAT payer template, which states that you are not a VAT payer. If you sell services to businesses in another EU country, you often become an identified person, which has its own template."
+      },
+      {
+        "q": "Is a proforma invoice a tax document?",
+        "a": "No. After receiving the payment, a VAT payer usually issues a tax document for it and deducts the advance on the final invoice."
+      },
+      {
+        "q": "When do I issue a credit note?",
+        "a": "After a discount given once the invoice was issued, an accepted complaint, returned goods or a cancelled part of the supply. The original invoice stays valid and the credit note records only the difference."
+      },
+      {
+        "q": "Will the invoice have a QR payment code?",
+        "a": "Yes, when you fill in a bank account. A Czech account gets a QR Platba code that Czech banking apps read."
+      }
+    ],
+    "paymentReminders": [
+      {
+        "q": "How do I write a payment reminder?",
+        "a": "Keep it short and polite: invoice number, amount, due date, a new deadline and payment details. The generator on this page fills in the letter for you."
+      },
+      {
+        "q": "How many reminders should I send before going to court?",
+        "a": "The law sets no number. Usually a polite reminder comes first, then a demand for payment with a new deadline, and a pre-action notice at least 7 days before a lawsuit, without which the court may not award you your legal costs."
+      },
+      {
+        "q": "How much late-payment interest can I charge in Czechia?",
+        "a": "The Czech National Bank repo rate valid on the first day of the calendar half-year in which the default began, plus 8 percentage points a year. From businesses you can also claim at least CZK 1,200 per claim for recovery costs."
+      },
+      {
+        "q": "Is an e-mail enough for a payment reminder?",
+        "a": "Yes. The law prescribes no form for a reminder, so an e-mail is enough unless your contract says otherwise. Keep proof that you sent it."
+      },
+      {
+        "q": "Can Billanta send payment reminders automatically?",
+        "a": "Yes, for invoices issued in Billanta on the {plan} plan and higher. You set the interval and the maximum number of reminders, and they stop once the invoice is paid."
+      }
+    ],
+    "invoiceTemplate": {
+      "fieldsAnswer": "The template walks through these details: {list}. Each one is explained above, with the rule it comes from.",
+      "online": {
+        "q": "Can I fill in this invoice template online?",
+        "a": "Yes. The button next to the sample opens the editor with this document type already set, and the PDF is free with no sign-up."
+      },
+      "items": {
+        "nonPayer": {
+          "when": "When do I use an invoice without VAT?",
+          "fields": "What must a non-VAT payer’s invoice contain?",
+          "mistakes": "What are common mistakes on a non-VAT payer’s invoice?"
+        },
+        "vatPayer": {
+          "when": "When do I issue a VAT invoice?",
+          "fields": "What must a VAT payer’s invoice contain?",
+          "mistakes": "What are common mistakes on a VAT invoice?"
+        },
+        "proforma": {
+          "when": "When do I issue a proforma invoice?",
+          "fields": "What belongs on a proforma invoice?",
+          "mistakes": "What should I watch out for on a proforma invoice?"
+        },
+        "creditNote": {
+          "when": "When do I issue a credit note?",
+          "fields": "What must a credit note contain?",
+          "mistakes": "What are common mistakes with credit notes?"
+        },
+        "reverseCharge": {
+          "when": "When does the reverse charge apply?",
+          "fields": "What must a reverse charge invoice contain?",
+          "mistakes": "What are common reverse charge mistakes?"
+        },
+        "identified": {
+          "when": "When do I invoice as an identified person?",
+          "fields": "What must an identified person’s invoice contain?",
+          "mistakes": "What should an identified person watch out for?"
+        }
+      }
+    },
+    "paymentReminder": {
+      "fieldsAnswer": "The letter should cover: {list}. What to write for each point is explained above.",
+      "items": {
+        "reminder": {
+          "when": "When should I send a payment reminder?",
+          "fields": "What should a payment reminder include?",
+          "mistakes": "What mistakes should I avoid in a payment reminder?"
+        },
+        "demand": {
+          "when": "When do I send a demand for payment?",
+          "fields": "What belongs in a demand for payment?",
+          "mistakes": "What mistakes should I avoid in a demand for payment?"
+        },
+        "preAction": {
+          "when": "When do I send a pre-action notice?",
+          "fields": "What must a pre-action notice contain?",
+          "mistakes": "What mistakes should I avoid in a pre-action notice?"
+        }
+      }
+    }
   }
 }

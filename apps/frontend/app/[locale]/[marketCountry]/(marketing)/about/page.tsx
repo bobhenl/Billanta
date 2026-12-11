@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { CountryOnly } from '@/components/marketing-country-gate';
 import { ClosingCta } from '@/components/audience-page';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
+import { PLAN_LIMITS } from '@/lib/plans';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
@@ -27,6 +29,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const t = await getTranslations('about');
   const tCta = await getTranslations('marketing.finalCta');
+  const tFaq = await getTranslations('pageFaq');
+  // Country-neutral answers, so the FAQ and its JSON-LD are the same in every variant.
+  const faq = faqEntries(tFaq, 'about', { docs: PLAN_LIMITS.documents.free });
   // Outside Czechia and Slovakia the copy leaves out ARES, ISDOC, IČO and OSVČ; the metadata and JSON-LD keep the full text.
   const ta = await getTranslations('countryAware.about');
   const CzSk = ({ k }: { k: 'lead' | 'whatBody' | 'whoBody' | 'whyBody' }): ReactNode => (
@@ -47,7 +52,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           breadcrumbLd(locale, [
             [SITE_NAME, '/'],
             [t('title'), '/about']
-          ])
+          ]),
+          faqLd(faq)
         ])}
       />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
@@ -69,6 +75,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><CzSk k="whyBody" /></p>
         </section>
       </div>
+
+      <FaqList title={tFaq('title')} faq={faq} />
 
       <ClosingCta title={tCta('title')} body={tCta('subtitle')} primary={{ href: '/signup', label: tCta('cta') }} />
     </div>

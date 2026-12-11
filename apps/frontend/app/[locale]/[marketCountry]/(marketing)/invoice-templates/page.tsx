@@ -6,6 +6,8 @@ import { RemindersLink } from '@/components/public-tools/payment-reminder';
 import { TemplateTabs } from '@/components/public-tools/invoice-template';
 import { CountrySampleInvoice } from '@/components/public-tools/country-sample-invoice';
 import { CountryOnly } from '@/components/marketing-country-gate';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
+import { contentLocale } from '@/i18n/locales';
 import { CountryTemplateTabs } from '@/components/public-tools/country-templates';
 import { TemplatesElsewhere } from '@/components/public-tools/templates-elsewhere';
 import { templateLawCountry } from '@/lib/marketing-copy';
@@ -20,7 +22,9 @@ import { cn } from '@/lib/utils';
 /**
  * Hub of the invoice templates ("vzor faktury"). Published in every
  * language: cs and en follow Czech law, sk Slovak law. Like the guides hub
- * it carries an ItemList and no two-rung BreadcrumbList.
+ * it carries an ItemList and no two-rung BreadcrumbList. The FAQ answers for
+ * the same law, so it shows (and is marked up) only for the law country, and
+ * only in cs, sk and en, where it is written rather than English fallback.
  */
 type Params = { locale: string };
 const HUB = { locales: routing.locales };
@@ -44,6 +48,8 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
   const templates = TEMPLATES.filter((x) => isPublishedIn(x, locale));
   const how = t.raw('how') as string[];
   const law = templateLawCountry(locale);
+  const tFaq = await getTranslations('pageFaq');
+  const faq = contentLocale(locale) === locale ? faqEntries(tFaq, 'invoiceTemplates') : [];
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -59,7 +65,7 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
 
   return (
     <section className="container py-12 sm:py-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(itemList)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faq.length ? [itemList, faqLd(faq)] : itemList)} />
       {/* Czechia and Slovakia keep the Czech / Slovak set; a pack country gets its own (lib/country-templates.ts). */}
       <CountryOnly countries={CZ_SK} defaultCountry={law} otherwise={<CountryTemplateTabs law={law} />}>
         <TemplateTabs />
@@ -110,6 +116,11 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
         <CountryOnly countries={[law]} defaultCountry={law}>
           <p className="mt-6 text-xs text-muted-foreground">{t('common.rulesNote')}</p>
         </CountryOnly>
+        {faq.length > 0 && (
+          <CountryOnly countries={[law]} defaultCountry={law}>
+            <FaqList title={tFaq('title')} faq={faq} />
+          </CountryOnly>
+        )}
       </div>
 
       <div className="mt-12 grid gap-4 md:grid-cols-2">

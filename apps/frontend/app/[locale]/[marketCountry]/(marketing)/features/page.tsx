@@ -3,9 +3,11 @@ import { ArrowRight, LockKeyhole } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ByCountry, FeatureCardList } from '@/components/feature-country';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
 import { featureCards } from '@/lib/feature-copy';
 import { featureVariant, isHomeCountry } from '@/lib/marketing-copy';
 import { marketingCountryFacts } from '@/lib/marketing-facts';
+import { FEATURE_MIN_PLAN, PLAN_LIMITS } from '@/lib/plans';
 import { pricingCountries } from '@/lib/pricing-caps';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
@@ -35,6 +37,14 @@ export default async function FeaturesIndexPage({ params }: { params: Promise<{ 
   setRequestLocale(locale);
   const t = await getTranslations('featurePages');
   const tc = await getTranslations('featureCountry');
+  const tFaq = await getTranslations('pageFaq');
+  const tPlan = await getTranslations('billing.planNames');
+  const faq = faqEntries(tFaq, 'features', {
+    free: tPlan('free'),
+    docs: PLAN_LIMITS.documents.free,
+    ai: PLAN_LIMITS.ai_credits.free,
+    plan: tPlan(FEATURE_MIN_PLAN.confidential_mode)
+  });
   // The cards follow the visitor's country: a feature it does not get is left out, and the Czech banks,
   // registers and laws give way to what that country has. The server renders the locale's default country.
   const { defaultCountry, facts } = marketingCountryFacts(locale);
@@ -59,7 +69,7 @@ export default async function FeaturesIndexPage({ params }: { params: Promise<{ 
 
   return (
     <section className="container py-12 sm:py-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([structuredData, faqLd(faq)])} />
       <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexHeading')}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">
         <ByCountry defaultCountry={defaultCountry} home={t('indexLead')} abroad={tc('index.lead')} />
@@ -94,6 +104,10 @@ export default async function FeaturesIndexPage({ params }: { params: Promise<{ 
             <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
         </p>
+      </div>
+
+      <div className="max-w-3xl">
+        <FaqList title={tFaq('title')} faq={faq} />
       </div>
 
       <nav aria-label={t('audiences.title')} className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-6 text-sm">

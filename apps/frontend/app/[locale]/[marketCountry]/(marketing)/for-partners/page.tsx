@@ -3,8 +3,10 @@ import { ArrowRight, Building2, Calculator, CalendarDays, Globe2, GraduationCap,
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { EmbedSection } from '@/components/embed-section';
 import { PartnerContactCta, PartnerHowItWorks } from '@/components/partner-segment';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
 import { SkEinvoicingCallout } from '@/components/public-tools/sk-einvoicing-callout';
 import { Link } from '@/i18n/navigation';
+import { REFERRAL_REWARDS } from '@/lib/referral';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
 
@@ -37,17 +39,20 @@ export default async function ForPartnersPage({ params }: { params: Promise<{ lo
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('partnerSegments.hub');
+  const tFaq = await getTranslations('pageFaq');
+  const faq = faqEntries(tFaq, 'forPartners', { reward: REFERRAL_REWARDS.friend.reward });
 
   return (
     <section className="container max-w-5xl py-10 sm:py-14">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd(
+        dangerouslySetInnerHTML={jsonLd([
           breadcrumbLd(locale, [
             [SITE_NAME, '/'],
             [t('title'), '/for-partners']
-          ])
-        )}
+          ]),
+          faqLd(faq)
+        ])}
       />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead')}</p>
@@ -75,6 +80,8 @@ export default async function ForPartnersPage({ params }: { params: Promise<{ lo
       <PartnerHowItWorks className="mt-12" />
 
       <EmbedSection section="partners" tabs={['badge']} badgeKinds={['partner', 'customer']} className="mt-12" />
+
+      <FaqList title={tFaq('title')} faq={faq} />
 
       <PartnerContactCta subject={t('mailSubject')} />
 

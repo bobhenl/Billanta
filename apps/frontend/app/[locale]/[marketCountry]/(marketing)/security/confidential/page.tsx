@@ -5,7 +5,9 @@ import { CheckList, NumberedSteps, PageIntro } from '@/components/learn-page';
 import { LiveCsp } from '@/components/vault/live-csp';
 import { VaultDemo } from '@/components/vault/vault-demo';
 import { VaultIntegrity } from '@/components/vault/vault-integrity';
+import { FaqList, faqEntries, faqLd } from '@/components/segment-page';
 import { Link } from '@/i18n/navigation';
+import { FEATURE_MIN_PLAN } from '@/lib/plans';
 import { jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
@@ -26,9 +28,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * (texts, attachments, contacts, amounts) match vault.categories in the
  * settings; keep the two in step when a category changes.
  *
- * Only a WebPage node: the visible trail would be two rungs (home, this
- * page), which earns nothing, so there is no breadcrumb here or in the
- * markup.
+ * A WebPage node and the FAQ, no breadcrumb: the visible trail would be two
+ * rungs (home, this page), which earns nothing, so there is none here or in
+ * the markup.
  */
 const CATEGORY_ICONS = [FileText, Paperclip, UserRound, Coins];
 
@@ -36,10 +38,13 @@ export default async function ConfidentialSecurityPage({ params }: { params: Pro
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('securityPage');
+  const tFaq = await getTranslations('pageFaq');
+  const tPlan = await getTranslations('billing.planNames');
+  const faq = faqEntries(tFaq, 'security', { plan: tPlan(FEATURE_MIN_PLAN.confidential_mode) });
 
   return (
     <section className="container max-w-5xl py-12 sm:py-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(webPageLd(locale, PATH, 'WebPage', t('title'), t('lead')))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([webPageLd(locale, PATH, 'WebPage', t('title'), t('lead')), faqLd(faq)])} />
       <PageIntro eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')}>
         <Link href="/features" className={cn(buttonClass.secondary, 'px-6 py-3')}>
           {t('featuresLink')}
@@ -142,6 +147,10 @@ export default async function ConfidentialSecurityPage({ params }: { params: Pro
           <li key={item}>{item}</li>
         ))}
       </ul>
+
+      <div className="max-w-3xl">
+        <FaqList title={tFaq('title')} faq={faq} />
+      </div>
     </section>
   );
 }
