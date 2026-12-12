@@ -52,12 +52,14 @@ export default async function WelcomePage() {
     if (!canManage(access.role)) redirect({ href: '/dashboard', locale });
     // Only preselected: nothing is saved until the visitor finishes the screen.
     const countries = switchCountries();
-    // A company that never set its tax country starts on the one the public site
-    // showed (saved pick, then the geo guess), not on CZ. Only preselected: the
-    // visitor still confirms it, and a set or locked country is left alone.
+    // A new company starts on the country the public site showed (saved pick,
+    // then the geo guess), not on CZ. Only preselected: the visitor still
+    // confirms it. `tenant.country` cannot tell "new" apart: the insert trigger
+    // (0087_tenant_country) fills CZ, so a Slovak signup was offered CZ and kept
+    // it. No IČO yet is the sign instead; a locked country is left alone.
     const active = countries.filter((c) => c.active).map((c) => c.code);
     const suggestedCountry =
-      !tenant?.country && !tenant?.countryLocked
+      !tenant?.ico?.trim() && !tenant?.countryLocked
         ? resolveMarketingCountry({
             cookie: jar.get(COUNTRY_COOKIE)?.value,
             header: regionHeaders(await headers()).country,
