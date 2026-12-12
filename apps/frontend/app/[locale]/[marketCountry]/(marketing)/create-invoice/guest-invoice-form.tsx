@@ -28,6 +28,7 @@ import { writePublicCountry } from '@/lib/public-country';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { aiExampleFor } from '@/lib/ai-examples';
 import { guestAiBody } from '@/lib/guest-ai';
+import { professionPrefill } from '@/lib/profession-presets';
 import { countryPack, defaultCountryFor, homeCurrencyForCountry, invoiceCurrencyOptions, isLegacyCountry, localized, sampleTaxId, standardVatRate, taxIdFields, vatRatesOn } from '@faktur/cz-compliance';
 import { useOpenCountries } from '@/lib/use-open-countries';
 
@@ -322,8 +323,11 @@ export function GuestInvoiceForm({
     else if (savedProfile?.useCase && savedProfile.billing) applyProfile(savedProfile, false);
     // The "what is it for" step would stand between the visitor and the microphone.
     else if (dictate) applyProfile({ useCase: 'freelancer', billing: 'project' }, false);
-    // A template link starts a new invoice; anywhere else the unfinished one comes back.
-    const previous = template ? null : readStorage<Draft>(DRAFT_KEY);
+    // The profession guide's button: its typical items, the prices left to the visitor.
+    const profession = professionPrefill(new URLSearchParams(window.location.search).get('profession'), language);
+    if (profession) setItems(profession.map((i) => ({ ...i, unitPrice: '', vatRate: standardRate(sellerCountry) })));
+    // A template or profession link starts a new invoice; anywhere else the unfinished one comes back.
+    const previous = template || profession ? null : readStorage<Draft>(DRAFT_KEY);
     if (previous && Date.now() - previous.savedAt < DRAFT_DAYS * 86_400_000 && draftHasContent(previous)) {
       const draft = previous;
       if (draft.sellerCountry) {

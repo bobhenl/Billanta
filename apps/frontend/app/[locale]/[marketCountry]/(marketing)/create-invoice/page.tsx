@@ -7,15 +7,14 @@ import { FaqList, faqLd } from '@/components/segment-page';
 import { openPackCountries } from '@/lib/open-countries';
 import { intlLocale } from '@/i18n/locales';
 import { GuestInvoiceForm } from './guest-invoice-form';
-import { CountryOnly } from '@/components/marketing-country-gate';
-import { templateLawCountry } from '@/lib/marketing-copy';
+import { CountryVariants } from '@/components/marketing-country-gate';
+import { Link } from '@/i18n/navigation';
+import { GUEST_FAQ_VARIANT_OF, GUEST_FAQ_VARIANTS, guestFaqVariant, type GuestFaqVariant } from '@/lib/guest-faq';
+import { pricingCountries } from '@/lib/pricing-caps';
 
 // Like the homepage: rebuilt at run time, so the country buttons come with the deployment's open
 // countries (EXTRA_COUNTRIES is a run-time value) instead of appearing after load and pushing the form down.
 export const revalidate = 3600;
-
-/** FAQ items by index: the Czech / Slovak QR codes, and VAT payers with Slovakia and ARES. */
-const CZ_SK_FAQ = [2, 3];
 
 /**
  * Public "invoice without registration" tool: a full invoice form whose PDF
@@ -38,7 +37,10 @@ export default async function GuestInvoicePage({ params }: { params: Promise<{ l
   const countryNames = Object.fromEntries(['CZ', 'SK', ...openCountries].map((c) => [c, regionNames.of(c) ?? c]));
   const t = await getTranslations('guestInvoice');
 
-  const faq = t.raw('faq.items') as { q: string; a: string }[];
+  type Faq = { q: string; a: string }[];
+  const faqs = Object.fromEntries(GUEST_FAQ_VARIANTS.map((v) => [v, t.raw(`faq.${v}`) as Faq])) as Record<GuestFaqVariant, Faq>;
+  // The variant the server renders first (the locale's own country, as on /pricing) is the one the FAQPage data describes.
+  const { defaultCountry } = pricingCountries(locale);
 
   const structuredData = [
     {
@@ -51,7 +53,7 @@ export default async function GuestInvoicePage({ params }: { params: Promise<{ l
       inLanguage: locale,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' }
     },
-    faqLd(faq)
+    faqLd(faqs[guestFaqVariant(defaultCountry)])
   ];
 
   return (
@@ -66,14 +68,19 @@ export default async function GuestInvoicePage({ params }: { params: Promise<{ l
       <div data-clarity-mask="true">
         <GuestInvoiceForm openCountries={openCountries} countryNames={countryNames} />
       </div>
-      {/* The QR Platba / PAY by square and ARES answers are Czech and Slovak only; the FAQPage data keeps them. */}
-      <CountryOnly
-        countries={['CZ', 'SK']}
-        defaultCountry={templateLawCountry(locale)}
-        otherwise={<FaqList title={t('faq.title')} faq={faq.filter((_, i) => !CZ_SK_FAQ.includes(i))} />}
-      >
-        <FaqList title={t('faq.title')} faq={faq} />
-      </CountryOnly>
+      {/* Czech rules (ARES, QR Platba, EET), Slovak rules (RPO, PAY by square, eKasa) or neither, by the visitor's country. */}
+      <CountryVariants
+        defaultCountry={defaultCountry}
+        variantOf={GUEST_FAQ_VARIANT_OF}
+        fallback="intl"
+        variants={Object.fromEntries(GUEST_FAQ_VARIANTS.map((v) => [v, <FaqList key={v} title={t('faq.title')} faq={faqs[v]} />]))}
+      />
+      <p className="mt-6 text-sm text-muted-foreground">
+        {t('faq.professionsLead')}{' '}
+        <Link href="/guides/invoicing-by-profession" className="font-medium text-primary hover:underline">
+          {t('faq.professionsLink')}
+        </Link>
+      </p>
     </section>
   );
 }

@@ -8376,28 +8376,118 @@
     },
     "faq": {
       "title": "Klausimai",
-      "items": [
+      "cz": [
         {
-          "q": "Ar sąskaitos sukūrimas tikrai nemokamas?",
-          "a": "Taip. Sąskaitą užpildote ir atsisiunčiate kaip PDF be registracijos, be el. pašto ir be mokesčio."
+          "q": "Ar sąskaitai sukurti reikia paskyros?",
+          "a": "Ne. Užpildykite sąskaitą faktūrą ir atsisiųskite ją PDF formatu be registracijos, be el. pašto adreso ir neprisijungę."
         },
         {
-          "q": "Ar saugote sąskaitos duomenis?",
-          "a": "Ne. Sugeneruojame PDF, ir serveryje iš jo nieko nelieka. Atsisiųstas sąskaitas saugo tik jūsų naršyklė, kad galėtumėte jas perkelti į paskyrą – ištrinkite jas mygtuku „Pamiršti“, kitaip jos dings po 90 dienų. Jei sąskaitos dar prireiks, išsaugokite PDF arba susikurkite paskyrą."
+          "q": "Ar tai tikrai nemokama? Ar yra apribojimų?",
+          "a": "Taip, tai nemokama, o sąskaitų skaičius nėra nustatytas. Kad apsisaugotume nuo robotų, ribojame tik tai, kiek sąskaitų vienas ryšys gali sukurti per kelias minutes, o DI užpildymui taikomas dienos limitas."
         },
         {
-          "q": "Ar sąskaitoje bus mokėjimo QR kodas?",
-          "a": "Taip, jei nurodysite banko sąskaitą. Čekijos sąskaitai sukuriamas QR Platba kodas, Slovakijos IBAN – PAY by square, kurį skaito Slovakijos bankai."
+          "q": "Ar generatoriumi sukurta sąskaita galioja?",
+          "a": "Taip, jei joje yra privalomi rekvizitai. Čekijos sąskaitoje faktūroje turi būti tiekėjo pavadinimas, registruotos buveinės adresas ir IČO (ir įrašas komerciniame registre, jei tiekėjas jame įregistruotas), pirkėjas, numeris, išrašymo data, aprašymas ir suma. PVM mokėtojas taip pat nurodo abiejų šalių DIČ numerius, apmokestinamojo sandorio datą ir apmokestinamąją vertę, tarifą bei mokesčio sumą. Privalomi formos laukai pažymėti žvaigždute."
         },
         {
-          "q": "Ar tinka PVM mokėtojams ir Slovakijai?",
-          "a": "Taip. Tinka PVM mokėtojų ir ne mokėtojų sąskaitoms, čekų, slovakų ar anglų kalba. Čekijos įmonė įkeliama iš ARES pagal jos kodą; Slovakijos pirkėjas užpildomas rankiniu būdu."
+          "q": "Nesu PVM mokėtojas. Kuo skiriasi sąskaita?",
+          "a": "Pradžioje pasirenkate, ar esate PVM mokėtojas. Jei ne, forma paslepia PVM tarifus, o sąskaitoje nurodoma, kad nesate PVM mokėtojas. PVM mokėtojas kiekvienai eilutei pasirenka tarifą ir gali taikyti vidaus atvirkštinį apmokestinimą."
         },
         {
-          "q": "Kada verta turėti paskyrą?",
-          "a": "Kai sąskaitas išrašote reguliariai. Paskyra tęsia numerių seriją, registruoja mokėjimus, padeda su priminimais ir eksportuoja sąskaitas į ISDOC buhalteriui. Free plane – 10 dokumentų per mėnesį."
+          "q": "Ar sąskaitoje bus QR mokėjimo kodas?",
+          "a": "Taip, kai įvesite banko sąskaitą. Sąskaitoje faktūroje atsiras QR Platba kodas, kurį nuskaito Čekijos bankų programėlės. Jei IBAN slovakiškas, tai bus PAY by square."
+        },
+        {
+          "q": "Ar įmonės duomenys užpildomi automatiškai?",
+          "a": "Taip. Įveskite IČO arba pavadinimą ir mes užpildysime tiekėjo ir pirkėjo duomenis iš ARES. Slovakijos įmonių duomenys gaunami iš Juridinių asmenų registro (RPO), o ES PVM mokėtojų kodai tikrinami VIES sistemoje."
+        },
+        {
+          "q": "Ar galiu atsisiųsti sąskaitą ISDOC formatu?",
+          "a": "Generatorius be paskyros sukuria PDF. ISDOC failą apskaitos programoms galima eksportuoti iš paskyros, taip pat ir su Free planu."
+        },
+        {
+          "q": "Kur saugomi mano duomenys ir kur vėl rasiu sąskaitą?",
+          "a": "Mūsų serveryje niekas nelieka: sukuriame PDF ir jį pamirštame. Nebaigta sąskaita lieka tik šioje naršyklėje ir tik 3 dienas. Atsisiųstas sąskaitas (paskutines 20) naršyklė saugo 90 dienų, jos matomos skiltyje „Mano sąskaitos šioje naršyklėje“. Bendrai naudojamame kompiuteryje ištrinkite jas mygtuku Pamiršti jas. Tekstą DI užpildymui apdoroja mūsų DI paslaugų teikėjas, o mes jo nesaugome."
+        },
+        {
+          "q": "Ar banko pavedimu apmokėtą sąskaitą reikia registruoti EET 2.0?",
+          "a": "Ne. EET 2.0 pradedama taikyti 2027 m. sausio 1 d. ir apima tik mokėjimus vietoje, grynaisiais visada. Pavedimas, kurį pirkėjas atlieka iš namų ar biuro sąskaitai apmokėti, neregistruojamas. Jei pirkėjas sąskaitą apmoka vietoje grynaisiais arba kortele, mokėjimą registruojate, jei EET jums taikoma."
+        },
+        {
+          "q": "Ar galiu išsaugoti sąskaitą arba išsiųsti ją el. paštu?",
+          "a": "Be paskyros atsisiunčiate PDF ir išsiunčiate jį patys. Su nemokama paskyra (10 dokumentų per mėnesį) sąskaitą siunčiate el. paštu tiesiai iš programėlės, išsaugote savo klientus ir numeracijos serijas, o mes perkeliame sąskaitas, kurias sukūrėte šioje naršyklėje."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Ar sąskaitai sukurti reikia paskyros?",
+          "a": "Ne. Užpildykite sąskaitą faktūrą ir atsisiųskite ją PDF formatu be registracijos, be el. pašto adreso ir neprisijungę."
+        },
+        {
+          "q": "Ar tai tikrai nemokama? Ar yra apribojimų?",
+          "a": "Taip, tai nemokama, o sąskaitų skaičius nėra nustatytas. Kad apsisaugotume nuo robotų, ribojame tik tai, kiek sąskaitų vienas ryšys gali sukurti per kelias minutes, o DI užpildymui taikomas dienos limitas."
+        },
+        {
+          "q": "Ar generatoriumi sukurta sąskaita galioja?",
+          "a": "Taip, jei joje yra privalomi rekvizitai. Slovakijos sąskaitoje faktūroje turi būti tiekėjo verslo pavadinimas, registruotos buveinės adresas ir IČO, įrašas registre, pirkėjas, numeris, išrašymo data, aprašymas ir suma. PVM mokėtojas taip pat nurodo abiejų šalių IČ DPH numerius, tiekimo datą ir apmokestinamąją vertę, tarifą bei PVM sumą. Privalomi formos laukai pažymėti žvaigždute."
+        },
+        {
+          "q": "Nesu PVM mokėtojas. Kuo skiriasi sąskaita?",
+          "a": "Pradžioje pasirenkate, ar esate PVM mokėtojas. Jei ne, forma paslepia PVM tarifus, o sąskaitoje nurodoma, kad nesate PVM mokėtojas. PVM mokėtojas kiekvienai eilutei pasirenka tarifą ir gali taikyti vidaus atvirkštinį apmokestinimą."
+        },
+        {
+          "q": "Ar sąskaitoje bus QR mokėjimo kodas?",
+          "a": "Taip, kai įvesite IBAN. Jei banko sąskaita slovakiška, sąskaitoje faktūroje atsiras PAY by square kodas, kurį nuskaito Slovakijos bankų programėlės. Jei čekiška, tai bus QR Platba."
+        },
+        {
+          "q": "Ar įmonės duomenys užpildomi automatiškai?",
+          "a": "Taip. Įveskite IČO arba pavadinimą ir mes užpildysime duomenis iš Juridinių asmenų registro (RPO). Čekijos įmonių duomenys gaunami iš ARES, o ES PVM mokėtojų kodai tikrinami VIES sistemoje."
+        },
+        {
+          "q": "Ar galiu atsisiųsti sąskaitą XML formatu apskaitos programai?",
+          "a": "Generatorius be paskyros sukuria PDF. ISDOC XML galima eksportuoti iš paskyros, taip pat ir su Free planu."
+        },
+        {
+          "q": "Kur saugomi mano duomenys ir kur vėl rasiu sąskaitą?",
+          "a": "Mūsų serveryje niekas nelieka: sukuriame PDF ir jį pamirštame. Nebaigta sąskaita lieka tik šioje naršyklėje ir tik 3 dienas. Atsisiųstas sąskaitas (paskutines 20) naršyklė saugo 90 dienų, jos matomos skiltyje „Mano sąskaitos šioje naršyklėje“. Bendrai naudojamame kompiuteryje ištrinkite jas mygtuku Pamiršti jas. Tekstą DI užpildymui apdoroja mūsų DI paslaugų teikėjas, o mes jo nesaugome."
+        },
+        {
+          "q": "Ar sąskaitos apmokėjimą reikia registruoti eKasa sistemoje?",
+          "a": "Sąskaita, apmokėta pavedimu iš sąskaitos į sąskaitą ne prekybos vietoje, eKasa sistemoje neregistruojama. Jei pirkėjas sąskaitą apmoka grynaisiais arba kortele, mokėjimą registruojate kasos sistemoje e-kasa klient."
+        },
+        {
+          "q": "Ar galiu išsaugoti sąskaitą arba išsiųsti ją el. paštu?",
+          "a": "Be paskyros atsisiunčiate PDF ir išsiunčiate jį patys. Su nemokama paskyra (10 dokumentų per mėnesį) sąskaitą siunčiate el. paštu tiesiai iš programėlės, išsaugote savo klientus ir numeracijos serijas, o mes perkeliame sąskaitas, kurias sukūrėte šioje naršyklėje."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Ar sąskaitai sukurti reikia paskyros?",
+          "a": "Ne. Užpildykite sąskaitą faktūrą ir atsisiųskite ją PDF formatu be registracijos, be el. pašto adreso ir neprisijungę."
+        },
+        {
+          "q": "Ar tai tikrai nemokama? Ar yra apribojimų?",
+          "a": "Taip, tai nemokama, o sąskaitų skaičius nėra nustatytas. Kad apsisaugotume nuo robotų, ribojame tik tai, kiek sąskaitų vienas ryšys gali sukurti per kelias minutes, o DI užpildymui taikomas dienos limitas."
+        },
+        {
+          "q": "Ar generatoriumi sukurta sąskaita galioja?",
+          "a": "Taip, jei joje yra jūsų šalies reikalaujami rekvizitai. Paprastai tai tiekėjas ir pirkėjas, sąskaitos numeris ir data, aprašymas ir sumos, o PVM mokėtojams dar mokesčių mokėtojo kodai ir PVM. Privalomi formos laukai pažymėti žvaigždute."
+        },
+        {
+          "q": "Nesu įsiregistravęs PVM mokėtoju. Kuo skiriasi sąskaita?",
+          "a": "Pradžioje pasirenkate, ar esate įsiregistravę PVM mokėtoju. Jei ne, forma paslepia PVM tarifus. Jei taip, kiekvienai eilutei pasirenkate tarifą iš tiekėjo šalies tarifų sąrašo."
+        },
+        {
+          "q": "Kur saugomi mano duomenys ir kur vėl rasiu sąskaitą?",
+          "a": "Mūsų serveryje niekas nelieka: sukuriame PDF ir jį pamirštame. Nebaigta sąskaita lieka tik šioje naršyklėje ir tik 3 dienas. Atsisiųstas sąskaitas (paskutines 20) naršyklė saugo 90 dienų, jos matomos skiltyje „Mano sąskaitos šioje naršyklėje“. Bendrai naudojamame kompiuteryje ištrinkite jas mygtuku Pamiršti jas. Tekstą DI užpildymui apdoroja mūsų DI paslaugų teikėjas, o mes jo nesaugome."
+        },
+        {
+          "q": "Ar galiu išsaugoti sąskaitą arba išsiųsti ją el. paštu?",
+          "a": "Be paskyros atsisiunčiate PDF ir išsiunčiate jį patys. Su nemokama paskyra sąskaitą siunčiate el. paštu tiesiai iš programėlės, išsaugote savo klientus ir numeracijos serijas, o mes perkeliame sąskaitas, kurias sukūrėte šioje naršyklėje."
+        }
+      ],
+      "professionsLead": "Nežinote, kokias eilutes įrašyti į sąskaitą?",
+      "professionsLink": "Sąskaitos pagal profesiją: tipinės eilutės, matavimo vienetai ir PVM"
     },
     "template": {
       "documentType": "Dokumento tipas",
@@ -11498,6 +11588,224 @@
               ]
             }
           }
+        },
+        "professions": {
+          "name": "Sąskaitos pagal profesiją",
+          "title": "Sąskaitos pagal profesiją: eilutės, vienetai ir PVM 15 sričių",
+          "description": "Už ką sąskaitas paprastai išrašo programuotojas, stalius, elektrikas, buhalteris ar kirpėjas: tipinės eilutės su vienetais, avansai ir pastabos apie PVM. Sukurkite sąskaitą vienu paspaudimu.",
+          "lead": "Tipinės eilutės su vienetais, kaip paprastai mokami avansai ir kuo skiriasi PVM taisyklės skirtingose srityse. Mygtukas prie kiekvienos srities atidaro sąskaitų generatorių su jau užpildytomis eilutėmis, jums lieka įrašyti kainas.",
+          "keywords": "sąskaitos pagal profesiją sąskaita programuotojui sąskaita dizaineriui sąskaita staliui sąskaita elektrikui sąskaita santechnikui sąskaita statybininkui sąskaita buhalteriui sąskaita fotografui sąskaita vertėjui sąskaita kirpėjui sąskaita korepetitoriui sąskaitos eilutės matavimo vienetai atvirkštinis apmokestinimas statyba",
+          "officialSource": "Your Europe: PVM tarpvalstybinėje prekyboje ES",
+          "disclaimer": "Ši apžvalga yra bendro pobūdžio ir nėra mokesčių konsultacija. Dėl konkretaus darbo taisykles pasitikrinkite savo mokesčių inspekcijoje arba pas mokesčių konsultantą.",
+          "howTitle": "Kaip naudotis šia apžvalga",
+          "how": "Prie kiekvienos srities rasite eilutes, kurios dažniausiai būna jos sąskaitose, ir vienetus, kuriais jos skaičiuojamos. Mygtukas Sukurti sąskaitą atidaro generatorių be paskyros su šiomis eilutėmis. Įrašykite kainas ir kiekius pagal atliktą darbą.",
+          "rules": {
+            "cz": "Pastabos apie PVM skirtos įmonėms Čekijoje. Čekijos PVM tarifai: {rates}.",
+            "sk": "Pastabos apie PVM skirtos įmonėms Slovakijoje. Slovakijos PVM tarifai: {rates}.",
+            "intl": "Pastabos apie PVM yra bendro pobūdžio. Tarifai ir atleidimo nuo mokesčio atvejai įvairiose šalyse skiriasi, todėl pasitikrinkite juos šalyje, kurioje vykdote veiklą."
+          },
+          "listTitle": "Sritys",
+          "itemsLabel": "Tipinės eilutės",
+          "depositLabel": "Avansai",
+          "button": "Sukurti sąskaitą",
+          "units": {
+            "hour": "val.",
+            "piece": "vnt.",
+            "m2": "m²",
+            "km": "km",
+            "month": "mėn.",
+            "page": "psl."
+          },
+          "noteTitles": {
+            "reverseCharge": "Atvirkštinis apmokestinimas",
+            "education": "Švietimas ir PVM",
+            "cash": "Mokėjimai vietoje",
+            "license": "Licencija",
+            "euServices": "Pirkėjai kitose ES šalyse",
+            "oss": "Prekyba vartotojams ES"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Jei esate PVM mokėtojas ir atliekate statybos ar montavimo darbus (CZ-CPA nuo 41 iki 43) kitam Čekijos PVM mokėtojui, sąskaitą išrašote be PVM, o mokestį apskaičiuoja pirkėjas. Namų ūkiams ir PVM nemokantiems asmenims sąskaita išrašoma su PVM.",
+              "sk": "Jei esate PVM mokėtojas ir atliekate statybos darbus kitam Slovakijos PVM mokėtojui, sąskaitai taikomas atvirkštinis apmokestinimas, o PVM apskaičiuoja pirkėjas. Privatiems asmenims ir PVM nemokantiems asmenims sąskaita išrašoma su PVM."
+            },
+            "education": {
+              "cz": "Čekijos PVM įstatymo 57 straipsnis nuo mokesčio daugiausia atleidžia mokyklas, universitetus ir akredituotą perkvalifikavimą. Už privačias pamokas, kursus ir koučingą PVM mokėtojas paprastai išrašo sąskaitą su PVM."
+            },
+            "cash": {
+              "cz": "Kai pirkėjas jums moka vietoje grynaisiais arba kortele, nuo 2027 m. sausio 1 d. mokėjimą registruojate EET 2.0, nebent jums taikoma išimtis. Pavedimu iš namų ar biuro apmokėta sąskaita neregistruojama.",
+              "sk": "Kai pirkėjas apmoka sąskaitą grynaisiais arba kortele, mokėjimą registruojate kasos sistemoje e-kasa klient. Pavedimas į jūsų sąskaitą ne prekybos vietoje eKasa sistemoje neregistruojamas."
+            },
+            "license": {
+              "all": "Jei pirkėjui suteikiate ir teisę naudotis kūriniu, sąskaitoje nurodykite, ką apima licencija ir kokiam laikotarpiui, arba nurodykite sutartį, kurioje tai nustatyta."
+            },
+            "euServices": {
+              "cz": "Už paslaugą įmonei kitoje ES šalyje sąskaita išrašoma be Čekijos PVM, o mokestį apskaičiuoja pirkėjas. Jei nesate PVM mokėtojas, dėl to tampate identifikuotu asmeniu.",
+              "sk": "Už paslaugą įmonei kitoje ES šalyje sąskaita išrašoma be Slovakijos PVM, o mokestį apskaičiuoja pirkėjas. Jei nesate PVM mokėtojas, pirmiausia turite įsiregistruoti pagal PVM įstatymo 7a straipsnį.",
+              "intl": "Jei jūsų įmonė yra ES, už paslaugą įmonei kitoje ES šalyje sąskaita paprastai išrašoma be PVM, o pirkėjas sumoka PVM savo šalyje (atvirkštinis apmokestinimas)."
+            },
+            "oss": {
+              "all": "Jei parduodate prekes iš vienos ES šalies vartotojams kitose ES šalyse ir šie pardavimai kartu su telekomunikacijų, transliavimo ir elektroninėmis paslaugomis einamaisiais arba praėjusiais kalendoriniais metais viršija 10 000 EUR be PVM, taikote pirkėjo šalies PVM. Jį galite deklaruoti per One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Europos Komisija)",
+            "oss": "Europos Komisija: One-Stop-Shop",
+            "eet": "eet.gov.cz: kas turi registruoti pardavimus (čekų kalba)",
+            "ekasa": "Slovakijos finansų administracija: sąskaitų apmokėjimas ir e-kasa (slovakų kalba)",
+            "identified": "Identifikuoto asmens sąskaitos šablonas"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Programuotojas ir IT",
+              "items": [
+                "Programinės įrangos kūrimas",
+                "Konsultacijos",
+                "Svetainės priežiūra ir talpinimas"
+              ],
+              "deposit": "Už projektus sąskaitos dažnai išrašomos etapais, už ilgalaikį darbą kas mėnesį pagal dirbtas valandas. Didesnis projektas paprastai pradedamas avansu."
+            },
+            "graphic-designer": {
+              "name": "Grafikos dizaineris",
+              "items": [
+                "Logotipo dizainas",
+                "Dizaino darbai",
+                "Licencija naudoti kūrinį"
+              ],
+              "deposit": "Įprasta prieš pradedant darbą sumokėti dalies kainos avansą, o sąskaita už likutį išrašoma perduodant failus."
+            },
+            "carpenter": {
+              "name": "Stalius",
+              "items": [
+                "Baldai pagal užsakymą",
+                "Montavimas",
+                "Atvykimas"
+              ],
+              "deposit": "Avansas už medžiagas paprastai imamas užsakant, likutis po montavimo."
+            },
+            "electrician": {
+              "name": "Elektrikas",
+              "items": [
+                "Elektros darbai",
+                "Medžiagos",
+                "Elektros instaliacijos patikra",
+                "Atvykimas"
+              ],
+              "deposit": "Už smulkius remontus sąskaita išrašoma juos atlikus, didesni darbai dažnai pradedami avansu už medžiagas."
+            },
+            "plumber": {
+              "name": "Santechnikas",
+              "items": [
+                "Santechnikos darbai",
+                "Medžiagos",
+                "Atvykimas"
+              ],
+              "deposit": "Už smulkius remontus sumokama juos atlikus, dažnai vietoje. Renovacija paprastai pradedama avansu už medžiagas."
+            },
+            "builder": {
+              "name": "Statybininkas",
+              "items": [
+                "Mūro darbai",
+                "Plytelių klijavimas",
+                "Darbas",
+                "Medžiagos"
+              ],
+              "deposit": "Už didesnius darbus sąskaitos išrašomos pagal darbų eigą, dažnai kas mėnesį, imant avansą už medžiagas."
+            },
+            "accountant": {
+              "name": "Buhalteris",
+              "items": [
+                "Buhalterinė apskaita",
+                "Mokesčių deklaracija",
+                "Darbo užmokesčio apskaita"
+              ],
+              "deposit": "Už buhalterinę apskaitą sąskaita išrašoma kas mėnesį arba kas ketvirtį, už mokesčių deklaraciją vienkartinai."
+            },
+            "photographer": {
+              "name": "Fotografas",
+              "items": [
+                "Fotosesija",
+                "Nuotraukų apdorojimas",
+                "Licencija naudoti nuotraukas"
+              ],
+              "deposit": "Įprasta sumokėti avansą rezervuojant datą, o likutį perduodant nuotraukas."
+            },
+            "translator": {
+              "name": "Vertėjas raštu ir žodžiu",
+              "items": [
+                "Vertimas raštu",
+                "Vertimas žodžiu",
+                "Korektūra"
+              ],
+              "deposit": "Už vertimus sąskaita išrašoma juos perdavus, už didelius darbus dalimis. Vertimas žodžiu dažnai apmokamas už kiekvieną pradėtą valandą."
+            },
+            "hairdresser-beautician": {
+              "name": "Kirpėjas ir kosmetologas",
+              "items": [
+                "Kirpimas ir plaukų džiovinimas",
+                "Veido procedūra",
+                "Plaukų ir odos priežiūros priemonės"
+              ],
+              "deposit": "Klientai sumoka iškart po paslaugos. Sąskaitos dažniausiai išrašomos įmonėms, pavyzdžiui, už dovanų kuponus ar paslaugas darbuotojams."
+            },
+            "tutor-coach": {
+              "name": "Korepetitorius ir koučeris",
+              "items": [
+                "Pamoka",
+                "Koučingo sesija",
+                "Kurso medžiaga"
+              ],
+              "deposit": "Už kursus mokama iš anksto, visa suma arba kas mėnesį. Įmonėms sąskaita išrašoma po kurso arba kas mėnesį."
+            },
+            "copywriter": {
+              "name": "Tekstų kūrėjas ir rinkodara",
+              "items": [
+                "Straipsnis",
+                "Socialinių tinklų administravimas",
+                "Konsultacijos"
+              ],
+              "deposit": "Už socialinių tinklų administravimą sąskaita išrašoma kaip mėnesinis mokestis, už pavienius tekstus juos perdavus."
+            },
+            "transport": {
+              "name": "Pervežimai ir perkraustymas",
+              "items": [
+                "Pervežimas",
+                "Pakrovimas ir iškrovimas",
+                "Atliekų išvežimas"
+              ],
+              "deposit": "Už pervežimą sąskaita išrašoma jį atlikus, nuolatiniams klientams kartą per mėnesį už viską kartu."
+            },
+            "cleaning": {
+              "name": "Valymas",
+              "items": [
+                "Biuro valymas",
+                "Langų valymas",
+                "Reguliarus valymas"
+              ],
+              "deposit": "Už reguliarų valymą sąskaita išrašoma kaip mėnesinis mokestis, už vienkartinį valymą jį atlikus."
+            },
+            "online-shop": {
+              "name": "Elektroninė parduotuvė ir pardavėjas",
+              "items": [
+                "Prekės",
+                "Siuntimas ir pakavimas",
+                "Dovanų pakavimas"
+              ],
+              "deposit": "Pirkėjai paprastai moka iš anksto arba atsiskaito atsiimdami prekę ir kartu su preke gauna kvitą arba sąskaitą."
+            }
+          },
+          "depositsTitle": "Avansai ir išankstinės sąskaitos",
+          "deposits": "Prieš pradėdami darbą paprastai norite gauti avansą. Avanso prašoma išankstine sąskaita, o atlikę darbą išrašote įprastą sąskaitą faktūrą ir joje atskaitote avansą.",
+          "proformaLink": "Išankstinės sąskaitos šablonas ir kaip jį naudoti"
+        },
+        "eet": {
+          "name": "EET 2.0 nuo 2027 m.",
+          "title": "EET 2.0 nuo 2027 m. sausio 1 d.: kas registruojama ir ką tai reiškia sąskaitoms",
+          "description": "Čekijos EET 2.0 pradedama taikyti 2027 m. sausio 1 d. Registruojami tik mokėjimai vietoje, grynaisiais visada. Pavedimu iš namų apmokėta sąskaita neregistruojama.",
+          "lead": "Čekijos pardavimų registravimo sistema EET 2.0 pradedama taikyti 2027 m. sausio 1 d. pagal įstatymą Nr. 180/2026 Sb. Registruojami tik mokėjimai vietoje, todėl nuotoliniu būdu pavedimu apmokėtos sąskaitos į ją nepatenka.",
+          "keywords": "eet 2.0 eet 2027 čekijos pardavimų registravimas pavedimu apmokėta sąskaita mokėjimas vietoje moje eet eet off grynieji kortelė",
+          "officialSource": "eet.gov.cz: kas turi registruoti pardavimus (čekų kalba)",
+          "disclaimer": "Šiame tekste apibendrinama tai, ką Čekijos finansų administracija skelbia svetainėje eet.gov.cz, ir tai nėra mokesčių konsultacija. Išsami informacija ir išimtys pateikiamos svetainėje eet.gov.cz."
         }
       }
     },

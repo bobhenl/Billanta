@@ -8382,28 +8382,118 @@
     },
     "faq": {
       "title": "Perguntas",
-      "items": [
+      "cz": [
         {
-          "q": "Criar a fatura é mesmo grátis?",
-          "a": "Sim. Preenche a fatura e descarrega-a em PDF sem registo, sem e-mail e sem custos."
+          "q": "Preciso de uma conta para fazer uma fatura?",
+          "a": "Não. Preencha a fatura e descarregue-a em PDF sem se registar, sem endereço de e-mail e sem iniciar sessão."
         },
         {
-          "q": "Guardam os dados da fatura?",
-          "a": "Não. Geramos o PDF e nada dele fica no servidor. Só o seu navegador guarda as faturas que descarregou, para que as possa passar para uma conta – elimine-as com Esquecê-las; caso contrário, desaparecem ao fim de 90 dias. Se vier a precisar da fatura outra vez, guarde o PDF ou crie uma conta."
+          "q": "É mesmo gratuito? Há algum limite?",
+          "a": "Sim, é gratuito e não há um número fixo de faturas. Para travar bots, apenas limitamos quantas faturas uma ligação pode fazer em poucos minutos, e o preenchimento com IA tem um limite diário."
         },
         {
-          "q": "A fatura terá um código QR de pagamento?",
-          "a": "Sim, se preencher uma conta bancária. Uma conta checa recebe um código QR Platba e um IBAN eslovaco recebe PAY by square, que os bancos eslovacos leem."
+          "q": "Uma fatura feita no gerador é válida?",
+          "a": "Sim, se tiver os dados obrigatórios. Uma fatura checa tem de indicar o nome, a sede e o IČO do fornecedor (e a inscrição no registo comercial, se estiver inscrito), o cliente, um número, a data de emissão, a descrição e o valor. Um sujeito passivo de IVA acrescenta ainda os dois números DIČ, a data da operação tributável e a base tributável, a taxa e o valor do imposto. O formulário assinala os campos obrigatórios com um asterisco."
         },
         {
-          "q": "Funciona para sujeitos passivos de IVA e para a Eslováquia?",
-          "a": "Sim. Trata faturas de sujeitos passivos de IVA e de não sujeitos, em checo, eslovaco ou inglês. Uma empresa checa é carregada do ARES pelo número de empresa; um cliente eslovaco é preenchido manualmente."
+          "q": "Não sou sujeito passivo de IVA. O que muda na fatura?",
+          "a": "No início escolhe se é sujeito passivo de IVA. Se não for, o formulário esconde as taxas de IVA e a fatura indica que não é sujeito passivo de IVA. Um sujeito passivo escolhe uma taxa para cada linha e pode usar a autoliquidação nacional."
         },
         {
-          "q": "Quando compensa ter uma conta?",
-          "a": "Quando fatura com regularidade. Uma conta mantém a série de numeração, regista os pagamentos, ajuda com os lembretes e exporta as faturas para ISDOC para o seu contabilista. O plano Free inclui 10 documentos por mês."
+          "q": "A fatura terá um código QR para pagamento?",
+          "a": "Sim, assim que indicar uma conta bancária. A fatura recebe um código QR Platba que as apps bancárias checas leem. Com um IBAN eslovaco, é PAY by square."
+        },
+        {
+          "q": "Os dados das empresas são preenchidos automaticamente?",
+          "a": "Sim. Escreva um IČO ou um nome e preenchemos o fornecedor e o cliente a partir do ARES. As empresas eslovacas vêm do Registo de Pessoas Coletivas (RPO), e os números de IVA da UE são verificados no VIES."
+        },
+        {
+          "q": "Posso descarregar a fatura em ISDOC?",
+          "a": "O gerador sem conta cria um PDF. O ISDOC para software de contabilidade exporta-se a partir de uma conta, incluindo o plano Free."
+        },
+        {
+          "q": "Onde ficam os meus dados e onde volto a encontrar a fatura?",
+          "a": "Nada fica no nosso servidor: criamos o PDF e esquecemo-lo. Uma fatura por terminar fica apenas neste navegador, durante 3 dias. O navegador guarda as faturas descarregadas (as últimas 20) durante 90 dias, na secção «As minhas faturas neste navegador». Num computador partilhado, apague-as com Esquecer. O texto para o preenchimento com IA é processado pelo nosso fornecedor de IA, e não o guardamos."
+        },
+        {
+          "q": "Tenho de registar no EET 2.0 uma fatura paga por transferência bancária?",
+          "a": "Não. O EET 2.0 começa a 1 de janeiro de 2027 e abrange apenas pagamentos feitos presencialmente, e os pagamentos em numerário sempre. Uma transferência que o cliente faz de casa ou do escritório para pagar uma fatura não é registada. Se pagar a fatura no local em numerário ou com cartão, regista o pagamento, desde que o EET se aplique a si."
+        },
+        {
+          "q": "Posso guardar a fatura ou enviá-la por e-mail?",
+          "a": "Sem conta, descarrega o PDF e envia-o por si. Com uma conta gratuita (10 documentos por mês), envia-a por e-mail diretamente da aplicação, guarda os seus clientes e séries de numeração, e transferimos as faturas que fez neste navegador."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Preciso de uma conta para fazer uma fatura?",
+          "a": "Não. Preencha a fatura e descarregue-a em PDF sem se registar, sem endereço de e-mail e sem iniciar sessão."
+        },
+        {
+          "q": "É mesmo gratuito? Há algum limite?",
+          "a": "Sim, é gratuito e não há um número fixo de faturas. Para travar bots, apenas limitamos quantas faturas uma ligação pode fazer em poucos minutos, e o preenchimento com IA tem um limite diário."
+        },
+        {
+          "q": "Uma fatura feita no gerador é válida?",
+          "a": "Sim, se tiver os dados obrigatórios. Uma fatura eslovaca tem de indicar a firma, a sede e o IČO do fornecedor, a inscrição no registo, o cliente, um número, a data de emissão, a descrição e o valor. Um sujeito passivo de IVA acrescenta ainda os dois números IČ DPH, a data da entrega e a base tributável, a taxa e o valor do IVA. O formulário assinala os campos obrigatórios com um asterisco."
+        },
+        {
+          "q": "Não sou sujeito passivo de IVA. O que muda na fatura?",
+          "a": "No início escolhe se é sujeito passivo de IVA. Se não for, o formulário esconde as taxas de IVA e a fatura indica que não é sujeito passivo de IVA. Um sujeito passivo escolhe uma taxa para cada linha e pode usar a autoliquidação nacional."
+        },
+        {
+          "q": "A fatura terá um código QR para pagamento?",
+          "a": "Sim, assim que indicar um IBAN. Com uma conta eslovaca, a fatura recebe um código PAY by square que as apps bancárias eslovacas leem. Com uma conta checa, é QR Platba."
+        },
+        {
+          "q": "Os dados das empresas são preenchidos automaticamente?",
+          "a": "Sim. Escreva um IČO ou um nome e preenchemos os dados a partir do Registo de Pessoas Coletivas (RPO). As empresas checas vêm do ARES, e os números de IVA da UE são verificados no VIES."
+        },
+        {
+          "q": "Posso descarregar a fatura em XML para software de contabilidade?",
+          "a": "O gerador sem conta cria um PDF. O ISDOC XML exporta-se a partir de uma conta, incluindo o plano Free."
+        },
+        {
+          "q": "Onde ficam os meus dados e onde volto a encontrar a fatura?",
+          "a": "Nada fica no nosso servidor: criamos o PDF e esquecemo-lo. Uma fatura por terminar fica apenas neste navegador, durante 3 dias. O navegador guarda as faturas descarregadas (as últimas 20) durante 90 dias, na secção «As minhas faturas neste navegador». Num computador partilhado, apague-as com Esquecer. O texto para o preenchimento com IA é processado pelo nosso fornecedor de IA, e não o guardamos."
+        },
+        {
+          "q": "Tenho de registar no eKasa o pagamento de uma fatura?",
+          "a": "Uma fatura paga por transferência de conta para conta fora do ponto de venda não é registada no eKasa. Se o cliente pagar a fatura em numerário ou com cartão, regista o pagamento na caixa registadora e-kasa klient."
+        },
+        {
+          "q": "Posso guardar a fatura ou enviá-la por e-mail?",
+          "a": "Sem conta, descarrega o PDF e envia-o por si. Com uma conta gratuita (10 documentos por mês), envia-a por e-mail diretamente da aplicação, guarda os seus clientes e séries de numeração, e transferimos as faturas que fez neste navegador."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Preciso de uma conta para fazer uma fatura?",
+          "a": "Não. Preencha a fatura e descarregue-a em PDF sem se registar, sem endereço de e-mail e sem iniciar sessão."
+        },
+        {
+          "q": "É mesmo gratuito? Há algum limite?",
+          "a": "Sim, é gratuito e não há um número fixo de faturas. Para travar bots, apenas limitamos quantas faturas uma ligação pode fazer em poucos minutos, e o preenchimento com IA tem um limite diário."
+        },
+        {
+          "q": "Uma fatura feita no gerador é válida?",
+          "a": "Sim, se tiver os dados que o seu país exige. Normalmente são o fornecedor e o cliente, o número e a data da fatura, a descrição e os valores e, para empresas registadas para efeitos de IVA, os números fiscais e o IVA. O formulário assinala os campos obrigatórios com um asterisco."
+        },
+        {
+          "q": "Não estou registado para efeitos de IVA. O que muda na fatura?",
+          "a": "No início escolhe se está registado para efeitos de IVA. Se não estiver, o formulário esconde as taxas de IVA. Se estiver, escolhe uma taxa para cada linha a partir da lista do país do fornecedor."
+        },
+        {
+          "q": "Onde ficam os meus dados e onde volto a encontrar a fatura?",
+          "a": "Nada fica no nosso servidor: criamos o PDF e esquecemo-lo. Uma fatura por terminar fica apenas neste navegador, durante 3 dias. O navegador guarda as faturas descarregadas (as últimas 20) durante 90 dias, na secção «As minhas faturas neste navegador». Num computador partilhado, apague-as com Esquecer. O texto para o preenchimento com IA é processado pelo nosso fornecedor de IA, e não o guardamos."
+        },
+        {
+          "q": "Posso guardar a fatura ou enviá-la por e-mail?",
+          "a": "Sem conta, descarrega o PDF e envia-o por si. Com uma conta gratuita, envia-a por e-mail diretamente da aplicação, guarda os seus clientes e séries de numeração, e transferimos as faturas que fez neste navegador."
+        }
+      ],
+      "professionsLead": "Não sabe que linhas pôr na fatura?",
+      "professionsLink": "Faturação por profissão: linhas habituais, unidades e IVA"
     },
     "template": {
       "documentType": "Tipo de documento",
@@ -10776,6 +10866,224 @@
             "partnerBody": "A partir de 2027, todas as empresas eslovacas têm de conseguir receber faturas eletrónicas. Partilhe o nosso guia com os seus clientes ou associados, com uma verificação rápida de se a obrigação se aplica a eles.",
             "cta": "Ler o guia"
           }
+        },
+        "professions": {
+          "name": "Faturação por profissão",
+          "title": "Faturação por profissão: linhas, unidades e IVA para 15 profissões",
+          "description": "O que um programador, carpinteiro, eletricista, contabilista ou cabeleireiro costuma faturar: linhas habituais com unidades, adiantamentos e notas sobre o IVA. Faça a fatura com um clique.",
+          "lead": "Linhas habituais com unidades, como costumam funcionar os adiantamentos e as regras de IVA que mudam de profissão para profissão. O botão junto a cada profissão abre o gerador de faturas com as linhas já preenchidas; só tem de acrescentar os preços.",
+          "keywords": "faturação por profissão fatura programador fatura designer fatura carpinteiro fatura eletricista fatura canalizador fatura empreiteiro fatura contabilista fatura fotógrafo fatura tradutor fatura cabeleireiro fatura explicador linhas da fatura unidades autoliquidação construção",
+          "officialSource": "Your Europe: IVA no comércio transfronteiriço na UE",
+          "disclaimer": "Esta visão geral é genérica e não constitui aconselhamento fiscal. Para um trabalho concreto, confirme as regras junto da autoridade tributária ou de um consultor fiscal.",
+          "howTitle": "Como usar esta visão geral",
+          "how": "Para cada profissão encontra as linhas que mais aparecem nas suas faturas e as unidades em que são cobradas. O botão Fazer fatura abre o gerador, sem conta, com essas linhas. Acrescente preços e quantidades de acordo com o trabalho.",
+          "rules": {
+            "cz": "As notas sobre o IVA são para empresas na Chéquia. Taxas de IVA checas: {rates}.",
+            "sk": "As notas sobre o IVA são para empresas na Eslováquia. Taxas de IVA eslovacas: {rates}.",
+            "intl": "As notas sobre o IVA são genéricas. As taxas e isenções variam de país para país, por isso confirme-as para o país onde exerce a atividade."
+          },
+          "listTitle": "Profissões",
+          "itemsLabel": "Linhas habituais",
+          "depositLabel": "Adiantamentos",
+          "button": "Fazer fatura",
+          "units": {
+            "hour": "h",
+            "piece": "un.",
+            "m2": "m²",
+            "km": "km",
+            "month": "mês",
+            "page": "pág."
+          },
+          "noteTitles": {
+            "reverseCharge": "Autoliquidação",
+            "education": "Ensino e IVA",
+            "cash": "Pagamentos no local",
+            "license": "Licença",
+            "euServices": "Clientes noutros países da UE",
+            "oss": "Vendas a consumidores na UE"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Se for sujeito passivo de IVA e fizer obras de construção ou montagem (CZ-CPA 41 a 43) para outro sujeito passivo de IVA checo, fatura sem IVA e é o cliente que liquida o imposto. Particulares e não sujeitos passivos são faturados com IVA.",
+              "sk": "Se for sujeito passivo de IVA e fornecer obras de construção a outro sujeito passivo de IVA eslovaco, a fatura fica sujeita a autoliquidação e é o cliente que liquida o IVA. Particulares e não sujeitos passivos são faturados com IVA."
+            },
+            "education": {
+              "cz": "O artigo 57.º da lei checa do IVA isenta sobretudo escolas, universidades e requalificação profissional acreditada. Explicações particulares, cursos e coaching são normalmente faturados com IVA por um sujeito passivo."
+            },
+            "cash": {
+              "cz": "Quando um cliente lhe paga presencialmente em numerário ou com cartão, a partir de 1 de janeiro de 2027 regista o pagamento no EET 2.0, salvo se tiver direito a uma isenção. Uma fatura paga por transferência a partir de casa ou do escritório não é registada.",
+              "sk": "Quando um cliente paga uma fatura em numerário ou com cartão, regista o pagamento na caixa registadora e-kasa klient. Uma transferência para a sua conta fora do ponto de venda não é registada no eKasa."
+            },
+            "license": {
+              "all": "Se também der ao cliente o direito de usar a obra, indique na fatura o que a licença abrange e por quanto tempo, ou remeta para o contrato que o define."
+            },
+            "euServices": {
+              "cz": "Um serviço prestado a uma empresa noutro país da UE é faturado sem IVA checo e é o cliente que liquida o imposto. Se não for sujeito passivo de IVA, isto torna-o uma pessoa identificada.",
+              "sk": "Um serviço prestado a uma empresa noutro país da UE é faturado sem IVA eslovaco e é o cliente que liquida o imposto. Se não for sujeito passivo de IVA, tem de se registar primeiro ao abrigo do artigo 7.º-A da lei do IVA.",
+              "intl": "Se a sua empresa estiver na UE, um serviço prestado a uma empresa noutro país da UE é normalmente faturado sem IVA e o cliente paga o IVA no seu próprio país (autoliquidação)."
+            },
+            "oss": {
+              "all": "Se vender bens de um país da UE a consumidores noutros países da UE, e essas vendas, juntamente com serviços de telecomunicações, radiodifusão e serviços eletrónicos, ultrapassarem 10 000 euros sem IVA no ano corrente ou no ano anterior, cobra o IVA do país do cliente. Pode declará-lo através do One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Comissão Europeia)",
+            "oss": "Comissão Europeia: One-Stop-Shop",
+            "eet": "eet.gov.cz: quem tem de registar as vendas (em checo)",
+            "ekasa": "Administração Financeira da Eslováquia: pagamentos de faturas e e-kasa (em eslovaco)",
+            "identified": "Modelo de fatura para pessoa identificada"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Programador e TI",
+              "items": [
+                "Desenvolvimento de software",
+                "Consultoria",
+                "Manutenção e alojamento de sites"
+              ],
+              "deposit": "Os projetos são muitas vezes faturados por fases, e o trabalho de longo prazo todos os meses pelas horas trabalhadas. Um projeto maior costuma começar com um adiantamento."
+            },
+            "graphic-designer": {
+              "name": "Designer gráfico",
+              "items": [
+                "Criação de logótipo",
+                "Trabalho de design",
+                "Licença de utilização da obra"
+              ],
+              "deposit": "É habitual um adiantamento de parte do preço antes de começar o trabalho; o resto é faturado na entrega dos ficheiros."
+            },
+            "carpenter": {
+              "name": "Carpinteiro",
+              "items": [
+                "Mobiliário por medida",
+                "Montagem",
+                "Deslocação"
+              ],
+              "deposit": "Normalmente pede-se um adiantamento para materiais com a encomenda e o restante depois da montagem."
+            },
+            "electrician": {
+              "name": "Eletricista",
+              "items": [
+                "Trabalhos de eletricidade",
+                "Materiais",
+                "Inspeção da instalação elétrica",
+                "Deslocação"
+              ],
+              "deposit": "Pequenas reparações são faturadas quando concluídas; trabalhos maiores começam muitas vezes com um adiantamento para materiais."
+            },
+            "plumber": {
+              "name": "Canalizador",
+              "items": [
+                "Trabalhos de canalização",
+                "Materiais",
+                "Deslocação"
+              ],
+              "deposit": "Pequenas reparações são pagas quando concluídas, muitas vezes no local. As remodelações costumam começar com um adiantamento para materiais."
+            },
+            "builder": {
+              "name": "Empreiteiro",
+              "items": [
+                "Trabalhos de alvenaria",
+                "Assentamento de azulejos",
+                "Mão de obra",
+                "Materiais"
+              ],
+              "deposit": "Obras maiores são faturadas à medida que avançam, muitas vezes todos os meses, com um adiantamento para materiais."
+            },
+            "accountant": {
+              "name": "Contabilista",
+              "items": [
+                "Contabilidade",
+                "Declaração de impostos",
+                "Processamento salarial"
+              ],
+              "deposit": "A contabilidade é faturada todos os meses ou todos os trimestres, a declaração de impostos de uma só vez."
+            },
+            "photographer": {
+              "name": "Fotógrafo",
+              "items": [
+                "Sessão fotográfica",
+                "Edição de fotografias",
+                "Licença de utilização das fotografias"
+              ],
+              "deposit": "É habitual um adiantamento ao reservar a data e o restante na entrega das fotografias."
+            },
+            "translator": {
+              "name": "Tradutor e intérprete",
+              "items": [
+                "Tradução",
+                "Interpretação",
+                "Revisão"
+              ],
+              "deposit": "As traduções são faturadas na entrega, os trabalhos grandes por partes. A interpretação é muitas vezes cobrada por hora iniciada."
+            },
+            "hairdresser-beautician": {
+              "name": "Cabeleireiro e esteticista",
+              "items": [
+                "Corte e brushing",
+                "Tratamento de rosto",
+                "Produtos para cabelo e pele"
+              ],
+              "deposit": "Os clientes pagam logo a seguir ao serviço. As faturas são sobretudo para empresas, por exemplo para vales de oferta ou serviços para os funcionários."
+            },
+            "tutor-coach": {
+              "name": "Explicador e coach",
+              "items": [
+                "Aula",
+                "Sessão de coaching",
+                "Materiais do curso"
+              ],
+              "deposit": "Os cursos são pagos antecipadamente, de uma vez ou mês a mês. As empresas são faturadas no fim do curso ou todos os meses."
+            },
+            "copywriter": {
+              "name": "Copywriter e marketing",
+              "items": [
+                "Artigo",
+                "Gestão de redes sociais",
+                "Consultoria"
+              ],
+              "deposit": "A gestão de redes sociais é faturada como uma mensalidade, os textos avulsos na entrega."
+            },
+            "transport": {
+              "name": "Transportes e mudanças",
+              "items": [
+                "Transporte",
+                "Carga e descarga",
+                "Remoção de resíduos"
+              ],
+              "deposit": "O transporte é faturado quando concluído; os clientes habituais recebem uma fatura por mês com tudo."
+            },
+            "cleaning": {
+              "name": "Limpezas",
+              "items": [
+                "Limpeza de escritórios",
+                "Limpeza de vidros",
+                "Limpeza regular"
+              ],
+              "deposit": "A limpeza regular é faturada como uma mensalidade, a limpeza pontual quando concluída."
+            },
+            "online-shop": {
+              "name": "Loja online e vendedor",
+              "items": [
+                "Mercadoria",
+                "Envio e embalagem",
+                "Embrulho para oferta"
+              ],
+              "deposit": "Os clientes costumam pagar antecipadamente ou à cobrança e recebem o talão ou a fatura com a mercadoria."
+            }
+          },
+          "depositsTitle": "Adiantamentos e faturas pró-forma",
+          "deposits": "Normalmente quer receber um adiantamento antes de começar o trabalho. O adiantamento pede-se com uma fatura pró-forma e, quando o trabalho estiver concluído, emite uma fatura normal e desconta nela o adiantamento.",
+          "proformaLink": "Modelo de fatura pró-forma e como a usar"
+        },
+        "eet": {
+          "name": "EET 2.0 a partir de 2027",
+          "title": "EET 2.0 a partir de 1 de janeiro de 2027: o que é registado e o que muda nas faturas",
+          "description": "O EET 2.0 checo começa a 1 de janeiro de 2027. Só se registam pagamentos feitos presencialmente, e os pagamentos em numerário sempre. Uma fatura paga por transferência a partir de casa não é registada.",
+          "lead": "O registo de vendas checo EET 2.0 começa a 1 de janeiro de 2027, ao abrigo da Lei n.º 180/2026 Sb. Só se registam pagamentos presenciais, por isso as faturas pagas à distância por transferência ficam de fora.",
+          "keywords": "eet 2.0 eet 2027 registo de vendas chéquia fatura paga por transferência pagamento presencial moje eet eet off numerário cartão",
+          "officialSource": "eet.gov.cz: quem tem de registar as vendas (em checo)",
+          "disclaimer": "Este texto resume o que a Administração Financeira checa publica em eet.gov.cz e não constitui aconselhamento fiscal. Os pormenores e as isenções estão em eet.gov.cz."
         }
       }
     },

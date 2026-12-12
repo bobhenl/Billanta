@@ -8400,28 +8400,118 @@
     },
     "faq": {
       "title": "Kysymyksiä",
-      "items": [
+      "cz": [
         {
-          "q": "Onko laskun luominen todella ilmaista?",
-          "a": "Kyllä. Täytät laskun ja lataat sen PDF-tiedostona ilman rekisteröitymistä, sähköpostia tai maksua."
+          "q": "Tarvitsenko tilin laskun tekemiseen?",
+          "a": "Et. Täytä lasku ja lataa se PDF-tiedostona ilman rekisteröitymistä, sähköpostiosoitetta tai kirjautumista."
         },
         {
-          "q": "Tallennatteko laskun tiedot?",
-          "a": "Emme. Luomme PDF:n, eikä siitä jää mitään palvelimelle. Vain selaimesi säilyttää lataamasi laskut, jotta voit tuoda ne tilille – poista ne valinnalla Unohda ne, muuten ne poistuvat 90 päivän kuluttua. Jos tarvitset laskua myöhemmin, säilytä PDF tai luo tili."
+          "q": "Onko se todella ilmainen? Onko jokin raja?",
+          "a": "Kyllä, se on ilmainen, eikä laskujen määrää ole rajattu. Bottien estämiseksi rajoitamme vain sitä, montako laskua yhdestä yhteydestä voi tehdä muutaman minuutin aikana, ja tekoälytäytöllä on päiväkohtainen raja."
         },
         {
-          "q": "Onko laskussa QR-maksukoodi?",
-          "a": "Kyllä, kun täytät pankkitilin. Tšekkiläiselle tilille luodaan QR Platba -koodi ja slovakialaiselle IBANille PAY by square -koodi, jonka slovakialaiset pankit osaavat lukea."
+          "q": "Onko laskugeneraattorilla tehty lasku pätevä?",
+          "a": "Kyllä, jos siinä on vaaditut tiedot. Tšekkiläisessä laskussa on oltava myyjän nimi, kotipaikan osoite ja IČO (sekä kaupparekisterimerkintä, jos myyjä on rekisterissä), ostaja, numero, laskun päivämäärä, kuvaus ja summa. Arvonlisäverovelvollinen lisää vielä molemmat DIČ-numerot, verollisen myynnin päivämäärän sekä veron perusteen, verokannan ja veron määrän. Lomake merkitsee pakolliset kentät tähdellä."
         },
         {
-          "q": "Toimiiko se ALV-velvollisille ja Slovakiassa?",
-          "a": "Kyllä. Se hoitaa sekä ALV-velvollisten että muiden laskut tšekiksi, slovakiksi tai englanniksi. Tšekkiläinen yritys haetaan ARES-rekisteristä sen tunnuksella; slovakialaisen asiakkaan tiedot täytetään käsin."
+          "q": "En ole arvonlisäverovelvollinen. Miten lasku eroaa?",
+          "a": "Valitset alussa, oletko arvonlisäverovelvollinen. Jos et ole, lomake piilottaa ALV-kannat ja laskussa lukee, ettet ole arvonlisäverovelvollinen. Arvonlisäverovelvollinen valitsee verokannan jokaiselle riville ja voi käyttää kotimaista käännettyä verovelvollisuutta."
         },
         {
-          "q": "Milloin tili kannattaa?",
-          "a": "Kun laskutat säännöllisesti. Tili pitää numerosarjan, kirjaa maksut, auttaa muistutuksissa ja vie laskut ISDOC-muotoon kirjanpitäjällesi. Free-paketti sisältää 10 asiakirjaa kuukaudessa."
+          "q": "Tuleeko laskuun QR-maksukoodi?",
+          "a": "Kyllä, kun syötät pankkitilin. Laskuun tulee QR Platba -koodi, jonka tšekkiläiset pankkisovellukset lukevat. Slovakialaisella IBANilla se on PAY by square."
+        },
+        {
+          "q": "Täytetäänkö yritystiedot automaattisesti?",
+          "a": "Kyllä. Kirjoita IČO tai nimi, niin täytämme myyjän ja ostajan tiedot ARESista. Slovakialaisten yritysten tiedot haetaan oikeushenkilörekisteristä (RPO), ja EU:n ALV-numerot tarkistetaan VIES-järjestelmästä."
+        },
+        {
+          "q": "Voinko ladata laskun ISDOC-muodossa?",
+          "a": "Laskugeneraattori ilman tiliä tekee PDF:n. ISDOC kirjanpito-ohjelmia varten viedään tililtä, myös Free-paketissa."
+        },
+        {
+          "q": "Missä tietoni ovat ja mistä löydän laskun uudelleen?",
+          "a": "Palvelimellemme ei jää mitään: luomme PDF:n ja unohdamme sen. Keskeneräinen lasku säilyy vain tässä selaimessa 3 päivää. Selain säilyttää ladatut laskut (viimeiset 20) 90 päivää kohdassa ”Laskuni tässä selaimessa”. Yhteiskäyttöisellä tietokoneella poista ne painikkeella Unohda ne. Tekoälytäyttöön syötetyn tekstin käsittelee tekoälypalvelumme tarjoaja, emmekä tallenna sitä."
+        },
+        {
+          "q": "Pitääkö tilisiirrolla maksettu lasku kirjata EET 2.0 -järjestelmään?",
+          "a": "Ei. EET 2.0 alkaa 1.1.2027 ja koskee vain paikan päällä tehtyjä maksuja, käteismaksuja aina. Tilisiirtoa, jonka asiakas tekee kotoa tai toimistolta laskun maksamiseksi, ei kirjata. Jos asiakas maksaa laskun paikan päällä käteisellä tai kortilla, kirjaat maksun, mikäli EET koskee sinua."
+        },
+        {
+          "q": "Voinko tallentaa laskun tai lähettää sen sähköpostilla?",
+          "a": "Ilman tiliä lataat PDF:n ja lähetät sen itse. Ilmaisella tilillä (10 asiakirjaa kuukaudessa) lähetät sen sähköpostilla suoraan sovelluksesta, tallennat asiakkaasi ja numerosarjasi, ja siirrämme tilille laskut, jotka olet tehnyt tässä selaimessa."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Tarvitsenko tilin laskun tekemiseen?",
+          "a": "Et. Täytä lasku ja lataa se PDF-tiedostona ilman rekisteröitymistä, sähköpostiosoitetta tai kirjautumista."
+        },
+        {
+          "q": "Onko se todella ilmainen? Onko jokin raja?",
+          "a": "Kyllä, se on ilmainen, eikä laskujen määrää ole rajattu. Bottien estämiseksi rajoitamme vain sitä, montako laskua yhdestä yhteydestä voi tehdä muutaman minuutin aikana, ja tekoälytäytöllä on päiväkohtainen raja."
+        },
+        {
+          "q": "Onko laskugeneraattorilla tehty lasku pätevä?",
+          "a": "Kyllä, jos siinä on vaaditut tiedot. Slovakialaisessa laskussa on oltava myyjän toiminimi, kotipaikan osoite ja IČO, rekisterimerkintä, ostaja, numero, laskun päivämäärä, kuvaus ja summa. Arvonlisäverovelvollinen lisää vielä molemmat IČ DPH -numerot, toimituspäivän sekä veron perusteen, verokannan ja arvonlisäveron määrän. Lomake merkitsee pakolliset kentät tähdellä."
+        },
+        {
+          "q": "En ole arvonlisäverovelvollinen. Miten lasku eroaa?",
+          "a": "Valitset alussa, oletko arvonlisäverovelvollinen. Jos et ole, lomake piilottaa ALV-kannat ja laskussa lukee, ettet ole arvonlisäverovelvollinen. Arvonlisäverovelvollinen valitsee verokannan jokaiselle riville ja voi käyttää kotimaista käännettyä verovelvollisuutta."
+        },
+        {
+          "q": "Tuleeko laskuun QR-maksukoodi?",
+          "a": "Kyllä, kun syötät IBANin. Slovakialaisella tilillä laskuun tulee PAY by square -koodi, jonka slovakialaiset pankkisovellukset lukevat. Tšekkiläisellä tilillä se on QR Platba."
+        },
+        {
+          "q": "Täytetäänkö yritystiedot automaattisesti?",
+          "a": "Kyllä. Kirjoita IČO tai nimi, niin täytämme tiedot oikeushenkilörekisteristä (RPO). Tšekkiläisten yritysten tiedot haetaan ARESista, ja EU:n ALV-numerot tarkistetaan VIES-järjestelmästä."
+        },
+        {
+          "q": "Voinko ladata laskun XML-muodossa kirjanpito-ohjelmaa varten?",
+          "a": "Laskugeneraattori ilman tiliä tekee PDF:n. ISDOC XML viedään tililtä, myös Free-paketissa."
+        },
+        {
+          "q": "Missä tietoni ovat ja mistä löydän laskun uudelleen?",
+          "a": "Palvelimellemme ei jää mitään: luomme PDF:n ja unohdamme sen. Keskeneräinen lasku säilyy vain tässä selaimessa 3 päivää. Selain säilyttää ladatut laskut (viimeiset 20) 90 päivää kohdassa ”Laskuni tässä selaimessa”. Yhteiskäyttöisellä tietokoneella poista ne painikkeella Unohda ne. Tekoälytäyttöön syötetyn tekstin käsittelee tekoälypalvelumme tarjoaja, emmekä tallenna sitä."
+        },
+        {
+          "q": "Pitääkö laskun maksu kirjata eKasaan?",
+          "a": "Laskua, joka maksetaan tilisiirtona tililtä tilille myyntipisteen ulkopuolella, ei kirjata eKasaan. Jos asiakas maksaa laskun käteisellä tai kortilla, kirjaat maksun e-kasa klient -kassajärjestelmään."
+        },
+        {
+          "q": "Voinko tallentaa laskun tai lähettää sen sähköpostilla?",
+          "a": "Ilman tiliä lataat PDF:n ja lähetät sen itse. Ilmaisella tilillä (10 asiakirjaa kuukaudessa) lähetät sen sähköpostilla suoraan sovelluksesta, tallennat asiakkaasi ja numerosarjasi, ja siirrämme tilille laskut, jotka olet tehnyt tässä selaimessa."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Tarvitsenko tilin laskun tekemiseen?",
+          "a": "Et. Täytä lasku ja lataa se PDF-tiedostona ilman rekisteröitymistä, sähköpostiosoitetta tai kirjautumista."
+        },
+        {
+          "q": "Onko se todella ilmainen? Onko jokin raja?",
+          "a": "Kyllä, se on ilmainen, eikä laskujen määrää ole rajattu. Bottien estämiseksi rajoitamme vain sitä, montako laskua yhdestä yhteydestä voi tehdä muutaman minuutin aikana, ja tekoälytäytöllä on päiväkohtainen raja."
+        },
+        {
+          "q": "Onko laskugeneraattorilla tehty lasku pätevä?",
+          "a": "Kyllä, jos siinä on maasi vaatimat tiedot. Yleensä ne ovat myyjä ja ostaja, laskun numero ja päivämäärä, kuvaus ja summat sekä ALV-rekisteröidyillä yrityksillä verotunnisteet ja arvonlisävero. Lomake merkitsee pakolliset kentät tähdellä."
+        },
+        {
+          "q": "En ole rekisteröitynyt arvonlisäverovelvolliseksi. Miten lasku eroaa?",
+          "a": "Valitset alussa, oletko rekisteröitynyt arvonlisäverovelvolliseksi. Jos et ole, lomake piilottaa ALV-kannat. Jos olet, valitset verokannan jokaiselle riville myyjän maan luettelosta."
+        },
+        {
+          "q": "Missä tietoni ovat ja mistä löydän laskun uudelleen?",
+          "a": "Palvelimellemme ei jää mitään: luomme PDF:n ja unohdamme sen. Keskeneräinen lasku säilyy vain tässä selaimessa 3 päivää. Selain säilyttää ladatut laskut (viimeiset 20) 90 päivää kohdassa ”Laskuni tässä selaimessa”. Yhteiskäyttöisellä tietokoneella poista ne painikkeella Unohda ne. Tekoälytäyttöön syötetyn tekstin käsittelee tekoälypalvelumme tarjoaja, emmekä tallenna sitä."
+        },
+        {
+          "q": "Voinko tallentaa laskun tai lähettää sen sähköpostilla?",
+          "a": "Ilman tiliä lataat PDF:n ja lähetät sen itse. Ilmaisella tilillä lähetät sen sähköpostilla suoraan sovelluksesta, tallennat asiakkaasi ja numerosarjasi, ja siirrämme tilille laskut, jotka olet tehnyt tässä selaimessa."
+        }
+      ],
+      "professionsLead": "Etkö ole varma, mitä rivejä laskuun laitetaan?",
+      "professionsLink": "Laskutus ammateittain: tyypilliset rivit, yksiköt ja ALV"
     },
     "template": {
       "documentType": "Asiakirjan tyyppi",
@@ -11522,6 +11612,224 @@
               ]
             }
           }
+        },
+        "professions": {
+          "name": "Laskutus ammateittain",
+          "title": "Laskutus ammateittain: rivit, yksiköt ja ALV 15 ammatille",
+          "description": "Mitä ohjelmistokehittäjä, puuseppä, sähköasentaja, kirjanpitäjä tai kampaaja yleensä laskuttaa: tyypilliset rivit yksiköineen, ennakkomaksut ja ALV-huomiot. Tee lasku yhdellä klikkauksella.",
+          "lead": "Tyypilliset rivit yksiköineen, miten ennakkomaksut yleensä toimivat ja ALV-säännöt, jotka vaihtelevat ammatista toiseen. Jokaisen ammatin vieressä oleva painike avaa laskugeneraattorin valmiiksi täytetyillä riveillä; sinä lisäät hinnat.",
+          "keywords": "laskutus ammateittain lasku ohjelmistokehittäjä lasku graafikko lasku puuseppä lasku sähköasentaja lasku putkiasentaja lasku rakentaja lasku kirjanpitäjä lasku valokuvaaja lasku kääntäjä lasku kampaaja lasku yksityisopettaja laskun rivit yksiköt käännetty verovelvollisuus rakentaminen",
+          "officialSource": "Your Europe: arvonlisävero rajat ylittävässä kaupassa EU:ssa",
+          "disclaimer": "Tämä katsaus on yleinen eikä ole veroneuvontaa. Tarkista yksittäisen työn säännöt verovirastosta tai veroneuvojalta.",
+          "howTitle": "Näin käytät katsausta",
+          "how": "Jokaisen ammatin kohdalta löydät rivit, jotka useimmin näkyvät sen laskuissa, ja yksiköt, joilla niitä laskutetaan. Tee lasku -painike avaa generaattorin ilman tiliä näillä riveillä. Lisää hinnat ja määrät työn mukaan.",
+          "rules": {
+            "cz": "ALV-huomiot koskevat Tšekissä toimivia yrityksiä. Tšekin ALV-kannat: {rates}.",
+            "sk": "ALV-huomiot koskevat Slovakiassa toimivia yrityksiä. Slovakian ALV-kannat: {rates}.",
+            "intl": "ALV-huomiot ovat yleisiä. Verokannat ja vapautukset vaihtelevat maittain, joten tarkista ne siitä maasta, jossa harjoitat liiketoimintaa."
+          },
+          "listTitle": "Ammatit",
+          "itemsLabel": "Tyypilliset rivit",
+          "depositLabel": "Ennakkomaksut",
+          "button": "Tee lasku",
+          "units": {
+            "hour": "h",
+            "piece": "kpl",
+            "m2": "m²",
+            "km": "km",
+            "month": "kk",
+            "page": "s."
+          },
+          "noteTitles": {
+            "reverseCharge": "Käännetty verovelvollisuus",
+            "education": "Koulutus ja ALV",
+            "cash": "Maksut paikan päällä",
+            "license": "Lisenssi",
+            "euServices": "Asiakkaat muissa EU-maissa",
+            "oss": "Myynti kuluttajille EU:ssa"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Jos olet arvonlisäverovelvollinen ja teet rakennus- tai asennustöitä (CZ-CPA 41–43) toiselle tšekkiläiselle arvonlisäverovelvolliselle, laskutat ilman arvonlisäveroa ja ostaja tilittää veron. Kotitalouksia ja muita kuin arvonlisäverovelvollisia laskutetaan arvonlisäverollisesti.",
+              "sk": "Jos olet arvonlisäverovelvollinen ja toimitat rakennustöitä toiselle slovakialaiselle arvonlisäverovelvolliselle, laskuun sovelletaan käännettyä verovelvollisuutta ja ostaja tilittää arvonlisäveron. Yksityishenkilöitä ja muita kuin arvonlisäverovelvollisia laskutetaan arvonlisäverollisesti."
+            },
+            "education": {
+              "cz": "Tšekin arvonlisäverolain 57 § vapauttaa verosta lähinnä koulut, yliopistot ja akkreditoidun uudelleenkoulutuksen. Yksityistunnit, kurssit ja valmennus laskutetaan arvonlisäverovelvollisen toimesta yleensä arvonlisäverollisina."
+            },
+            "cash": {
+              "cz": "Kun asiakas maksaa sinulle paikan päällä käteisellä tai kortilla, kirjaat maksun 1.1.2027 alkaen EET 2.0 -järjestelmään, ellei sinua koske jokin poikkeus. Laskua, joka maksetaan tilisiirtona kotoa tai toimistolta, ei kirjata.",
+              "sk": "Kun asiakas maksaa laskun käteisellä tai kortilla, kirjaat maksun e-kasa klient -kassajärjestelmään. Tilillesi tehtyä tilisiirtoa myyntipisteen ulkopuolella ei kirjata eKasaan."
+            },
+            "license": {
+              "all": "Jos annat asiakkaalle myös oikeuden käyttää teosta, kerro laskussa, mitä lisenssi kattaa ja kuinka pitkäksi aikaa, tai viittaa sopimukseen, jossa se on määritelty."
+            },
+            "euServices": {
+              "cz": "Palvelu yritykselle toisessa EU-maassa laskutetaan ilman Tšekin arvonlisäveroa, ja ostaja tilittää veron. Jos et ole arvonlisäverovelvollinen, sinusta tulee näin identifioitu henkilö.",
+              "sk": "Palvelu yritykselle toisessa EU-maassa laskutetaan ilman Slovakian arvonlisäveroa, ja ostaja tilittää veron. Jos et ole arvonlisäverovelvollinen, sinun on ensin rekisteröidyttävä arvonlisäverolain 7a §:n mukaisesti.",
+              "intl": "Jos yrityksesi on EU:ssa, palvelu yritykselle toisessa EU-maassa laskutetaan yleensä ilman arvonlisäveroa, ja ostaja maksaa arvonlisäveron omassa maassaan (käännetty verovelvollisuus)."
+            },
+            "oss": {
+              "all": "Jos myyt tavaroita yhdestä EU-maasta kuluttajille muissa EU-maissa ja tämä myynti yhdessä tele-, lähetys- ja sähköisten palvelujen kanssa ylittää 10 000 euroa ilman arvonlisäveroa kuluvana tai edellisenä vuonna, veloitat asiakkaan maan arvonlisäveron. Voit ilmoittaa sen One-Stop-Shopin (OSS) kautta."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Euroopan komissio)",
+            "oss": "Euroopan komissio: One-Stop-Shop",
+            "eet": "eet.gov.cz: kenen on kirjattava myynti (tšekiksi)",
+            "ekasa": "Slovakian finanssihallinto: laskujen maksut ja e-kasa (slovakiksi)",
+            "identified": "Laskupohja identifioidulle henkilölle"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Ohjelmistokehittäjä ja IT",
+              "items": [
+                "Ohjelmistokehitys",
+                "Konsultointi",
+                "Verkkosivuston ylläpito ja hosting"
+              ],
+              "deposit": "Projektit laskutetaan usein vaiheittain, pitkäaikainen työ kuukausittain tehtyjen tuntien mukaan. Isompi projekti alkaa yleensä ennakkomaksulla."
+            },
+            "graphic-designer": {
+              "name": "Graafinen suunnittelija",
+              "items": [
+                "Logosuunnittelu",
+                "Suunnittelutyö",
+                "Teoksen käyttölisenssi"
+              ],
+              "deposit": "Ennakkomaksu osasta hintaa ennen työn alkua on tavallinen; loput laskutetaan, kun tiedostot luovutetaan."
+            },
+            "carpenter": {
+              "name": "Puuseppä",
+              "items": [
+                "Mittatilaushuonekalut",
+                "Asennus",
+                "Matkakulut"
+              ],
+              "deposit": "Materiaaleista otetaan yleensä ennakkomaksu tilauksen yhteydessä, loppuosa asennuksen jälkeen."
+            },
+            "electrician": {
+              "name": "Sähköasentaja",
+              "items": [
+                "Sähkötyöt",
+                "Materiaalit",
+                "Sähkötarkastus",
+                "Matkakulut"
+              ],
+              "deposit": "Pienet korjaukset laskutetaan valmistuttuaan; isommat työt alkavat usein materiaalien ennakkomaksulla."
+            },
+            "plumber": {
+              "name": "Putkiasentaja",
+              "items": [
+                "LVI-työt",
+                "Materiaalit",
+                "Matkakulut"
+              ],
+              "deposit": "Pienet korjaukset maksetaan valmistuttuaan, usein paikan päällä. Remontit alkavat yleensä materiaalien ennakkomaksulla."
+            },
+            "builder": {
+              "name": "Rakentaja",
+              "items": [
+                "Muuraustyöt",
+                "Laatoitus",
+                "Työ",
+                "Materiaalit"
+              ],
+              "deposit": "Isommat työt laskutetaan työn edetessä, usein kuukausittain, ja materiaaleista otetaan ennakkomaksu."
+            },
+            "accountant": {
+              "name": "Kirjanpitäjä",
+              "items": [
+                "Kirjanpito",
+                "Veroilmoitus",
+                "Palkanlaskenta"
+              ],
+              "deposit": "Kirjanpito laskutetaan kuukausittain tai neljännesvuosittain, veroilmoitus kertaluonteisesti."
+            },
+            "photographer": {
+              "name": "Valokuvaaja",
+              "items": [
+                "Kuvaus",
+                "Kuvankäsittely",
+                "Kuvien käyttölisenssi"
+              ],
+              "deposit": "Ennakkomaksu päivän varaamisen yhteydessä on tavallinen, loppuosa kuvien toimituksen yhteydessä."
+            },
+            "translator": {
+              "name": "Kääntäjä ja tulkki",
+              "items": [
+                "Käännös",
+                "Tulkkaus",
+                "Oikoluku"
+              ],
+              "deposit": "Käännökset laskutetaan toimituksen yhteydessä, isot työt osissa. Tulkkaus veloitetaan usein jokaiselta alkavalta tunnilta."
+            },
+            "hairdresser-beautician": {
+              "name": "Kampaaja ja kosmetologi",
+              "items": [
+                "Hiustenleikkuu ja föönaus",
+                "Kasvohoito",
+                "Hius- ja ihonhoitotuotteet"
+              ],
+              "deposit": "Asiakkaat maksavat heti palvelun jälkeen. Laskuja tehdään lähinnä yrityksille, esimerkiksi lahjakorteista tai henkilökunnan palveluista."
+            },
+            "tutor-coach": {
+              "name": "Yksityisopettaja ja valmentaja",
+              "items": [
+                "Oppitunti",
+                "Valmennuskerta",
+                "Kurssimateriaalit"
+              ],
+              "deposit": "Kurssit maksetaan etukäteen, kerralla tai kuukausittain. Yrityksiä laskutetaan kurssin jälkeen tai kuukausittain."
+            },
+            "copywriter": {
+              "name": "Copywriter ja markkinointi",
+              "items": [
+                "Artikkeli",
+                "Sosiaalisen median hallinta",
+                "Konsultointi"
+              ],
+              "deposit": "Sosiaalisen median hallinta laskutetaan kuukausimaksuna, yksittäiset tekstit toimituksen yhteydessä."
+            },
+            "transport": {
+              "name": "Kuljetus ja muutot",
+              "items": [
+                "Kuljetus",
+                "Lastaus ja purku",
+                "Jätteiden poisvienti"
+              ],
+              "deposit": "Kuljetukset laskutetaan, kun ne on tehty, vakioasiakkaat kerran kuukaudessa kaikesta."
+            },
+            "cleaning": {
+              "name": "Siivous",
+              "items": [
+                "Toimistosiivous",
+                "Ikkunanpesu",
+                "Säännöllinen siivous"
+              ],
+              "deposit": "Säännöllinen siivous laskutetaan kuukausimaksuna, kertasiivous, kun se on tehty."
+            },
+            "online-shop": {
+              "name": "Verkkokauppa ja myyjä",
+              "items": [
+                "Tavarat",
+                "Toimitus ja pakkaus",
+                "Lahjapaketointi"
+              ],
+              "deposit": "Asiakkaat maksavat yleensä etukäteen tai postiennakolla ja saavat kuitin tai laskun tavaroiden mukana."
+            }
+          },
+          "depositsTitle": "Ennakkomaksut ja proformalaskut",
+          "deposits": "Yleensä haluat ennakkomaksun ennen kuin aloitat työn. Ennakkomaksua pyydetään proformalaskulla, ja kun työ on valmis, teet tavallisen laskun ja vähennät ennakkomaksun siitä.",
+          "proformaLink": "Proformalaskun pohja ja sen käyttö"
+        },
+        "eet": {
+          "name": "EET 2.0 vuodesta 2027",
+          "title": "EET 2.0 alkaen 1.1.2027: mitä kirjataan ja mitä se tarkoittaa laskuille",
+          "description": "Tšekin EET 2.0 alkaa 1.1.2027. Vain paikan päällä tehdyt maksut kirjataan, käteismaksut aina. Kotoa tilisiirrolla maksettua laskua ei kirjata.",
+          "lead": "Tšekin myynnin kirjausjärjestelmä EET 2.0 alkaa 1.1.2027 lain nro 180/2026 Sb. nojalla. Vain paikan päällä tehdyt maksut kirjataan, joten etänä tilisiirrolla maksetut laskut jäävät sen ulkopuolelle.",
+          "keywords": "eet 2.0 eet 2027 tšekin myynnin kirjaus lasku maksettu tilisiirrolla maksu paikan päällä moje eet eet off käteinen kortti",
+          "officialSource": "eet.gov.cz: kenen on kirjattava myynti (tšekiksi)",
+          "disclaimer": "Tämä teksti tiivistää, mitä Tšekin finanssihallinto julkaisee sivustolla eet.gov.cz, eikä se ole veroneuvontaa. Yksityiskohdat ja poikkeukset löytyvät sivustolta eet.gov.cz."
         }
       }
     },

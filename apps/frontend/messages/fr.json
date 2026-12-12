@@ -8382,28 +8382,118 @@
     },
     "faq": {
       "title": "Questions",
-      "items": [
+      "cz": [
         {
-          "q": "Créer la facture est-il vraiment gratuit ?",
-          "a": "Oui. Vous remplissez la facture et la téléchargez en PDF, sans inscription, sans e-mail et sans frais."
+          "q": "Faut-il un compte pour créer une facture ?",
+          "a": "Non. Remplissez la facture et téléchargez-la en PDF sans inscription, sans adresse e-mail et sans connexion."
         },
         {
-          "q": "Conservez-vous les données de la facture ?",
-          "a": "Non. Nous générons le PDF et rien n’en reste sur le serveur. Seul votre navigateur garde les factures téléchargées, pour que vous puissiez les reprendre dans un compte – supprimez-les avec Les oublier, sinon elles disparaissent après 90 jours. Si vous aurez de nouveau besoin de la facture, gardez le PDF ou créez un compte."
+          "q": "Est-ce vraiment gratuit ? Y a-t-il une limite ?",
+          "a": "Oui, c'est gratuit et il n'y a pas de nombre fixe de factures. Pour bloquer les robots, nous limitons seulement le nombre de factures qu'une même connexion peut créer en quelques minutes, et le remplissage par IA a une limite quotidienne."
+        },
+        {
+          "q": "Une facture issue du générateur est-elle valable ?",
+          "a": "Oui, si elle contient les mentions obligatoires. Une facture tchèque doit indiquer le nom du fournisseur, son siège et son IČO (ainsi que son inscription au registre du commerce s'il y est inscrit), le client, un numéro, la date d'émission, une description et le montant. Un assujetti à la TVA ajoute aussi les deux numéros DIČ, la date de la prestation imposable ainsi que la base, le taux et le montant de la taxe. Le formulaire signale les champs obligatoires par un astérisque."
+        },
+        {
+          "q": "Je ne suis pas assujetti à la TVA. Qu'est-ce qui change sur la facture ?",
+          "a": "Au début, vous indiquez si vous êtes assujetti à la TVA. Pour les non-assujettis, le formulaire masque les taux de TVA et la facture précise que vous n'êtes pas assujetti à la TVA. Un assujetti choisit un taux pour chaque ligne et peut appliquer l'autoliquidation nationale."
         },
         {
           "q": "La facture aura-t-elle un QR code de paiement ?",
-          "a": "Oui, si vous renseignez un compte bancaire. Un compte tchèque reçoit un code QR Platba, un IBAN slovaque reçoit un code PAY by square, lu par les banques slovaques."
+          "a": "Oui, dès que vous saisissez un compte bancaire. La facture reçoit un code QR Platba que lisent les applications bancaires tchèques. Pour un IBAN slovaque, c'est PAY by square."
         },
         {
-          "q": "Est-ce adapté aux assujettis à la TVA et à la Slovaquie ?",
-          "a": "Oui. Les factures d’assujettis et de non-assujettis à la TVA sont gérées, en tchèque, slovaque ou anglais. Une entreprise tchèque est chargée depuis ARES grâce à son IČO ; un client slovaque se saisit à la main."
+          "q": "Les informations des entreprises sont-elles remplies automatiquement ?",
+          "a": "Oui. Saisissez un IČO ou un nom et nous remplissons le fournisseur et le client depuis ARES. Les entreprises slovaques viennent du registre des personnes morales (RPO), et les numéros de TVA européens sont vérifiés dans VIES."
         },
         {
-          "q": "Quand un compte vaut-il le coup ?",
-          "a": "Quand vous facturez régulièrement. Un compte gère la série de numérotation, enregistre les paiements, aide aux relances et exporte les factures en ISDOC pour votre comptable. L’offre Free comprend 10 documents par mois."
+          "q": "Puis-je télécharger la facture au format ISDOC ?",
+          "a": "Le générateur sans compte crée un PDF. L'ISDOC pour les logiciels de comptabilité s'exporte depuis un compte, y compris avec l'offre Free."
+        },
+        {
+          "q": "Où sont mes données et où retrouver la facture ?",
+          "a": "Rien ne reste sur notre serveur : nous créons le PDF puis l'oublions. Une facture non terminée reste uniquement dans ce navigateur, pendant 3 jours. Le navigateur conserve les factures téléchargées (les 20 dernières) pendant 90 jours, dans la liste « Mes factures dans ce navigateur ». Sur un ordinateur partagé, supprimez-les avec Les oublier. Le texte destiné au remplissage par IA est traité par notre fournisseur d'IA, et nous ne le conservons pas."
+        },
+        {
+          "q": "Dois-je enregistrer dans l'EET 2.0 une facture payée par virement ?",
+          "a": "Non. L'EET 2.0 démarre le 1er janvier 2027 et ne concerne que les paiements effectués en personne, les espèces dans tous les cas. Un virement que le client fait depuis chez lui ou depuis son bureau pour régler une facture n'est pas enregistré. S'il règle la facture sur place en espèces ou par carte, vous l'enregistrez, à condition que l'EET s'applique à vous."
+        },
+        {
+          "q": "Puis-je enregistrer la facture ou l'envoyer par e-mail ?",
+          "a": "Sans compte, vous téléchargez le PDF et l'envoyez vous-même. Avec un compte gratuit (10 documents par mois), vous l'envoyez par e-mail directement depuis l'application, vous gardez vos clients et vos séries de numérotation, et nous reprenons les factures que vous avez créées dans ce navigateur."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Faut-il un compte pour créer une facture ?",
+          "a": "Non. Remplissez la facture et téléchargez-la en PDF sans inscription, sans adresse e-mail et sans connexion."
+        },
+        {
+          "q": "Est-ce vraiment gratuit ? Y a-t-il une limite ?",
+          "a": "Oui, c'est gratuit et il n'y a pas de nombre fixe de factures. Pour bloquer les robots, nous limitons seulement le nombre de factures qu'une même connexion peut créer en quelques minutes, et le remplissage par IA a une limite quotidienne."
+        },
+        {
+          "q": "Une facture issue du générateur est-elle valable ?",
+          "a": "Oui, si elle contient les mentions obligatoires. Une facture slovaque doit indiquer la raison sociale du fournisseur, son siège et son IČO, son inscription au registre, le client, un numéro, la date d'émission, une description et le montant. Un assujetti à la TVA ajoute aussi les deux numéros IČ DPH, la date de livraison ainsi que la base, le taux et le montant de la TVA. Le formulaire signale les champs obligatoires par un astérisque."
+        },
+        {
+          "q": "Je ne suis pas assujetti à la TVA. Qu'est-ce qui change sur la facture ?",
+          "a": "Au début, vous indiquez si vous êtes assujetti à la TVA. Pour les non-assujettis, le formulaire masque les taux de TVA et la facture précise que vous n'êtes pas assujetti à la TVA. Un assujetti choisit un taux pour chaque ligne et peut appliquer l'autoliquidation nationale."
+        },
+        {
+          "q": "La facture aura-t-elle un QR code de paiement ?",
+          "a": "Oui, dès que vous saisissez un IBAN. Avec un compte slovaque, la facture reçoit un code PAY by square que lisent les applications bancaires slovaques. Avec un compte tchèque, c'est QR Platba."
+        },
+        {
+          "q": "Les informations des entreprises sont-elles remplies automatiquement ?",
+          "a": "Oui. Saisissez un IČO ou un nom et nous remplissons les informations depuis le registre des personnes morales (RPO). Les entreprises tchèques viennent d'ARES, et les numéros de TVA européens sont vérifiés dans VIES."
+        },
+        {
+          "q": "Puis-je télécharger la facture en XML pour un logiciel de comptabilité ?",
+          "a": "Le générateur sans compte crée un PDF. Le XML ISDOC s'exporte depuis un compte, y compris avec l'offre Free."
+        },
+        {
+          "q": "Où sont mes données et où retrouver la facture ?",
+          "a": "Rien ne reste sur notre serveur : nous créons le PDF puis l'oublions. Une facture non terminée reste uniquement dans ce navigateur, pendant 3 jours. Le navigateur conserve les factures téléchargées (les 20 dernières) pendant 90 jours, dans la liste « Mes factures dans ce navigateur ». Sur un ordinateur partagé, supprimez-les avec Les oublier. Le texte destiné au remplissage par IA est traité par notre fournisseur d'IA, et nous ne le conservons pas."
+        },
+        {
+          "q": "Dois-je enregistrer le paiement d'une facture dans l'eKasa ?",
+          "a": "Une facture payée par virement de compte à compte en dehors du point de vente n'est pas enregistrée dans l'eKasa. Si le client règle la facture en espèces ou par carte, vous enregistrez le paiement dans la caisse e-kasa klient."
+        },
+        {
+          "q": "Puis-je enregistrer la facture ou l'envoyer par e-mail ?",
+          "a": "Sans compte, vous téléchargez le PDF et l'envoyez vous-même. Avec un compte gratuit (10 documents par mois), vous l'envoyez par e-mail directement depuis l'application, vous gardez vos clients et vos séries de numérotation, et nous reprenons les factures que vous avez créées dans ce navigateur."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Faut-il un compte pour créer une facture ?",
+          "a": "Non. Remplissez la facture et téléchargez-la en PDF sans inscription, sans adresse e-mail et sans connexion."
+        },
+        {
+          "q": "Est-ce vraiment gratuit ? Y a-t-il une limite ?",
+          "a": "Oui, c'est gratuit et il n'y a pas de nombre fixe de factures. Pour bloquer les robots, nous limitons seulement le nombre de factures qu'une même connexion peut créer en quelques minutes, et le remplissage par IA a une limite quotidienne."
+        },
+        {
+          "q": "Une facture issue du générateur est-elle valable ?",
+          "a": "Oui, si elle contient les mentions exigées dans votre pays. En général, il s'agit du fournisseur et du client, d'un numéro et d'une date de facture, d'une description et des montants, et pour les entreprises immatriculées à la TVA, des numéros fiscaux et de la TVA. Le formulaire signale les champs obligatoires par un astérisque."
+        },
+        {
+          "q": "Je ne suis pas immatriculé à la TVA. Qu'est-ce qui change sur la facture ?",
+          "a": "Au début, vous indiquez si vous êtes immatriculé à la TVA. Si ce n'est pas le cas, le formulaire masque les taux de TVA. Si c'est le cas, vous choisissez un taux pour chaque ligne dans la liste du pays du fournisseur."
+        },
+        {
+          "q": "Où sont mes données et où retrouver la facture ?",
+          "a": "Rien ne reste sur notre serveur : nous créons le PDF puis l'oublions. Une facture non terminée reste uniquement dans ce navigateur, pendant 3 jours. Le navigateur conserve les factures téléchargées (les 20 dernières) pendant 90 jours, dans la liste « Mes factures dans ce navigateur ». Sur un ordinateur partagé, supprimez-les avec Les oublier. Le texte destiné au remplissage par IA est traité par notre fournisseur d'IA, et nous ne le conservons pas."
+        },
+        {
+          "q": "Puis-je enregistrer la facture ou l'envoyer par e-mail ?",
+          "a": "Sans compte, vous téléchargez le PDF et l'envoyez vous-même. Avec un compte gratuit, vous l'envoyez par e-mail directement depuis l'application, vous gardez vos clients et vos séries de numérotation, et nous reprenons les factures que vous avez créées dans ce navigateur."
+        }
+      ],
+      "professionsLead": "Vous ne savez pas quelles lignes mettre sur la facture ?",
+      "professionsLink": "Facturer selon votre métier : lignes types, unités et TVA"
     },
     "template": {
       "documentType": "Type de document",
@@ -10776,6 +10866,224 @@
             "partnerBody": "À partir de 2027, toute entreprise slovaque devra pouvoir recevoir des factures électroniques. Partagez notre guide avec vos clients ou vos membres, avec un test rapide pour savoir si l’obligation les concerne.",
             "cta": "Lire le guide"
           }
+        },
+        "professions": {
+          "name": "Facturer selon votre métier",
+          "title": "Facturer selon votre métier : lignes, unités et TVA pour 15 métiers",
+          "description": "Ce que facturent en général un développeur, un menuisier, un électricien, un comptable ou un coiffeur : lignes types avec unités, acomptes et remarques sur la TVA. Créez la facture en un clic.",
+          "lead": "Des lignes types avec leurs unités, le fonctionnement habituel des acomptes et les règles de TVA qui varient d'un métier à l'autre. Le bouton à côté de chaque métier ouvre le générateur de factures avec les lignes déjà remplies ; il ne vous reste qu'à ajouter les prix.",
+          "keywords": "facturation par métier facture développeur facture graphiste facture menuisier facture électricien facture plombier facture maçon facture comptable facture photographe facture traducteur facture coiffeur facture professeur particulier lignes de facture unités autoliquidation bâtiment",
+          "officialSource": "Your Europe : la TVA dans les échanges transfrontaliers au sein de l'UE",
+          "disclaimer": "Cet aperçu est général et ne constitue pas un conseil fiscal. Pour une mission précise, vérifiez les règles auprès de votre administration fiscale ou d'un conseiller fiscal.",
+          "howTitle": "Comment utiliser cet aperçu",
+          "how": "Pour chaque métier, vous trouverez les lignes qui reviennent le plus souvent sur ses factures et les unités dans lesquelles elles sont facturées. Le bouton Créer une facture ouvre le générateur, sans compte, avec ces lignes. Ajoutez les prix et les quantités selon la mission.",
+          "rules": {
+            "cz": "Les remarques sur la TVA concernent les entreprises établies en République tchèque. Taux de TVA tchèques : {rates}.",
+            "sk": "Les remarques sur la TVA concernent les entreprises établies en Slovaquie. Taux de TVA slovaques : {rates}.",
+            "intl": "Les remarques sur la TVA sont générales. Les taux et les exonérations varient d'un pays à l'autre : vérifiez-les pour le pays où vous exercez."
+          },
+          "listTitle": "Métiers",
+          "itemsLabel": "Lignes types",
+          "depositLabel": "Acomptes",
+          "button": "Créer une facture",
+          "units": {
+            "hour": "h",
+            "piece": "pce",
+            "m2": "m²",
+            "km": "km",
+            "month": "mois",
+            "page": "page"
+          },
+          "noteTitles": {
+            "reverseCharge": "Autoliquidation",
+            "education": "Enseignement et TVA",
+            "cash": "Paiements sur place",
+            "license": "Licence",
+            "euServices": "Clients dans d'autres pays de l'UE",
+            "oss": "Ventes aux consommateurs dans l'UE"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Si vous êtes assujetti à la TVA et réalisez des travaux de construction ou de montage (CZ-CPA 41 à 43) pour un autre assujetti tchèque, vous facturez sans TVA et c'est le client qui l'autoliquide. Les particuliers et les non-assujettis sont facturés avec TVA.",
+              "sk": "Si vous êtes assujetti à la TVA et fournissez des travaux de construction à un autre assujetti slovaque, la facture relève de l'autoliquidation et c'est le client qui acquitte la TVA. Les particuliers et les non-assujettis sont facturés avec TVA."
+            },
+            "education": {
+              "cz": "L'article 57 de la loi tchèque sur la TVA exonère surtout les écoles, les universités et les reconversions professionnelles agréées. Les cours particuliers, les formations et le coaching sont en général facturés avec TVA par un assujetti."
+            },
+            "cash": {
+              "cz": "Lorsqu'un client vous paie en personne en espèces ou par carte, à partir du 1er janvier 2027 vous enregistrez le paiement dans l'EET 2.0, sauf si une exemption s'applique à vous. Une facture payée par virement depuis chez soi ou depuis le bureau n'est pas enregistrée.",
+              "sk": "Lorsqu'un client règle une facture en espèces ou par carte, vous enregistrez le paiement dans la caisse e-kasa klient. Un virement sur votre compte en dehors du point de vente n'est pas enregistré dans l'eKasa."
+            },
+            "license": {
+              "all": "Si vous accordez aussi au client le droit d'utiliser l'œuvre, indiquez sur la facture ce que couvre la licence et pour quelle durée, ou renvoyez au contrat qui le précise."
+            },
+            "euServices": {
+              "cz": "Une prestation de services pour une entreprise d'un autre pays de l'UE est facturée sans TVA tchèque et c'est le client qui acquitte la taxe. Si vous n'êtes pas assujetti à la TVA, vous devenez de ce fait une personne identifiée.",
+              "sk": "Une prestation de services pour une entreprise d'un autre pays de l'UE est facturée sans TVA slovaque et c'est le client qui acquitte la taxe. Si vous n'êtes pas assujetti à la TVA, vous devez d'abord vous immatriculer au titre de l'article 7a de la loi sur la TVA.",
+              "intl": "Si votre entreprise est établie dans l'UE, une prestation de services pour une entreprise d'un autre pays de l'UE est en général facturée sans TVA et le client paie la TVA dans son propre pays (autoliquidation)."
+            },
+            "oss": {
+              "all": "Si vous vendez des biens depuis un pays de l'UE à des consommateurs d'autres pays de l'UE, et que ces ventes, ajoutées aux services de télécommunications, de radiodiffusion et aux services électroniques, dépassent 10 000 EUR hors TVA au cours de l'année civile en cours ou de l'année civile précédente, vous appliquez la TVA du pays du client. Vous pouvez la déclarer via le One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Commission européenne)",
+            "oss": "Commission européenne : One-Stop-Shop",
+            "eet": "eet.gov.cz : qui doit enregistrer ses ventes (en tchèque)",
+            "ekasa": "Administration financière slovaque : paiements de factures et e-kasa (en slovaque)",
+            "identified": "Modèle de facture pour personne identifiée"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Développeur et informatique",
+              "items": [
+                "Développement logiciel",
+                "Conseil",
+                "Maintenance et hébergement de site web"
+              ],
+              "deposit": "Les projets sont souvent facturés par étapes, le travail de longue durée chaque mois selon les heures effectuées. Un projet plus important commence en général par un acompte."
+            },
+            "graphic-designer": {
+              "name": "Graphiste",
+              "items": [
+                "Création de logo",
+                "Travaux de graphisme",
+                "Licence d'utilisation de l'œuvre"
+              ],
+              "deposit": "Un acompte sur une partie du prix avant le début du travail est courant ; le reste est facturé à la remise des fichiers."
+            },
+            "carpenter": {
+              "name": "Menuisier",
+              "items": [
+                "Meubles sur mesure",
+                "Pose",
+                "Déplacement"
+              ],
+              "deposit": "Un acompte pour les matériaux est en général demandé à la commande, le solde après la pose."
+            },
+            "electrician": {
+              "name": "Électricien",
+              "items": [
+                "Travaux d'électricité",
+                "Matériel",
+                "Contrôle de l'installation électrique",
+                "Déplacement"
+              ],
+              "deposit": "Les petites réparations sont facturées une fois faites ; les chantiers plus importants commencent souvent par un acompte pour le matériel."
+            },
+            "plumber": {
+              "name": "Plombier",
+              "items": [
+                "Travaux de plomberie",
+                "Matériel",
+                "Déplacement"
+              ],
+              "deposit": "Les petites réparations sont payées une fois faites, souvent sur place. Les rénovations commencent en général par un acompte pour le matériel."
+            },
+            "builder": {
+              "name": "Maçon et entreprise du bâtiment",
+              "items": [
+                "Travaux de maçonnerie",
+                "Carrelage",
+                "Main-d'œuvre",
+                "Matériaux"
+              ],
+              "deposit": "Les chantiers plus importants sont facturés au fur et à mesure de l'avancement, souvent chaque mois, avec un acompte pour les matériaux."
+            },
+            "accountant": {
+              "name": "Comptable",
+              "items": [
+                "Tenue de la comptabilité",
+                "Déclaration d'impôt",
+                "Gestion de la paie"
+              ],
+              "deposit": "La comptabilité est facturée chaque mois ou chaque trimestre, une déclaration d'impôt en une seule fois."
+            },
+            "photographer": {
+              "name": "Photographe",
+              "items": [
+                "Séance photo",
+                "Retouche photo",
+                "Licence d'utilisation des photos"
+              ],
+              "deposit": "Un acompte à la réservation de la date est courant, le solde à la livraison des photos."
+            },
+            "translator": {
+              "name": "Traducteur et interprète",
+              "items": [
+                "Traduction",
+                "Interprétation",
+                "Relecture"
+              ],
+              "deposit": "Les traductions sont facturées à la livraison, les gros travaux en plusieurs fois. L'interprétation est souvent facturée par heure entamée."
+            },
+            "hairdresser-beautician": {
+              "name": "Coiffeur et esthéticienne",
+              "items": [
+                "Coupe et brushing",
+                "Soin du visage",
+                "Produits de soin pour cheveux et peau"
+              ],
+              "deposit": "Les clients paient juste après la prestation. Les factures concernent surtout des entreprises, par exemple pour des bons cadeaux ou des prestations pour leurs salariés."
+            },
+            "tutor-coach": {
+              "name": "Professeur particulier et coach",
+              "items": [
+                "Cours",
+                "Séance de coaching",
+                "Supports de cours"
+              ],
+              "deposit": "Les cours sont payés à l'avance, en totalité ou mois par mois. Les entreprises sont facturées après la formation ou chaque mois."
+            },
+            "copywriter": {
+              "name": "Rédacteur et marketing",
+              "items": [
+                "Article",
+                "Gestion des réseaux sociaux",
+                "Conseil"
+              ],
+              "deposit": "La gestion des réseaux sociaux est facturée sous forme de forfait mensuel, les textes ponctuels à la livraison."
+            },
+            "transport": {
+              "name": "Transport et déménagement",
+              "items": [
+                "Transport",
+                "Chargement et déchargement",
+                "Évacuation des déchets"
+              ],
+              "deposit": "Le transport est facturé une fois effectué, les clients réguliers une fois par mois pour l'ensemble."
+            },
+            "cleaning": {
+              "name": "Nettoyage",
+              "items": [
+                "Nettoyage de bureaux",
+                "Nettoyage de vitres",
+                "Ménage régulier"
+              ],
+              "deposit": "Le ménage régulier est facturé sous forme de forfait mensuel, le nettoyage ponctuel une fois effectué."
+            },
+            "online-shop": {
+              "name": "Boutique en ligne et vendeur",
+              "items": [
+                "Marchandises",
+                "Expédition et emballage",
+                "Emballage cadeau"
+              ],
+              "deposit": "Les clients paient en général à l'avance ou en contre-remboursement, et reçoivent le reçu ou la facture avec la marchandise."
+            }
+          },
+          "depositsTitle": "Acomptes et factures proforma",
+          "deposits": "En général, vous voulez un acompte avant de commencer le travail. On demande un acompte avec une facture proforma, puis, une fois le travail terminé, vous émettez une facture classique sur laquelle vous déduisez l'acompte.",
+          "proformaLink": "Modèle de facture proforma et mode d'emploi"
+        },
+        "eet": {
+          "name": "EET 2.0 à partir de 2027",
+          "title": "EET 2.0 à partir du 1er janvier 2027 : ce qui est enregistré et ce que cela change pour les factures",
+          "description": "L'EET 2.0 tchèque démarre le 1er janvier 2027. Seuls les paiements effectués en personne sont enregistrés, les espèces dans tous les cas. Une facture payée par virement depuis chez soi n'est pas enregistrée.",
+          "lead": "L'enregistrement des ventes EET 2.0 en Tchéquie démarre le 1er janvier 2027 en vertu de la loi n° 180/2026 Sb. Seuls les paiements en personne sont enregistrés, les factures réglées à distance par virement n'en font donc pas partie.",
+          "keywords": "eet 2.0 eet 2027 enregistrement des ventes tchéquie facture payée par virement paiement en personne moje eet eet off espèces carte",
+          "officialSource": "eet.gov.cz : qui doit enregistrer ses ventes (en tchèque)",
+          "disclaimer": "Ce texte résume ce que l'Administration financière tchèque publie sur eet.gov.cz et ne constitue pas un conseil fiscal. Les détails et les exemptions sont sur eet.gov.cz."
         }
       }
     },

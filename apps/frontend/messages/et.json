@@ -3226,28 +3226,118 @@
     },
     "faq": {
       "title": "Küsimused",
-      "items": [
+      "cz": [
         {
-          "q": "Kas arve koostamine on tõesti tasuta?",
-          "a": "Jah. Täidad arve ja laadid selle PDF-ina alla ilma registreerumise, e-posti ja tasuta."
+          "q": "Kas arve tegemiseks on vaja kontot?",
+          "a": "Ei. Täitke arve ja laadige see PDF-ina alla ilma registreerumata, e-posti aadressita ja sisse logimata."
         },
         {
-          "q": "Kas te salvestate arve andmeid?",
-          "a": "Ei. Koostame PDF-i ja sellest ei jää serverisse midagi. Ainult sinu brauser hoiab alla laaditud arveid, et saaksid need kontosse tuua – kustuta need nupuga „Unusta need“, muidu kaovad need 90 päeva pärast. Kui vajad arvet hiljem uuesti, hoia PDF alles või loo konto."
+          "q": "Kas see on tõesti tasuta? Kas on mingi piirang?",
+          "a": "Jah, see on tasuta ja arvete arvul ei ole kindlat piiri. Robotite eemal hoidmiseks piirame ainult seda, mitu arvet saab üks ühendus paari minuti jooksul teha, ja AI-täitmisel on päevane limiit."
         },
         {
-          "q": "Kas arvel on makse QR-kood?",
-          "a": "Jah, kui täidad pangakonto. Tšehhi konto saab QR Platba koodi, Slovakkia IBAN PAY by square koodi, mida Slovakkia pangad loevad."
+          "q": "Kas generaatoriga tehtud arve on kehtiv?",
+          "a": "Jah, kui sellel on nõutud andmed. Tšehhi arvel peavad olema tarnija nimi, registrijärgne aadress ja IČO (ning äriregistri kanne, kui tarnija on registrisse kantud), klient, number, väljastamise kuupäev, kirjeldus ja summa. Käibemaksukohustuslane lisab ka mõlema poole DIČ numbrid, maksustatava tehingu kuupäeva ning maksustatava väärtuse, maksumäära ja maksusumma. Vormil on kohustuslikud väljad tähistatud tärniga."
         },
         {
-          "q": "Kas see sobib käibemaksukohustuslastele ja Slovakkia jaoks?",
-          "a": "Jah. See oskab koostada arveid nii käibemaksukohustuslastele kui ka mittekohustuslastele, tšehhi, slovaki või inglise keeles. Tšehhi ettevõte laaditakse ARES-ist koodi järgi; Slovakkia klient täidetakse käsitsi."
+          "q": "Ma ei ole käibemaksukohustuslane. Mille poolest arve erineb?",
+          "a": "Alguses valite, kas olete käibemaksukohustuslane. Kui ei ole, peidab vorm käibemaksumäärad ja arvele märgitakse, et te ei ole käibemaksukohustuslane. Käibemaksukohustuslane valib igale reale maksumäära ja saab kasutada riigisisest pöördmaksustamist."
         },
         {
-          "q": "Millal tasub konto luua?",
-          "a": "Kui esitad arveid regulaarselt. Konto hoiab numbriseeriat, kirjendab makseid, aitab meeldetuletustega ja ekspordib arved raamatupidaja jaoks ISDOC-i. Free-pakett sisaldab 10 dokumenti kuus."
+          "q": "Kas arvel on QR-makse kood?",
+          "a": "Jah, kui sisestate pangakonto. Arvele lisatakse QR Platba kood, mida Tšehhi pangarakendused oskavad lugeda. Slovakkia IBAN-i puhul on see PAY by square."
+        },
+        {
+          "q": "Kas ettevõtte andmed täidetakse automaatselt?",
+          "a": "Jah. Sisestage IČO või nimi ja me täidame tarnija ja kliendi andmed ARES-ist. Slovakkia ettevõtete andmed tulevad juriidiliste isikute registrist (RPO) ja ELi käibemaksunumbreid kontrollime VIES-is."
+        },
+        {
+          "q": "Kas saan arve alla laadida ISDOC-vormingus?",
+          "a": "Ilma kontota teeb generaator PDF-i. ISDOC-faili raamatupidamistarkvara jaoks saab eksportida kontost, ka paketis Free."
+        },
+        {
+          "q": "Kus on minu andmed ja kust ma arve uuesti leian?",
+          "a": "Meie serverisse ei jää midagi: loome PDF-i ja unustame selle. Pooleli arve jääb ainult sellesse brauserisse ja ainult 3 päevaks. Allalaaditud arveid (viimased 20) hoiab brauser 90 päeva ja need on näha jaotises „Minu arved selles brauseris“. Jagatud arvutis kustutage need nupuga Unusta need. AI-täitmise teksti töötleb meie AI-teenuse pakkuja ja me seda ei salvesta."
+        },
+        {
+          "q": "Kas pangaülekandega tasutud arve tuleb registreerida EET 2.0-s?",
+          "a": "Ei. EET 2.0 hakkab kehtima 1. jaanuaril 2027 ja hõlmab ainult kohapeal tehtud makseid, sularahamakseid alati. Ülekannet, mille klient teeb arve tasumiseks kodust või kontorist, ei registreerita. Kui klient tasub arve kohapeal sularahas või kaardiga, registreerite makse, kui EET teie kohta kehtib."
+        },
+        {
+          "q": "Kas saan arve salvestada või e-postiga saata?",
+          "a": "Ilma kontota laadite PDF-i alla ja saadate selle ise. Tasuta kontoga (10 dokumenti kuus) saadate arve e-postiga otse rakendusest, teie kliendid ja numbriseeriad jäävad alles ning me toome üle arved, mille tegite selles brauseris."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Kas arve tegemiseks on vaja kontot?",
+          "a": "Ei. Täitke arve ja laadige see PDF-ina alla ilma registreerumata, e-posti aadressita ja sisse logimata."
+        },
+        {
+          "q": "Kas see on tõesti tasuta? Kas on mingi piirang?",
+          "a": "Jah, see on tasuta ja arvete arvul ei ole kindlat piiri. Robotite eemal hoidmiseks piirame ainult seda, mitu arvet saab üks ühendus paari minuti jooksul teha, ja AI-täitmisel on päevane limiit."
+        },
+        {
+          "q": "Kas generaatoriga tehtud arve on kehtiv?",
+          "a": "Jah, kui sellel on nõutud andmed. Slovakkia arvel peavad olema tarnija ärinimi, registrijärgne aadress ja IČO, registrikanne, klient, number, väljastamise kuupäev, kirjeldus ja summa. Käibemaksukohustuslane lisab ka mõlema poole IČ DPH numbrid, tarne kuupäeva ning maksustatava väärtuse, maksumäära ja käibemaksu summa. Vormil on kohustuslikud väljad tähistatud tärniga."
+        },
+        {
+          "q": "Ma ei ole käibemaksukohustuslane. Mille poolest arve erineb?",
+          "a": "Alguses valite, kas olete käibemaksukohustuslane. Kui ei ole, peidab vorm käibemaksumäärad ja arvele märgitakse, et te ei ole käibemaksukohustuslane. Käibemaksukohustuslane valib igale reale maksumäära ja saab kasutada riigisisest pöördmaksustamist."
+        },
+        {
+          "q": "Kas arvel on QR-makse kood?",
+          "a": "Jah, kui sisestate IBAN-i. Slovakkia konto puhul lisatakse arvele PAY by square kood, mida Slovakkia pangarakendused oskavad lugeda. Tšehhi konto puhul on see QR Platba."
+        },
+        {
+          "q": "Kas ettevõtte andmed täidetakse automaatselt?",
+          "a": "Jah. Sisestage IČO või nimi ja me täidame andmed juriidiliste isikute registrist (RPO). Tšehhi ettevõtete andmed tulevad ARES-ist ja ELi käibemaksunumbreid kontrollime VIES-is."
+        },
+        {
+          "q": "Kas saan arve alla laadida XML-failina raamatupidamistarkvara jaoks?",
+          "a": "Ilma kontota teeb generaator PDF-i. ISDOC XML-i saab eksportida kontost, ka paketis Free."
+        },
+        {
+          "q": "Kus on minu andmed ja kust ma arve uuesti leian?",
+          "a": "Meie serverisse ei jää midagi: loome PDF-i ja unustame selle. Pooleli arve jääb ainult sellesse brauserisse ja ainult 3 päevaks. Allalaaditud arveid (viimased 20) hoiab brauser 90 päeva ja need on näha jaotises „Minu arved selles brauseris“. Jagatud arvutis kustutage need nupuga Unusta need. AI-täitmise teksti töötleb meie AI-teenuse pakkuja ja me seda ei salvesta."
+        },
+        {
+          "q": "Kas arve makse tuleb registreerida süsteemis eKasa?",
+          "a": "Arvet, mis on tasutud ülekandega kontolt kontole väljaspool müügikohta, süsteemis eKasa ei registreerita. Kui klient tasub arve sularahas või kaardiga, registreerite makse kassasüsteemis e-kasa klient."
+        },
+        {
+          "q": "Kas saan arve salvestada või e-postiga saata?",
+          "a": "Ilma kontota laadite PDF-i alla ja saadate selle ise. Tasuta kontoga (10 dokumenti kuus) saadate arve e-postiga otse rakendusest, teie kliendid ja numbriseeriad jäävad alles ning me toome üle arved, mille tegite selles brauseris."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Kas arve tegemiseks on vaja kontot?",
+          "a": "Ei. Täitke arve ja laadige see PDF-ina alla ilma registreerumata, e-posti aadressita ja sisse logimata."
+        },
+        {
+          "q": "Kas see on tõesti tasuta? Kas on mingi piirang?",
+          "a": "Jah, see on tasuta ja arvete arvul ei ole kindlat piiri. Robotite eemal hoidmiseks piirame ainult seda, mitu arvet saab üks ühendus paari minuti jooksul teha, ja AI-täitmisel on päevane limiit."
+        },
+        {
+          "q": "Kas generaatoriga tehtud arve on kehtiv?",
+          "a": "Jah, kui sellel on andmed, mida teie riik nõuab. Tavaliselt on need tarnija ja klient, arve number ja kuupäev, kirjeldus ja summad ning käibemaksukohustuslastel ka maksunumbrid ja käibemaks. Vormil on kohustuslikud väljad tähistatud tärniga."
+        },
+        {
+          "q": "Ma ei ole käibemaksukohustuslasena registreeritud. Mille poolest arve erineb?",
+          "a": "Alguses valite, kas olete käibemaksukohustuslasena registreeritud. Kui ei ole, peidab vorm käibemaksumäärad. Kui olete, valite igale reale maksumäära tarnija riigi määrade loendist."
+        },
+        {
+          "q": "Kus on minu andmed ja kust ma arve uuesti leian?",
+          "a": "Meie serverisse ei jää midagi: loome PDF-i ja unustame selle. Pooleli arve jääb ainult sellesse brauserisse ja ainult 3 päevaks. Allalaaditud arveid (viimased 20) hoiab brauser 90 päeva ja need on näha jaotises „Minu arved selles brauseris“. Jagatud arvutis kustutage need nupuga Unusta need. AI-täitmise teksti töötleb meie AI-teenuse pakkuja ja me seda ei salvesta."
+        },
+        {
+          "q": "Kas saan arve salvestada või e-postiga saata?",
+          "a": "Ilma kontota laadite PDF-i alla ja saadate selle ise. Tasuta kontoga saadate arve e-postiga otse rakendusest, teie kliendid ja numbriseeriad jäävad alles ning me toome üle arved, mille tegite selles brauseris."
+        }
+      ],
+      "professionsLead": "Ei tea, milliseid ridu arvele kirjutada?",
+      "professionsLink": "Arveldamine elukutse järgi: tüüpilised read, ühikud ja käibemaks"
     },
     "template": {
       "documentType": "Dokumendi tüüp",
@@ -5573,6 +5663,224 @@
               ]
             }
           }
+        },
+        "professions": {
+          "name": "Arveldamine elukutse järgi",
+          "title": "Arveldamine elukutse järgi: read, ühikud ja käibemaks 15 ala kohta",
+          "description": "Mille eest esitavad arveid tavaliselt arendaja, puusepp, elektrik, raamatupidaja või juuksur: tüüpilised read koos ühikutega, ettemaksud ja märkused käibemaksu kohta. Tehke arve ühe klikiga.",
+          "lead": "Tüüpilised read koos ühikutega, kuidas ettemaksud tavaliselt käivad ja käibemaksureeglid, mis erinevad alati alast. Iga ala kõrval olev nupp avab arvegeneraatori, kus read on juba täidetud. Teie lisate ainult hinnad.",
+          "keywords": "arveldamine elukutse järgi arve arendajale arve disainerile arve puusepale arve elektrikule arve torumehele arve ehitajale arve raamatupidajale arve fotograafile arve tõlkijale arve juuksurile arve juhendajale arve read ühikud pöördmaksustamine ehitus",
+          "officialSource": "Your Europe: käibemaks piiriüleses kaubanduses ELis",
+          "disclaimer": "See ülevaade on üldine ega ole maksunõu. Konkreetse töö puhul kontrollige reegleid oma maksuametist või maksunõustajalt.",
+          "howTitle": "Kuidas seda ülevaadet kasutada",
+          "how": "Iga ala juures leiate read, mis selle ala arvetel kõige sagedamini esinevad, ja ühikud, milles neid arveldatakse. Nupp Tee arve avab generaatori ilma kontota ja nende ridadega. Lisage hinnad ja kogused vastavalt tööle.",
+          "rules": {
+            "cz": "Käibemaksumärkused on mõeldud Tšehhi ettevõtetele. Tšehhi käibemaksumäärad: {rates}.",
+            "sk": "Käibemaksumärkused on mõeldud Slovakkia ettevõtetele. Slovakkia käibemaksumäärad: {rates}.",
+            "intl": "Käibemaksumärkused on üldised. Määrad ja maksuvabastused erinevad riigiti, seega kontrollige neid riigi kohta, kus te tegutsete."
+          },
+          "listTitle": "Alad",
+          "itemsLabel": "Tüüpilised read",
+          "depositLabel": "Ettemaksud",
+          "button": "Tee arve",
+          "units": {
+            "hour": "h",
+            "piece": "tk",
+            "m2": "m²",
+            "km": "km",
+            "month": "kuu",
+            "page": "lk"
+          },
+          "noteTitles": {
+            "reverseCharge": "Pöördmaksustamine",
+            "education": "Haridus ja käibemaks",
+            "cash": "Maksed kohapeal",
+            "license": "Litsents",
+            "euServices": "Kliendid teistes ELi riikides",
+            "oss": "Müük tarbijatele ELis"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Kui olete käibemaksukohustuslane ja teete ehitus- või paigaldustöid (CZ-CPA 41 kuni 43) teisele Tšehhi käibemaksukohustuslasele, esitate arve ilma käibemaksuta ja käibemaksu arvestab klient. Kodumajapidamistele ja mittekohustuslastele esitatakse arve käibemaksuga.",
+              "sk": "Kui olete käibemaksukohustuslane ja teete ehitustöid teisele Slovakkia käibemaksukohustuslasele, kehtib arvele pöördmaksustamine ja käibemaksu arvestab klient. Eraisikutele ja mittekohustuslastele esitatakse arve käibemaksuga."
+            },
+            "education": {
+              "cz": "Tšehhi käibemaksuseaduse § 57 vabastab maksust peamiselt koolid, ülikoolid ja akrediteeritud ümberõppe. Eratundide, kursuste ja coachingu eest esitab käibemaksukohustuslane arve tavaliselt käibemaksuga."
+            },
+            "cash": {
+              "cz": "Kui klient maksab teile kohapeal sularahas või kaardiga, registreerite makse alates 1. jaanuarist 2027 EET 2.0-s, kui teie kohta ei kehti erand. Kodust või kontorist ülekandega tasutud arvet ei registreerita.",
+              "sk": "Kui klient tasub arve sularahas või kaardiga, registreerite makse kassasüsteemis e-kasa klient. Ülekannet teie kontole väljaspool müügikohta süsteemis eKasa ei registreerita."
+            },
+            "license": {
+              "all": "Kui annate kliendile ka õiguse teost kasutada, märkige arvele, mida litsents hõlmab ja kui kauaks, või viidake lepingule, kus see on kirjas."
+            },
+            "euServices": {
+              "cz": "Teenuse eest, mis on osutatud ettevõttele teises ELi riigis, esitatakse arve ilma Tšehhi käibemaksuta ja maksu arvestab klient. Kui te ei ole käibemaksukohustuslane, saate selle tõttu identifitseeritud isikuks.",
+              "sk": "Teenuse eest, mis on osutatud ettevõttele teises ELi riigis, esitatakse arve ilma Slovakkia käibemaksuta ja maksu arvestab klient. Kui te ei ole käibemaksukohustuslane, peate end enne registreerima käibemaksuseaduse § 7a alusel.",
+              "intl": "Kui teie ettevõte asub ELis, esitatakse teises ELi riigis asuvale ettevõttele osutatud teenuse eest arve tavaliselt ilma käibemaksuta ja klient maksab käibemaksu oma riigis (pöördmaksustamine)."
+            },
+            "oss": {
+              "all": "Kui müüte kaupu ühest ELi riigist tarbijatele teistes ELi riikides ja see müük koos telekommunikatsiooni-, ringhäälingu- ja elektrooniliste teenustega ületab jooksval või eelmisel kalendriaastal 10 000 eurot ilma käibemaksuta, arvestate kliendi riigi käibemaksu. Selle saate deklareerida One-Stop-Shopi (OSS) kaudu."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Euroopa Komisjon)",
+            "oss": "Euroopa Komisjon: One-Stop-Shop",
+            "eet": "eet.gov.cz: kes peab müüki registreerima (tšehhi keeles)",
+            "ekasa": "Slovakkia maksuamet: arvete tasumine ja e-kasa (slovaki keeles)",
+            "identified": "Identifitseeritud isiku arve näidis"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Arendaja ja IT",
+              "items": [
+                "Tarkvaraarendus",
+                "Konsultatsioon",
+                "Veebilehe hooldus ja majutus"
+              ],
+              "deposit": "Projekte arveldatakse sageli etappide kaupa, pikaajalist tööd igakuiselt tehtud tundide järgi. Suurem projekt algab tavaliselt ettemaksuga."
+            },
+            "graphic-designer": {
+              "name": "Graafiline disainer",
+              "items": [
+                "Logo kujundus",
+                "Kujundustöö",
+                "Teose kasutamise litsents"
+              ],
+              "deposit": "Tavaliselt võetakse enne töö algust ettemaks osa hinnast, ülejäänu arveldatakse failide üleandmisel."
+            },
+            "carpenter": {
+              "name": "Puusepp",
+              "items": [
+                "Eritellimusmööbel",
+                "Paigaldus",
+                "Sõit"
+              ],
+              "deposit": "Materjali ettemaks võetakse tavaliselt tellimisel, ülejäänu pärast paigaldust."
+            },
+            "electrician": {
+              "name": "Elektrik",
+              "items": [
+                "Elektritööd",
+                "Materjal",
+                "Elektripaigaldise kontroll",
+                "Sõit"
+              ],
+              "deposit": "Väikesed remonditööd arveldatakse pärast tegemist, suuremad tööd algavad sageli materjali ettemaksuga."
+            },
+            "plumber": {
+              "name": "Torumees",
+              "items": [
+                "Torutööd",
+                "Materjal",
+                "Sõit"
+              ],
+              "deposit": "Väikesed remonditööd makstakse pärast tegemist, sageli kohapeal. Renoveerimine algab tavaliselt materjali ettemaksuga."
+            },
+            "builder": {
+              "name": "Ehitaja",
+              "items": [
+                "Müüritööd",
+                "Plaatimine",
+                "Töö",
+                "Materjal"
+              ],
+              "deposit": "Suuremaid töid arveldatakse töö edenedes, sageli igakuiselt, koos materjali ettemaksuga."
+            },
+            "accountant": {
+              "name": "Raamatupidaja",
+              "items": [
+                "Raamatupidamine",
+                "Maksudeklaratsioon",
+                "Palgaarvestus"
+              ],
+              "deposit": "Raamatupidamist arveldatakse igakuiselt või kord kvartalis, maksudeklaratsiooni ühekordselt."
+            },
+            "photographer": {
+              "name": "Fotograaf",
+              "items": [
+                "Fotosessioon",
+                "Fotode töötlus",
+                "Fotode kasutamise litsents"
+              ],
+              "deposit": "Tavaliselt võetakse ettemaks kuupäeva broneerimisel, ülejäänu fotode üleandmisel."
+            },
+            "translator": {
+              "name": "Tõlkija ja tõlk",
+              "items": [
+                "Tõlge",
+                "Suuline tõlge",
+                "Korrektuur"
+              ],
+              "deposit": "Tõlked arveldatakse üleandmisel, suured tööd osade kaupa. Suulise tõlke eest võetakse tasu sageli iga alustatud tunni eest."
+            },
+            "hairdresser-beautician": {
+              "name": "Juuksur ja kosmeetik",
+              "items": [
+                "Lõikus ja föönitamine",
+                "Näohooldus",
+                "Juukse- ja nahahooldustooted"
+              ],
+              "deposit": "Kliendid maksavad kohe pärast teenust. Arveid tehakse peamiselt ettevõtetele, näiteks kinkekaartide või töötajatele osutatud teenuste eest."
+            },
+            "tutor-coach": {
+              "name": "Juhendaja ja coach",
+              "items": [
+                "Tund",
+                "Coachingu sessioon",
+                "Kursuse materjalid"
+              ],
+              "deposit": "Kursuste eest makstakse ette, korraga või kuu kaupa. Ettevõtetele esitatakse arve pärast kursust või igakuiselt."
+            },
+            "copywriter": {
+              "name": "Tekstikirjutaja ja turundus",
+              "items": [
+                "Artikkel",
+                "Sotsiaalmeedia haldus",
+                "Konsultatsioon"
+              ],
+              "deposit": "Sotsiaalmeedia haldust arveldatakse kuutasuna, üksikuid tekste üleandmisel."
+            },
+            "transport": {
+              "name": "Transport ja kolimine",
+              "items": [
+                "Transport",
+                "Laadimine ja mahalaadimine",
+                "Prügi äravedu"
+              ],
+              "deposit": "Transport arveldatakse pärast tegemist, püsikliendid saavad arve kord kuus kõige eest korraga."
+            },
+            "cleaning": {
+              "name": "Koristus",
+              "items": [
+                "Kontori koristus",
+                "Akende pesu",
+                "Regulaarne koristus"
+              ],
+              "deposit": "Regulaarset koristust arveldatakse kuutasuna, ühekordset koristust pärast tegemist."
+            },
+            "online-shop": {
+              "name": "E-pood ja müüja",
+              "items": [
+                "Kaup",
+                "Saatmine ja pakkimine",
+                "Kinkepakend"
+              ],
+              "deposit": "Kliendid maksavad tavaliselt ette või lunamaksena ja saavad kviitungi või arve koos kaubaga."
+            }
+          },
+          "depositsTitle": "Ettemaksud ja ettemaksuarved",
+          "deposits": "Enne töö alustamist soovite tavaliselt ettemaksu. Ettemaksu küsitakse ettemaksuarvega. Kui töö on tehtud, esitate tavalise arve ja arvate ettemaksu sellelt maha.",
+          "proformaLink": "Ettemaksuarve näidis ja kuidas seda kasutada"
+        },
+        "eet": {
+          "name": "EET 2.0 alates 2027",
+          "title": "EET 2.0 alates 1. jaanuarist 2027: mida registreeritakse ja mida see arvete jaoks tähendab",
+          "description": "Tšehhi EET 2.0 hakkab kehtima 1. jaanuaril 2027. Registreeritakse ainult kohapeal tehtud makseid, sularahamakseid alati. Kodust ülekandega tasutud arvet ei registreerita.",
+          "lead": "Tšehhi müügi registreerimise süsteem EET 2.0 hakkab kehtima 1. jaanuaril 2027 seaduse nr 180/2026 Sb. alusel. Registreeritakse ainult kohapeal tehtud makseid, seega eemalt ülekandega tasutud arved jäävad sellest välja.",
+          "keywords": "eet 2.0 eet 2027 tšehhi müügi registreerimine ülekandega tasutud arve kohapealne makse moje eet eet off sularaha kaart",
+          "officialSource": "eet.gov.cz: kes peab müüki registreerima (tšehhi keeles)",
+          "disclaimer": "See tekst võtab kokku, mida Tšehhi maksuamet avaldab saidil eet.gov.cz, ega ole maksunõu. Üksikasjad ja erandid leiate saidilt eet.gov.cz."
         }
       },
       "indexTitle": "Käibemaksu ja e-arvete juhendid",

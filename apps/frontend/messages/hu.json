@@ -8382,28 +8382,118 @@
     },
     "faq": {
       "title": "Kérdések",
-      "items": [
+      "cz": [
         {
-          "q": "Tényleg ingyenes a számla elkészítése?",
-          "a": "Igen. Kitölti a számlát, és PDF-ként letölti regisztráció, e-mail és díj nélkül."
+          "q": "Kell fiók a számla elkészítéséhez?",
+          "a": "Nem. Töltse ki a számlát, és töltse le PDF-ként regisztráció, e-mail-cím és bejelentkezés nélkül."
         },
         {
-          "q": "Tárolják a számla adatait?",
-          "a": "Nem. Legeneráljuk a PDF-et, és semmi nem marad belőle a szerveren. A letöltött számlákat csak az Ön böngészője őrzi meg, hogy átvihesse őket egy fiókba – az Elfelejtés gombbal törölheti őket, egyébként 90 nap után eltűnnek. Ha később is szüksége lesz a számlára, őrizze meg a PDF-et, vagy hozzon létre fiókot."
+          "q": "Tényleg ingyenes? Van valamilyen korlát?",
+          "a": "Igen, ingyenes, és nincs rögzített számlakeret. A botok kiszűrése érdekében csak azt korlátozzuk, hány számla készülhet egy kapcsolatról néhány percen belül, az MI-s kitöltésnek pedig napi korlátja van."
+        },
+        {
+          "q": "Érvényes a generátorral készült számla?",
+          "a": "Igen, ha tartalmazza a kötelező adatokat. Egy cseh számlán szerepelnie kell a szállító nevének, székhelyének és IČO-jának (és a cégjegyzéki bejegyzésnek, ha a szállító szerepel benne), a vevőnek, a sorszámnak, a kiállítás dátumának, a leírásnak és az összegnek. Az áfafizető ezen felül megadja mindkét DIČ-számot, az adóköteles teljesítés dátumát, valamint az adóalapot, az adókulcsot és az adó összegét. A kötelező mezőket csillag jelöli az űrlapon."
+        },
+        {
+          "q": "Nem vagyok áfafizető. Miben más a számla?",
+          "a": "Az elején kiválasztja, hogy áfafizető-e. Ha nem, az űrlap elrejti az áfakulcsokat, és a számlán feltüntetjük, hogy Ön nem áfafizető. Az áfafizető minden tételhez kulcsot választ, és alkalmazhatja a belföldi fordított adózást."
         },
         {
           "q": "Lesz a számlán QR-kód a fizetéshez?",
-          "a": "Igen, ha megadja a bankszámlát. Cseh számlához QR Platba kód készül, szlovák IBAN-hoz PAY by square, amelyet a szlovák bankok olvasnak."
+          "a": "Igen, amint megad egy bankszámlát. A számlára QR Platba kód kerül, amelyet a cseh banki alkalmazások beolvasnak. Szlovák IBAN esetén ez PAY by square."
         },
         {
-          "q": "Működik ÁFA-alanyoknak és Szlovákiában is?",
-          "a": "Igen. ÁFA-alanyok és nem ÁFA-alanyok számláit is kezeli, csehül, szlovákul vagy angolul. A cseh céget cégazonosító alapján az ARES-ből töltjük be; a szlovák vevőt kézzel kell kitölteni."
+          "q": "Automatikusan kitöltődnek a cégadatok?",
+          "a": "Igen. Írja be az IČO-t vagy a nevet, és a szállító és a vevő adatait kitöltjük az ARES-ből. A szlovák cégek adatai a Jogi Személyek Nyilvántartásából (RPO) származnak, az uniós közösségi adószámokat pedig a VIES-ben ellenőrizzük."
         },
         {
-          "q": "Mikor éri meg a fiók?",
-          "a": "Ha rendszeresen számláz. A fiók vezeti a számozási sorozatot, rögzíti a befizetéseket, segít a fizetési emlékeztetőkben, és ISDOC formátumba exportálja a számlákat a könyvelőnek. A Free csomag havonta 10 bizonylatot tartalmaz."
+          "q": "Letölthetem a számlát ISDOC formátumban?",
+          "a": "A fiók nélküli generátor PDF-et készít. A könyvelőprogramokhoz való ISDOC-ot fiókból lehet exportálni, a Free csomagban is."
+        },
+        {
+          "q": "Hol vannak az adataim, és hol találom meg újra a számlát?",
+          "a": "A szerverünkön semmi nem marad: elkészítjük a PDF-et, és utána elfelejtjük. A félbehagyott számla csak ebben a böngészőben marad meg, 3 napig. A letöltött számlákat (az utolsó 20-at) a böngésző 90 napig őrzi a „Számláim ebben a böngészőben” részben. Közös számítógépen az „Elfelejtés” gombbal törölheti őket. Az MI-s kitöltéshez megadott szöveget MI-szolgáltatónk dolgozza fel, mi nem tároljuk."
+        },
+        {
+          "q": "Rögzítenem kell az EET 2.0-ban az átutalással fizetett számlát?",
+          "a": "Nem. Az EET 2.0 2027. január 1-jén indul, és csak a személyesen teljesített fizetésekre vonatkozik, a készpénzesekre mindig. Azt az átutalást, amellyel az ügyfél otthonról vagy az irodából fizeti ki a számlát, nem kell rögzíteni. Ha a helyszínen készpénzzel vagy kártyával fizeti ki a számlát, a fizetést rögzítenie kell, amennyiben az EET Önre vonatkozik."
+        },
+        {
+          "q": "Elmenthetem a számlát, vagy elküldhetem e-mailben?",
+          "a": "Fiók nélkül letölti a PDF-et, és maga küldi el. Ingyenes fiókkal (havi 10 dokumentum) közvetlenül az alkalmazásból küldheti el e-mailben, megmaradnak a vevői és a sorszámtartományai, és átvisszük azokat a számlákat is, amelyeket ebben a böngészőben készített."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Kell fiók a számla elkészítéséhez?",
+          "a": "Nem. Töltse ki a számlát, és töltse le PDF-ként regisztráció, e-mail-cím és bejelentkezés nélkül."
+        },
+        {
+          "q": "Tényleg ingyenes? Van valamilyen korlát?",
+          "a": "Igen, ingyenes, és nincs rögzített számlakeret. A botok kiszűrése érdekében csak azt korlátozzuk, hány számla készülhet egy kapcsolatról néhány percen belül, az MI-s kitöltésnek pedig napi korlátja van."
+        },
+        {
+          "q": "Érvényes a generátorral készült számla?",
+          "a": "Igen, ha tartalmazza a kötelező adatokat. Egy szlovák számlán szerepelnie kell a szállító cégnevének, székhelyének és IČO-jának, a nyilvántartási bejegyzésnek, a vevőnek, a sorszámnak, a kiállítás dátumának, a leírásnak és az összegnek. Az áfafizető ezen felül megadja mindkét IČ DPH-számot, a teljesítés dátumát, valamint az adóalapot, az adókulcsot és az áfa összegét. A kötelező mezőket csillag jelöli az űrlapon."
+        },
+        {
+          "q": "Nem vagyok áfafizető. Miben más a számla?",
+          "a": "Az elején kiválasztja, hogy áfafizető-e. Ha nem, az űrlap elrejti az áfakulcsokat, és a számlán feltüntetjük, hogy Ön nem áfafizető. Az áfafizető minden tételhez kulcsot választ, és alkalmazhatja a belföldi fordított adózást."
+        },
+        {
+          "q": "Lesz a számlán QR-kód a fizetéshez?",
+          "a": "Igen, amint megad egy IBAN-t. Szlovák bankszámla esetén a számlára PAY by square kód kerül, amelyet a szlovák banki alkalmazások beolvasnak. Cseh bankszámla esetén ez QR Platba."
+        },
+        {
+          "q": "Automatikusan kitöltődnek a cégadatok?",
+          "a": "Igen. Írja be az IČO-t vagy a nevet, és az adatokat kitöltjük a Jogi Személyek Nyilvántartásából (RPO). A cseh cégek adatai az ARES-ből származnak, az uniós közösségi adószámokat pedig a VIES-ben ellenőrizzük."
+        },
+        {
+          "q": "Letölthetem a számlát XML-ként a könyvelőprogramhoz?",
+          "a": "A fiók nélküli generátor PDF-et készít. Az ISDOC XML-t fiókból lehet exportálni, a Free csomagban is."
+        },
+        {
+          "q": "Hol vannak az adataim, és hol találom meg újra a számlát?",
+          "a": "A szerverünkön semmi nem marad: elkészítjük a PDF-et, és utána elfelejtjük. A félbehagyott számla csak ebben a böngészőben marad meg, 3 napig. A letöltött számlákat (az utolsó 20-at) a böngésző 90 napig őrzi a „Számláim ebben a böngészőben” részben. Közös számítógépen az „Elfelejtés” gombbal törölheti őket. Az MI-s kitöltéshez megadott szöveget MI-szolgáltatónk dolgozza fel, mi nem tároljuk."
+        },
+        {
+          "q": "Rögzítenem kell a számla kifizetését az eKasa rendszerben?",
+          "a": "A számlát, amelyet az értékesítési helyen kívül, számláról számlára történő átutalással fizetnek ki, nem kell rögzíteni az eKasa rendszerben. Ha az ügyfél készpénzzel vagy kártyával fizeti ki a számlát, a fizetést az e-kasa klient pénztárban rögzíti."
+        },
+        {
+          "q": "Elmenthetem a számlát, vagy elküldhetem e-mailben?",
+          "a": "Fiók nélkül letölti a PDF-et, és maga küldi el. Ingyenes fiókkal (havi 10 dokumentum) közvetlenül az alkalmazásból küldheti el e-mailben, megmaradnak a vevői és a sorszámtartományai, és átvisszük azokat a számlákat is, amelyeket ebben a böngészőben készített."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Kell fiók a számla elkészítéséhez?",
+          "a": "Nem. Töltse ki a számlát, és töltse le PDF-ként regisztráció, e-mail-cím és bejelentkezés nélkül."
+        },
+        {
+          "q": "Tényleg ingyenes? Van valamilyen korlát?",
+          "a": "Igen, ingyenes, és nincs rögzített számlakeret. A botok kiszűrése érdekében csak azt korlátozzuk, hány számla készülhet egy kapcsolatról néhány percen belül, az MI-s kitöltésnek pedig napi korlátja van."
+        },
+        {
+          "q": "Érvényes a generátorral készült számla?",
+          "a": "Igen, ha tartalmazza az Ön országában előírt adatokat. Ez általában a szállító és a vevő, a számla sorszáma és dátuma, a leírás és az összegek, áfaregisztrált vállalkozásoknál pedig az adószámok és az áfa is. A kötelező mezőket csillag jelöli az űrlapon."
+        },
+        {
+          "q": "Nem vagyok áfaregisztrált. Miben más a számla?",
+          "a": "Az elején kiválasztja, hogy áfaregisztrált-e. Ha nem, az űrlap elrejti az áfakulcsokat. Ha igen, minden tételhez kulcsot választ a szállító országára vonatkozó listából."
+        },
+        {
+          "q": "Hol vannak az adataim, és hol találom meg újra a számlát?",
+          "a": "A szerverünkön semmi nem marad: elkészítjük a PDF-et, és utána elfelejtjük. A félbehagyott számla csak ebben a böngészőben marad meg, 3 napig. A letöltött számlákat (az utolsó 20-at) a böngésző 90 napig őrzi a „Számláim ebben a böngészőben” részben. Közös számítógépen az „Elfelejtés” gombbal törölheti őket. Az MI-s kitöltéshez megadott szöveget MI-szolgáltatónk dolgozza fel, mi nem tároljuk."
+        },
+        {
+          "q": "Elmenthetem a számlát, vagy elküldhetem e-mailben?",
+          "a": "Fiók nélkül letölti a PDF-et, és maga küldi el. Ingyenes fiókkal közvetlenül az alkalmazásból küldheti el e-mailben, megmaradnak a vevői és a sorszámtartományai, és átvisszük azokat a számlákat is, amelyeket ebben a böngészőben készített."
+        }
+      ],
+      "professionsLead": "Nem biztos benne, milyen tételek kerüljenek a számlára?",
+      "professionsLink": "Számlázás szakmák szerint: jellemző tételek, mértékegységek és áfa"
     },
     "template": {
       "documentType": "Bizonylat típusa",
@@ -10776,6 +10866,224 @@
             "partnerBody": "2027-től minden szlovák vállalkozásnak képesnek kell lennie e-számlák fogadására. Ossza meg útmutatónkat ügyfeleivel vagy tagjaival, egy gyorsteszttel arról, hogy rájuk vonatkozik-e a kötelezettség.",
             "cta": "Útmutató elolvasása"
           }
+        },
+        "professions": {
+          "name": "Számlázás szakmák szerint",
+          "title": "Számlázás szakmák szerint: tételek, mértékegységek és áfa 15 szakmához",
+          "description": "Mit számláz általában egy fejlesztő, asztalos, villanyszerelő, könyvelő vagy fodrász: jellemző tételek mértékegységgel, előlegek és áfával kapcsolatos tudnivalók. A számlát egy kattintással elkészítheti.",
+          "lead": "Jellemző tételek mértékegységgel, az előlegek szokásos menete és az áfaszabályok, amelyek szakmánként eltérnek. Az egyes szakmák melletti gomb a kitöltött tételekkel nyitja meg a számlagenerátort, Önnek csak az árakat kell megadnia.",
+          "keywords": "számlázás szakmák szerint számla fejlesztőnek számla grafikusnak számla asztalosnak számla villanyszerelőnek számla vízszerelőnek számla építőipari vállalkozónak számla könyvelőnek számla fotósnak számla fordítónak számla fodrásznak számla magántanárnak számla tételek mértékegységek fordított adózás építőipar",
+          "officialSource": "Your Europe: áfa a határokon átnyúló kereskedelemben az EU-ban",
+          "disclaimer": "Ez az áttekintés általános jellegű, és nem minősül adótanácsadásnak. Egy konkrét munkánál ellenőrizze a szabályokat az adóhivatalnál vagy egy adótanácsadónál.",
+          "howTitle": "Hogyan használja ezt az áttekintést",
+          "how": "Minden szakmánál megtalálja azokat a tételeket, amelyek a leggyakrabban szerepelnek a számláin, és azokat a mértékegységeket, amelyekben elszámolják őket. A Számla készítése gomb ezekkel a tételekkel nyitja meg a generátort, fiók nélkül. Adja meg az árakat és a mennyiségeket a munkának megfelelően.",
+          "rules": {
+            "cz": "Az áfával kapcsolatos tudnivalók a csehországi vállalkozásokra vonatkoznak. Cseh áfakulcsok: {rates}.",
+            "sk": "Az áfával kapcsolatos tudnivalók a szlovákiai vállalkozásokra vonatkoznak. Szlovák áfakulcsok: {rates}.",
+            "intl": "Az áfával kapcsolatos tudnivalók általánosak. A kulcsok és a mentességek országonként eltérnek, ezért ellenőrizze őket abban az országban, ahol vállalkozik."
+          },
+          "listTitle": "Szakmák",
+          "itemsLabel": "Jellemző tételek",
+          "depositLabel": "Előlegek",
+          "button": "Számla készítése",
+          "units": {
+            "hour": "óra",
+            "piece": "db",
+            "m2": "m²",
+            "km": "km",
+            "month": "hó",
+            "page": "oldal"
+          },
+          "noteTitles": {
+            "reverseCharge": "Fordított adózás",
+            "education": "Oktatás és áfa",
+            "cash": "Fizetés a helyszínen",
+            "license": "Licenc",
+            "euServices": "Vevők más uniós országokban",
+            "oss": "Értékesítés fogyasztóknak az EU-ban"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Ha Ön áfafizető, és építési vagy szerelési munkát (CZ-CPA 41–43) végez egy másik cseh áfafizetőnek, áfa nélkül számláz, és az adót a vevő vallja be. Háztartásoknak és nem áfafizetőknek áfával kell számlázni.",
+              "sk": "Ha Ön áfafizető, és építési munkát végez egy másik szlovák áfafizetőnek, a számla fordított adózás alá esik, és az áfát a vevő vallja be. Magánszemélyeknek és nem áfafizetőknek áfával kell számlázni."
+            },
+            "education": {
+              "cz": "A cseh áfatörvény 57. §-a elsősorban az iskolákat, az egyetemeket és az akkreditált átképzéseket mentesíti. A magánórákat, tanfolyamokat és a coachingot az áfafizető általában áfával számlázza."
+            },
+            "cash": {
+              "cz": "Ha egy ügyfél személyesen, készpénzzel vagy kártyával fizet Önnek, 2027. január 1-jétől a fizetést rögzítenie kell az EET 2.0-ban, hacsak nem vonatkozik Önre mentesség. Az otthonról vagy az irodából átutalással kifizetett számlát nem kell rögzíteni.",
+              "sk": "Ha egy ügyfél készpénzzel vagy kártyával fizet ki egy számlát, a fizetést az e-kasa klient pénztárban rögzíti. Az értékesítési helyen kívül a bankszámlájára érkező átutalást nem kell rögzíteni az eKasa rendszerben."
+            },
+            "license": {
+              "all": "Ha a mű felhasználásának jogát is átadja a vevőnek, a számlán tüntesse fel, mire és mennyi időre szól a licenc, vagy hivatkozzon az ezt rögzítő szerződésre."
+            },
+            "euServices": {
+              "cz": "Egy másik uniós országban működő vállalkozásnak nyújtott szolgáltatást cseh áfa nélkül kell számlázni, és az adót a vevő vallja be. Ha Ön nem áfafizető, ezzel azonosított személlyé válik.",
+              "sk": "Egy másik uniós országban működő vállalkozásnak nyújtott szolgáltatást szlovák áfa nélkül kell számlázni, és az adót a vevő vallja be. Ha Ön nem áfafizető, előbb regisztrálnia kell az áfatörvény 7a. §-a szerint.",
+              "intl": "Ha vállalkozása az EU-ban működik, egy másik uniós országban működő vállalkozásnak nyújtott szolgáltatást általában áfa nélkül kell számlázni, és a vevő a saját országában fizeti meg az áfát (fordított adózás)."
+            },
+            "oss": {
+              "all": "Ha egy uniós országból más uniós országokban élő fogyasztóknak ad el árut, és ezek az eladások a távközlési, műsorszolgáltatási és elektronikus szolgáltatásokkal együtt a folyó vagy az előző naptári évben meghaladják a nettó 10 000 eurót, a vevő országának áfáját kell felszámítania. Ezt a One-Stop-Shop (OSS) rendszerben vallhatja be."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Európai Bizottság)",
+            "oss": "Európai Bizottság: One-Stop-Shop",
+            "eet": "eet.gov.cz: kinek kell rögzítenie az eladásokat (cseh nyelven)",
+            "ekasa": "Szlovák Pénzügyi Igazgatóság: számlák kifizetése és az e-kasa (szlovák nyelven)",
+            "identified": "Számlasablon azonosított személy részére"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Fejlesztő és IT",
+              "items": [
+                "Szoftverfejlesztés",
+                "Tanácsadás",
+                "Weboldal-karbantartás és tárhely"
+              ],
+              "deposit": "A projekteket gyakran szakaszokban számlázzák, a hosszabb távú munkát havonta a ledolgozott órák alapján. Egy nagyobb projekt általában előleggel indul."
+            },
+            "graphic-designer": {
+              "name": "Grafikus",
+              "items": [
+                "Logótervezés",
+                "Grafikai munka",
+                "Felhasználási licenc a műre"
+              ],
+              "deposit": "Gyakori, hogy a munka megkezdése előtt az ár egy részére előleget kérnek, a többit a fájlok átadásakor számlázzák."
+            },
+            "carpenter": {
+              "name": "Asztalos",
+              "items": [
+                "Egyedi bútor",
+                "Szerelés",
+                "Kiszállás"
+              ],
+              "deposit": "Az anyagra szóló előleget általában a megrendeléskor kérik, a fennmaradó részt a beszerelés után."
+            },
+            "electrician": {
+              "name": "Villanyszerelő",
+              "items": [
+                "Villanyszerelési munka",
+                "Anyag",
+                "Érintésvédelmi felülvizsgálat",
+                "Kiszállás"
+              ],
+              "deposit": "A kisebb javításokat elvégzésük után számlázzák, a nagyobb munkák gyakran anyagelőleggel indulnak."
+            },
+            "plumber": {
+              "name": "Vízszerelő",
+              "items": [
+                "Vízszerelési munka",
+                "Anyag",
+                "Kiszállás"
+              ],
+              "deposit": "A kisebb javításokat elvégzésük után fizetik ki, gyakran a helyszínen. A felújítások általában anyagelőleggel indulnak."
+            },
+            "builder": {
+              "name": "Építőipari vállalkozó",
+              "items": [
+                "Kőművesmunka",
+                "Burkolás",
+                "Munkadíj",
+                "Anyag"
+              ],
+              "deposit": "A nagyobb munkákat a készültség szerint számlázzák, gyakran havonta, anyagelőleggel."
+            },
+            "accountant": {
+              "name": "Könyvelő",
+              "items": [
+                "Könyvelés",
+                "Adóbevallás",
+                "Bérszámfejtés"
+              ],
+              "deposit": "A könyvelést havonta vagy negyedévente számlázzák, az adóbevallást egyszeri díjként."
+            },
+            "photographer": {
+              "name": "Fotós",
+              "items": [
+                "Fotózás",
+                "Képszerkesztés",
+                "Felhasználási licenc a fotókra"
+              ],
+              "deposit": "Gyakori az előleg az időpont lefoglalásakor, a fennmaradó rész a fotók átadásakor esedékes."
+            },
+            "translator": {
+              "name": "Fordító és tolmács",
+              "items": [
+                "Fordítás",
+                "Tolmácsolás",
+                "Lektorálás"
+              ],
+              "deposit": "A fordításokat leadáskor számlázzák, a nagy munkákat részletekben. A tolmácsolást gyakran minden megkezdett óra után számolják el."
+            },
+            "hairdresser-beautician": {
+              "name": "Fodrász és kozmetikus",
+              "items": [
+                "Hajvágás és szárítás",
+                "Arckezelés",
+                "Haj- és bőrápolási termékek"
+              ],
+              "deposit": "Az ügyfelek közvetlenül a szolgáltatás után fizetnek. Számla főleg cégeknek készül, például ajándékutalványokról vagy a munkatársaknak nyújtott szolgáltatásokról."
+            },
+            "tutor-coach": {
+              "name": "Magántanár és coach",
+              "items": [
+                "Óra",
+                "Coachingalkalom",
+                "Tananyag"
+              ],
+              "deposit": "A tanfolyamokat előre fizetik, egy összegben vagy havonta. A cégeknek a tanfolyam után vagy havonta számláznak."
+            },
+            "copywriter": {
+              "name": "Szövegíró és marketing",
+              "items": [
+                "Cikk",
+                "Közösségimédia-kezelés",
+                "Tanácsadás"
+              ],
+              "deposit": "A közösségimédia-kezelést havi díjként számlázzák, az egyes szövegeket leadáskor."
+            },
+            "transport": {
+              "name": "Fuvarozás és költöztetés",
+              "items": [
+                "Fuvar",
+                "Be- és kirakodás",
+                "Hulladékelszállítás"
+              ],
+              "deposit": "A fuvart elvégzése után számlázzák, az állandó ügyfeleknek havonta egyszer mindent együtt."
+            },
+            "cleaning": {
+              "name": "Takarítás",
+              "items": [
+                "Irodatakarítás",
+                "Ablaktisztítás",
+                "Rendszeres takarítás"
+              ],
+              "deposit": "A rendszeres takarítást havi díjként számlázzák, az egyszeri takarítást elvégzése után."
+            },
+            "online-shop": {
+              "name": "Webáruház és kereskedő",
+              "items": [
+                "Áru",
+                "Szállítás és csomagolás",
+                "Ajándékcsomagolás"
+              ],
+              "deposit": "A vásárlók általában előre vagy utánvéttel fizetnek, és az áruval együtt kapják meg a nyugtát vagy a számlát."
+            }
+          },
+          "depositsTitle": "Előlegek és díjbekérők",
+          "deposits": "A munka megkezdése előtt általában előleget szeretne kérni. Az előleget díjbekérővel (proforma számlával) kéri, a munka befejezése után pedig rendes számlát állít ki, amelyen levonja az előleget.",
+          "proformaLink": "Díjbekérő-sablon és a használata"
+        },
+        "eet": {
+          "name": "EET 2.0 2027-től",
+          "title": "EET 2.0 2027. január 1-jétől: mit kell rögzíteni, és mit jelent ez a számlákra nézve",
+          "description": "A cseh EET 2.0 2027. január 1-jén indul. Csak a személyesen teljesített fizetéseket kell rögzíteni, a készpénzeseket mindig. Az otthonról átutalással kifizetett számlát nem kell rögzíteni.",
+          "lead": "A cseh EET 2.0 értékesítési nyilvántartás 2027. január 1-jén indul a 180/2026 Sb. számú törvény alapján. Csak a személyes fizetéseket kell rögzíteni, így a távolról, átutalással kifizetett számlák kimaradnak.",
+          "keywords": "eet 2.0 eet 2027 cseh értékesítési nyilvántartás átutalással fizetett számla személyes fizetés moje eet eet off készpénz kártya",
+          "officialSource": "eet.gov.cz: kinek kell rögzítenie az eladásokat (cseh nyelven)",
+          "disclaimer": "Ez a szöveg összefoglalja, amit a cseh Pénzügyi Igazgatóság az eet.gov.cz oldalon közzétesz, és nem minősül adótanácsadásnak. A részleteket és a mentességeket az eet.gov.cz oldalon találja."
         }
       }
     },
