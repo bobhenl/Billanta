@@ -8447,6 +8447,10 @@
       "note": "Una factura de {country}: en {currency}, con los tipos de impuesto y números de ese país.",
       "localAccount": "Número de cuenta",
       "localAccountHint": "Tal como lo conocen sus clientes, p. ej. sort code y número de cuenta, o routing number y número de cuenta."
+    },
+    "draft": {
+      "restored": "Continúas con la factura que empezaste. Solo se guardó en este navegador.",
+      "discard": "Empezar de nuevo"
     }
   },
   "publicProfile": {

@@ -8447,6 +8447,10 @@
       "note": "Faktura z kraju {country}: w {currency}, ze stawkami podatku i numerami według tamtejszych zasad.",
       "localAccount": "Numer konta",
       "localAccountHint": "Tak, jak znają go Twoi klienci, np. sort code i numer konta albo routing number i numer konta."
+    },
+    "draft": {
+      "restored": "Kontynuujesz rozpoczętą fakturę. Zapisała się tylko w tej przeglądarce.",
+      "discard": "Zacznij od nowa"
     }
   },
   "publicProfile": {

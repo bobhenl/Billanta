@@ -9046,6 +9046,10 @@
       "note": "Faktura ze země {country}: v měně {currency}, se sazbami daně a identifikačními čísly podle tamních pravidel.",
       "localAccount": "Číslo účtu",
       "localAccountHint": "Tak, jak ho znají vaši odběratelé, např. sort code a číslo účtu nebo routing number a číslo účtu."
+    },
+    "draft": {
+      "restored": "Pokračujete v rozepsané faktuře. Uložila se jen v tomto prohlížeči.",
+      "discard": "Začít znovu"
     }
   },
   "publicProfile": {

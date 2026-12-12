@@ -3286,7 +3286,11 @@
     "moreDoc": "Dokumendi tüüp ja makseviis",
     "addNote": "Lisa arvele märkus",
     "quantityLess": "Ühe võrra vähem",
-    "quantityMore": "Ühe võrra rohkem"
+    "quantityMore": "Ühe võrra rohkem",
+    "draft": {
+      "restored": "Jätkate pooleli jäänud arvega. See salvestati ainult selles brauseris.",
+      "discard": "Alusta uuesti"
+    }
   },
   "invoiceTemplates": {
     "menu": "Arvemallid",

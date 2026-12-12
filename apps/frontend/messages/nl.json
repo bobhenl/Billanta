@@ -8468,6 +8468,10 @@
       "note": "Een factuur uit {country}: in {currency}, met de belastingtarieven en nummers van dat land.",
       "localAccount": "Rekeningnummer",
       "localAccountHint": "Zoals uw klanten het kennen, bv. sort code en rekeningnummer, of routing number en rekeningnummer."
+    },
+    "draft": {
+      "restored": "U gaat verder met de factuur die u begon. Die is alleen in deze browser bewaard.",
+      "discard": "Opnieuw beginnen"
     }
   },
   "publicProfile": {

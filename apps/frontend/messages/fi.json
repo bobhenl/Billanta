@@ -8465,6 +8465,10 @@
       "note": "Lasku maasta {country}: valuuttana {currency}, kyseisen maan verokannoilla ja tunnisteilla.",
       "localAccount": "Tilinumero",
       "localAccountHint": "Siinä muodossa kuin asiakkaasi sen tuntevat, esim. sort code ja tilinumero tai routing number ja tilinumero."
+    },
+    "draft": {
+      "restored": "Jatkat aloittamaasi laskua. Se on tallennettu vain tähän selaimeen.",
+      "discard": "Aloita alusta"
     }
   },
   "publicProfile": {

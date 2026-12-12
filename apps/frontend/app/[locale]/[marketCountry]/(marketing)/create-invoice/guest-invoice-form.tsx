@@ -55,11 +55,43 @@ type Profile = { useCase: UseCase; billing: Billing };
 type DocumentType = 'invoice' | 'proforma' | 'credit_note';
 /** `?template=<slug>` from the public invoice templates (/invoice-templates/<slug>). */
 type TemplateSlug = 'non-vat-payer' | 'vat-payer' | 'proforma-invoice' | 'credit-note' | 'reverse-charge' | 'identified-person';
+type Draft = {
+  savedAt: number;
+  /** The visitor's local day the draft was saved; the dates come back only on that day. */
+  day: string;
+  profile: Profile | null;
+  sellerCountry: string;
+  currency: string;
+  language: string;
+  vatPayer: boolean;
+  documentType: DocumentType;
+  reverseCharge: boolean;
+  relatedInvoiceNumber: string;
+  paymentMethod: string;
+  paymentLabel: string;
+  paymentInstructions: string;
+  supplier: Supplier;
+  customer: Party;
+  items: Item[];
+  note: string;
+  invoiceNumber: string;
+  issueDate: string;
+  taxableSupplyDate: string;
+  dueDate: string;
+};
 type AiQuota = { available: boolean; limit: number; remaining: number };
 type AresPrefill = { ico: string; dic: string | null; legalName: string; addressStreet: string | null; addressCity: string | null; addressPostalCode: string | null };
 
 const STORAGE_KEY = 'billanta.guestInvoice.supplier';
 const PROFILE_KEY = 'billanta.guestInvoice.profile';
+/**
+ * The invoice being written, so a reload does not wipe it. iOS Safari reloads a
+ * tab it dropped from memory, and visitors from a chat app reopen the link: a
+ * Slovak visitor lost the customer and items eleven times in four minutes and
+ * gave up. Kept for DRAFT_DAYS, removed once the PDF is downloaded.
+ */
+const DRAFT_KEY = 'billanta.guestInvoice.draft';
+const DRAFT_DAYS = 3;
 const emptyParty: Party = { name: '', street: '', city: '', postalCode: '', ico: '', dic: '' };
 const emptySupplier: Supplier = { ...emptyParty, email: '', phone: '', bankAccountNumber: '', bankCode: '', iban: '', swift: '', localAccount: '', taxIds: {} };
 /**
@@ -108,12 +140,24 @@ const num = (v: string) => Number(v.replace(',', '.').replace(/\s/g, ''));
 
 const addDays = (iso: string, days: number) => isoDate(new Date(new Date(`${iso}T12:00:00`).getTime() + days * 86_400_000));
 
+/** Something the visitor typed for this invoice; an empty form is not worth keeping. */
+function draftHasContent(d: Pick<Draft, 'customer' | 'items' | 'note' | 'supplier'>): boolean {
+  return Boolean(d.customer.name.trim() || d.customer.ico.trim() || d.note.trim() || d.supplier.name.trim() || d.items.some((i) => i.description.trim() || i.unitPrice.trim()));
+}
+
 function readStorage<T>(key: string): T | null {
   try {
     const raw = localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as T) : null;
   } catch {
     return null;
+  }
+}
+function removeStorage(key: string) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Blocked storage: nothing was kept either.
   }
 }
 function writeStorage(key: string, value: unknown) {
@@ -218,8 +262,10 @@ export function GuestInvoiceForm({
   // invoice, a template page's note) if open, else the site's country, else the language's own
   // (an English visitor gets the British form). Follows a later header pick too.
   useEffect(() => {
-    if (countryTouched.current || !packsLoaded) return;
+    if (!packsLoaded) return;
     const offered = ['CZ', 'SK', ...packCountries];
+    // A draft's country this deployment has since closed falls back like a first visit.
+    if (countryTouched.current && offered.includes(sellerCountry)) return;
     const asked = new URLSearchParams(window.location.search).get('country')?.toUpperCase();
     changeCountry(
       asked && offered.includes(asked) ? asked : siteCountry && offered.includes(siteCountry) ? siteCountry : defaultCountryFor(locale, offered)
@@ -249,6 +295,9 @@ export function GuestInvoiceForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  /** The form came back from a saved draft. */
+  const [restored, setRestored] = useState(false);
+  const draftReady = useRef(false);
   /** Invoices kept in this browser for an account opened later. */
   const [kept, setKept] = useState(0);
 
@@ -272,8 +321,77 @@ export function GuestInvoiceForm({
     else if (savedProfile?.useCase && savedProfile.billing) applyProfile(savedProfile, false);
     // The "what is it for" step would stand between the visitor and the microphone.
     else if (dictate) applyProfile({ useCase: 'freelancer', billing: 'project' }, false);
+    // A template link starts a new invoice; anywhere else the unfinished one comes back.
+    const previous = template ? null : readStorage<Draft>(DRAFT_KEY);
+    if (previous && Date.now() - previous.savedAt < DRAFT_DAYS * 86_400_000 && draftHasContent(previous)) {
+      const draft = previous;
+      if (draft.sellerCountry) {
+        countryTouched.current = true;
+        setSellerCountry(draft.sellerCountry);
+      }
+      setCurrency(draft.currency);
+      setLanguage(draft.language);
+      setVatPayer(draft.vatPayer);
+      setDocumentType(draft.documentType);
+      setReverseCharge(draft.reverseCharge);
+      setRelatedInvoiceNumber(draft.relatedInvoiceNumber);
+      setPaymentMethod(draft.paymentMethod);
+      setPaymentLabel(draft.paymentLabel);
+      setPaymentInstructions(draft.paymentInstructions);
+      setSupplier({ ...emptySupplier, ...draft.supplier });
+      setCustomer({ ...emptyParty, ...draft.customer });
+      if (draft.items.length) setItems(draft.items);
+      setNote(draft.note);
+      // Yesterday's dates would go out on today's invoice unnoticed.
+      if (draft.day === today) {
+        setInvoiceNumber(draft.invoiceNumber);
+        setIssueDate(draft.issueDate);
+        setTaxableSupplyDate(draft.taxableSupplyDate);
+        setDueDate(draft.dueDate);
+      }
+      if (draft.profile) setProfile(draft.profile);
+      setRestored(true);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const draftState: Omit<Draft, 'savedAt' | 'day'> = {
+    profile,
+    sellerCountry,
+    currency,
+    language,
+    vatPayer,
+    documentType,
+    reverseCharge,
+    relatedInvoiceNumber,
+    paymentMethod,
+    paymentLabel,
+    paymentInstructions,
+    supplier,
+    customer,
+    items,
+    note,
+    invoiceNumber,
+    issueDate,
+    taxableSupplyDate,
+    dueDate
+  };
+  const draftJson = JSON.stringify(draftState);
+  useEffect(() => {
+    // The first run sees the empty form from before the restore above; it would delete the draft.
+    if (!draftReady.current) {
+      draftReady.current = true;
+      return;
+    }
+    const parsed = JSON.parse(draftJson) as Omit<Draft, 'savedAt' | 'day'>;
+    if (draftHasContent(parsed)) writeStorage(DRAFT_KEY, { ...parsed, savedAt: Date.now(), day: isoDate(new Date()) });
+    else removeStorage(DRAFT_KEY);
+  }, [draftJson]);
+
+  function discardDraft() {
+    removeStorage(DRAFT_KEY);
+    window.location.reload();
+  }
 
   function applyProfile(next: Profile, remember = true) {
     setProfile(next);
@@ -425,6 +543,8 @@ export function GuestInvoiceForm({
       a.click();
       URL.revokeObjectURL(url);
       setKept(rememberGuestInvoice(body).length);
+      removeStorage(DRAFT_KEY);
+      setRestored(false);
       setDone(true);
     } catch {
       setError(t('errors.failed'));
@@ -575,6 +695,14 @@ export function GuestInvoiceForm({
 
   return (
     <>
+      {restored && !done && (
+        <div role="status" className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm">
+          <p className="min-w-0 flex-1">{t('draft.restored')}</p>
+          <button type="button" className="text-xs font-semibold text-muted-foreground hover:text-foreground hover:underline" onClick={discardDraft}>
+            {t('draft.discard')}
+          </button>
+        </div>
+      )}
       {kept > 0 && !done && (
         <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-primary/30 bg-accent/40 px-4 py-3 text-sm">
           <Save className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />

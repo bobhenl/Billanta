@@ -8446,6 +8446,10 @@
       "note": "Rēķins no valsts: {country} – valūtā {currency}, ar šīs valsts nodokļu likmēm un identifikācijas numuriem.",
       "localAccount": "Konta numurs",
       "localAccountHint": "Tā, kā to zina jūsu klienti, piem., sort code un konta numurs vai routing number un konta numurs."
+    },
+    "draft": {
+      "restored": "Jūs turpināt iesākto rēķinu. Tas saglabāts tikai šajā pārlūkā.",
+      "discard": "Sākt no jauna"
     }
   },
   "publicProfile": {

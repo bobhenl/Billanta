@@ -8468,6 +8468,10 @@
       "note": "Eine Rechnung aus {country}: in {currency}, mit den Steuersätzen und Nummern dieses Landes.",
       "localAccount": "Kontonummer",
       "localAccountHint": "So, wie Ihre Kunden sie kennen, z. B. Sort Code und Kontonummer oder Routing Number und Kontonummer."
+    },
+    "draft": {
+      "restored": "Sie setzen die begonnene Rechnung fort. Sie wurde nur in diesem Browser gespeichert.",
+      "discard": "Neu beginnen"
     }
   },
   "publicProfile": {

@@ -8447,6 +8447,10 @@
       "note": "O factură din {country}: în {currency}, cu cotele de taxă și codurile acelei țări.",
       "localAccount": "Numărul contului",
       "localAccountHint": "Așa cum îl cunosc clienții dvs., de ex. sort code și număr de cont sau routing number și număr de cont."
+    },
+    "draft": {
+      "restored": "Continuați factura începută. A fost salvată doar în acest browser.",
+      "discard": "Începe din nou"
     }
   },
   "publicProfile": {

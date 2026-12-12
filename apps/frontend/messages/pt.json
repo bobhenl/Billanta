@@ -8447,6 +8447,10 @@
       "note": "Uma fatura de {country}: em {currency}, com as taxas de imposto e os números desse país.",
       "localAccount": "Número de conta",
       "localAccountHint": "Tal como os seus clientes o conhecem, p. ex. sort code e número de conta, ou routing number e número de conta."
+    },
+    "draft": {
+      "restored": "Está a continuar a fatura que começou. Foi guardada apenas neste navegador.",
+      "discard": "Recomeçar"
     }
   },
   "publicProfile": {

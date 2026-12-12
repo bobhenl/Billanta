@@ -8447,6 +8447,10 @@
       "note": "Une facture de {country} : en {currency}, avec les taux de taxe et les numéros de ce pays.",
       "localAccount": "Numéro de compte",
       "localAccountHint": "Tel que vos clients le connaissent, par ex. sort code et numéro de compte, ou routing number et numéro de compte."
+    },
+    "draft": {
+      "restored": "Vous reprenez la facture commencée. Elle n’est enregistrée que dans ce navigateur.",
+      "discard": "Recommencer"
     }
   },
   "publicProfile": {

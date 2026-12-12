@@ -8441,6 +8441,10 @@
       "note": "En faktura från {country}: i {currency}, med landets momssatser och identifikationsnummer.",
       "localAccount": "Kontonummer",
       "localAccountHint": "Så som dina kunder känner till det, t.ex. sort code och kontonummer, eller routing number och kontonummer."
+    },
+    "draft": {
+      "restored": "Du fortsätter med fakturan du påbörjade. Den sparades bara i den här webbläsaren.",
+      "discard": "Börja om"
     }
   },
   "publicProfile": {

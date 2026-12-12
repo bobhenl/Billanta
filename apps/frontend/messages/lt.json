@@ -8441,6 +8441,10 @@
       "note": "Sąskaita iš šalies: {country}. Valiuta – {currency}, su šios šalies mokesčių tarifais ir identifikavimo numeriais.",
       "localAccount": "Sąskaitos numeris",
       "localAccountHint": "Kaip jį žino jūsų klientai, pvz., sort code ir sąskaitos numeris arba routing ir sąskaitos numeris."
+    },
+    "draft": {
+      "restored": "Tęsiate pradėtą sąskaitą. Ji išsaugota tik šioje naršyklėje.",
+      "discard": "Pradėti iš naujo"
     }
   },
   "publicProfile": {

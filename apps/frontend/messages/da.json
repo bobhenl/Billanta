@@ -8446,6 +8446,10 @@
       "note": "En faktura fra {country}: i {currency}, med landets skattesatser og identifikationsnumre.",
       "localAccount": "Kontonummer",
       "localAccountHint": "Sådan som dine kunder kender det, f.eks. sort code og kontonummer eller routing- og kontonummer."
+    },
+    "draft": {
+      "restored": "Du fortsætter den faktura, du begyndte på. Den er kun gemt i denne browser.",
+      "discard": "Start forfra"
     }
   },
   "publicProfile": {

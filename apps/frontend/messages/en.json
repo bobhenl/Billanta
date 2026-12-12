@@ -9046,6 +9046,10 @@
       "note": "An invoice from {country}: in {currency}, with that country's tax rates and ID numbers.",
       "localAccount": "Account number",
       "localAccountHint": "As your customers know it, e.g. sort code and account number, or routing and account number."
+    },
+    "draft": {
+      "restored": "You are continuing the invoice you started. It was saved only in this browser.",
+      "discard": "Start over"
     }
   },
   "publicProfile": {

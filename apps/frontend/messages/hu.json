@@ -8447,6 +8447,10 @@
       "note": "Számla innen: {country}. Pénznem: {currency}, az ottani adókulcsokkal és azonosítókkal.",
       "localAccount": "Számlaszám",
       "localAccountHint": "Ahogy a vevői ismerik, pl. sort code és számlaszám vagy routing number és számlaszám."
+    },
+    "draft": {
+      "restored": "Folytatja az elkezdett számlát. Csak ebben a böngészőben mentettük.",
+      "discard": "Újrakezdés"
     }
   },
   "publicProfile": {
