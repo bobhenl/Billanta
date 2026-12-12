@@ -19201,5 +19201,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Du fortsætter det dokument, du startede. Det blev kun gemt i denne browser.",
+      "edit": "Du fortsætter dine ikke-gemte ændringer i dokumentet. De blev kun gemt i denne browser.",
+      "bulk": "Du fortsætter den massefakturering, du startede. Dit valg blev kun gemt i denne browser.",
+      "recurring": "Du fortsætter den tilbagevendende faktura, du startede. Den blev kun gemt i denne browser.",
+      "contact": "Du fortsætter den kontakt, du startede. Den blev kun gemt i denne browser.",
+      "expense": "Du fortsætter den udgift, du startede. Den blev kun gemt i denne browser.",
+      "message": "Du fortsætter dine ikke-gemte e-mailtekster. De blev kun gemt i denne browser.",
+      "settings": "Du fortsætter dine ikke-gemte ændringer. De blev kun gemt i denne browser."
+    },
+    "discard": "Start forfra"
   }
 }

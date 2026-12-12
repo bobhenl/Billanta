@@ -5,6 +5,8 @@ import { AI_PROMPT_KEY } from '@/components/command-palette';
 import { BadgeCheck, Building2, ChevronDown, CloudOff, Copy, FileCheck2, Loader2, Lock, LockOpen, Plus, Save, SlidersHorizontal, Sparkles, Star, Trash2, Wand2, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Banner } from '@/components/banner';
+import { DraftNotice } from '@/components/draft-notice';
+import { useDashboardDraft } from '@/lib/use-persisted-draft';
 import { MobileActionBar, actionBarItem } from '@/components/mobile-action-bar';
 import { buttonClass } from '@/lib/ui-classes';
 import { DictationButton } from '@/components/dictation-button';
@@ -547,6 +549,105 @@ export function InvoiceForm({
   const [dictateNow, setDictateNow] = useState(false);
   const aiUsable = Boolean(ai && ai.mode !== 'off' && (ai.mode === 'own' ? ai.hasOwnKey : ai.platformAvailable));
 
+  // The unsaved invoice survives a reload (iOS drops background tabs). A copy, a template or
+  // a chosen customer from the URL starts fresh each time, so it is not kept; an AI request
+  // handed over from the palette or the dictate tile is kept but does not bring an old draft back.
+  // Never in "Důvěrný režim": the draft would be the plaintext the vault keeps off disk.
+  const [aiHandoff] = useState(() => {
+    try {
+      return Boolean(sessionStorage.getItem(AI_PROMPT_KEY)) || new URLSearchParams(window.location.search).get('dictate') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const prefilled = mode.kind === 'create' && Boolean(template && (template.contact || template.items || template.templateName || template.sourceNumber !== undefined));
+  const draftState = {
+    day: today(),
+    documentType,
+    customer,
+    customerQuery,
+    buyerContactPerson,
+    issueDate,
+    dueDate,
+    taxableSupplyDate,
+    currency,
+    exchangeRate,
+    bankAccountId,
+    paidValue,
+    paidUnit,
+    paidOpen,
+    paymentMethod,
+    paymentMethodLabel,
+    paymentInstructions,
+    variableSymbol,
+    constantSymbol,
+    specificSymbol,
+    orderNumber,
+    language,
+    reverseCharge,
+    reverseChargeCode,
+    reverseChargeOpened,
+    grossPrices,
+    noteAbove,
+    noteBelow,
+    internalNote,
+    issuePlace,
+    issuedByName,
+    customFields,
+    rows: rows.map(({ key: _key, ...row }) => row),
+    shown,
+    prefilledByAi,
+    aiText,
+    editReason
+  };
+  const draft = useDashboardDraft(mode.kind === 'edit' ? 'invoice' : `invoice-${template?.documentType ?? 'invoice'}`, mode.kind === 'edit' ? mode.id : null, {
+    state: draftState,
+    enabled: !confidential && !prefilled,
+    restore: !aiHandoff,
+    onRestore: (d) => {
+      setDocumentType(d.documentType);
+      setCustomer(d.customer);
+      setCustomerQuery(d.customerQuery);
+      setBuyerContactPerson(d.buyerContactPerson);
+      // A new invoice's dates are today's; yesterday's would go out unnoticed. An edit keeps its own.
+      if (editing || d.day === today()) {
+        setIssueDate(d.issueDate);
+        setDueDate(d.dueDate);
+        setTaxableSupplyDate(d.taxableSupplyDate);
+      }
+      if (currencies.includes(d.currency)) setCurrency(d.currency);
+      setExchangeRate(d.exchangeRate);
+      if (!d.bankAccountId || defaults.bankAccounts.some((a) => a.id === d.bankAccountId)) setBankAccountId(d.bankAccountId);
+      setPaidValue(d.paidValue);
+      setPaidUnit(d.paidUnit);
+      setPaidOpen(d.paidOpen);
+      setPaymentMethod(d.paymentMethod);
+      setPaymentMethodLabel(d.paymentMethodLabel);
+      setPaymentInstructions(d.paymentInstructions);
+      setVariableSymbol(d.variableSymbol);
+      setConstantSymbol(d.constantSymbol);
+      setSpecificSymbol(d.specificSymbol);
+      setOrderNumber(d.orderNumber);
+      setLanguage(d.language);
+      setReverseCharge(d.reverseCharge);
+      setReverseChargeCode(d.reverseChargeCode);
+      setReverseChargeOpened(d.reverseChargeOpened);
+      setGrossPricesState(d.grossPrices);
+      setNoteAbove(d.noteAbove);
+      setNoteBelow(d.noteBelow);
+      setInternalNote(d.internalNote);
+      setIssuePlace(d.issuePlace);
+      setIssuedByName(d.issuedByName);
+      setCustomFields(d.customFields);
+      if (d.rows.length) setRows(d.rows.map((row) => ({ ...row, key: ++rowSeq })));
+      setShown(d.shown);
+      setPrefilledByAi(d.prefilledByAi);
+      setAiText(d.aiText);
+      if (d.aiText) setAiOpen(true);
+      setEditReason(d.editReason);
+    }
+  });
+
   const isQuote = documentType === 'quote';
   // Offline, a new invoice can still take a voice note: it is queued and becomes a draft for review once synced.
   // Not for quotes, the backend turns a note into an invoice.
@@ -871,6 +972,7 @@ export function InvoiceForm({
       const name = customer ? (customer.kind === 'contact' ? customer.contact.legalName : customer.ares.legalName) : tOffline('noCustomer');
       await queueOffline({ kind: 'invoice', scope: offline.scope!, label: sealing ? name : `${name} – ${items[0]?.description ?? ''}`, payload });
       setSavingIntent(null);
+      draft.clear();
       toast({ text: tOffline('invoiceQueued'), tone: 'ok' });
       offline.sync();
       // The invoice list is not kept offline; the dashboard is.
@@ -923,6 +1025,7 @@ export function InvoiceForm({
       }
       // The opened copy of the encrypted texts is now stale for search and suggestions.
       invalidateSealedIndex();
+      draft.clear();
       if (result.issueError) toast({ text: t('issueFailed', { reason: result.issueError }), tone: 'err' });
       else toast({ text: issue ? t('savedIssued') : editing ? t('savedChanges') : t('savedDraft'), tone: 'ok' });
       router.push(`/invoices/${result.id}`);
@@ -1033,6 +1136,7 @@ export function InvoiceForm({
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
       <div className="min-w-0 space-y-4">
+        <DraftNotice draft={draft} kind={editing ? 'edit' : 'invoice'} />
         <FieldFinder
           entries={finderEntries}
           onPick={showField}

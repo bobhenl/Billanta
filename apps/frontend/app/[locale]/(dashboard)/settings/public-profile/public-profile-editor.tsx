@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, Check, Copy, ExternalLink, Eye, Globe, Link2, Loader2, MapPin, Plus, Save, ShoppingCart, Trash2, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
+import { DraftNotice } from '@/components/draft-notice';
+import { useDashboardDraft } from '@/lib/use-persisted-draft';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { toast } from '@/components/toaster';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -66,6 +68,8 @@ export function PublicProfileEditor({
   const [copied, setCopied] = useState<string | null>(null);
 
   useEffect(() => setOrigin(window.location.origin), []);
+  // The about text and the services list take a while to write; they survive a reload until saved.
+  const draft = useDashboardDraft('publicProfile', null, { state: p, enabled: !readOnly, onRestore: setP });
 
   // Debounced availability check (format / reserved / another company).
   const slug = p.slug ?? '';
@@ -141,6 +145,7 @@ export function PublicProfileEditor({
       }
       setSaved(body);
       setP(body);
+      draft.clear();
       toast({ text: body.enabled ? t('savedLive') : t('saved'), tone: 'ok' });
       router.refresh();
     });
@@ -161,6 +166,7 @@ export function PublicProfileEditor({
 
   return (
     <fieldset disabled={readOnly} className="contents">
+      <DraftNotice draft={draft} kind="settings" />
       <section className={cn(card, p.enabled ? 'border-primary/40' : '')}>
         <label className="flex cursor-pointer items-center gap-3">
           <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-lg', p.enabled ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary')}>

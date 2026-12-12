@@ -1,6 +1,8 @@
 'use client';
 
 import { AddressInput } from '@/components/address-input';
+import { DraftNotice } from '@/components/draft-notice';
+import { useDashboardDraft } from '@/lib/use-persisted-draft';
 import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker';
 import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { type FormEvent, useEffect, useState, useTransition } from 'react';
@@ -167,6 +169,16 @@ export function ContactEditor({
   const peppolTyped = (einvoiceIds.peppol ?? '').trim();
   const peppolCheck = peppolTyped ? validatePeppolParticipantId(peppolTyped) : null;
   const peppolInvalid = peppolCheck?.ok === false;
+  // Comes back the next time the dialog opens after a reload. An encrypted contact is never kept.
+  const draft = useDashboardDraft('contact', contact?.id, {
+    state: { form, einvoiceIds, aresVerified: aresVerified ?? null },
+    enabled: !confidential,
+    onRestore: (d) => {
+      setForm(d.form);
+      setEinvoiceIds(d.einvoiceIds);
+      if (d.aresVerified !== null) setAresVerified(d.aresVerified);
+    }
+  });
 
   async function fromAres() {
     const ico = (form.ico ?? '').trim();
@@ -257,6 +269,7 @@ export function ContactEditor({
       if (!payload) return true;
       // The label stays in this browser's queue only; the payload is what the server will get.
       await queueOffline({ kind: 'contact', scope: offline.scope, label, payload: omitEmpty(payload) });
+      draft.clear();
       toast({ text: tOffline('contactQueued'), tone: 'ok' });
       onClose();
       return true;
@@ -284,6 +297,7 @@ export function ContactEditor({
         });
         return;
       }
+      draft.clear();
       toast({ text: t('saved'), tone: 'ok' });
       if (result.data) onSaved(result.data);
     });
@@ -330,6 +344,7 @@ export function ContactEditor({
         </div>
       ) : (
       <form id="contact-editor" onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
+        <DraftNotice draft={draft} kind="contact" className="sm:col-span-2" />
         {sealing && (
           <p className="flex items-start gap-2 rounded-lg bg-secondary px-3 py-2 text-xs text-muted-foreground sm:col-span-2">
             <LockKeyhole className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />

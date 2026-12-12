@@ -18326,5 +18326,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Kontynuujesz rozpoczęty dokument. Został zapisany tylko w tej przeglądarce.",
+      "edit": "Kontynuujesz niezapisane zmiany w tym dokumencie. Zostały zapisane tylko w tej przeglądarce.",
+      "bulk": "Kontynuujesz rozpoczęte fakturowanie zbiorcze. Wybór został zapisany tylko w tej przeglądarce.",
+      "recurring": "Kontynuujesz rozpoczętą fakturę cykliczną. Została zapisana tylko w tej przeglądarce.",
+      "contact": "Kontynuujesz rozpoczęty kontakt. Został zapisany tylko w tej przeglądarce.",
+      "expense": "Kontynuujesz rozpoczęty wydatek. Został zapisany tylko w tej przeglądarce.",
+      "message": "Kontynuujesz niezapisane teksty e-maili. Zostały zapisane tylko w tej przeglądarce.",
+      "settings": "Kontynuujesz niezapisane zmiany. Zostały zapisane tylko w tej przeglądarce."
+    },
+    "discard": "Zacznij od nowa"
   }
 }

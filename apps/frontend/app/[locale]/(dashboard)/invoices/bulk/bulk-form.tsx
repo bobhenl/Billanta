@@ -4,6 +4,8 @@ import { useMemo, useState, useTransition } from 'react';
 import { Loader2, Search, Star } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Banner } from '@/components/banner';
+import { DraftNotice } from '@/components/draft-notice';
+import { useDashboardDraft } from '@/lib/use-persisted-draft';
 import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { useRouter } from '@/i18n/navigation';
@@ -44,6 +46,18 @@ export function BulkForm({
   const [error, setError] = useState<string | null>(null);
   const [busy, start] = useTransition();
   const { key, requestUnlock } = useVault();
+  const draft = useDashboardDraft('bulk', null, {
+    state: { day: new Date().toISOString().slice(0, 10), templateId, query, selected: [...selected], issueDate, issue },
+    hasContent: (d) => d.selected.length > 0,
+    onRestore: (d) => {
+      // A template picked in the URL ("Hromadně" on a template) wins over the stored one.
+      if (!initialTemplateId && templates.some((tpl) => tpl.id === d.templateId)) setTemplateId(d.templateId);
+      setQuery(d.query);
+      setSelected(new Set(d.selected.filter((id) => contacts.some((c) => c.id === id))));
+      if (d.day === new Date().toISOString().slice(0, 10)) setIssueDate(d.issueDate);
+      setIssue(d.issue);
+    }
+  });
 
   const template = templates.find((tpl) => tpl.id === templateId) ?? null;
   const net = useMemo(
@@ -121,6 +135,7 @@ export function BulkForm({
         setError(t('errors.failed', { reason: result.error }));
         return;
       }
+      draft.clear();
       toast({ text: issue ? t('doneIssued', { count: result.data.count }) : t('doneDrafts', { count: result.data.count }), tone: 'ok' });
       router.push('/invoices');
     });
@@ -130,6 +145,7 @@ export function BulkForm({
 
   return (
     <div className="mt-6 space-y-4">
+      <DraftNotice draft={draft} kind="bulk" />
       <section className="rounded-xl border border-border bg-card p-4">
         <h2 className={label}>{t('step1')}</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { signOut } from 'next-auth/react';
+import { clearAllDrafts } from '@/lib/persisted-draft';
 import { useTranslations } from 'next-intl';
 import { BUSINESS_PRESETS, type ModuleSet } from '@/lib/business-presets';
 import { audienceKind, DEMO_AUDIENCES, type DemoAudience, type DemoAudienceKey } from '@/lib/demo-audiences';
@@ -145,6 +146,7 @@ export function DemoKindPicker({
 
   async function signOutAndStart(kind: AnyDemoKind) {
     setBusy(kind);
+    clearAllDrafts();
     await signOut({ redirect: false }).catch(() => null);
     // The demo is another account: no offline drafts or cached pages of the real one may stay behind.
     await clearOfflineData();

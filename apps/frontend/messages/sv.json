@@ -19119,5 +19119,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Du fortsätter på dokumentet du började på. Det sparades bara i den här webbläsaren.",
+      "edit": "Du fortsätter med osparade ändringar i dokumentet. De sparades bara i den här webbläsaren.",
+      "bulk": "Du fortsätter med massfaktureringen du började på. Urvalet sparades bara i den här webbläsaren.",
+      "recurring": "Du fortsätter på den återkommande fakturan du började på. Den sparades bara i den här webbläsaren.",
+      "contact": "Du fortsätter på kontakten du började på. Den sparades bara i den här webbläsaren.",
+      "expense": "Du fortsätter på utgiften du började på. Den sparades bara i den här webbläsaren.",
+      "message": "Du fortsätter med osparade e-posttexter. De sparades bara i den här webbläsaren.",
+      "settings": "Du fortsätter med osparade ändringar. De sparades bara i den här webbläsaren."
+    },
+    "discard": "Börja om"
   }
 }

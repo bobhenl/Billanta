@@ -19201,5 +19201,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Jätkate alustatud dokumendiga. See salvestati ainult selles brauseris.",
+      "edit": "Jätkate selle dokumendi salvestamata muudatustega. Need salvestati ainult selles brauseris.",
+      "bulk": "Jätkate alustatud hulgiarveldusega. Valik salvestati ainult selles brauseris.",
+      "recurring": "Jätkate alustatud korduva arvega. See salvestati ainult selles brauseris.",
+      "contact": "Jätkate alustatud kontaktiga. See salvestati ainult selles brauseris.",
+      "expense": "Jätkate alustatud kuluga. See salvestati ainult selles brauseris.",
+      "message": "Jätkate salvestamata e-kirja tekstidega. Need salvestati ainult selles brauseris.",
+      "settings": "Jätkate salvestamata muudatustega. Need salvestati ainult selles brauseris."
+    },
+    "discard": "Alusta uuesti"
   }
 }

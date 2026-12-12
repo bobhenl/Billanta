@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { hasTypedText } from '@/lib/persisted-draft';
+import { useToolDraft } from '@/lib/use-persisted-draft';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { ArrowRight, Check, Copy, Download, Loader2 } from 'lucide-react';
 import { homeCurrencyForCountry } from '@faktur/cz-compliance';
@@ -69,6 +71,26 @@ export function ReminderGenerator({ kinds: published, initialKind }: { kinds: re
   // Today comes after mount: the server's date can differ from the visitor's.
   const [today, setToday] = useState<Date | null>(null);
   useEffect(() => setToday(new Date()), []);
+  // Kind, tone and currency follow the page and the visitor's country; the rest is what they typed.
+  useToolDraft(`reminder.${initialKind}`, {
+    state: { kind, tone, creditor, debtor, invoice, amount, currency, due, account, deadline },
+    hasContent: (d) => hasTypedText([d.creditor, d.debtor, d.invoice, d.amount, d.due, d.account]),
+    onRestore: (d) => {
+      if (kinds.includes(d.kind)) setKind(d.kind);
+      setTone(d.tone);
+      setCreditor(d.creditor);
+      setDebtor(d.debtor);
+      setInvoice(d.invoice);
+      setAmount(d.amount);
+      if (currencies.includes(d.currency)) {
+        currencyTouched.current = true;
+        setCurrency(d.currency);
+      }
+      setDue(d.due);
+      setAccount(d.account);
+      setDeadline(d.deadline);
+    }
+  });
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

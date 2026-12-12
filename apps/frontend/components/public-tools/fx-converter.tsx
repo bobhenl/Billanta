@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useToolDraft } from '@/lib/use-persisted-draft';
 import { useLocale, useTranslations } from 'next-intl';
 import { ArrowLeftRight } from 'lucide-react';
 import { AmountField, parseAmount, ResultRow, SelectField, toolCard } from '@/components/public-tools/fields';
@@ -22,6 +23,14 @@ export function FxConverter({ rates, base = 'CZK', crossNote }: { rates: [string
   const [from, setFrom] = useState(base !== 'EUR' && codes.includes('EUR') ? 'EUR' : codes.includes('USD') ? 'USD' : (codes[1] ?? base));
   const [to, setTo] = useState(base);
   const [amount, setAmount] = useState('1 000');
+  useToolDraft(`fx.${base}`, {
+    state: { from, to, amount },
+    onRestore: (d) => {
+      if (perBase.has(d.from)) setFrom(d.from);
+      if (perBase.has(d.to)) setTo(d.to);
+      setAmount(d.amount);
+    }
+  });
   const fromRate = perBase.get(from) ?? 0;
   const toRate = perBase.get(to) ?? 0;
   const rate = toRate ? fromRate / toRate : 0;

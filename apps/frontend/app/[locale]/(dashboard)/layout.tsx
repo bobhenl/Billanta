@@ -32,6 +32,7 @@ import { AmountsToggle, HIDE_AMOUNTS_SCRIPT } from '@/components/amounts-toggle'
 import { TrialBanner } from '@/components/trial-banner';
 import { UserMenu } from '@/components/user-menu';
 import { VaultProvider } from '@/components/vault/vault-provider';
+import { DraftScopeProvider } from '@/components/draft-scope';
 import { VaultEmailOutbox } from '@/components/vault/vault-email-outbox';
 import { VaultCardPayments } from '@/components/vault/vault-card-payments';
 import type { VaultStatus } from '@/lib/vault/types';
@@ -159,6 +160,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <CountryPrefsProvider prefs={tenant ? countryPrefsOf(tenant.countryPrefs) : null}>
       <OfflineProvider scope={offlineScope}>
       <VaultProvider tenantId={companies?.active.id ?? null} status={vault}>
+      {/* Unsaved form drafts: per member and company, none while the vault status is unknown or on. */}
+      <DraftScopeProvider scope={{ tenantId: companies?.active.id ?? null, userId: session.user.id ?? null, confidential: vault ? vault.enabled : null }}>
         <script dangerouslySetInnerHTML={{ __html: HIDE_AMOUNTS_SCRIPT }} />
         <div className="flex min-h-screen flex-col">
           <header className="site-header sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
@@ -227,6 +230,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           {claimReferral && <ReferralClaim />}
           {claimPromo && <PromoClaim />}
         </div>
+      </DraftScopeProvider>
       </VaultProvider>
       </OfflineProvider>
       </CountryPrefsProvider>

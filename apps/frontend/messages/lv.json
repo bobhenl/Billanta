@@ -19201,5 +19201,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Jūs turpināt iesākto dokumentu. Tas tika saglabāts tikai šajā pārlūkā.",
+      "edit": "Jūs turpināt šī dokumenta nesaglabātās izmaiņas. Tās tika saglabātas tikai šajā pārlūkā.",
+      "bulk": "Jūs turpināt iesākto masveida rēķinu izrakstīšanu. Izvēle tika saglabāta tikai šajā pārlūkā.",
+      "recurring": "Jūs turpināt iesākto periodisko rēķinu. Tas tika saglabāts tikai šajā pārlūkā.",
+      "contact": "Jūs turpināt iesākto kontaktu. Tas tika saglabāts tikai šajā pārlūkā.",
+      "expense": "Jūs turpināt iesākto izdevumu. Tas tika saglabāts tikai šajā pārlūkā.",
+      "message": "Jūs turpināt nesaglabātos e-pasta tekstus. Tie tika saglabāti tikai šajā pārlūkā.",
+      "settings": "Jūs turpināt nesaglabātās izmaiņas. Tās tika saglabātas tikai šajā pārlūkā."
+    },
+    "discard": "Sākt no jauna"
   }
 }

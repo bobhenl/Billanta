@@ -19164,5 +19164,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Tęsiate pradėtą dokumentą. Jis išsaugotas tik šioje naršyklėje.",
+      "edit": "Tęsiate neišsaugotus šio dokumento pakeitimus. Jie išsaugoti tik šioje naršyklėje.",
+      "bulk": "Tęsiate pradėtą masinį sąskaitų išrašymą. Pasirinkimas išsaugotas tik šioje naršyklėje.",
+      "recurring": "Tęsiate pradėtą periodinę sąskaitą. Ji išsaugota tik šioje naršyklėje.",
+      "contact": "Tęsiate pradėtą kontaktą. Jis išsaugotas tik šioje naršyklėje.",
+      "expense": "Tęsiate pradėtą išlaidą. Ji išsaugota tik šioje naršyklėje.",
+      "message": "Tęsiate neišsaugotus el. laiškų tekstus. Jie išsaugoti tik šioje naršyklėje.",
+      "settings": "Tęsiate neišsaugotus pakeitimus. Jie išsaugoti tik šioje naršyklėje."
+    },
+    "discard": "Pradėti iš naujo"
   }
 }

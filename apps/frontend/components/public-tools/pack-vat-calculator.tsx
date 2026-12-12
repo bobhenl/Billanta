@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useToolDraft } from '@/lib/use-persisted-draft';
 import { useLocale, useTranslations } from 'next-intl';
 import { taxFromGross, taxFromNet, type CountryVatView, type ToolTaxRate } from '@faktur/cz-compliance';
 import { AmountField, money, parseAmount, ResultRow, Segmented, SelectField, toolCard } from '@/components/public-tools/fields';
@@ -34,6 +35,17 @@ export function PackVatCalculator({
   const [rateIndex, setRateIndex] = useState('0');
   const [mode, setMode] = useState<'net' | 'gross'>('net');
   const [amount, setAmount] = useState('1 000');
+  useToolDraft(`packVat.${view.code}`, {
+    state: { region, rateIndex, mode, amount },
+    onRestore: (d) => {
+      if (d.region === NATIONWIDE || view.regions.some((r) => r.code === d.region)) {
+        setRegion(d.region);
+        setRateIndex(d.rateIndex);
+      }
+      setMode(d.mode);
+      setAmount(d.amount);
+    }
+  });
 
   const picked = rates[Number(rateIndex)] ?? rates[0];
   const rate = picked?.rate ?? 0;

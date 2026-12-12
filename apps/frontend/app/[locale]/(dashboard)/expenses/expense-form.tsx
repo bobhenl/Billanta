@@ -8,6 +8,8 @@ import { useRouter } from '@/i18n/navigation';
 import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { Banner } from '@/components/banner';
+import { DraftNotice } from '@/components/draft-notice';
+import { useDashboardDraft } from '@/lib/use-persisted-draft';
 import { MobileActionBar } from '@/components/mobile-action-bar';
 import { InfoHint } from '@/components/info-hint';
 import { formatMoney } from '@/lib/invoice-ui';
@@ -152,6 +154,37 @@ export function ExpenseForm({
   const [moreOpen, setMoreOpen] = useState(
     Boolean(src?.supplierDic || src?.documentNumber || src?.variableSymbol || src?.note || src?.receiptFileUrl)
   );
+
+  // A duplicate starts fresh; `?scan=1` keeps what is typed but opens the camera, not an old draft.
+  // A picked receipt file cannot be kept, only its fields.
+  const draft = useDashboardDraft('expense', expense?.id, {
+    state: { supplierContactId, supplierName, supplierIco, supplierDic, documentNumber, variableSymbol, description, amount, vatRate, currency, expenseDate, dueDate, category, paid, paidAt, receiptFileUrl, note, reverseCharge, reverseChargeCode, moreOpen, aiFilled },
+    enabled: !initial,
+    restore: !autoScan,
+    onRestore: (d) => {
+      setSupplierContactId(d.supplierContactId && storedSuppliers.some((s) => s.id === d.supplierContactId) ? d.supplierContactId : null);
+      setSupplierName(d.supplierName);
+      setSupplierIco(d.supplierIco);
+      setSupplierDic(d.supplierDic);
+      setDocumentNumber(d.documentNumber);
+      setVariableSymbol(d.variableSymbol);
+      setDescription(d.description);
+      setAmount(d.amount);
+      setVatRate(d.vatRate);
+      setCurrency(d.currency);
+      setExpenseDate(d.expenseDate);
+      setDueDate(d.dueDate);
+      setCategory(d.category);
+      setPaid(d.paid);
+      setPaidAt(d.paidAt);
+      setReceiptFileUrl(d.receiptFileUrl);
+      setNote(d.note);
+      setReverseCharge(d.reverseCharge);
+      setReverseChargeCode(d.reverseChargeCode);
+      setMoreOpen(d.moreOpen);
+      setAiFilled(d.aiFilled);
+    }
+  });
 
   // Reverse charge: the amount is the net and the VAT comes on top (§ 92a ZDPH).
   const vatPart = isReverseCharge
@@ -306,6 +339,7 @@ export function ExpenseForm({
         toast({ text: code === 'record_read_only' ? tLock('errors.record_read_only') : t.has(`errors.${code}`) ? t(`errors.${code}`) : t('saveFailed'), tone: 'err' });
         return;
       }
+      draft.clear();
       toast({ text: t('saved'), tone: 'ok' });
       if (receiptFile && encrypts) await attachEncrypted(result.data.id, receiptFile);
       router.push(`/expenses/${result.data.id}`);
@@ -334,6 +368,7 @@ export function ExpenseForm({
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="text-2xl font-extrabold tracking-tight">{expense ? t('editTitle') : t('title')}</h1>
+      <DraftNotice draft={draft} kind="expense" className="mt-4" />
 
       <button
         type="button"
