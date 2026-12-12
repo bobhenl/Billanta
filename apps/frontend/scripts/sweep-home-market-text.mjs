@@ -113,7 +113,7 @@ const ACTIVE_TERMS = locale === 'en' ? TERMS : TERMS_CS;
  * mention both all they like; the sweep skips them.
  */
 const HOME_MARKET_PAGES = [
-  /^\/guides\/(vat-return-control-statement|identified-person|e-invoicing-slovakia-2027)$/,
+  /^\/guides\/(vat-return-control-statement|identified-person|e-invoicing-slovakia-2027|eet-2027)$/,
   // calculators scoped CZ / SK in lib/resource-scope.ts
   /^\/calculators\/(self-employed-tax|slovak-self-employed-tax|flat-tax|vat|minimum-advances|cnb-exchange-rates|qr-payment|iban|tax-calendar|unreliable-vat-payer|invoice-requirements|isdoc-viewer)$/,
   /^\/calculators\/(vat|tax-calendar|invoice-requirements)\/(cz|sk)$/,

@@ -8381,28 +8381,118 @@
     },
     "faq": {
       "title": "Jautājumi",
-      "items": [
+      "cz": [
         {
-          "q": "Vai rēķina izveide tiešām ir bez maksas?",
-          "a": "Jā. Jūs aizpildāt rēķinu un lejupielādējat to kā PDF bez reģistrācijas, bez e-pasta un bez maksas."
+          "q": "Vai rēķina izveidei ir vajadzīgs konts?",
+          "a": "Nē. Aizpildiet rēķinu un lejupielādējiet to PDF formātā bez reģistrēšanās, bez e-pasta adreses un bez pieteikšanās."
         },
         {
-          "q": "Vai jūs saglabājat rēķina datus?",
-          "a": "Nē. Mēs izveidojam PDF, un serverī no tā nekas nepaliek. Lejupielādētos rēķinus glabā tikai jūsu pārlūkprogramma, lai varētu tos pārnest uz kontu – izdzēsiet tos ar „Aizmirst tos”, citādi tie pazūd pēc 90 dienām. Ja rēķins jums vēl būs vajadzīgs, saglabājiet PDF vai izveidojiet kontu."
+          "q": "Vai tas tiešām ir bez maksas? Vai ir kāds ierobežojums?",
+          "a": "Jā, tas ir bez maksas, un rēķinu skaitam nav noteikta limita. Lai atturētu robotus, mēs ierobežojam tikai to, cik rēķinu viens savienojums var izveidot dažu minūšu laikā, un MI aizpildei ir dienas limits."
+        },
+        {
+          "q": "Vai ģeneratorā izveidots rēķins ir derīgs?",
+          "a": "Jā, ja tajā ir obligātie rekvizīti. Čehijas rēķinā jābūt piegādātāja nosaukumam, juridiskajai adresei un IČO (un ierakstam komercreģistrā, ja piegādātājs tajā ir reģistrēts), klientam, numuram, izrakstīšanas datumam, aprakstam un summai. PVN maksātājs norāda arī abu pušu DIČ numurus, ar nodokli apliekamā darījuma datumu un nodokļa bāzi, likmi un summu. Veidlapā obligātie lauki ir atzīmēti ar zvaigznīti."
+        },
+        {
+          "q": "Es neesmu PVN maksātājs. Ar ko rēķins atšķiras?",
+          "a": "Sākumā jūs izvēlaties, vai esat PVN maksātājs. Ja neesat, veidlapa paslēpj PVN likmes, un rēķinā ir norādīts, ka neesat PVN maksātājs. PVN maksātājs katrai pozīcijai izvēlas likmi un var izmantot iekšzemes apgriezto maksāšanu."
         },
         {
           "q": "Vai rēķinā būs QR maksājuma kods?",
-          "a": "Jā, ja norādāt bankas kontu. Čehijas kontam tiek izveidots QR Platba kods, Slovākijas IBAN – PAY by square kods, ko nolasa Slovākijas bankas."
+          "a": "Jā, tiklīdz norādīsiet bankas kontu. Rēķinā tiek pievienots QR Platba kods, ko nolasa Čehijas banku lietotnes. Slovākijas IBAN gadījumā tas ir PAY by square."
         },
         {
-          "q": "Vai tas der PVN maksātājiem un Slovākijai?",
-          "a": "Jā. Tas apstrādā gan PVN maksātāju, gan nemaksātāju rēķinus čehu, slovāku vai angļu valodā. Čehijas uzņēmums tiek ielādēts no ARES pēc reģistrācijas numura; Slovākijas klientu aizpilda manuāli."
+          "q": "Vai uzņēmuma dati tiek aizpildīti automātiski?",
+          "a": "Jā. Ievadiet IČO vai nosaukumu, un mēs aizpildīsim piegādātāja un klienta datus no ARES. Slovākijas uzņēmumu dati nāk no Juridisko personu reģistra (RPO), bet ES PVN numurus mēs pārbaudām VIES."
         },
         {
-          "q": "Kad konts atmaksājas?",
-          "a": "Ja rēķinus izrakstāt regulāri. Konts uztur numerācijas sēriju, reģistrē maksājumus, palīdz ar atgādinājumiem un eksportē rēķinus ISDOC formātā grāmatvedim. Bezmaksas plānā ir 10 dokumenti mēnesī."
+          "q": "Vai rēķinu var lejupielādēt ISDOC formātā?",
+          "a": "Ģenerators bez konta izveido PDF. ISDOC failu grāmatvedības programmām var eksportēt no konta, arī ar Free plānu."
+        },
+        {
+          "q": "Kur glabājas mani dati un kur es atkal atradīšu rēķinu?",
+          "a": "Mūsu serverī nekas nepaliek: mēs izveidojam PDF un to aizmirstam. Nepabeigts rēķins paliek tikai šajā pārlūkā un tikai 3 dienas. Lejupielādētos rēķinus (pēdējos 20) pārlūks glabā 90 dienas, un tie ir redzami sadaļā “Mani rēķini šajā pārlūkā”. Koplietojamā datorā izdzēsiet tos ar pogu Aizmirst tos. Tekstu MI aizpildei apstrādā mūsu MI pakalpojumu sniedzējs, un mēs to neglabājam."
+        },
+        {
+          "q": "Vai ar bankas pārskaitījumu apmaksāts rēķins jāreģistrē EET 2.0?",
+          "a": "Nē. EET 2.0 sāk darboties 2027. gada 1. janvārī un attiecas tikai uz maksājumiem klātienē, uz skaidras naudas maksājumiem vienmēr. Pārskaitījumu, ko klients rēķina apmaksai veic no mājām vai biroja, nereģistrē. Ja klients rēķinu apmaksā uz vietas skaidrā naudā vai ar karti, jūs maksājumu reģistrējat, ja EET uz jums attiecas."
+        },
+        {
+          "q": "Vai rēķinu var saglabāt vai nosūtīt pa e-pastu?",
+          "a": "Bez konta jūs lejupielādējat PDF un nosūtāt to paši. Ar bezmaksas kontu (10 dokumenti mēnesī) jūs rēķinu nosūtāt pa e-pastu tieši no lietotnes, saglabājat savus klientus un numerācijas sērijas, un mēs pārnesam rēķinus, ko izveidojāt šajā pārlūkā."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Vai rēķina izveidei ir vajadzīgs konts?",
+          "a": "Nē. Aizpildiet rēķinu un lejupielādējiet to PDF formātā bez reģistrēšanās, bez e-pasta adreses un bez pieteikšanās."
+        },
+        {
+          "q": "Vai tas tiešām ir bez maksas? Vai ir kāds ierobežojums?",
+          "a": "Jā, tas ir bez maksas, un rēķinu skaitam nav noteikta limita. Lai atturētu robotus, mēs ierobežojam tikai to, cik rēķinu viens savienojums var izveidot dažu minūšu laikā, un MI aizpildei ir dienas limits."
+        },
+        {
+          "q": "Vai ģeneratorā izveidots rēķins ir derīgs?",
+          "a": "Jā, ja tajā ir obligātie rekvizīti. Slovākijas rēķinā jābūt piegādātāja komercnosaukumam, juridiskajai adresei un IČO, ierakstam reģistrā, klientam, numuram, izrakstīšanas datumam, aprakstam un summai. PVN maksātājs norāda arī abu pušu IČ DPH numurus, piegādes datumu un nodokļa bāzi, likmi un PVN summu. Veidlapā obligātie lauki ir atzīmēti ar zvaigznīti."
+        },
+        {
+          "q": "Es neesmu PVN maksātājs. Ar ko rēķins atšķiras?",
+          "a": "Sākumā jūs izvēlaties, vai esat PVN maksātājs. Ja neesat, veidlapa paslēpj PVN likmes, un rēķinā ir norādīts, ka neesat PVN maksātājs. PVN maksātājs katrai pozīcijai izvēlas likmi un var izmantot iekšzemes apgriezto maksāšanu."
+        },
+        {
+          "q": "Vai rēķinā būs QR maksājuma kods?",
+          "a": "Jā, tiklīdz norādīsiet IBAN. Ar Slovākijas kontu rēķinā tiek pievienots PAY by square kods, ko nolasa Slovākijas banku lietotnes. Ar Čehijas kontu tas ir QR Platba."
+        },
+        {
+          "q": "Vai uzņēmuma dati tiek aizpildīti automātiski?",
+          "a": "Jā. Ievadiet IČO vai nosaukumu, un mēs aizpildīsim datus no Juridisko personu reģistra (RPO). Čehijas uzņēmumu dati nāk no ARES, bet ES PVN numurus mēs pārbaudām VIES."
+        },
+        {
+          "q": "Vai rēķinu var lejupielādēt XML formātā grāmatvedības programmai?",
+          "a": "Ģenerators bez konta izveido PDF. ISDOC XML var eksportēt no konta, arī ar Free plānu."
+        },
+        {
+          "q": "Kur glabājas mani dati un kur es atkal atradīšu rēķinu?",
+          "a": "Mūsu serverī nekas nepaliek: mēs izveidojam PDF un to aizmirstam. Nepabeigts rēķins paliek tikai šajā pārlūkā un tikai 3 dienas. Lejupielādētos rēķinus (pēdējos 20) pārlūks glabā 90 dienas, un tie ir redzami sadaļā “Mani rēķini šajā pārlūkā”. Koplietojamā datorā izdzēsiet tos ar pogu Aizmirst tos. Tekstu MI aizpildei apstrādā mūsu MI pakalpojumu sniedzējs, un mēs to neglabājam."
+        },
+        {
+          "q": "Vai rēķina apmaksa jāreģistrē eKasa?",
+          "a": "Rēķinu, kas apmaksāts ar pārskaitījumu no konta uz kontu ārpus tirdzniecības vietas, eKasa nereģistrē. Ja klients rēķinu apmaksā skaidrā naudā vai ar karti, jūs maksājumu reģistrējat kases sistēmā e-kasa klient."
+        },
+        {
+          "q": "Vai rēķinu var saglabāt vai nosūtīt pa e-pastu?",
+          "a": "Bez konta jūs lejupielādējat PDF un nosūtāt to paši. Ar bezmaksas kontu (10 dokumenti mēnesī) jūs rēķinu nosūtāt pa e-pastu tieši no lietotnes, saglabājat savus klientus un numerācijas sērijas, un mēs pārnesam rēķinus, ko izveidojāt šajā pārlūkā."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Vai rēķina izveidei ir vajadzīgs konts?",
+          "a": "Nē. Aizpildiet rēķinu un lejupielādējiet to PDF formātā bez reģistrēšanās, bez e-pasta adreses un bez pieteikšanās."
+        },
+        {
+          "q": "Vai tas tiešām ir bez maksas? Vai ir kāds ierobežojums?",
+          "a": "Jā, tas ir bez maksas, un rēķinu skaitam nav noteikta limita. Lai atturētu robotus, mēs ierobežojam tikai to, cik rēķinu viens savienojums var izveidot dažu minūšu laikā, un MI aizpildei ir dienas limits."
+        },
+        {
+          "q": "Vai ģeneratorā izveidots rēķins ir derīgs?",
+          "a": "Jā, ja tajā ir rekvizīti, ko pieprasa jūsu valsts. Parasti tie ir piegādātājs un klients, rēķina numurs un datums, apraksts un summas, bet PVN reģistrētiem uzņēmumiem arī nodokļu maksātāju numuri un PVN. Veidlapā obligātie lauki ir atzīmēti ar zvaigznīti."
+        },
+        {
+          "q": "Es neesmu reģistrēts kā PVN maksātājs. Ar ko rēķins atšķiras?",
+          "a": "Sākumā jūs izvēlaties, vai esat reģistrēts kā PVN maksātājs. Ja neesat, veidlapa paslēpj PVN likmes. Ja esat, katrai pozīcijai izvēlaties likmi no piegādātāja valsts likmju saraksta."
+        },
+        {
+          "q": "Kur glabājas mani dati un kur es atkal atradīšu rēķinu?",
+          "a": "Mūsu serverī nekas nepaliek: mēs izveidojam PDF un to aizmirstam. Nepabeigts rēķins paliek tikai šajā pārlūkā un tikai 3 dienas. Lejupielādētos rēķinus (pēdējos 20) pārlūks glabā 90 dienas, un tie ir redzami sadaļā “Mani rēķini šajā pārlūkā”. Koplietojamā datorā izdzēsiet tos ar pogu Aizmirst tos. Tekstu MI aizpildei apstrādā mūsu MI pakalpojumu sniedzējs, un mēs to neglabājam."
+        },
+        {
+          "q": "Vai rēķinu var saglabāt vai nosūtīt pa e-pastu?",
+          "a": "Bez konta jūs lejupielādējat PDF un nosūtāt to paši. Ar bezmaksas kontu jūs rēķinu nosūtāt pa e-pastu tieši no lietotnes, saglabājat savus klientus un numerācijas sērijas, un mēs pārnesam rēķinus, ko izveidojāt šajā pārlūkā."
+        }
+      ],
+      "professionsLead": "Nezināt, kādas pozīcijas iekļaut rēķinā?",
+      "professionsLink": "Rēķini pēc profesijas: tipiskās pozīcijas, mērvienības un PVN"
     },
     "template": {
       "documentType": "Dokumenta veids",
@@ -11503,6 +11593,224 @@
               ]
             }
           }
+        },
+        "professions": {
+          "name": "Rēķini pēc profesijas",
+          "title": "Rēķini pēc profesijas: pozīcijas, mērvienības un PVN 15 nozarēm",
+          "description": "Par ko parasti izraksta rēķinu programmētājs, galdnieks, elektriķis, grāmatvedis vai frizieris: tipiskās pozīcijas ar mērvienībām, avansi un piezīmes par PVN. Izveidojiet rēķinu ar vienu klikšķi.",
+          "lead": "Tipiskās pozīcijas ar mērvienībām, kā parasti notiek avansa maksājumi un kādi PVN noteikumi atšķiras katrā nozarē. Poga pie katras nozares atver rēķinu ģeneratoru ar jau aizpildītām pozīcijām, jums atliek tikai pievienot cenas.",
+          "keywords": "rēķini pēc profesijas rēķins programmētājam rēķins dizainerim rēķins galdniekam rēķins elektriķim rēķins santehniķim rēķins celtniekam rēķins grāmatvedim rēķins fotogrāfam rēķins tulkotājam rēķins frizierim rēķins pasniedzējam rēķina pozīcijas mērvienības apgrieztā maksāšana būvniecība",
+          "officialSource": "Your Europe: PVN pārrobežu tirdzniecībā ES",
+          "disclaimer": "Šis pārskats ir vispārīgs un nav nodokļu konsultācija. Konkrētam darbam noteikumus pārbaudiet savā nodokļu iestādē vai pie nodokļu konsultanta.",
+          "howTitle": "Kā izmantot šo pārskatu",
+          "how": "Pie katras nozares atradīsiet pozīcijas, kas tās rēķinos parādās visbiežāk, un mērvienības, kurās tās uzskaita. Poga Izveidot rēķinu atver ģeneratoru bez konta ar šīm pozīcijām. Pievienojiet cenas un daudzumus atbilstoši darbam.",
+          "rules": {
+            "cz": "Piezīmes par PVN attiecas uz uzņēmumiem Čehijā. Čehijas PVN likmes: {rates}.",
+            "sk": "Piezīmes par PVN attiecas uz uzņēmumiem Slovākijā. Slovākijas PVN likmes: {rates}.",
+            "intl": "Piezīmes par PVN ir vispārīgas. Likmes un atbrīvojumi dažādās valstīs atšķiras, tāpēc pārbaudiet tos valstī, kurā darbojaties."
+          },
+          "listTitle": "Nozares",
+          "itemsLabel": "Tipiskās pozīcijas",
+          "depositLabel": "Avansi",
+          "button": "Izveidot rēķinu",
+          "units": {
+            "hour": "st.",
+            "piece": "gab.",
+            "m2": "m²",
+            "km": "km",
+            "month": "mēn.",
+            "page": "lpp."
+          },
+          "noteTitles": {
+            "reverseCharge": "Apgrieztā maksāšana",
+            "education": "Izglītība un PVN",
+            "cash": "Maksājumi uz vietas",
+            "license": "Licence",
+            "euServices": "Klienti citās ES valstīs",
+            "oss": "Pārdošana patērētājiem ES"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Ja esat PVN maksātājs un veicat būvdarbus vai montāžas darbus (CZ-CPA 41 līdz 43) citam Čehijas PVN maksātājam, rēķinu izrakstāt bez PVN, un nodokli aprēķina klients. Mājsaimniecībām un PVN nemaksātājiem rēķinu izraksta ar PVN.",
+              "sk": "Ja esat PVN maksātājs un veicat būvdarbus citam Slovākijas PVN maksātājam, rēķinam piemēro apgriezto maksāšanu, un PVN aprēķina klients. Privātpersonām un PVN nemaksātājiem rēķinu izraksta ar PVN."
+            },
+            "education": {
+              "cz": "Čehijas PVN likuma 57. pants atbrīvo no nodokļa galvenokārt skolas, augstskolas un akreditētu pārkvalifikāciju. Par privātstundām, kursiem un koučingu PVN maksātājs parasti izraksta rēķinu ar PVN."
+            },
+            "cash": {
+              "cz": "Ja klients jums maksā klātienē skaidrā naudā vai ar karti, no 2027. gada 1. janvāra jūs maksājumu reģistrējat EET 2.0, ja vien uz jums neattiecas izņēmums. Rēķinu, kas apmaksāts ar pārskaitījumu no mājām vai biroja, nereģistrē.",
+              "sk": "Ja klients rēķinu apmaksā skaidrā naudā vai ar karti, jūs maksājumu reģistrējat kases sistēmā e-kasa klient. Pārskaitījumu uz jūsu kontu ārpus tirdzniecības vietas eKasa nereģistrē."
+            },
+            "license": {
+              "all": "Ja klientam piešķirat arī tiesības izmantot darbu, rēķinā norādiet, uz ko licence attiecas un uz cik ilgu laiku, vai atsaucieties uz līgumu, kurā tas noteikts."
+            },
+            "euServices": {
+              "cz": "Par pakalpojumu uzņēmumam citā ES valstī rēķinu izraksta bez Čehijas PVN, un nodokli aprēķina klients. Ja neesat PVN maksātājs, tādējādi kļūstat par identificētu personu.",
+              "sk": "Par pakalpojumu uzņēmumam citā ES valstī rēķinu izraksta bez Slovākijas PVN, un nodokli aprēķina klients. Ja neesat PVN maksātājs, vispirms jums jāreģistrējas saskaņā ar PVN likuma 7.a pantu.",
+              "intl": "Ja jūsu uzņēmums atrodas ES, par pakalpojumu uzņēmumam citā ES valstī rēķinu parasti izraksta bez PVN, un klients samaksā PVN savā valstī (apgrieztā maksāšana)."
+            },
+            "oss": {
+              "all": "Ja pārdodat preces no vienas ES valsts patērētājiem citās ES valstīs un šie pārdevumi kopā ar telekomunikāciju, apraides un elektroniskajiem pakalpojumiem kārtējā vai iepriekšējā kalendārajā gadā pārsniedz 10 000 EUR bez PVN, jūs piemērojat klienta valsts PVN. To varat deklarēt, izmantojot One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Eiropas Komisija)",
+            "oss": "Eiropas Komisija: One-Stop-Shop",
+            "eet": "eet.gov.cz: kam jāreģistrē pārdošanas darījumi (čehu valodā)",
+            "ekasa": "Slovākijas Finanšu pārvalde: rēķinu apmaksa un e-kasa (slovāku valodā)",
+            "identified": "Identificētas personas rēķina paraugs"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Programmētājs un IT",
+              "items": [
+                "Programmatūras izstrāde",
+                "Konsultācijas",
+                "Tīmekļa vietnes uzturēšana un mitināšana"
+              ],
+              "deposit": "Par projektiem rēķinus bieži izraksta pa posmiem, par ilgtermiņa darbu katru mēnesi pēc nostrādātajām stundām. Lielāks projekts parasti sākas ar avansu."
+            },
+            "graphic-designer": {
+              "name": "Grafiskais dizainers",
+              "items": [
+                "Logotipa dizains",
+                "Dizaina darbs",
+                "Licence darba izmantošanai"
+              ],
+              "deposit": "Parasti pirms darba sākuma maksā avansu par daļu cenas, bet par atlikumu izraksta rēķinu, kad tiek nodoti faili."
+            },
+            "carpenter": {
+              "name": "Galdnieks",
+              "items": [
+                "Mēbeles pēc pasūtījuma",
+                "Uzstādīšana",
+                "Izbraukums"
+              ],
+              "deposit": "Avansu par materiāliem parasti ņem pasūtījuma brīdī, atlikumu pēc uzstādīšanas."
+            },
+            "electrician": {
+              "name": "Elektriķis",
+              "items": [
+                "Elektroinstalācijas darbi",
+                "Materiāli",
+                "Elektroinstalācijas pārbaude",
+                "Izbraukums"
+              ],
+              "deposit": "Par nelieliem remontiem rēķinu izraksta pēc to paveikšanas, lielāki darbi bieži sākas ar avansu par materiāliem."
+            },
+            "plumber": {
+              "name": "Santehniķis",
+              "items": [
+                "Santehnikas darbi",
+                "Materiāli",
+                "Izbraukums"
+              ],
+              "deposit": "Nelielus remontus apmaksā pēc to paveikšanas, bieži uz vietas. Renovācija parasti sākas ar avansu par materiāliem."
+            },
+            "builder": {
+              "name": "Celtnieks",
+              "items": [
+                "Mūrēšanas darbi",
+                "Flīzēšana",
+                "Darbs",
+                "Materiāli"
+              ],
+              "deposit": "Par lielākiem darbiem rēķinus izraksta darba gaitā, bieži katru mēnesi, un ņem avansu par materiāliem."
+            },
+            "accountant": {
+              "name": "Grāmatvedis",
+              "items": [
+                "Grāmatvedība",
+                "Nodokļu deklarācija",
+                "Algu aprēķins"
+              ],
+              "deposit": "Par grāmatvedību rēķinu izraksta katru mēnesi vai ceturksni, par nodokļu deklarāciju vienreizēji."
+            },
+            "photographer": {
+              "name": "Fotogrāfs",
+              "items": [
+                "Fotosesija",
+                "Fotoattēlu apstrāde",
+                "Fotoattēlu izmantošanas licence"
+              ],
+              "deposit": "Parasti avansu maksā, rezervējot datumu, bet atlikumu, kad tiek nodoti fotoattēli."
+            },
+            "translator": {
+              "name": "Tulkotājs un tulks",
+              "items": [
+                "Tulkojums",
+                "Mutiskā tulkošana",
+                "Korektūra"
+              ],
+              "deposit": "Par tulkojumiem rēķinu izraksta pēc nodošanas, par lieliem darbiem pa daļām. Mutisko tulkošanu bieži apmaksā par katru iesākto stundu."
+            },
+            "hairdresser-beautician": {
+              "name": "Frizieris un kosmetologs",
+              "items": [
+                "Matu griezums un ieveidošana",
+                "Sejas procedūra",
+                "Matu un ādas kopšanas līdzekļi"
+              ],
+              "deposit": "Klienti maksā uzreiz pēc pakalpojuma. Rēķinus galvenokārt izraksta uzņēmumiem, piemēram, par dāvanu kartēm vai pakalpojumiem darbiniekiem."
+            },
+            "tutor-coach": {
+              "name": "Pasniedzējs un koučs",
+              "items": [
+                "Nodarbība",
+                "Koučinga sesija",
+                "Kursa materiāli"
+              ],
+              "deposit": "Par kursiem maksā iepriekš, visu uzreiz vai pa mēnešiem. Uzņēmumiem rēķinu izraksta pēc kursa vai katru mēnesi."
+            },
+            "copywriter": {
+              "name": "Tekstu autors un mārketings",
+              "items": [
+                "Raksts",
+                "Sociālo tīklu pārvaldība",
+                "Konsultācijas"
+              ],
+              "deposit": "Par sociālo tīklu pārvaldību rēķinu izraksta kā ikmēneša maksu, par atsevišķiem tekstiem pēc nodošanas."
+            },
+            "transport": {
+              "name": "Pārvadājumi un pārvākšanās",
+              "items": [
+                "Pārvadājums",
+                "Iekraušana un izkraušana",
+                "Atkritumu izvešana"
+              ],
+              "deposit": "Par pārvadājumiem rēķinu izraksta pēc to veikšanas, pastāvīgajiem klientiem reizi mēnesī par visu kopā."
+            },
+            "cleaning": {
+              "name": "Uzkopšana",
+              "items": [
+                "Biroja uzkopšana",
+                "Logu mazgāšana",
+                "Regulāra uzkopšana"
+              ],
+              "deposit": "Par regulāru uzkopšanu rēķinu izraksta kā ikmēneša maksu, par vienreizēju uzkopšanu pēc tās veikšanas."
+            },
+            "online-shop": {
+              "name": "Interneta veikals un tirgotājs",
+              "items": [
+                "Prece",
+                "Piegāde un iepakošana",
+                "Dāvanu iesaiņojums"
+              ],
+              "deposit": "Klienti parasti maksā iepriekš vai ar pēcmaksu un saņem čeku vai rēķinu kopā ar preci."
+            }
+          },
+          "depositsTitle": "Avansi un avansa rēķini",
+          "deposits": "Pirms darba sākuma parasti vēlaties saņemt avansu. Avansu pieprasa ar avansa rēķinu, un, kad darbs ir paveikts, jūs izrakstāt parastu rēķinu un atskaitāt tajā avansu.",
+          "proformaLink": "Avansa rēķina paraugs un kā to izmantot"
+        },
+        "eet": {
+          "name": "EET 2.0 no 2027. gada",
+          "title": "EET 2.0 no 2027. gada 1. janvāra: kas tiek reģistrēts un ko tas nozīmē rēķiniem",
+          "description": "Čehijas EET 2.0 sāk darboties 2027. gada 1. janvārī. Reģistrē tikai klātienes maksājumus, skaidras naudas maksājumus vienmēr. Rēķinu, kas apmaksāts ar pārskaitījumu no mājām, nereģistrē.",
+          "lead": "Čehijas pārdošanas darījumu reģistrēšanas sistēma EET 2.0 sāk darboties 2027. gada 1. janvārī saskaņā ar likumu Nr. 180/2026 Sb. Reģistrē tikai klātienes maksājumus, tāpēc rēķini, kas attālināti apmaksāti ar pārskaitījumu, uz to neattiecas.",
+          "keywords": "eet 2.0 eet 2027 čehijas pārdošanas darījumu reģistrēšana ar pārskaitījumu apmaksāts rēķins klātienes maksājums moje eet eet off skaidra nauda karte",
+          "officialSource": "eet.gov.cz: kam jāreģistrē pārdošanas darījumi (čehu valodā)",
+          "disclaimer": "Šajā tekstā apkopots tas, ko Čehijas Finanšu pārvalde publicē vietnē eet.gov.cz, un tā nav nodokļu konsultācija. Sīkāka informācija un izņēmumi ir pieejami vietnē eet.gov.cz."
         }
       }
     },

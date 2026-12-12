@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { ArrowLeftRight, BellRing, Bitcoin, BookOpenCheck, Building2, Calculator, CalendarClock, CalendarDays, FileCode2, FileMinus2, FileSearch, FileText, Gavel, Globe2, HandCoins, Landmark, ListChecks, MailWarning, Percent, QrCode, Receipt, Repeat, Scale, ShieldCheck, Wallet } from 'lucide-react';
+import { ArrowLeftRight, BellRing, Bitcoin, BookOpenCheck, Briefcase, Building2, Calculator, CalendarClock, CalendarDays, FileCode2, FileMinus2, FileSearch, FileText, Gavel, Globe2, HandCoins, Landmark, ListChecks, MailWarning, Percent, QrCode, Receipt, Repeat, Scale, ShieldCheck, Store, Wallet } from 'lucide-react';
 import { routing } from '@/i18n/routing';
 
 /**
@@ -61,7 +61,11 @@ export const GUIDES = [
   // Czech companies that invoice Slovak customers.
   { slug: 'e-invoicing-slovakia-2027', key: 'skEinvoicing', icon: FileCode2, locales: ALL },
   // General principles plus one page per country (/guides/crypto-tax/<cc>, lib/crypto-tax.ts).
-  { slug: 'crypto-tax', key: 'cryptoTax', icon: Bitcoin, locales: CRYPTO_GUIDE }
+  { slug: 'crypto-tax', key: 'cryptoTax', icon: Bitcoin, locales: CRYPTO_GUIDE },
+  // Typical items and VAT notes per trade; the notes follow the visitor's country (lib/profession-presets.ts).
+  { slug: 'invoicing-by-profession', key: 'professions', icon: Briefcase, locales: ALL },
+  // EET 2.0 from 2027 and what it means for invoices: Czech rules only.
+  { slug: 'eet-2027', key: 'eet', icon: Store, locales: CZ_ONLY }
 ] as const satisfies readonly PublicTool[];
 
 /**

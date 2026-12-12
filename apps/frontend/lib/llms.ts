@@ -8,7 +8,8 @@ import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { addonFaqParams, BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, formatPlanPrice, PLANS, type PlanCurrency } from '@/lib/plans';
 import type { PriceTier } from '@/lib/plan-currencies';
 import { homeFaqTexts } from '@/lib/marketing-facts';
-import { marketingFromPrice, pricingCaps } from '@/lib/pricing-caps';
+import { marketingFromPrice, pricingCaps, pricingCountries } from '@/lib/pricing-caps';
+import { guestFaqVariant } from '@/lib/guest-faq';
 import { compareRowApplies, planLines, planPrice, type PricingCurrency } from '@/lib/pricing-country';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES } from '@/lib/public-tools';
 import { CRYPTO_TAX_SLUG, cryptoCountryPath, liveCryptoCountries } from '@/lib/crypto-tax';
@@ -330,7 +331,8 @@ function faqs(locale: string): string[] {
   const groups: [path: string, faq: Faq][] = [
     ['/', homeFaq(locale)],
     ['/pricing', m.pricing.faq.items as Faq],
-    ['/create-invoice', m.guestInvoice.faq.items as Faq],
+    // The variant the page renders by default, the same one its FAQPage data describes.
+    ['/create-invoice', m.guestInvoice.faq[guestFaqVariant(pricingCountries(locale).defaultCountry)] as Faq],
     ['/for-accountants', m.accountants.faq as Faq]
   ];
   return groups.flatMap(([path, faq]) => [

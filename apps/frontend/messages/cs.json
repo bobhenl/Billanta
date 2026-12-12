@@ -8981,28 +8981,118 @@
     },
     "faq": {
       "title": "Časté dotazy",
-      "items": [
+      "cz": [
         {
-          "q": "Je vystavení faktury opravdu zdarma?",
-          "a": "Ano. Fakturu vyplníte a stáhnete v PDF bez registrace, bez e-mailu a bez poplatku."
+          "q": "Potřebuji k vystavení faktury účet?",
+          "a": "Ne. Fakturu vyplníte a stáhnete jako PDF bez registrace, bez e-mailu a bez přihlášení."
         },
         {
-          "q": "Ukládáte údaje z faktury?",
-          "a": "Ne. PDF vygenerujeme a nic z něj na serveru nezůstává. Stažené faktury si pamatuje jen váš prohlížeč, abyste je mohli převzít do účtu – smažete je tlačítkem Zapomenout, jinak zmizí po 90 dnech. Pokud budete fakturu potřebovat znovu, uložte si PDF, nebo si založte účet."
+          "q": "Je to opravdu zdarma? Má to nějaký limit?",
+          "a": "Ano, je to zdarma a pevný počet faktur to nemá. Jen kvůli robotům omezujeme, kolik faktur jde z jednoho připojení vytvořit během pár minut, a vyplnění pomocí AI má denní limit."
+        },
+        {
+          "q": "Je faktura z generátoru platná?",
+          "a": "Ano, pokud obsahuje povinné údaje. Každá faktura potřebuje jméno nebo název, sídlo a IČO dodavatele (a zápis v obchodním rejstříku, pokud v něm jste), odběratele, číslo, datum vystavení, popis plnění a částku. Plátce DPH navíc uvádí DIČ obou stran, datum uskutečnění zdanitelného plnění a základ, sazbu a výši daně. Povinná pole formulář označí hvězdičkou."
+        },
+        {
+          "q": "Nejsem plátce DPH. Jak se faktura liší?",
+          "a": "Na začátku vyberete, jestli jste plátce DPH. Neplátci formulář sazby DPH skryje a na fakturu napíše „Neplátce DPH“. Plátce volí sazbu u každé položky a může fakturovat v režimu přenesené daňové povinnosti."
         },
         {
           "q": "Bude na faktuře QR kód pro platbu?",
-          "a": "Ano, když vyplníte bankovní účet. K českému účtu dáme QR Platbu, ke slovenskému IBAN kód PAY by square, který čtou slovenské banky."
+          "a": "Ano, když vyplníte číslo účtu. Faktura dostane QR Platbu, kterou načte mobilní aplikace české banky. Pro slovenský IBAN to je PAY by square."
         },
         {
-          "q": "Hodí se formulář pro plátce DPH a pro Slovensko?",
-          "a": "Ano. Umí faktury plátce i neplátce DPH a vystaví je česky, slovensky nebo anglicky. Českou firmu načte podle IČO z ARES, slovenského odběratele vyplníte ručně."
+          "q": "Doplní se údaje o firmě samy?",
+          "a": "Ano. Napište IČO nebo název a údaje dodavatele i odběratele doplníme z ARES. Slovenské firmy najdeme v registru právnických osob (RPO) a DIČ firem z EU ověříme ve VIES."
         },
         {
-          "q": "Kdy se vyplatí založit si účet?",
-          "a": "Když fakturujete pravidelně. Účet hlídá číselnou řadu, eviduje úhrady, pomáhá s upomínkami a exportuje faktury do ISDOC pro účetní. Tarif Zdarma zahrnuje 10 dokladů měsíčně."
+          "q": "Můžu fakturu stáhnout ve formátu ISDOC?",
+          "a": "Generátor bez účtu vytvoří PDF. ISDOC pro účetní programy exportujete z účtu, i v tarifu Zdarma."
+        },
+        {
+          "q": "Kde jsou moje data a kde fakturu znovu najdu?",
+          "a": "Na našem serveru nic nezůstává: PDF vytvoříme a hned zapomeneme. Rozepsaná faktura zůstane 3 dny jen v tomto prohlížeči. Stažené faktury (posledních 20) si prohlížeč pamatuje 90 dní a najdete je v sekci „Moje faktury v tomto prohlížeči“. Na sdíleném počítači je smažte tlačítkem Zapomenout. Text pro vyplnění pomocí AI zpracuje poskytovatel AI a my ho neukládáme."
+        },
+        {
+          "q": "Musím fakturu zaplacenou převodem evidovat v EET 2.0?",
+          "a": "Ne. EET 2.0 platí od 1. 1. 2027 a eviduje jen platby při osobním kontaktu se zákazníkem, hotovost vždy. Převod, kterým zákazník zaplatí fakturu z domova nebo z kanceláře, se neeviduje. Když ale fakturu zaplatí na místě hotově nebo kartou, platbu evidujete, pokud se na vás EET vztahuje."
+        },
+        {
+          "q": "Můžu fakturu uložit nebo poslat e-mailem?",
+          "a": "Bez účtu fakturu stáhnete jako PDF a pošlete ji sami. S účtem zdarma (10 dokladů měsíčně) ji pošlete e-mailem přímo z aplikace, uložíte si odběratele a číselnou řadu a faktury vystavené v tomto prohlížeči do účtu převezmeme."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Potřebuji k vystavení faktury účet?",
+          "a": "Ne. Fakturu vyplníte a stáhnete jako PDF bez registrace, bez e-mailu a bez přihlášení."
+        },
+        {
+          "q": "Je to opravdu zdarma? Má to nějaký limit?",
+          "a": "Ano, je to zdarma a pevný počet faktur to nemá. Jen kvůli robotům omezujeme, kolik faktur jde z jednoho připojení vytvořit během pár minut, a vyplnění pomocí AI má denní limit."
+        },
+        {
+          "q": "Je faktura z generátoru platná?",
+          "a": "Ano, pokud obsahuje povinné údaje. Slovenská faktura potřebuje obchodní jméno, sídlo a IČO dodavatele, údaj o zápisu do registru, odběratele, číslo, datum vyhotovení, popis plnění a částku. Plátce DPH navíc uvádí IČ DPH obou stran, datum dodání a základ daně, sazbu a výši DPH. Povinná pole formulář označí hvězdičkou."
+        },
+        {
+          "q": "Nejsem plátce DPH. Jak se faktura liší?",
+          "a": "Na začátku vyberete, jestli jste plátce DPH. Neplátci formulář sazby DPH skryje a na fakturu napíše, že nejste plátce. Plátce volí sazbu u každé položky a může fakturovat v režimu přenesení daňové povinnosti."
+        },
+        {
+          "q": "Bude na faktuře QR kód pro platbu?",
+          "a": "Ano, když vyplníte IBAN. Se slovenským účtem dostane faktura PAY by square, který načte aplikace slovenské banky. S českým účtem to je QR Platba."
+        },
+        {
+          "q": "Doplní se údaje o firmě samy?",
+          "a": "Ano. Napište IČO nebo název a údaje doplníme z registru právnických osob (RPO). České firmy najdeme v ARES a IČ DPH firem z EU ověříme ve VIES."
+        },
+        {
+          "q": "Můžu fakturu stáhnout jako XML pro účetní program?",
+          "a": "Generátor bez účtu vytvoří PDF. XML ve formátu ISDOC exportujete z účtu, i v tarifu Zdarma."
+        },
+        {
+          "q": "Kde jsou moje data a kde fakturu znovu najdu?",
+          "a": "Na našem serveru nic nezůstává: PDF vytvoříme a hned zapomeneme. Rozepsaná faktura zůstane 3 dny jen v tomto prohlížeči. Stažené faktury (posledních 20) si prohlížeč pamatuje 90 dní a najdete je v sekci „Moje faktury v tomto prohlížeči“. Na sdíleném počítači je smažte tlačítkem Zapomenout. Text pro vyplnění pomocí AI zpracuje poskytovatel AI a my ho neukládáme."
+        },
+        {
+          "q": "Musím úhradu faktury evidovat v eKase?",
+          "a": "Úhradu faktury převodem z účtu na účet mimo prodejní místo v eKase neevidujete. Když vám odběratel zaplatí fakturu v hotovosti nebo kartou, přijatou platbu zaevidujete v pokladně e-kasa klient."
+        },
+        {
+          "q": "Můžu fakturu uložit nebo poslat e-mailem?",
+          "a": "Bez účtu fakturu stáhnete jako PDF a pošlete ji sami. S účtem zdarma (10 dokladů měsíčně) ji pošlete e-mailem přímo z aplikace, uložíte si odběratele a číselnou řadu a faktury vystavené v tomto prohlížeči do účtu převezmeme."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Potřebuji k vystavení faktury účet?",
+          "a": "Ne. Fakturu vyplníte a stáhnete jako PDF bez registrace, bez e-mailu a bez přihlášení."
+        },
+        {
+          "q": "Je to opravdu zdarma? Má to nějaký limit?",
+          "a": "Ano, je to zdarma a pevný počet faktur to nemá. Jen kvůli robotům omezujeme, kolik faktur jde z jednoho připojení vytvořit během pár minut, a vyplnění pomocí AI má denní limit."
+        },
+        {
+          "q": "Je faktura z generátoru platná?",
+          "a": "Ano, pokud obsahuje údaje, které vyžaduje vaše země. Obvykle jde o údaje dodavatele a odběratele, číslo a datum faktury, popis plnění a částky, u plátců DPH i daňová čísla a DPH. Povinná pole formulář označí hvězdičkou."
+        },
+        {
+          "q": "Nejsem registrovaný k DPH. Jak se faktura liší?",
+          "a": "Na začátku vyberete, jestli jste registrovaní k DPH. Pokud ne, formulář sazby DPH skryje. Pokud ano, u každé položky zvolíte sazbu z nabídky pro zemi dodavatele."
+        },
+        {
+          "q": "Kde jsou moje data a kde fakturu znovu najdu?",
+          "a": "Na našem serveru nic nezůstává: PDF vytvoříme a hned zapomeneme. Rozepsaná faktura zůstane 3 dny jen v tomto prohlížeči. Stažené faktury (posledních 20) si prohlížeč pamatuje 90 dní a najdete je v sekci „Moje faktury v tomto prohlížeči“. Na sdíleném počítači je smažte tlačítkem Zapomenout. Text pro vyplnění pomocí AI zpracuje poskytovatel AI a my ho neukládáme."
+        },
+        {
+          "q": "Můžu fakturu uložit nebo poslat e-mailem?",
+          "a": "Bez účtu fakturu stáhnete jako PDF a pošlete ji sami. S účtem zdarma ji pošlete e-mailem přímo z aplikace, uložíte si odběratele a číselnou řadu a faktury vystavené v tomto prohlížeči do účtu převezmeme."
+        }
+      ],
+      "professionsLead": "Nevíte, jaké položky na fakturu napsat?",
+      "professionsLink": "Fakturace podle profese: typické položky, jednotky a DPH"
     },
     "template": {
       "documentType": "Typ dokladu",
@@ -12178,6 +12268,251 @@
                 "Platí běžná pravidla pro vedení záznamů. Hodnoty v kryptu je třeba přepočítat na měnu, ve které vedete účetnictví."
               ]
             }
+          }
+        },
+        "professions": {
+          "name": "Fakturace podle profese",
+          "title": "Fakturace podle profese: položky, jednotky a DPH pro 15 oborů",
+          "description": "Co obvykle fakturuje programátor, truhlář, elektrikář, účetní nebo kadeřnice: typické položky s jednotkami, zálohy a poznámky k DPH. Fakturu vystavíte jedním klikem.",
+          "lead": "Typické položky s jednotkami, zvyklosti u záloh a pravidla DPH, která se v jednotlivých oborech liší. Tlačítko u každého oboru otevře generátor faktur s předvyplněnými položkami, ceny doplníte sami.",
+          "keywords": "fakturace podle profese faktura programátor faktura grafik faktura truhlář faktura elektrikář faktura instalatér faktura řemeslník faktura účetní faktura fotograf faktura překladatel faktura kadeřnice faktura lektor položky faktury jednotky přenesená daňová povinnost stavební práce",
+          "officialSource": "Your Europe: DPH při obchodu v rámci EU",
+          "disclaimer": "Přehled je obecný a nenahrazuje daňové poradenství. U konkrétní zakázky si pravidla ověřte u správce daně nebo daňového poradce.",
+          "howTitle": "Jak přehled použít",
+          "how": "U každého oboru najdete položky, které se na fakturách objevují nejčastěji, a jednotky, ve kterých se účtují. Tlačítko Vystavit fakturu otevře generátor bez registrace s těmito položkami. Ceny a množství doplníte podle zakázky.",
+          "rules": {
+            "cz": "Poznámky k DPH platí pro podnikání v Česku. Sazby DPH v Česku: {rates}.",
+            "sk": "Poznámky k DPH platí pro podnikání na Slovensku. Sazby DPH na Slovensku: {rates}.",
+            "intl": "Poznámky k DPH jsou obecné. Sazby a výjimky se v každé zemi liší, proto si je ověřte podle země, kde podnikáte."
+          },
+          "listTitle": "Obory",
+          "itemsLabel": "Typické položky",
+          "depositLabel": "Zálohy",
+          "button": "Vystavit fakturu",
+          "units": {
+            "hour": "hod",
+            "piece": "ks",
+            "m2": "m²",
+            "km": "km",
+            "month": "měs.",
+            "page": "NS"
+          },
+          "noteTitles": {
+            "reverseCharge": "Přenesená daňová povinnost",
+            "education": "Vzdělávání a DPH",
+            "cash": "Platby na místě",
+            "license": "Licence",
+            "euServices": "Zákazníci v jiných státech EU",
+            "oss": "Prodej spotřebitelům v EU"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Pokud jste plátce DPH a stavební nebo montážní práce (CZ-CPA 41 až 43) děláte pro jiného plátce DPH v Česku, fakturujete bez daně a DPH přizná odběratel. Domácnostem a neplátcům fakturujete s DPH.",
+              "sk": "Pokud jste plátce DPH na Slovensku a stavební práce dodáváte jinému slovenskému plátci, fakturujete v režimu přenesení daňové povinnosti a daň přizná odběratel. Soukromým osobám a neplátcům fakturujete s DPH."
+            },
+            "education": {
+              "cz": "Od DPH jsou podle § 57 zákona o DPH osvobozené hlavně školy, vysoké školy a akreditované rekvalifikace. Soukromé lekce, kurzy a koučink plátce DPH obvykle fakturuje s daní."
+            },
+            "cash": {
+              "cz": "Když vám zákazník zaplatí osobně hotově nebo kartou, od 1. 1. 2027 platbu evidujete v EET 2.0, pokud se na vás nevztahuje výjimka. Faktura zaplacená převodem z domova nebo z kanceláře se neeviduje.",
+              "sk": "Když vám odběratel zaplatí fakturu v hotovosti nebo kartou, platbu zaevidujete v pokladně e-kasa klient. Úhradu převodem na účet mimo prodejní místo v eKase neevidujete."
+            },
+            "license": {
+              "all": "Pokud zákazníkovi předáváte i právo dílo používat, napište na fakturu, k čemu a na jak dlouho licence platí, nebo odkažte na smlouvu, ve které je to sjednané."
+            },
+            "euServices": {
+              "cz": "Službu pro firmu v jiném státě EU fakturujete bez české DPH a daň přizná odběratel. Pokud nejste plátce, stáváte se tím identifikovanou osobou.",
+              "sk": "Službu pro firmu v jiném státě EU fakturujete bez slovenské DPH a daň přizná odběratel. Pokud nejste plátce, musíte se předtím registrovat podle § 7a zákona o DPH.",
+              "intl": "Pokud podnikáte v EU, službu pro firmu v jiném státě EU obvykle fakturujete bez DPH a daň zaplatí odběratel ve své zemi (reverse charge)."
+            },
+            "oss": {
+              "all": "Když z jedné země EU prodáváte zboží spotřebitelům v jiných státech EU a tyto prodeje spolu s telekomunikačními, vysílacími a elektronickými službami přesáhnou 10 000 € bez DPH v letošním nebo loňském roce, platíte DPH země zákazníka. Přiznat ji můžete v režimu jednoho správního místa (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Evropská komise)",
+            "oss": "Evropská komise: One-Stop-Shop",
+            "eet": "eet.gov.cz: Kdo musí evidovat tržby",
+            "ekasa": "Finanční správa SR: úhrada faktury a e-kasa",
+            "identified": "Vzor faktury identifikované osoby"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Programátor a IT",
+              "items": [
+                "Programování a vývoj",
+                "Konzultace",
+                "Správa a hosting webu"
+              ],
+              "deposit": "Projekty se často fakturují po etapách, dlouhodobá spolupráce měsíčně podle odpracovaných hodin. Na začátku většího projektu bývá záloha."
+            },
+            "graphic-designer": {
+              "name": "Grafik a designér",
+              "items": [
+                "Návrh loga",
+                "Grafické práce",
+                "Licence k užití díla"
+              ],
+              "deposit": "Před začátkem práce je běžná záloha na část ceny, zbytek se fakturuje po předání podkladů."
+            },
+            "carpenter": {
+              "name": "Truhlář",
+              "items": [
+                "Výroba nábytku na míru",
+                "Montáž",
+                "Doprava"
+              ],
+              "deposit": "Na materiál se obvykle bere záloha při objednávce, doplatek po montáži."
+            },
+            "electrician": {
+              "name": "Elektrikář",
+              "items": [
+                "Elektroinstalační práce",
+                "Materiál",
+                "Revize elektroinstalace",
+                "Doprava"
+              ],
+              "deposit": "Menší opravy se fakturují po dokončení, u větších zakázek bývá záloha na materiál."
+            },
+            "plumber": {
+              "name": "Instalatér",
+              "items": [
+                "Instalatérské práce",
+                "Materiál",
+                "Doprava"
+              ],
+              "deposit": "Drobné opravy se platí po dokončení, často hned na místě. U rekonstrukcí bývá záloha na materiál."
+            },
+            "builder": {
+              "name": "Stavební řemeslník",
+              "items": [
+                "Zednické práce",
+                "Obklady a dlažby",
+                "Pomocné práce",
+                "Materiál"
+              ],
+              "deposit": "Větší zakázky se fakturují průběžně podle provedených prací, často měsíčně, se zálohou na materiál."
+            },
+            "accountant": {
+              "name": "Účetní",
+              "items": [
+                "Vedení účetnictví",
+                "Zpracování daňového přiznání",
+                "Zpracování mezd"
+              ],
+              "deposit": "Vedení účetnictví se fakturuje měsíčně nebo čtvrtletně, daňové přiznání jednorázově."
+            },
+            "photographer": {
+              "name": "Fotograf",
+              "items": [
+                "Fotografování",
+                "Úprava fotografií",
+                "Licence k užití fotografií"
+              ],
+              "deposit": "Při rezervaci termínu je běžná záloha, doplatek po předání fotografií."
+            },
+            "translator": {
+              "name": "Překladatel a tlumočník",
+              "items": [
+                "Překlad",
+                "Tlumočení",
+                "Korektura"
+              ],
+              "deposit": "Překlady se fakturují po odevzdání, velké zakázky po částech. Tlumočení se často účtuje za každou započatou hodinu."
+            },
+            "hairdresser-beautician": {
+              "name": "Kadeřnice a kosmetička",
+              "items": [
+                "Střih a foukaná",
+                "Kosmetické ošetření",
+                "Prodej kosmetiky"
+              ],
+              "deposit": "Zákazníci platí hned po službě. Fakturu chtějí hlavně firmy, například za dárkové poukazy nebo služby pro zaměstnance."
+            },
+            "tutor-coach": {
+              "name": "Lektor a kouč",
+              "items": [
+                "Lekce",
+                "Koučovací sezení",
+                "Studijní materiály"
+              ],
+              "deposit": "Kurzy se platí předem, celé nebo po měsících. Firmám se fakturuje po skončení kurzu nebo měsíčně."
+            },
+            "copywriter": {
+              "name": "Copywriter a marketing",
+              "items": [
+                "Článek",
+                "Správa sociálních sítí",
+                "Konzultace"
+              ],
+              "deposit": "Správa sítí se fakturuje měsíčním paušálem, jednotlivé texty po odevzdání."
+            },
+            "transport": {
+              "name": "Autodoprava a odvoz",
+              "items": [
+                "Přeprava",
+                "Nakládka a vykládka",
+                "Odvoz odpadu"
+              ],
+              "deposit": "Přeprava se fakturuje po dokončení, stálým zákazníkům souhrnně za měsíc."
+            },
+            "cleaning": {
+              "name": "Úklid",
+              "items": [
+                "Úklid kanceláří",
+                "Mytí oken",
+                "Pravidelný úklid"
+              ],
+              "deposit": "Pravidelný úklid se fakturuje měsíčním paušálem, jednorázový úklid po dokončení."
+            },
+            "online-shop": {
+              "name": "E-shop a prodejce",
+              "items": [
+                "Zboží",
+                "Poštovné a balné",
+                "Dárkové balení"
+              ],
+              "deposit": "Zákazník obvykle platí předem nebo na dobírku a doklad dostane se zbožím."
+            }
+          },
+          "depositsTitle": "Zálohy a zálohová faktura",
+          "deposits": "Zálohu chcete obvykle dřív, než začnete pracovat. Na zálohu se vystavuje zálohová faktura (proforma) a po dokončení práce běžná faktura, na které zálohu odečtete.",
+          "proformaLink": "Vzor zálohové faktury a jak s ní pracovat"
+        },
+        "eet": {
+          "name": "EET 2.0 od roku 2027",
+          "title": "EET 2.0 od 1. 1. 2027: co se eviduje a jak je to s fakturami",
+          "description": "Od 1. 1. 2027 platí EET 2.0. Evidují se jen platby při osobním kontaktu se zákazníkem, hotovost vždy. Faktura zaplacená převodem z domova se neeviduje.",
+          "lead": "EET 2.0 začíná 1. ledna 2027 podle zákona č. 180/2026 Sb. Evidují se jen kontaktní platby, takže faktury placené převodem na dálku do evidence nepatří.",
+          "keywords": "eet 2.0 eet 2027 evidence tržeb 2027 faktura převodem eet kontaktní platba moje eet eet off hotovost karta",
+          "officialSource": "eet.gov.cz: Kdo musí evidovat tržby",
+          "disclaimer": "Text shrnuje informace Finanční správy na eet.gov.cz a nenahrazuje daňové poradenství. Podrobnosti a výjimky najdete na eet.gov.cz.",
+          "whatTitle": "Co se od 1. 1. 2027 eviduje",
+          "what": "EET 2.0 se týká jen kontaktních plateb mezi zákazníkem a podnikatelem. Kontaktní platba je taková, kterou zákazník zaplatí:",
+          "contact": [
+            "v osobním kontaktu s podnikatelem nebo jeho personálem,",
+            "v provozovně nebo v dopravním prostředku podnikatele."
+          ],
+          "cashAlways": "Platba v hotovosti se eviduje vždy.",
+          "invoicesTitle": "Faktury placené převodem",
+          "invoices": "Platby na dálku bez osobního kontaktu se zákazníkem se neevidují. Patří mezi ně:",
+          "notRecorded": [
+            "bankovní převod, když zákazník zaplatí fakturu z domova nebo z kanceláře,",
+            "platba přes platební bránu nebo QR kód na webu e-shopu."
+          ],
+          "invoicesOnSite": "Rozhoduje, jak a kde zákazník platí, ne to, že jste vystavili fakturu. Když vám fakturu zaplatí na místě hotově nebo kartou, je to kontaktní platba a evidujete ji.",
+          "exemptTitle": "Kdo evidovat nemusí",
+          "exempt": "Z evidence jsou vyjmutí například poplatníci v paušálním režimu, kteří se přihlásí k přirážce zprošťující povinnosti evidovat tržby (EET OFF). Úplný seznam výjimek je na eet.gov.cz.",
+          "howTitle": "Jak evidovat",
+          "how": "Finanční správa nabízí bezplatnou webovou aplikaci MOJE eet pro menší provoz. Jinak se eviduje z pokladního nebo fakturačního softwaru. Funkce EET 2.0 jsou na portálu MOJE daně dostupné od 2. 11. 2026.",
+          "billantaTitle": "EET v Billantě",
+          "billanta": "Generátor faktur bez registrace do EET nic neposílá a faktury zaplacené převodem evidovat nemusíte. V účtu Billanta zapnete EET 2.0 v nastavení: platbu zaeviduje, když fakturu označíte jako uhrazenou v hotovosti, případně kartou na místě.",
+          "generatorLink": "Vystavit fakturu bez registrace",
+          "linksTitle": "Oficiální zdroje",
+          "links": {
+            "law": "Zákon č. 180/2026 Sb., o evidenci tržeb (e-Sbírka)",
+            "exempt": "eet.gov.cz: Co je z evidence tržeb vyjmuto",
+            "app": "eet.gov.cz: Webová aplikace MOJE eet"
           }
         }
       },
