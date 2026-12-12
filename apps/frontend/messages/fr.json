@@ -18351,5 +18351,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Vous reprenez le document commencé. Il a été enregistré uniquement dans ce navigateur.",
+      "edit": "Vous reprenez vos modifications non enregistrées de ce document. Elles ont été gardées uniquement dans ce navigateur.",
+      "bulk": "Vous reprenez la facturation groupée commencée. Votre sélection a été gardée uniquement dans ce navigateur.",
+      "recurring": "Vous reprenez la facture récurrente commencée. Elle a été gardée uniquement dans ce navigateur.",
+      "contact": "Vous reprenez le contact commencé. Il a été gardé uniquement dans ce navigateur.",
+      "expense": "Vous reprenez la dépense commencée. Elle a été gardée uniquement dans ce navigateur.",
+      "message": "Vous reprenez vos textes d’e-mail non enregistrés. Ils ont été gardés uniquement dans ce navigateur.",
+      "settings": "Vous reprenez vos modifications non enregistrées. Elles ont été gardées uniquement dans ce navigateur."
+    },
+    "discard": "Recommencer"
   }
 }

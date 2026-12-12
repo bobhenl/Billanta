@@ -5,6 +5,8 @@ import { Loader2, Plus, Trash2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { currencyOptionLabel, invoiceCurrencyOptions, isSealed, vatRatesOn } from '@faktur/cz-compliance';
 import { Banner } from '@/components/banner';
+import { DraftNotice } from '@/components/draft-notice';
+import { useDashboardDraft } from '@/lib/use-persisted-draft';
 import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { useRouter } from '@/i18n/navigation';
@@ -109,6 +111,27 @@ export function RecurringForm({
       : (start?.items ?? []).map(toRow);
   const [items, setItems] = useState<ItemRow[]>(initialItems.length || sealedItems ? initialItems : [blankRow(0)]);
   const [nextKey, setNextKey] = useState(items.length + 1);
+  // A copy of an invoice (`?from=`) starts fresh; encrypted items are never kept in plain text.
+  const draft = useDashboardDraft('recurring', schedule?.id, {
+    state: { contactId, currency, interval, everyN, startDate, endKind, endDate, maxRuns, dueInDays, mode, items: items.map(({ key: _key, ...row }) => row) },
+    enabled: !start && !sealedItems,
+    onRestore: (d) => {
+      if (!d.contactId || contacts.some((c) => c.id === d.contactId)) setContactId(d.contactId);
+      setCurrency(d.currency);
+      setIntervalKind(d.interval);
+      setEveryN(d.everyN);
+      setStartDate(d.startDate);
+      setEndKind(d.endKind);
+      setEndDate(d.endDate);
+      setMaxRuns(d.maxRuns);
+      setDueInDays(d.dueInDays);
+      setMode(d.mode);
+      if (d.items.length) {
+        setItems(d.items.map((row, k) => ({ ...row, key: k })));
+        setNextKey(d.items.length + 1);
+      }
+    }
+  });
 
   const contact = contacts.find((c) => c.id === contactId) ?? null;
   const contactEmail = contact?.email?.trim() ?? '';
@@ -170,6 +193,7 @@ export function RecurringForm({
         setError(t.has(`errors.${result.error}`) ? t(`errors.${result.error}` as 'errors.start_in_past') : actionError(result.error, t('errors.generic')));
         return;
       }
+      draft.clear();
       toast({ text: schedule ? t('form.saved') : t('form.created'), tone: 'ok' });
       router.push(`/invoices/recurring/${result.data.id}`);
     });
@@ -183,6 +207,7 @@ export function RecurringForm({
 
   return (
     <form onSubmit={submit} className="mt-6 space-y-6">
+      <DraftNotice draft={draft} kind="recurring" />
       <section className="space-y-4 rounded-xl border border-border bg-card p-4 sm:p-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={label}>

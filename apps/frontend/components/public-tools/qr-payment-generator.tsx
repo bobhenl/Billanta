@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useToolDraft } from '@/lib/use-persisted-draft';
 import { useTranslations } from 'next-intl';
 import QRCode from 'qrcode';
 import { Download } from 'lucide-react';
@@ -32,6 +33,16 @@ export function QrPaymentGenerator() {
   const [vs, setVs] = useState('');
   const [message, setMessage] = useState('');
   const [png, setPng] = useState<string | null>(null);
+  useToolDraft('qrPayment', {
+    state: { account, amount, currency, vs, message },
+    onRestore: (d) => {
+      setAccount(d.account);
+      setAmount(d.amount);
+      if (d.currency === 'CZK' || d.currency === 'EUR') setCurrency(d.currency);
+      setVs(d.vs);
+      setMessage(d.message);
+    }
+  });
 
   const resolved = resolveAccount(account);
   const value = parseAmount(amount);

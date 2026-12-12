@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useToolDraft } from '@/lib/use-persisted-draft';
 import { useTranslations } from 'next-intl';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { czechAccountToIban, ibanToCzechAccount, isValidCzechBankAccount, isValidIban, normalizeIban } from '@faktur/cz-compliance';
@@ -19,6 +20,7 @@ const groupIban = (iban: string) => iban.replace(/(.{4})/g, '$1 ').trim();
 export function IbanConverter() {
   const t = useTranslations('tools.calculators.items.iban');
   const [input, setInput] = useState('19-2000145399/0800');
+  useToolDraft('iban', { state: input, onRestore: setInput });
 
   const value = input.trim();
   const isIban = /^[a-z]{2}/i.test(value);

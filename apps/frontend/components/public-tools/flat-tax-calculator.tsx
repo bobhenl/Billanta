@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useToolDraft } from '@/lib/use-persisted-draft';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Check } from 'lucide-react';
 import {
@@ -59,6 +60,20 @@ export function FlatTaxCalculator({ years, prefill }: { years: number[]; prefill
   const [children, setChildren] = useState<string>('0');
   const [spouse, setSpouse] = useState(false);
   const [vatPayer, setVatPayer] = useState(prefill?.vatPayer ?? false);
+  // In the dashboard the figures come from the books; a stored public draft must not replace them.
+  useToolDraft('flatTax', {
+    state: { year, income, expenses, flatRate, children, spouse, vatPayer },
+    enabled: !prefill,
+    onRestore: (d) => {
+      if (years.includes(Number(d.year))) setYear(d.year);
+      setIncome(d.income);
+      setExpenses(d.expenses);
+      setFlatRate(d.flatRate);
+      setChildren(d.children);
+      setSpouse(d.spouse);
+      setVatPayer(d.vatPayer);
+    }
+  });
 
   const y = Number(year);
   const rate = Number(flatRate) as OsvcFlatRate;

@@ -18397,5 +18397,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "U gaat verder met het begonnen document. Het is alleen in deze browser bewaard.",
+      "edit": "U gaat verder met uw niet-opgeslagen wijzigingen in dit document. Ze zijn alleen in deze browser bewaard.",
+      "bulk": "U gaat verder met de begonnen bulkfacturatie. Uw selectie is alleen in deze browser bewaard.",
+      "recurring": "U gaat verder met de begonnen terugkerende factuur. Die is alleen in deze browser bewaard.",
+      "contact": "U gaat verder met het begonnen contact. Het is alleen in deze browser bewaard.",
+      "expense": "U gaat verder met de begonnen uitgave. Die is alleen in deze browser bewaard.",
+      "message": "U gaat verder met uw niet-opgeslagen e-mailteksten. Ze zijn alleen in deze browser bewaard.",
+      "settings": "U gaat verder met uw niet-opgeslagen wijzigingen. Ze zijn alleen in deze browser bewaard."
+    },
+    "discard": "Opnieuw beginnen"
   }
 }

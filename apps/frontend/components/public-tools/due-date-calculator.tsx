@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { hasUrlParam, useToolDraft } from '@/lib/use-persisted-draft';
 import { useFormatter, useTranslations } from 'next-intl';
 import { AlertTriangle } from 'lucide-react';
 import { countryHolidayOn, isWeekend, nextCountryWorkingDay, type HolidayCountry } from '@faktur/cz-compliance';
@@ -41,6 +42,16 @@ export function DueDateCalculator({ defaultCountry, countries = [] }: { defaultC
   // Today is filled in after mount: the server's "today" can differ from the visitor's.
   useEffect(() => setIssued((v) => v || toInput(new Date())), []);
   const [term, setTerm] = useState('14');
+  useToolDraft(`dueDate.${defaultCountry}`, {
+    state: { country, issued, term },
+    // The issue date alone is today's, filled in after mount: not something typed.
+    hasContent: (d) => d.term !== '14' || d.country !== (own ?? defaultCountry) || (d.issued !== '' && d.issued !== toInput(new Date())),
+    onRestore: (d) => {
+      if (!hasUrlParam('country') && ['CZ', 'SK', ...countries.map((c) => c.code)].includes(d.country)) setCountry(d.country);
+      if (d.issued) setIssued(d.issued);
+      setTerm(d.term);
+    }
+  });
 
   const start = fromInput(issued);
   const due = start ? new Date(start.getFullYear(), start.getMonth(), start.getDate() + Number(term)) : null;

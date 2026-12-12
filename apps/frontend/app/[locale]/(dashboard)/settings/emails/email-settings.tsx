@@ -4,6 +4,8 @@ import { useRef, useState, useTransition } from 'react';
 import { BellRing, Check, FileText, Loader2, Paperclip, Save, Send, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
+import { DraftNotice } from '@/components/draft-notice';
+import { useDashboardDraft } from '@/lib/use-persisted-draft';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { toast } from '@/components/toaster';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -74,6 +76,18 @@ export function EmailSettings({
     signature: useRef<HTMLTextAreaElement>(null)
   };
 
+  // The e-mail and reminder texts are long and typed by hand; they survive a reload until saved.
+  const draft = useDashboardDraft('emailTexts', null, {
+    state: { fromName, replyTo, texts, signature },
+    enabled: !readOnly,
+    onRestore: (d) => {
+      setFromName(d.fromName);
+      setReplyTo(d.replyTo);
+      setTexts(d.texts);
+      setSignature(d.signature);
+    }
+  });
+
   const replyToValid = replyTo.trim() === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo.trim());
 
   const setField = (field: Field, value: string) => {
@@ -113,7 +127,10 @@ export function EmailSettings({
         accent
       });
       toast(result.ok ? { text: t('saved'), tone: 'ok' } : { text: `${t('saveFailed')}: ${result.error}`, tone: 'err' });
-      if (result.ok) router.refresh();
+      if (result.ok) {
+        draft.clear();
+        router.refresh();
+      }
     });
 
   const sample = sampleValues({ companyName, email: companyEmail }, customVars);
@@ -132,6 +149,7 @@ export function EmailSettings({
       className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]"
     >
       <fieldset disabled={readOnly} className="min-w-0 space-y-6">
+        <DraftNotice draft={draft} kind="message" />
         <section className={card}>
           <InfoHint hint={t('senderHint')}>
             <h2 className="flex items-center gap-2 font-bold">

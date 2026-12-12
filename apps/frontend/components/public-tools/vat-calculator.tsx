@@ -7,6 +7,7 @@ import { AmountField, money, parseAmount, ResultRow, Segmented, SelectField, too
 import { CountryField, useCountryParam } from '@/components/public-tools/country-select';
 import type { CountryOption } from '@/lib/tool-countries';
 import { cn } from '@/lib/utils';
+import { hasUrlParam, useToolDraft } from '@/lib/use-persisted-draft';
 
 /** VAT both ways, Czech or Slovak rates from @faktur/cz-compliance (VAT_RATES). */
 export function VatCalculator({ defaultCountry, countries = [] }: { defaultCountry: VatCountry; countries?: CountryOption[] }) {
@@ -23,6 +24,17 @@ export function VatCalculator({ defaultCountry, countries = [] }: { defaultCount
     setRate(String(VAT_RATES[c].rates[0]));
   };
   useCountryParam<VatCountry>(['CZ', 'SK'], pick);
+  useToolDraft(`vat.${defaultCountry}`, {
+    state: { country, rate, mode, amount },
+    restore: !hasUrlParam('country'),
+    onRestore: (d) => {
+      if (!(d.country in VAT_RATES)) return;
+      setCountry(d.country);
+      setRate(d.rate);
+      setMode(d.mode);
+      setAmount(d.amount);
+    }
+  });
 
   const rates = VAT_RATES[country].rates;
   const currency = country === 'SK' ? 'EUR' : 'CZK';

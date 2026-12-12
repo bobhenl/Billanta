@@ -18326,5 +18326,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "A megkezdett bizonylatot folytatja. Csak ebben a böngészőben maradt meg.",
+      "edit": "A bizonylat mentetlen módosításait folytatja. Csak ebben a böngészőben maradtak meg.",
+      "bulk": "A megkezdett tömeges számlázást folytatja. A kiválasztás csak ebben a böngészőben maradt meg.",
+      "recurring": "A megkezdett ismétlődő számlát folytatja. Csak ebben a böngészőben maradt meg.",
+      "contact": "A megkezdett partnert folytatja. Csak ebben a böngészőben maradt meg.",
+      "expense": "A megkezdett kiadást folytatja. Csak ebben a böngészőben maradt meg.",
+      "message": "A mentetlen e-mail-szövegeket folytatja. Csak ebben a böngészőben maradtak meg.",
+      "settings": "A mentetlen módosításokat folytatja. Csak ebben a böngészőben maradtak meg."
+    },
+    "discard": "Újrakezdés"
   }
 }

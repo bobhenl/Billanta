@@ -21915,5 +21915,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "You are continuing the document you started. It was saved only in this browser.",
+      "edit": "You are continuing your unsaved changes to this document. They were saved only in this browser.",
+      "bulk": "You are continuing the bulk invoicing you started. Your selection was saved only in this browser.",
+      "recurring": "You are continuing the recurring invoice you started. It was saved only in this browser.",
+      "contact": "You are continuing the contact you started. It was saved only in this browser.",
+      "expense": "You are continuing the expense you started. It was saved only in this browser.",
+      "message": "You are continuing your unsaved e-mail texts. They were saved only in this browser.",
+      "settings": "You are continuing your unsaved changes. They were saved only in this browser."
+    },
+    "discard": "Start over"
   }
 }

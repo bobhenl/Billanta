@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useToolDraft } from '@/lib/use-persisted-draft';
 import { useLocale, useTranslations } from 'next-intl';
 import { simplifiedRegime, type RegimeValues } from '@faktur/cz-compliance';
 import { AmountField, money, parseAmount, ResultRow, SelectField, Segmented, toolCard } from '@/components/public-tools/fields';
@@ -30,6 +31,16 @@ export function RegimeCalculator({ id }: { id: string }) {
       })
     )
   );
+  useToolDraft(`regime.${id}`, {
+    state: values,
+    // Only the fields this regime still has, with the kind of value each one takes.
+    onRestore: (d) =>
+      setValues((old) => {
+        const next = { ...old };
+        for (const f of regime.fields) if (typeof d[f.key] === typeof old[f.key]) next[f.key] = d[f.key]!;
+        return next;
+      })
+  });
   const set = (key: string, v: string | boolean) => setValues((old) => ({ ...old, [key]: v }));
   const input: RegimeValues = Object.fromEntries(
     regime.fields.map((f) => [f.key, f.kind === 'amount' ? parseAmount(String(values[f.key])) : f.kind === 'months' ? Number(values[f.key]) : values[f.key]])

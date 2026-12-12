@@ -19220,5 +19220,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Jatkat aloittamaasi asiakirjaa. Se tallentui vain tähän selaimeen.",
+      "edit": "Jatkat asiakirjan tallentamattomia muutoksia. Ne tallentuivat vain tähän selaimeen.",
+      "bulk": "Jatkat aloittamaasi massalaskutusta. Valintasi tallentui vain tähän selaimeen.",
+      "recurring": "Jatkat aloittamaasi toistuvaa laskua. Se tallentui vain tähän selaimeen.",
+      "contact": "Jatkat aloittamaasi yhteystietoa. Se tallentui vain tähän selaimeen.",
+      "expense": "Jatkat aloittamaasi kulua. Se tallentui vain tähän selaimeen.",
+      "message": "Jatkat tallentamattomia sähköpostitekstejä. Ne tallentuivat vain tähän selaimeen.",
+      "settings": "Jatkat tallentamattomia muutoksia. Ne tallentuivat vain tähän selaimeen."
+    },
+    "discard": "Aloita alusta"
   }
 }

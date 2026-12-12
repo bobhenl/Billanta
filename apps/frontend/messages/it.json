@@ -18326,5 +18326,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Stai riprendendo il documento iniziato. È stato salvato solo in questo browser.",
+      "edit": "Stai riprendendo le modifiche non salvate a questo documento. Sono state salvate solo in questo browser.",
+      "bulk": "Stai riprendendo la fatturazione massiva iniziata. La selezione è stata salvata solo in questo browser.",
+      "recurring": "Stai riprendendo la fattura ricorrente iniziata. È stata salvata solo in questo browser.",
+      "contact": "Stai riprendendo il contatto iniziato. È stato salvato solo in questo browser.",
+      "expense": "Stai riprendendo la spesa iniziata. È stata salvata solo in questo browser.",
+      "message": "Stai riprendendo i testi e-mail non salvati. Sono stati salvati solo in questo browser.",
+      "settings": "Stai riprendendo le modifiche non salvate. Sono state salvate solo in questo browser."
+    },
+    "discard": "Ricomincia"
   }
 }

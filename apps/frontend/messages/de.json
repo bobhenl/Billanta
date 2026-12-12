@@ -18641,5 +18641,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Sie setzen den begonnenen Beleg fort. Er wurde nur in diesem Browser gespeichert.",
+      "edit": "Sie setzen Ihre ungespeicherten Änderungen an diesem Beleg fort. Sie wurden nur in diesem Browser gespeichert.",
+      "bulk": "Sie setzen die begonnene Sammelrechnung fort. Ihre Auswahl wurde nur in diesem Browser gespeichert.",
+      "recurring": "Sie setzen die begonnene wiederkehrende Rechnung fort. Sie wurde nur in diesem Browser gespeichert.",
+      "contact": "Sie setzen den begonnenen Kontakt fort. Er wurde nur in diesem Browser gespeichert.",
+      "expense": "Sie setzen die begonnene Ausgabe fort. Sie wurde nur in diesem Browser gespeichert.",
+      "message": "Sie setzen Ihre ungespeicherten E-Mail-Texte fort. Sie wurden nur in diesem Browser gespeichert.",
+      "settings": "Sie setzen Ihre ungespeicherten Änderungen fort. Sie wurden nur in diesem Browser gespeichert."
+    },
+    "discard": "Neu beginnen"
   }
 }

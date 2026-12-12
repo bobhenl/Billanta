@@ -18326,5 +18326,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Continuați documentul început. A fost salvat doar în acest browser.",
+      "edit": "Continuați modificările nesalvate ale acestui document. Au fost salvate doar în acest browser.",
+      "bulk": "Continuați facturarea în masă începută. Selecția a fost salvată doar în acest browser.",
+      "recurring": "Continuați factura recurentă începută. A fost salvată doar în acest browser.",
+      "contact": "Continuați contactul început. A fost salvat doar în acest browser.",
+      "expense": "Continuați cheltuiala începută. A fost salvată doar în acest browser.",
+      "message": "Continuați textele de e-mail nesalvate. Au fost salvate doar în acest browser.",
+      "settings": "Continuați modificările nesalvate. Au fost salvate doar în acest browser."
+    },
+    "discard": "Începeți din nou"
   }
 }

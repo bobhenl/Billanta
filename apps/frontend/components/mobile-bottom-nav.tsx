@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { clearVaultKeys } from '@/lib/vault/session';
+import { clearAllDrafts } from '@/lib/persisted-draft';
 import { signOut } from 'next-auth/react';
 import { Globe, LogOut } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/language-switcher';
@@ -77,7 +78,7 @@ export function PanelSettings({ logOutLabel }: { logOutLabel?: string }) {
       {logOutLabel && (
         <button
           type="button"
-          onClick={async () => (await leaveOffline()) && (await clearVaultKeys(), signOut({ callbackUrl: '/' }))}
+          onClick={async () => (await leaveOffline()) && (await clearVaultKeys(), clearAllDrafts(), signOut({ callbackUrl: '/' }))}
           className="flex w-full items-center justify-center gap-2 rounded-full border border-border py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
         >
           <LogOut className="h-4 w-4" />

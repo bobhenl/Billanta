@@ -5,6 +5,8 @@ import { ExternalLink, Loader2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { InfoHint } from '@/components/info-hint';
+import { DraftNotice } from '@/components/draft-notice';
+import { useDashboardDraft } from '@/lib/use-persisted-draft';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { toast } from '@/components/toaster';
 import { LISTING_LANGUAGES, LISTING_REGIONS, LISTING_SERVICES } from '@/lib/accountant-directory';
@@ -68,6 +70,8 @@ export function ListingForm({ own, readOnly }: { own: OwnListing; readOnly: bool
     contactEmail: l?.contactEmail ?? '',
     website: l?.website ?? ''
   });
+  // The bio is written at length; it survives a reload until saved.
+  const draft = useDashboardDraft('accountantListing', null, { state: v, enabled: !readOnly && own.eligible, onRestore: setV });
   const languageNames = useMemo(() => new Intl.DisplayNames([locale], { type: 'language' }), [locale]);
   const countryNames = useMemo(() => new Intl.DisplayNames([locale], { type: 'region' }), [locale]);
 
@@ -85,6 +89,7 @@ export function ListingForm({ own, readOnly }: { own: OwnListing; readOnly: bool
     startTransition(async () => {
       const result = await saveListing(v);
       if (!result.ok) return void toast({ text: errorText(result.error), tone: 'err' });
+      draft.clear();
       toast({ text: t('settings.saved'), tone: 'ok' });
       router.refresh();
     });
@@ -116,6 +121,7 @@ export function ListingForm({ own, readOnly }: { own: OwnListing; readOnly: bool
       {l?.reviewNote && <p className="mt-3 rounded-lg bg-muted p-3 text-sm">{t('settings.reviewNote', { note: l.reviewNote })}</p>}
 
       <form onSubmit={submit} className="mt-4 space-y-4">
+        <DraftNotice draft={draft} kind="settings" />
         <fieldset disabled={disabled} className="space-y-4">
           <label className="block text-sm font-semibold">
             {t('settings.displayName')}

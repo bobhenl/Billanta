@@ -21915,5 +21915,18 @@
         }
       }
     }
+  },
+  "drafts": {
+    "restored": {
+      "invoice": "Pokračujete v rozepsaném dokladu. Uložil se jen v tomto prohlížeči.",
+      "edit": "Pokračujete v neuložených úpravách dokladu. Uložily se jen v tomto prohlížeči.",
+      "bulk": "Pokračujete v rozpracované hromadné fakturaci. Výběr se uložil jen v tomto prohlížeči.",
+      "recurring": "Pokračujete v rozepsané pravidelné faktuře. Uložila se jen v tomto prohlížeči.",
+      "contact": "Pokračujete v rozepsaném kontaktu. Uložil se jen v tomto prohlížeči.",
+      "expense": "Pokračujete v rozepsaném výdaji. Uložil se jen v tomto prohlížeči.",
+      "message": "Pokračujete v neuložených textech e-mailů. Uložily se jen v tomto prohlížeči.",
+      "settings": "Pokračujete v neuložených změnách. Uložily se jen v tomto prohlížeči."
+    },
+    "discard": "Začít znovu"
   }
 }
