@@ -8380,28 +8380,118 @@
     },
     "faq": {
       "title": "Pytania",
-      "items": [
+      "cz": [
         {
-          "q": "Czy wystawienie faktury jest naprawdę darmowe?",
-          "a": "Tak. Uzupełniasz fakturę i pobierasz ją jako PDF bez rejestracji, bez e-maila i bez opłat."
+          "q": "Czy do wystawienia faktury potrzebne jest konto?",
+          "a": "Nie. Fakturę wystarczy wypełnić i pobrać jako PDF, bez rejestracji, bez adresu e-mail i bez logowania."
         },
         {
-          "q": "Czy przechowujecie dane z faktury?",
-          "a": "Nie. Generujemy PDF i nic z niego nie zostaje na serwerze. Tylko Twoja przeglądarka przechowuje pobrane faktury, abyś mógł przenieść je na konto – usuniesz je przyciskiem Zapomnij je, w przeciwnym razie znikną po 90 dniach. Jeśli będziesz jeszcze potrzebować faktury, zachowaj PDF albo załóż konto."
+          "q": "Czy to naprawdę jest darmowe? Czy jest jakiś limit?",
+          "a": "Tak, jest darmowe i nie ma stałej liczby faktur. Aby chronić się przed botami, ograniczamy tylko liczbę faktur, które jedno połączenie może utworzyć w ciągu kilku minut, a wypełnianie przez AI ma limit dzienny."
+        },
+        {
+          "q": "Czy faktura z generatora jest ważna?",
+          "a": "Tak, jeśli zawiera wymagane dane. Czeska faktura musi zawierać nazwę, adres siedziby i IČO sprzedawcy (oraz wpis do rejestru handlowego, jeśli sprzedawca jest w nim zarejestrowany), nabywcę, numer, datę wystawienia, opis i kwotę. Czynny podatnik VAT podaje dodatkowo oba numery DIČ, datę dokonania dostawy oraz podstawę opodatkowania, stawkę i kwotę podatku. Pola obowiązkowe są w formularzu oznaczone gwiazdką."
+        },
+        {
+          "q": "Nie jestem czynnym podatnikiem VAT. Czym różni się faktura?",
+          "a": "Na początku wybiera się, czy jest się czynnym podatnikiem VAT. Dla osób, które nimi nie są, formularz ukrywa stawki VAT, a na fakturze pojawia się informacja, że sprzedawca nie jest czynnym podatnikiem VAT. Czynny podatnik VAT wybiera stawkę dla każdej pozycji i może zastosować krajowe odwrotne obciążenie."
         },
         {
           "q": "Czy faktura będzie miała kod QR do płatności?",
-          "a": "Tak, gdy uzupełnisz konto bankowe. Czeskie konto dostanie kod QR Platba, słowacki IBAN – PAY by square, który odczytują słowackie banki."
+          "a": "Tak, po podaniu numeru konta bankowego. Faktura otrzyma kod QR Platba, który odczytują czeskie aplikacje bankowe. Przy słowackim numerze IBAN będzie to PAY by square."
         },
         {
-          "q": "Czy działa to dla podatników VAT i dla Słowacji?",
-          "a": "Tak. Obsługuje faktury podatników VAT i niepodatników, po czesku, słowacku lub angielsku. Czeską firmę pobierzemy z ARES po numerze firmy; słowackiego nabywcę uzupełniasz ręcznie."
+          "q": "Czy dane firmy uzupełniają się automatycznie?",
+          "a": "Tak. Po wpisaniu IČO lub nazwy uzupełniamy dane sprzedawcy i nabywcy z ARES. Słowackie firmy pobieramy z Rejestru Osób Prawnych (RPO), a unijne numery VAT sprawdzamy w VIES."
         },
         {
-          "q": "Kiedy opłaca się konto?",
-          "a": "Gdy wystawiasz faktury regularnie. Konto pilnuje serii numeracji, zapisuje płatności, pomaga z przypomnieniami i eksportuje faktury do ISDOC dla księgowej. Plan Free obejmuje 10 dokumentów miesięcznie."
+          "q": "Czy mogę pobrać fakturę w formacie ISDOC?",
+          "a": "Generator bez konta tworzy PDF. Plik ISDOC dla programów księgowych można wyeksportować z konta, również w planie Free."
+        },
+        {
+          "q": "Gdzie są moje dane i gdzie znajdę fakturę później?",
+          "a": "Na naszym serwerze nic nie zostaje: tworzymy PDF i od razu o nim zapominamy. Niedokończona faktura zostaje tylko w tej przeglądarce, przez 3 dni. Pobrane faktury (ostatnie 20) przeglądarka przechowuje przez 90 dni w sekcji „Moje faktury w tej przeglądarce”. Na wspólnym komputerze można je usunąć przyciskiem „Zapomnij”. Tekst do wypełniania przez AI przetwarza nasz dostawca AI, a my go nie przechowujemy."
+        },
+        {
+          "q": "Czy fakturę opłaconą przelewem trzeba zaewidencjonować w EET 2.0?",
+          "a": "Nie. EET 2.0 rusza 1 stycznia 2027 i obejmuje tylko płatności dokonywane osobiście, gotówkowe zawsze. Przelew, którym klient opłaca fakturę z domu lub z biura, nie jest ewidencjonowany. Jeśli klient zapłaci fakturę na miejscu gotówką lub kartą, płatność trzeba zaewidencjonować, o ile EET dotyczy danej działalności."
+        },
+        {
+          "q": "Czy mogę zapisać fakturę lub wysłać ją e-mailem?",
+          "a": "Bez konta pobiera się PDF i wysyła go samodzielnie. Z darmowym kontem (10 dokumentów miesięcznie) fakturę można wysłać e-mailem prosto z aplikacji, zachować swoich klientów i serie numeracji, a faktury utworzone w tej przeglądarce przeniesiemy na konto."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Czy do wystawienia faktury potrzebne jest konto?",
+          "a": "Nie. Fakturę wystarczy wypełnić i pobrać jako PDF, bez rejestracji, bez adresu e-mail i bez logowania."
+        },
+        {
+          "q": "Czy to naprawdę jest darmowe? Czy jest jakiś limit?",
+          "a": "Tak, jest darmowe i nie ma stałej liczby faktur. Aby chronić się przed botami, ograniczamy tylko liczbę faktur, które jedno połączenie może utworzyć w ciągu kilku minut, a wypełnianie przez AI ma limit dzienny."
+        },
+        {
+          "q": "Czy faktura z generatora jest ważna?",
+          "a": "Tak, jeśli zawiera wymagane dane. Słowacka faktura musi zawierać firmę (nazwę handlową), adres siedziby i IČO sprzedawcy, wpis do rejestru, nabywcę, numer, datę wystawienia, opis i kwotę. Czynny podatnik VAT podaje dodatkowo oba numery IČ DPH, datę dostawy oraz podstawę opodatkowania, stawkę i kwotę VAT. Pola obowiązkowe są w formularzu oznaczone gwiazdką."
+        },
+        {
+          "q": "Nie jestem czynnym podatnikiem VAT. Czym różni się faktura?",
+          "a": "Na początku wybiera się, czy jest się czynnym podatnikiem VAT. Dla osób, które nimi nie są, formularz ukrywa stawki VAT, a na fakturze pojawia się informacja, że sprzedawca nie jest czynnym podatnikiem VAT. Czynny podatnik VAT wybiera stawkę dla każdej pozycji i może zastosować krajowe odwrotne obciążenie."
+        },
+        {
+          "q": "Czy faktura będzie miała kod QR do płatności?",
+          "a": "Tak, po podaniu numeru IBAN. Przy słowackim koncie faktura otrzyma kod PAY by square, który odczytują słowackie aplikacje bankowe. Przy czeskim koncie będzie to QR Platba."
+        },
+        {
+          "q": "Czy dane firmy uzupełniają się automatycznie?",
+          "a": "Tak. Po wpisaniu IČO lub nazwy uzupełniamy dane z Rejestru Osób Prawnych (RPO). Czeskie firmy pobieramy z ARES, a unijne numery VAT sprawdzamy w VIES."
+        },
+        {
+          "q": "Czy mogę pobrać fakturę jako XML dla programu księgowego?",
+          "a": "Generator bez konta tworzy PDF. Plik ISDOC XML można wyeksportować z konta, również w planie Free."
+        },
+        {
+          "q": "Gdzie są moje dane i gdzie znajdę fakturę później?",
+          "a": "Na naszym serwerze nic nie zostaje: tworzymy PDF i od razu o nim zapominamy. Niedokończona faktura zostaje tylko w tej przeglądarce, przez 3 dni. Pobrane faktury (ostatnie 20) przeglądarka przechowuje przez 90 dni w sekcji „Moje faktury w tej przeglądarce”. Na wspólnym komputerze można je usunąć przyciskiem „Zapomnij”. Tekst do wypełniania przez AI przetwarza nasz dostawca AI, a my go nie przechowujemy."
+        },
+        {
+          "q": "Czy płatność za fakturę trzeba zaewidencjonować w eKasa?",
+          "a": "Faktura opłacona przelewem z konta na konto poza punktem sprzedaży nie jest ewidencjonowana w eKasa. Jeśli klient płaci fakturę gotówką lub kartą, płatność ewidencjonuje się w kasie e-kasa klient."
+        },
+        {
+          "q": "Czy mogę zapisać fakturę lub wysłać ją e-mailem?",
+          "a": "Bez konta pobiera się PDF i wysyła go samodzielnie. Z darmowym kontem (10 dokumentów miesięcznie) fakturę można wysłać e-mailem prosto z aplikacji, zachować swoich klientów i serie numeracji, a faktury utworzone w tej przeglądarce przeniesiemy na konto."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Czy do wystawienia faktury potrzebne jest konto?",
+          "a": "Nie. Fakturę wystarczy wypełnić i pobrać jako PDF, bez rejestracji, bez adresu e-mail i bez logowania."
+        },
+        {
+          "q": "Czy to naprawdę jest darmowe? Czy jest jakiś limit?",
+          "a": "Tak, jest darmowe i nie ma stałej liczby faktur. Aby chronić się przed botami, ograniczamy tylko liczbę faktur, które jedno połączenie może utworzyć w ciągu kilku minut, a wypełnianie przez AI ma limit dzienny."
+        },
+        {
+          "q": "Czy faktura z generatora jest ważna?",
+          "a": "Tak, jeśli zawiera dane wymagane w danym kraju. Zwykle są to sprzedawca i nabywca, numer i data faktury, opis i kwoty, a w przypadku firm zarejestrowanych do VAT także numery podatkowe i VAT. Pola obowiązkowe są w formularzu oznaczone gwiazdką."
+        },
+        {
+          "q": "Nie jestem zarejestrowany do VAT. Czym różni się faktura?",
+          "a": "Na początku wybiera się, czy firma jest zarejestrowana do VAT. Jeśli nie, formularz ukrywa stawki VAT. Jeśli tak, dla każdej pozycji wybiera się stawkę z listy dla kraju sprzedawcy."
+        },
+        {
+          "q": "Gdzie są moje dane i gdzie znajdę fakturę później?",
+          "a": "Na naszym serwerze nic nie zostaje: tworzymy PDF i od razu o nim zapominamy. Niedokończona faktura zostaje tylko w tej przeglądarce, przez 3 dni. Pobrane faktury (ostatnie 20) przeglądarka przechowuje przez 90 dni w sekcji „Moje faktury w tej przeglądarce”. Na wspólnym komputerze można je usunąć przyciskiem „Zapomnij”. Tekst do wypełniania przez AI przetwarza nasz dostawca AI, a my go nie przechowujemy."
+        },
+        {
+          "q": "Czy mogę zapisać fakturę lub wysłać ją e-mailem?",
+          "a": "Bez konta pobiera się PDF i wysyła go samodzielnie. Z darmowym kontem fakturę można wysłać e-mailem prosto z aplikacji, zachować swoich klientów i serie numeracji, a faktury utworzone w tej przeglądarce przeniesiemy na konto."
+        }
+      ],
+      "professionsLead": "Nie wiadomo, jakie pozycje wpisać na fakturę?",
+      "professionsLink": "Faktury według zawodu: typowe pozycje, jednostki i VAT"
     },
     "template": {
       "documentType": "Typ dokumentu",
@@ -10774,6 +10864,224 @@
             "partnerBody": "Od 2027 każda słowacka firma musi umieć odbierać e-faktury. Udostępnij nasz poradnik swoim klientom lub członkom, z szybkim testem, czy obowiązek ich dotyczy.",
             "cta": "Przeczytaj poradnik"
           }
+        },
+        "professions": {
+          "name": "Faktury według zawodu",
+          "title": "Faktury według zawodu: pozycje, jednostki i VAT dla 15 branż",
+          "description": "Co zwykle fakturuje programista, stolarz, elektryk, księgowy czy fryzjer: typowe pozycje z jednostkami, zaliczki i uwagi o VAT. Fakturę można utworzyć jednym kliknięciem.",
+          "lead": "Typowe pozycje z jednostkami, jak zwykle wyglądają zaliczki i jakie zasady VAT różnią się w zależności od branży. Przycisk przy każdym zawodzie otwiera generator faktur z wypełnionymi pozycjami, wystarczy dopisać ceny.",
+          "keywords": "faktura według zawodu faktura dla programisty faktura dla grafika faktura dla stolarza faktura dla elektryka faktura dla hydraulika faktura dla firmy budowlanej faktura dla księgowego faktura dla fotografa faktura dla tłumacza faktura dla fryzjera faktura dla korepetytora pozycje na fakturze jednostki odwrotne obciążenie usługi budowlane",
+          "officialSource": "Your Europe: VAT w handlu transgranicznym w UE",
+          "disclaimer": "To zestawienie ma charakter ogólny i nie stanowi porady podatkowej. W przypadku konkretnego zlecenia zasady warto sprawdzić w urzędzie skarbowym lub u doradcy podatkowego.",
+          "howTitle": "Jak korzystać z tego zestawienia",
+          "how": "Przy każdym zawodzie znajdują się pozycje, które najczęściej pojawiają się na jego fakturach, oraz jednostki, w jakich się je rozlicza. Przycisk Utwórz fakturę otwiera generator z tymi pozycjami, bez zakładania konta. Ceny i ilości należy uzupełnić zgodnie ze zleceniem.",
+          "rules": {
+            "cz": "Uwagi o VAT dotyczą firm w Czechach. Czeskie stawki VAT: {rates}.",
+            "sk": "Uwagi o VAT dotyczą firm na Słowacji. Słowackie stawki VAT: {rates}.",
+            "intl": "Uwagi o VAT mają charakter ogólny. Stawki i zwolnienia różnią się w poszczególnych krajach, dlatego warto je sprawdzić dla kraju, w którym prowadzi się działalność."
+          },
+          "listTitle": "Zawody",
+          "itemsLabel": "Typowe pozycje",
+          "depositLabel": "Zaliczki",
+          "button": "Utwórz fakturę",
+          "units": {
+            "hour": "godz.",
+            "piece": "szt.",
+            "m2": "m²",
+            "km": "km",
+            "month": "mies.",
+            "page": "str."
+          },
+          "noteTitles": {
+            "reverseCharge": "Odwrotne obciążenie",
+            "education": "Edukacja a VAT",
+            "cash": "Płatności na miejscu",
+            "license": "Licencja",
+            "euServices": "Klienci w innych krajach UE",
+            "oss": "Sprzedaż konsumentom w UE"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Czynny podatnik VAT, który wykonuje prace budowlane lub montażowe (CZ-CPA 41 do 43) dla innego czeskiego czynnego podatnika VAT, wystawia fakturę bez VAT, a podatek rozlicza nabywca. Gospodarstwom domowym i podmiotom niebędącym czynnymi podatnikami VAT wystawia się fakturę z VAT.",
+              "sk": "Gdy czynny podatnik VAT wykonuje prace budowlane dla innego słowackiego czynnego podatnika VAT, faktura podlega odwrotnemu obciążeniu, a VAT rozlicza nabywca. Osobom prywatnym i podmiotom niebędącym czynnymi podatnikami VAT wystawia się fakturę z VAT."
+            },
+            "education": {
+              "cz": "§ 57 czeskiej ustawy o VAT zwalnia przede wszystkim szkoły, uczelnie i akredytowane kursy przekwalifikowujące. Lekcje prywatne, kursy i coaching czynny podatnik VAT zwykle fakturuje z VAT."
+            },
+            "cash": {
+              "cz": "Gdy klient płaci osobiście gotówką lub kartą, od 1 stycznia 2027 płatność ewidencjonuje się w EET 2.0, chyba że obowiązuje zwolnienie. Faktura opłacona przelewem z domu lub z biura nie jest ewidencjonowana.",
+              "sk": "Gdy klient płaci fakturę gotówką lub kartą, płatność ewidencjonuje się w kasie e-kasa klient. Przelew na konto poza punktem sprzedaży nie jest ewidencjonowany w eKasa."
+            },
+            "license": {
+              "all": "Jeśli klient otrzymuje także prawo do korzystania z utworu, na fakturze należy podać zakres i czas trwania licencji albo odwołać się do umowy, która to określa."
+            },
+            "euServices": {
+              "cz": "Usługę dla firmy z innego kraju UE fakturuje się bez czeskiego VAT, a podatek rozlicza nabywca. Jeśli sprzedawca nie jest czynnym podatnikiem VAT, staje się przez to osobą zidentyfikowaną.",
+              "sk": "Usługę dla firmy z innego kraju UE fakturuje się bez słowackiego VAT, a podatek rozlicza nabywca. Jeśli sprzedawca nie jest czynnym podatnikiem VAT, musi się najpierw zarejestrować na podstawie § 7a ustawy o VAT.",
+              "intl": "Jeśli firma ma siedzibę w UE, usługę dla firmy z innego kraju UE zwykle fakturuje się bez VAT, a nabywca płaci VAT w swoim kraju (odwrotne obciążenie)."
+            },
+            "oss": {
+              "all": "Jeśli sprzedaje się towary z jednego kraju UE konsumentom w innych krajach UE, a ta sprzedaż razem z usługami telekomunikacyjnymi, nadawczymi i elektronicznymi przekroczy w bieżącym lub w poprzednim roku kalendarzowym 10 000 EUR bez VAT, nalicza się VAT kraju klienta. Można go rozliczyć w procedurze One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Komisja Europejska)",
+            "oss": "Komisja Europejska: One-Stop-Shop",
+            "eet": "eet.gov.cz: kto musi ewidencjonować sprzedaż (po czesku)",
+            "ekasa": "Administracja Finansowa Słowacji: płatności za faktury a e-kasa (po słowacku)",
+            "identified": "Wzór faktury dla osoby zidentyfikowanej"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Programista i IT",
+              "items": [
+                "Tworzenie oprogramowania",
+                "Konsultacje",
+                "Utrzymanie strony i hosting"
+              ],
+              "deposit": "Projekty często fakturuje się etapami, długoterminową pracę co miesiąc według przepracowanych godzin. Większy projekt zwykle zaczyna się od zaliczki."
+            },
+            "graphic-designer": {
+              "name": "Grafik",
+              "items": [
+                "Projekt logo",
+                "Prace graficzne",
+                "Licencja na korzystanie z utworu"
+              ],
+              "deposit": "Często pobiera się zaliczkę na część ceny przed rozpoczęciem pracy, resztę fakturuje się przy przekazaniu plików."
+            },
+            "carpenter": {
+              "name": "Stolarz",
+              "items": [
+                "Meble na wymiar",
+                "Montaż",
+                "Dojazd"
+              ],
+              "deposit": "Zaliczkę na materiał zwykle pobiera się przy zamówieniu, resztę po montażu."
+            },
+            "electrician": {
+              "name": "Elektryk",
+              "items": [
+                "Prace elektryczne",
+                "Materiał",
+                "Przegląd instalacji elektrycznej",
+                "Dojazd"
+              ],
+              "deposit": "Drobne naprawy fakturuje się po wykonaniu, większe zlecenia często zaczynają się od zaliczki na materiał."
+            },
+            "plumber": {
+              "name": "Hydraulik",
+              "items": [
+                "Prace hydrauliczne",
+                "Materiał",
+                "Dojazd"
+              ],
+              "deposit": "Za drobne naprawy płaci się po wykonaniu, często na miejscu. Remonty zwykle zaczynają się od zaliczki na materiał."
+            },
+            "builder": {
+              "name": "Firma budowlana",
+              "items": [
+                "Prace murarskie",
+                "Układanie płytek",
+                "Robocizna",
+                "Materiał"
+              ],
+              "deposit": "Większe zlecenia fakturuje się w miarę postępu prac, często co miesiąc, z zaliczką na materiał."
+            },
+            "accountant": {
+              "name": "Księgowy",
+              "items": [
+                "Prowadzenie księgowości",
+                "Zeznanie podatkowe",
+                "Obsługa kadrowo-płacowa"
+              ],
+              "deposit": "Księgowość fakturuje się co miesiąc lub co kwartał, zeznanie podatkowe jednorazowo."
+            },
+            "photographer": {
+              "name": "Fotograf",
+              "items": [
+                "Sesja zdjęciowa",
+                "Obróbka zdjęć",
+                "Licencja na wykorzystanie zdjęć"
+              ],
+              "deposit": "Często pobiera się zaliczkę przy rezerwacji terminu, resztę przy przekazaniu zdjęć."
+            },
+            "translator": {
+              "name": "Tłumacz",
+              "items": [
+                "Tłumaczenie pisemne",
+                "Tłumaczenie ustne",
+                "Korekta"
+              ],
+              "deposit": "Tłumaczenia fakturuje się przy oddaniu, duże zlecenia w częściach. Tłumaczenie ustne często rozlicza się za każdą rozpoczętą godzinę."
+            },
+            "hairdresser-beautician": {
+              "name": "Fryzjer i kosmetyczka",
+              "items": [
+                "Strzyżenie i modelowanie",
+                "Zabieg na twarz",
+                "Kosmetyki do pielęgnacji włosów i skóry"
+              ],
+              "deposit": "Klienci płacą od razu po usłudze. Faktury wystawia się głównie firmom, na przykład za bony podarunkowe lub usługi dla pracowników."
+            },
+            "tutor-coach": {
+              "name": "Korepetytor i coach",
+              "items": [
+                "Lekcja",
+                "Sesja coachingowa",
+                "Materiały szkoleniowe"
+              ],
+              "deposit": "Za kursy płaci się z góry, w całości lub co miesiąc. Firmom wystawia się fakturę po kursie lub co miesiąc."
+            },
+            "copywriter": {
+              "name": "Copywriter i marketing",
+              "items": [
+                "Artykuł",
+                "Prowadzenie mediów społecznościowych",
+                "Konsultacje"
+              ],
+              "deposit": "Prowadzenie mediów społecznościowych fakturuje się jako miesięczny ryczałt, pojedyncze teksty przy oddaniu."
+            },
+            "transport": {
+              "name": "Transport i przeprowadzki",
+              "items": [
+                "Transport",
+                "Załadunek i rozładunek",
+                "Wywóz odpadów"
+              ],
+              "deposit": "Transport fakturuje się po wykonaniu, stałym klientom raz w miesiącu za wszystko."
+            },
+            "cleaning": {
+              "name": "Sprzątanie",
+              "items": [
+                "Sprzątanie biur",
+                "Mycie okien",
+                "Regularne sprzątanie"
+              ],
+              "deposit": "Regularne sprzątanie fakturuje się jako miesięczny ryczałt, jednorazowe po wykonaniu."
+            },
+            "online-shop": {
+              "name": "Sklep internetowy i sprzedawca",
+              "items": [
+                "Towar",
+                "Wysyłka i opakowanie",
+                "Pakowanie na prezent"
+              ],
+              "deposit": "Klienci zwykle płacą z góry lub za pobraniem i otrzymują paragon lub fakturę razem z towarem."
+            }
+          },
+          "depositsTitle": "Zaliczki i faktury proforma",
+          "deposits": "Przed rozpoczęciem pracy zwykle warto pobrać zaliczkę. O zaliczkę prosi się fakturą proforma, a po wykonaniu pracy wystawia się zwykłą fakturę i odlicza na niej zaliczkę.",
+          "proformaLink": "Wzór faktury proforma i jak z niej korzystać"
+        },
+        "eet": {
+          "name": "EET 2.0 od 2027",
+          "title": "EET 2.0 od 1 stycznia 2027: co się ewidencjonuje i co to oznacza dla faktur",
+          "description": "Czeska EET 2.0 rusza 1 stycznia 2027. Ewidencjonuje się tylko płatności dokonywane osobiście, gotówkowe zawsze. Faktura opłacona przelewem z domu nie jest ewidencjonowana.",
+          "lead": "Czeska ewidencja sprzedaży EET 2.0 rusza 1 stycznia 2027 na podstawie ustawy nr 180/2026 Sb. Ewidencjonuje się tylko płatności osobiste, więc faktury opłacone zdalnie przelewem jej nie podlegają.",
+          "keywords": "eet 2.0 eet 2027 czeska ewidencja sprzedaży faktura opłacona przelewem płatność osobista moje eet eet off gotówka karta",
+          "officialSource": "eet.gov.cz: kto musi ewidencjonować sprzedaż (po czesku)",
+          "disclaimer": "Ten tekst streszcza informacje publikowane przez czeską administrację finansową na eet.gov.cz i nie stanowi porady podatkowej. Szczegóły i zwolnienia można znaleźć na eet.gov.cz."
         }
       }
     },

@@ -29,9 +29,9 @@ describe('related tools', () => {
   it('gives a visitor from elsewhere only the tools and guides for anywhere', () => {
     const r = relatedTools('en', 'vat', true);
     assert.deepEqual(slugs(r.calculators), ['company-lookup', 'due-date']);
-    assert.deepEqual(slugs(r.guides), ['crypto-tax']);
+    assert.deepEqual(slugs(r.guides), ['crypto-tax', 'invoicing-by-profession']);
     assert.deepEqual(slugs(relatedTools('en', 'due-date', true).calculators), ['company-lookup']);
-    assert.deepEqual(relatedTools('en', 'crypto-tax', true).guides, []);
+    assert.deepEqual(slugs(relatedTools('en', 'crypto-tax', true).guides), ['invoicing-by-profession']);
   });
 
   it('names nothing Czech or Slovak abroad, in any language, on any page', () => {

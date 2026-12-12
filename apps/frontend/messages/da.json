@@ -8379,28 +8379,118 @@
     },
     "faq": {
       "title": "Spørgsmål",
-      "items": [
+      "cz": [
         {
-          "q": "Er det virkelig gratis at lave fakturaen?",
-          "a": "Ja. Du udfylder fakturaen og downloader den som PDF uden tilmelding, uden e-mail og uden gebyr."
+          "q": "Skal jeg have en konto for at lave en faktura?",
+          "a": "Nej. Udfyld fakturaen og download den som pdf uden at oprette dig, uden e-mailadresse og uden at logge ind."
         },
         {
-          "q": "Gemmer I fakturaoplysningerne?",
-          "a": "Nej. Vi laver PDF'en, og intet fra den bliver liggende på serveren. Kun din browser gemmer de fakturaer, du har downloadet, så du kan tage dem med over i en konto – slet dem med Glem dem, ellers forsvinder de efter 90 dage. Hvis du får brug for fakturaen igen, så gem PDF'en eller opret en konto."
+          "q": "Er det virkelig gratis? Er der en grænse?",
+          "a": "Ja, det er gratis, og der er ikke noget fast antal fakturaer. For at holde bots ude begrænser vi kun, hvor mange fakturaer én forbindelse kan lave på få minutter, og AI-udfyldningen har en daglig grænse."
         },
         {
-          "q": "Får fakturaen en QR-betalingskode?",
-          "a": "Ja, når du udfylder en bankkonto. En tjekkisk konto får en QR Platba-kode, et slovakisk IBAN får PAY by square, som slovakiske banker kan læse."
+          "q": "Er en faktura fra generatoren gyldig?",
+          "a": "Ja, hvis den har de påkrævede oplysninger. En tjekkisk faktura skal have leverandørens navn, hjemstedsadresse og IČO (og registreringen i handelsregistret, hvis leverandøren er optaget der), kunden, et nummer, udstedelsesdatoen, en beskrivelse og beløbet. En momsregistreret virksomhed tilføjer desuden begge DIČ-numre, datoen for den afgiftspligtige levering samt afgiftsgrundlag, sats og momsbeløb. Formularen markerer obligatoriske felter med en stjerne."
         },
         {
-          "q": "Virker det for momsregistrerede og for Slovakiet?",
-          "a": "Ja. Det klarer fakturaer fra både momsregistrerede og ikke-momsregistrerede, på tjekkisk, slovakisk eller engelsk. Et tjekkisk firma hentes fra ARES ud fra virksomhedsnummeret; en slovakisk kunde udfyldes manuelt."
+          "q": "Jeg er ikke momsregistreret. Hvad er anderledes på fakturaen?",
+          "a": "I starten vælger du, om du er momsregistreret. Hvis du ikke er, skjuler formularen momssatserne, og der står på fakturaen, at du ikke er momsregistreret. En momsregistreret virksomhed vælger en sats for hver linje og kan bruge indenlandsk omvendt betalingspligt."
         },
         {
-          "q": "Hvornår kan en konto betale sig?",
-          "a": "Når du fakturerer jævnligt. En konto holder styr på nummerserien, registrerer betalinger, hjælper med rykkere og eksporterer fakturaer til ISDOC til din revisor. Gratisplanen omfatter 10 dokumenter om måneden."
+          "q": "Får fakturaen en QR-kode til betaling?",
+          "a": "Ja, når du har indtastet en bankkonto. Fakturaen får en QR Platba-kode, som tjekkiske bankapps kan læse. Ved et slovakisk IBAN er det PAY by square."
+        },
+        {
+          "q": "Bliver virksomhedsoplysninger udfyldt automatisk?",
+          "a": "Ja. Skriv et IČO eller et navn, så udfylder vi leverandøren og kunden fra ARES. Slovakiske virksomheder hentes fra registret over juridiske personer (RPO), og EU-momsnumre tjekkes i VIES."
+        },
+        {
+          "q": "Kan jeg downloade fakturaen som ISDOC?",
+          "a": "Generatoren uden konto laver en pdf. ISDOC til regnskabsprogrammer eksporteres fra en konto, også med Free-planen."
+        },
+        {
+          "q": "Hvor er mine data, og hvor finder jeg fakturaen igen?",
+          "a": "Intet bliver liggende på vores server: Vi laver pdf'en og glemmer den. En ufærdig faktura gemmes kun i denne browser, i 3 dage. Browseren gemmer downloadede fakturaer (de seneste 20) i 90 dage under »Mine fakturaer i denne browser«. På en delt computer sletter du dem med Glem dem. Tekst til AI-udfyldningen behandles af vores AI-leverandør, og vi gemmer den ikke."
+        },
+        {
+          "q": "Skal jeg registrere en faktura betalt med bankoverførsel i EET 2.0?",
+          "a": "Nej. EET 2.0 starter den 1. januar 2027 og omfatter kun betalinger foretaget personligt, og kontantbetalinger altid. En overførsel, som kunden laver hjemmefra eller fra kontoret for at betale en faktura, registreres ikke. Betaler kunden fakturaen på stedet kontant eller med kort, registrerer du betalingen, hvis EET gælder for dig."
+        },
+        {
+          "q": "Kan jeg gemme fakturaen eller sende den på e-mail?",
+          "a": "Uden konto downloader du pdf'en og sender den selv. Med en gratis konto (10 dokumenter om måneden) mailer du den direkte fra appen, gemmer dine kunder og nummerserier, og vi overfører de fakturaer, du har lavet i denne browser."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Skal jeg have en konto for at lave en faktura?",
+          "a": "Nej. Udfyld fakturaen og download den som pdf uden at oprette dig, uden e-mailadresse og uden at logge ind."
+        },
+        {
+          "q": "Er det virkelig gratis? Er der en grænse?",
+          "a": "Ja, det er gratis, og der er ikke noget fast antal fakturaer. For at holde bots ude begrænser vi kun, hvor mange fakturaer én forbindelse kan lave på få minutter, og AI-udfyldningen har en daglig grænse."
+        },
+        {
+          "q": "Er en faktura fra generatoren gyldig?",
+          "a": "Ja, hvis den har de påkrævede oplysninger. En slovakisk faktura skal have leverandørens firmanavn, hjemstedsadresse og IČO, registreringen i registret, kunden, et nummer, udstedelsesdatoen, en beskrivelse og beløbet. En momsregistreret virksomhed tilføjer desuden begge IČ DPH-numre, leveringsdatoen samt afgiftsgrundlag, sats og momsbeløb. Formularen markerer obligatoriske felter med en stjerne."
+        },
+        {
+          "q": "Jeg er ikke momsregistreret. Hvad er anderledes på fakturaen?",
+          "a": "I starten vælger du, om du er momsregistreret. Hvis du ikke er, skjuler formularen momssatserne, og der står på fakturaen, at du ikke er momsregistreret. En momsregistreret virksomhed vælger en sats for hver linje og kan bruge indenlandsk omvendt betalingspligt."
+        },
+        {
+          "q": "Får fakturaen en QR-kode til betaling?",
+          "a": "Ja, når du har indtastet et IBAN. Med en slovakisk konto får fakturaen en PAY by square-kode, som slovakiske bankapps kan læse. Med en tjekkisk konto er det QR Platba."
+        },
+        {
+          "q": "Bliver virksomhedsoplysninger udfyldt automatisk?",
+          "a": "Ja. Skriv et IČO eller et navn, så udfylder vi oplysningerne fra registret over juridiske personer (RPO). Tjekkiske virksomheder hentes fra ARES, og EU-momsnumre tjekkes i VIES."
+        },
+        {
+          "q": "Kan jeg downloade fakturaen som XML til regnskabsprogrammer?",
+          "a": "Generatoren uden konto laver en pdf. ISDOC XML eksporteres fra en konto, også med Free-planen."
+        },
+        {
+          "q": "Hvor er mine data, og hvor finder jeg fakturaen igen?",
+          "a": "Intet bliver liggende på vores server: Vi laver pdf'en og glemmer den. En ufærdig faktura gemmes kun i denne browser, i 3 dage. Browseren gemmer downloadede fakturaer (de seneste 20) i 90 dage under »Mine fakturaer i denne browser«. På en delt computer sletter du dem med Glem dem. Tekst til AI-udfyldningen behandles af vores AI-leverandør, og vi gemmer den ikke."
+        },
+        {
+          "q": "Skal jeg registrere betalingen af en faktura i eKasa?",
+          "a": "En faktura, der betales ved overførsel fra konto til konto uden for salgsstedet, registreres ikke i eKasa. Betaler kunden fakturaen kontant eller med kort, registrerer du betalingen i kasseapparatet e-kasa klient."
+        },
+        {
+          "q": "Kan jeg gemme fakturaen eller sende den på e-mail?",
+          "a": "Uden konto downloader du pdf'en og sender den selv. Med en gratis konto (10 dokumenter om måneden) mailer du den direkte fra appen, gemmer dine kunder og nummerserier, og vi overfører de fakturaer, du har lavet i denne browser."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Skal jeg have en konto for at lave en faktura?",
+          "a": "Nej. Udfyld fakturaen og download den som pdf uden at oprette dig, uden e-mailadresse og uden at logge ind."
+        },
+        {
+          "q": "Er det virkelig gratis? Er der en grænse?",
+          "a": "Ja, det er gratis, og der er ikke noget fast antal fakturaer. For at holde bots ude begrænser vi kun, hvor mange fakturaer én forbindelse kan lave på få minutter, og AI-udfyldningen har en daglig grænse."
+        },
+        {
+          "q": "Er en faktura fra generatoren gyldig?",
+          "a": "Ja, hvis den har de oplysninger, dit land kræver. Typisk er det leverandøren og kunden, fakturanummer og -dato, en beskrivelse og beløbene og for momsregistrerede virksomheder momsnumrene og momsen. Formularen markerer obligatoriske felter med en stjerne."
+        },
+        {
+          "q": "Jeg er ikke momsregistreret. Hvad er anderledes på fakturaen?",
+          "a": "I starten vælger du, om du er momsregistreret. Hvis ikke, skjuler formularen momssatserne. Hvis du er, vælger du en sats for hver linje fra listen for leverandørens land."
+        },
+        {
+          "q": "Hvor er mine data, og hvor finder jeg fakturaen igen?",
+          "a": "Intet bliver liggende på vores server: Vi laver pdf'en og glemmer den. En ufærdig faktura gemmes kun i denne browser, i 3 dage. Browseren gemmer downloadede fakturaer (de seneste 20) i 90 dage under »Mine fakturaer i denne browser«. På en delt computer sletter du dem med Glem dem. Tekst til AI-udfyldningen behandles af vores AI-leverandør, og vi gemmer den ikke."
+        },
+        {
+          "q": "Kan jeg gemme fakturaen eller sende den på e-mail?",
+          "a": "Uden konto downloader du pdf'en og sender den selv. Med en gratis konto mailer du den direkte fra appen, gemmer dine kunder og nummerserier, og vi overfører de fakturaer, du har lavet i denne browser."
+        }
+      ],
+      "professionsLead": "I tvivl om, hvilke linjer der skal stå på fakturaen?",
+      "professionsLink": "Fakturering efter fag: typiske linjer, enheder og moms"
     },
     "template": {
       "documentType": "Dokumenttype",
@@ -11501,6 +11591,224 @@
               ]
             }
           }
+        },
+        "professions": {
+          "name": "Fakturering efter fag",
+          "title": "Fakturering efter fag: linjer, enheder og moms for 15 fag",
+          "description": "Hvad en udvikler, tømrer, elektriker, bogholder eller frisør typisk fakturerer: typiske linjer med enheder, forudbetalinger og momsnoter. Lav fakturaen med ét klik.",
+          "lead": "Typiske linjer med enheder, hvordan forudbetalinger normalt fungerer, og de momsregler, der varierer fra fag til fag. Knappen ved hvert fag åbner fakturageneratoren med linjerne udfyldt; du tilføjer priserne.",
+          "keywords": "fakturering efter fag faktura udvikler faktura designer faktura tømrer faktura elektriker faktura vvs faktura murer faktura bogholder faktura fotograf faktura oversætter faktura frisør faktura privatlærer fakturalinjer enheder omvendt betalingspligt byggeri",
+          "officialSource": "Your Europe: moms ved grænseoverskridende handel i EU",
+          "disclaimer": "Denne oversigt er generel og er ikke skatterådgivning. Tjek reglerne for en konkret opgave hos skattemyndighederne eller en skatterådgiver.",
+          "howTitle": "Sådan bruger du oversigten",
+          "how": "For hvert fag finder du de linjer, der oftest står på fagets fakturaer, og de enheder, de afregnes i. Knappen Lav en faktura åbner generatoren uden konto med disse linjer. Tilføj priser og antal, der passer til opgaven.",
+          "rules": {
+            "cz": "Momsnoterne gælder for virksomheder i Tjekkiet. Tjekkiske momssatser: {rates}.",
+            "sk": "Momsnoterne gælder for virksomheder i Slovakiet. Slovakiske momssatser: {rates}.",
+            "intl": "Momsnoterne er generelle. Satser og fritagelser varierer fra land til land, så tjek dem for det land, hvor du driver virksomhed."
+          },
+          "listTitle": "Fag",
+          "itemsLabel": "Typiske linjer",
+          "depositLabel": "Forudbetalinger",
+          "button": "Lav en faktura",
+          "units": {
+            "hour": "t.",
+            "piece": "stk.",
+            "m2": "m²",
+            "km": "km",
+            "month": "md.",
+            "page": "s."
+          },
+          "noteTitles": {
+            "reverseCharge": "Omvendt betalingspligt",
+            "education": "Undervisning og moms",
+            "cash": "Betalinger på stedet",
+            "license": "Licens",
+            "euServices": "Kunder i andre EU-lande",
+            "oss": "Salg til forbrugere i EU"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Hvis du er momsregistreret og udfører bygge- eller monteringsarbejde (CZ-CPA 41 til 43) for en anden tjekkisk momsregistreret virksomhed, fakturerer du uden moms, og kunden afregner momsen. Husholdninger og ikke-momsregistrerede faktureres med moms.",
+              "sk": "Hvis du er momsregistreret og leverer byggearbejde til en anden slovakisk momsregistreret virksomhed, er fakturaen omfattet af omvendt betalingspligt, og kunden afregner momsen. Privatpersoner og ikke-momsregistrerede faktureres med moms."
+            },
+            "education": {
+              "cz": "§ 57 i den tjekkiske momslov fritager primært skoler, universiteter og akkrediteret omskoling. Privattimer, kurser og coaching faktureres normalt med moms af en momsregistreret virksomhed."
+            },
+            "cash": {
+              "cz": "Når en kunde betaler dig personligt kontant eller med kort, registrerer du fra den 1. januar 2027 betalingen i EET 2.0, medmindre en undtagelse gælder for dig. En faktura, der betales ved overførsel hjemmefra eller fra kontoret, registreres ikke.",
+              "sk": "Når en kunde betaler en faktura kontant eller med kort, registrerer du betalingen i kasseapparatet e-kasa klient. En overførsel til din konto uden for salgsstedet registreres ikke i eKasa."
+            },
+            "license": {
+              "all": "Hvis du også giver kunden ret til at bruge værket, så angiv på fakturaen, hvad licensen omfatter, og hvor længe den gælder, eller henvis til den kontrakt, der fastlægger det."
+            },
+            "euServices": {
+              "cz": "En ydelse til en virksomhed i et andet EU-land faktureres uden tjekkisk moms, og kunden afregner afgiften. Hvis du ikke er momsregistreret, bliver du derved en identificeret person.",
+              "sk": "En ydelse til en virksomhed i et andet EU-land faktureres uden slovakisk moms, og kunden afregner afgiften. Hvis du ikke er momsregistreret, skal du først registreres efter § 7a i momsloven.",
+              "intl": "Hvis din virksomhed ligger i EU, faktureres en ydelse til en virksomhed i et andet EU-land normalt uden moms, og kunden betaler momsen i sit eget land (omvendt betalingspligt)."
+            },
+            "oss": {
+              "all": "Hvis du sælger varer fra ét EU-land til forbrugere i andre EU-lande, og dette salg sammen med teleydelser, radio- og tv-spredning og elektroniske ydelser overstiger 10.000 euro ekskl. moms i år eller sidste år, opkræver du momsen i kundens land. Du kan angive den via One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Europa-Kommissionen)",
+            "oss": "Europa-Kommissionen: One-Stop-Shop",
+            "eet": "eet.gov.cz: hvem der skal registrere salg (på tjekkisk)",
+            "ekasa": "Slovakiets skatteforvaltning: fakturabetalinger og e-kasa (på slovakisk)",
+            "identified": "Fakturaskabelon for identificeret person"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Udvikler og IT",
+              "items": [
+                "Softwareudvikling",
+                "Rådgivning",
+                "Vedligeholdelse og hosting af hjemmeside"
+              ],
+              "deposit": "Projekter faktureres ofte i etaper, løbende arbejde månedligt efter de timer, der er brugt. Et større projekt starter som regel med en forudbetaling."
+            },
+            "graphic-designer": {
+              "name": "Grafisk designer",
+              "items": [
+                "Logodesign",
+                "Designarbejde",
+                "Licens til brug af værket"
+              ],
+              "deposit": "En forudbetaling af en del af prisen, før arbejdet starter, er almindelig; resten faktureres, når filerne afleveres."
+            },
+            "carpenter": {
+              "name": "Tømrer og snedker",
+              "items": [
+                "Møbler efter mål",
+                "Montering",
+                "Kørsel"
+              ],
+              "deposit": "En forudbetaling til materialer opkræves normalt ved bestillingen, restbeløbet efter montering."
+            },
+            "electrician": {
+              "name": "Elektriker",
+              "items": [
+                "Elarbejde",
+                "Materialer",
+                "Eftersyn af elinstallation",
+                "Kørsel"
+              ],
+              "deposit": "Små reparationer faktureres, når de er udført; større opgaver starter ofte med en forudbetaling til materialer."
+            },
+            "plumber": {
+              "name": "VVS-installatør",
+              "items": [
+                "VVS-arbejde",
+                "Materialer",
+                "Kørsel"
+              ],
+              "deposit": "Små reparationer betales, når de er udført, ofte på stedet. Renoveringer starter som regel med en forudbetaling til materialer."
+            },
+            "builder": {
+              "name": "Murer og entreprenør",
+              "items": [
+                "Murerarbejde",
+                "Flisearbejde",
+                "Arbejdsløn",
+                "Materialer"
+              ],
+              "deposit": "Større opgaver faktureres, efterhånden som arbejdet skrider frem, ofte månedligt, med en forudbetaling til materialer."
+            },
+            "accountant": {
+              "name": "Bogholder",
+              "items": [
+                "Bogføring",
+                "Selvangivelse",
+                "Lønadministration"
+              ],
+              "deposit": "Bogføring faktureres månedligt eller kvartalsvis, en selvangivelse som en enkeltstående opgave."
+            },
+            "photographer": {
+              "name": "Fotograf",
+              "items": [
+                "Fotografering",
+                "Billedredigering",
+                "Licens til brug af billederne"
+              ],
+              "deposit": "En forudbetaling, når datoen bookes, er almindelig, restbeløbet når billederne leveres."
+            },
+            "translator": {
+              "name": "Oversætter og tolk",
+              "items": [
+                "Oversættelse",
+                "Tolkning",
+                "Korrektur"
+              ],
+              "deposit": "Oversættelser faktureres ved levering, store opgaver i dele. Tolkning afregnes ofte pr. påbegyndt time."
+            },
+            "hairdresser-beautician": {
+              "name": "Frisør og kosmetolog",
+              "items": [
+                "Klipning og føn",
+                "Ansigtsbehandling",
+                "Hår- og hudplejeprodukter"
+              ],
+              "deposit": "Kunderne betaler lige efter behandlingen. Fakturaer går mest til virksomheder, for eksempel for gavekort eller behandlinger til medarbejdere."
+            },
+            "tutor-coach": {
+              "name": "Privatlærer og coach",
+              "items": [
+                "Undervisningstime",
+                "Coachingsession",
+                "Kursusmaterialer"
+              ],
+              "deposit": "Kurser betales forud, samlet eller måned for måned. Virksomheder faktureres efter kurset eller månedligt."
+            },
+            "copywriter": {
+              "name": "Tekstforfatter og marketing",
+              "items": [
+                "Artikel",
+                "Håndtering af sociale medier",
+                "Rådgivning"
+              ],
+              "deposit": "Håndtering af sociale medier faktureres som et månedligt beløb, enkeltstående tekster ved levering."
+            },
+            "transport": {
+              "name": "Transport og flytning",
+              "items": [
+                "Transport",
+                "Læsning og losning",
+                "Bortskaffelse af affald"
+              ],
+              "deposit": "Transport faktureres, når den er udført, faste kunder én gang om måneden for det hele."
+            },
+            "cleaning": {
+              "name": "Rengøring",
+              "items": [
+                "Kontorrengøring",
+                "Vinduespudsning",
+                "Fast rengøring"
+              ],
+              "deposit": "Fast rengøring faktureres som et månedligt beløb, enkeltstående rengøring, når den er udført."
+            },
+            "online-shop": {
+              "name": "Webshop og forhandler",
+              "items": [
+                "Varer",
+                "Forsendelse og emballage",
+                "Gaveindpakning"
+              ],
+              "deposit": "Kunderne betaler som regel forud eller ved efterkrav og får kvitteringen eller fakturaen med varerne."
+            }
+          },
+          "depositsTitle": "Forudbetalinger og proformafakturaer",
+          "deposits": "Som regel vil du have en forudbetaling, før du går i gang. Forudbetalingen beder du om med en proformafaktura, og når arbejdet er færdigt, udsteder du en almindelig faktura og trækker forudbetalingen fra på den.",
+          "proformaLink": "Skabelon til proformafaktura og sådan bruger du den"
+        },
+        "eet": {
+          "name": "EET 2.0 fra 2027",
+          "title": "EET 2.0 fra 1. januar 2027: hvad der registreres, og hvad det betyder for fakturaer",
+          "description": "Tjekkiske EET 2.0 starter den 1. januar 2027. Kun betalinger foretaget personligt registreres, og kontantbetalinger altid. En faktura, der betales ved overførsel hjemmefra, registreres ikke.",
+          "lead": "Den tjekkiske salgsregistrering EET 2.0 starter den 1. januar 2027 i henhold til lov nr. 180/2026 Sb. Kun personlige betalinger registreres, så fakturaer, der betales på afstand ved overførsel, er ikke omfattet.",
+          "keywords": "eet 2.0 eet 2027 tjekkisk salgsregistrering faktura betalt ved overførsel betaling på stedet moje eet eet off kontant kort",
+          "officialSource": "eet.gov.cz: hvem der skal registrere salg (på tjekkisk)",
+          "disclaimer": "Teksten opsummerer, hvad den tjekkiske skatteforvaltning offentliggør på eet.gov.cz, og er ikke skatterådgivning. Detaljer og undtagelser står på eet.gov.cz."
         }
       }
     },

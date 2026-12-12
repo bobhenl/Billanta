@@ -8401,28 +8401,118 @@
     },
     "faq": {
       "title": "Fragen",
-      "items": [
+      "cz": [
         {
-          "q": "Ist das Erstellen der Rechnung wirklich kostenlos?",
-          "a": "Ja. Sie füllen die Rechnung aus und laden sie als PDF herunter – ohne Registrierung, ohne E-Mail und ohne Gebühr."
+          "q": "Brauche ich ein Konto, um eine Rechnung zu erstellen?",
+          "a": "Nein. Sie füllen die Rechnung aus und laden sie als PDF herunter, ohne Registrierung, ohne E-Mail-Adresse und ohne Anmeldung."
         },
         {
-          "q": "Speichern Sie die Rechnungsdaten?",
-          "a": "Nein. Wir erzeugen das PDF, und nichts davon bleibt auf dem Server. Nur Ihr Browser behält die heruntergeladenen Rechnungen, damit Sie sie in ein Konto übernehmen können – löschen Sie sie mit Vergessen, sonst verschwinden sie nach 90 Tagen. Wenn Sie die Rechnung wieder brauchen, bewahren Sie das PDF auf oder erstellen Sie ein Konto."
+          "q": "Ist das wirklich kostenlos? Gibt es ein Limit?",
+          "a": "Ja, es ist kostenlos, und es gibt keine feste Anzahl von Rechnungen. Um Bots fernzuhalten, begrenzen wir nur, wie viele Rechnungen über eine Verbindung innerhalb weniger Minuten erstellt werden können. Das Ausfüllen per KI hat ein Tageslimit."
         },
         {
-          "q": "Hat die Rechnung einen QR-Zahlungscode?",
-          "a": "Ja, wenn Sie ein Bankkonto angeben. Ein tschechisches Konto erhält einen QR-Platba-Code, eine slowakische IBAN erhält PAY by square, den slowakische Banken lesen."
+          "q": "Ist eine Rechnung aus dem Generator gültig?",
+          "a": "Ja, wenn sie die vorgeschriebenen Angaben enthält. Eine tschechische Rechnung braucht Namen, Sitz und IČO des Lieferanten (und den Eintrag im Handelsregister, falls er dort eingetragen ist), den Kunden, eine Nummer, das Ausstellungsdatum, eine Beschreibung und den Betrag. Umsatzsteuerpflichtige geben außerdem beide DIČ, das Datum der steuerpflichtigen Leistung sowie Bemessungsgrundlage, Steuersatz und Steuerbetrag an. Pflichtfelder sind im Formular mit einem Sternchen markiert."
         },
         {
-          "q": "Funktioniert das für USt.-Zahler und für die Slowakei?",
-          "a": "Ja. Es unterstützt Rechnungen von USt.-Zahlern und Nicht-Zahlern, auf Tschechisch, Slowakisch oder Englisch. Eine tschechische Firma wird anhand ihrer IČO aus ARES geladen; einen slowakischen Kunden tragen Sie manuell ein."
+          "q": "Ich bin nicht umsatzsteuerpflichtig. Was ist an der Rechnung anders?",
+          "a": "Zu Beginn wählen Sie, ob Sie umsatzsteuerpflichtig sind. Wenn nicht, blendet das Formular die Steuersätze aus, und auf der Rechnung steht, dass Sie nicht umsatzsteuerpflichtig sind. Umsatzsteuerpflichtige wählen für jede Position einen Steuersatz und können das inländische Reverse-Charge-Verfahren nutzen."
         },
         {
-          "q": "Wann lohnt sich ein Konto?",
-          "a": "Wenn Sie regelmäßig Rechnungen stellen. Ein Konto führt den Nummernkreis, erfasst Zahlungen, hilft bei Mahnungen und exportiert Rechnungen als ISDOC für Ihre Buchhaltung. Der Tarif Free enthält 10 Belege pro Monat."
+          "q": "Bekommt die Rechnung einen QR-Code für die Zahlung?",
+          "a": "Ja, sobald Sie ein Bankkonto angeben. Die Rechnung erhält einen QR Platba-Code, den tschechische Banking-Apps lesen können. Bei einer slowakischen IBAN ist es PAY by square."
+        },
+        {
+          "q": "Werden Firmendaten automatisch ausgefüllt?",
+          "a": "Ja. Geben Sie eine IČO oder einen Namen ein, und wir füllen Lieferant und Kunde aus ARES aus. Slowakische Firmen kommen aus dem Register der juristischen Personen (RPO), EU-Umsatzsteuer-Identifikationsnummern prüfen wir in VIES."
+        },
+        {
+          "q": "Kann ich die Rechnung als ISDOC herunterladen?",
+          "a": "Der Generator ohne Konto erstellt ein PDF. ISDOC für Buchhaltungsprogramme exportieren Sie aus einem Konto, auch im Free-Tarif."
+        },
+        {
+          "q": "Wo sind meine Daten, und wo finde ich die Rechnung wieder?",
+          "a": "Auf unserem Server bleibt nichts: Wir erstellen das PDF und vergessen es wieder. Eine unfertige Rechnung bleibt nur in diesem Browser, und zwar 3 Tage lang. Heruntergeladene Rechnungen (die letzten 20) speichert der Browser 90 Tage lang unter „Meine Rechnungen in diesem Browser“. Auf einem gemeinsam genutzten Computer löschen Sie sie mit „Vergessen“. Text für das Ausfüllen per KI verarbeitet unser KI-Anbieter, wir speichern ihn nicht."
+        },
+        {
+          "q": "Muss ich eine per Überweisung bezahlte Rechnung in EET 2.0 erfassen?",
+          "a": "Nein. EET 2.0 startet am 1. Januar 2027 und gilt nur für Zahlungen vor Ort, Barzahlungen immer. Eine Überweisung, mit der der Kunde die Rechnung von zu Hause oder aus dem Büro bezahlt, wird nicht erfasst. Bezahlt er die Rechnung vor Ort bar oder mit Karte, erfassen Sie die Zahlung, sofern EET für Sie gilt."
+        },
+        {
+          "q": "Kann ich die Rechnung speichern oder per E-Mail senden?",
+          "a": "Ohne Konto laden Sie das PDF herunter und versenden es selbst. Mit einem kostenlosen Konto (10 Dokumente im Monat) senden Sie es direkt aus der App per E-Mail, behalten Ihre Kunden und Nummernkreise, und wir übernehmen die Rechnungen, die Sie in diesem Browser erstellt haben."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Brauche ich ein Konto, um eine Rechnung zu erstellen?",
+          "a": "Nein. Sie füllen die Rechnung aus und laden sie als PDF herunter, ohne Registrierung, ohne E-Mail-Adresse und ohne Anmeldung."
+        },
+        {
+          "q": "Ist das wirklich kostenlos? Gibt es ein Limit?",
+          "a": "Ja, es ist kostenlos, und es gibt keine feste Anzahl von Rechnungen. Um Bots fernzuhalten, begrenzen wir nur, wie viele Rechnungen über eine Verbindung innerhalb weniger Minuten erstellt werden können. Das Ausfüllen per KI hat ein Tageslimit."
+        },
+        {
+          "q": "Ist eine Rechnung aus dem Generator gültig?",
+          "a": "Ja, wenn sie die vorgeschriebenen Angaben enthält. Eine slowakische Rechnung braucht Firmennamen, Sitz und IČO des Lieferanten, den Registereintrag, den Kunden, eine Nummer, das Ausstellungsdatum, eine Beschreibung und den Betrag. Umsatzsteuerpflichtige geben außerdem beide IČ DPH, das Lieferdatum sowie Bemessungsgrundlage, Steuersatz und Umsatzsteuerbetrag an. Pflichtfelder sind im Formular mit einem Sternchen markiert."
+        },
+        {
+          "q": "Ich bin nicht umsatzsteuerpflichtig. Was ist an der Rechnung anders?",
+          "a": "Zu Beginn wählen Sie, ob Sie umsatzsteuerpflichtig sind. Wenn nicht, blendet das Formular die Steuersätze aus, und auf der Rechnung steht, dass Sie nicht umsatzsteuerpflichtig sind. Umsatzsteuerpflichtige wählen für jede Position einen Steuersatz und können das inländische Reverse-Charge-Verfahren nutzen."
+        },
+        {
+          "q": "Bekommt die Rechnung einen QR-Code für die Zahlung?",
+          "a": "Ja, sobald Sie eine IBAN angeben. Bei einem slowakischen Konto erhält die Rechnung einen PAY by square-Code, den slowakische Banking-Apps lesen können. Bei einem tschechischen Konto ist es QR Platba."
+        },
+        {
+          "q": "Werden Firmendaten automatisch ausgefüllt?",
+          "a": "Ja. Geben Sie eine IČO oder einen Namen ein, und wir füllen die Daten aus dem Register der juristischen Personen (RPO) aus. Tschechische Firmen kommen aus ARES, EU-Umsatzsteuer-Identifikationsnummern prüfen wir in VIES."
+        },
+        {
+          "q": "Kann ich die Rechnung als XML für Buchhaltungsprogramme herunterladen?",
+          "a": "Der Generator ohne Konto erstellt ein PDF. ISDOC-XML exportieren Sie aus einem Konto, auch im Free-Tarif."
+        },
+        {
+          "q": "Wo sind meine Daten, und wo finde ich die Rechnung wieder?",
+          "a": "Auf unserem Server bleibt nichts: Wir erstellen das PDF und vergessen es wieder. Eine unfertige Rechnung bleibt nur in diesem Browser, und zwar 3 Tage lang. Heruntergeladene Rechnungen (die letzten 20) speichert der Browser 90 Tage lang unter „Meine Rechnungen in diesem Browser“. Auf einem gemeinsam genutzten Computer löschen Sie sie mit „Vergessen“. Text für das Ausfüllen per KI verarbeitet unser KI-Anbieter, wir speichern ihn nicht."
+        },
+        {
+          "q": "Muss ich die Bezahlung einer Rechnung in eKasa erfassen?",
+          "a": "Eine Rechnung, die per Überweisung von Konto zu Konto außerhalb der Verkaufsstelle bezahlt wird, wird in eKasa nicht erfasst. Bezahlt der Kunde die Rechnung bar oder mit Karte, erfassen Sie die Zahlung in der Registrierkasse e-kasa klient."
+        },
+        {
+          "q": "Kann ich die Rechnung speichern oder per E-Mail senden?",
+          "a": "Ohne Konto laden Sie das PDF herunter und versenden es selbst. Mit einem kostenlosen Konto (10 Dokumente im Monat) senden Sie es direkt aus der App per E-Mail, behalten Ihre Kunden und Nummernkreise, und wir übernehmen die Rechnungen, die Sie in diesem Browser erstellt haben."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Brauche ich ein Konto, um eine Rechnung zu erstellen?",
+          "a": "Nein. Sie füllen die Rechnung aus und laden sie als PDF herunter, ohne Registrierung, ohne E-Mail-Adresse und ohne Anmeldung."
+        },
+        {
+          "q": "Ist das wirklich kostenlos? Gibt es ein Limit?",
+          "a": "Ja, es ist kostenlos, und es gibt keine feste Anzahl von Rechnungen. Um Bots fernzuhalten, begrenzen wir nur, wie viele Rechnungen über eine Verbindung innerhalb weniger Minuten erstellt werden können. Das Ausfüllen per KI hat ein Tageslimit."
+        },
+        {
+          "q": "Ist eine Rechnung aus dem Generator gültig?",
+          "a": "Ja, wenn sie die Angaben enthält, die Ihr Land vorschreibt. Meist sind das Lieferant und Kunde, Rechnungsnummer und -datum, eine Beschreibung und die Beträge, bei umsatzsteuerlich registrierten Unternehmen außerdem die Steuernummern und die Umsatzsteuer. Pflichtfelder sind im Formular mit einem Sternchen markiert."
+        },
+        {
+          "q": "Ich bin nicht für die Umsatzsteuer registriert. Was ist an der Rechnung anders?",
+          "a": "Zu Beginn wählen Sie, ob Sie für die Umsatzsteuer registriert sind. Wenn nicht, blendet das Formular die Steuersätze aus. Wenn ja, wählen Sie für jede Position einen Steuersatz aus der Liste für das Land des Lieferanten."
+        },
+        {
+          "q": "Wo sind meine Daten, und wo finde ich die Rechnung wieder?",
+          "a": "Auf unserem Server bleibt nichts: Wir erstellen das PDF und vergessen es wieder. Eine unfertige Rechnung bleibt nur in diesem Browser, und zwar 3 Tage lang. Heruntergeladene Rechnungen (die letzten 20) speichert der Browser 90 Tage lang unter „Meine Rechnungen in diesem Browser“. Auf einem gemeinsam genutzten Computer löschen Sie sie mit „Vergessen“. Text für das Ausfüllen per KI verarbeitet unser KI-Anbieter, wir speichern ihn nicht."
+        },
+        {
+          "q": "Kann ich die Rechnung speichern oder per E-Mail senden?",
+          "a": "Ohne Konto laden Sie das PDF herunter und versenden es selbst. Mit einem kostenlosen Konto senden Sie es direkt aus der App per E-Mail, behalten Ihre Kunden und Nummernkreise, und wir übernehmen die Rechnungen, die Sie in diesem Browser erstellt haben."
+        }
+      ],
+      "professionsLead": "Sie wissen nicht genau, welche Positionen auf die Rechnung gehören?",
+      "professionsLink": "Rechnungen nach Beruf: typische Positionen, Einheiten und Umsatzsteuer"
     },
     "template": {
       "documentType": "Belegart",
@@ -11064,6 +11154,224 @@
               ]
             }
           }
+        },
+        "professions": {
+          "name": "Rechnungen nach Beruf",
+          "title": "Rechnungen nach Beruf: Positionen, Einheiten und Umsatzsteuer für 15 Branchen",
+          "description": "Was Entwickler, Tischler, Elektriker, Buchhalter oder Friseure üblicherweise in Rechnung stellen: typische Positionen mit Einheiten, Anzahlungen und Hinweise zur Umsatzsteuer. Die Rechnung erstellen Sie mit einem Klick.",
+          "lead": "Typische Positionen mit Einheiten, wie Anzahlungen meist ablaufen und welche Umsatzsteuerregeln sich je nach Branche unterscheiden. Die Schaltfläche neben jedem Beruf öffnet den Rechnungsgenerator mit ausgefüllten Positionen, Sie ergänzen nur die Preise.",
+          "keywords": "rechnung nach beruf rechnung für entwickler rechnung für grafikdesigner rechnung für tischler rechnung für elektriker rechnung für installateur rechnung für bauunternehmer rechnung für buchhalter rechnung für fotograf rechnung für übersetzer rechnung für friseur rechnung für nachhilfelehrer rechnungspositionen einheiten reverse charge bauleistungen",
+          "officialSource": "Your Europe: Mehrwertsteuer im grenzüberschreitenden Handel in der EU",
+          "disclaimer": "Diese Übersicht ist allgemein gehalten und keine Steuerberatung. Prüfen Sie die Regeln für einen konkreten Auftrag bei Ihrem Finanzamt oder einem Steuerberater.",
+          "howTitle": "So nutzen Sie diese Übersicht",
+          "how": "Zu jedem Beruf finden Sie die Positionen, die am häufigsten auf seinen Rechnungen stehen, und die Einheiten, in denen sie abgerechnet werden. Die Schaltfläche Rechnung erstellen öffnet den Generator mit diesen Positionen, ganz ohne Konto. Ergänzen Sie Preise und Mengen passend zum Auftrag.",
+          "rules": {
+            "cz": "Die Hinweise zur Umsatzsteuer gelten für Unternehmen in Tschechien. Tschechische Steuersätze: {rates}.",
+            "sk": "Die Hinweise zur Umsatzsteuer gelten für Unternehmen in der Slowakei. Slowakische Steuersätze: {rates}.",
+            "intl": "Die Hinweise zur Umsatzsteuer sind allgemein. Steuersätze und Befreiungen unterscheiden sich von Land zu Land, prüfen Sie sie daher für das Land, in dem Sie tätig sind."
+          },
+          "listTitle": "Berufe",
+          "itemsLabel": "Typische Positionen",
+          "depositLabel": "Anzahlungen",
+          "button": "Rechnung erstellen",
+          "units": {
+            "hour": "Std.",
+            "piece": "Stk.",
+            "m2": "m²",
+            "km": "km",
+            "month": "Monat",
+            "page": "Seite"
+          },
+          "noteTitles": {
+            "reverseCharge": "Reverse Charge",
+            "education": "Bildung und Umsatzsteuer",
+            "cash": "Zahlungen vor Ort",
+            "license": "Lizenz",
+            "euServices": "Kunden in anderen EU-Ländern",
+            "oss": "Verkauf an Verbraucher in der EU"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Wenn Sie umsatzsteuerpflichtig sind und Bau- oder Montageleistungen (CZ-CPA 41 bis 43) für einen anderen tschechischen Umsatzsteuerpflichtigen erbringen, stellen Sie die Rechnung ohne Umsatzsteuer aus, und der Kunde führt die Steuer ab. Privathaushalten und Nicht-Umsatzsteuerpflichtigen stellen Sie die Rechnung mit Umsatzsteuer aus.",
+              "sk": "Wenn Sie umsatzsteuerpflichtig sind und Bauleistungen an einen anderen slowakischen Umsatzsteuerpflichtigen erbringen, fällt die Rechnung unter das Reverse-Charge-Verfahren, und der Kunde führt die Umsatzsteuer ab. Privatpersonen und Nicht-Umsatzsteuerpflichtigen stellen Sie die Rechnung mit Umsatzsteuer aus."
+            },
+            "education": {
+              "cz": "§ 57 des tschechischen Umsatzsteuergesetzes befreit vor allem Schulen, Hochschulen und akkreditierte Umschulungen. Privatunterricht, Kurse und Coaching stellen Umsatzsteuerpflichtige in der Regel mit Umsatzsteuer in Rechnung."
+            },
+            "cash": {
+              "cz": "Wenn ein Kunde Sie persönlich bar oder mit Karte bezahlt, erfassen Sie die Zahlung ab dem 1. Januar 2027 in EET 2.0, sofern für Sie keine Ausnahme gilt. Eine Rechnung, die von zu Hause oder aus dem Büro per Überweisung bezahlt wird, wird nicht erfasst.",
+              "sk": "Wenn ein Kunde eine Rechnung bar oder mit Karte bezahlt, erfassen Sie die Zahlung in der Registrierkasse e-kasa klient. Eine Überweisung auf Ihr Konto außerhalb der Verkaufsstelle wird in eKasa nicht erfasst."
+            },
+            "license": {
+              "all": "Wenn Sie dem Kunden auch das Recht zur Nutzung des Werks einräumen, geben Sie auf der Rechnung an, was die Lizenz umfasst und wie lange sie gilt, oder verweisen Sie auf den Vertrag, der das regelt."
+            },
+            "euServices": {
+              "cz": "Eine Dienstleistung für ein Unternehmen in einem anderen EU-Land wird ohne tschechische Umsatzsteuer in Rechnung gestellt, und der Kunde führt die Steuer ab. Wenn Sie nicht umsatzsteuerpflichtig sind, werden Sie dadurch zur identifizierten Person.",
+              "sk": "Eine Dienstleistung für ein Unternehmen in einem anderen EU-Land wird ohne slowakische Umsatzsteuer in Rechnung gestellt, und der Kunde führt die Steuer ab. Wenn Sie nicht umsatzsteuerpflichtig sind, müssen Sie sich vorher nach § 7a des Umsatzsteuergesetzes registrieren lassen.",
+              "intl": "Wenn Ihr Unternehmen in der EU ansässig ist, wird eine Dienstleistung für ein Unternehmen in einem anderen EU-Land in der Regel ohne Umsatzsteuer in Rechnung gestellt, und der Kunde zahlt die Umsatzsteuer in seinem eigenen Land (Reverse Charge)."
+            },
+            "oss": {
+              "all": "Wenn Sie Waren aus einem EU-Land an Verbraucher in anderen EU-Ländern verkaufen und diese Verkäufe zusammen mit Telekommunikations-, Rundfunk- und elektronischen Dienstleistungen im laufenden oder im vorangegangenen Kalenderjahr 10.000 EUR ohne Umsatzsteuer übersteigen, berechnen Sie die Umsatzsteuer des Landes Ihres Kunden. Erklären können Sie sie über den One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Europäische Kommission)",
+            "oss": "Europäische Kommission: One-Stop-Shop",
+            "eet": "eet.gov.cz: Wer Umsätze erfassen muss (auf Tschechisch)",
+            "ekasa": "Finanzverwaltung der Slowakei: Rechnungszahlungen und e-kasa (auf Slowakisch)",
+            "identified": "Rechnungsvorlage für identifizierte Personen"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Entwickler und IT",
+              "items": [
+                "Softwareentwicklung",
+                "Beratung",
+                "Website-Pflege und Hosting"
+              ],
+              "deposit": "Projekte werden oft in Etappen abgerechnet, längerfristige Arbeit monatlich nach geleisteten Stunden. Ein größeres Projekt beginnt meist mit einer Anzahlung."
+            },
+            "graphic-designer": {
+              "name": "Grafikdesigner",
+              "items": [
+                "Logo-Entwurf",
+                "Grafikarbeiten",
+                "Lizenz zur Nutzung des Werks"
+              ],
+              "deposit": "Üblich ist eine Anzahlung auf einen Teil des Preises vor Beginn der Arbeit, der Rest wird bei Übergabe der Dateien abgerechnet."
+            },
+            "carpenter": {
+              "name": "Tischler",
+              "items": [
+                "Möbel nach Maß",
+                "Montage",
+                "Anfahrt"
+              ],
+              "deposit": "Eine Anzahlung für das Material wird meist mit der Bestellung fällig, der Rest nach der Montage."
+            },
+            "electrician": {
+              "name": "Elektriker",
+              "items": [
+                "Elektroinstallation",
+                "Material",
+                "Elektroprüfung",
+                "Anfahrt"
+              ],
+              "deposit": "Kleine Reparaturen werden nach Erledigung abgerechnet, größere Aufträge beginnen oft mit einer Anzahlung für das Material."
+            },
+            "plumber": {
+              "name": "Installateur",
+              "items": [
+                "Installationsarbeiten",
+                "Material",
+                "Anfahrt"
+              ],
+              "deposit": "Kleine Reparaturen werden nach Erledigung bezahlt, oft direkt vor Ort. Sanierungen beginnen meist mit einer Anzahlung für das Material."
+            },
+            "builder": {
+              "name": "Bauunternehmer",
+              "items": [
+                "Maurerarbeiten",
+                "Fliesenarbeiten",
+                "Arbeitsleistung",
+                "Material"
+              ],
+              "deposit": "Größere Aufträge werden nach Baufortschritt abgerechnet, oft monatlich, mit einer Anzahlung für das Material."
+            },
+            "accountant": {
+              "name": "Buchhalter",
+              "items": [
+                "Buchführung",
+                "Steuererklärung",
+                "Lohnabrechnung"
+              ],
+              "deposit": "Die Buchführung wird monatlich oder vierteljährlich abgerechnet, eine Steuererklärung einmalig."
+            },
+            "photographer": {
+              "name": "Fotograf",
+              "items": [
+                "Fotoshooting",
+                "Bildbearbeitung",
+                "Lizenz zur Nutzung der Fotos"
+              ],
+              "deposit": "Üblich ist eine Anzahlung bei der Terminbuchung, der Rest bei Lieferung der Fotos."
+            },
+            "translator": {
+              "name": "Übersetzer und Dolmetscher",
+              "items": [
+                "Übersetzung",
+                "Dolmetschen",
+                "Korrekturlesen"
+              ],
+              "deposit": "Übersetzungen werden bei Lieferung abgerechnet, große Aufträge in Teilen. Dolmetschen wird oft je angefangene Stunde berechnet."
+            },
+            "hairdresser-beautician": {
+              "name": "Friseur und Kosmetik",
+              "items": [
+                "Haarschnitt und Föhnen",
+                "Gesichtsbehandlung",
+                "Haar- und Hautpflegeprodukte"
+              ],
+              "deposit": "Kunden zahlen direkt nach der Leistung. Rechnungen gehen meist an Unternehmen, zum Beispiel für Geschenkgutscheine oder Leistungen für Mitarbeiter."
+            },
+            "tutor-coach": {
+              "name": "Nachhilfelehrer und Coach",
+              "items": [
+                "Unterrichtsstunde",
+                "Coaching-Sitzung",
+                "Kursmaterialien"
+              ],
+              "deposit": "Kurse werden im Voraus bezahlt, komplett oder monatlich. Unternehmen erhalten die Rechnung nach dem Kurs oder monatlich."
+            },
+            "copywriter": {
+              "name": "Texter und Marketing",
+              "items": [
+                "Artikel",
+                "Social-Media-Betreuung",
+                "Beratung"
+              ],
+              "deposit": "Social-Media-Betreuung wird als monatliche Pauschale abgerechnet, einzelne Texte bei Lieferung."
+            },
+            "transport": {
+              "name": "Transport und Umzüge",
+              "items": [
+                "Transport",
+                "Be- und Entladen",
+                "Entsorgung"
+              ],
+              "deposit": "Transporte werden nach Erledigung abgerechnet, Stammkunden einmal im Monat für alles."
+            },
+            "cleaning": {
+              "name": "Reinigung",
+              "items": [
+                "Büroreinigung",
+                "Fensterreinigung",
+                "Regelmäßige Reinigung"
+              ],
+              "deposit": "Regelmäßige Reinigung wird als monatliche Pauschale abgerechnet, einmalige Reinigung nach Erledigung."
+            },
+            "online-shop": {
+              "name": "Onlineshop und Händler",
+              "items": [
+                "Ware",
+                "Versand und Verpackung",
+                "Geschenkverpackung"
+              ],
+              "deposit": "Kunden zahlen meist im Voraus oder per Nachnahme und erhalten den Beleg oder die Rechnung mit der Ware."
+            }
+          },
+          "depositsTitle": "Anzahlungen und Proformarechnungen",
+          "deposits": "Vor Arbeitsbeginn möchten Sie meist eine Anzahlung. Diese fordern Sie mit einer Proformarechnung an. Nach Abschluss der Arbeit stellen Sie eine reguläre Rechnung aus und ziehen die Anzahlung darauf ab.",
+          "proformaLink": "Vorlage für eine Proformarechnung und wie man sie verwendet"
+        },
+        "eet": {
+          "name": "EET 2.0 ab 2027",
+          "title": "EET 2.0 ab 1. Januar 2027: was erfasst wird und was das für Rechnungen bedeutet",
+          "description": "Die tschechische EET 2.0 startet am 1. Januar 2027. Erfasst werden nur Zahlungen vor Ort, Barzahlungen immer. Eine Rechnung, die von zu Hause per Überweisung bezahlt wird, wird nicht erfasst.",
+          "lead": "Die tschechische Umsatzerfassung EET 2.0 startet am 1. Januar 2027 nach dem Gesetz Nr. 180/2026 Slg. Erfasst werden nur Zahlungen vor Ort, Rechnungen, die aus der Ferne per Überweisung bezahlt werden, fallen also nicht darunter.",
+          "keywords": "eet 2.0 eet 2027 tschechien umsatzerfassung registrierkasse rechnung per überweisung bezahlt zahlung vor ort moje eet eet off barzahlung kartenzahlung",
+          "officialSource": "eet.gov.cz: Wer Umsätze erfassen muss (auf Tschechisch)",
+          "disclaimer": "Dieser Text fasst zusammen, was die tschechische Finanzverwaltung auf eet.gov.cz veröffentlicht, und ist keine Steuerberatung. Details und Ausnahmen finden Sie auf eet.gov.cz."
         }
       }
     },

@@ -8979,28 +8979,118 @@
     },
     "faq": {
       "title": "Questions",
-      "items": [
+      "cz": [
         {
-          "q": "Is creating the invoice really free?",
-          "a": "Yes. You fill in the invoice and download it as a PDF with no sign-up, no email and no fee."
+          "q": "Do I need an account to make an invoice?",
+          "a": "No. Fill in the invoice and download it as a PDF without signing up, without an email address and without logging in."
         },
         {
-          "q": "Do you store the invoice details?",
-          "a": "No. We generate the PDF and nothing from it stays on the server. Only your browser keeps the invoices you downloaded, so you can bring them into an account – delete them with Forget them, otherwise they go after 90 days. If you will need the invoice again, keep the PDF or create an account."
+          "q": "Is it really free? Is there a limit?",
+          "a": "Yes, it is free and there is no fixed number of invoices. To keep bots out we only limit how many invoices one connection can make within a few minutes, and the AI fill has a daily limit."
+        },
+        {
+          "q": "Is an invoice from the generator valid?",
+          "a": "Yes, if it has the required details. A Czech invoice needs the supplier's name, registered address and IČO (and the commercial register entry if they are in it), the customer, a number, the issue date, a description and the amount. A VAT payer also adds both DIČ numbers, the date of the taxable supply and the tax base, rate and amount. The form marks required fields with an asterisk."
+        },
+        {
+          "q": "I am not a VAT payer. How is the invoice different?",
+          "a": "At the start you choose whether you are a VAT payer. For non-payers the form hides the VAT rates and the invoice says you are not a VAT payer. A VAT payer picks a rate for each item and can use the domestic reverse charge."
         },
         {
           "q": "Will the invoice have a QR payment code?",
-          "a": "Yes, when you fill in a bank account. A Czech account gets a QR Platba code, a Slovak IBAN gets PAY by square, which Slovak banks read."
+          "a": "Yes, once you enter a bank account. The invoice gets a QR Platba code that Czech banking apps read. For a Slovak IBAN it is PAY by square."
         },
         {
-          "q": "Does it work for VAT payers and for Slovakia?",
-          "a": "Yes. It handles invoices from VAT payers and non-payers, in Czech, Slovak or English. A Czech company is loaded from ARES by its ID number; a Slovak customer is filled in by hand."
+          "q": "Are company details filled in automatically?",
+          "a": "Yes. Type an IČO or a name and we fill in the supplier and the customer from ARES. Slovak companies come from the Register of Legal Entities (RPO), and EU VAT numbers are checked in VIES."
         },
         {
-          "q": "When is an account worth it?",
-          "a": "When you invoice regularly. An account keeps the number series, records payments, helps with reminders and exports invoices to ISDOC for your accountant. The Free plan includes 10 documents a month."
+          "q": "Can I download the invoice as ISDOC?",
+          "a": "The generator without an account makes a PDF. ISDOC for accounting software is exported from an account, including the Free plan."
+        },
+        {
+          "q": "Where is my data, and where do I find the invoice again?",
+          "a": "Nothing stays on our server: we create the PDF and forget it. An unfinished invoice stays in this browser only, for 3 days. The browser keeps downloaded invoices (the last 20) for 90 days, listed under “My invoices in this browser”. On a shared computer, delete them with Forget them. Text for the AI fill is processed by our AI provider, and we do not store it."
+        },
+        {
+          "q": "Do I have to record an invoice paid by bank transfer in EET 2.0?",
+          "a": "No. EET 2.0 starts on 1 January 2027 and covers only payments made in person, cash always. A transfer the customer makes from home or the office to pay an invoice is not recorded. If they pay the invoice on the spot in cash or by card, you record it, as long as EET applies to you."
+        },
+        {
+          "q": "Can I save the invoice or send it by email?",
+          "a": "Without an account you download the PDF and send it yourself. With a free account (10 documents a month) you email it straight from the app, keep your customers and number series, and we carry over the invoices you made in this browser."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Do I need an account to make an invoice?",
+          "a": "No. Fill in the invoice and download it as a PDF without signing up, without an email address and without logging in."
+        },
+        {
+          "q": "Is it really free? Is there a limit?",
+          "a": "Yes, it is free and there is no fixed number of invoices. To keep bots out we only limit how many invoices one connection can make within a few minutes, and the AI fill has a daily limit."
+        },
+        {
+          "q": "Is an invoice from the generator valid?",
+          "a": "Yes, if it has the required details. A Slovak invoice needs the supplier's business name, registered address and IČO, the register entry, the customer, a number, the issue date, a description and the amount. A VAT payer also adds both IČ DPH numbers, the date of supply and the tax base, rate and VAT amount. The form marks required fields with an asterisk."
+        },
+        {
+          "q": "I am not a VAT payer. How is the invoice different?",
+          "a": "At the start you choose whether you are a VAT payer. For non-payers the form hides the VAT rates and the invoice says you are not a VAT payer. A VAT payer picks a rate for each item and can use the domestic reverse charge."
+        },
+        {
+          "q": "Will the invoice have a QR payment code?",
+          "a": "Yes, once you enter an IBAN. With a Slovak account the invoice gets a PAY by square code that Slovak banking apps read. With a Czech account it is QR Platba."
+        },
+        {
+          "q": "Are company details filled in automatically?",
+          "a": "Yes. Type an IČO or a name and we fill in the details from the Register of Legal Entities (RPO). Czech companies come from ARES, and EU VAT numbers are checked in VIES."
+        },
+        {
+          "q": "Can I download the invoice as XML for accounting software?",
+          "a": "The generator without an account makes a PDF. ISDOC XML is exported from an account, including the Free plan."
+        },
+        {
+          "q": "Where is my data, and where do I find the invoice again?",
+          "a": "Nothing stays on our server: we create the PDF and forget it. An unfinished invoice stays in this browser only, for 3 days. The browser keeps downloaded invoices (the last 20) for 90 days, listed under “My invoices in this browser”. On a shared computer, delete them with Forget them. Text for the AI fill is processed by our AI provider, and we do not store it."
+        },
+        {
+          "q": "Do I have to record an invoice payment in eKasa?",
+          "a": "An invoice paid by transfer from account to account outside the point of sale is not recorded in eKasa. If the customer pays the invoice in cash or by card, you record the payment in the e-kasa klient cash register."
+        },
+        {
+          "q": "Can I save the invoice or send it by email?",
+          "a": "Without an account you download the PDF and send it yourself. With a free account (10 documents a month) you email it straight from the app, keep your customers and number series, and we carry over the invoices you made in this browser."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Do I need an account to make an invoice?",
+          "a": "No. Fill in the invoice and download it as a PDF without signing up, without an email address and without logging in."
+        },
+        {
+          "q": "Is it really free? Is there a limit?",
+          "a": "Yes, it is free and there is no fixed number of invoices. To keep bots out we only limit how many invoices one connection can make within a few minutes, and the AI fill has a daily limit."
+        },
+        {
+          "q": "Is an invoice from the generator valid?",
+          "a": "Yes, if it has the details your country requires. Usually that is the supplier and the customer, an invoice number and date, a description and the amounts, and for VAT-registered businesses the tax numbers and the VAT. The form marks required fields with an asterisk."
+        },
+        {
+          "q": "I am not registered for VAT. How is the invoice different?",
+          "a": "At the start you choose whether you are registered for VAT. If not, the form hides the VAT rates. If you are, you pick a rate for each item from the list for the supplier's country."
+        },
+        {
+          "q": "Where is my data, and where do I find the invoice again?",
+          "a": "Nothing stays on our server: we create the PDF and forget it. An unfinished invoice stays in this browser only, for 3 days. The browser keeps downloaded invoices (the last 20) for 90 days, listed under “My invoices in this browser”. On a shared computer, delete them with Forget them. Text for the AI fill is processed by our AI provider, and we do not store it."
+        },
+        {
+          "q": "Can I save the invoice or send it by email?",
+          "a": "Without an account you download the PDF and send it yourself. With a free account you email it straight from the app, keep your customers and number series, and we carry over the invoices you made in this browser."
+        }
+      ],
+      "professionsLead": "Not sure what items to put on the invoice?",
+      "professionsLink": "Invoicing by profession: typical items, units and VAT"
     },
     "template": {
       "documentType": "Document type",
@@ -12176,6 +12266,251 @@
                 "The usual record-keeping rules apply. Values in crypto must be converted into the currency of your accounts."
               ]
             }
+          }
+        },
+        "professions": {
+          "name": "Invoicing by profession",
+          "title": "Invoicing by profession: items, units and VAT for 15 trades",
+          "description": "What a developer, carpenter, electrician, accountant or hairdresser usually invoices: typical items with units, deposits and VAT notes. Make the invoice in one click.",
+          "lead": "Typical items with units, how deposits usually work, and the VAT rules that differ from one trade to another. The button next to each trade opens the invoice generator with the items filled in; you add the prices.",
+          "keywords": "invoicing by profession invoice for developer invoice for designer invoice for carpenter invoice for electrician invoice for plumber invoice for builder invoice for accountant invoice for photographer invoice for translator invoice for hairdresser invoice for tutor invoice items units reverse charge construction",
+          "officialSource": "Your Europe: VAT on cross-border trade in the EU",
+          "disclaimer": "This overview is general and is not tax advice. For a particular job, check the rules with your tax office or a tax adviser.",
+          "howTitle": "How to use this overview",
+          "how": "For each trade you will find the items that most often appear on its invoices and the units they are charged in. The Make an invoice button opens the generator, no account needed, with these items. Add prices and quantities to match the job.",
+          "rules": {
+            "cz": "The VAT notes are for businesses in the Czech Republic. Czech VAT rates: {rates}.",
+            "sk": "The VAT notes are for businesses in Slovakia. Slovak VAT rates: {rates}.",
+            "intl": "The VAT notes are general. Rates and exemptions differ from country to country, so check them for the country where you do business."
+          },
+          "listTitle": "Trades",
+          "itemsLabel": "Typical items",
+          "depositLabel": "Deposits",
+          "button": "Make an invoice",
+          "units": {
+            "hour": "h",
+            "piece": "pcs",
+            "m2": "m²",
+            "km": "km",
+            "month": "month",
+            "page": "page"
+          },
+          "noteTitles": {
+            "reverseCharge": "Reverse charge",
+            "education": "Education and VAT",
+            "cash": "Payments on the spot",
+            "license": "Licence",
+            "euServices": "Customers in other EU countries",
+            "oss": "Selling to consumers in the EU"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "If you are a VAT payer and do construction or assembly work (CZ-CPA 41 to 43) for another Czech VAT payer, you invoice without VAT and the customer accounts for it. Households and non-payers are invoiced with VAT.",
+              "sk": "If you are a VAT payer and supply construction work to another Slovak VAT payer, the invoice falls under the reverse charge and the customer accounts for the VAT. Private persons and non-payers are invoiced with VAT."
+            },
+            "education": {
+              "cz": "Section 57 of the Czech VAT Act exempts mainly schools, universities and accredited retraining. Private lessons, courses and coaching are usually invoiced with VAT by a VAT payer."
+            },
+            "cash": {
+              "cz": "When a customer pays you in person in cash or by card, from 1 January 2027 you record the payment in EET 2.0 unless an exemption applies to you. An invoice paid by transfer from home or the office is not recorded.",
+              "sk": "When a customer pays an invoice in cash or by card, you record the payment in the e-kasa klient cash register. A transfer to your account outside the point of sale is not recorded in eKasa."
+            },
+            "license": {
+              "all": "If you also give the customer the right to use the work, state on the invoice what the licence covers and for how long, or refer to the contract that sets it out."
+            },
+            "euServices": {
+              "cz": "A service for a business in another EU country is invoiced without Czech VAT and the customer accounts for the tax. If you are not a VAT payer, this makes you an identified person.",
+              "sk": "A service for a business in another EU country is invoiced without Slovak VAT and the customer accounts for the tax. If you are not a VAT payer, you have to register under Section 7a of the VAT Act first.",
+              "intl": "If your business is in the EU, a service for a business in another EU country is usually invoiced without VAT and the customer pays the VAT in their own country (reverse charge)."
+            },
+            "oss": {
+              "all": "If you sell goods from one EU country to consumers in other EU countries, and those sales together with telecom, broadcasting and electronic services pass EUR 10,000 excluding VAT in the current or the previous calendar year, you charge the VAT of the customer's country. You can declare it through the One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (European Commission)",
+            "oss": "European Commission: One-Stop-Shop",
+            "eet": "eet.gov.cz: who must record sales (in Czech)",
+            "ekasa": "Financial Administration of Slovakia: invoice payments and e-kasa (in Slovak)",
+            "identified": "Identified person invoice template"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Developer and IT",
+              "items": [
+                "Software development",
+                "Consulting",
+                "Website maintenance and hosting"
+              ],
+              "deposit": "Projects are often invoiced in stages, long-term work monthly by the hours worked. A bigger project usually starts with a deposit."
+            },
+            "graphic-designer": {
+              "name": "Graphic designer",
+              "items": [
+                "Logo design",
+                "Design work",
+                "Licence to use the work"
+              ],
+              "deposit": "A deposit on part of the price before work starts is common; the rest is invoiced when the files are handed over."
+            },
+            "carpenter": {
+              "name": "Carpenter",
+              "items": [
+                "Custom-made furniture",
+                "Installation",
+                "Travel"
+              ],
+              "deposit": "A deposit for materials is usually taken with the order, the balance after installation."
+            },
+            "electrician": {
+              "name": "Electrician",
+              "items": [
+                "Electrical work",
+                "Materials",
+                "Electrical inspection",
+                "Travel"
+              ],
+              "deposit": "Small repairs are invoiced when done; larger jobs often start with a deposit for materials."
+            },
+            "plumber": {
+              "name": "Plumber",
+              "items": [
+                "Plumbing work",
+                "Materials",
+                "Travel"
+              ],
+              "deposit": "Small repairs are paid when done, often on the spot. Renovations usually start with a deposit for materials."
+            },
+            "builder": {
+              "name": "Builder",
+              "items": [
+                "Masonry work",
+                "Tiling",
+                "Labour",
+                "Materials"
+              ],
+              "deposit": "Larger jobs are invoiced as the work progresses, often monthly, with a deposit for materials."
+            },
+            "accountant": {
+              "name": "Accountant",
+              "items": [
+                "Bookkeeping",
+                "Tax return",
+                "Payroll"
+              ],
+              "deposit": "Bookkeeping is invoiced monthly or quarterly, a tax return as a one-off."
+            },
+            "photographer": {
+              "name": "Photographer",
+              "items": [
+                "Photo shoot",
+                "Photo editing",
+                "Photo usage licence"
+              ],
+              "deposit": "A deposit when the date is booked is common, the balance when the photos are delivered."
+            },
+            "translator": {
+              "name": "Translator and interpreter",
+              "items": [
+                "Translation",
+                "Interpreting",
+                "Proofreading"
+              ],
+              "deposit": "Translations are invoiced on delivery, large jobs in parts. Interpreting is often charged per started hour."
+            },
+            "hairdresser-beautician": {
+              "name": "Hairdresser and beautician",
+              "items": [
+                "Haircut and blow-dry",
+                "Facial treatment",
+                "Hair and skin care products"
+              ],
+              "deposit": "Customers pay right after the service. Invoices are mostly for businesses, for example for gift vouchers or services for staff."
+            },
+            "tutor-coach": {
+              "name": "Tutor and coach",
+              "items": [
+                "Lesson",
+                "Coaching session",
+                "Course materials"
+              ],
+              "deposit": "Courses are paid in advance, in full or month by month. Businesses are invoiced after the course or monthly."
+            },
+            "copywriter": {
+              "name": "Copywriter and marketing",
+              "items": [
+                "Article",
+                "Social media management",
+                "Consulting"
+              ],
+              "deposit": "Social media management is invoiced as a monthly fee, single texts on delivery."
+            },
+            "transport": {
+              "name": "Transport and removals",
+              "items": [
+                "Transport",
+                "Loading and unloading",
+                "Waste removal"
+              ],
+              "deposit": "Transport is invoiced when done, regular customers once a month for everything."
+            },
+            "cleaning": {
+              "name": "Cleaning",
+              "items": [
+                "Office cleaning",
+                "Window cleaning",
+                "Regular cleaning"
+              ],
+              "deposit": "Regular cleaning is invoiced as a monthly fee, one-off cleaning when done."
+            },
+            "online-shop": {
+              "name": "Online shop and seller",
+              "items": [
+                "Goods",
+                "Shipping and packaging",
+                "Gift wrapping"
+              ],
+              "deposit": "Customers usually pay in advance or cash on delivery and get the receipt or invoice with the goods."
+            }
+          },
+          "depositsTitle": "Deposits and proforma invoices",
+          "deposits": "You usually want a deposit before you start work. A deposit is requested with a proforma invoice, and when the work is done you issue a regular invoice and deduct the deposit on it.",
+          "proformaLink": "Proforma invoice template and how to use it"
+        },
+        "eet": {
+          "name": "EET 2.0 from 2027",
+          "title": "EET 2.0 from 1 January 2027: what is recorded and what it means for invoices",
+          "description": "Czech EET 2.0 starts on 1 January 2027. Only payments made in person are recorded, cash always. An invoice paid by transfer from home is not recorded.",
+          "lead": "The Czech EET 2.0 sales recording starts on 1 January 2027 under Act No. 180/2026 Coll. Only in-person payments are recorded, so invoices paid remotely by transfer are left out.",
+          "keywords": "eet 2.0 eet 2027 czech sales recording invoice paid by transfer in-person payment moje eet eet off cash card",
+          "officialSource": "eet.gov.cz: who must record sales (in Czech)",
+          "disclaimer": "This text summarises what the Czech Financial Administration publishes on eet.gov.cz and is not tax advice. Details and exemptions are on eet.gov.cz.",
+          "whatTitle": "What is recorded from 1 January 2027",
+          "what": "EET 2.0 covers only in-person payments between a customer and a business. A payment counts as in person when the customer pays:",
+          "contact": [
+            "in personal contact with the business owner or their staff,",
+            "at the business's premises or in its vehicle."
+          ],
+          "cashAlways": "A cash payment is always recorded.",
+          "invoicesTitle": "Invoices paid by transfer",
+          "invoices": "Remote payments without personal contact with the customer are not recorded. They include:",
+          "notRecorded": [
+            "a bank transfer, when the customer pays the invoice from home or the office,",
+            "a payment through a payment gateway or a QR code on an online shop's website."
+          ],
+          "invoicesOnSite": "What counts is how and where the customer pays, not the fact that you issued an invoice. If they pay the invoice on the spot in cash or by card, it is an in-person payment and you record it.",
+          "exemptTitle": "Who does not have to record",
+          "exempt": "Exempt are, for example, flat-tax (paušální daň) payers who sign up for the surcharge that releases them from recording sales (EET OFF). The full list of exemptions is on eet.gov.cz.",
+          "howTitle": "How to record",
+          "how": "The Financial Administration offers the free MOJE eet web app for small operations. Otherwise you record from cash register or invoicing software. The EET 2.0 functions are available on the MOJE daně portal since 2 November 2026.",
+          "billantaTitle": "EET in Billanta",
+          "billanta": "The invoice generator without an account sends nothing to EET, and invoices paid by transfer do not have to be recorded. In a Billanta account you turn on EET 2.0 in the settings: it records a payment when you mark an invoice as paid in cash, or by card on the spot.",
+          "generatorLink": "Make an invoice without an account",
+          "linksTitle": "Official sources",
+          "links": {
+            "law": "Act No. 180/2026 Coll., on sales recording (e-Sbírka, in Czech)",
+            "exempt": "eet.gov.cz: what is exempt from sales recording (in Czech)",
+            "app": "eet.gov.cz: the MOJE eet web app (in Czech)"
           }
         }
       },

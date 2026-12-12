@@ -41,7 +41,10 @@ export const GUIDE_SCOPE: Readonly<Record<string, ResourceScope>> = {
   'identified-person': 'CZ',
   'e-invoicing-slovakia-2027': 'SK',
   // General principles, then one page per country.
-  'crypto-tax': 'intl'
+  'crypto-tax': 'intl',
+  // The VAT notes switch to the visitor's country, generic outside CZ and SK.
+  'invoicing-by-profession': 'intl',
+  'eet-2027': 'CZ'
 };
 
 /** Whether a calculator or guide slug is about Czech or Slovak rules. A slug missing here counts as one. */

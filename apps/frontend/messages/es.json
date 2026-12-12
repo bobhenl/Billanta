@@ -8380,28 +8380,118 @@
     },
     "faq": {
       "title": "Preguntas",
-      "items": [
+      "cz": [
         {
-          "q": "¿Crear la factura es realmente gratis?",
-          "a": "Sí. Rellena la factura y la descarga en PDF sin registro, sin correo electrónico y sin coste."
+          "q": "¿Necesito una cuenta para hacer una factura?",
+          "a": "No. Rellene la factura y descárguela en PDF sin registrarse, sin dirección de correo electrónico y sin iniciar sesión."
         },
         {
-          "q": "¿Guardan los datos de la factura?",
-          "a": "No. Generamos el PDF y no queda nada de él en el servidor. Solo su navegador conserva las facturas que ha descargado, para que pueda pasarlas a una cuenta – bórrelas con Olvidarlas; si no, desaparecen a los 90 días. Si va a necesitar la factura más adelante, guarde el PDF o cree una cuenta."
+          "q": "¿De verdad es gratis? ¿Hay algún límite?",
+          "a": "Sí, es gratis y no hay un número fijo de facturas. Para frenar a los bots solo limitamos cuántas facturas puede hacer una misma conexión en pocos minutos, y el relleno con IA tiene un límite diario."
         },
         {
-          "q": "¿La factura tendrá código QR de pago?",
-          "a": "Sí, si indica una cuenta bancaria. Una cuenta checa obtiene un código QR Platba y un IBAN eslovaco obtiene PAY by square, que leen los bancos eslovacos."
+          "q": "¿Es válida una factura hecha con el generador?",
+          "a": "Sí, si incluye los datos obligatorios. Una factura checa debe llevar el nombre del proveedor, su domicilio social y su IČO (y la inscripción en el registro mercantil si figura en él), el cliente, un número, la fecha de emisión, una descripción y el importe. Un sujeto pasivo del IVA añade también ambos números DIČ, la fecha de la operación imponible y la base, el tipo y la cuota del impuesto. El formulario marca los campos obligatorios con un asterisco."
         },
         {
-          "q": "¿Sirve para sujetos pasivos de IVA y para Eslovaquia?",
-          "a": "Sí. Admite facturas con y sin IVA, en checo, eslovaco o inglés. Una empresa checa se carga desde ARES por su número de identificación; un cliente eslovaco se rellena a mano."
+          "q": "No soy sujeto pasivo del IVA. ¿En qué cambia la factura?",
+          "a": "Al principio usted indica si es sujeto pasivo del IVA. Si no lo es, el formulario oculta los tipos de IVA y la factura indica que no es sujeto pasivo del IVA. Un sujeto pasivo elige un tipo para cada concepto y puede aplicar la inversión del sujeto pasivo nacional."
         },
         {
-          "q": "¿Cuándo merece la pena tener una cuenta?",
-          "a": "Cuando factura con regularidad. Una cuenta mantiene la serie de numeración, registra los pagos, ayuda con los recordatorios y exporta las facturas a ISDOC para su asesor. El plan Free incluye 10 documentos al mes."
+          "q": "¿La factura tendrá un código QR de pago?",
+          "a": "Sí, en cuanto introduzca una cuenta bancaria. La factura incluye un código QR Platba que leen las apps bancarias checas. Para un IBAN eslovaco es PAY by square."
+        },
+        {
+          "q": "¿Los datos de las empresas se rellenan solos?",
+          "a": "Sí. Escriba un IČO o un nombre y rellenamos el proveedor y el cliente desde ARES. Las empresas eslovacas se toman del Registro de Personas Jurídicas (RPO), y los números de IVA de la UE se comprueban en VIES."
+        },
+        {
+          "q": "¿Puedo descargar la factura en ISDOC?",
+          "a": "El generador sin cuenta crea un PDF. El formato ISDOC para programas de contabilidad se exporta desde una cuenta, también con el plan Free."
+        },
+        {
+          "q": "¿Dónde están mis datos y dónde vuelvo a encontrar la factura?",
+          "a": "En nuestro servidor no queda nada: creamos el PDF y lo olvidamos. Una factura sin terminar se guarda solo en este navegador, durante 3 días. El navegador conserva las facturas descargadas (las últimas 20) durante 90 días, en la lista «Mis facturas en este navegador». En un ordenador compartido, bórrelas con Olvidarlas. El texto para el relleno con IA lo procesa nuestro proveedor de IA, y nosotros no lo guardamos."
+        },
+        {
+          "q": "¿Tengo que registrar en EET 2.0 una factura pagada por transferencia?",
+          "a": "No. EET 2.0 empieza el 1 de enero de 2027 y solo abarca los pagos hechos en persona, el efectivo siempre. Una transferencia que el cliente hace desde casa o desde la oficina para pagar una factura no se registra. Si paga la factura en el momento en efectivo o con tarjeta, usted la registra, siempre que EET le sea aplicable."
+        },
+        {
+          "q": "¿Puedo guardar la factura o enviarla por correo electrónico?",
+          "a": "Sin cuenta, usted descarga el PDF y lo envía por su cuenta. Con una cuenta gratuita (10 documentos al mes) la envía por correo directamente desde la aplicación, conserva sus clientes y series de numeración, y trasladamos las facturas que hizo en este navegador."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "¿Necesito una cuenta para hacer una factura?",
+          "a": "No. Rellene la factura y descárguela en PDF sin registrarse, sin dirección de correo electrónico y sin iniciar sesión."
+        },
+        {
+          "q": "¿De verdad es gratis? ¿Hay algún límite?",
+          "a": "Sí, es gratis y no hay un número fijo de facturas. Para frenar a los bots solo limitamos cuántas facturas puede hacer una misma conexión en pocos minutos, y el relleno con IA tiene un límite diario."
+        },
+        {
+          "q": "¿Es válida una factura hecha con el generador?",
+          "a": "Sí, si incluye los datos obligatorios. Una factura eslovaca debe llevar la razón social del proveedor, su domicilio social y su IČO, la inscripción en el registro, el cliente, un número, la fecha de emisión, una descripción y el importe. Un sujeto pasivo del IVA añade también ambos números IČ DPH, la fecha de la entrega y la base, el tipo y la cuota del IVA. El formulario marca los campos obligatorios con un asterisco."
+        },
+        {
+          "q": "No soy sujeto pasivo del IVA. ¿En qué cambia la factura?",
+          "a": "Al principio usted indica si es sujeto pasivo del IVA. Si no lo es, el formulario oculta los tipos de IVA y la factura indica que no es sujeto pasivo del IVA. Un sujeto pasivo elige un tipo para cada concepto y puede aplicar la inversión del sujeto pasivo nacional."
+        },
+        {
+          "q": "¿La factura tendrá un código QR de pago?",
+          "a": "Sí, en cuanto introduzca un IBAN. Con una cuenta eslovaca, la factura incluye un código PAY by square que leen las apps bancarias eslovacas. Con una cuenta checa es QR Platba."
+        },
+        {
+          "q": "¿Los datos de las empresas se rellenan solos?",
+          "a": "Sí. Escriba un IČO o un nombre y rellenamos los datos desde el Registro de Personas Jurídicas (RPO). Las empresas checas se toman de ARES, y los números de IVA de la UE se comprueban en VIES."
+        },
+        {
+          "q": "¿Puedo descargar la factura en XML para un programa de contabilidad?",
+          "a": "El generador sin cuenta crea un PDF. El XML ISDOC se exporta desde una cuenta, también con el plan Free."
+        },
+        {
+          "q": "¿Dónde están mis datos y dónde vuelvo a encontrar la factura?",
+          "a": "En nuestro servidor no queda nada: creamos el PDF y lo olvidamos. Una factura sin terminar se guarda solo en este navegador, durante 3 días. El navegador conserva las facturas descargadas (las últimas 20) durante 90 días, en la lista «Mis facturas en este navegador». En un ordenador compartido, bórrelas con Olvidarlas. El texto para el relleno con IA lo procesa nuestro proveedor de IA, y nosotros no lo guardamos."
+        },
+        {
+          "q": "¿Tengo que registrar en eKasa el pago de una factura?",
+          "a": "Una factura pagada por transferencia de cuenta a cuenta fuera del punto de venta no se registra en eKasa. Si el cliente paga la factura en efectivo o con tarjeta, usted registra el pago en la caja registradora e-kasa klient."
+        },
+        {
+          "q": "¿Puedo guardar la factura o enviarla por correo electrónico?",
+          "a": "Sin cuenta, usted descarga el PDF y lo envía por su cuenta. Con una cuenta gratuita (10 documentos al mes) la envía por correo directamente desde la aplicación, conserva sus clientes y series de numeración, y trasladamos las facturas que hizo en este navegador."
+        }
+      ],
+      "intl": [
+        {
+          "q": "¿Necesito una cuenta para hacer una factura?",
+          "a": "No. Rellene la factura y descárguela en PDF sin registrarse, sin dirección de correo electrónico y sin iniciar sesión."
+        },
+        {
+          "q": "¿De verdad es gratis? ¿Hay algún límite?",
+          "a": "Sí, es gratis y no hay un número fijo de facturas. Para frenar a los bots solo limitamos cuántas facturas puede hacer una misma conexión en pocos minutos, y el relleno con IA tiene un límite diario."
+        },
+        {
+          "q": "¿Es válida una factura hecha con el generador?",
+          "a": "Sí, si incluye los datos que exige su país. Normalmente son el proveedor y el cliente, el número y la fecha de la factura, una descripción y los importes y, para las empresas registradas a efectos del IVA, los números fiscales y el IVA. El formulario marca los campos obligatorios con un asterisco."
+        },
+        {
+          "q": "No estoy registrado a efectos del IVA. ¿En qué cambia la factura?",
+          "a": "Al principio usted indica si está registrado a efectos del IVA. Si no lo está, el formulario oculta los tipos de IVA. Si lo está, elige un tipo para cada concepto de la lista del país del proveedor."
+        },
+        {
+          "q": "¿Dónde están mis datos y dónde vuelvo a encontrar la factura?",
+          "a": "En nuestro servidor no queda nada: creamos el PDF y lo olvidamos. Una factura sin terminar se guarda solo en este navegador, durante 3 días. El navegador conserva las facturas descargadas (las últimas 20) durante 90 días, en la lista «Mis facturas en este navegador». En un ordenador compartido, bórrelas con Olvidarlas. El texto para el relleno con IA lo procesa nuestro proveedor de IA, y nosotros no lo guardamos."
+        },
+        {
+          "q": "¿Puedo guardar la factura o enviarla por correo electrónico?",
+          "a": "Sin cuenta, usted descarga el PDF y lo envía por su cuenta. Con una cuenta gratuita la envía por correo directamente desde la aplicación, conserva sus clientes y series de numeración, y trasladamos las facturas que hizo en este navegador."
+        }
+      ],
+      "professionsLead": "¿No sabe qué conceptos poner en la factura?",
+      "professionsLink": "Facturar según la profesión: conceptos típicos, unidades e IVA"
     },
     "template": {
       "documentType": "Tipo de documento",
@@ -10774,6 +10864,224 @@
             "partnerBody": "A partir de 2027, todas las empresas eslovacas deberán poder recibir facturas electrónicas. Comparta nuestra guía con sus clientes o socios, con una comprobación rápida de si la obligación les afecta.",
             "cta": "Leer la guía"
           }
+        },
+        "professions": {
+          "name": "Facturar según la profesión",
+          "title": "Facturar según la profesión: conceptos, unidades e IVA para 15 oficios",
+          "description": "Lo que suele facturar un programador, un carpintero, un electricista, un contable o un peluquero: conceptos típicos con unidades, anticipos y notas sobre el IVA. Haga la factura con un clic.",
+          "lead": "Conceptos típicos con sus unidades, cómo suelen funcionar los anticipos y las reglas de IVA que cambian de un oficio a otro. El botón junto a cada oficio abre el generador de facturas con los conceptos ya rellenados; usted solo añade los precios.",
+          "keywords": "facturar según profesión factura programador factura diseñador gráfico factura carpintero factura electricista factura fontanero factura albañil factura contable factura fotógrafo factura traductor factura peluquería factura profesor particular conceptos de factura unidades inversión del sujeto pasivo construcción",
+          "officialSource": "Your Europe: el IVA en el comercio transfronterizo dentro de la UE",
+          "disclaimer": "Este resumen es general y no constituye asesoramiento fiscal. Para un trabajo concreto, compruebe las reglas con su oficina de Hacienda o con un asesor fiscal.",
+          "howTitle": "Cómo usar este resumen",
+          "how": "Para cada oficio encontrará los conceptos que aparecen con más frecuencia en sus facturas y las unidades en que se cobran. El botón Hacer una factura abre el generador, sin necesidad de cuenta, con estos conceptos. Añada los precios y las cantidades según el trabajo.",
+          "rules": {
+            "cz": "Las notas sobre el IVA son para empresas establecidas en la República Checa. Tipos de IVA checos: {rates}.",
+            "sk": "Las notas sobre el IVA son para empresas establecidas en Eslovaquia. Tipos de IVA eslovacos: {rates}.",
+            "intl": "Las notas sobre el IVA son generales. Los tipos y las exenciones varían de un país a otro, así que compruébelos para el país donde tiene su actividad."
+          },
+          "listTitle": "Oficios",
+          "itemsLabel": "Conceptos típicos",
+          "depositLabel": "Anticipos",
+          "button": "Hacer una factura",
+          "units": {
+            "hour": "h",
+            "piece": "ud.",
+            "m2": "m²",
+            "km": "km",
+            "month": "mes",
+            "page": "pág."
+          },
+          "noteTitles": {
+            "reverseCharge": "Inversión del sujeto pasivo",
+            "education": "Enseñanza e IVA",
+            "cash": "Pagos en el momento",
+            "license": "Licencia",
+            "euServices": "Clientes en otros países de la UE",
+            "oss": "Ventas a consumidores en la UE"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Si usted es sujeto pasivo del IVA y realiza obras de construcción o montaje (CZ-CPA 41 a 43) para otro sujeto pasivo checo, factura sin IVA y es el cliente quien lo liquida. A los particulares y a quienes no son sujetos pasivos se les factura con IVA.",
+              "sk": "Si usted es sujeto pasivo del IVA y presta obras de construcción a otro sujeto pasivo eslovaco, la factura se rige por la inversión del sujeto pasivo y es el cliente quien liquida el IVA. A los particulares y a quienes no son sujetos pasivos se les factura con IVA."
+            },
+            "education": {
+              "cz": "El artículo 57 de la Ley checa del IVA exime sobre todo a escuelas, universidades y programas de recualificación acreditados. Las clases particulares, los cursos y el coaching suelen facturarse con IVA si los presta un sujeto pasivo."
+            },
+            "cash": {
+              "cz": "Cuando un cliente le paga en persona en efectivo o con tarjeta, a partir del 1 de enero de 2027 usted registra el pago en EET 2.0, salvo que se le aplique una exención. Una factura pagada por transferencia desde casa o desde la oficina no se registra.",
+              "sk": "Cuando un cliente paga una factura en efectivo o con tarjeta, usted registra el pago en la caja registradora e-kasa klient. Una transferencia a su cuenta fuera del punto de venta no se registra en eKasa."
+            },
+            "license": {
+              "all": "Si además concede al cliente el derecho a usar la obra, indique en la factura qué abarca la licencia y durante cuánto tiempo, o remita al contrato que lo establece."
+            },
+            "euServices": {
+              "cz": "Un servicio para una empresa de otro país de la UE se factura sin IVA checo y es el cliente quien liquida el impuesto. Si usted no es sujeto pasivo del IVA, esto le convierte en persona identificada.",
+              "sk": "Un servicio para una empresa de otro país de la UE se factura sin IVA eslovaco y es el cliente quien liquida el impuesto. Si usted no es sujeto pasivo del IVA, primero tiene que registrarse conforme al artículo 7a de la Ley del IVA.",
+              "intl": "Si su empresa está en la UE, un servicio para una empresa de otro país de la UE suele facturarse sin IVA y el cliente paga el IVA en su propio país (inversión del sujeto pasivo)."
+            },
+            "oss": {
+              "all": "Si vende bienes desde un país de la UE a consumidores de otros países de la UE, y esas ventas, junto con los servicios de telecomunicaciones, de radiodifusión y electrónicos, superan los 10.000 EUR sin IVA en el año natural en curso o en el anterior, usted aplica el IVA del país del cliente. Puede declararlo a través de la One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Comisión Europea)",
+            "oss": "Comisión Europea: One-Stop-Shop",
+            "eet": "eet.gov.cz: quién debe registrar las ventas (en checo)",
+            "ekasa": "Administración Financiera de Eslovaquia: pagos de facturas y e-kasa (en eslovaco)",
+            "identified": "Plantilla de factura para persona identificada"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Programador e informática",
+              "items": [
+                "Desarrollo de software",
+                "Consultoría",
+                "Mantenimiento y alojamiento web"
+              ],
+              "deposit": "Los proyectos suelen facturarse por fases, y el trabajo a largo plazo cada mes según las horas trabajadas. Un proyecto grande suele empezar con un anticipo."
+            },
+            "graphic-designer": {
+              "name": "Diseñador gráfico",
+              "items": [
+                "Diseño de logotipo",
+                "Trabajos de diseño",
+                "Licencia de uso de la obra"
+              ],
+              "deposit": "Es habitual un anticipo de parte del precio antes de empezar; el resto se factura al entregar los archivos."
+            },
+            "carpenter": {
+              "name": "Carpintero",
+              "items": [
+                "Muebles a medida",
+                "Montaje",
+                "Desplazamiento"
+              ],
+              "deposit": "El anticipo para materiales se suele cobrar con el pedido, y el resto después del montaje."
+            },
+            "electrician": {
+              "name": "Electricista",
+              "items": [
+                "Trabajos eléctricos",
+                "Material",
+                "Revisión de la instalación eléctrica",
+                "Desplazamiento"
+              ],
+              "deposit": "Las reparaciones pequeñas se facturan al terminarlas; los trabajos grandes suelen empezar con un anticipo para material."
+            },
+            "plumber": {
+              "name": "Fontanero",
+              "items": [
+                "Trabajos de fontanería",
+                "Material",
+                "Desplazamiento"
+              ],
+              "deposit": "Las reparaciones pequeñas se pagan al terminarlas, a menudo en el momento. Las reformas suelen empezar con un anticipo para material."
+            },
+            "builder": {
+              "name": "Albañil y constructor",
+              "items": [
+                "Trabajos de albañilería",
+                "Alicatado",
+                "Mano de obra",
+                "Materiales"
+              ],
+              "deposit": "Las obras grandes se facturan según avanzan, a menudo cada mes, con un anticipo para materiales."
+            },
+            "accountant": {
+              "name": "Contable",
+              "items": [
+                "Llevanza de la contabilidad",
+                "Declaración de impuestos",
+                "Nóminas"
+              ],
+              "deposit": "La contabilidad se factura cada mes o cada trimestre, y una declaración de impuestos de una sola vez."
+            },
+            "photographer": {
+              "name": "Fotógrafo",
+              "items": [
+                "Sesión de fotos",
+                "Edición de fotos",
+                "Licencia de uso de las fotos"
+              ],
+              "deposit": "Es habitual un anticipo al reservar la fecha, y el resto al entregar las fotos."
+            },
+            "translator": {
+              "name": "Traductor e intérprete",
+              "items": [
+                "Traducción",
+                "Interpretación",
+                "Revisión"
+              ],
+              "deposit": "Las traducciones se facturan a la entrega, y los encargos grandes por partes. La interpretación se suele cobrar por hora iniciada."
+            },
+            "hairdresser-beautician": {
+              "name": "Peluquería y estética",
+              "items": [
+                "Corte y peinado",
+                "Tratamiento facial",
+                "Productos para el cuidado del cabello y la piel"
+              ],
+              "deposit": "Los clientes pagan justo después del servicio. Las facturas son sobre todo para empresas, por ejemplo por vales regalo o servicios para sus empleados."
+            },
+            "tutor-coach": {
+              "name": "Profesor particular y coach",
+              "items": [
+                "Clase",
+                "Sesión de coaching",
+                "Material del curso"
+              ],
+              "deposit": "Los cursos se pagan por adelantado, completos o mes a mes. A las empresas se les factura al terminar el curso o cada mes."
+            },
+            "copywriter": {
+              "name": "Redactor y marketing",
+              "items": [
+                "Artículo",
+                "Gestión de redes sociales",
+                "Consultoría"
+              ],
+              "deposit": "La gestión de redes sociales se factura como una cuota mensual, y los textos sueltos a la entrega."
+            },
+            "transport": {
+              "name": "Transporte y mudanzas",
+              "items": [
+                "Transporte",
+                "Carga y descarga",
+                "Retirada de residuos"
+              ],
+              "deposit": "El transporte se factura al realizarlo, y a los clientes habituales una vez al mes por todo."
+            },
+            "cleaning": {
+              "name": "Limpieza",
+              "items": [
+                "Limpieza de oficinas",
+                "Limpieza de cristales",
+                "Limpieza periódica"
+              ],
+              "deposit": "La limpieza periódica se factura como una cuota mensual, y la limpieza puntual al realizarla."
+            },
+            "online-shop": {
+              "name": "Tienda online y vendedor",
+              "items": [
+                "Mercancía",
+                "Envío y embalaje",
+                "Envoltorio de regalo"
+              ],
+              "deposit": "Los clientes suelen pagar por adelantado o contra reembolso, y reciben el recibo o la factura con la mercancía."
+            }
+          },
+          "depositsTitle": "Anticipos y facturas proforma",
+          "deposits": "Normalmente querrá un anticipo antes de empezar a trabajar. El anticipo se pide con una factura proforma y, cuando el trabajo está terminado, usted emite una factura ordinaria en la que descuenta el anticipo.",
+          "proformaLink": "Plantilla de factura proforma y cómo usarla"
+        },
+        "eet": {
+          "name": "EET 2.0 desde 2027",
+          "title": "EET 2.0 desde el 1 de enero de 2027: qué se registra y qué supone para las facturas",
+          "description": "El EET 2.0 checo empieza el 1 de enero de 2027. Solo se registran los pagos hechos en persona, el efectivo siempre. Una factura pagada por transferencia desde casa no se registra.",
+          "lead": "El registro de ventas checo EET 2.0 empieza el 1 de enero de 2027 conforme a la Ley n.º 180/2026 Sb. Solo se registran los pagos en persona, así que las facturas pagadas a distancia por transferencia quedan fuera.",
+          "keywords": "eet 2.0 eet 2027 registro de ventas chequia factura pagada por transferencia pago en persona moje eet eet off efectivo tarjeta",
+          "officialSource": "eet.gov.cz: quién debe registrar las ventas (en checo)",
+          "disclaimer": "Este texto resume lo que publica la Administración Financiera checa en eet.gov.cz y no constituye asesoramiento fiscal. Los detalles y las exenciones están en eet.gov.cz."
         }
       }
     },

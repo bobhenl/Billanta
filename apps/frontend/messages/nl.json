@@ -8401,28 +8401,118 @@
     },
     "faq": {
       "title": "Vragen",
-      "items": [
+      "cz": [
         {
-          "q": "Is een factuur maken echt gratis?",
-          "a": "Ja. Je vult de factuur in en downloadt hem als pdf, zonder registratie, zonder e-mail en zonder kosten."
+          "q": "Heb ik een account nodig om een factuur te maken?",
+          "a": "Nee. Vul de factuur in en download hem als pdf, zonder registratie, zonder e-mailadres en zonder in te loggen."
         },
         {
-          "q": "Bewaren jullie de factuurgegevens?",
-          "a": "Nee. We maken de pdf aan en er blijft niets van op de server staan. Alleen je browser bewaart de facturen die je hebt gedownload, zodat je ze in een account kunt overnemen – wis ze met Vergeten, anders verdwijnen ze na 90 dagen. Heb je de factuur later nog nodig, bewaar dan de pdf of maak een account."
+          "q": "Is het echt gratis? Is er een limiet?",
+          "a": "Ja, het is gratis en er is geen vast aantal facturen. Om bots buiten te houden beperken we alleen hoeveel facturen één verbinding binnen een paar minuten kan maken, en het invullen met AI heeft een daglimiet."
         },
         {
-          "q": "Krijgt de factuur een QR-betaalcode?",
-          "a": "Ja, als je een bankrekening invult. Een Tsjechische rekening krijgt een QR Platba-code, een Slowaakse IBAN krijgt PAY by square, dat Slowaakse banken kunnen lezen."
+          "q": "Is een factuur uit de generator geldig?",
+          "a": "Ja, als de verplichte gegevens erop staan. Een Tsjechische factuur moet de naam, het vestigingsadres en het IČO van de leverancier bevatten (en de inschrijving in het handelsregister als die er is), de afnemer, een nummer, de factuurdatum, een omschrijving en het bedrag. Een btw-plichtige vermeldt daarnaast beide DIČ-nummers, de datum van de belastbare levering en de maatstaf van heffing, het tarief en het btw-bedrag. Verplichte velden zijn in het formulier gemarkeerd met een sterretje."
         },
         {
-          "q": "Werkt het voor btw-plichtigen en voor Slowakije?",
-          "a": "Ja. Het werkt voor facturen van btw-plichtigen en niet-btw-plichtigen, in het Tsjechisch, Slowaaks of Engels. Een Tsjechisch bedrijf wordt via het ondernemingsnummer uit ARES opgehaald; een Slowaakse klant vul je handmatig in."
+          "q": "Ik ben niet btw-plichtig. Wat is er anders aan de factuur?",
+          "a": "Aan het begin kies je of je btw-plichtig bent. Ben je dat niet, dan verbergt het formulier de btw-tarieven en staat op de factuur dat je niet btw-plichtig bent. Een btw-plichtige kiest per regel een tarief en kan de binnenlandse verleggingsregeling gebruiken."
         },
         {
-          "q": "Wanneer loont een account?",
-          "a": "Als je regelmatig factureert. Een account houdt de nummerreeks bij, registreert betalingen, helpt met herinneringen en exporteert facturen naar ISDOC voor je boekhouder. Het Free-abonnement bevat 10 documenten per maand."
+          "q": "Krijgt de factuur een QR-code om te betalen?",
+          "a": "Ja, zodra je een bankrekening invult. De factuur krijgt een QR Platba-code die Tsjechische bankapps kunnen lezen. Bij een Slowaakse IBAN is dat PAY by square."
+        },
+        {
+          "q": "Worden bedrijfsgegevens automatisch ingevuld?",
+          "a": "Ja. Typ een IČO of een naam en we vullen de leverancier en de afnemer in vanuit ARES. Slowaakse bedrijven komen uit het register van rechtspersonen (RPO), en EU-btw-nummers worden gecontroleerd in VIES."
+        },
+        {
+          "q": "Kan ik de factuur downloaden als ISDOC?",
+          "a": "De generator zonder account maakt een pdf. ISDOC voor boekhoudsoftware exporteer je vanuit een account, ook met het gratis Free-abonnement."
+        },
+        {
+          "q": "Waar staan mijn gegevens en waar vind ik de factuur terug?",
+          "a": "Op onze server blijft niets staan: we maken de pdf en vergeten hem weer. Een onafgemaakte factuur blijft 3 dagen bewaard, alleen in deze browser. De browser bewaart gedownloade facturen (de laatste 20) 90 dagen, onder “Mijn facturen in deze browser”. Op een gedeelde computer verwijder je ze met Vergeet ze. Tekst voor het invullen met AI wordt verwerkt door onze AI-leverancier, en wij slaan die niet op."
+        },
+        {
+          "q": "Moet ik een factuur die per overboeking is betaald registreren in EET 2.0?",
+          "a": "Nee. EET 2.0 begint op 1 januari 2027 en geldt alleen voor betalingen ter plaatse, en contante betalingen altijd. Een overboeking die de klant thuis of op kantoor doet om een factuur te betalen, wordt niet geregistreerd. Betaalt de klant de factuur ter plekke contant of met een kaart, dan registreer je die betaling, als EET voor jou geldt."
+        },
+        {
+          "q": "Kan ik de factuur opslaan of per e-mail versturen?",
+          "a": "Zonder account download je de pdf en verstuur je hem zelf. Met een gratis account (10 documenten per maand) mail je hem direct vanuit de app, bewaar je je klanten en nummerreeksen, en nemen we de facturen mee die je in deze browser hebt gemaakt."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Heb ik een account nodig om een factuur te maken?",
+          "a": "Nee. Vul de factuur in en download hem als pdf, zonder registratie, zonder e-mailadres en zonder in te loggen."
+        },
+        {
+          "q": "Is het echt gratis? Is er een limiet?",
+          "a": "Ja, het is gratis en er is geen vast aantal facturen. Om bots buiten te houden beperken we alleen hoeveel facturen één verbinding binnen een paar minuten kan maken, en het invullen met AI heeft een daglimiet."
+        },
+        {
+          "q": "Is een factuur uit de generator geldig?",
+          "a": "Ja, als de verplichte gegevens erop staan. Een Slowaakse factuur moet de handelsnaam, het vestigingsadres en het IČO van de leverancier bevatten, de inschrijving in het register, de afnemer, een nummer, de factuurdatum, een omschrijving en het bedrag. Een btw-plichtige vermeldt daarnaast beide IČ DPH-nummers, de leveringsdatum en de maatstaf van heffing, het tarief en het btw-bedrag. Verplichte velden zijn in het formulier gemarkeerd met een sterretje."
+        },
+        {
+          "q": "Ik ben niet btw-plichtig. Wat is er anders aan de factuur?",
+          "a": "Aan het begin kies je of je btw-plichtig bent. Ben je dat niet, dan verbergt het formulier de btw-tarieven en staat op de factuur dat je niet btw-plichtig bent. Een btw-plichtige kiest per regel een tarief en kan de binnenlandse verleggingsregeling gebruiken."
+        },
+        {
+          "q": "Krijgt de factuur een QR-code om te betalen?",
+          "a": "Ja, zodra je een IBAN invult. Met een Slowaakse rekening krijgt de factuur een PAY by square-code die Slowaakse bankapps kunnen lezen. Met een Tsjechische rekening is dat QR Platba."
+        },
+        {
+          "q": "Worden bedrijfsgegevens automatisch ingevuld?",
+          "a": "Ja. Typ een IČO of een naam en we vullen de gegevens in vanuit het register van rechtspersonen (RPO). Tsjechische bedrijven komen uit ARES, en EU-btw-nummers worden gecontroleerd in VIES."
+        },
+        {
+          "q": "Kan ik de factuur downloaden als XML voor boekhoudsoftware?",
+          "a": "De generator zonder account maakt een pdf. ISDOC XML exporteer je vanuit een account, ook met het gratis Free-abonnement."
+        },
+        {
+          "q": "Waar staan mijn gegevens en waar vind ik de factuur terug?",
+          "a": "Op onze server blijft niets staan: we maken de pdf en vergeten hem weer. Een onafgemaakte factuur blijft 3 dagen bewaard, alleen in deze browser. De browser bewaart gedownloade facturen (de laatste 20) 90 dagen, onder “Mijn facturen in deze browser”. Op een gedeelde computer verwijder je ze met Vergeet ze. Tekst voor het invullen met AI wordt verwerkt door onze AI-leverancier, en wij slaan die niet op."
+        },
+        {
+          "q": "Moet ik de betaling van een factuur registreren in eKasa?",
+          "a": "Een factuur die per overboeking van rekening naar rekening buiten het verkooppunt wordt betaald, registreer je niet in eKasa. Betaalt de klant de factuur contant of met een kaart, dan registreer je de betaling in de kassa e-kasa klient."
+        },
+        {
+          "q": "Kan ik de factuur opslaan of per e-mail versturen?",
+          "a": "Zonder account download je de pdf en verstuur je hem zelf. Met een gratis account (10 documenten per maand) mail je hem direct vanuit de app, bewaar je je klanten en nummerreeksen, en nemen we de facturen mee die je in deze browser hebt gemaakt."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Heb ik een account nodig om een factuur te maken?",
+          "a": "Nee. Vul de factuur in en download hem als pdf, zonder registratie, zonder e-mailadres en zonder in te loggen."
+        },
+        {
+          "q": "Is het echt gratis? Is er een limiet?",
+          "a": "Ja, het is gratis en er is geen vast aantal facturen. Om bots buiten te houden beperken we alleen hoeveel facturen één verbinding binnen een paar minuten kan maken, en het invullen met AI heeft een daglimiet."
+        },
+        {
+          "q": "Is een factuur uit de generator geldig?",
+          "a": "Ja, als de gegevens erop staan die jouw land verplicht stelt. Meestal zijn dat de leverancier en de afnemer, een factuurnummer en -datum, een omschrijving en de bedragen, en voor btw-geregistreerde ondernemers de btw-nummers en de btw. Verplichte velden zijn in het formulier gemarkeerd met een sterretje."
+        },
+        {
+          "q": "Ik ben niet geregistreerd voor de btw. Wat is er anders aan de factuur?",
+          "a": "Aan het begin kies je of je geregistreerd bent voor de btw. Zo niet, dan verbergt het formulier de btw-tarieven. Ben je dat wel, dan kies je per regel een tarief uit de lijst voor het land van de leverancier."
+        },
+        {
+          "q": "Waar staan mijn gegevens en waar vind ik de factuur terug?",
+          "a": "Op onze server blijft niets staan: we maken de pdf en vergeten hem weer. Een onafgemaakte factuur blijft 3 dagen bewaard, alleen in deze browser. De browser bewaart gedownloade facturen (de laatste 20) 90 dagen, onder “Mijn facturen in deze browser”. Op een gedeelde computer verwijder je ze met Vergeet ze. Tekst voor het invullen met AI wordt verwerkt door onze AI-leverancier, en wij slaan die niet op."
+        },
+        {
+          "q": "Kan ik de factuur opslaan of per e-mail versturen?",
+          "a": "Zonder account download je de pdf en verstuur je hem zelf. Met een gratis account mail je hem direct vanuit de app, bewaar je je klanten en nummerreeksen, en nemen we de facturen mee die je in deze browser hebt gemaakt."
+        }
+      ],
+      "professionsLead": "Weet je niet welke regels je op de factuur zet?",
+      "professionsLink": "Factureren per beroep: gangbare regels, eenheden en btw"
     },
     "template": {
       "documentType": "Documenttype",
@@ -10845,6 +10935,224 @@
               ]
             }
           }
+        },
+        "professions": {
+          "name": "Factureren per beroep",
+          "title": "Factureren per beroep: regels, eenheden en btw voor 15 beroepen",
+          "description": "Wat een developer, timmerman, elektricien, boekhouder of kapper meestal factureert: gangbare regels met eenheden, voorschotten en btw-tips. Maak de factuur met één klik.",
+          "lead": "Gangbare factuurregels met eenheden, hoe voorschotten meestal werken en de btw-regels die per beroep verschillen. De knop bij elk beroep opent de factuurgenerator met de regels al ingevuld; jij vult de prijzen in.",
+          "keywords": "factureren per beroep factuur developer factuur ontwerper factuur timmerman factuur elektricien factuur loodgieter factuur aannemer factuur boekhouder factuur fotograaf factuur vertaler factuur kapper factuur bijlesdocent factuurregels eenheden btw verlegd bouw",
+          "officialSource": "Your Europe: btw bij grensoverschrijdende handel in de EU",
+          "disclaimer": "Dit overzicht is algemeen en geen belastingadvies. Controleer voor een concrete opdracht de regels bij de belastingdienst of een belastingadviseur.",
+          "howTitle": "Zo gebruik je dit overzicht",
+          "how": "Bij elk beroep vind je de regels die het vaakst op de facturen staan en de eenheden waarin ze worden berekend. De knop Factuur maken opent de generator, zonder account, met deze regels. Vul prijzen en aantallen in die bij de opdracht passen.",
+          "rules": {
+            "cz": "De btw-tips gelden voor ondernemers in Tsjechië. Tsjechische btw-tarieven: {rates}.",
+            "sk": "De btw-tips gelden voor ondernemers in Slowakije. Slowaakse btw-tarieven: {rates}.",
+            "intl": "De btw-tips zijn algemeen. Tarieven en vrijstellingen verschillen per land, dus controleer ze voor het land waar je onderneemt."
+          },
+          "listTitle": "Beroepen",
+          "itemsLabel": "Gangbare regels",
+          "depositLabel": "Voorschotten",
+          "button": "Factuur maken",
+          "units": {
+            "hour": "u",
+            "piece": "st.",
+            "m2": "m²",
+            "km": "km",
+            "month": "mnd.",
+            "page": "pag."
+          },
+          "noteTitles": {
+            "reverseCharge": "Btw verlegd",
+            "education": "Onderwijs en btw",
+            "cash": "Betalingen ter plaatse",
+            "license": "Licentie",
+            "euServices": "Klanten in andere EU-landen",
+            "oss": "Verkopen aan consumenten in de EU"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Ben je btw-plichtig en doe je bouw- of montagewerk (CZ-CPA 41 tot en met 43) voor een andere Tsjechische btw-plichtige, dan factureer je zonder btw en draagt de afnemer de btw af. Particulieren en niet-btw-plichtigen factureer je met btw.",
+              "sk": "Ben je btw-plichtig en lever je bouwwerk aan een andere Slowaakse btw-plichtige, dan valt de factuur onder de verleggingsregeling en draagt de afnemer de btw af. Particulieren en niet-btw-plichtigen factureer je met btw."
+            },
+            "education": {
+              "cz": "Artikel 57 van de Tsjechische btw-wet stelt vooral scholen, universiteiten en geaccrediteerde omscholing vrij. Privélessen, cursussen en coaching factureert een btw-plichtige meestal met btw."
+            },
+            "cash": {
+              "cz": "Betaalt een klant je ter plaatse contant of met een kaart, dan registreer je die betaling vanaf 1 januari 2027 in EET 2.0, tenzij een vrijstelling voor je geldt. Een factuur die thuis of op kantoor per overboeking wordt betaald, registreer je niet.",
+              "sk": "Betaalt een klant een factuur contant of met een kaart, dan registreer je de betaling in de kassa e-kasa klient. Een overboeking naar je rekening buiten het verkooppunt registreer je niet in eKasa."
+            },
+            "license": {
+              "all": "Geef je de klant ook het recht om het werk te gebruiken, vermeld dan op de factuur wat de licentie omvat en hoe lang die geldt, of verwijs naar het contract waarin dat staat."
+            },
+            "euServices": {
+              "cz": "Een dienst voor een bedrijf in een ander EU-land factureer je zonder Tsjechische btw en de afnemer draagt de belasting af. Ben je niet btw-plichtig, dan word je hierdoor een geïdentificeerde persoon.",
+              "sk": "Een dienst voor een bedrijf in een ander EU-land factureer je zonder Slowaakse btw en de afnemer draagt de belasting af. Ben je niet btw-plichtig, dan moet je je eerst registreren op grond van artikel 7a van de btw-wet.",
+              "intl": "Zit je bedrijf in de EU, dan factureer je een dienst voor een bedrijf in een ander EU-land meestal zonder btw en betaalt de afnemer de btw in zijn eigen land (btw verlegd)."
+            },
+            "oss": {
+              "all": "Verkoop je goederen vanuit één EU-land aan consumenten in andere EU-landen, en komen die verkopen samen met telecommunicatie-, omroep- en elektronische diensten dit jaar of vorig jaar boven 10.000 euro exclusief btw, dan reken je de btw van het land van de klant. Die kun je aangeven via de One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Europese Commissie)",
+            "oss": "Europese Commissie: One-Stop-Shop",
+            "eet": "eet.gov.cz: wie verkopen moet registreren (in het Tsjechisch)",
+            "ekasa": "Financiële administratie van Slowakije: factuurbetalingen en e-kasa (in het Slowaaks)",
+            "identified": "Factuursjabloon voor een geïdentificeerde persoon"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Developer en IT",
+              "items": [
+                "Softwareontwikkeling",
+                "Advies",
+                "Websiteonderhoud en hosting"
+              ],
+              "deposit": "Projecten worden vaak in fasen gefactureerd, langlopend werk maandelijks op basis van de gewerkte uren. Een groter project begint meestal met een voorschot."
+            },
+            "graphic-designer": {
+              "name": "Grafisch ontwerper",
+              "items": [
+                "Logo-ontwerp",
+                "Ontwerpwerk",
+                "Licentie voor gebruik van het werk"
+              ],
+              "deposit": "Een voorschot op een deel van de prijs voordat het werk begint is gebruikelijk; de rest factureer je bij oplevering van de bestanden."
+            },
+            "carpenter": {
+              "name": "Timmerman",
+              "items": [
+                "Meubels op maat",
+                "Montage",
+                "Voorrijkosten"
+              ],
+              "deposit": "Bij de bestelling wordt meestal een voorschot voor materiaal gevraagd, het restant na de montage."
+            },
+            "electrician": {
+              "name": "Elektricien",
+              "items": [
+                "Elektrawerk",
+                "Materiaal",
+                "Keuring elektrische installatie",
+                "Voorrijkosten"
+              ],
+              "deposit": "Kleine reparaties factureer je na afloop; grotere klussen beginnen vaak met een voorschot voor materiaal."
+            },
+            "plumber": {
+              "name": "Loodgieter",
+              "items": [
+                "Loodgieterswerk",
+                "Materiaal",
+                "Voorrijkosten"
+              ],
+              "deposit": "Kleine reparaties worden na afloop betaald, vaak ter plekke. Verbouwingen beginnen meestal met een voorschot voor materiaal."
+            },
+            "builder": {
+              "name": "Aannemer",
+              "items": [
+                "Metselwerk",
+                "Tegelwerk",
+                "Arbeid",
+                "Materiaal"
+              ],
+              "deposit": "Grotere klussen worden gefactureerd naarmate het werk vordert, vaak maandelijks, met een voorschot voor materiaal."
+            },
+            "accountant": {
+              "name": "Boekhouder",
+              "items": [
+                "Boekhouding",
+                "Belastingaangifte",
+                "Salarisadministratie"
+              ],
+              "deposit": "Boekhouding wordt per maand of per kwartaal gefactureerd, een belastingaangifte eenmalig."
+            },
+            "photographer": {
+              "name": "Fotograaf",
+              "items": [
+                "Fotoshoot",
+                "Fotobewerking",
+                "Licentie voor gebruik van de foto's"
+              ],
+              "deposit": "Een voorschot bij het vastleggen van de datum is gebruikelijk, het restant bij levering van de foto's."
+            },
+            "translator": {
+              "name": "Vertaler en tolk",
+              "items": [
+                "Vertaling",
+                "Tolkwerk",
+                "Correctie"
+              ],
+              "deposit": "Vertalingen worden bij levering gefactureerd, grote opdrachten in delen. Tolkwerk wordt vaak per begonnen uur gerekend."
+            },
+            "hairdresser-beautician": {
+              "name": "Kapper en schoonheidsspecialist",
+              "items": [
+                "Knippen en föhnen",
+                "Gezichtsbehandeling",
+                "Haar- en huidverzorgingsproducten"
+              ],
+              "deposit": "Klanten betalen direct na de behandeling. Facturen zijn vooral voor bedrijven, bijvoorbeeld voor cadeaubonnen of behandelingen voor personeel."
+            },
+            "tutor-coach": {
+              "name": "Bijlesdocent en coach",
+              "items": [
+                "Les",
+                "Coachingsessie",
+                "Lesmateriaal"
+              ],
+              "deposit": "Cursussen worden vooraf betaald, in één keer of per maand. Bedrijven krijgen een factuur na de cursus of maandelijks."
+            },
+            "copywriter": {
+              "name": "Copywriter en marketing",
+              "items": [
+                "Artikel",
+                "Socialemediabeheer",
+                "Advies"
+              ],
+              "deposit": "Socialemediabeheer wordt gefactureerd als vast maandbedrag, losse teksten bij levering."
+            },
+            "transport": {
+              "name": "Transport en verhuizingen",
+              "items": [
+                "Transport",
+                "Laden en lossen",
+                "Afvoer van afval"
+              ],
+              "deposit": "Transport wordt na afloop gefactureerd, vaste klanten krijgen één keer per maand een factuur voor alles."
+            },
+            "cleaning": {
+              "name": "Schoonmaak",
+              "items": [
+                "Kantoorschoonmaak",
+                "Glazenwassen",
+                "Periodieke schoonmaak"
+              ],
+              "deposit": "Periodieke schoonmaak wordt gefactureerd als vast maandbedrag, eenmalige schoonmaak na afloop."
+            },
+            "online-shop": {
+              "name": "Webshop en verkoper",
+              "items": [
+                "Goederen",
+                "Verzending en verpakking",
+                "Cadeauverpakking"
+              ],
+              "deposit": "Klanten betalen meestal vooraf of onder rembours en krijgen de bon of factuur bij de goederen."
+            }
+          },
+          "depositsTitle": "Voorschotten en proformafacturen",
+          "deposits": "Meestal wil je een voorschot voordat je aan het werk gaat. Een voorschot vraag je met een proformafactuur, en als het werk klaar is maak je een gewone factuur waarop je het voorschot aftrekt.",
+          "proformaLink": "Sjabloon voor een proformafactuur en hoe je die gebruikt"
+        },
+        "eet": {
+          "name": "EET 2.0 vanaf 2027",
+          "title": "EET 2.0 vanaf 1 januari 2027: wat wordt geregistreerd en wat het betekent voor facturen",
+          "description": "Het Tsjechische EET 2.0 begint op 1 januari 2027. Alleen betalingen ter plaatse worden geregistreerd, en contante betalingen altijd. Een factuur die thuis per overboeking wordt betaald, wordt niet geregistreerd.",
+          "lead": "De Tsjechische registratie van verkopen EET 2.0 begint op 1 januari 2027 op grond van wet nr. 180/2026 Sb. Alleen betalingen ter plaatse worden geregistreerd, dus facturen die op afstand per overboeking worden betaald, vallen erbuiten.",
+          "keywords": "eet 2.0 eet 2027 tsjechische kassaregistratie verkopen registreren factuur betaald per overboeking betaling ter plaatse moje eet eet off contant pin",
+          "officialSource": "eet.gov.cz: wie verkopen moet registreren (in het Tsjechisch)",
+          "disclaimer": "Deze tekst vat samen wat de Tsjechische Financiële administratie publiceert op eet.gov.cz en is geen belastingadvies. Details en vrijstellingen vind je op eet.gov.cz."
         }
       }
     },

@@ -8380,28 +8380,118 @@
     },
     "faq": {
       "title": "Întrebări",
-      "items": [
+      "cz": [
         {
-          "q": "Crearea facturii este cu adevărat gratuită?",
-          "a": "Da. Completați factura și o descărcați ca PDF, fără înregistrare, fără e-mail și fără taxă."
+          "q": "Am nevoie de cont ca să fac o factură?",
+          "a": "Nu. Completați factura și descărcați-o în format PDF fără înregistrare, fără adresă de e-mail și fără autentificare."
         },
         {
-          "q": "Stocați datele facturii?",
-          "a": "Nu. Generăm PDF-ul și nimic din el nu rămâne pe server. Doar browserul dumneavoastră păstrează facturile descărcate, ca să le puteți transfera într-un cont – le ștergeți cu Uitați-le, altfel dispar după 90 de zile. Dacă veți mai avea nevoie de factură, păstrați PDF-ul sau creați un cont."
+          "q": "Chiar este gratuit? Există vreo limită?",
+          "a": "Da, este gratuit și nu există un număr fix de facturi. Ca să ținem roboții departe, limităm doar câte facturi poate face o conexiune în câteva minute, iar completarea cu AI are o limită zilnică."
         },
         {
-          "q": "Factura va avea cod QR de plată?",
-          "a": "Da, dacă completați un cont bancar. Un cont ceh primește un cod QR Platba, un IBAN slovac primește PAY by square, pe care îl citesc băncile slovace."
+          "q": "O factură din generator este valabilă?",
+          "a": "Da, dacă are datele obligatorii. O factură cehă trebuie să conțină numele furnizorului, sediul social și IČO (și înscrierea în registrul comerțului, dacă este înscris), clientul, un număr, data emiterii, o descriere și suma. Un plătitor de TVA adaugă și ambele numere DIČ, data operațiunii taxabile, precum și baza de impozitare, cota și valoarea taxei. Formularul marchează câmpurile obligatorii cu un asterisc."
         },
         {
-          "q": "Funcționează pentru plătitorii de TVA și pentru Slovacia?",
-          "a": "Da. Gestionează facturi de la plătitori și neplătitori de TVA, în cehă, slovacă sau engleză. O firmă cehă se încarcă din ARES după IČO; un client slovac se completează manual."
+          "q": "Nu sunt plătitor de TVA. Cu ce diferă factura?",
+          "a": "La început alegeți dacă sunteți plătitor de TVA. Pentru neplătitori, formularul ascunde cotele de TVA, iar pe factură scrie că nu sunteți plătitor de TVA. Un plătitor de TVA alege o cotă pentru fiecare poziție și poate aplica taxarea inversă internă."
         },
         {
-          "q": "Când merită un cont?",
-          "a": "Când facturați regulat. Un cont ține seria de numerotare, înregistrează plățile, ajută cu reminderele și exportă facturile în ISDOC pentru contabil. Planul Free include 10 documente pe lună."
+          "q": "Factura va avea un cod QR de plată?",
+          "a": "Da, imediat ce introduceți un cont bancar. Factura primește un cod QR Platba, pe care îl citesc aplicațiile bancare cehe. Pentru un IBAN slovac este PAY by square."
+        },
+        {
+          "q": "Datele firmelor se completează automat?",
+          "a": "Da. Scrieți un IČO sau o denumire și completăm furnizorul și clientul din ARES. Firmele slovace sunt preluate din Registrul persoanelor juridice (RPO), iar codurile de TVA din UE sunt verificate în VIES."
+        },
+        {
+          "q": "Pot descărca factura în format ISDOC?",
+          "a": "Generatorul fără cont creează un PDF. Formatul ISDOC pentru programele de contabilitate se exportă dintr-un cont, inclusiv cu planul Free."
+        },
+        {
+          "q": "Unde sunt datele mele și unde găsesc din nou factura?",
+          "a": "Nimic nu rămâne pe serverul nostru: creăm PDF-ul și apoi îl uităm. O factură neterminată rămâne doar în acest browser, timp de 3 zile. Browserul păstrează facturile descărcate (ultimele 20) timp de 90 de zile, în lista „Facturile mele din acest browser”. Pe un calculator folosit de mai multe persoane, ștergeți-le cu Uită-le. Textul pentru completarea cu AI este procesat de furnizorul nostru de AI, iar noi nu îl păstrăm."
+        },
+        {
+          "q": "Trebuie să înregistrez în EET 2.0 o factură plătită prin transfer bancar?",
+          "a": "Nu. EET 2.0 începe la 1 ianuarie 2027 și acoperă doar plățile făcute în persoană, numerarul întotdeauna. Un transfer pe care clientul îl face de acasă sau de la birou ca să plătească o factură nu se înregistrează. Dacă plătește factura pe loc, în numerar sau cu cardul, o înregistrați, cu condiția ca EET să se aplice în cazul dumneavoastră."
+        },
+        {
+          "q": "Pot salva factura sau o pot trimite pe e-mail?",
+          "a": "Fără cont, descărcați PDF-ul și îl trimiteți singur. Cu un cont gratuit (10 documente pe lună) o trimiteți pe e-mail direct din aplicație, vă păstrați clienții și seriile de numerotare, iar noi preluăm facturile pe care le-ați făcut în acest browser."
         }
-      ]
+      ],
+      "sk": [
+        {
+          "q": "Am nevoie de cont ca să fac o factură?",
+          "a": "Nu. Completați factura și descărcați-o în format PDF fără înregistrare, fără adresă de e-mail și fără autentificare."
+        },
+        {
+          "q": "Chiar este gratuit? Există vreo limită?",
+          "a": "Da, este gratuit și nu există un număr fix de facturi. Ca să ținem roboții departe, limităm doar câte facturi poate face o conexiune în câteva minute, iar completarea cu AI are o limită zilnică."
+        },
+        {
+          "q": "O factură din generator este valabilă?",
+          "a": "Da, dacă are datele obligatorii. O factură slovacă trebuie să conțină denumirea comercială a furnizorului, sediul social și IČO, înscrierea în registru, clientul, un număr, data emiterii, o descriere și suma. Un plătitor de TVA adaugă și ambele numere IČ DPH, data livrării, precum și baza de impozitare, cota și valoarea TVA. Formularul marchează câmpurile obligatorii cu un asterisc."
+        },
+        {
+          "q": "Nu sunt plătitor de TVA. Cu ce diferă factura?",
+          "a": "La început alegeți dacă sunteți plătitor de TVA. Pentru neplătitori, formularul ascunde cotele de TVA, iar pe factură scrie că nu sunteți plătitor de TVA. Un plătitor de TVA alege o cotă pentru fiecare poziție și poate aplica taxarea inversă internă."
+        },
+        {
+          "q": "Factura va avea un cod QR de plată?",
+          "a": "Da, imediat ce introduceți un IBAN. Cu un cont slovac, factura primește un cod PAY by square, pe care îl citesc aplicațiile bancare slovace. Cu un cont ceh este QR Platba."
+        },
+        {
+          "q": "Datele firmelor se completează automat?",
+          "a": "Da. Scrieți un IČO sau o denumire și completăm datele din Registrul persoanelor juridice (RPO). Firmele cehe sunt preluate din ARES, iar codurile de TVA din UE sunt verificate în VIES."
+        },
+        {
+          "q": "Pot descărca factura în format XML pentru programele de contabilitate?",
+          "a": "Generatorul fără cont creează un PDF. XML-ul ISDOC se exportă dintr-un cont, inclusiv cu planul Free."
+        },
+        {
+          "q": "Unde sunt datele mele și unde găsesc din nou factura?",
+          "a": "Nimic nu rămâne pe serverul nostru: creăm PDF-ul și apoi îl uităm. O factură neterminată rămâne doar în acest browser, timp de 3 zile. Browserul păstrează facturile descărcate (ultimele 20) timp de 90 de zile, în lista „Facturile mele din acest browser”. Pe un calculator folosit de mai multe persoane, ștergeți-le cu Uită-le. Textul pentru completarea cu AI este procesat de furnizorul nostru de AI, iar noi nu îl păstrăm."
+        },
+        {
+          "q": "Trebuie să înregistrez plata unei facturi în eKasa?",
+          "a": "O factură plătită prin transfer din cont în cont, în afara punctului de vânzare, nu se înregistrează în eKasa. Dacă clientul plătește factura în numerar sau cu cardul, înregistrați plata în casa de marcat e-kasa klient."
+        },
+        {
+          "q": "Pot salva factura sau o pot trimite pe e-mail?",
+          "a": "Fără cont, descărcați PDF-ul și îl trimiteți singur. Cu un cont gratuit (10 documente pe lună) o trimiteți pe e-mail direct din aplicație, vă păstrați clienții și seriile de numerotare, iar noi preluăm facturile pe care le-ați făcut în acest browser."
+        }
+      ],
+      "intl": [
+        {
+          "q": "Am nevoie de cont ca să fac o factură?",
+          "a": "Nu. Completați factura și descărcați-o în format PDF fără înregistrare, fără adresă de e-mail și fără autentificare."
+        },
+        {
+          "q": "Chiar este gratuit? Există vreo limită?",
+          "a": "Da, este gratuit și nu există un număr fix de facturi. Ca să ținem roboții departe, limităm doar câte facturi poate face o conexiune în câteva minute, iar completarea cu AI are o limită zilnică."
+        },
+        {
+          "q": "O factură din generator este valabilă?",
+          "a": "Da, dacă are datele cerute în țara dumneavoastră. De obicei acestea sunt furnizorul și clientul, numărul și data facturii, o descriere și sumele, iar pentru firmele înregistrate în scopuri de TVA, codurile fiscale și TVA. Formularul marchează câmpurile obligatorii cu un asterisc."
+        },
+        {
+          "q": "Nu sunt înregistrat în scopuri de TVA. Cu ce diferă factura?",
+          "a": "La început alegeți dacă sunteți înregistrat în scopuri de TVA. Dacă nu, formularul ascunde cotele de TVA. Dacă da, alegeți o cotă pentru fiecare poziție din lista țării furnizorului."
+        },
+        {
+          "q": "Unde sunt datele mele și unde găsesc din nou factura?",
+          "a": "Nimic nu rămâne pe serverul nostru: creăm PDF-ul și apoi îl uităm. O factură neterminată rămâne doar în acest browser, timp de 3 zile. Browserul păstrează facturile descărcate (ultimele 20) timp de 90 de zile, în lista „Facturile mele din acest browser”. Pe un calculator folosit de mai multe persoane, ștergeți-le cu Uită-le. Textul pentru completarea cu AI este procesat de furnizorul nostru de AI, iar noi nu îl păstrăm."
+        },
+        {
+          "q": "Pot salva factura sau o pot trimite pe e-mail?",
+          "a": "Fără cont, descărcați PDF-ul și îl trimiteți singur. Cu un cont gratuit o trimiteți pe e-mail direct din aplicație, vă păstrați clienții și seriile de numerotare, iar noi preluăm facturile pe care le-ați făcut în acest browser."
+        }
+      ],
+      "professionsLead": "Nu știți ce poziții să treceți pe factură?",
+      "professionsLink": "Facturare pe profesii: poziții tipice, unități și TVA"
     },
     "template": {
       "documentType": "Tip document",
@@ -10774,6 +10864,224 @@
             "partnerBody": "Din 2027 fiecare firmă slovacă trebuie să poată primi facturi electronice. Distribuiți ghidul nostru clienților sau membrilor dumneavoastră, împreună cu o verificare rapidă dacă obligația li se aplică.",
             "cta": "Citiți ghidul"
           }
+        },
+        "professions": {
+          "name": "Facturare pe profesii",
+          "title": "Facturare pe profesii: poziții, unități și TVA pentru 15 meserii",
+          "description": "Ce facturează de obicei un programator, un tâmplar, un electrician, un contabil sau un frizer: poziții tipice cu unități, avansuri și note despre TVA. Faceți factura dintr-un clic.",
+          "lead": "Poziții tipice cu unitățile lor, cum funcționează de obicei avansurile și regulile de TVA care diferă de la o meserie la alta. Butonul de lângă fiecare meserie deschide generatorul de facturi cu pozițiile deja completate; dumneavoastră adăugați prețurile.",
+          "keywords": "facturare pe profesii factură programator factură designer grafic factură tâmplar factură electrician factură instalator factură constructor factură contabil factură fotograf factură traducător factură coafor factură meditator poziții factură unități de măsură taxare inversă construcții",
+          "officialSource": "Your Europe: TVA în comerțul transfrontalier din UE",
+          "disclaimer": "Această prezentare este generală și nu reprezintă consultanță fiscală. Pentru o lucrare anume, verificați regulile la administrația fiscală sau cu un consultant fiscal.",
+          "howTitle": "Cum folosiți această prezentare",
+          "how": "Pentru fiecare meserie găsiți pozițiile care apar cel mai des pe facturile ei și unitățile în care sunt facturate. Butonul Faceți o factură deschide generatorul, fără cont, cu aceste poziții. Adăugați prețurile și cantitățile potrivite lucrării.",
+          "rules": {
+            "cz": "Notele despre TVA sunt pentru firmele din Republica Cehă. Cotele de TVA din Cehia: {rates}.",
+            "sk": "Notele despre TVA sunt pentru firmele din Slovacia. Cotele de TVA din Slovacia: {rates}.",
+            "intl": "Notele despre TVA sunt generale. Cotele și scutirile diferă de la o țară la alta, așa că verificați-le pentru țara în care vă desfășurați activitatea."
+          },
+          "listTitle": "Meserii",
+          "itemsLabel": "Poziții tipice",
+          "depositLabel": "Avansuri",
+          "button": "Faceți o factură",
+          "units": {
+            "hour": "h",
+            "piece": "buc.",
+            "m2": "m²",
+            "km": "km",
+            "month": "lună",
+            "page": "pag."
+          },
+          "noteTitles": {
+            "reverseCharge": "Taxare inversă",
+            "education": "Educație și TVA",
+            "cash": "Plăți pe loc",
+            "license": "Licență",
+            "euServices": "Clienți din alte țări UE",
+            "oss": "Vânzări către consumatori din UE"
+          },
+          "notes": {
+            "reverseCharge": {
+              "cz": "Dacă sunteți plătitor de TVA și faceți lucrări de construcții sau montaj (CZ-CPA 41-43) pentru un alt plătitor de TVA din Cehia, facturați fără TVA, iar clientul o declară. Persoanele fizice și neplătitorii sunt facturați cu TVA.",
+              "sk": "Dacă sunteți plătitor de TVA și furnizați lucrări de construcții unui alt plătitor de TVA din Slovacia, factura intră sub taxarea inversă, iar clientul declară TVA. Persoanele fizice și neplătitorii sunt facturați cu TVA."
+            },
+            "education": {
+              "cz": "Articolul 57 din legea cehă a TVA scutește în principal școlile, universitățile și programele de recalificare acreditate. Meditațiile, cursurile și coachingul sunt de obicei facturate cu TVA de un plătitor de TVA."
+            },
+            "cash": {
+              "cz": "Când un client vă plătește în persoană, în numerar sau cu cardul, de la 1 ianuarie 2027 înregistrați plata în EET 2.0, cu excepția cazului în care beneficiați de o scutire. O factură plătită prin transfer de acasă sau de la birou nu se înregistrează.",
+              "sk": "Când un client plătește o factură în numerar sau cu cardul, înregistrați plata în casa de marcat e-kasa klient. Un transfer în contul dumneavoastră în afara punctului de vânzare nu se înregistrează în eKasa."
+            },
+            "license": {
+              "all": "Dacă îi dați clientului și dreptul de a folosi opera, scrieți pe factură ce acoperă licența și pe ce perioadă sau trimiteți la contractul care stabilește acest lucru."
+            },
+            "euServices": {
+              "cz": "Un serviciu pentru o firmă din altă țară UE se facturează fără TVA ceh, iar clientul declară taxa. Dacă nu sunteți plătitor de TVA, prin aceasta deveniți persoană identificată.",
+              "sk": "Un serviciu pentru o firmă din altă țară UE se facturează fără TVA slovac, iar clientul declară taxa. Dacă nu sunteți plătitor de TVA, trebuie mai întâi să vă înregistrați conform articolului 7a din legea TVA.",
+              "intl": "Dacă firma dumneavoastră este în UE, un serviciu pentru o firmă din altă țară UE se facturează de obicei fără TVA, iar clientul plătește TVA în propria țară (taxare inversă)."
+            },
+            "oss": {
+              "all": "Dacă vindeți bunuri dintr-o țară UE către consumatori din alte țări UE, iar aceste vânzări, împreună cu serviciile de telecomunicații, de radiodifuziune și cele electronice, depășesc 10.000 EUR fără TVA în anul calendaristic curent sau în cel precedent, aplicați TVA-ul țării clientului. Îl puteți declara prin One-Stop-Shop (OSS)."
+            }
+          },
+          "sources": {
+            "yourEurope": "Your Europe (Comisia Europeană)",
+            "oss": "Comisia Europeană: One-Stop-Shop",
+            "eet": "eet.gov.cz: cine trebuie să înregistreze vânzările (în cehă)",
+            "ekasa": "Administrația Financiară a Slovaciei: plata facturilor și e-kasa (în slovacă)",
+            "identified": "Model de factură pentru persoana identificată"
+          },
+          "list": {
+            "it-developer": {
+              "name": "Programator și IT",
+              "items": [
+                "Dezvoltare software",
+                "Consultanță",
+                "Întreținere și găzduire site web"
+              ],
+              "deposit": "Proiectele se facturează adesea pe etape, iar munca pe termen lung lunar, după orele lucrate. Un proiect mai mare începe de obicei cu un avans."
+            },
+            "graphic-designer": {
+              "name": "Designer grafic",
+              "items": [
+                "Design de logo",
+                "Lucrări de grafică",
+                "Licență de utilizare a operei"
+              ],
+              "deposit": "Un avans dintr-o parte a prețului înainte de începerea lucrului este obișnuit; restul se facturează la predarea fișierelor."
+            },
+            "carpenter": {
+              "name": "Tâmplar",
+              "items": [
+                "Mobilier la comandă",
+                "Montaj",
+                "Deplasare"
+              ],
+              "deposit": "Avansul pentru materiale se ia de obicei la comandă, iar restul după montaj."
+            },
+            "electrician": {
+              "name": "Electrician",
+              "items": [
+                "Lucrări electrice",
+                "Materiale",
+                "Verificarea instalației electrice",
+                "Deplasare"
+              ],
+              "deposit": "Reparațiile mici se facturează după ce sunt făcute; lucrările mai mari încep adesea cu un avans pentru materiale."
+            },
+            "plumber": {
+              "name": "Instalator",
+              "items": [
+                "Lucrări de instalații sanitare",
+                "Materiale",
+                "Deplasare"
+              ],
+              "deposit": "Reparațiile mici se plătesc după ce sunt făcute, adesea pe loc. Renovările încep de obicei cu un avans pentru materiale."
+            },
+            "builder": {
+              "name": "Constructor",
+              "items": [
+                "Lucrări de zidărie",
+                "Placări cu faianță și gresie",
+                "Manoperă",
+                "Materiale"
+              ],
+              "deposit": "Lucrările mai mari se facturează pe măsură ce avansează, adesea lunar, cu un avans pentru materiale."
+            },
+            "accountant": {
+              "name": "Contabil",
+              "items": [
+                "Ținerea contabilității",
+                "Declarație de impozit",
+                "Salarizare"
+              ],
+              "deposit": "Contabilitatea se facturează lunar sau trimestrial, iar o declarație de impozit o singură dată."
+            },
+            "photographer": {
+              "name": "Fotograf",
+              "items": [
+                "Ședință foto",
+                "Editare foto",
+                "Licență de utilizare a fotografiilor"
+              ],
+              "deposit": "Un avans la rezervarea datei este obișnuit, iar restul la predarea fotografiilor."
+            },
+            "translator": {
+              "name": "Traducător și interpret",
+              "items": [
+                "Traducere",
+                "Interpretariat",
+                "Corectură"
+              ],
+              "deposit": "Traducerile se facturează la predare, iar lucrările mari în tranșe. Interpretariatul se taxează adesea pe oră începută."
+            },
+            "hairdresser-beautician": {
+              "name": "Coafor și cosmetică",
+              "items": [
+                "Tuns și coafat",
+                "Tratament facial",
+                "Produse de îngrijire pentru păr și piele"
+              ],
+              "deposit": "Clienții plătesc imediat după serviciu. Facturile sunt mai ales pentru firme, de exemplu pentru vouchere cadou sau servicii pentru angajați."
+            },
+            "tutor-coach": {
+              "name": "Meditator și coach",
+              "items": [
+                "Lecție",
+                "Ședință de coaching",
+                "Materiale de curs"
+              ],
+              "deposit": "Cursurile se plătesc în avans, integral sau lună de lună. Firmele sunt facturate după curs sau lunar."
+            },
+            "copywriter": {
+              "name": "Copywriter și marketing",
+              "items": [
+                "Articol",
+                "Administrare rețele sociale",
+                "Consultanță"
+              ],
+              "deposit": "Administrarea rețelelor sociale se facturează ca abonament lunar, iar textele individuale la predare."
+            },
+            "transport": {
+              "name": "Transport și mutări",
+              "items": [
+                "Transport",
+                "Încărcare și descărcare",
+                "Ridicare deșeuri"
+              ],
+              "deposit": "Transportul se facturează după efectuare, iar clienții obișnuiți o dată pe lună pentru tot."
+            },
+            "cleaning": {
+              "name": "Curățenie",
+              "items": [
+                "Curățenie birouri",
+                "Spălare geamuri",
+                "Curățenie periodică"
+              ],
+              "deposit": "Curățenia periodică se facturează ca abonament lunar, iar cea ocazională după efectuare."
+            },
+            "online-shop": {
+              "name": "Magazin online și vânzător",
+              "items": [
+                "Mărfuri",
+                "Livrare și ambalare",
+                "Ambalare cadou"
+              ],
+              "deposit": "Clienții plătesc de obicei în avans sau ramburs și primesc bonul sau factura împreună cu marfa."
+            }
+          },
+          "depositsTitle": "Avansuri și facturi proforma",
+          "deposits": "De obicei vreți un avans înainte să începeți lucrul. Avansul se cere cu o factură proforma, iar când lucrarea este gata emiteți o factură obișnuită pe care scădeți avansul.",
+          "proformaLink": "Model de factură proforma și cum se folosește"
+        },
+        "eet": {
+          "name": "EET 2.0 din 2027",
+          "title": "EET 2.0 de la 1 ianuarie 2027: ce se înregistrează și ce înseamnă pentru facturi",
+          "description": "EET 2.0 din Cehia începe la 1 ianuarie 2027. Se înregistrează doar plățile făcute în persoană, numerarul întotdeauna. O factură plătită prin transfer de acasă nu se înregistrează.",
+          "lead": "Evidența vânzărilor EET 2.0 din Cehia începe la 1 ianuarie 2027, în baza Legii nr. 180/2026 Sb. Se înregistrează doar plățile în persoană, așa că facturile plătite de la distanță prin transfer rămân în afara ei.",
+          "keywords": "eet 2.0 eet 2027 evidența vânzărilor cehia factură plătită prin transfer plată în persoană moje eet eet off numerar card",
+          "officialSource": "eet.gov.cz: cine trebuie să înregistreze vânzările (în cehă)",
+          "disclaimer": "Acest text rezumă ce publică Administrația Financiară a Cehiei pe eet.gov.cz și nu reprezintă consultanță fiscală. Detaliile și scutirile sunt pe eet.gov.cz."
         }
       }
     },
