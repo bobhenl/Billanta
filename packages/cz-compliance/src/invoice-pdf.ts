@@ -14,6 +14,7 @@ import { fillTemplate } from './fill-template.js';
 import type { SealedQrInvoicePlan, SealedSpaydParams } from './vault-payments.js';
 import { embedHybridInvoiceXml, hybridPdfOptions, type HybridInvoiceAttachment } from './factur-x.js';
 import type { SwissQrSlipTexts } from './swiss-qr-bill.js';
+import { pdfTemplateOf, type InvoicePdfStyle, type PdfTemplate } from './invoice-pdf-style.js';
 
 /** Joins two label sets for a bilingual PDF; the renderer splits on it where space is tight. */
 export const BILINGUAL_SEPARATOR = ' / ';
@@ -114,6 +115,13 @@ export interface InvoicePdfModel {
   sealedAmounts?: SealedPdfAmounts;
   /** The Swiss QR-bill (payment part with receipt) at the foot of the last page; CH and LI companies only. */
   swissQrBill?: InvoicePdfSwissQrBill | null;
+  /**
+   * Template and font family (invoice-pdf-style.ts). Absent or null: the
+   * classic layout in DejaVu Sans, exactly as before templates existed. The
+   * font family only tells a renderer that fetches its fonts which files to
+   * load; the layout draws in whatever `PdfFonts` it is given.
+   */
+  style?: InvoicePdfStyle | null;
 }
 
 /**
@@ -440,22 +448,24 @@ export async function renderInvoicePdf(
   );
   const f = { regular, bold };
   const fill = (text: string | null) => (text ? fillTemplate(text, model.vars) : text);
+  const look = LOOKS[pdfTemplateOf(model.style?.template)];
 
-  renderHeader(doc, f, model);
+  renderHeader(doc, f, model, look);
   if (model.noteAbove) {
-    doc.font(regular).fontSize(9).fillColor('black').text(fill(model.noteAbove) ?? '', 50, doc.y, { width: 500 });
+    doc.font(regular).fontSize(look.tableSize).fillColor('black').text(fill(model.noteAbove) ?? '', 50, doc.y, { width: 500 });
     doc.moveDown(0.8);
   }
-  renderLineItemsTable(doc, f, model);
-  const totalsTop = renderTotals(doc, f, model);
-  renderPaymentBlock(doc, f, model.payment, totalsTop);
-  renderFooterNotes(doc, f, model, fill);
+  renderLineItemsTable(doc, f, model, look);
+  const totalsTop = renderTotals(doc, f, model, look);
+  renderPaymentBlock(doc, f, model.payment, totalsTop, look);
+  renderFooterNotes(doc, f, model, fill, look);
   let slipPage: number | null = null;
   if (model.swissQrBill) {
     if (doc.y > doc.page.height - SLIP_HEIGHT - 34) doc.addPage();
     slipPage = doc.bufferedPageRange().start + doc.bufferedPageRange().count - 1;
     drawSwissQrBill(doc, model.swissQrBill);
   }
+  if (look.sideBand) drawSideBand(doc, model.accent, slipPage);
   if (model.credit) drawBrandCredit(doc, model.credit, regular, slipPage);
   if (model.watermark) drawWatermark(doc, model.watermark, regular);
   if (hybrid) embedHybridInvoiceXml(doc, hybrid);
@@ -493,31 +503,215 @@ export async function renderLetterPdf(
 
 type Fonts = { regular: string; bold: string };
 
-function renderHeader(doc: Doc, f: Fonts, m: InvoicePdfModel): void {
-  doc.font(f.bold).fontSize(18).fillColor(m.accent).text(m.title, 50, 50);
-  doc.font(f.regular).fontSize(11).fillColor('black').text(m.number, 50, doc.y + 2);
+/** A colour of a look: a literal, or the document's accent or tint. */
+type LookColor = string | 'accent' | 'tint';
 
-  // Company logo, top right (idea from faktorio, MIT © Jiri Spac). A broken
-  // image must never block the invoice, so failures just skip it.
+/**
+ * What a template changes. Positions and column widths stay those of the
+ * classic layout, so every template fits the same content into the same
+ * room; only type sizes, colours, rules and decoration differ. The classic
+ * look holds exactly the values the layout used before, and the drawing
+ * code issues the same pdfkit calls for it, so its PDFs stay byte for byte
+ * the same (a test pins that).
+ */
+interface Look {
+  titleSize: number;
+  titleColor: LookColor;
+  titleSpacing: number;
+  numberSize: number;
+  /** A band across the top of the first page with the title, the number and the amount due. */
+  headerBand: boolean;
+  /** A band down the left edge of every page. */
+  sideBand: boolean;
+  logo: { y: number; fit: [number, number] };
+  stamp: { size: number; y: number; yWithLogo: number };
+  partyTop: number;
+  partyLabel: LookColor;
+  partyNameSize: number;
+  partyLineSize: number;
+  /** Two hairlines in the accent between the title and the parties. */
+  doubleRule: boolean;
+  rowSize: number;
+  rowMin: number;
+  rowRule: LookColor;
+  tableHead: { fill: LookColor | null; text: LookColor; rules: LookColor | null };
+  tableSize: number;
+  codeSize: number;
+  rowGap: number;
+  rowRuleColor: string;
+  /** The total box: filled with the tint, filled with the accent, an accent outline, or an accent rule above. */
+  total: 'tint' | 'solid' | 'outline' | 'line';
+  qrSize: number;
+  noteSize: number;
+}
+
+const CLASSIC: Look = {
+  titleSize: 18,
+  titleColor: 'accent',
+  titleSpacing: 0,
+  numberSize: 11,
+  headerBand: false,
+  sideBand: false,
+  logo: { y: 40, fit: [150, 50] },
+  stamp: { size: 14, y: 56, yWithLogo: 88 },
+  partyTop: 105,
+  partyLabel: MUTED,
+  partyNameSize: 10,
+  partyLineSize: 9,
+  doubleRule: false,
+  rowSize: 9,
+  rowMin: 14,
+  rowRule: '#e5e7eb',
+  tableHead: { fill: '#f3f4f6', text: MUTED, rules: null },
+  tableSize: 9,
+  codeSize: 7.5,
+  rowGap: 7,
+  rowRuleColor: '#f3f4f6',
+  total: 'tint',
+  qrSize: 90,
+  noteSize: 8.5,
+};
+
+const LOOKS: Record<PdfTemplate, Look> = {
+  classic: CLASSIC,
+  // A coloured band down the left edge, accent labels, a solid total box.
+  modern: {
+    ...CLASSIC,
+    titleSize: 20,
+    sideBand: true,
+    partyLabel: 'accent',
+    tableHead: { fill: 'tint', text: 'accent', rules: null },
+    total: 'solid',
+  },
+  // Black and white with hairlines; the accent only in the total.
+  minimal: {
+    ...CLASSIC,
+    titleSize: 16,
+    titleColor: 'black',
+    rowRule: '#f3f4f6',
+    tableHead: { fill: null, text: MUTED, rules: '#d1d5db' },
+    total: 'line',
+  },
+  // Spaced title, accent hairlines, an outlined total; goes well with the serif.
+  elegant: {
+    ...CLASSIC,
+    titleSpacing: 1,
+    doubleRule: true,
+    partyLabel: 'accent',
+    tableHead: { fill: null, text: 'accent', rules: 'accent' },
+    total: 'outline',
+  },
+  // A full-width accent band with the title and the amount due in white.
+  bold: {
+    ...CLASSIC,
+    titleSize: 20,
+    titleColor: '#ffffff',
+    headerBand: true,
+    stamp: { size: 14, y: 120, yWithLogo: 120 },
+    partyTop: 140,
+    tableHead: { fill: 'accent', text: '#ffffff', rules: null },
+    total: 'solid',
+  },
+  // Smaller type and tighter rows, so more fits on one page.
+  compact: {
+    ...CLASSIC,
+    titleSize: 15,
+    numberSize: 10,
+    logo: { y: 40, fit: [150, 36] },
+    stamp: { size: 12, y: 52, yWithLogo: 78 },
+    partyTop: 95,
+    partyNameSize: 9,
+    partyLineSize: 8,
+    rowSize: 8,
+    rowMin: 12,
+    tableSize: 8,
+    codeSize: 7,
+    rowGap: 4,
+    qrSize: 72,
+    noteSize: 7.5,
+  },
+};
+
+const colorOf = (c: LookColor, m: InvoicePdfModel) => (c === 'accent' ? m.accent : c === 'tint' ? m.tint : c);
+
+const BAND_HEIGHT = 80;
+const STRIP_HEIGHT = 32;
+
+/**
+ * The "bold" header: an accent band across the page with the title and
+ * number, the logo on a white card, and under it a tinted strip with the
+ * amount due.
+ */
+function renderHeaderBand(doc: Doc, f: Fonts, m: InvoicePdfModel, look: Look): boolean {
+  doc.rect(0, 0, doc.page.width, BAND_HEIGHT).fill(m.accent);
+  doc.rect(0, BAND_HEIGHT, doc.page.width, STRIP_HEIGHT).fill(m.tint);
+  doc.font(f.bold).fontSize(look.titleSize).fillColor('#ffffff').text(m.title, 50, 22, { width: 340 });
+  doc.font(f.regular).fontSize(look.numberSize).fillColor('#ffffff').text(m.number, 50, doc.y + 2, { width: 340 });
   let hasLogo = false;
   if (m.logo) {
     try {
-      doc.image(m.logo, 395, 40, { fit: [150, 50], align: 'right' });
+      doc.roundedRect(405, 14, 140, 52, 4).fill('#ffffff');
+      doc.image(m.logo, 413, 20, { fit: [124, 40], align: 'center', valign: 'center' });
       hasLogo = true;
     } catch {
       hasLogo = false;
     }
   }
+  // What is left to pay when something is paid already, else the total.
+  const due = m.totals.paid ? { label: m.labels.remaining, amount: m.totals.paid.remaining } : { label: m.totals.label, amount: m.totals.amount };
+  const bilingual = due.label.includes(BILINGUAL_SEPARATOR);
+  doc
+    .font(f.bold)
+    .fontSize(bilingual ? 8 : 10)
+    .fillColor(m.accent)
+    .text(stacked(due.label), 50, BAND_HEIGHT + (bilingual ? 7 : 11), { width: 240 });
+  doc.fontSize(16).text(due.amount, 295, BAND_HEIGHT + 8, { width: 250, align: 'right' });
+  return hasLogo;
+}
+
+function renderHeader(doc: Doc, f: Fonts, m: InvoicePdfModel, look: Look): void {
+  let hasLogo = false;
+  if (look.headerBand) {
+    hasLogo = renderHeaderBand(doc, f, m, look);
+  } else {
+    doc
+      .font(f.bold)
+      .fontSize(look.titleSize)
+      .fillColor(colorOf(look.titleColor, m))
+      .text(m.title, 50, 50, ...(look.titleSpacing ? [{ characterSpacing: look.titleSpacing }] : []));
+    doc.font(f.regular).fontSize(look.numberSize).fillColor('black').text(m.number, 50, doc.y + 2);
+
+    // Company logo, top right (idea from faktorio, MIT © Jiri Spac). A broken
+    // image must never block the invoice, so failures just skip it.
+    if (m.logo) {
+      try {
+        doc.image(m.logo, 395, look.logo.y, { fit: look.logo.fit, align: 'right' });
+        hasLogo = true;
+      } catch {
+        hasLogo = false;
+      }
+    }
+  }
   if (m.stamp) {
-    doc.font(f.bold).fontSize(14).fillColor(m.stamp.color).text(m.stamp.text, 350, hasLogo ? 88 : 56, { width: 200, align: 'right' });
+    doc
+      .font(f.bold)
+      .fontSize(look.stamp.size)
+      .fillColor(m.stamp.color)
+      .text(m.stamp.text, 350, hasLogo ? look.stamp.yWithLogo : look.stamp.y, { width: 200, align: 'right' });
+  }
+  if (look.doubleRule) {
+    doc.save().lineWidth(0.5).strokeColor(m.accent);
+    doc.moveTo(50, look.partyTop - 12).lineTo(545, look.partyTop - 12).stroke();
+    doc.moveTo(50, look.partyTop - 9.5).lineTo(545, look.partyTop - 9.5).stroke();
+    doc.restore();
   }
 
-  const startY = 105;
+  const startY = look.partyTop;
   const right = 310;
   const party = (label: string, p: InvoicePdfParty, x: number) => {
-    doc.font(f.bold).fontSize(8).fillColor(MUTED).text(label.toUpperCase(), x, startY);
-    doc.font(f.bold).fontSize(10).fillColor('black').text(p.name, x, doc.y + 2, { width: 240 });
-    doc.font(f.regular).fontSize(9);
+    doc.font(f.bold).fontSize(8).fillColor(colorOf(look.partyLabel, m)).text(label.toUpperCase(), x, startY);
+    doc.font(f.bold).fontSize(look.partyNameSize).fillColor('black').text(p.name, x, doc.y + 2, { width: 240 });
+    doc.font(f.regular).fontSize(look.partyLineSize);
     for (const line of p.lines) {
       if (line.width) doc.text(line.text, x, doc.y, { width: line.width });
       else doc.text(line.text, x);
@@ -529,17 +723,17 @@ function renderHeader(doc: Doc, f: Fonts, m: InvoicePdfModel): void {
 
   // Dates (left) and payment details (right).
   let y = Math.max(leftEnd, rightEnd) + 18;
-  doc.moveTo(50, y - 8).lineTo(545, y - 8).strokeColor('#e5e7eb').stroke();
+  doc.moveTo(50, y - 8).lineTo(545, y - 8).strokeColor(colorOf(look.rowRule, m)).stroke();
   const rows = Math.max(m.rows.left.length, m.rows.right.length);
   for (let i = 0; i < rows; i++) {
     // A long IBAN or custom-field value wraps, so the row grows to its tallest cell.
-    let height = 14;
+    let height = look.rowMin;
     for (const [x, row] of [
       [50, m.rows.left[i]],
       [right, m.rows.right[i]],
     ] as const) {
       if (!row) continue;
-      doc.font(f.regular).fontSize(9).fillColor(MUTED).text(row[0], x, y, { width: 105 });
+      doc.font(f.regular).fontSize(look.rowSize).fillColor(MUTED).text(row[0], x, y, { width: 105 });
       const labelHeight = doc.heightOfString(row[0], { width: 105 });
       doc.font(f.bold).fillColor('black').text(row[1], x + 105, y, { width: 135 });
       height = Math.max(height, labelHeight + 3, doc.heightOfString(row[1], { width: 135 }) + 3);
@@ -550,7 +744,7 @@ function renderHeader(doc: Doc, f: Fonts, m: InvoicePdfModel): void {
   doc.x = 50;
 }
 
-function renderLineItemsTable(doc: Doc, f: Fonts, m: InvoicePdfModel): void {
+function renderLineItemsTable(doc: Doc, f: Fonts, m: InvoicePdfModel, look: Look): void {
   const { showVat, lumpSum, hasDiscount, items } = m.table;
   const t = m.labels;
   // Without the VAT column the description takes its 40pt, without quantity and unit price all the room.
@@ -566,9 +760,17 @@ function renderLineItemsTable(doc: Doc, f: Fonts, m: InvoicePdfModel): void {
 
   // Bilingual labels go on two lines, so the header band grows.
   const twoLine = t.description.includes(BILINGUAL_SEPARATOR);
+  const head = look.tableHead;
   const header = (top: number) => {
-    doc.rect(50, top - 4, 495, twoLine ? 27 : 18).fill('#f3f4f6');
-    doc.font(f.bold).fontSize(8).fillColor(MUTED);
+    const height = twoLine ? 27 : 18;
+    if (head.fill) doc.rect(50, top - 4, 495, height).fill(colorOf(head.fill, m));
+    if (head.rules) {
+      doc.save().lineWidth(0.6).strokeColor(colorOf(head.rules, m));
+      doc.moveTo(50, top - 4).lineTo(545, top - 4).stroke();
+      doc.moveTo(50, top - 4 + height).lineTo(545, top - 4 + height).stroke();
+      doc.restore();
+    }
+    doc.font(f.bold).fontSize(8).fillColor(colorOf(head.text, m));
     doc.text(stacked(t.description), columns.description.x + 4, top);
     if (!lumpSum) {
       doc.text(stacked(t.quantity), columns.quantity.x, top, { width: columns.quantity.width, align: 'right' });
@@ -581,18 +783,18 @@ function renderLineItemsTable(doc: Doc, f: Fonts, m: InvoicePdfModel): void {
   };
 
   let y = header(doc.y + 4);
-  doc.font(f.regular).fontSize(9).fillColor('black');
+  doc.font(f.regular).fontSize(look.tableSize).fillColor('black');
   for (const item of items) {
     const descHeight = doc.heightOfString(item.description, { width: columns.description.width - 4 }) + (item.code ? 10 : 0);
     if (y + descHeight > 760) {
       doc.addPage();
       y = header(60);
-      doc.font(f.regular).fontSize(9).fillColor('black');
+      doc.font(f.regular).fontSize(look.tableSize).fillColor('black');
     }
     doc.text(item.description, columns.description.x + 4, y, { width: columns.description.width - 4 });
     if (item.code) {
-      doc.fontSize(7.5).fillColor(MUTED).text(item.code, columns.description.x + 4, doc.y, { width: columns.description.width - 4 });
-      doc.fontSize(9).fillColor('black');
+      doc.fontSize(look.codeSize).fillColor(MUTED).text(item.code, columns.description.x + 4, doc.y, { width: columns.description.width - 4 });
+      doc.fontSize(look.tableSize).fillColor('black');
     }
     if (!lumpSum) {
       doc.text(item.quantity, columns.quantity.x, y, { width: columns.quantity.width, align: 'right' });
@@ -601,13 +803,13 @@ function renderLineItemsTable(doc: Doc, f: Fonts, m: InvoicePdfModel): void {
     if (hasDiscount) doc.text(item.discount, columns.discount.x, y, { width: columns.discount.width, align: 'right' });
     if (showVat) doc.text(item.vatRate, columns.vatRate.x, y, { width: columns.vatRate.width, align: 'right' });
     doc.text(item.total, columns.lineTotal.x, y, { width: columns.lineTotal.width - 4, align: 'right' });
-    y += Math.max(descHeight, 11) + 7;
-    doc.moveTo(50, y - 4).lineTo(545, y - 4).strokeColor('#f3f4f6').stroke();
+    y += Math.max(descHeight, look.tableSize + 2) + look.rowGap;
+    doc.moveTo(50, y - 4).lineTo(545, y - 4).strokeColor(look.rowRuleColor).stroke();
   }
   doc.y = y + 6;
 }
 
-function renderTotals(doc: Doc, f: Fonts, m: InvoicePdfModel): number {
+function renderTotals(doc: Doc, f: Fonts, m: InvoicePdfModel, look: Look): number {
   const t = m.labels;
   const totals = m.totals;
   if (doc.y > 650) doc.addPage();
@@ -634,13 +836,18 @@ function renderTotals(doc: Doc, f: Fonts, m: InvoicePdfModel): number {
     y += height;
   }
   y += 6;
-  doc.rect(x, y - 4, 245, 26).fill(m.tint);
+  // The classic tint box first: its calls are the ones the layout always made.
+  if (look.total === 'tint') doc.rect(x, y - 4, 245, 26).fill(m.tint);
+  else if (look.total === 'solid') doc.rect(x, y - 4, 245, 26).fill(m.accent);
+  else if (look.total === 'outline') doc.save().lineWidth(0.75).rect(x, y - 4, 245, 26).strokeColor(m.accent).stroke().restore();
+  else doc.save().lineWidth(1.5).moveTo(x, y - 4).lineTo(x + 245, y - 4).strokeColor(m.accent).stroke().restore();
   const bilingual = totals.label.includes(BILINGUAL_SEPARATOR);
   doc
     .font(f.bold)
     .fontSize(bilingual ? 8.5 : 12)
-    .fillColor(m.accent)
+    .fillColor(look.total === 'solid' ? '#ffffff' : look.total === 'line' ? 'black' : m.accent)
     .text(stacked(totals.label), x + 8, bilingual ? y - 1 : y + 3, { width: 120 });
+  if (look.total === 'line') doc.fillColor(m.accent);
   doc.fontSize(12).text(totals.amount, x + 110, y + 3, { width: 127, align: 'right' });
   doc.fillColor('black');
   y += 34;
@@ -673,11 +880,11 @@ function renderTotals(doc: Doc, f: Fonts, m: InvoicePdfModel): number {
  * block and level with its top (`top`). The rows stack label over value so
  * they fit beside the code without making the block taller than the code.
  */
-function renderPaymentBlock(doc: Doc, f: Fonts, payment: InvoicePdfModel['payment'], top: number): void {
+function renderPaymentBlock(doc: Doc, f: Fonts, payment: InvoicePdfModel['payment'], top: number, look: Look): void {
   const codes = [payment.qr, payment.linkQr].filter((code) => code !== null);
   const rows = payment.rows;
   if (!rows.length && !codes.length) return;
-  const size = 90;
+  const size = look.qrSize;
   codes.forEach((code, i) => {
     const cx = 50 + i * (size + 15);
     doc.font(f.bold).fontSize(8).fillColor(MUTED).text(code.label, cx, top, { width: codes.length > 1 ? size + 10 : 240, lineBreak: false });
@@ -703,7 +910,7 @@ function renderPaymentBlock(doc: Doc, f: Fonts, payment: InvoicePdfModel['paymen
   doc.y = Math.max(doc.y, y, codes.length ? top + 12 + size + 8 : top);
 }
 
-function renderFooterNotes(doc: Doc, f: Fonts, m: InvoicePdfModel, fill: (text: string | null) => string | null): void {
+function renderFooterNotes(doc: Doc, f: Fonts, m: InvoicePdfModel, fill: (text: string | null) => string | null, look: Look): void {
   const n = m.notes;
   const notes = [
     n.reducedRate ?? null,
@@ -715,10 +922,20 @@ function renderFooterNotes(doc: Doc, f: Fonts, m: InvoicePdfModel, fill: (text: 
   ].filter((note): note is string => !!note);
   if (notes.length === 0) return;
   doc.moveDown(1);
-  doc.font(f.regular).fontSize(8.5).fillColor(MUTED);
+  doc.font(f.regular).fontSize(look.noteSize).fillColor(MUTED);
   for (const note of notes) {
     doc.text(note, 50, doc.y, { width: 495 });
     doc.moveDown(0.4);
+  }
+  doc.fillColor('black');
+}
+
+/** The "modern" band down the left edge of every page; it stops above a Swiss QR-bill, which must stay clear. */
+function drawSideBand(doc: Doc, accent: string, slipPage: number | null): void {
+  const range = doc.bufferedPageRange();
+  for (let i = range.start; i < range.start + range.count; i++) {
+    doc.switchToPage(i);
+    doc.rect(0, 0, 16, i === slipPage ? doc.page.height - SLIP_HEIGHT : doc.page.height).fill(accent);
   }
   doc.fillColor('black');
 }
