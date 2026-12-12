@@ -73,7 +73,7 @@ export default async function WelcomePage() {
     return (
       <WelcomeSetup
         initialModules={modules}
-        company={{ ico: tenant?.ico ?? '', vatPayer: tenant?.dicVatPayer ?? false, country: taxCountryOf(tenant), countryLocked: tenant?.countryLocked ?? false }}
+        company={{ ico: tenant?.ico ?? '', name: tenant?.legalName || tenant?.companyName || '', vatPayer: tenant?.dicVatPayer ?? false, country: taxCountryOf(tenant), countryLocked: tenant?.countryLocked ?? false }}
         countries={countries}
         suggestedCountry={suggestedCountry}
         importApps={switchBrandsFor(locale)}

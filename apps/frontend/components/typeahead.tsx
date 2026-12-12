@@ -51,7 +51,8 @@ export function Typeahead<T>({
   inputClassName,
   ariaLabel,
   emptyHint,
-  required
+  required,
+  initialOpen = false
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -71,6 +72,8 @@ export function Typeahead<T>({
   ariaLabel?: string;
   emptyHint?: ReactNode;
   required?: boolean;
+  /** Show the results for a prefilled value without waiting for focus (a suggestion the user may not notice otherwise). */
+  initialOpen?: boolean;
 }) {
   const listId = useId();
   const [fastGroups, setFastGroups] = useState<TypeaheadGroup<T>[]>([]);
@@ -79,7 +82,21 @@ export function Typeahead<T>({
   const groups = mergeGroups([...fastGroups, ...moreGroups.flatMap((g) => g ?? [])]);
   const pendingMore = moreGroups.findIndex((g) => g === undefined);
   const loadingMore = pendingMore >= 0;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
+  // Opened without focus: shows only real hits (no "nothing found" or spinner) and
+  // closes on a click elsewhere, since the input's blur never fires.
+  const [unfocused, setUnfocused] = useState(initialOpen);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!unfocused) return;
+    const close = (event: PointerEvent) => {
+      if (box.current?.contains(event.target as Node)) return;
+      setUnfocused(false);
+      setOpen(false);
+    };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [unfocused]);
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(0);
   // Bumped per lookup, so a changed refreshKey also drops answers for the same text.
@@ -142,11 +159,11 @@ export function Typeahead<T>({
 
   const busy = loading || loadingMore;
   const moreHint = Array.isArray(moreLoadingHint) ? moreLoadingHint[pendingMore] : moreLoadingHint;
-  const showList = open && value.trim().length >= minChars && (flat.length > 0 || (busy && moreHint) || (!busy && emptyHint));
+  const showList = open && value.trim().length >= minChars && (flat.length > 0 || (!unfocused && ((busy && moreHint) || (!busy && emptyHint))));
   let index = -1;
 
   return (
-    <div className={cn('relative', className)}>
+    <div ref={box} className={cn('relative', className)}>
       <input
         type="text"
         role="combobox"
@@ -163,7 +180,10 @@ export function Typeahead<T>({
           onChange(event.target.value);
           setOpen(true);
         }}
-        onFocus={() => setOpen(true)}
+        onFocus={() => {
+          setUnfocused(false);
+          setOpen(true);
+        }}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         onKeyDown={(event) => {
           if (!showList || flat.length === 0) return;

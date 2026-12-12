@@ -50,7 +50,8 @@ export function WelcomeSetup({
 }: {
   initialModules: ModuleSet;
   /** `country` is the tax country; locked once an invoice was issued (the backend refuses a change then). */
-  company: { ico: string; vatPayer: boolean; country: string; countryLocked: boolean };
+  /** `name`: the company name typed at signup, often the person's own name for a sole trader. */
+  company: { ico: string; name: string; vatPayer: boolean; country: string; countryLocked: boolean };
   /** "Where is your business registered?": the active countries first, the rest shown as coming soon. */
   countries: { code: string; active: boolean }[];
   /** The country the public site showed, for a company whose tax country is still unset. */
@@ -74,7 +75,10 @@ export function WelcomeSetup({
     return (code: string) => names.of(code) ?? code;
   }, [locale]);
   const canPick = (code: string) => !company.countryLocked && countries.some((c) => c.code === code && c.active);
-  const [query, setQuery] = useState(company.ico);
+  // Without an IČO the signup name goes into the register search, so a sole trader
+  // sees their own entry and picks it. Only offered: nothing is saved unless picked.
+  const nameSuggestion = !company.ico && company.name.trim().length >= 3;
+  const [query, setQuery] = useState(company.ico || (nameSuggestion ? company.name.trim() : ''));
   const [registry, setRegistry] = useCompanyRegistry();
   const [picked, setPicked] = useState<AresPrefill | null>(null);
   const [vatPayer, setVatPayer] = useState(company.vatPayer);
@@ -266,6 +270,7 @@ export function WelcomeSetup({
             moreLoadingHint={tLookup('searchingSlovak')}
             getKey={(o) => `${o.addressCountry}-${o.ico || o.dic || o.regNumber || o.legalName}`}
             onPick={pick}
+            initialOpen={nameSuggestion}
             renderItem={(o) => (
               <span className="flex items-center gap-2">
                 <BadgeCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
