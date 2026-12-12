@@ -14,6 +14,7 @@ import { Link } from '@/i18n/navigation';
  */
 export function GuestAccountCta() {
   const t = useTranslations('guestInvoice.account');
+  const th = useTranslations('guestHistory');
   const { status } = useSession();
 
   // While the session loads (and in the static HTML) the visitor's line shows: most people here have no
@@ -42,6 +43,11 @@ export function GuestAccountCta() {
       {' · '}
       <Link href="/login" className="font-semibold text-primary hover:underline">
         {t('login')}
+      </Link>
+      {/* Always shown, not only once something was downloaded: it tells a newcomer the invoices can be found again. */}
+      {' · '}
+      <Link href="/create-invoice/my-invoices" className="font-semibold text-primary hover:underline">
+        {th('link')}
       </Link>
     </p>
   );
