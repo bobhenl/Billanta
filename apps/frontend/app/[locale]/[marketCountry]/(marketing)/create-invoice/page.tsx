@@ -55,7 +55,7 @@ export default async function GuestInvoicePage({ params }: { params: Promise<{ l
   ];
 
   return (
-    <section className="container max-w-5xl py-10 sm:py-14">
+    <section className="container max-w-5xl py-10 sm:py-14 lg:max-w-7xl">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('heading')}</h1>
       <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:text-lg">{t('lead')}</p>

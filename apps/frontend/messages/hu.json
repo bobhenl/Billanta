@@ -18375,5 +18375,57 @@
       "confirm": "Csere"
     },
     "link": "Saját számláim ebben a böngészőben"
+  },
+  "invoiceLook": {
+    "title": "Számla megjelenése",
+    "lead": "A PDF sablonja, színe és betűtípusa. Az előnézet azonnal frissül.",
+    "template": "Sablon",
+    "templates": {
+      "classic": {
+        "name": "Klasszikus",
+        "hint": "A megszokott elrendezés színes címmel és összegdobozzal."
+      },
+      "modern": {
+        "name": "Modern",
+        "hint": "Színes oldalsáv és árnyalt táblázatfejléc."
+      },
+      "minimal": {
+        "name": "Minimalista",
+        "hint": "Fekete-fehér, csak vékony vonalak, kitöltés nélkül."
+      },
+      "elegant": {
+        "name": "Elegáns",
+        "hint": "Dupla vékony vonalak és keretezett összeg. Talpas betűhöz illik."
+      },
+      "bold": {
+        "name": "Hangsúlyos",
+        "hint": "Teljes szélességű színes sáv fehér címmel és a fizetendő összeggel."
+      },
+      "compact": {
+        "name": "Tömör",
+        "hint": "Kisebb betű és sűrűbb sorok, több tétel egy oldalon."
+      }
+    },
+    "accent": "Szín",
+    "customAccent": "Saját szín",
+    "hex": "Színkód (hex)",
+    "adjusted": "Az olvashatóság miatt a színt {color} árnyalatra sötétítettük.",
+    "font": "Betűtípus",
+    "fonts": {
+      "sans": "Talp nélküli",
+      "serif": "Talpas",
+      "mono": "Fix szélességű"
+    },
+    "fontSample": "Számla 2026",
+    "preview": {
+      "title": "Előnézet",
+      "open": "Előnézet",
+      "close": "Előnézet bezárása",
+      "loading": "Előnézet készül…",
+      "failed": "Az előnézetet nem sikerült megrajzolni. A letölthető PDF-et a szerver készíti, mint eddig.",
+      "rateLimited": "Túl sok előnézet rövid idő alatt. Várjon egy kicsit, a letöltés továbbra is működik.",
+      "empty": "Az előnézet akkor jelenik meg, ha kitölti az eladót, a vevőt és legalább egy tételt.",
+      "page": "Oldal"
+    }
   }
 }

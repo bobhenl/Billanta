@@ -21964,5 +21964,57 @@
       "confirm": "Replace"
     },
     "link": "My invoices in this browser"
+  },
+  "invoiceLook": {
+    "title": "Invoice look",
+    "lead": "Template, colour and font of the PDF. The preview redraws right away.",
+    "template": "Template",
+    "templates": {
+      "classic": {
+        "name": "Classic",
+        "hint": "Today's layout with a coloured title and an amount box."
+      },
+      "modern": {
+        "name": "Modern",
+        "hint": "A coloured side band and a tinted table header."
+      },
+      "minimal": {
+        "name": "Minimal",
+        "hint": "Black and white, thin rules only, no fills."
+      },
+      "elegant": {
+        "name": "Elegant",
+        "hint": "Double hairlines and an outlined total. Suits the serif font."
+      },
+      "bold": {
+        "name": "Bold",
+        "hint": "A full-width colour band with a white title and the amount due."
+      },
+      "compact": {
+        "name": "Compact",
+        "hint": "Smaller type and tighter rows, more items per page."
+      }
+    },
+    "accent": "Colour",
+    "customAccent": "Custom colour",
+    "hex": "Colour code (hex)",
+    "adjusted": "We darkened the colour to {color} so it stays readable.",
+    "font": "Font",
+    "fonts": {
+      "sans": "Sans serif",
+      "serif": "Serif",
+      "mono": "Monospace"
+    },
+    "fontSample": "Invoice 2026",
+    "preview": {
+      "title": "Preview",
+      "open": "Preview",
+      "close": "Close preview",
+      "loading": "Drawing the preview…",
+      "failed": "The preview could not be drawn. The download is still made on the server as before.",
+      "rateLimited": "Too many previews in a short time. Wait a moment; downloading still works.",
+      "empty": "The preview appears once you fill in the supplier, the customer and at least one item.",
+      "page": "Page"
+    }
   }
 }

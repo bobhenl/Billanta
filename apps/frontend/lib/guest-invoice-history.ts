@@ -1,4 +1,5 @@
 import { GUEST_HISTORY_KEY, nextGuestNumber, readGuestInvoices, type GuestInvoiceBody } from './guest-invoices';
+import { lookFrom, type InvoiceLook } from './invoice-look';
 
 /**
  * The "my invoices in this browser" page on /create-invoice/my-invoices: a
@@ -51,6 +52,8 @@ export type GuestFormDraft = {
   issueDate: string;
   taxableSupplyDate: string;
   dueDate: string;
+  /** The invoice look; older drafts have none and get the default. */
+  look?: InvoiceLook;
 };
 
 type StoredItem = { description?: unknown; quantity?: unknown; unit?: unknown; unitPrice?: unknown; vatRate?: unknown };
@@ -197,7 +200,9 @@ export function templateDraft(
     invoiceNumber: (last && nextGuestNumber(last)) || `${today.slice(0, 4)}0001`,
     issueDate: today,
     taxableSupplyDate: today,
-    dueDate: Number.isFinite(term) ? addDays(today, Math.max(0, Math.min(365, term))) : ''
+    dueDate: Number.isFinite(term) ? addDays(today, Math.max(0, Math.min(365, term))) : '',
+    // The next invoice looks like the one it was made from.
+    look: lookFrom(body.style)
   };
 }
 

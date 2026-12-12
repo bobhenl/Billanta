@@ -19168,5 +19168,57 @@
       "confirm": "Ersätt"
     },
     "link": "Mina fakturor i den här webbläsaren"
+  },
+  "invoiceLook": {
+    "title": "Fakturans utseende",
+    "lead": "Mall, färg och typsnitt för pdf:en. Förhandsvisningen uppdateras direkt.",
+    "template": "Mall",
+    "templates": {
+      "classic": {
+        "name": "Klassisk",
+        "hint": "Den vanliga layouten med färgad rubrik och beloppsruta."
+      },
+      "modern": {
+        "name": "Modern",
+        "hint": "Färgat sidoband och tonat tabellhuvud."
+      },
+      "minimal": {
+        "name": "Minimal",
+        "hint": "Svartvit, bara tunna linjer, inga fyllningar."
+      },
+      "elegant": {
+        "name": "Elegant",
+        "hint": "Dubbla tunna linjer och inramat belopp. Passar seriftypsnittet."
+      },
+      "bold": {
+        "name": "Kraftfull",
+        "hint": "Färgat band över hela bredden med vit rubrik och belopp att betala."
+      },
+      "compact": {
+        "name": "Kompakt",
+        "hint": "Mindre text och tätare rader, fler rader per sida."
+      }
+    },
+    "accent": "Färg",
+    "customAccent": "Egen färg",
+    "hex": "Färgkod (hex)",
+    "adjusted": "Vi gjorde färgen mörkare, {color}, så att den går att läsa.",
+    "font": "Typsnitt",
+    "fonts": {
+      "sans": "Sans serif",
+      "serif": "Serif",
+      "mono": "Monospace"
+    },
+    "fontSample": "Faktura 2026",
+    "preview": {
+      "title": "Förhandsvisning",
+      "open": "Förhandsvisa",
+      "close": "Stäng förhandsvisning",
+      "loading": "Skapar förhandsvisning…",
+      "failed": "Förhandsvisningen kunde inte skapas. Nedladdningen görs på servern som tidigare.",
+      "rateLimited": "För många förhandsvisningar på kort tid. Vänta en stund, nedladdning fungerar fortfarande.",
+      "empty": "Förhandsvisningen visas när du har fyllt i leverantör, kund och minst en rad.",
+      "page": "Sida"
+    }
   }
 }

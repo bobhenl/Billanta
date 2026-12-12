@@ -19250,5 +19250,57 @@
       "confirm": "Erstat"
     },
     "link": "Mine fakturaer i denne browser"
+  },
+  "invoiceLook": {
+    "title": "Fakturaens udseende",
+    "lead": "Skabelon, farve og skrifttype for pdf'en. Eksemplet opdateres med det samme.",
+    "template": "Skabelon",
+    "templates": {
+      "classic": {
+        "name": "Klassisk",
+        "hint": "Det kendte layout med farvet titel og beløbsboks."
+      },
+      "modern": {
+        "name": "Moderne",
+        "hint": "Farvet sidebånd og tonet tabelhoved."
+      },
+      "minimal": {
+        "name": "Minimal",
+        "hint": "Sort-hvid, kun tynde streger, ingen udfyldning."
+      },
+      "elegant": {
+        "name": "Elegant",
+        "hint": "Dobbelte tynde streger og indrammet beløb. Passer til serif-skriften."
+      },
+      "bold": {
+        "name": "Markant",
+        "hint": "Farvet bånd i hele bredden med hvid titel og skyldigt beløb."
+      },
+      "compact": {
+        "name": "Kompakt",
+        "hint": "Mindre tekst og tættere linjer, flere poster pr. side."
+      }
+    },
+    "accent": "Farve",
+    "customAccent": "Egen farve",
+    "hex": "Farvekode (hex)",
+    "adjusted": "Vi har gjort farven mørkere, {color}, så den kan læses.",
+    "font": "Skrifttype",
+    "fonts": {
+      "sans": "Sans serif",
+      "serif": "Serif",
+      "mono": "Monospace"
+    },
+    "fontSample": "Faktura 2026",
+    "preview": {
+      "title": "Eksempel",
+      "open": "Vis eksempel",
+      "close": "Luk eksempel",
+      "loading": "Laver eksempel…",
+      "failed": "Eksemplet kunne ikke vises. Download laves på serveren som før.",
+      "rateLimited": "For mange eksempler på kort tid. Vent lidt; download virker stadig.",
+      "empty": "Eksemplet vises, når du har udfyldt leverandør, kunde og mindst én post.",
+      "page": "Side"
+    }
   }
 }

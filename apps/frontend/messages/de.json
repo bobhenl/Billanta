@@ -18690,5 +18690,57 @@
       "confirm": "Ersetzen"
     },
     "link": "Meine Rechnungen in diesem Browser"
+  },
+  "invoiceLook": {
+    "title": "Rechnungsdesign",
+    "lead": "Vorlage, Farbe und Schrift des PDFs. Die Vorschau aktualisiert sich sofort.",
+    "template": "Vorlage",
+    "templates": {
+      "classic": {
+        "name": "Klassisch",
+        "hint": "Das bisherige Layout mit farbigem Titel und Betragskasten."
+      },
+      "modern": {
+        "name": "Modern",
+        "hint": "Farbiger Seitenstreifen und getönter Tabellenkopf."
+      },
+      "minimal": {
+        "name": "Minimal",
+        "hint": "Schwarzweiß, nur dünne Linien, keine Flächen."
+      },
+      "elegant": {
+        "name": "Elegant",
+        "hint": "Doppelte feine Linien und umrandeter Betrag. Passt zur Serifenschrift."
+      },
+      "bold": {
+        "name": "Kräftig",
+        "hint": "Farbiges Band über die ganze Breite mit weißem Titel und offenem Betrag."
+      },
+      "compact": {
+        "name": "Kompakt",
+        "hint": "Kleinere Schrift und engere Zeilen, mehr Positionen pro Seite."
+      }
+    },
+    "accent": "Farbe",
+    "customAccent": "Eigene Farbe",
+    "hex": "Farbcode (Hex)",
+    "adjusted": "Wir haben die Farbe für bessere Lesbarkeit auf {color} abgedunkelt.",
+    "font": "Schrift",
+    "fonts": {
+      "sans": "Serifenlos",
+      "serif": "Serif",
+      "mono": "Monospace"
+    },
+    "fontSample": "Rechnung 2026",
+    "preview": {
+      "title": "Vorschau",
+      "open": "Vorschau",
+      "close": "Vorschau schließen",
+      "loading": "Vorschau wird erstellt…",
+      "failed": "Die Vorschau konnte nicht erstellt werden. Der Download wird wie bisher auf dem Server erzeugt.",
+      "rateLimited": "Zu viele Vorschauen in kurzer Zeit. Bitte kurz warten, der Download funktioniert weiter.",
+      "empty": "Die Vorschau erscheint, sobald Lieferant, Kunde und mindestens eine Position ausgefüllt sind.",
+      "page": "Seite"
+    }
   }
 }

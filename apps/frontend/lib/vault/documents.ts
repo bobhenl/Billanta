@@ -7,7 +7,6 @@ import {
   isSealed,
   open,
   openInvoicePdfModel,
-  renderInvoicePdf,
   renderTaxReturnPdf,
   type InvoicePdfModel,
   type TaxReturnReport,
@@ -16,6 +15,7 @@ import {
   type VaultKey
 } from '@faktur/cz-compliance';
 import { openPaymentWith, sealedQrPng } from './amounts';
+import { drawInvoicePdf, pdfFonts } from '@/lib/pdf-draw';
 
 /**
  * Důvěrný režim: the PDF and ISDOC of a sealed invoice are made here, in the
@@ -41,44 +41,6 @@ async function getJson<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-type Fonts = { regular: ArrayBuffer; bold: ArrayBuffer; fallback?: { regular: ArrayBuffer; bold: ArrayBuffer } };
-const fontLoads = new Map<string, Promise<Fonts | null>>();
-
-function fontPair(base: string, script?: string | null): Promise<{ regular: ArrayBuffer; bold: ArrayBuffer }> {
-  const query = script ? `?script=${encodeURIComponent(script)}` : '';
-  return Promise.all(
-    (['regular', 'bold'] as const).map((weight) =>
-      fetch(`${base}/${weight}${query}`).then((r) => {
-        if (!r.ok) throw new Error('font');
-        return r.arrayBuffer();
-      })
-    )
-  ).then(([regular, bold]) => ({ regular: regular!, bold: bold! }));
-}
-
-/**
- * DejaVu Sans, as on the server's PDFs; without it Czech letters would be
- * missing. A Japanese or Thai document (`model.fontScript`) loads that
- * script's font, with DejaVu behind it for what the script font lacks. The
- * dashboard loads them through the session proxy, the client's public page
- * through `/api/public/pdf-fonts`.
- */
-function pdfFonts(base = '/api/files/invoices/pdf-fonts', script?: string | null) {
-  const key = `${base}|${script ?? ''}`;
-  const cached = fontLoads.get(key);
-  if (cached) return cached;
-  const load: Promise<Fonts | null> = (
-    script
-      ? Promise.all([fontPair(base, script), fontPair(base)]).then(([own, fallback]) => ({ ...own, fallback }))
-      : fontPair(base)
-  ).catch(() => {
-    fontLoads.delete(key);
-    return null;
-  });
-  fontLoads.set(key, load);
-  return load;
-}
-
 /**
  * Category "amounts": the real numbers into the model, from the item
  * envelopes `openItem` opens (the vault key, or the client's link key).
@@ -92,11 +54,7 @@ async function withAmounts(model: InvoicePdfModel, openItem: (cipher: string) =>
   return (await fillSealedPdfAmounts(model, items, sealedQrPng, payments)).model;
 }
 
-async function drawPdf(model: InvoicePdfModel, fontBase?: string): Promise<Uint8Array> {
-  // pdfkit is large; only someone downloading a sealed invoice loads it.
-  const [{ default: PDFDocument }, f] = await Promise.all([import('pdfkit/js/pdfkit.standalone'), pdfFonts(fontBase, model.fontScript)]);
-  return renderInvoicePdf(PDFDocument, model, f);
-}
+const drawPdf = drawInvoicePdf;
 
 /** The tax-return basis as a PDF, drawn here when its income includes sealed amounts. */
 export async function drawTaxReturnPdf(report: TaxReturnReport): Promise<Blob> {

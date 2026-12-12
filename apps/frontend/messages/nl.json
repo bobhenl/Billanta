@@ -18446,5 +18446,57 @@
       "confirm": "Vervangen"
     },
     "link": "Mijn facturen in deze browser"
+  },
+  "invoiceLook": {
+    "title": "Uiterlijk van de factuur",
+    "lead": "Sjabloon, kleur en lettertype van de pdf. De voorbeeldweergave wordt meteen bijgewerkt.",
+    "template": "Sjabloon",
+    "templates": {
+      "classic": {
+        "name": "Klassiek",
+        "hint": "De bekende opmaak met gekleurde titel en bedragkader."
+      },
+      "modern": {
+        "name": "Modern",
+        "hint": "Gekleurde zijband en getinte tabelkop."
+      },
+      "minimal": {
+        "name": "Minimaal",
+        "hint": "Zwart-wit, alleen dunne lijnen, geen vlakken."
+      },
+      "elegant": {
+        "name": "Elegant",
+        "hint": "Dubbele dunne lijnen en omkaderd bedrag. Past bij de schreefletter."
+      },
+      "bold": {
+        "name": "Opvallend",
+        "hint": "Gekleurde band over de hele breedte met witte titel en openstaand bedrag."
+      },
+      "compact": {
+        "name": "Compact",
+        "hint": "Kleinere letters en strakkere regels, meer posten per pagina."
+      }
+    },
+    "accent": "Kleur",
+    "customAccent": "Eigen kleur",
+    "hex": "Kleurcode (hex)",
+    "adjusted": "We hebben de kleur verdonkerd tot {color} zodat hij leesbaar blijft.",
+    "font": "Lettertype",
+    "fonts": {
+      "sans": "Schreefloos",
+      "serif": "Schreef",
+      "mono": "Monospace"
+    },
+    "fontSample": "Factuur 2026",
+    "preview": {
+      "title": "Voorbeeld",
+      "open": "Voorbeeld",
+      "close": "Voorbeeld sluiten",
+      "loading": "Voorbeeld wordt gemaakt…",
+      "failed": "Het voorbeeld kon niet worden gemaakt. De download wordt zoals voorheen op de server gemaakt.",
+      "rateLimited": "Te veel voorbeelden in korte tijd. Wacht even; downloaden werkt nog steeds.",
+      "empty": "Het voorbeeld verschijnt zodra leverancier, klant en minstens één post zijn ingevuld.",
+      "page": "Pagina"
+    }
   }
 }

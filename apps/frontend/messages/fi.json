@@ -19269,5 +19269,57 @@
       "confirm": "Korvaa"
     },
     "link": "Laskuni tässä selaimessa"
+  },
+  "invoiceLook": {
+    "title": "Laskun ulkoasu",
+    "lead": "PDF:n malli, väri ja fontti. Esikatselu päivittyy heti.",
+    "template": "Malli",
+    "templates": {
+      "classic": {
+        "name": "Klassinen",
+        "hint": "Tuttu asettelu, värillinen otsikko ja summalaatikko."
+      },
+      "modern": {
+        "name": "Moderni",
+        "hint": "Värillinen sivupalkki ja sävytetty taulukon otsikko."
+      },
+      "minimal": {
+        "name": "Minimalistinen",
+        "hint": "Mustavalkoinen, vain ohuet viivat, ei täyttöjä."
+      },
+      "elegant": {
+        "name": "Tyylikäs",
+        "hint": "Kaksinkertaiset ohuet viivat ja kehystetty summa. Sopii päätteelliseen fonttiin."
+      },
+      "bold": {
+        "name": "Näyttävä",
+        "hint": "Koko leveyden värinauha, valkoinen otsikko ja maksettava summa."
+      },
+      "compact": {
+        "name": "Tiivis",
+        "hint": "Pienempi teksti ja tiheämmät rivit, enemmän rivejä sivulle."
+      }
+    },
+    "accent": "Väri",
+    "customAccent": "Oma väri",
+    "hex": "Värikoodi (hex)",
+    "adjusted": "Tummensimme värin sävyyn {color}, jotta se pysyy luettavana.",
+    "font": "Fontti",
+    "fonts": {
+      "sans": "Päätteetön",
+      "serif": "Päätteellinen",
+      "mono": "Tasalevyinen"
+    },
+    "fontSample": "Lasku 2026",
+    "preview": {
+      "title": "Esikatselu",
+      "open": "Esikatsele",
+      "close": "Sulje esikatselu",
+      "loading": "Luodaan esikatselua…",
+      "failed": "Esikatselua ei voitu luoda. Ladattava PDF tehdään palvelimella kuten ennenkin.",
+      "rateLimited": "Liian monta esikatselua lyhyessä ajassa. Odota hetki, lataus toimii edelleen.",
+      "empty": "Esikatselu näkyy, kun olet täyttänyt myyjän, asiakkaan ja vähintään yhden rivin.",
+      "page": "Sivu"
+    }
   }
 }

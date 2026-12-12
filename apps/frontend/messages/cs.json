@@ -21964,5 +21964,57 @@
       "confirm": "Nahradit"
     },
     "link": "Moje faktury v tomto prohlížeči"
+  },
+  "invoiceLook": {
+    "title": "Vzhled faktury",
+    "lead": "Šablona, barva a písmo PDF. Náhled se hned překreslí.",
+    "template": "Šablona",
+    "templates": {
+      "classic": {
+        "name": "Klasická",
+        "hint": "Dnešní rozvržení, barevný nadpis a rámeček s částkou."
+      },
+      "modern": {
+        "name": "Moderní",
+        "hint": "Barevný pruh po straně, podbarvená hlavička tabulky."
+      },
+      "minimal": {
+        "name": "Minimalistická",
+        "hint": "Černobílá, jen tenké linky, žádné výplně."
+      },
+      "elegant": {
+        "name": "Elegantní",
+        "hint": "Dvojité jemné linky a orámovaná částka. Sluší patkovému písmu."
+      },
+      "bold": {
+        "name": "Výrazná",
+        "hint": "Barevný pruh přes celou šířku s bílým nadpisem a částkou k úhradě."
+      },
+      "compact": {
+        "name": "Úsporná",
+        "hint": "Menší písmo a hustší řádky, víc položek na stránku."
+      }
+    },
+    "accent": "Barva",
+    "customAccent": "Vlastní barva",
+    "hex": "Kód barvy (hex)",
+    "adjusted": "Barvu jsme kvůli čitelnosti ztmavili na {color}.",
+    "font": "Písmo",
+    "fonts": {
+      "sans": "Bezpatkové",
+      "serif": "Patkové",
+      "mono": "Neproporcionální"
+    },
+    "fontSample": "Faktura 2026",
+    "preview": {
+      "title": "Náhled",
+      "open": "Náhled",
+      "close": "Zavřít náhled",
+      "loading": "Kreslím náhled…",
+      "failed": "Náhled se nepodařilo vykreslit. PDF ke stažení vytvoříme na serveru jako dřív.",
+      "rateLimited": "Příliš mnoho náhledů za krátkou dobu. Chvíli počkejte, stažení funguje dál.",
+      "empty": "Náhled se ukáže, až vyplníte dodavatele, odběratele a aspoň jednu položku.",
+      "page": "Strana"
+    }
   }
 }

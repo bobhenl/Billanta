@@ -110,6 +110,13 @@ describe('the list', () => {
     assert.equal(guestInvoiceTotal(invoice('1', { vatPayer: false })), 250);
   });
 
+  it('keeps the invoice look for a re-download and for the next invoice made from it', () => {
+    const style = { template: 'elegant', font: 'serif', accent: '#7c3aed' };
+    assert.deepEqual(guestPdfBody(invoice('1', { style })).style, style);
+    assert.deepEqual(templateDraft(invoice('1', { style }), { ...options, history: [] }).look, style);
+    assert.deepEqual(templateDraft(invoice('1'), { ...options, history: [] }).look, { template: 'classic', font: 'sans', accent: '#4f46e5' });
+  });
+
   it('posts the kept body again without its bookkeeping and names the file like the form', () => {
     const body = guestPdfBody(invoice('FV 2026/1'));
     assert.equal('keptAt' in body, false);

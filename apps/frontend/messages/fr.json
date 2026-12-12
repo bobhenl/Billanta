@@ -18400,5 +18400,57 @@
       "confirm": "Remplacer"
     },
     "link": "Mes factures dans ce navigateur"
+  },
+  "invoiceLook": {
+    "title": "Apparence de la facture",
+    "lead": "Modèle, couleur et police du PDF. L'aperçu se met à jour aussitôt.",
+    "template": "Modèle",
+    "templates": {
+      "classic": {
+        "name": "Classique",
+        "hint": "La mise en page actuelle, avec titre coloré et encadré du montant."
+      },
+      "modern": {
+        "name": "Moderne",
+        "hint": "Bande de couleur sur le côté et en-tête de tableau teinté."
+      },
+      "minimal": {
+        "name": "Minimal",
+        "hint": "Noir et blanc, filets fins uniquement, sans aplats."
+      },
+      "elegant": {
+        "name": "Élégant",
+        "hint": "Doubles filets fins et montant encadré. Va bien avec la police à empattements."
+      },
+      "bold": {
+        "name": "Affirmé",
+        "hint": "Bandeau de couleur pleine largeur avec titre blanc et montant dû."
+      },
+      "compact": {
+        "name": "Compact",
+        "hint": "Police plus petite et lignes serrées, plus de lignes par page."
+      }
+    },
+    "accent": "Couleur",
+    "customAccent": "Couleur personnalisée",
+    "hex": "Code couleur (hex)",
+    "adjusted": "Nous avons assombri la couleur en {color} pour qu'elle reste lisible.",
+    "font": "Police",
+    "fonts": {
+      "sans": "Sans empattements",
+      "serif": "À empattements",
+      "mono": "Chasse fixe"
+    },
+    "fontSample": "Facture 2026",
+    "preview": {
+      "title": "Aperçu",
+      "open": "Aperçu",
+      "close": "Fermer l'aperçu",
+      "loading": "Création de l'aperçu…",
+      "failed": "L'aperçu n'a pas pu être affiché. Le PDF téléchargé est créé sur le serveur, comme avant.",
+      "rateLimited": "Trop d'aperçus en peu de temps. Patientez un instant, le téléchargement fonctionne toujours.",
+      "empty": "L'aperçu s'affiche dès que le fournisseur, le client et au moins une ligne sont remplis.",
+      "page": "Page"
+    }
   }
 }

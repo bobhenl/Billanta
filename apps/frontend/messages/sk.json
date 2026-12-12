@@ -21981,5 +21981,57 @@
       "confirm": "Nahradiť"
     },
     "link": "Moje faktúry v tomto prehliadači"
+  },
+  "invoiceLook": {
+    "title": "Vzhľad faktúry",
+    "lead": "Šablóna, farba a písmo PDF. Náhľad sa hneď prekreslí.",
+    "template": "Šablóna",
+    "templates": {
+      "classic": {
+        "name": "Klasická",
+        "hint": "Dnešné rozloženie, farebný nadpis a rámček so sumou."
+      },
+      "modern": {
+        "name": "Moderná",
+        "hint": "Farebný pás po boku, podfarbená hlavička tabuľky."
+      },
+      "minimal": {
+        "name": "Minimalistická",
+        "hint": "Čiernobiela, len tenké čiary, žiadne výplne."
+      },
+      "elegant": {
+        "name": "Elegantná",
+        "hint": "Dvojité jemné čiary a orámovaná suma. Hodí sa k pätkovému písmu."
+      },
+      "bold": {
+        "name": "Výrazná",
+        "hint": "Farebný pás cez celú šírku s bielym nadpisom a sumou na úhradu."
+      },
+      "compact": {
+        "name": "Úsporná",
+        "hint": "Menšie písmo a hustejšie riadky, viac položiek na stranu."
+      }
+    },
+    "accent": "Farba",
+    "customAccent": "Vlastná farba",
+    "hex": "Kód farby (hex)",
+    "adjusted": "Farbu sme kvôli čitateľnosti stmavili na {color}.",
+    "font": "Písmo",
+    "fonts": {
+      "sans": "Bezpätkové",
+      "serif": "Pätkové",
+      "mono": "Neproporcionálne"
+    },
+    "fontSample": "Faktúra 2026",
+    "preview": {
+      "title": "Náhľad",
+      "open": "Náhľad",
+      "close": "Zavrieť náhľad",
+      "loading": "Kreslím náhľad…",
+      "failed": "Náhľad sa nepodarilo vykresliť. PDF na stiahnutie vytvoríme na serveri ako doteraz.",
+      "rateLimited": "Príliš veľa náhľadov za krátky čas. Chvíľu počkajte, sťahovanie funguje ďalej.",
+      "empty": "Náhľad sa zobrazí, keď vyplníte dodávateľa, odberateľa a aspoň jednu položku.",
+      "page": "Strana"
+    }
   }
 }

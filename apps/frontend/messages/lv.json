@@ -19250,5 +19250,57 @@
       "confirm": "Aizstāt"
     },
     "link": "Mani rēķini šajā pārlūkā"
+  },
+  "invoiceLook": {
+    "title": "Rēķina izskats",
+    "lead": "PDF veidne, krāsa un fonts. Priekšskatījums atjaunojas uzreiz.",
+    "template": "Veidne",
+    "templates": {
+      "classic": {
+        "name": "Klasiska",
+        "hint": "Ierastais izkārtojums ar krāsainu virsrakstu un summas rāmi."
+      },
+      "modern": {
+        "name": "Moderna",
+        "hint": "Krāsaina sānu josla un iekrāsota tabulas galvene."
+      },
+      "minimal": {
+        "name": "Minimāla",
+        "hint": "Melnbalta, tikai plānas līnijas, bez aizpildījuma."
+      },
+      "elegant": {
+        "name": "Eleganta",
+        "hint": "Dubultas plānas līnijas un ierāmēta summa. Der serifu fontam."
+      },
+      "bold": {
+        "name": "Izteiksmīga",
+        "hint": "Krāsaina josla visā platumā ar baltu virsrakstu un apmaksājamo summu."
+      },
+      "compact": {
+        "name": "Kompakta",
+        "hint": "Mazāks teksts un blīvākas rindas, vairāk pozīciju lapā."
+      }
+    },
+    "accent": "Krāsa",
+    "customAccent": "Sava krāsa",
+    "hex": "Krāsas kods (hex)",
+    "adjusted": "Lasāmības dēļ krāsu padarījām tumšāku: {color}.",
+    "font": "Fonts",
+    "fonts": {
+      "sans": "Bez serifiem",
+      "serif": "Ar serifiem",
+      "mono": "Vienplatuma"
+    },
+    "fontSample": "Rēķins 2026",
+    "preview": {
+      "title": "Priekšskatījums",
+      "open": "Priekšskatīt",
+      "close": "Aizvērt priekšskatījumu",
+      "loading": "Veido priekšskatījumu…",
+      "failed": "Priekšskatījumu neizdevās izveidot. Lejupielādējamo PDF kā līdz šim izveido serveris.",
+      "rateLimited": "Pārāk daudz priekšskatījumu īsā laikā. Mazliet uzgaidiet, lejupielāde joprojām darbojas.",
+      "empty": "Priekšskatījums parādīsies, kad aizpildīsiet piegādātāju, klientu un vismaz vienu pozīciju.",
+      "page": "Lapa"
+    }
   }
 }

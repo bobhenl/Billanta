@@ -3,12 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BIC_BY_BANK_CODE, splitAccount } from '@/lib/bank-account-input';
 import {
+  ChevronDown,
   Download,
   Globe2,
   Loader2,
   Mic,
   MicOff,
   Minus,
+  Palette,
   Plus,
   Receipt,
   Save,
@@ -30,6 +32,9 @@ import { aiExampleFor } from '@/lib/ai-examples';
 import { guestAiBody } from '@/lib/guest-ai';
 import { countryPack, defaultCountryFor, homeCurrencyForCountry, invoiceCurrencyOptions, isLegacyCountry, localized, sampleTaxId, standardVatRate, taxIdFields, vatRatesOn } from '@faktur/cz-compliance';
 import { useOpenCountries } from '@/lib/use-open-countries';
+import { DEFAULT_LOOK, guestStyleOf, lookFrom, type InvoiceLook } from '@/lib/invoice-look';
+import { LookPicker } from '@/components/invoice-look/look-picker';
+import { GuestPreviewPanel, useGuestPreview } from './guest-preview';
 
 /**
  * "Make an invoice without an account" – everything stays in the browser
@@ -39,6 +44,11 @@ import { useOpenCountries } from '@/lib/use-open-countries';
  * block and the chosen profile are remembered in localStorage, and so is
  * each downloaded invoice (`lib/guest-invoices.ts`), so an account opened
  * later takes over the numbering and the customers.
+ *
+ * Next to the form (behind a "Náhled" button on phones) is the real PDF:
+ * the backend words the model, the browser draws it (guest-preview.tsx), and
+ * the download hands over that same file. The visitor picks the invoice
+ * look (template, colour, font) the way a company does in its settings.
  *
  * Showcase extras: a company search by name or IČO over the public
  * registers (ARES, RPO, VIES) and an AI fill from free text or voice,
@@ -78,6 +88,8 @@ type Draft = {
   issueDate: string;
   taxableSupplyDate: string;
   dueDate: string;
+  /** The invoice look; drafts from before it have none. */
+  look?: InvoiceLook;
 };
 type AiQuota = { available: boolean; limit: number; remaining: number };
 type AresPrefill = { ico: string; dic: string | null; legalName: string; addressStreet: string | null; addressCity: string | null; addressPostalCode: string | null };
@@ -186,6 +198,7 @@ export function GuestInvoiceForm({
   const t = useTranslations('guestInvoice');
   const tDemo = useTranslations('demo');
   const tHistory = useTranslations('guestHistory');
+  const tLook = useTranslations('invoiceLook');
   const locale = useLocale();
   const regionNames = useMemo(() => new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }), [locale]);
   const countryName = (code: string) => countryNames?.[code] ?? regionNames.of(code) ?? code;
@@ -227,6 +240,18 @@ export function GuestInvoiceForm({
     phone.addEventListener('change', apply);
     return () => phone.removeEventListener('change', apply);
   }, []);
+  /** Wide screen: the preview sits next to the form instead of behind a button. */
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const lg = window.matchMedia('(min-width: 1024px)');
+    const apply = () => setWide(lg.matches);
+    apply();
+    lg.addEventListener('change', apply);
+    return () => lg.removeEventListener('change', apply);
+  }, []);
+  const [look, setLook] = useState<InvoiceLook>(DEFAULT_LOOK);
+  /** The preview could not be drawn in this browser; downloads go to the server as before. */
+  const [previewOff, setPreviewOff] = useState(false);
   /** Document type, payment method and language, folded away until the visitor needs them. */
   const [moreDoc, setMoreDoc] = useState(false);
   const [moreNote, setMoreNote] = useState(false);
@@ -343,6 +368,7 @@ export function GuestInvoiceForm({
       setCustomer({ ...emptyParty, ...draft.customer });
       if (draft.items.length) setItems(draft.items);
       setNote(draft.note);
+      setLook(lookFrom(draft.look));
       // Yesterday's dates would go out on today's invoice unnoticed.
       if (draft.day === today) {
         setInvoiceNumber(draft.invoiceNumber);
@@ -375,7 +401,8 @@ export function GuestInvoiceForm({
     invoiceNumber,
     issueDate,
     taxableSupplyDate,
-    dueDate
+    dueDate,
+    look
   };
   const draftJson = JSON.stringify(draftState);
   useEffect(() => {
@@ -473,70 +500,78 @@ export function GuestInvoiceForm({
     else if (s.customer.name || s.customer.ico) setCustomer((c) => ({ ...c, name: s.customer.name ?? c.name, ico: s.customer.ico ?? c.ico }));
   }
 
+  function guestBody(): GuestInvoiceBody {
+    return {
+      country: sellerCountry,
+      language,
+      invoiceNumber: invoiceNumber.trim(),
+      issueDate,
+      taxableSupplyDate: vatPayer && taxableSupplyDate ? taxableSupplyDate : undefined,
+      dueDate: dueDate || undefined,
+      currency,
+      paymentMethod: BASE_METHODS.includes(paymentMethod) ? paymentMethod : 'other',
+      paymentMethodLabel: paymentMethod === 'other' ? paymentLabel.trim() || undefined : (METHOD_LABELS[paymentMethod]?.[language] ?? METHOD_LABELS[paymentMethod]?.cs),
+      paymentInstructions: METHODS_WITH_INSTRUCTIONS.includes(paymentMethod) ? paymentInstructions.trim() || undefined : undefined,
+      vatPayer,
+      documentType,
+      reverseCharge: vatPayer && reverseCharge,
+      relatedInvoiceNumber: documentType === 'credit_note' ? relatedInvoiceNumber.trim() : undefined,
+      supplier: pack
+        ? {
+            // A pack country has no Czech account / bank code; IBAN or the local account form instead.
+            ...supplier,
+            ico: packIdLabel('ico') ? supplier.ico : '',
+            dic: packIdLabel('dic') ? supplier.dic : '',
+            bankAccountNumber: '',
+            bankCode: '',
+            iban: paymentMethod === 'bank_transfer' && pack.payments.iban ? supplier.iban.replace(/\s/g, '') : '',
+            swift: paymentMethod === 'bank_transfer' && pack.payments.iban ? supplier.swift.trim() : '',
+            localAccount: paymentMethod === 'bank_transfer' && !pack.payments.iban ? supplier.localAccount.trim() : '',
+            taxIds: Object.fromEntries(packIds.filter((f) => f.column === 'tax_ids').map((f) => [f.key, (supplier.taxIds?.[f.key] ?? '').trim()]))
+          }
+        : {
+            ...supplier,
+            localAccount: '',
+            taxIds: undefined,
+            iban: supplier.iban.replace(/\s/g, ''),
+            // Printed only where the visitor sees the field, filled from the bank code if left empty.
+            swift: paymentMethod === 'bank_transfer' && (visible.iban || showIntl) ? supplier.swift.trim() || BIC_BY_BANK_CODE[supplier.bankCode] || '' : ''
+          },
+      customer,
+      note,
+      items: items
+        .filter((i) => i.description.trim())
+        .map((i) => ({
+          description: i.description.trim(),
+          quantity: num(i.quantity),
+          unit: i.unit,
+          unitPrice: num(i.unitPrice),
+          vatRate: vatPayer ? num(i.vatRate) || 0 : 0
+        })),
+      style: guestStyleOf(look)
+    };
+  }
+
+  const body = guestBody();
+  const bodyJson = JSON.stringify(body);
+  // The preview starts once the PDF has what the backend requires; until then it explains what is missing.
+  const previewReady = !!(body.supplier.name.trim() && body.customer.name.trim() && body.invoiceNumber && body.issueDate && (body.items as unknown[]).length);
+  const preview = useGuestPreview(previewOff || !previewReady ? null : bodyJson);
+
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
     setBusy(true);
     writeStorage(STORAGE_KEY, supplier);
     try {
-      const body: GuestInvoiceBody = {
-        country: sellerCountry,
-        language,
-        invoiceNumber: invoiceNumber.trim(),
-        issueDate,
-        taxableSupplyDate: vatPayer && taxableSupplyDate ? taxableSupplyDate : undefined,
-        dueDate: dueDate || undefined,
-        currency,
-        paymentMethod: BASE_METHODS.includes(paymentMethod) ? paymentMethod : 'other',
-        paymentMethodLabel: paymentMethod === 'other' ? paymentLabel.trim() || undefined : (METHOD_LABELS[paymentMethod]?.[language] ?? METHOD_LABELS[paymentMethod]?.cs),
-        paymentInstructions: METHODS_WITH_INSTRUCTIONS.includes(paymentMethod) ? paymentInstructions.trim() || undefined : undefined,
-        vatPayer,
-        documentType,
-        reverseCharge: vatPayer && reverseCharge,
-        relatedInvoiceNumber: documentType === 'credit_note' ? relatedInvoiceNumber.trim() : undefined,
-        supplier: pack
-          ? {
-              // A pack country has no Czech account / bank code; IBAN or the local account form instead.
-              ...supplier,
-              ico: packIdLabel('ico') ? supplier.ico : '',
-              dic: packIdLabel('dic') ? supplier.dic : '',
-              bankAccountNumber: '',
-              bankCode: '',
-              iban: paymentMethod === 'bank_transfer' && pack.payments.iban ? supplier.iban.replace(/\s/g, '') : '',
-              swift: paymentMethod === 'bank_transfer' && pack.payments.iban ? supplier.swift.trim() : '',
-              localAccount: paymentMethod === 'bank_transfer' && !pack.payments.iban ? supplier.localAccount.trim() : '',
-              taxIds: Object.fromEntries(packIds.filter((f) => f.column === 'tax_ids').map((f) => [f.key, (supplier.taxIds?.[f.key] ?? '').trim()]))
-            }
-          : {
-              ...supplier,
-              localAccount: '',
-              taxIds: undefined,
-              iban: supplier.iban.replace(/\s/g, ''),
-              // Printed only where the visitor sees the field, filled from the bank code if left empty.
-              swift: paymentMethod === 'bank_transfer' && (visible.iban || showIntl) ? supplier.swift.trim() || BIC_BY_BANK_CODE[supplier.bankCode] || '' : ''
-            },
-        customer,
-        note,
-        items: items
-          .filter((i) => i.description.trim())
-          .map((i) => ({
-            description: i.description.trim(),
-            quantity: num(i.quantity),
-            unit: i.unit,
-            unitPrice: num(i.unitPrice),
-            vatRate: vatPayer ? num(i.vatRate) || 0 : 0
-          }))
-      };
-      const res = await fetch('/api/public/guest-invoice', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) {
+      // The file the preview shows, when it was drawn from what the form says now; else the server draws it.
+      const shown = preview.status === 'ready' && preview.json === bodyJson ? preview.pdf : null;
+      const res = shown ? null : await fetch('/api/public/guest-invoice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: bodyJson });
+      if (res && !res.ok) {
         setError(res.status === 429 ? t('errors.rateLimited') : res.status === 503 ? t('errors.busy') : res.status === 400 ? t('errors.invalid') : t('errors.failed'));
         return;
       }
-      const blob = await res.blob();
+      const blob = shown ?? (await res!.blob());
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -694,6 +729,60 @@ export function GuestInvoiceForm({
     </div>
   );
 
+  const downloadButton = (
+    <button
+      type="submit"
+      form="guest-invoice-form"
+      disabled={busy}
+      className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60"
+    >
+      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+      {t('download')}
+    </button>
+  );
+  const actions = (
+    <div className="flex flex-col items-start gap-3">
+      {downloadButton}
+      <p className="text-xs text-muted-foreground">{t('privacy')}</p>
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+      {done && (
+        <div role="status" className="w-full rounded-xl border border-primary/30 bg-accent/50 p-4 text-sm">
+          <p className="font-semibold">{t('doneTitle')}</p>
+          <p className="mt-1 text-muted-foreground">{t('carryOver.title')}</p>
+          {kept > 0 && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t('carryOver.where')}{' '}
+              <button
+                type="button"
+                className="underline hover:text-foreground"
+                onClick={() => {
+                  forgetGuestInvoices();
+                  setKept(0);
+                }}
+              >
+                {t('carryOver.forget')}
+              </button>
+            </p>
+          )}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link href="/signup?from=guest" className="inline-flex rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground hover:opacity-90">
+              {t('carryOver.cta')}
+            </Link>
+            {kept > 0 && (
+              <Link href="/create-invoice/my-invoices" className="inline-flex rounded-full border border-border px-5 py-2 text-sm font-semibold hover:bg-accent">
+                {tHistory('link')}
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <>
       {restored && !done && (
@@ -755,424 +844,400 @@ export function GuestInvoiceForm({
 
       <AiFill vatPayer={vatPayer} country={sellerCountry} billing={profile.billing} onResult={applySuggestion} prominent={dictate} />
 
-      <form onSubmit={submit} className="mt-6 space-y-6">
-        <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
-          <h2 className="text-base font-bold">{t('sections.document')}</h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <Field label={t('fields.number')} hint={t('hints.number')} required>
-              <input required maxLength={40} className={inputClass} value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} />
-            </Field>
-            <Field label={t('fields.issueDate')} required>
-              <input
-                required
-                type="date"
-                className={inputClass}
-                value={issueDate}
-                onChange={(e) => {
-                  setIssueDate(e.target.value);
-                  setTaxableSupplyDate(e.target.value);
-                }}
-              />
-            </Field>
-            {visible.duzp && (
-              <Field label={t('fields.taxableSupplyDate')} hint={t('hints.duzp')} required={taxDocument}>
-                <input type="date" required={taxDocument} className={inputClass} value={taxableSupplyDate} onChange={(e) => setTaxableSupplyDate(e.target.value)} />
+      {/* pb-16: room for the floating "Náhled" button below lg. */}
+      <div className="mt-6 pb-16 lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-8 lg:pb-0">
+        <form id="guest-invoice-form" onSubmit={submit} className="space-y-6">
+          <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
+            <h2 className="text-base font-bold">{t('sections.document')}</h2>
+            <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <Field label={t('fields.number')} hint={t('hints.number')} required>
+                <input required maxLength={40} className={inputClass} value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} />
               </Field>
-            )}
-            <Field
-              label={t('fields.dueDate')}
-              aside={
-                <span className="flex flex-wrap gap-x-3 gap-y-1">
-                  {[7, 14, 30].map((d) => (
-                    <button
-                      key={d}
-                      type="button"
-                      disabled={!issueDate}
-                      onClick={() => setDueDate(addDays(issueDate, d))}
-                      className="text-xs text-primary hover:underline disabled:opacity-50"
-                    >
-                      {t('dueIn', { days: d })}
-                    </button>
-                  ))}
-                </span>
-              }
-            >
-              <input type="date" className={inputClass} value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
-            </Field>
-          </div>
-          {docOpen ? (
-            <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              {/* A deposit invoice or credit note is an everyday need, so it stays one click away. */}
-              <Field label={t('template.documentType')}>
-                <select className={inputClass} value={documentType} onChange={(e) => setDocumentType(e.target.value as DocumentType)}>
-                  {DOCUMENT_TYPES.map((d) => (
-                    <option key={d} value={d}>
-                      {t(`template.documentTypes.${d}`)}
-                    </option>
-                  ))}
-                </select>
+              <Field label={t('fields.issueDate')} required>
+                <input
+                  required
+                  type="date"
+                  className={inputClass}
+                  value={issueDate}
+                  onChange={(e) => {
+                    setIssueDate(e.target.value);
+                    setTaxableSupplyDate(e.target.value);
+                  }}
+                />
               </Field>
-              <Field label={t('fields.paymentMethod')}>
-                <select className={inputClass} value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
-                  {PAYMENT_METHODS.map((m) => (
-                    <option key={m} value={m}>
-                      {t(`methods.${m}`)}
-                    </option>
-                  ))}
-                </select>
+              {visible.duzp && (
+                <Field label={t('fields.taxableSupplyDate')} hint={t('hints.duzp')} required={taxDocument}>
+                  <input type="date" required={taxDocument} className={inputClass} value={taxableSupplyDate} onChange={(e) => setTaxableSupplyDate(e.target.value)} />
+                </Field>
+              )}
+              <Field
+                label={t('fields.dueDate')}
+                aside={
+                  <span className="flex flex-wrap gap-x-3 gap-y-1">
+                    {[7, 14, 30].map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        disabled={!issueDate}
+                        onClick={() => setDueDate(addDays(issueDate, d))}
+                        className="text-xs text-primary hover:underline disabled:opacity-50"
+                      >
+                        {t('dueIn', { days: d })}
+                      </button>
+                    ))}
+                  </span>
+                }
+              >
+                <input type="date" className={inputClass} value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
               </Field>
-              {visible.language && (
-                <Field label={t('fields.language')}>
-                  <select className={inputClass} value={language} onChange={(e) => setLanguage(e.target.value)}>
-                    <option value="cs">Čeština</option>
-                    <option value="sk">Slovenčina</option>
-                    <option value="en">English</option>
+            </div>
+            {docOpen ? (
+              <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                {/* A deposit invoice or credit note is an everyday need, so it stays one click away. */}
+                <Field label={t('template.documentType')}>
+                  <select className={inputClass} value={documentType} onChange={(e) => setDocumentType(e.target.value as DocumentType)}>
+                    {DOCUMENT_TYPES.map((d) => (
+                      <option key={d} value={d}>
+                        {t(`template.documentTypes.${d}`)}
+                      </option>
+                    ))}
                   </select>
                 </Field>
-              )}
-              {documentType === 'credit_note' && (
-                <Field label={t('template.relatedInvoiceNumber')} required>
-                  <input required maxLength={40} className={inputClass} value={relatedInvoiceNumber} onChange={(e) => setRelatedInvoiceNumber(e.target.value)} />
-                </Field>
-              )}
-              {paymentMethod === 'other' && (
-                <Field label={t('fields.paymentLabel')}>
-                  <input maxLength={60} className={inputClass} placeholder={t('placeholders.paymentLabel')} value={paymentLabel} onChange={(e) => setPaymentLabel(e.target.value)} />
-                </Field>
-              )}
-              {METHODS_WITH_INSTRUCTIONS.includes(paymentMethod) && (
-                <Field label={t('fields.paymentInstructions')} hint={t('hints.paymentInstructions')} className="col-span-2">
-                  <input
-                    maxLength={300}
-                    className={inputClass}
-                    placeholder={t(`placeholders.instructions.${paymentMethod as 'paypal' | 'revolut' | 'other'}`)}
-                    value={paymentInstructions}
-                    onChange={(e) => setPaymentInstructions(e.target.value)}
-                  />
-                </Field>
-              )}
-            </div>
-          ) : (
-            <button type="button" onClick={() => setMoreDoc(true)} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-              <Plus className="h-4 w-4" />
-              {t('moreDoc')}
-            </button>
-          )}
-          {visible.vatToggle && !noTax && (
-            <label className="mt-4 flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={vatPayer} onChange={(e) => setVatPayer(e.target.checked)} />
-              <InfoHint label={t('fields.vatPayer')} hint={t('hints.vatPayer')}>
-                <span>{t('fields.vatPayer')}</span>
-              </InfoHint>
-            </label>
-          )}
-          {vatPayer && (showAll || reverseCharge) && (
-            <label className="mt-3 flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={reverseCharge} onChange={(e) => setReverseCharge(e.target.checked)} />
-              <InfoHint label={t('template.reverseCharge')} hint={t('template.hintReverseCharge')}>
-                <span>{t('template.reverseCharge')}</span>
-              </InfoHint>
-            </label>
-          )}
-          {documentType === 'credit_note' && <p className="mt-3 text-xs text-muted-foreground">{t('template.hintCreditNote')}</p>}
-        </section>
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
-            <h2 className="text-base font-bold">{t('sections.supplier')}</h2>
-            <div className="mt-4 space-y-3">
-              <Field label={t('fields.country')}>
-                <select
-                  className={inputClass}
-                  value={sellerCountry}
-                  onChange={(e) => {
-                    countryTouched.current = true;
-                    changeCountry(e.target.value);
-                    writePublicCountry(e.target.value);
-                  }}
-                >
-                  {countryOptions.map((c) => (
-                    <option key={c} value={c}>
-                      {countryName(c)}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              {pack && (
-                <p className="text-xs text-muted-foreground">
-                  {t('pack.note', {
-                    country: countryName(sellerCountry),
-                    currency: pack.currency
-                  })}
-                </p>
-              )}
-              {partyFields(supplier, setSupplier, 'supplier', true, { address: true, ico: profile.useCase !== 'oneoff', dic: taxDocument })}
-              {pack && packIds.some((f) => f.column === 'tax_ids') && (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {packIds
-                    .filter((f) => f.column === 'tax_ids')
-                    .map((f) => (
-                      <Field key={f.key} label={localized(f.label, language)}>
-                        <input
-                          className={inputClass}
-                          maxLength={40}
-                          placeholder={sampleTaxId(f)}
-                          value={supplier.taxIds?.[f.key] ?? ''}
-                          onChange={(e) => setSupplier({ ...supplier, taxIds: { ...supplier.taxIds, [f.key]: e.target.value } })}
-                        />
-                      </Field>
+                <Field label={t('fields.paymentMethod')}>
+                  <select className={inputClass} value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
+                    {PAYMENT_METHODS.map((m) => (
+                      <option key={m} value={m}>
+                        {t(`methods.${m}`)}
+                      </option>
                     ))}
-                </div>
-              )}
-              <div className="grid gap-3 sm:grid-cols-2">
-                {visible.contact && (
-                  <>
-                    <Field label={t('fields.email')}>
-                      <input type="email" className={inputClass} value={supplier.email} onChange={(e) => setSupplier({ ...supplier, email: e.target.value })} autoComplete="email" />
-                    </Field>
-                    <Field label={t('fields.phone')}>
-                      <input type="tel" className={inputClass} value={supplier.phone} onChange={(e) => setSupplier({ ...supplier, phone: e.target.value })} autoComplete="tel" />
-                    </Field>
-                  </>
-                )}
-                {paymentMethod === 'bank_transfer' && pack && pack.payments.iban && (
-                  <>
-                    <Field label={t('fields.iban')}>
-                      <input className={inputClass} placeholder={sellerCountry} value={supplier.iban} onChange={(e) => setSupplier({ ...supplier, iban: e.target.value })} />
-                    </Field>
-                    <Field label={t('fields.swift')}>
-                      <input className={`${inputClass} uppercase`} maxLength={14} value={supplier.swift} onChange={(e) => setSupplier({ ...supplier, swift: e.target.value })} />
-                    </Field>
-                  </>
-                )}
-                {paymentMethod === 'bank_transfer' && pack && !pack.payments.iban && (
-                  <Field label={t('pack.localAccount')} hint={t('pack.localAccountHint')} className="sm:col-span-2">
-                    <input className={inputClass} maxLength={120} value={supplier.localAccount} onChange={(e) => setSupplier({ ...supplier, localAccount: e.target.value })} />
-                  </Field>
-                )}
-                {paymentMethod === 'bank_transfer' && !pack && (
-                  <>
-                    <Field label={t('fields.accountWithCode')} hint={t('hints.account')} className="sm:col-span-2">
-                      <span className="flex items-center gap-2">
-                        <input
-                          className={inputClass}
-                          placeholder="19-123456789"
-                          aria-label={t('fields.account')}
-                          value={supplier.bankAccountNumber}
-                          onChange={(e) => {
-                            const raw = e.target.value;
-                            const split = splitAccount(raw);
-                            if (split) {
-                              setSupplier({ ...supplier, bankAccountNumber: split.number, bankCode: split.code, iban: split.iban ?? supplier.iban });
-                            } else if (/^[\d-]+\/$/.test(raw.trim()) && !supplier.bankCode) {
-                              // A typed slash means "the bank code comes next": jump there.
-                              setSupplier({ ...supplier, bankAccountNumber: raw.trim().slice(0, -1) });
-                              bankCodeRef.current?.focus();
-                            } else {
-                              setSupplier({ ...supplier, bankAccountNumber: raw });
-                            }
-                          }}
-                        />
-                        <span className="text-lg text-muted-foreground" aria-hidden="true">
-                          /
-                        </span>
-                        <span className="w-24 shrink-0">
-                          <input
-                            ref={bankCodeRef}
-                            className={inputClass}
-                            placeholder="0100"
-                            inputMode="numeric"
-                            maxLength={4}
-                            aria-label={t('fields.bankCode')}
-                            value={supplier.bankCode}
-                            onChange={(e) => setSupplier({ ...supplier, bankCode: e.target.value.replace(/\D/g, '') })}
-                          />
-                        </span>
-                      </span>
-                    </Field>
-                    {visible.iban || showIntl ? (
-                      <>
-                        <Field label={t('fields.iban')} hint={t('hints.iban')}>
-                          <input
-                            className={inputClass}
-                            placeholder={t('placeholders.iban')}
-                            value={supplier.iban}
-                            onChange={(e) => setSupplier({ ...supplier, iban: e.target.value })}
-                          />
-                        </Field>
-                        <Field label={t('fields.swift')} hint={t('hints.swift')}>
-                          <input
-                            className={`${inputClass} uppercase`}
-                            maxLength={14}
-                            placeholder={BIC_BY_BANK_CODE[supplier.bankCode] ?? 'KOMBCZPP'}
-                            value={supplier.swift}
-                            onChange={(e) => setSupplier({ ...supplier, swift: e.target.value })}
-                          />
-                        </Field>
-                      </>
-                    ) : (
-                      <button type="button" onClick={() => setShowIntl(true)} className="inline-flex items-center gap-1 justify-self-start text-sm font-medium text-primary hover:underline sm:col-span-2">
-                        <Plus className="h-4 w-4" />
-                        {t('addIbanSwift')}
-                      </button>
-                    )}
-                  </>
-                )}
-              </div>
-              <p className="text-xs text-muted-foreground">{t('hints.remembered')}</p>
-            </div>
-          </section>
-
-          <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
-            <h2 className="text-base font-bold">{t('sections.customer')}</h2>
-            <div className="mt-4">{partyFields(customer, setCustomer, 'customer', visible.customerIds, { address: taxDocument, ico: false, dic: false })}</div>
-            {profile.useCase === 'foreign' && <p className="mt-3 text-xs text-muted-foreground">{t('hints.foreign')}</p>}
-          </section>
-        </div>
-
-        <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-base font-bold">{t('sections.items')}</h2>
-            <label className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              {t('fields.currency')}
-              <select className={`${inputClass} w-auto py-1.5`} value={currency} onChange={(e) => setCurrency(e.target.value)}>
-                {invoiceCurrencyOptions(homeCurrencyForCountry(sellerCountry), locale, currency).map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <ul className="mt-4 space-y-3">
-            {items.map((item, index) => (
-              <li key={index} className="grid grid-cols-6 gap-2 border-b border-border pb-3 last:border-0 sm:grid-cols-12">
-                <Field label={t('fields.description')} className={`col-span-6 ${DESCRIPTION_SPAN[`${visible.unit}-${vatPayer}`]}`}>
-                  <input
-                    required={index === 0}
-                    maxLength={500}
-                    className={inputClass}
-                    placeholder={t(`placeholders.${profile.billing}`)}
-                    value={item.description}
-                    onChange={(e) => setItem(index, { description: e.target.value })}
-                  />
+                  </select>
                 </Field>
-                <Field label={t('fields.quantity')} className="col-span-3 sm:col-span-2">
-                  <Stepper
-                    value={item.quantity}
-                    onChange={(quantity) => setItem(index, { quantity })}
-                    decreaseLabel={t('quantityLess')}
-                    increaseLabel={t('quantityMore')}
-                  />
-                </Field>
-                {visible.unit && (
-                  <Field label={t('fields.unit')} className="col-span-3 sm:col-span-1">
-                    <input maxLength={20} className={inputClass} placeholder={t('fields.unitPlaceholder')} value={item.unit} onChange={(e) => setItem(index, { unit: e.target.value })} />
-                  </Field>
-                )}
-                <Field label={t('fields.unitPrice')} className="col-span-3 sm:col-span-2">
-                  <span className="relative block">
-                    <input required inputMode="decimal" className={`${inputClass} pr-12`} value={item.unitPrice} onChange={(e) => setItem(index, { unitPrice: e.target.value })} />
-                    <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">{currency}</span>
-                  </span>
-                </Field>
-                {vatPayer && (
-                  <Field label={t('fields.vatRate')} className="col-span-2 sm:col-span-2">
-                    <select className={inputClass} value={item.vatRate} onChange={(e) => setItem(index, { vatRate: e.target.value })}>
-                      {(vatRates.includes(item.vatRate) ? vatRates : [item.vatRate, ...vatRates]).map((r) => (
-                        <option key={r} value={r}>
-                          {r} %
-                        </option>
-                      ))}
+                {visible.language && (
+                  <Field label={t('fields.language')}>
+                    <select className={inputClass} value={language} onChange={(e) => setLanguage(e.target.value)}>
+                      <option value="cs">Čeština</option>
+                      <option value="sk">Slovenčina</option>
+                      <option value="en">English</option>
                     </select>
                   </Field>
                 )}
-                <div className={`flex items-end justify-end ${vatPayer ? 'col-span-1' : 'col-span-3 sm:col-span-1'}`}>
-                  {items.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => setItems((list) => list.filter((_, i) => i !== index))}
-                      className="rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-destructive"
-                      aria-label={t('removeItem')}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-          {/* Both links sit on one row; without the gap they ran into each other. */}
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-            {items.length < 50 && (
-              <button type="button" onClick={() => setItems((list) => [...list, newItem()])} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                <Plus className="h-4 w-4" />
-                {t('addItem')}
-              </button>
-            )}
-            {!(moreNote || note) && (
-              <button type="button" onClick={() => setMoreNote(true)} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                <Plus className="h-4 w-4" />
-                {t('addNote')}
-              </button>
-            )}
-          </div>
-          {(moreNote || note) && (
-            <Field label={t('fields.note')} className="mt-4">
-              <textarea rows={2} maxLength={2000} className={inputClass} value={note} onChange={(e) => setNote(e.target.value)} />
-            </Field>
-          )}
-          <p className="mt-4 text-right text-lg font-bold">
-            {t('total')}: {new Intl.NumberFormat(locale, { style: 'currency', currency }).format(total)}
-          </p>
-        </section>
-
-        <div className="flex flex-col items-start gap-3">
-          <button
-            type="submit"
-            disabled={busy}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60"
-          >
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-            {t('download')}
-          </button>
-          <p className="text-xs text-muted-foreground">{t('privacy')}</p>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
-          {done && (
-            <div role="status" className="w-full rounded-xl border border-primary/30 bg-accent/50 p-4 text-sm">
-              <p className="font-semibold">{t('doneTitle')}</p>
-              <p className="mt-1 text-muted-foreground">{t('carryOver.title')}</p>
-              {kept > 0 && (
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {t('carryOver.where')}{' '}
-                  <button
-                    type="button"
-                    className="underline hover:text-foreground"
-                    onClick={() => {
-                      forgetGuestInvoices();
-                      setKept(0);
-                    }}
-                  >
-                    {t('carryOver.forget')}
-                  </button>
-                </p>
-              )}
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Link href="/signup?from=guest" className="inline-flex rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground hover:opacity-90">
-                  {t('carryOver.cta')}
-                </Link>
-                {kept > 0 && (
-                  <Link href="/create-invoice/my-invoices" className="inline-flex rounded-full border border-border px-5 py-2 text-sm font-semibold hover:bg-accent">
-                    {tHistory('link')}
-                  </Link>
+                {documentType === 'credit_note' && (
+                  <Field label={t('template.relatedInvoiceNumber')} required>
+                    <input required maxLength={40} className={inputClass} value={relatedInvoiceNumber} onChange={(e) => setRelatedInvoiceNumber(e.target.value)} />
+                  </Field>
+                )}
+                {paymentMethod === 'other' && (
+                  <Field label={t('fields.paymentLabel')}>
+                    <input maxLength={60} className={inputClass} placeholder={t('placeholders.paymentLabel')} value={paymentLabel} onChange={(e) => setPaymentLabel(e.target.value)} />
+                  </Field>
+                )}
+                {METHODS_WITH_INSTRUCTIONS.includes(paymentMethod) && (
+                  <Field label={t('fields.paymentInstructions')} hint={t('hints.paymentInstructions')} className="col-span-2">
+                    <input
+                      maxLength={300}
+                      className={inputClass}
+                      placeholder={t(`placeholders.instructions.${paymentMethod as 'paypal' | 'revolut' | 'other'}`)}
+                      value={paymentInstructions}
+                      onChange={(e) => setPaymentInstructions(e.target.value)}
+                    />
+                  </Field>
                 )}
               </div>
+            ) : (
+              <button type="button" onClick={() => setMoreDoc(true)} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                <Plus className="h-4 w-4" />
+                {t('moreDoc')}
+              </button>
+            )}
+            {visible.vatToggle && !noTax && (
+              <label className="mt-4 flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={vatPayer} onChange={(e) => setVatPayer(e.target.checked)} />
+                <InfoHint label={t('fields.vatPayer')} hint={t('hints.vatPayer')}>
+                  <span>{t('fields.vatPayer')}</span>
+                </InfoHint>
+              </label>
+            )}
+            {vatPayer && (showAll || reverseCharge) && (
+              <label className="mt-3 flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={reverseCharge} onChange={(e) => setReverseCharge(e.target.checked)} />
+                <InfoHint label={t('template.reverseCharge')} hint={t('template.hintReverseCharge')}>
+                  <span>{t('template.reverseCharge')}</span>
+                </InfoHint>
+              </label>
+            )}
+            {documentType === 'credit_note' && <p className="mt-3 text-xs text-muted-foreground">{t('template.hintCreditNote')}</p>}
+          </section>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
+              <h2 className="text-base font-bold">{t('sections.supplier')}</h2>
+              <div className="mt-4 space-y-3">
+                <Field label={t('fields.country')}>
+                  <select
+                    className={inputClass}
+                    value={sellerCountry}
+                    onChange={(e) => {
+                      countryTouched.current = true;
+                      changeCountry(e.target.value);
+                      writePublicCountry(e.target.value);
+                    }}
+                  >
+                    {countryOptions.map((c) => (
+                      <option key={c} value={c}>
+                        {countryName(c)}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                {pack && (
+                  <p className="text-xs text-muted-foreground">
+                    {t('pack.note', {
+                      country: countryName(sellerCountry),
+                      currency: pack.currency
+                    })}
+                  </p>
+                )}
+                {partyFields(supplier, setSupplier, 'supplier', true, { address: true, ico: profile.useCase !== 'oneoff', dic: taxDocument })}
+                {pack && packIds.some((f) => f.column === 'tax_ids') && (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {packIds
+                      .filter((f) => f.column === 'tax_ids')
+                      .map((f) => (
+                        <Field key={f.key} label={localized(f.label, language)}>
+                          <input
+                            className={inputClass}
+                            maxLength={40}
+                            placeholder={sampleTaxId(f)}
+                            value={supplier.taxIds?.[f.key] ?? ''}
+                            onChange={(e) => setSupplier({ ...supplier, taxIds: { ...supplier.taxIds, [f.key]: e.target.value } })}
+                          />
+                        </Field>
+                      ))}
+                  </div>
+                )}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {visible.contact && (
+                    <>
+                      <Field label={t('fields.email')}>
+                        <input type="email" className={inputClass} value={supplier.email} onChange={(e) => setSupplier({ ...supplier, email: e.target.value })} autoComplete="email" />
+                      </Field>
+                      <Field label={t('fields.phone')}>
+                        <input type="tel" className={inputClass} value={supplier.phone} onChange={(e) => setSupplier({ ...supplier, phone: e.target.value })} autoComplete="tel" />
+                      </Field>
+                    </>
+                  )}
+                  {paymentMethod === 'bank_transfer' && pack && pack.payments.iban && (
+                    <>
+                      <Field label={t('fields.iban')}>
+                        <input className={inputClass} placeholder={sellerCountry} value={supplier.iban} onChange={(e) => setSupplier({ ...supplier, iban: e.target.value })} />
+                      </Field>
+                      <Field label={t('fields.swift')}>
+                        <input className={`${inputClass} uppercase`} maxLength={14} value={supplier.swift} onChange={(e) => setSupplier({ ...supplier, swift: e.target.value })} />
+                      </Field>
+                    </>
+                  )}
+                  {paymentMethod === 'bank_transfer' && pack && !pack.payments.iban && (
+                    <Field label={t('pack.localAccount')} hint={t('pack.localAccountHint')} className="sm:col-span-2">
+                      <input className={inputClass} maxLength={120} value={supplier.localAccount} onChange={(e) => setSupplier({ ...supplier, localAccount: e.target.value })} />
+                    </Field>
+                  )}
+                  {paymentMethod === 'bank_transfer' && !pack && (
+                    <>
+                      <Field label={t('fields.accountWithCode')} hint={t('hints.account')} className="sm:col-span-2">
+                        <span className="flex items-center gap-2">
+                          <input
+                            className={inputClass}
+                            placeholder="19-123456789"
+                            aria-label={t('fields.account')}
+                            value={supplier.bankAccountNumber}
+                            onChange={(e) => {
+                              const raw = e.target.value;
+                              const split = splitAccount(raw);
+                              if (split) {
+                                setSupplier({ ...supplier, bankAccountNumber: split.number, bankCode: split.code, iban: split.iban ?? supplier.iban });
+                              } else if (/^[\d-]+\/$/.test(raw.trim()) && !supplier.bankCode) {
+                                // A typed slash means "the bank code comes next": jump there.
+                                setSupplier({ ...supplier, bankAccountNumber: raw.trim().slice(0, -1) });
+                                bankCodeRef.current?.focus();
+                              } else {
+                                setSupplier({ ...supplier, bankAccountNumber: raw });
+                              }
+                            }}
+                          />
+                          <span className="text-lg text-muted-foreground" aria-hidden="true">
+                            /
+                          </span>
+                          <span className="w-24 shrink-0">
+                            <input
+                              ref={bankCodeRef}
+                              className={inputClass}
+                              placeholder="0100"
+                              inputMode="numeric"
+                              maxLength={4}
+                              aria-label={t('fields.bankCode')}
+                              value={supplier.bankCode}
+                              onChange={(e) => setSupplier({ ...supplier, bankCode: e.target.value.replace(/\D/g, '') })}
+                            />
+                          </span>
+                        </span>
+                      </Field>
+                      {visible.iban || showIntl ? (
+                        <>
+                          <Field label={t('fields.iban')} hint={t('hints.iban')}>
+                            <input
+                              className={inputClass}
+                              placeholder={t('placeholders.iban')}
+                              value={supplier.iban}
+                              onChange={(e) => setSupplier({ ...supplier, iban: e.target.value })}
+                            />
+                          </Field>
+                          <Field label={t('fields.swift')} hint={t('hints.swift')}>
+                            <input
+                              className={`${inputClass} uppercase`}
+                              maxLength={14}
+                              placeholder={BIC_BY_BANK_CODE[supplier.bankCode] ?? 'KOMBCZPP'}
+                              value={supplier.swift}
+                              onChange={(e) => setSupplier({ ...supplier, swift: e.target.value })}
+                            />
+                          </Field>
+                        </>
+                      ) : (
+                        <button type="button" onClick={() => setShowIntl(true)} className="inline-flex items-center gap-1 justify-self-start text-sm font-medium text-primary hover:underline sm:col-span-2">
+                          <Plus className="h-4 w-4" />
+                          {t('addIbanSwift')}
+                        </button>
+                      )}
+                    </>
+                  )}
+                </div>
+                <p className="text-xs text-muted-foreground">{t('hints.remembered')}</p>
+              </div>
+            </section>
+
+            <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
+              <h2 className="text-base font-bold">{t('sections.customer')}</h2>
+              <div className="mt-4">{partyFields(customer, setCustomer, 'customer', visible.customerIds, { address: taxDocument, ico: false, dic: false })}</div>
+              {profile.useCase === 'foreign' && <p className="mt-3 text-xs text-muted-foreground">{t('hints.foreign')}</p>}
+            </section>
+          </div>
+
+          <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-base font-bold">{t('sections.items')}</h2>
+              <label className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                {t('fields.currency')}
+                <select className={`${inputClass} w-auto py-1.5`} value={currency} onChange={(e) => setCurrency(e.target.value)}>
+                  {invoiceCurrencyOptions(homeCurrencyForCountry(sellerCountry), locale, currency).map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              </label>
             </div>
-          )}
-        </div>
-      </form>
+            <ul className="mt-4 space-y-3">
+              {items.map((item, index) => (
+                <li key={index} className="grid grid-cols-6 gap-2 border-b border-border pb-3 last:border-0 sm:grid-cols-12">
+                  <Field label={t('fields.description')} className={`col-span-6 ${DESCRIPTION_SPAN[`${visible.unit}-${vatPayer}`]}`}>
+                    <input
+                      required={index === 0}
+                      maxLength={500}
+                      className={inputClass}
+                      placeholder={t(`placeholders.${profile.billing}`)}
+                      value={item.description}
+                      onChange={(e) => setItem(index, { description: e.target.value })}
+                    />
+                  </Field>
+                  <Field label={t('fields.quantity')} className="col-span-3 sm:col-span-2">
+                    <Stepper
+                      value={item.quantity}
+                      onChange={(quantity) => setItem(index, { quantity })}
+                      decreaseLabel={t('quantityLess')}
+                      increaseLabel={t('quantityMore')}
+                    />
+                  </Field>
+                  {visible.unit && (
+                    <Field label={t('fields.unit')} className="col-span-3 sm:col-span-1">
+                      <input maxLength={20} className={inputClass} placeholder={t('fields.unitPlaceholder')} value={item.unit} onChange={(e) => setItem(index, { unit: e.target.value })} />
+                    </Field>
+                  )}
+                  <Field label={t('fields.unitPrice')} className="col-span-3 sm:col-span-2">
+                    <span className="relative block">
+                      <input required inputMode="decimal" className={`${inputClass} pr-12`} value={item.unitPrice} onChange={(e) => setItem(index, { unitPrice: e.target.value })} />
+                      <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">{currency}</span>
+                    </span>
+                  </Field>
+                  {vatPayer && (
+                    <Field label={t('fields.vatRate')} className="col-span-2 sm:col-span-2">
+                      <select className={inputClass} value={item.vatRate} onChange={(e) => setItem(index, { vatRate: e.target.value })}>
+                        {(vatRates.includes(item.vatRate) ? vatRates : [item.vatRate, ...vatRates]).map((r) => (
+                          <option key={r} value={r}>
+                            {r} %
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                  )}
+                  <div className={`flex items-end justify-end ${vatPayer ? 'col-span-1' : 'col-span-3 sm:col-span-1'}`}>
+                    {items.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setItems((list) => list.filter((_, i) => i !== index))}
+                        className="rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-destructive"
+                        aria-label={t('removeItem')}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {/* Both links sit on one row; without the gap they ran into each other. */}
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              {items.length < 50 && (
+                <button type="button" onClick={() => setItems((list) => [...list, newItem()])} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                  <Plus className="h-4 w-4" />
+                  {t('addItem')}
+                </button>
+              )}
+              {!(moreNote || note) && (
+                <button type="button" onClick={() => setMoreNote(true)} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                  <Plus className="h-4 w-4" />
+                  {t('addNote')}
+                </button>
+              )}
+            </div>
+            {(moreNote || note) && (
+              <Field label={t('fields.note')} className="mt-4">
+                <textarea rows={2} maxLength={2000} className={inputClass} value={note} onChange={(e) => setNote(e.target.value)} />
+              </Field>
+            )}
+            <p className="mt-4 text-right text-lg font-bold">
+              {t('total')}: {new Intl.NumberFormat(locale, { style: 'currency', currency }).format(total)}
+            </p>
+          </section>
+
+          <details className="group rounded-xl border border-border bg-card p-4 sm:p-6">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-bold [&::-webkit-details-marker]:hidden">
+              <Palette className="h-4 w-4 text-primary" aria-hidden="true" />
+              <span className="flex-1">{tLook('title')}</span>
+              <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <p className="mt-1 text-sm text-muted-foreground">{tLook('lead')}</p>
+            <div className="mt-4">
+              <LookPicker value={look} onChange={setLook} idPrefix="guest" />
+            </div>
+          </details>
+
+          {!wide && actions}
+        </form>
+        <GuestPreviewPanel
+          preview={previewOff ? { status: 'failed', reason: 'failed' } : preview}
+          wide={wide}
+          actions={actions}
+          sheetAction={downloadButton}
+          onDrawError={() => setPreviewOff(true)}
+        />
+      </div>
 
       <section className="mt-12" aria-labelledby="guest-features">
         <h2 id="guest-features" className="text-xl font-semibold tracking-tight">

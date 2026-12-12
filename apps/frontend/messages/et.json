@@ -19250,5 +19250,57 @@
       "confirm": "Asenda"
     },
     "link": "Minu arved selles brauseris"
+  },
+  "invoiceLook": {
+    "title": "Arve välimus",
+    "lead": "PDF-i mall, värv ja font. Eelvaade uueneb kohe.",
+    "template": "Mall",
+    "templates": {
+      "classic": {
+        "name": "Klassikaline",
+        "hint": "Tavaline paigutus värvilise pealkirja ja summakastiga."
+      },
+      "modern": {
+        "name": "Moodne",
+        "hint": "Värviline külgriba ja toonitud tabelipäis."
+      },
+      "minimal": {
+        "name": "Minimalistlik",
+        "hint": "Mustvalge, ainult peenikesed jooned, täideteta."
+      },
+      "elegant": {
+        "name": "Elegantne",
+        "hint": "Topelt peenjooned ja raamitud summa. Sobib seriifkirjaga."
+      },
+      "bold": {
+        "name": "Julge",
+        "hint": "Täislaiuses värviriba valge pealkirja ja tasumisele kuuluva summaga."
+      },
+      "compact": {
+        "name": "Kompaktne",
+        "hint": "Väiksem kiri ja tihedamad read, lehel rohkem ridu."
+      }
+    },
+    "accent": "Värv",
+    "customAccent": "Oma värv",
+    "hex": "Värvikood (hex)",
+    "adjusted": "Tegime värvi loetavuse huvides tumedamaks: {color}.",
+    "font": "Font",
+    "fonts": {
+      "sans": "Seriifideta",
+      "serif": "Seriifidega",
+      "mono": "Püsisammuga"
+    },
+    "fontSample": "Arve 2026",
+    "preview": {
+      "title": "Eelvaade",
+      "open": "Eelvaade",
+      "close": "Sulge eelvaade",
+      "loading": "Eelvaate loomine…",
+      "failed": "Eelvaadet ei õnnestunud luua. Allalaaditav PDF luuakse serveris nagu varem.",
+      "rateLimited": "Liiga palju eelvaateid lühikese ajaga. Oodake veidi, allalaadimine töötab edasi.",
+      "empty": "Eelvaade ilmub, kui olete täitnud müüja, ostja ja vähemalt ühe rea.",
+      "page": "Lehekülg"
+    }
   }
 }

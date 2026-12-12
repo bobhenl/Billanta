@@ -19213,5 +19213,57 @@
       "confirm": "Pakeisti"
     },
     "link": "Mano sąskaitos šioje naršyklėje"
+  },
+  "invoiceLook": {
+    "title": "Sąskaitos išvaizda",
+    "lead": "PDF šablonas, spalva ir šriftas. Peržiūra atsinaujina iškart.",
+    "template": "Šablonas",
+    "templates": {
+      "classic": {
+        "name": "Klasikinis",
+        "hint": "Įprastas išdėstymas su spalvota antrašte ir sumos rėmeliu."
+      },
+      "modern": {
+        "name": "Modernus",
+        "hint": "Spalvota šoninė juosta ir atspalvinta lentelės antraštė."
+      },
+      "minimal": {
+        "name": "Minimalistinis",
+        "hint": "Nespalvotas, tik plonos linijos, be užpildų."
+      },
+      "elegant": {
+        "name": "Elegantiškas",
+        "hint": "Dvigubos plonos linijos ir įrėminta suma. Tinka šriftui su užraitais."
+      },
+      "bold": {
+        "name": "Ryškus",
+        "hint": "Spalvota juosta per visą plotį su balta antrašte ir mokėtina suma."
+      },
+      "compact": {
+        "name": "Kompaktiškas",
+        "hint": "Smulkesnis tekstas ir tankesnės eilutės, daugiau eilučių puslapyje."
+      }
+    },
+    "accent": "Spalva",
+    "customAccent": "Sava spalva",
+    "hex": "Spalvos kodas (hex)",
+    "adjusted": "Kad būtų įskaitoma, spalvą patamsinome iki {color}.",
+    "font": "Šriftas",
+    "fonts": {
+      "sans": "Be užraitų",
+      "serif": "Su užraitais",
+      "mono": "Lygiaplotis"
+    },
+    "fontSample": "Sąskaita 2026",
+    "preview": {
+      "title": "Peržiūra",
+      "open": "Peržiūrėti",
+      "close": "Uždaryti peržiūrą",
+      "loading": "Kuriama peržiūra…",
+      "failed": "Peržiūros sukurti nepavyko. Atsisiunčiamą PDF kaip ir anksčiau sukurs serveris.",
+      "rateLimited": "Per daug peržiūrų per trumpą laiką. Palaukite, atsisiuntimas vis tiek veikia.",
+      "empty": "Peržiūra atsiras, kai užpildysite tiekėją, pirkėją ir bent vieną eilutę.",
+      "page": "Puslapis"
+    }
   }
 }

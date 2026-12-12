@@ -7,6 +7,7 @@
  */
 import jsQR from 'jsqr';
 import { parseInvoiceQr, type ScannedInvoice } from '@faktur/cz-compliance';
+import { loadPdfJs } from './pdfjs';
 
 export type { ScannedInvoice };
 
@@ -56,29 +57,6 @@ async function imageTexts(file: Blob): Promise<string[]> {
   } finally {
     bitmap.close();
   }
-}
-
-interface PdfJs {
-  GlobalWorkerOptions: { workerSrc: string };
-  getDocument(src: { data: ArrayBuffer }): {
-    promise: Promise<{
-      numPages: number;
-      getPage(n: number): Promise<{
-        getViewport(o: { scale: number }): { width: number; height: number };
-        render(o: { canvasContext: CanvasRenderingContext2D; viewport: unknown }): { promise: Promise<void> };
-      }>;
-      destroy(): Promise<void>;
-    }>;
-  };
-}
-
-let pdfjs: Promise<PdfJs> | null = null;
-function loadPdfJs(): Promise<PdfJs> {
-  pdfjs ??= (import(/* webpackIgnore: true */ '/pdfjs/pdf.min.mjs' as string) as Promise<PdfJs>).then((m) => {
-    m.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.mjs';
-    return m;
-  });
-  return pdfjs;
 }
 
 async function pdfTexts(file: Blob): Promise<string[]> {

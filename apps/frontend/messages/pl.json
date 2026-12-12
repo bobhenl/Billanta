@@ -18375,5 +18375,57 @@
       "confirm": "Zastąp"
     },
     "link": "Moje faktury w tej przeglądarce"
+  },
+  "invoiceLook": {
+    "title": "Wygląd faktury",
+    "lead": "Szablon, kolor i czcionka PDF. Podgląd odświeża się od razu.",
+    "template": "Szablon",
+    "templates": {
+      "classic": {
+        "name": "Klasyczny",
+        "hint": "Dotychczasowy układ z kolorowym tytułem i ramką kwoty."
+      },
+      "modern": {
+        "name": "Nowoczesny",
+        "hint": "Kolorowy pasek z boku i podbarwiony nagłówek tabeli."
+      },
+      "minimal": {
+        "name": "Minimalistyczny",
+        "hint": "Czarno-biały, tylko cienkie linie, bez wypełnień."
+      },
+      "elegant": {
+        "name": "Elegancki",
+        "hint": "Podwójne cienkie linie i obramowana kwota. Pasuje do czcionki szeryfowej."
+      },
+      "bold": {
+        "name": "Wyrazisty",
+        "hint": "Kolorowy pas na całą szerokość z białym tytułem i kwotą do zapłaty."
+      },
+      "compact": {
+        "name": "Kompaktowy",
+        "hint": "Mniejsza czcionka i gęstsze wiersze, więcej pozycji na stronie."
+      }
+    },
+    "accent": "Kolor",
+    "customAccent": "Własny kolor",
+    "hex": "Kod koloru (hex)",
+    "adjusted": "Przyciemniliśmy kolor do {color}, aby był czytelny.",
+    "font": "Czcionka",
+    "fonts": {
+      "sans": "Bezszeryfowa",
+      "serif": "Szeryfowa",
+      "mono": "Stałej szerokości"
+    },
+    "fontSample": "Faktura 2026",
+    "preview": {
+      "title": "Podgląd",
+      "open": "Podgląd",
+      "close": "Zamknij podgląd",
+      "loading": "Rysuję podgląd…",
+      "failed": "Nie udało się narysować podglądu. Plik do pobrania utworzy serwer, jak dotąd.",
+      "rateLimited": "Zbyt wiele podglądów w krótkim czasie. Poczekaj chwilę, pobieranie działa dalej.",
+      "empty": "Podgląd pojawi się po wpisaniu sprzedawcy, nabywcy i co najmniej jednej pozycji.",
+      "page": "Strona"
+    }
   }
 }

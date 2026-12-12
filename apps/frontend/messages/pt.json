@@ -18375,5 +18375,57 @@
       "confirm": "Substituir"
     },
     "link": "As minhas faturas neste navegador"
+  },
+  "invoiceLook": {
+    "title": "Aspeto da fatura",
+    "lead": "Modelo, cor e tipo de letra do PDF. A pré-visualização atualiza de imediato.",
+    "template": "Modelo",
+    "templates": {
+      "classic": {
+        "name": "Clássico",
+        "hint": "O layout habitual, com título a cor e caixa do valor."
+      },
+      "modern": {
+        "name": "Moderno",
+        "hint": "Faixa de cor lateral e cabeçalho da tabela sombreado."
+      },
+      "minimal": {
+        "name": "Minimalista",
+        "hint": "Preto e branco, só linhas finas, sem preenchimentos."
+      },
+      "elegant": {
+        "name": "Elegante",
+        "hint": "Linhas finas duplas e valor emoldurado. Combina com letra serifada."
+      },
+      "bold": {
+        "name": "Marcante",
+        "hint": "Faixa de cor em toda a largura com título branco e valor em dívida."
+      },
+      "compact": {
+        "name": "Compacto",
+        "hint": "Letra mais pequena e linhas mais juntas, mais itens por página."
+      }
+    },
+    "accent": "Cor",
+    "customAccent": "Cor própria",
+    "hex": "Código de cor (hex)",
+    "adjusted": "Escurecemos a cor para {color} para continuar legível.",
+    "font": "Tipo de letra",
+    "fonts": {
+      "sans": "Sem serifa",
+      "serif": "Com serifa",
+      "mono": "Monoespaçado"
+    },
+    "fontSample": "Fatura 2026",
+    "preview": {
+      "title": "Pré-visualização",
+      "open": "Pré-visualizar",
+      "close": "Fechar pré-visualização",
+      "loading": "A criar a pré-visualização…",
+      "failed": "Não foi possível criar a pré-visualização. O PDF descarregado é criado no servidor, como antes.",
+      "rateLimited": "Demasiadas pré-visualizações em pouco tempo. Aguarde um momento; a transferência continua a funcionar.",
+      "empty": "A pré-visualização aparece quando preencher o fornecedor, o cliente e pelo menos um item.",
+      "page": "Página"
+    }
   }
 }

@@ -18375,5 +18375,57 @@
       "confirm": "Sostituisci"
     },
     "link": "Le mie fatture in questo browser"
+  },
+  "invoiceLook": {
+    "title": "Aspetto della fattura",
+    "lead": "Modello, colore e carattere del PDF. L'anteprima si aggiorna subito.",
+    "template": "Modello",
+    "templates": {
+      "classic": {
+        "name": "Classico",
+        "hint": "Il layout di sempre, con titolo colorato e riquadro dell'importo."
+      },
+      "modern": {
+        "name": "Moderno",
+        "hint": "Banda colorata laterale e intestazione della tabella tinta."
+      },
+      "minimal": {
+        "name": "Minimale",
+        "hint": "Bianco e nero, solo linee sottili, nessun riempimento."
+      },
+      "elegant": {
+        "name": "Elegante",
+        "hint": "Doppie linee sottili e importo incorniciato. Adatto al carattere con grazie."
+      },
+      "bold": {
+        "name": "Deciso",
+        "hint": "Fascia colorata a tutta larghezza con titolo bianco e importo dovuto."
+      },
+      "compact": {
+        "name": "Compatto",
+        "hint": "Testo più piccolo e righe più fitte, più voci per pagina."
+      }
+    },
+    "accent": "Colore",
+    "customAccent": "Colore personalizzato",
+    "hex": "Codice colore (hex)",
+    "adjusted": "Abbiamo scurito il colore in {color} per renderlo leggibile.",
+    "font": "Carattere",
+    "fonts": {
+      "sans": "Senza grazie",
+      "serif": "Con grazie",
+      "mono": "Monospaziato"
+    },
+    "fontSample": "Fattura 2026",
+    "preview": {
+      "title": "Anteprima",
+      "open": "Anteprima",
+      "close": "Chiudi anteprima",
+      "loading": "Creazione dell'anteprima…",
+      "failed": "Impossibile creare l'anteprima. Il PDF scaricato viene generato sul server, come prima.",
+      "rateLimited": "Troppe anteprime in poco tempo. Attendi un momento, il download funziona comunque.",
+      "empty": "L'anteprima appare dopo aver compilato fornitore, cliente e almeno una voce.",
+      "page": "Pagina"
+    }
   }
 }

@@ -18375,5 +18375,57 @@
       "confirm": "Reemplazar"
     },
     "link": "Mis facturas en este navegador"
+  },
+  "invoiceLook": {
+    "title": "Aspecto de la factura",
+    "lead": "Plantilla, color y fuente del PDF. La vista previa se actualiza al momento.",
+    "template": "Plantilla",
+    "templates": {
+      "classic": {
+        "name": "Clásica",
+        "hint": "El diseño de siempre, con título en color y recuadro del importe."
+      },
+      "modern": {
+        "name": "Moderna",
+        "hint": "Franja de color lateral y cabecera de tabla tintada."
+      },
+      "minimal": {
+        "name": "Minimalista",
+        "hint": "Blanco y negro, solo líneas finas, sin rellenos."
+      },
+      "elegant": {
+        "name": "Elegante",
+        "hint": "Líneas finas dobles e importe enmarcado. Va bien con la fuente serif."
+      },
+      "bold": {
+        "name": "Llamativa",
+        "hint": "Franja de color a todo el ancho con título blanco e importe pendiente."
+      },
+      "compact": {
+        "name": "Compacta",
+        "hint": "Letra más pequeña y filas más juntas, más conceptos por página."
+      }
+    },
+    "accent": "Color",
+    "customAccent": "Color propio",
+    "hex": "Código de color (hex)",
+    "adjusted": "Hemos oscurecido el color a {color} para que se lea bien.",
+    "font": "Fuente",
+    "fonts": {
+      "sans": "Sans serif",
+      "serif": "Serif",
+      "mono": "Monoespaciada"
+    },
+    "fontSample": "Factura 2026",
+    "preview": {
+      "title": "Vista previa",
+      "open": "Vista previa",
+      "close": "Cerrar vista previa",
+      "loading": "Generando la vista previa…",
+      "failed": "No se pudo generar la vista previa. El PDF descargado se crea en el servidor, como antes.",
+      "rateLimited": "Demasiadas vistas previas en poco tiempo. Espera un momento; la descarga sigue funcionando.",
+      "empty": "La vista previa aparece cuando rellenas el proveedor, el cliente y al menos un concepto.",
+      "page": "Página"
+    }
   }
 }

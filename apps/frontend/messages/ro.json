@@ -18375,5 +18375,57 @@
       "confirm": "Înlocuiește"
     },
     "link": "Facturile mele din acest browser"
+  },
+  "invoiceLook": {
+    "title": "Aspectul facturii",
+    "lead": "Șablonul, culoarea și fontul PDF-ului. Previzualizarea se actualizează imediat.",
+    "template": "Șablon",
+    "templates": {
+      "classic": {
+        "name": "Clasic",
+        "hint": "Aspectul de până acum, cu titlu colorat și caseta sumei."
+      },
+      "modern": {
+        "name": "Modern",
+        "hint": "Bandă colorată laterală și antet de tabel nuanțat."
+      },
+      "minimal": {
+        "name": "Minimalist",
+        "hint": "Alb-negru, doar linii subțiri, fără umpleri."
+      },
+      "elegant": {
+        "name": "Elegant",
+        "hint": "Linii fine duble și suma încadrată. Se potrivește cu fontul serif."
+      },
+      "bold": {
+        "name": "Pregnant",
+        "hint": "Bandă colorată pe toată lățimea, cu titlu alb și suma de plată."
+      },
+      "compact": {
+        "name": "Compact",
+        "hint": "Font mai mic și rânduri mai dese, mai multe poziții pe pagină."
+      }
+    },
+    "accent": "Culoare",
+    "customAccent": "Culoare proprie",
+    "hex": "Cod culoare (hex)",
+    "adjusted": "Am închis culoarea la {color} ca să rămână lizibilă.",
+    "font": "Font",
+    "fonts": {
+      "sans": "Fără serife",
+      "serif": "Cu serife",
+      "mono": "Monospațiat"
+    },
+    "fontSample": "Factură 2026",
+    "preview": {
+      "title": "Previzualizare",
+      "open": "Previzualizare",
+      "close": "Închide previzualizarea",
+      "loading": "Se desenează previzualizarea…",
+      "failed": "Previzualizarea nu a putut fi desenată. PDF-ul descărcat este creat pe server, ca înainte.",
+      "rateLimited": "Prea multe previzualizări într-un timp scurt. Așteptați puțin, descărcarea funcționează în continuare.",
+      "empty": "Previzualizarea apare după ce completați furnizorul, clientul și cel puțin o poziție.",
+      "page": "Pagina"
+    }
   }
 }
