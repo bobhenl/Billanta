@@ -215,9 +215,9 @@ export class InvoicesController {
   /** The PDF's two fonts, for the browser that draws a sealed invoice itself. */
   @Get("pdf-fonts/:weight")
   @UseGuards(JwtAuthGuard)
-  @ApiOperation({ summary: "DejaVu Sans (regular | bold) used by the invoice PDF" })
-  pdfFont(@Param("weight") weight: string, @Query("script") script: string | undefined, @Res() res: Response): void {
-    const file = pdfFontFile(weight, script);
+  @ApiOperation({ summary: "DejaVu Sans, Serif or Sans Mono (`family`) (regular | bold) used by the invoice PDF" })
+  pdfFont(@Param("weight") weight: string, @Query("script") script: string | undefined, @Query("family") family: string | undefined, @Res() res: Response): void {
+    const file = pdfFontFile(weight, script, family);
     if (!file) throw new NotFoundException("font_not_found");
     res.set({ "Content-Type": file.type, "Cache-Control": "private, max-age=604800, immutable", "X-Content-Type-Options": "nosniff" });
     res.sendFile(file.path);

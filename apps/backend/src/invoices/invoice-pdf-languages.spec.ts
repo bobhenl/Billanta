@@ -133,14 +133,15 @@ describe("invoice PDF in the extra document languages", { timeout: 30_000 }, () 
   });
 });
 
+/** pdfkit's own fontkit, the one that subsets DejaVu into the PDF. */
+const fontkit = (() => {
+  const { createRequire } = require("node:module") as typeof import("node:module");
+  return createRequire(require.resolve("pdfkit"))("fontkit") as { openSync(path: string): { hasGlyphForCodePoint(cp: number): boolean } };
+})();
+const strings = (value: unknown): string[] =>
+  typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+
 describe("the embedded font", () => {
-  /** pdfkit's own fontkit, the one that subsets DejaVu into the PDF. */
-  const fontkit = (() => {
-    const { createRequire } = require("node:module") as typeof import("node:module");
-    return createRequire(require.resolve("pdfkit"))("fontkit") as { openSync(path: string): { hasGlyphForCodePoint(cp: number): boolean } };
-  })();
-  const strings = (value: unknown): string[] =>
-    typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
 
   it("has a glyph for every character of every document language", () => {
     expect(PDF_FONT_FILES).not.toBeNull();
@@ -191,6 +192,27 @@ describe("the script fonts", () => {
     expect(pdfFontFile("regular", "constructor")).toBeNull();
     expect(pdfFontFile("italic", "ja")).toBeNull();
     expect(pdfFontFile("regular")?.path).toBe(PDF_FONT_FILES!.regular);
+  });
+
+  it("serves the font families of the invoice look and keeps them behind the script fonts", () => {
+    expect(pdfFontFile("regular", null, "serif")?.path).toMatch(/DejaVuSerif\.ttf$/);
+    expect(pdfFontFile("bold", null, "mono")?.path).toMatch(/DejaVuSansMono-Bold\.ttf$/);
+    expect(pdfFontFile("regular", null, "sans")?.path).toBe(PDF_FONT_FILES!.regular);
+    expect(pdfFontFile("regular", null, "comic")).toBeNull();
+    expect(pdfFontsFor("cs", null, "mono")?.regular).toMatch(/DejaVuSansMono\.ttf$/);
+    expect(pdfFontsFor("ja", null, "serif")?.fallback?.bold).toMatch(/DejaVuSerif-Bold\.ttf$/);
+  });
+
+  it.each(["serif", "mono"] as const)("has a %s glyph for every character of every Latin, Cyrillic and Greek document language", (family) => {
+    const latin = (Object.keys(EXTRA_PDF_LABELS) as ExtraDocLanguage[]).filter((l) => !PDF_SCRIPT_FONT_FILES[l]);
+    const text = latin.flatMap((l) => [...strings(EXTRA_PDF_LABELS[l]), ...strings(EXTRA_DRAFT_STAMP[l])]).join("");
+    const numbers = DOCUMENT_LANGUAGES.map((lang) => docNumber({ language: lang }, 1234567.5, { minimumFractionDigits: 2 })).join("");
+    const chars = [...new Set([...text, ...numbers, ..."ěščřžýáíéůúťďňľĺŕôäĚŠČŘŽÝÁÍÉŮÚŤĎŇĽĹŔÔÄ€", "\u00a0", "\u202f"])];
+    for (const weight of ["regular", "bold"] as const) {
+      const file = pdfFontFile(weight, null, family)!.path;
+      const font = fontkit.openSync(file);
+      expect(chars.filter((c) => !font.hasGlyphForCodePoint(c.codePointAt(0)!)), file).toEqual([]);
+    }
   });
 });
 

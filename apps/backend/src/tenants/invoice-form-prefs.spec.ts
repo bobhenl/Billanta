@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { invoiceFormPrefsSchema, MAX_DEFAULT_ITEMS, PDF_ACCENTS, pdfAccentOf, paymentDraftDescriptionAlwaysOf, paymentDraftDescriptionOf, pdfQrModeOf, tintOf } from "./invoice-form-prefs";
+import { invoiceFormPrefsSchema, MAX_DEFAULT_ITEMS, PDF_ACCENTS, pdfAccentOf, pdfStyleFromPrefs, paymentDraftDescriptionAlwaysOf, paymentDraftDescriptionOf, pdfQrModeOf, tintOf } from "./invoice-form-prefs";
 
 describe("invoice form prefs", () => {
   it("defaults to net prices and the first accent", () => {
@@ -14,14 +14,29 @@ describe("invoice form prefs", () => {
     expect(invoiceFormPrefsSchema.safeParse({ public_link_prefix: "uuid" }).success).toBe(false);
   });
 
-  it("rejects an accent outside the palette", () => {
-    expect(invoiceFormPrefsSchema.safeParse({ pdf_accent: "#ff00ff" }).success).toBe(false);
+  it("takes a custom accent colour, but only a #rrggbb one", () => {
+    expect(invoiceFormPrefsSchema.parse({ pdf_accent: "#FF00FF" }).pdfAccent).toBe("#ff00ff");
+    for (const pdf_accent of ["red", "#fff", "#ff00ffaa", "url(x)"]) expect(invoiceFormPrefsSchema.safeParse({ pdf_accent }).success, pdf_accent).toBe(false);
+  });
+
+  it("keeps the PDF template and font, defaulting to today's look", () => {
+    const prefs = invoiceFormPrefsSchema.parse({});
+    expect([prefs.pdfTemplate, prefs.pdfFont]).toEqual(["classic", "sans"]);
+    const chosen = invoiceFormPrefsSchema.parse({ pdf_template: "bold", pdf_font: "mono" });
+    expect(pdfStyleFromPrefs(chosen)).toEqual({ template: "bold", font: "mono" });
+    expect(pdfStyleFromPrefs(prefs)).toBeNull();
+    expect(pdfStyleFromPrefs(null)).toBeNull();
+    expect(invoiceFormPrefsSchema.safeParse({ pdf_template: "fancy" }).success).toBe(false);
+    expect(invoiceFormPrefsSchema.safeParse({ pdf_font: "comic" }).success).toBe(false);
   });
 
   it("falls back to the default accent for old or unknown stored values", () => {
     expect(pdfAccentOf(null)).toBe(PDF_ACCENTS[0]);
     expect(pdfAccentOf({ pdfAccent: "red" })).toBe(PDF_ACCENTS[0]);
     expect(pdfAccentOf({ pdfAccent: "#0d9488" })).toBe("#0d9488");
+    // A custom colour too pale for white paper comes back darker.
+    expect(pdfAccentOf({ pdfAccent: "#fde68a" })).not.toBe("#fde68a");
+    expect(pdfAccentOf({ pdfAccent: "#7c3aed" })).toBe("#7c3aed");
   });
 
   it("tints towards white", () => {

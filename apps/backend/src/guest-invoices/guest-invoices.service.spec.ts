@@ -1,15 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GuestInvoicesService, guestInvoiceSchema } from "./guest-invoices.service";
 
-const input = (over: Record<string, unknown> = {}) =>
-  guestInvoiceSchema.parse({
-    invoiceNumber: "20260001",
-    issueDate: "2026-10-01",
-    supplier: { name: "Ján Novák", street: "Hlavná 1", city: "Bratislava", postalCode: "811 01", ico: "12345678" },
-    customer: { name: "Odberateľ s.r.o." },
-    items: [{ description: "Konzultácia", quantity: 1, unitPrice: 100, vatRate: 23 }],
-    ...over,
-  });
+const raw = {
+  invoiceNumber: "20260001",
+  issueDate: "2026-10-01",
+  supplier: { name: "Ján Novák", street: "Hlavná 1", city: "Bratislava", postalCode: "811 01", ico: "12345678" },
+  customer: { name: "Odberateľ s.r.o." },
+  items: [{ description: "Konzultácia", quantity: 1, unitPrice: 100, vatRate: 23 }],
+};
+const input = (over: Record<string, unknown> = {}) => guestInvoiceSchema.parse({ ...raw, ...over });
 
 async function render(over: Record<string, unknown>) {
   const generate = vi.fn().mockResolvedValue(Buffer.from(""));
@@ -19,6 +18,25 @@ async function render(over: Record<string, unknown>) {
 }
 
 describe("GuestInvoicesService.generatePdf", () => {
+  it("passes the chosen look on as the tenant's PDF settings, and none by default", async () => {
+    expect((await render({})).tenant.invoiceFormPrefs).toEqual({});
+    const styled = await render({ style: { template: "modern", font: "serif", accent: "#7c3aed" } });
+    expect(styled.tenant.invoiceFormPrefs).toEqual({ pdfTemplate: "modern", pdfFont: "serif", pdfAccent: "#7c3aed" });
+    expect(guestInvoiceSchema.safeParse({ ...raw, style: { template: "fancy" } }).success).toBe(false);
+    expect(guestInvoiceSchema.safeParse({ ...raw, style: { accent: "red" } }).success).toBe(false);
+    expect(guestInvoiceSchema.safeParse({ ...raw, style: {} }).data?.style).toEqual({ template: "classic", font: "sans" });
+  });
+
+  it("builds the preview model from the same rows as the PDF", async () => {
+    const buildModel = vi.fn().mockResolvedValue({ version: 1 });
+    const generate = vi.fn().mockResolvedValue(Buffer.from(""));
+    const service = new GuestInvoicesService({ buildModel, generate } as never);
+    const data = input({ style: { template: "bold" } });
+    await service.buildModel(data);
+    await service.generatePdf(data);
+    expect(buildModel.mock.calls[0]).toEqual(generate.mock.calls[0]);
+  });
+
   it("prints for the supplier's country: its QR scheme and home currency", async () => {
     const sk = await render({ country: "SK" });
     expect(sk.tenant.country).toBe("SK");

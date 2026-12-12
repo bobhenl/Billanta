@@ -43,6 +43,10 @@ import {
   type HybridInvoiceAttachment,
   type InvoicePdfModel,
   type PdfFonts,
+  PDF_FONT_FAMILIES,
+  PDF_FONT_FAMILY_FILES,
+  pdfFontFamilyOf,
+  type PdfFontFamily,
   type SealedPdfAmounts,
   type SealedPdfQrPlan,
   type SealedQrInvoicePlan,
@@ -68,7 +72,7 @@ import { EXTRA_DRAFT_NUMBER, EXTRA_PDF_LABELS, type PdfLabels } from "./invoice-
 import QRCode from "qrcode";
 import * as schema from "../../drizzle/schema";
 import { lineBase, type InvoiceVatBreakdown } from "./invoice-total.util";
-import { pdfAccentOf, pdfQrDueDateOf, pdfQrModeOf, pdfSecondLanguageOf, tintOf, type PdfQrMode } from "../tenants/invoice-form-prefs";
+import { pdfAccentOf, pdfStyleFromPrefs, pdfQrDueDateOf, pdfQrModeOf, pdfSecondLanguageOf, tintOf, type PdfQrMode } from "../tenants/invoice-form-prefs";
 import { invoiceLinkOf } from "../public-links/public-link";
 import { rateLineLabel } from "./exchange-rate-mode";
 import { BRAND_NAME, brandCreditFor, brandCreditUrl, CREDIT_LABELS, siteUrl } from "./brand-credit";
@@ -135,21 +139,31 @@ type RelatedDocument = { invoiceNumber: string | null; documentType: InvoiceRow[
 type Lang = DocumentLanguage;
 
 // pdfkit's built-in Helvetica only covers WinAnsi, which has no č/ř/ě/ů —
-// Czech text came out garbled. DejaVu Sans (npm `dejavu-fonts-ttf`) covers
-// all of CZ/SK; Helvetica stays as a fallback should the package be missing.
-function resolveFonts(): { regular: string; bold: string } | null {
+// Czech text came out garbled. DejaVu (npm `dejavu-fonts-ttf`) covers all
+// of CZ/SK in each family the invoice look offers (Sans, Serif, Sans Mono);
+// Helvetica stays as a fallback should the package be missing.
+function resolveFontFamilies(): Partial<Record<PdfFontFamily, { regular: string; bold: string }>> {
+  const families: Partial<Record<PdfFontFamily, { regular: string; bold: string }>> = {};
   try {
     const dir = join(dirname(require.resolve("dejavu-fonts-ttf/package.json")), "ttf");
-    const regular = join(dir, "DejaVuSans.ttf");
-    const bold = join(dir, "DejaVuSans-Bold.ttf");
-    return existsSync(regular) && existsSync(bold) ? { regular, bold } : null;
+    for (const family of PDF_FONT_FAMILIES) {
+      const regular = join(dir, PDF_FONT_FAMILY_FILES[family].regular);
+      const bold = join(dir, PDF_FONT_FAMILY_FILES[family].bold);
+      if (existsSync(regular) && existsSync(bold)) families[family] = { regular, bold };
+    }
   } catch {
-    return null;
+    // No package: Helvetica.
   }
+  return families;
 }
-/** Font files on disk; the browser renderer downloads the same two (`GET /invoices/pdf-fonts/:weight`). */
-export const PDF_FONT_FILES: { regular: string; bold: string } | null = resolveFonts();
-const FONTS: PdfFonts | null = PDF_FONT_FILES;
+const FONT_FAMILIES = resolveFontFamilies();
+/** DejaVu Sans on disk; the browser renderer downloads the same files (`GET /invoices/pdf-fonts/:weight`). */
+export const PDF_FONT_FILES: { regular: string; bold: string } | null = FONT_FAMILIES.sans ?? null;
+
+/** The files of a font family, falling back to Sans (then null: Helvetica) when one is missing. */
+export function pdfFamilyFiles(family?: string | null): { regular: string; bold: string } | null {
+  return FONT_FAMILIES[pdfFontFamilyOf(family)] ?? PDF_FONT_FILES;
+}
 
 /** apps/backend/assets/fonts, from src/ (dev, tests) or dist/src/ (the image). */
 function assetFontDir(): string | null {
@@ -174,16 +188,19 @@ export const PDF_SCRIPT_FONT_FILES: Partial<Record<Lang, { regular: string; bold
   : {};
 
 /**
- * One font file for the browser renderer: DejaVu, or with `script` (ja, th)
- * that script's font. Null for an unknown weight or script.
+ * One font file for the browser renderer: DejaVu in `family` (sans when
+ * absent), or with `script` (ja, th) that script's font. Null for an
+ * unknown weight, script or family.
  */
-export function pdfFontFile(weight: string, script?: string | null): { path: string; type: string } | null {
+export function pdfFontFile(weight: string, script?: string | null, family?: string | null): { path: string; type: string } | null {
   if (weight !== "regular" && weight !== "bold") return null;
   if (script) {
     const files = Object.prototype.hasOwnProperty.call(PDF_SCRIPT_FONT_FILES, script) ? PDF_SCRIPT_FONT_FILES[script as Lang] : undefined;
     return files ? { path: files[weight], type: files[weight].endsWith(".otf") ? "font/otf" : "font/ttf" } : null;
   }
-  return PDF_FONT_FILES ? { path: PDF_FONT_FILES[weight], type: "font/ttf" } : null;
+  if (family && !(PDF_FONT_FAMILIES as readonly string[]).includes(family)) return null;
+  const files = pdfFamilyFiles(family);
+  return files ? { path: files[weight], type: "font/ttf" } : null;
 }
 
 /** The script font a document in `lang` needs (the key for `pdfFontFile`), or null when DejaVu covers it. */
@@ -194,13 +211,15 @@ export function pdfFontScript(lang: Lang, second?: Lang | null): Lang | null {
 
 /**
  * The fonts of a document in `lang` (with an optional second language): the
- * script's own font where DejaVu lacks it, with DejaVu as the fallback for
+ * script's own font where DejaVu lacks it, with DejaVu (in the chosen
+ * family) as the fallback for
  * what that font lacks (Noto Sans JP has no ř or č), else DejaVu alone.
  */
-export function pdfFontsFor(lang: Lang, second?: Lang | null): PdfFonts | null {
+export function pdfFontsFor(lang: Lang, second?: Lang | null, family?: PdfFontFamily | null): PdfFonts | null {
+  const base = pdfFamilyFiles(family);
   const script = PDF_SCRIPT_FONT_FILES[lang] ?? (second ? PDF_SCRIPT_FONT_FILES[second] : undefined);
-  if (!script) return FONTS;
-  return PDF_FONT_FILES ? { ...script, fallback: PDF_FONT_FILES } : script;
+  if (!script) return base;
+  return base ? { ...script, fallback: base } : script;
 }
 
 const pngDataUrl = (png: Buffer) => `data:image/png;base64,${png.toString("base64")}`;
@@ -512,7 +531,7 @@ export class InvoicePdfService {
     const model = await this.buildModel(invoice, contact, tenant, lineItems, totals, related);
     const lang = documentLanguageOf(invoice.language);
     const second = pdfSecondLanguageOf(tenant.invoiceFormPrefs);
-    const fonts = pdfFontsFor(lang, second && second !== lang ? second : null);
+    const fonts = pdfFontsFor(lang, second && second !== lang ? second : null, model.style?.font);
     const pdf = await renderInvoicePdf(PDFDocument, model, fonts, hybrid);
     return Buffer.from(pdf.buffer, pdf.byteOffset, pdf.byteLength);
   }
@@ -620,6 +639,7 @@ export class InvoicePdfService {
     const markReduced = showVat && lineItems.some((i) => i.vatRate != null && reduced(Number(i.vatRate)));
 
     const accent = pdfAccentOf(tenant.invoiceFormPrefs);
+    const style = pdfStyleFromPrefs(tenant.invoiceFormPrefs);
     const stamp = invoice.status === "paid" ? t.paid : invoice.status === "cancelled" ? t.cancelled : null;
     const variant = tenant.isDemo ? (tenant.classroomClassId ? "classroom" : "demo") : draft ? "draft" : null;
     const method = invoice.paymentMethodLabel || t.methods[invoice.paymentMethod];
@@ -631,6 +651,8 @@ export class InvoicePdfService {
       number: `${t.no} ${invoice.invoiceNumber}`,
       accent,
       tint: tintOf(accent),
+      // Only a non-default look is carried, so default models stay as they were.
+      ...(style ? { style } : {}),
       // A broken image must never block the invoice; the renderer skips one it cannot read.
       logo: tenant.logoData ? `data:application/octet-stream;base64,${tenant.logoData}` : null,
       stamp: stamp ? { text: stamp, color: invoice.status === "paid" ? "#059669" : "#dc2626" } : null,
@@ -791,7 +813,7 @@ export class InvoicePdfService {
       text: `${CREDIT_LABELS[input.language]} · ${siteUrl().replace(/^https?:\/\//, "")}`,
       url: brandCreditUrl(input.language, "pdf", null),
     };
-    const pdf = await renderLetterPdf(PDFDocument, { title: input.title, body: input.body, creator: BRAND_NAME, credit }, FONTS);
+    const pdf = await renderLetterPdf(PDFDocument, { title: input.title, body: input.body, creator: BRAND_NAME, credit }, PDF_FONT_FILES);
     return Buffer.from(pdf.buffer, pdf.byteOffset, pdf.byteLength);
   }
 

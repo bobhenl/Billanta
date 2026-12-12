@@ -15,6 +15,12 @@ const AI_GLOBAL_DAILY = Number(process.env.GUEST_AI_DAILY_LIMIT ?? 200);
 /** All visitors together per UTC day: PDFs (CPU) and ARES lookups (a third-party service). */
 const PDF_GLOBAL_DAILY = Number(process.env.GUEST_PDF_DAILY_LIMIT ?? 3000);
 const LOOKUP_GLOBAL_DAILY = Number(process.env.GUEST_LOOKUP_DAILY_LIMIT ?? 2000);
+/**
+ * The live preview asks for the PDF model on every pause in typing, so it
+ * gets its own, wider window; a model is only JSON and a QR code, no PDF.
+ */
+const MODEL_PER_WINDOW = 150;
+const MODEL_GLOBAL_DAILY = Number(process.env.GUEST_MODEL_DAILY_LIMIT ?? 50000);
 /** PDFs rendered at the same time; more get a 503 instead of queueing up. */
 const PDF_CONCURRENCY = 4;
 
@@ -37,7 +43,9 @@ const aiBodySchema = z.object({
 @Controller("v1/public/guest-invoice")
 export class GuestInvoicesController {
   private readonly limiter = new SlidingWindowLimiter(WINDOW_MS, MAX_PER_WINDOW);
+  private readonly modelLimiter = new SlidingWindowLimiter(WINDOW_MS, MODEL_PER_WINDOW);
   private readonly pdfDaily = new DailyCap(PDF_GLOBAL_DAILY);
+  private readonly modelDaily = new DailyCap(MODEL_GLOBAL_DAILY);
   private readonly lookupDaily = new DailyCap(LOOKUP_GLOBAL_DAILY);
   private readonly pdfGate = new ConcurrencyGate(PDF_CONCURRENCY);
   private aiDay = "";
@@ -113,6 +121,20 @@ export class GuestInvoicesController {
       "Cache-Control": "no-store",
     });
     res.send(buffer);
+  }
+
+  @Post("model")
+  @HttpCode(200)
+  @ApiOperation({
+    summary: "The invoice PDF's content as JSON, for the guest form's live preview",
+    description: "No authentication. Nothing is stored. The browser draws the PDF from it with the same renderer as the server. Rate-limited per IP, separately from the PDF.",
+  })
+  async model(@Body() body: unknown, @Ip() ip: string, @Req() req: Request) {
+    if (!this.modelLimiter.hit(visitorIp(ip, req))) throw new HttpException({ error: "rate_limited" }, HttpStatus.TOO_MANY_REQUESTS);
+    const parsed = guestInvoiceSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ error: "invalid_input", issues: parsed.error.issues });
+    if (!this.modelDaily.take()) throw new HttpException({ error: "busy" }, HttpStatus.SERVICE_UNAVAILABLE);
+    return this.guestInvoices.buildModel(parsed.data);
   }
 
   @Post("letter")

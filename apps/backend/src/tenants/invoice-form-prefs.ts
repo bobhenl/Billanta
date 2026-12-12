@@ -1,5 +1,16 @@
 import { z } from "zod";
-import { DOCUMENT_LANGUAGES, isDocumentLanguage, type DocumentLanguage } from "@faktur/cz-compliance";
+import {
+  DOCUMENT_LANGUAGES,
+  isDocumentLanguage,
+  PDF_ACCENTS,
+  PDF_FONT_FAMILIES,
+  PDF_TEMPLATES,
+  pdfAccentFrom,
+  pdfStyleOf,
+  pdfTintOf,
+  type DocumentLanguage,
+  type InvoicePdfStyle,
+} from "@faktur/cz-compliance";
 import { EXCHANGE_RATE_SETTINGS, REPORT_RATE_MODES } from "../invoices/exchange-rate-mode";
 import { PUBLIC_LINK_PREFIXES } from "../public-links/public-link";
 import { invoiceCurrency } from "../common/invoice-currency";
@@ -58,8 +69,8 @@ const annualRateSchema = z.object({
   rate: z.number().positive().max(1_000_000),
 });
 
-/** Accent colours offered for the PDF (title, total box); the first is the default. */
-export const PDF_ACCENTS = ["#4f46e5", "#2563eb", "#0d9488", "#16a34a", "#ea580c", "#e11d48", "#334155", "#111827"] as const;
+/** Accent presets for the PDF (title, total box); the first is the default. They live in cz-compliance with the layouts. */
+export { PDF_ACCENTS };
 
 /**
  * The QR code on the PDF:
@@ -104,7 +115,15 @@ export const invoiceFormPrefsSchema = z
     default_issued_by: fieldText,
     /** bitfaktura-style "prices incl. VAT": the form starts in gross mode. */
     prices_include_vat: z.boolean().default(false),
-    pdf_accent: z.enum(PDF_ACCENTS).default(PDF_ACCENTS[0]),
+    /** A preset or any #rrggbb; a colour too light to read on white is darkened when drawn (pdfAccentOf). */
+    pdf_accent: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .transform((c) => c.toLowerCase())
+      .default(PDF_ACCENTS[0]),
+    /** The PDF layout and font family (cz-compliance invoice-pdf-style.ts); classic + sans is today's look. */
+    pdf_template: z.enum(PDF_TEMPLATES).default("classic"),
+    pdf_font: z.enum(PDF_FONT_FAMILIES).default("sans"),
     /** Bilingual PDF: labels also in this language ("Datum vystavení / Issue date"). */
     pdf_second_language: z.enum(DOCUMENT_LANGUAGES).nullish(),
     /** Automatic overdue reminders (daily sweep): on/off, days between them, how many at most. */
@@ -147,6 +166,8 @@ export const invoiceFormPrefsSchema = z
     defaultIssuedBy: p.default_issued_by || null,
     pricesIncludeVat: p.prices_include_vat,
     pdfAccent: p.pdf_accent,
+    pdfTemplate: p.pdf_template,
+    pdfFont: p.pdf_font,
     pdfSecondLanguage: p.pdf_second_language ?? null,
     remindersEnabled: p.reminders_enabled,
     reminderIntervalDays: p.reminder_interval_days,
@@ -189,10 +210,15 @@ export function paymentDraftDescriptionAlwaysOf(prefs: unknown): boolean {
   return (prefs as { paymentDraftDescriptionAlways?: unknown } | null)?.paymentDraftDescriptionAlways === true && !!paymentDraftDescriptionOf(prefs);
 }
 
-/** The tenant's PDF accent, falling back to the default for old or unknown values. */
+/** The tenant's PDF accent: a preset as is, a custom colour darkened until it reads on white, the default for anything else. */
 export function pdfAccentOf(prefs: unknown): string {
-  const value = (prefs as { pdfAccent?: unknown } | null)?.pdfAccent;
-  return PDF_ACCENTS.find((c) => c === value) ?? PDF_ACCENTS[0];
+  return pdfAccentFrom((prefs as { pdfAccent?: unknown } | null)?.pdfAccent);
+}
+
+/** The tenant's PDF template and font, or null for the default look (classic, sans). */
+export function pdfStyleFromPrefs(prefs: unknown): InvoicePdfStyle | null {
+  const p = prefs as { pdfTemplate?: unknown; pdfFont?: unknown } | null;
+  return pdfStyleOf(p?.pdfTemplate, p?.pdfFont);
 }
 
 /** The tenant's second PDF language, or null (old or unknown values too). */
@@ -203,10 +229,7 @@ export function pdfSecondLanguageOf(prefs: unknown): DocumentLanguage | null {
 
 /** A pale tint of `hex` (mixed with white) for the total box background. */
 export function tintOf(hex: string, amount = 0.1): string {
-  const n = parseInt(hex.slice(1), 16);
-  const mix = (c: number) => Math.round(255 - (255 - c) * amount);
-  const [r, g, b] = [mix((n >> 16) & 255), mix((n >> 8) & 255), mix(n & 255)];
-  return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
+  return pdfTintOf(hex, amount);
 }
 
 export type OptionalInvoiceField = (typeof OPTIONAL_INVOICE_FIELDS)[number];

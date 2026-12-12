@@ -1,4 +1,4 @@
-import { homeCurrencyForCountry, isEnabledCountry, isLegacyCountry } from "@faktur/cz-compliance";
+import { homeCurrencyForCountry, isEnabledCountry, isLegacyCountry, PDF_FONT_FAMILIES, PDF_TEMPLATES, type InvoicePdfModel } from "@faktur/cz-compliance";
 import { Injectable } from "@nestjs/common";
 import { z } from "zod";
 import * as schema from "../../drizzle/schema";
@@ -88,6 +88,17 @@ export const guestInvoiceSchema = z.object({
     taxIds: z.record(z.string().regex(/^[a-z0-9_]{1,20}$/), text(40)).optional(),
   }),
   customer: partySchema,
+  /** The invoice look (template, font, accent), the same choice a tenant makes in Settings → Invoices. */
+  style: z
+    .object({
+      template: z.enum(PDF_TEMPLATES).default("classic"),
+      font: z.enum(PDF_FONT_FAMILIES).default("sans"),
+      accent: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/)
+        .optional(),
+    })
+    .optional(),
   note: optionalText(2000),
   items: z
     .array(
@@ -121,6 +132,17 @@ export class GuestInvoicesService {
   }
 
   async generatePdf(input: GuestInvoiceInput): Promise<Buffer> {
+    const r = this.rows(input);
+    return this.pdf.generate(r.invoice, r.contact, r.tenant, r.lineItems, r.totals, r.related);
+  }
+
+  /** What the PDF shows, for the browser preview that draws it with the same renderer. */
+  buildModel(input: GuestInvoiceInput): Promise<InvoicePdfModel> {
+    const r = this.rows(input);
+    return this.pdf.buildModel(r.invoice, r.contact, r.tenant, r.lineItems, r.totals, r.related);
+  }
+
+  private rows(input: GuestInvoiceInput) {
     const s = input.supplier;
     const c = input.customer;
     const country = input.country ?? (input.language === "sk" ? "SK" : "CZ");
@@ -142,7 +164,7 @@ export class GuestInvoicesService {
       bankAccountSwift: s.swift?.toUpperCase().replace(/\s/g, "") || null,
       taxIds: Object.fromEntries(Object.entries(s.taxIds ?? {}).filter(([, v]) => v)),
       logoData: null,
-      invoiceFormPrefs: {},
+      invoiceFormPrefs: input.style ? { pdfTemplate: input.style.template, pdfFont: input.style.font, pdfAccent: input.style.accent } : {},
       templateVars: [],
     } as unknown as TenantRow;
 
@@ -201,6 +223,6 @@ export class GuestInvoicesService {
 
     const totals = computeVatBreakdown(lineItems, { reverseCharge });
     const related = input.documentType === "credit_note" && input.relatedInvoiceNumber ? { invoiceNumber: input.relatedInvoiceNumber, documentType: "invoice" as const } : null;
-    return this.pdf.generate(invoice, contact, tenant, lineItems, totals, related);
+    return { invoice, contact, tenant, lineItems, totals, related };
   }
 }

@@ -1,7 +1,7 @@
 import { inflateSync } from "node:zlib";
 import PDFDocument from "pdfkit";
 import QRCode from "qrcode";
-import { generateDataKey, open, openInvoicePdfModel, renderInvoicePdf, seal } from "@faktur/cz-compliance";
+import { contrastOnWhite, generateDataKey, open, openInvoicePdfModel, renderInvoicePdf, seal } from "@faktur/cz-compliance";
 import { describe, expect, it, vi } from "vitest";
 import * as schema from "../../drizzle/schema";
 import { computeVatBreakdown } from "./invoice-total.util";
@@ -248,6 +248,36 @@ describe("bilingualLabels", () => {
     );
     expect(pdf.subarray(0, 5).toString("latin1")).toBe("%PDF-");
     if (process.env.PDF_SAMPLE_OUT) require("node:fs").writeFileSync(process.env.PDF_SAMPLE_OUT, pdf);
+  });
+});
+
+describe("InvoicePdfService invoice look", () => {
+  const lineItems = makeLineItems();
+  const model = (invoiceFormPrefs: Record<string, unknown>) =>
+    new InvoicePdfService().buildModel(makeInvoice(), makeContact(), makeTenant({ invoiceFormPrefs } as Partial<TenantRow>), lineItems, computeVatBreakdown(lineItems));
+
+  it("carries no style for the default look, so those models stay as they were", async () => {
+    expect(await model({})).not.toHaveProperty("style");
+    expect(await model({ pdfTemplate: "classic", pdfFont: "sans" })).not.toHaveProperty("style");
+    expect(await model({ pdfTemplate: "retro", pdfFont: "comic" })).not.toHaveProperty("style");
+  });
+
+  it("carries the saved template and font, and a readable custom accent", async () => {
+    const m = await model({ pdfTemplate: "elegant", pdfFont: "serif", pdfAccent: "#ffff00" });
+    expect(m.style).toEqual({ template: "elegant", font: "serif" });
+    expect(m.accent).not.toBe("#ffff00");
+    expect(contrastOnWhite(m.accent)).toBeGreaterThanOrEqual(3);
+    expect((await model({ pdfAccent: "#0d9488" })).accent).toBe("#0d9488");
+  });
+
+  it("embeds the saved font family", async () => {
+    const pdf = async (pdfFont: string) =>
+      (
+        await new InvoicePdfService().generate(makeInvoice(), makeContact(), makeTenant({ invoiceFormPrefs: { pdfTemplate: "modern", pdfFont } } as Partial<TenantRow>), lineItems, computeVatBreakdown(lineItems))
+      ).toString("latin1");
+    expect(await pdf("serif")).toMatch(/\/BaseFont \/[A-Z]{6}\+DejaVuSerif\b/);
+    expect(await pdf("mono")).toMatch(/\/BaseFont \/[A-Z]{6}\+DejaVuSansMono\b/);
+    expect(await pdf("sans")).not.toMatch(/DejaVuSerif|DejaVuSansMono/);
   });
 });
 
