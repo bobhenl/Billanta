@@ -2826,9 +2826,6 @@
       "lookTitle": "価格と PDF の見た目",
       "grossPrices": "価格を VAT 込みで入力する",
       "grossPricesHint": "新しい請求書は「VAT 込み価格」モードで始まります。最終価格を入力すると、税抜価格を計算します。フォームで請求書ごとに切り替えられます。",
-      "accent": "書類の色",
-      "accentHint": "PDF のタイトルと請求金額欄の色です。新しくダウンロードする PDF に適用されます。",
-      "accentSample": "請求書",
       "secondLanguage": "2 か国語の PDF",
       "secondLanguageHint": "PDF の見出しを第 2 言語でも表示します（例：「Datum vystavení / Issue date」）。海外の取引先に便利です。すでにその言語で作成された請求書は 1 か国語のままです。",
       "secondLanguageNone": "いいえ、1 か国語のみ",
@@ -2873,7 +2870,8 @@
       "paymentDraftLineHint": "入金（PayPal など）に明細の記載がない場合に使われます。たとえば「ソフトウェアサービス」や「コンサルティング」。",
       "paymentDraftLinePlaceholder": "PayPal での支払い",
       "paymentDraftLineAlways": "入金に明細の記載がある場合も常に使用する",
-      "paymentDraftLineAlwaysHint": "PayPal の明細名は無視され、すべての下書きにこの行が入ります。次回の同期で、入金のテキストのままになっている待機中の下書きも書き換えられます。"
+      "paymentDraftLineAlwaysHint": "PayPal の明細名は無視され、すべての下書きにこの行が入ります。次回の同期で、入金のテキストのままになっている待機中の下書きも書き換えられます。",
+      "lookHint": "請求書PDFのテンプレート、色、フォント。今後ダウンロードまたは送信するすべてのPDFに適用され、過去の請求書にも反映されます。"
     },
     "modules": {
       "title": "モジュールと業種",

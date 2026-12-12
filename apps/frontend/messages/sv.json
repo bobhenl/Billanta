@@ -2862,9 +2862,6 @@
       "lookTitle": "Priser och PDF-utseende",
       "grossPrices": "Jag anger priser inkl. moms",
       "grossPricesHint": "Nya fakturor börjar i läget ”priser inkl. moms”: skriv slutpriset så räknar vi ut nettopriset. Du kan ändra det per faktura i formuläret.",
-      "accent": "Dokumentets färg",
-      "accentHint": "Färg på rubriken och rutan med belopp att betala i PDF:en. Gäller nyligen nedladdade PDF:er.",
-      "accentSample": "Faktura",
       "secondLanguage": "Tvåspråkig PDF",
       "secondLanguageHint": "PDF-etiketterna visas även på ett andra språk, t.ex. ”Datum vystavení / Issue date”. Praktiskt för utländska kunder. En faktura som redan är på det språket förblir enspråkig.",
       "secondLanguageNone": "Nej, bara ett språk",
@@ -2909,7 +2906,8 @@
       "paymentDraftLineHint": "Används när en betalning (till exempel från PayPal) inte anger några rader. Till exempel ”Programvarutjänster” eller ”Konsultation”.",
       "paymentDraftLinePlaceholder": "PayPal-betalning",
       "paymentDraftLineAlways": "Använd den alltid, även när betalningen anger sina rader",
-      "paymentDraftLineAlwaysHint": "Radnamn från PayPal ignoreras och varje utkast får den här raden. Nästa synkronisering skriver också om väntande utkast som fortfarande visar betalningens text."
+      "paymentDraftLineAlwaysHint": "Radnamn från PayPal ignoreras och varje utkast får den här raden. Nästa synkronisering skriver också om väntande utkast som fortfarande visar betalningens text.",
+      "lookHint": "Mall, färg och typsnitt för dina faktura-pdf:er. Gäller varje pdf som laddas ned eller skickas från och med nu, även för äldre fakturor."
     },
     "modules": {
       "title": "Moduler och verksamhetstyp",

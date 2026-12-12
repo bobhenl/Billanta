@@ -2863,9 +2863,6 @@
       "lookTitle": "Preços e aspeto do PDF",
       "grossPrices": "Introduzo preços com IVA",
       "grossPricesHint": "As novas faturas começam no modo “preços com IVA”: escreva o preço final e calculamos o valor sem IVA. Pode mudar isto em cada fatura, no formulário.",
-      "accent": "Cor do documento",
-      "accentHint": "Cor do título e da caixa do montante a pagar no PDF. Aplica-se aos PDF transferidos a partir de agora.",
-      "accentSample": "Fatura",
       "secondLanguage": "PDF bilingue",
       "secondLanguageHint": "Os rótulos do PDF aparecem também num segundo idioma, por exemplo “Datum vystavení / Issue date”. Útil para clientes estrangeiros. Uma fatura que já esteja nesse idioma fica num só idioma.",
       "secondLanguageNone": "Não, apenas um idioma",
@@ -2910,7 +2907,8 @@
       "paymentDraftLineHint": "Usada quando um pagamento (do PayPal, por exemplo) não indica artigos. Por exemplo, «Serviços de software» ou «Consultoria».",
       "paymentDraftLinePlaceholder": "Pagamento PayPal",
       "paymentDraftLineAlways": "Usar sempre, mesmo quando o pagamento indica artigos",
-      "paymentDraftLineAlwaysHint": "Os nomes dos artigos do PayPal são ignorados e cada rascunho recebe esta descrição. A próxima sincronização também altera os rascunhos pendentes que ainda mostram o texto do pagamento."
+      "paymentDraftLineAlwaysHint": "Os nomes dos artigos do PayPal são ignorados e cada rascunho recebe esta descrição. A próxima sincronização também altera os rascunhos pendentes que ainda mostram o texto do pagamento.",
+      "lookHint": "Modelo, cor e tipo de letra dos PDF das faturas. Aplica-se a cada PDF descarregado ou enviado a partir de agora, incluindo faturas antigas."
     },
     "modules": {
       "title": "Módulos e tipo de atividade",

@@ -2884,9 +2884,6 @@
       "lookTitle": "Preise und PDF-Aussehen",
       "grossPrices": "Ich gebe Preise inkl. USt. ein",
       "grossPricesHint": "Neue Rechnungen starten im Modus „Preise inkl. USt.“: Sie geben den Endpreis ein und wir berechnen den Nettopreis. Im Formular können Sie das je Rechnung umschalten.",
-      "accent": "Belegfarbe",
-      "accentHint": "Farbe des Titels und des Felds mit dem fälligen Betrag im PDF. Gilt für neu heruntergeladene PDFs.",
-      "accentSample": "Rechnung",
       "secondLanguage": "Zweisprachiges PDF",
       "secondLanguageHint": "Die PDF-Beschriftungen erscheinen zusätzlich in einer zweiten Sprache, z. B. „Datum vystavení / Issue date“. Praktisch für ausländische Kunden. Eine Rechnung, die bereits in dieser Sprache ist, bleibt einsprachig.",
       "secondLanguageNone": "Nein, nur eine Sprache",
@@ -2931,7 +2928,8 @@
       "paymentDraftLineHint": "Wird verwendet, wenn eine Zahlung (z. B. von PayPal) keine Positionen nennt. Zum Beispiel „Softwareleistungen“ oder „Beratung“.",
       "paymentDraftLinePlaceholder": "PayPal-Zahlung",
       "paymentDraftLineAlways": "Immer verwenden, auch wenn die Zahlung Positionen nennt",
-      "paymentDraftLineAlwaysHint": "Positionsnamen von PayPal werden ignoriert, jeder Entwurf bekommt diese Beschreibung. Die nächste Synchronisierung ändert auch wartende Entwürfe, die noch den Text der Zahlung zeigen."
+      "paymentDraftLineAlwaysHint": "Positionsnamen von PayPal werden ignoriert, jeder Entwurf bekommt diese Beschreibung. Die nächste Synchronisierung ändert auch wartende Entwürfe, die noch den Text der Zahlung zeigen.",
+      "lookHint": "Vorlage, Farbe und Schrift Ihrer Rechnungs-PDFs. Gilt für alle ab jetzt heruntergeladenen oder versendeten PDFs, auch für ältere Rechnungen."
     },
     "modules": {
       "title": "Module und Geschäftsart",

@@ -2863,9 +2863,6 @@
       "lookTitle": "Prezzi e aspetto del PDF",
       "grossPrices": "Inserisco i prezzi IVA inclusa",
       "grossPricesHint": "Le nuove fatture partono in modalità “prezzi IVA inclusa”: digiti il prezzo finale e calcoliamo noi l'imponibile. Può cambiarla per ogni fattura nel modulo.",
-      "accent": "Colore del documento",
-      "accentHint": "Colore del titolo e del riquadro dell'importo dovuto nel PDF. Si applica ai PDF scaricati da ora in poi.",
-      "accentSample": "Fattura",
       "secondLanguage": "PDF bilingue",
       "secondLanguageHint": "Le etichette del PDF compaiono anche in una seconda lingua, ad es. “Datum vystavení / Data di emissione”. Utile per i clienti esteri. Una fattura già in quella lingua resta monolingue.",
       "secondLanguageNone": "No, una sola lingua",
@@ -2910,7 +2907,8 @@
       "paymentDraftLineHint": "Si usa quando un pagamento (ad esempio da PayPal) non indica alcuna voce. Ad esempio «Servizi software» o «Consulenza».",
       "paymentDraftLinePlaceholder": "Pagamento PayPal",
       "paymentDraftLineAlways": "Usa sempre, anche se il pagamento indica le voci",
-      "paymentDraftLineAlwaysHint": "I nomi delle voci da PayPal vengono ignorati e ogni bozza riceve questa descrizione. La prossima sincronizzazione cambia anche le bozze in attesa che mostrano ancora il testo del pagamento."
+      "paymentDraftLineAlwaysHint": "I nomi delle voci da PayPal vengono ignorati e ogni bozza riceve questa descrizione. La prossima sincronizzazione cambia anche le bozze in attesa che mostrano ancora il testo del pagamento.",
+      "lookHint": "Modello, colore e carattere delle fatture PDF. Vale per ogni PDF scaricato o inviato da ora in poi, anche per le fatture precedenti."
     },
     "modules": {
       "title": "Moduli e tipo di attività",

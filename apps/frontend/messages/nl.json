@@ -2884,9 +2884,6 @@
       "lookTitle": "Prijzen en uiterlijk van de pdf",
       "grossPrices": "Ik voer prijzen incl. btw in",
       "grossPricesHint": "Nieuwe facturen starten in de modus “prijzen incl. btw”: je typt de eindprijs en wij berekenen de nettoprijs. Je kunt dit per factuur omschakelen in het formulier.",
-      "accent": "Documentkleur",
-      "accentHint": "Kleur van de titel en het vak met het te betalen bedrag in de pdf. Geldt voor nieuw gedownloade pdf's.",
-      "accentSample": "Factuur",
       "secondLanguage": "Tweetalige pdf",
       "secondLanguageHint": "Labels in de pdf verschijnen ook in een tweede taal, bijv. “Datum vystavení / Issue date”. Handig voor buitenlandse klanten. Een factuur die al in die taal is, blijft eentalig.",
       "secondLanguageNone": "Nee, alleen één taal",
@@ -2931,7 +2928,8 @@
       "paymentDraftLineHint": "Wordt gebruikt als een betaling (bijvoorbeeld van PayPal) geen regels noemt. Bijvoorbeeld ‘Softwarediensten’ of ‘Advies’.",
       "paymentDraftLinePlaceholder": "PayPal-betaling",
       "paymentDraftLineAlways": "Altijd gebruiken, ook als de betaling regels noemt",
-      "paymentDraftLineAlwaysHint": "Regelnamen uit PayPal worden genegeerd en elk concept krijgt deze omschrijving. De volgende synchronisatie past ook wachtende concepten aan die nog de tekst van de betaling tonen."
+      "paymentDraftLineAlwaysHint": "Regelnamen uit PayPal worden genegeerd en elk concept krijgt deze omschrijving. De volgende synchronisatie past ook wachtende concepten aan die nog de tekst van de betaling tonen.",
+      "lookHint": "Sjabloon, kleur en lettertype van je factuur-pdf's. Geldt voor elke pdf die je vanaf nu downloadt of verstuurt, ook voor oudere facturen."
     },
     "modules": {
       "title": "Modules en type onderneming",

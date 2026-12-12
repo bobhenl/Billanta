@@ -2863,9 +2863,6 @@
       "lookTitle": "Precios y aspecto del PDF",
       "grossPrices": "Introduzco precios con IVA",
       "grossPricesHint": "Las facturas nuevas empiezan en modo “precios con IVA”: escriba el precio final y calculamos la base. Puede cambiarlo en cada factura desde el formulario.",
-      "accent": "Color del documento",
-      "accentHint": "Color del título y del recuadro del importe a pagar en el PDF. Se aplica a los PDF que se descarguen a partir de ahora.",
-      "accentSample": "Factura",
       "secondLanguage": "PDF bilingüe",
       "secondLanguageHint": "Las etiquetas del PDF aparecen también en un segundo idioma, p. ej., “Datum vystavení / Issue date”. Útil para clientes extranjeros. Una factura que ya está en ese idioma se mantiene en un solo idioma.",
       "secondLanguageNone": "No, solo un idioma",
@@ -2910,7 +2907,8 @@
       "paymentDraftLineHint": "Se usa cuando un pago (de PayPal, por ejemplo) no indica conceptos. Por ejemplo, «Servicios de software» o «Consultoría».",
       "paymentDraftLinePlaceholder": "Pago de PayPal",
       "paymentDraftLineAlways": "Usar siempre, aunque el pago indique conceptos",
-      "paymentDraftLineAlwaysHint": "Los conceptos de PayPal se ignoran y cada borrador recibe esta descripción. La próxima sincronización también cambia los borradores pendientes que aún muestran el texto del pago."
+      "paymentDraftLineAlwaysHint": "Los conceptos de PayPal se ignoran y cada borrador recibe esta descripción. La próxima sincronización también cambia los borradores pendientes que aún muestran el texto del pago.",
+      "lookHint": "Plantilla, color y fuente de tus facturas en PDF. Se aplica a cada PDF descargado o enviado a partir de ahora, también a facturas anteriores."
     },
     "modules": {
       "title": "Módulos y tipo de negocio",

@@ -3021,9 +3021,6 @@
       "lookTitle": "Prices and PDF look",
       "grossPrices": "I enter prices incl. VAT",
       "grossPricesHint": "New invoices start in “prices incl. VAT” mode: type the final price and we work out the net one. You can switch it per invoice in the form.",
-      "accent": "Document colour",
-      "accentHint": "Colour of the title and the amount-due box in the PDF. Applies to newly downloaded PDFs.",
-      "accentSample": "Invoice",
       "secondLanguage": "Bilingual PDF",
       "secondLanguageHint": "PDF labels also appear in a second language, e.g. “Datum vystavení / Issue date”. Handy for foreign customers. An invoice already in that language stays single-language.",
       "secondLanguageNone": "No, one language only",
@@ -3070,7 +3067,8 @@
       "paymentDraftLineAlways": "Always use it, even when the payment names its items",
       "paymentDraftLineAlwaysHint": "Item names from PayPal are ignored and every draft gets this line. The next sync also rewrites waiting drafts that still show the payment's text.",
       "pdfQrHintPack": "We print a payment QR code when your account and the invoice currency allow one. The online invoice link opens a page where the customer can pay by bank, card or another way.",
-      "pdfQrModeAutoPack": "Automatic (payment QR when possible)"
+      "pdfQrModeAutoPack": "Automatic (payment QR when possible)",
+      "lookHint": "Template, colour and font of your invoice PDFs. Applies to every PDF downloaded or sent from now on, including older invoices."
     },
     "modules": {
       "title": "Modules & business type",

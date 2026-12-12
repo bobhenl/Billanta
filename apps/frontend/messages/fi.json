@@ -2872,9 +2872,6 @@
       "lookTitle": "Hinnat ja PDF:n ulkoasu",
       "grossPrices": "Syötän hinnat sis. ALV",
       "grossPricesHint": "Uudet laskut alkavat tilassa ”hinnat sis. ALV”: kirjoita lopullinen hinta, niin laskemme verottoman. Voit vaihtaa tilan laskukohtaisesti lomakkeessa.",
-      "accent": "Asiakirjan väri",
-      "accentHint": "PDF:n otsikon ja maksettavan summan laatikon väri. Koskee uusia ladattuja PDF-tiedostoja.",
-      "accentSample": "Lasku",
       "secondLanguage": "Kaksikielinen PDF",
       "secondLanguageHint": "PDF:n otsikot näkyvät myös toisella kielellä, esim. ”Datum vystavení / Issue date”. Kätevä ulkomaisille asiakkaille. Jo valmiiksi sillä kielellä oleva lasku pysyy yksikielisenä.",
       "secondLanguageNone": "Ei, vain yksi kieli",
@@ -2919,7 +2916,8 @@
       "paymentDraftLineHint": "Käytetään, kun maksussa (esimerkiksi PayPalista) ei ole eriteltyjä tuotteita. Esimerkiksi ”Ohjelmistopalvelut” tai ”Konsultointi”.",
       "paymentDraftLinePlaceholder": "PayPal-maksu",
       "paymentDraftLineAlways": "Käytä aina, vaikka maksussa olisi eritellyt tuotteet",
-      "paymentDraftLineAlwaysHint": "PayPalin tuotenimet ohitetaan ja jokainen luonnos saa tämän rivin. Seuraava synkronointi kirjoittaa uudelleen myös odottavat luonnokset, joissa näkyy vielä maksun teksti."
+      "paymentDraftLineAlwaysHint": "PayPalin tuotenimet ohitetaan ja jokainen luonnos saa tämän rivin. Seuraava synkronointi kirjoittaa uudelleen myös odottavat luonnokset, joissa näkyy vielä maksun teksti.",
+      "lookHint": "Laskujen PDF:n malli, väri ja fontti. Koskee jokaista tästä lähtien ladattua tai lähetettyä PDF:ää, myös vanhemmille laskuille."
     },
     "modules": {
       "title": "Moduulit ja toimiala",

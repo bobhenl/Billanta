@@ -2863,9 +2863,6 @@
       "lookTitle": "Prețuri și aspectul PDF",
       "grossPrices": "Introduc prețurile cu TVA inclus",
       "grossPricesHint": "Facturile noi pornesc în modul „prețuri cu TVA inclus”: introduceți prețul final, iar noi calculăm prețul fără TVA. Îl puteți schimba pentru fiecare factură în formular.",
-      "accent": "Culoarea documentului",
-      "accentHint": "Culoarea titlului și a casetei cu suma de plată din PDF. Se aplică PDF-urilor descărcate de acum înainte.",
-      "accentSample": "Factură",
       "secondLanguage": "PDF bilingv",
       "secondLanguageHint": "Etichetele din PDF apar și într-o a doua limbă, de ex. „Datum vystavení / Data emiterii”. Util pentru clienții străini. O factură care este deja în limba respectivă rămâne într-o singură limbă.",
       "secondLanguageNone": "Nu, o singură limbă",
@@ -2910,7 +2907,8 @@
       "paymentDraftLineHint": "Se folosește când o plată (de exemplu din PayPal) nu conține denumiri de articole. De exemplu „Servicii software” sau „Consultanță”.",
       "paymentDraftLinePlaceholder": "Plată PayPal",
       "paymentDraftLineAlways": "Folosește mereu, chiar dacă plata conține denumiri de articole",
-      "paymentDraftLineAlwaysHint": "Denumirile articolelor din PayPal sunt ignorate și fiecare ciornă primește această descriere. Următoarea sincronizare modifică și ciornele în așteptare care încă arată textul plății."
+      "paymentDraftLineAlwaysHint": "Denumirile articolelor din PayPal sunt ignorate și fiecare ciornă primește această descriere. Următoarea sincronizare modifică și ciornele în așteptare care încă arată textul plății.",
+      "lookHint": "Șablonul, culoarea și fontul PDF-urilor facturilor. Se aplică fiecărui PDF descărcat sau trimis de acum, inclusiv facturilor mai vechi."
     },
     "modules": {
       "title": "Module și tip de activitate",

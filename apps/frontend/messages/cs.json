@@ -3021,9 +3021,6 @@
       "lookTitle": "Ceny a vzhled PDF",
       "grossPrices": "Ceny zadávám s DPH",
       "grossPricesHint": "Nové faktury začnou v režimu „ceny s DPH“: napíšete konečnou cenu a cenu bez DPH dopočítáme. Ve formuláři to jde u každé faktury přepnout.",
-      "accent": "Barva dokladu",
-      "accentHint": "Barva nadpisu a rámečku s částkou k úhradě v PDF. Projeví se u nově stažených PDF.",
-      "accentSample": "Faktura",
       "secondLanguage": "Dvojjazyčné PDF",
       "secondLanguageHint": "Popisky na PDF budou i ve druhém jazyce, např. „Datum vystavení / Issue date“. Hodí se pro zahraniční odběratele. Pokud má faktura stejný jazyk, zůstane jednojazyčná.",
       "secondLanguageNone": "Ne, jen jeden jazyk",
@@ -3070,7 +3067,8 @@
       "paymentDraftLineAlways": "Použít vždy, i když platba názvy položek má",
       "paymentDraftLineAlwaysHint": "Položky z PayPalu se ignorují a každý koncept dostane tento popis. Při další synchronizaci se přepíšou i čekající koncepty, pokud v nich ještě je text z platby.",
       "pdfQrHintPack": "Platební QR kód tiskneme, když ho váš účet a měna faktury dovolí. Odkaz na fakturu online otevře stránku, kde zákazník zaplatí bankou, kartou nebo jinak.",
-      "pdfQrModeAutoPack": "Automaticky (platební QR, když to jde)"
+      "pdfQrModeAutoPack": "Automaticky (platební QR, když to jde)",
+      "lookHint": "Šablona, barva a písmo PDF faktur. Projeví se u nově stažených a odeslaných PDF, i u faktur vystavených dříve."
     },
     "modules": {
       "title": "Moduly a typ podnikání",

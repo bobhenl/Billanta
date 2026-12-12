@@ -2863,9 +2863,6 @@
       "lookTitle": "Árak és a PDF megjelenése",
       "grossPrices": "Az árakat ÁFÁ-val együtt adom meg",
       "grossPricesHint": "Az új számlák „bruttó árak” módban indulnak: írja be a végső árat, a nettót mi számoljuk ki. Számlánként átkapcsolható az űrlapon.",
-      "accent": "Bizonylat színe",
-      "accentHint": "A cím és a fizetendő összeg mezőjének színe a PDF-ben. Az újonnan letöltött PDF-ekre vonatkozik.",
-      "accentSample": "Számla",
       "secondLanguage": "Kétnyelvű PDF",
       "secondLanguageHint": "A PDF feliratai egy második nyelven is megjelennek, pl. „Datum vystavení / Issue date”. Hasznos külföldi vevőknél. Az eleve ezen a nyelven készült számla egynyelvű marad.",
       "secondLanguageNone": "Nem, csak egy nyelv",
@@ -2910,7 +2907,8 @@
       "paymentDraftLineHint": "Akkor használjuk, ha a fizetés (például PayPalból) nem tartalmaz tételneveket. Például „Szoftverszolgáltatás” vagy „Tanácsadás”.",
       "paymentDraftLinePlaceholder": "PayPal-fizetés",
       "paymentDraftLineAlways": "Mindig ezt használja, akkor is, ha a fizetés tartalmaz tételneveket",
-      "paymentDraftLineAlwaysHint": "A PayPal tételnevei figyelmen kívül maradnak, minden piszkozat ezt a leírást kapja. A következő szinkronizálás a várakozó piszkozatokat is átírja, ha még a fizetés szövege áll bennük."
+      "paymentDraftLineAlwaysHint": "A PayPal tételnevei figyelmen kívül maradnak, minden piszkozat ezt a leírást kapja. A következő szinkronizálás a várakozó piszkozatokat is átírja, ha még a fizetés szövege áll bennük.",
+      "lookHint": "A számla PDF-ek sablonja, színe és betűtípusa. Minden mostantól letöltött vagy elküldött PDF-re vonatkozik, a régebbi számlákra is."
     },
     "modules": {
       "title": "Modulok és vállalkozástípus",

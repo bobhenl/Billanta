@@ -10570,9 +10570,6 @@
       "lookTitle": "Hinnad ja PDF-i välimus",
       "grossPrices": "Sisestan hinnad koos käibemaksuga",
       "grossPricesHint": "Uued arved algavad režiimis „hinnad koos käibemaksuga“: sisesta lõpphind ja me arvutame netohinna. Saad seda vormis iga arve puhul vahetada.",
-      "accent": "Dokumendi värv",
-      "accentHint": "Pealkirja ja tasumisele kuuluva summa kasti värv PDF-is. Kehtib uuesti alla laaditud PDF-idele.",
-      "accentSample": "Arve",
       "secondLanguage": "Kakskeelne PDF",
       "secondLanguageHint": "PDF-i sildid ilmuvad ka teises keeles, nt „Datum vystavení / Issue date“. Mugav välisklientide jaoks. Arve, mis on juba selles keeles, jääb ühekeelseks.",
       "secondLanguageNone": "Ei, ainult üks keel",
@@ -10617,7 +10614,8 @@
       "paymentDraftLineHint": "Kasutatakse siis, kui makse (näiteks PayPalist) ridu ei nimeta. Näiteks „Tarkvarateenused“ või „Konsultatsioon“.",
       "paymentDraftLinePlaceholder": "PayPali makse",
       "paymentDraftLineAlways": "Kasuta seda alati, ka siis, kui makse nimetab oma read",
-      "paymentDraftLineAlwaysHint": "PayPali ridade nimesid eiratakse ja iga mustand saab selle rea. Järgmine sünkroonimine kirjutab üle ka ootel mustandid, millel on veel makse tekst."
+      "paymentDraftLineAlwaysHint": "PayPali ridade nimesid eiratakse ja iga mustand saab selle rea. Järgmine sünkroonimine kirjutab üle ka ootel mustandid, millel on veel makse tekst.",
+      "lookHint": "Arvete PDF-i mall, värv ja font. Kehtib iga nüüdsest alla laaditud või saadetud PDF-i kohta, ka vanemate arvete puhul."
     },
     "variables": {
       "groups": {

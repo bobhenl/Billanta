@@ -2863,9 +2863,6 @@
       "lookTitle": "Ceny i wygląd PDF",
       "grossPrices": "Wpisuję ceny z VAT",
       "grossPricesHint": "Nowe faktury zaczynają w trybie „ceny z VAT”: wpisujesz cenę końcową, a my obliczamy cenę netto. Tryb możesz przełączyć na każdej fakturze w formularzu.",
-      "accent": "Kolor dokumentu",
-      "accentHint": "Kolor tytułu i ramki z kwotą do zapłaty w PDF. Dotyczy nowo pobranych plików PDF.",
-      "accentSample": "Faktura",
       "secondLanguage": "Dwujęzyczny PDF",
       "secondLanguageHint": "Etykiety w PDF pojawią się także w drugim języku, np. „Datum vystavení / Data wystawienia”. Przydatne dla klientów zagranicznych. Faktura już wystawiona w tym języku pozostanie jednojęzyczna.",
       "secondLanguageNone": "Nie, tylko jeden język",
@@ -2910,7 +2907,8 @@
       "paymentDraftLineHint": "Używany, gdy płatność (np. z PayPala) nie zawiera nazw pozycji. Na przykład „Usługi programistyczne” albo „Konsultacje”.",
       "paymentDraftLinePlaceholder": "Płatność PayPal",
       "paymentDraftLineAlways": "Używaj zawsze, nawet gdy płatność zawiera nazwy pozycji",
-      "paymentDraftLineAlwaysHint": "Nazwy pozycji z PayPala są pomijane, a każdy szkic dostaje ten opis. Następna synchronizacja zmieni też oczekujące szkice, w których nadal jest tekst z płatności."
+      "paymentDraftLineAlwaysHint": "Nazwy pozycji z PayPala są pomijane, a każdy szkic dostaje ten opis. Następna synchronizacja zmieni też oczekujące szkice, w których nadal jest tekst z płatności.",
+      "lookHint": "Szablon, kolor i czcionka PDF faktur. Dotyczy każdego PDF pobranego lub wysłanego od teraz, także starszych faktur."
     },
     "modules": {
       "title": "Moduły i rodzaj działalności",

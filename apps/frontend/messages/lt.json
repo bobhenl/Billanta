@@ -2862,9 +2862,6 @@
       "lookTitle": "Kainos ir PDF išvaizda",
       "grossPrices": "Kainas įvedu su PVM",
       "grossPricesHint": "Naujos sąskaitos prasideda režimu „kainos su PVM“: įrašote galutinę kainą, o kainą be PVM apskaičiuojame mes. Formoje galite perjungti kiekvienai sąskaitai.",
-      "accent": "Dokumento spalva",
-      "accentHint": "Pavadinimo ir mokėtinos sumos langelio spalva PDF faile. Taikoma naujai atsisiųstiems PDF.",
-      "accentSample": "Sąskaita",
       "secondLanguage": "Dvikalbis PDF",
       "secondLanguageHint": "PDF užrašai rodomi ir antrąja kalba, pvz., „Datum vystavení / Issue date“. Patogu užsienio klientams. Sąskaita, jau esanti ta kalba, lieka vienakalbė.",
       "secondLanguageNone": "Ne, tik viena kalba",
@@ -2909,7 +2906,8 @@
       "paymentDraftLineHint": "Naudojama, kai mokėjime (pvz., iš PayPal) eilutės nenurodytos. Pavyzdžiui, „Programinės įrangos paslaugos“ arba „Konsultacijos“.",
       "paymentDraftLinePlaceholder": "PayPal mokėjimas",
       "paymentDraftLineAlways": "Naudoti visada, net kai mokėjime eilutės nurodytos",
-      "paymentDraftLineAlwaysHint": "Eilučių pavadinimai iš PayPal ignoruojami, ir kiekvienas juodraštis gauna šią eilutę. Kita sinchronizacija perrašys ir laukiančius juodraščius, kuriuose dar yra mokėjimo tekstas."
+      "paymentDraftLineAlwaysHint": "Eilučių pavadinimai iš PayPal ignoruojami, ir kiekvienas juodraštis gauna šią eilutę. Kita sinchronizacija perrašys ir laukiančius juodraščius, kuriuose dar yra mokėjimo tekstas.",
+      "lookHint": "Sąskaitų PDF šablonas, spalva ir šriftas. Taikoma kiekvienam nuo šiol atsisiųstam ar išsiųstam PDF, taip pat senesnėms sąskaitoms."
     },
     "modules": {
       "title": "Moduliai ir veiklos tipas",

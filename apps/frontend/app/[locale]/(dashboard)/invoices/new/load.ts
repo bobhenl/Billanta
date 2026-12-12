@@ -1,7 +1,8 @@
 import { countryDocumentLanguage, isDocumentLanguage } from '@faktur/cz-compliance';
 import { apiFetch } from '@/lib/api-client';
 import { type BankAccount, bankAccountLine, fetchBankAccounts, fetchTenant, taxCountryOf } from '@/lib/tenant';
-import { DEFAULT_SHOWN, OPTIONAL_FIELDS, PDF_ACCENTS, PDF_QR_MODES, PUBLIC_LINK_PREFIXES, type AiSettings, type AnnualRate, type Contact, type DefaultItem, type DocLanguage, type FormDefaults, type InvoiceFormPrefs, type PaymentMethod } from './types';
+import { lookFrom } from '@/lib/invoice-look';
+import { DEFAULT_SHOWN, OPTIONAL_FIELDS, PDF_QR_MODES, PUBLIC_LINK_PREFIXES, type AiSettings, type AnnualRate, type Contact, type DefaultItem, type DocLanguage, type FormDefaults, type InvoiceFormPrefs, type PaymentMethod } from './types';
 
 const PAYMENT_METHODS: PaymentMethod[] = ['bank_transfer', 'cash', 'card', 'cash_on_delivery', 'other'];
 
@@ -57,13 +58,17 @@ export function formPrefs(raw: Partial<InvoiceFormPrefs> | null | undefined): In
     const v = raw?.show?.[key];
     if (typeof v === 'boolean') show[key] = v;
   }
+  // A custom accent is kept as saved; the PDF itself darkens it when it is too pale (pdfAccentFrom).
+  const look = lookFrom({ template: raw?.pdfTemplate, font: raw?.pdfFont, accent: raw?.pdfAccent });
   return {
     show,
     customFieldLabels: Array.isArray(raw?.customFieldLabels) ? raw.customFieldLabels.filter((l) => typeof l === 'string') : [],
     defaultIssuePlace: raw?.defaultIssuePlace ?? null,
     defaultIssuedBy: raw?.defaultIssuedBy ?? null,
     pricesIncludeVat: raw?.pricesIncludeVat === true,
-    pdfAccent: PDF_ACCENTS.find((c) => c === raw?.pdfAccent) ?? PDF_ACCENTS[0],
+    pdfAccent: look.accent,
+    pdfTemplate: look.template,
+    pdfFont: look.font,
     pdfSecondLanguage: raw?.pdfSecondLanguage === 'cs' || raw?.pdfSecondLanguage === 'sk' || raw?.pdfSecondLanguage === 'en' ? raw.pdfSecondLanguage : null,
     brandCredit: raw?.brandCredit !== false,
     remindersEnabled: raw?.remindersEnabled !== false,

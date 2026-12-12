@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Check, ChevronDown, Loader2, Plus, Save, Trash2 } from 'lucide-react';
+import { ChevronDown, Loader2, Plus, Save, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
 import { buttonClass, inputClass } from '@/components/modal';
@@ -12,7 +12,6 @@ import { slugify } from '@/lib/public-link';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import {
   DEFAULT_SHOWN,
-  PDF_ACCENTS,
   PDF_QR_MODES,
   PUBLIC_LINK_PREFIXES,
   type PdfQrMode,
@@ -28,6 +27,8 @@ import { annualRatesOf, ExchangeRateSettings, type AnnualRateDraft, type Uniform
 import { DOCUMENT_LANGUAGES, countryFeatures, isLegacyCountry, type HomeCurrency, type VatStatus } from '@faktur/cz-compliance';
 import { docLanguageLabel } from '@/lib/doc-languages';
 import { PlanLock } from '@/components/plan-lock';
+import { LookPicker } from '@/components/invoice-look/look-picker';
+import type { InvoiceLook } from '@/lib/invoice-look';
 import type { PaidPlanKey } from '@/lib/plan';
 
 /** Toggles grouped the way the invoice form lays them out. */
@@ -86,13 +87,14 @@ export function InvoiceFormSettings({
 }) {
   const t = useTranslations('settings.invoices');
   const tf = useTranslations('invoiceForm.fields');
+  const tLook = useTranslations('invoiceLook');
   const router = useRouter();
   const [show, setShow] = useState(prefs.show);
   const [labels, setLabels] = useState(prefs.customFieldLabels);
   const [place, setPlace] = useState(prefs.defaultIssuePlace ?? '');
   const [issuedBy, setIssuedBy] = useState(prefs.defaultIssuedBy ?? '');
   const [grossPrices, setGrossPrices] = useState(prefs.pricesIncludeVat);
-  const [accent, setAccent] = useState(prefs.pdfAccent);
+  const [look, setLook] = useState<InvoiceLook>({ template: prefs.pdfTemplate, font: prefs.pdfFont, accent: prefs.pdfAccent });
   const [secondLanguage, setSecondLanguage] = useState<'' | DocLanguage>(prefs.pdfSecondLanguage ?? '');
   const [brandCredit, setBrandCredit] = useState(prefs.brandCredit);
   const [pdfQr, setPdfQr] = useState<PdfQrMode>(prefs.pdfQr);
@@ -149,7 +151,9 @@ export function InvoiceFormSettings({
         default_issue_place: place.trim() || null,
         default_issued_by: issuedBy.trim() || null,
         prices_include_vat: grossPrices,
-        pdf_accent: accent,
+        pdf_accent: look.accent,
+        pdf_template: look.template,
+        pdf_font: look.font,
         pdf_second_language: secondLanguage === '' ? null : secondLanguage,
         brand_credit: brandCredit,
         pdf_qr: pdfQr,
@@ -328,32 +332,11 @@ export function InvoiceFormSettings({
             </InfoHint>
           )}
           <div>
-            <InfoHint hint={t('accentHint')}>
-              <span className="text-sm font-medium">{t('accent')}</span>
+            <InfoHint hint={t('lookHint')}>
+              <span className="text-sm font-medium">{tLook('title')}</span>
             </InfoHint>
-            <div role="radiogroup" aria-label={t('accent')} className="mt-2 flex flex-wrap items-center gap-2">
-              {PDF_ACCENTS.map((color) => (
-                <button
-                  key={color}
-                  type="button"
-                  role="radio"
-                  aria-checked={accent === color}
-                  aria-label={color}
-                  title={color}
-                  disabled={readOnly}
-                  onClick={() => setAccent(color)}
-                  style={{ backgroundColor: color }}
-                  className={cn(
-                    'inline-flex h-8 w-8 items-center justify-center rounded-full text-white ring-offset-2 ring-offset-card transition-shadow disabled:opacity-60',
-                    accent === color ? 'ring-2 ring-foreground' : 'hover:ring-2 hover:ring-border'
-                  )}
-                >
-                  {accent === color && <Check className="h-4 w-4" />}
-                </button>
-              ))}
-              <span className="ml-2 text-lg font-extrabold" style={{ color: accent }}>
-                {t('accentSample')}
-              </span>
+            <div className="mt-2">
+              <LookPicker value={look} onChange={setLook} disabled={readOnly} idPrefix="settings" />
             </div>
           </div>
           <label className="block max-w-xs">

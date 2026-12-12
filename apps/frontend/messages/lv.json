@@ -2862,9 +2862,6 @@
       "lookTitle": "Cenas un PDF izskats",
       "grossPrices": "Cenas ievadu ar PVN",
       "grossPricesHint": "Jauni rēķini sākas režīmā „cenas ar PVN”: ierakstiet galīgo cenu, un mēs aprēķināsim cenu bez PVN. Katram rēķinam to var pārslēgt veidlapā.",
-      "accent": "Dokumenta krāsa",
-      "accentHint": "Virsraksta un maksājamās summas lodziņa krāsa PDF. Attiecas uz no jauna lejupielādētiem PDF.",
-      "accentSample": "Rēķins",
       "secondLanguage": "Divvalodu PDF",
       "secondLanguageHint": "PDF apzīmējumi tiek rādīti arī otrā valodā, piem., „Datum vystavení / Issue date”. Ērti ārvalstu klientiem. Rēķins, kas jau ir šajā valodā, paliek vienvalodas.",
       "secondLanguageNone": "Nē, tikai viena valoda",
@@ -2909,7 +2906,8 @@
       "paymentDraftLineHint": "Tiek izmantots, ja maksājumā (piemēram, no PayPal) nav norādītas pozīcijas. Piemēram, „Programmatūras pakalpojumi” vai „Konsultācijas”.",
       "paymentDraftLinePlaceholder": "PayPal maksājums",
       "paymentDraftLineAlways": "Izmantot vienmēr, arī ja maksājumā pozīcijas ir norādītas",
-      "paymentDraftLineAlwaysHint": "Pozīciju nosaukumi no PayPal tiek ignorēti, un katrs melnraksts saņem šo rindu. Nākamā sinhronizācija pārraksta arī gaidošos melnrakstus, kuros joprojām redzams maksājuma teksts."
+      "paymentDraftLineAlwaysHint": "Pozīciju nosaukumi no PayPal tiek ignorēti, un katrs melnraksts saņem šo rindu. Nākamā sinhronizācija pārraksta arī gaidošos melnrakstus, kuros joprojām redzams maksājuma teksts.",
+      "lookHint": "Rēķinu PDF veidne, krāsa un fonts. Attiecas uz katru turpmāk lejupielādēto vai nosūtīto PDF, arī vecākiem rēķiniem."
     },
     "modules": {
       "title": "Moduļi un darbības veids",

@@ -47,6 +47,8 @@ export async function updateInvoiceFormPrefs(
   default_issued_by: string | null;
   prices_include_vat: boolean;
   pdf_accent: string;
+  pdf_template: string;
+  pdf_font: string;
   pdf_second_language: DocumentLanguage | null;
   brand_credit: boolean;
   reminders_enabled: boolean;

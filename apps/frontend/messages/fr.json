@@ -2863,9 +2863,6 @@
       "lookTitle": "Prix et apparence du PDF",
       "grossPrices": "Je saisis les prix TTC",
       "grossPricesHint": "Les nouvelles factures démarrent en mode « prix TTC » : saisissez le prix final et nous calculons le prix HT. Vous pouvez changer de mode pour chaque facture dans le formulaire.",
-      "accent": "Couleur du document",
-      "accentHint": "Couleur du titre et de l’encadré du montant dû dans le PDF. S’applique aux PDF téléchargés à partir de maintenant.",
-      "accentSample": "Facture",
       "secondLanguage": "PDF bilingue",
       "secondLanguageHint": "Les libellés du PDF apparaissent aussi dans une seconde langue, par ex. « Date d’émission / Issue date ». Pratique pour les clients étrangers. Une facture déjà dans cette langue reste monolingue.",
       "secondLanguageNone": "Non, une seule langue",
@@ -2910,7 +2907,8 @@
       "paymentDraftLineHint": "Utilisée quand un paiement (de PayPal, par exemple) ne nomme aucune ligne. Par exemple « Services logiciels » ou « Conseil ».",
       "paymentDraftLinePlaceholder": "Paiement PayPal",
       "paymentDraftLineAlways": "Toujours l'utiliser, même si le paiement nomme ses lignes",
-      "paymentDraftLineAlwaysHint": "Les noms de lignes venant de PayPal sont ignorés et chaque brouillon reçoit cette description. La prochaine synchronisation modifie aussi les brouillons en attente qui affichent encore le texte du paiement."
+      "paymentDraftLineAlwaysHint": "Les noms de lignes venant de PayPal sont ignorés et chaque brouillon reçoit cette description. La prochaine synchronisation modifie aussi les brouillons en attente qui affichent encore le texte du paiement.",
+      "lookHint": "Modèle, couleur et police de vos factures PDF. S'applique à chaque PDF téléchargé ou envoyé à partir de maintenant, y compris pour les anciennes factures."
     },
     "modules": {
       "title": "Modules et type d’activité",

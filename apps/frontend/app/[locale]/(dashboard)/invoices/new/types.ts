@@ -1,6 +1,6 @@
 /** Wire shapes of the backend endpoints the new-invoice form uses (apps/backend/src/{contacts,invoices,ai}). */
 
-import type { DocumentLanguage, ReverseChargeCode } from '@faktur/cz-compliance';
+import type { DocumentLanguage, PdfFontFamily, PdfTemplate, ReverseChargeCode } from '@faktur/cz-compliance';
 import type { AccessLock } from '@/lib/record-lock';
 
 export interface Contact {
@@ -195,8 +195,11 @@ export interface InvoiceFormPrefs {
   defaultIssuedBy: string | null;
   /** Start the form in "prices incl. VAT" mode. */
   pricesIncludeVat: boolean;
-  /** PDF accent colour, one of PDF_ACCENTS. */
+  /** PDF accent colour: a preset from PDF_ACCENTS or the company's own `#rrggbb`. */
   pdfAccent: string;
+  /** PDF layout and font family (cz-compliance invoice-pdf-style.ts). */
+  pdfTemplate: PdfTemplate;
+  pdfFont: PdfFontFamily;
   /** Bilingual PDF: labels also in this language; null = off. */
   pdfSecondLanguage: DocLanguage | null;
   /** The small "made with" line under invoices; only a paid plan can switch it off. */
