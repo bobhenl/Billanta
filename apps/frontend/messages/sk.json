@@ -21945,5 +21945,41 @@
       "settings": "Pokračujete v neuložených zmenách. Uložili sa len v tomto prehliadači."
     },
     "discard": "Začať odznova"
+  },
+  "guestHistory": {
+    "title": "Moje faktúry v tomto prehliadači",
+    "description": "Faktúry, ktoré ste si stiahli bez registrácie: znova stiahnuť PDF, použiť ako šablónu alebo vymazať.",
+    "lead": "Faktúry, ktoré ste si stiahli bez účtu. Pamätá si ich len tento prehliadač a po 90 dňoch ich sám vymaže. Na inom zariadení ani v inom prehliadači ich neuvidíte.",
+    "loading": "Načítavam…",
+    "empty": "Zatiaľ tu nie sú žiadne faktúry. Keď si bez účtu stiahnete PDF faktúry, objaví sa tu.",
+    "emptyCta": "Vytvoriť faktúru",
+    "newInvoice": "Nová faktúra",
+    "download": "Stiahnuť PDF",
+    "template": "Použiť ako šablónu",
+    "delete": "Vymazať",
+    "deleteOne": "Vymazať faktúru {number}",
+    "deleteAll": "Vymazať všetky",
+    "noCustomer": "Bez odberateľa",
+    "documentTypes": {
+      "proforma": "Zálohová faktúra",
+      "credit_note": "Dobropis"
+    },
+    "accountText": "Po registrácii tieto faktúry prevezmeme: číslovanie bude pokračovať a odberatelia sa uložia ako kontakty. Faktúry potom pošlete zákazníkom e-mailom priamo z aplikácie.",
+    "accountCta": "Uložiť do účtu a posielať e-mailom",
+    "back": "Späť",
+    "confirmOne": {
+      "title": "Vymazať faktúru {number}?",
+      "body": "Zmizne len z tohto prehliadača. PDF, ktoré už máte stiahnuté, zostane."
+    },
+    "confirmAll": {
+      "title": "Vymazať všetky faktúry?",
+      "body": "Zmiznú z tohto prehliadača a nedá sa to vrátiť. Stiahnuté PDF zostanú, ale do účtu sa už neprevezmú."
+    },
+    "confirmTemplate": {
+      "title": "Nahradiť rozpísanú faktúru?",
+      "body": "Vo formulári máte rozpísanú faktúru. Šablóna ju nahradí.",
+      "confirm": "Nahradiť"
+    },
+    "link": "Moje faktúry v tomto prehliadači"
   }
 }

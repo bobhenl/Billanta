@@ -18339,5 +18339,41 @@
       "settings": "Está a continuar as alterações não guardadas. Foram guardadas apenas neste navegador."
     },
     "discard": "Recomeçar"
+  },
+  "guestHistory": {
+    "title": "As minhas faturas neste navegador",
+    "description": "Faturas descarregadas sem registo: descarregue o PDF outra vez, use uma como modelo ou apague-a.",
+    "lead": "As faturas que descarregou sem conta. Só este navegador as guarda e apaga-as ao fim de 90 dias. Não as verá noutro dispositivo nem noutro navegador.",
+    "loading": "A carregar…",
+    "empty": "Ainda não há faturas. Assim que descarregar o PDF de uma fatura sem conta, aparece aqui.",
+    "emptyCta": "Criar uma fatura",
+    "newInvoice": "Nova fatura",
+    "download": "Descarregar PDF",
+    "template": "Usar como modelo",
+    "delete": "Apagar",
+    "deleteOne": "Apagar a fatura {number}",
+    "deleteAll": "Apagar todas",
+    "noCustomer": "Sem cliente",
+    "documentTypes": {
+      "proforma": "Fatura pró-forma",
+      "credit_note": "Nota de crédito"
+    },
+    "accountText": "Depois do registo ficamos com estas faturas: a numeração continua e os clientes ficam guardados como contactos. Depois envia as faturas por e-mail diretamente da aplicação.",
+    "accountCta": "Guardar numa conta e enviar por e-mail",
+    "back": "Voltar",
+    "confirmOne": {
+      "title": "Apagar a fatura {number}?",
+      "body": "Só desaparece deste navegador. O PDF já descarregado fica."
+    },
+    "confirmAll": {
+      "title": "Apagar todas as faturas?",
+      "body": "Desaparecem deste navegador e não é possível anular. Os PDF descarregados ficam, mas já não passam para uma conta."
+    },
+    "confirmTemplate": {
+      "title": "Substituir a fatura por terminar?",
+      "body": "O formulário tem uma fatura por terminar. O modelo vai substituí-la.",
+      "confirm": "Substituir"
+    },
+    "link": "As minhas faturas neste navegador"
   }
 }

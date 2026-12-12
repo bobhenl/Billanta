@@ -19233,5 +19233,41 @@
       "settings": "Jatkat tallentamattomia muutoksia. Ne tallentuivat vain tähän selaimeen."
     },
     "discard": "Aloita alusta"
+  },
+  "guestHistory": {
+    "title": "Laskuni tässä selaimessa",
+    "description": "Ilman tiliä ladatut laskut: lataa PDF uudelleen, käytä pohjana tai poista.",
+    "lead": "Laskut, jotka latasit ilman tiliä. Vain tämä selain muistaa ne, ja se poistaa ne 90 päivän kuluttua. Toisella laitteella tai toisessa selaimessa et näe niitä.",
+    "loading": "Ladataan…",
+    "empty": "Täällä ei ole vielä laskuja. Kun lataat laskun PDF:n ilman tiliä, se näkyy täällä.",
+    "emptyCta": "Luo lasku",
+    "newInvoice": "Uusi lasku",
+    "download": "Lataa PDF",
+    "template": "Käytä pohjana",
+    "delete": "Poista",
+    "deleteOne": "Poista lasku {number}",
+    "deleteAll": "Poista kaikki",
+    "noCustomer": "Ei asiakasta",
+    "documentTypes": {
+      "proforma": "Ennakkolasku",
+      "credit_note": "Hyvityslasku"
+    },
+    "accountText": "Kun rekisteröidyt, otamme nämä laskut mukaan: numerointi jatkuu ja asiakkaat tallennetaan yhteystiedoiksi. Sen jälkeen lähetät laskut sähköpostilla suoraan sovelluksesta.",
+    "accountCta": "Tallenna tilille ja lähetä sähköpostilla",
+    "back": "Takaisin",
+    "confirmOne": {
+      "title": "Poistetaanko lasku {number}?",
+      "body": "Se katoaa vain tästä selaimesta. Jo ladattu PDF säilyy."
+    },
+    "confirmAll": {
+      "title": "Poistetaanko kaikki laskut?",
+      "body": "Ne katoavat tästä selaimesta, eikä sitä voi perua. Ladatut PDF:t säilyvät, mutta niitä ei enää siirretä tilille."
+    },
+    "confirmTemplate": {
+      "title": "Korvataanko keskeneräinen lasku?",
+      "body": "Lomakkeella on keskeneräinen lasku. Pohja korvaa sen.",
+      "confirm": "Korvaa"
+    },
+    "link": "Laskuni tässä selaimessa"
   }
 }

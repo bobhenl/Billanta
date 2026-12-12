@@ -18339,5 +18339,41 @@
       "settings": "Kontynuujesz niezapisane zmiany. Zostały zapisane tylko w tej przeglądarce."
     },
     "discard": "Zacznij od nowa"
+  },
+  "guestHistory": {
+    "title": "Moje faktury w tej przeglądarce",
+    "description": "Faktury pobrane bez rejestracji: pobierz PDF ponownie, użyj jako szablonu albo usuń.",
+    "lead": "Faktury pobrane bez konta. Pamięta je tylko ta przeglądarka i usuwa je po 90 dniach. Na innym urządzeniu ani w innej przeglądarce ich nie zobaczysz.",
+    "loading": "Ładowanie…",
+    "empty": "Nie ma tu jeszcze faktur. Gdy pobierzesz PDF faktury bez konta, pojawi się tutaj.",
+    "emptyCta": "Wystaw fakturę",
+    "newInvoice": "Nowa faktura",
+    "download": "Pobierz PDF",
+    "template": "Użyj jako szablonu",
+    "delete": "Usuń",
+    "deleteOne": "Usuń fakturę {number}",
+    "deleteAll": "Usuń wszystkie",
+    "noCustomer": "Bez nabywcy",
+    "documentTypes": {
+      "proforma": "Faktura zaliczkowa",
+      "credit_note": "Faktura korygująca"
+    },
+    "accountText": "Po rejestracji przejmiemy te faktury: numeracja będzie kontynuowana, a nabywcy zapiszą się jako kontakty. Potem wyślesz faktury e-mailem prosto z aplikacji.",
+    "accountCta": "Zapisz na koncie i wysyłaj e-mailem",
+    "back": "Wstecz",
+    "confirmOne": {
+      "title": "Usunąć fakturę {number}?",
+      "body": "Zniknie tylko z tej przeglądarki. Pobrany już PDF zostanie."
+    },
+    "confirmAll": {
+      "title": "Usunąć wszystkie faktury?",
+      "body": "Znikną z tej przeglądarki i nie da się tego cofnąć. Pobrane PDF zostaną, ale nie zostaną już przeniesione na konto."
+    },
+    "confirmTemplate": {
+      "title": "Zastąpić niedokończoną fakturę?",
+      "body": "W formularzu jest niedokończona faktura. Szablon ją zastąpi.",
+      "confirm": "Zastąp"
+    },
+    "link": "Moje faktury w tej przeglądarce"
   }
 }

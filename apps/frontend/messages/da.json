@@ -19214,5 +19214,41 @@
       "settings": "Du fortsætter dine ikke-gemte ændringer. De blev kun gemt i denne browser."
     },
     "discard": "Start forfra"
+  },
+  "guestHistory": {
+    "title": "Mine fakturaer i denne browser",
+    "description": "Fakturaer, du har downloadet uden konto: download pdf'en igen, brug en som skabelon eller slet den.",
+    "lead": "Fakturaer, du har downloadet uden konto. Kun denne browser husker dem, og den sletter dem efter 90 dage. På en anden enhed eller i en anden browser kan du ikke se dem.",
+    "loading": "Indlæser…",
+    "empty": "Ingen fakturaer endnu. Når du downloader en faktura-pdf uden konto, dukker den op her.",
+    "emptyCta": "Opret en faktura",
+    "newInvoice": "Ny faktura",
+    "download": "Download pdf",
+    "template": "Brug som skabelon",
+    "delete": "Slet",
+    "deleteOne": "Slet faktura {number}",
+    "deleteAll": "Slet alle",
+    "noCustomer": "Ingen kunde",
+    "documentTypes": {
+      "proforma": "Forudfaktura",
+      "credit_note": "Kreditnota"
+    },
+    "accountText": "Når du opretter en konto, overtager vi disse fakturaer: nummereringen fortsætter, og kunderne gemmes som kontakter. Derefter mailer du fakturaer direkte fra appen.",
+    "accountCta": "Gem på en konto og send via e-mail",
+    "back": "Tilbage",
+    "confirmOne": {
+      "title": "Slet faktura {number}?",
+      "body": "Den forsvinder kun fra denne browser. En allerede downloadet pdf bliver liggende."
+    },
+    "confirmAll": {
+      "title": "Slet alle fakturaer?",
+      "body": "De forsvinder fra denne browser, og det kan ikke fortrydes. Downloadede pdf'er bliver liggende, men kommer ikke med over på en konto."
+    },
+    "confirmTemplate": {
+      "title": "Erstat den påbegyndte faktura?",
+      "body": "Formularen har en påbegyndt faktura. Skabelonen erstatter den.",
+      "confirm": "Erstat"
+    },
+    "link": "Mine fakturaer i denne browser"
   }
 }

@@ -19177,5 +19177,41 @@
       "settings": "Tęsiate neišsaugotus pakeitimus. Jie išsaugoti tik šioje naršyklėje."
     },
     "discard": "Pradėti iš naujo"
+  },
+  "guestHistory": {
+    "title": "Mano sąskaitos šioje naršyklėje",
+    "description": "Be registracijos atsisiųstos sąskaitos: atsisiųskite PDF dar kartą, naudokite kaip šabloną arba ištrinkite.",
+    "lead": "Sąskaitos, kurias atsisiuntėte be paskyros. Jas prisimena tik ši naršyklė ir po 90 dienų pati ištrina. Kitame įrenginyje ar kitoje naršyklėje jų nematysite.",
+    "loading": "Įkeliama…",
+    "empty": "Sąskaitų dar nėra. Kai be paskyros atsisiųsite sąskaitos PDF, ji atsiras čia.",
+    "emptyCta": "Sukurti sąskaitą",
+    "newInvoice": "Nauja sąskaita",
+    "download": "Atsisiųsti PDF",
+    "template": "Naudoti kaip šabloną",
+    "delete": "Ištrinti",
+    "deleteOne": "Ištrinti sąskaitą {number}",
+    "deleteAll": "Ištrinti visas",
+    "noCustomer": "Be pirkėjo",
+    "documentTypes": {
+      "proforma": "Išankstinė sąskaita",
+      "credit_note": "Kreditinė sąskaita"
+    },
+    "accountText": "Užsiregistravus šias sąskaitas perimsime: numeracija tęsis, o pirkėjai bus išsaugoti kaip kontaktai. Tada sąskaitas siųsite el. paštu tiesiai iš programos.",
+    "accountCta": "Išsaugoti paskyroje ir siųsti el. paštu",
+    "back": "Atgal",
+    "confirmOne": {
+      "title": "Ištrinti sąskaitą {number}?",
+      "body": "Ji dings tik iš šios naršyklės. Jau atsisiųstas PDF liks."
+    },
+    "confirmAll": {
+      "title": "Ištrinti visas sąskaitas?",
+      "body": "Jos dings iš šios naršyklės, ir to atšaukti negalima. Atsisiųsti PDF liks, bet į paskyrą jie nebus perkelti."
+    },
+    "confirmTemplate": {
+      "title": "Pakeisti nebaigtą sąskaitą?",
+      "body": "Formoje yra nebaigta sąskaita. Šablonas ją pakeis.",
+      "confirm": "Pakeisti"
+    },
+    "link": "Mano sąskaitos šioje naršyklėje"
   }
 }

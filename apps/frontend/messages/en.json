@@ -21928,5 +21928,41 @@
       "settings": "You are continuing your unsaved changes. They were saved only in this browser."
     },
     "discard": "Start over"
+  },
+  "guestHistory": {
+    "title": "My invoices in this browser",
+    "description": "Invoices you downloaded without signing up: download the PDF again, use one as a template or delete it.",
+    "lead": "Invoices you downloaded without an account. Only this browser remembers them, and it deletes them after 90 days. You won't see them on another device or in another browser.",
+    "loading": "Loading…",
+    "empty": "No invoices here yet. Once you download an invoice PDF without an account, it shows up here.",
+    "emptyCta": "Create an invoice",
+    "newInvoice": "New invoice",
+    "download": "Download PDF",
+    "template": "Use as template",
+    "delete": "Delete",
+    "deleteOne": "Delete invoice {number}",
+    "deleteAll": "Delete all",
+    "noCustomer": "No customer",
+    "documentTypes": {
+      "proforma": "Proforma invoice",
+      "credit_note": "Credit note"
+    },
+    "accountText": "When you sign up, we take these invoices over: the numbering carries on and your customers are saved as contacts. Then you can email invoices to customers straight from the app.",
+    "accountCta": "Save to an account and send by email",
+    "back": "Back",
+    "confirmOne": {
+      "title": "Delete invoice {number}?",
+      "body": "It only disappears from this browser. A PDF you already downloaded stays."
+    },
+    "confirmAll": {
+      "title": "Delete all invoices?",
+      "body": "They disappear from this browser and you can't undo it. Downloaded PDFs stay, but they won't be carried over to an account."
+    },
+    "confirmTemplate": {
+      "title": "Replace your unfinished invoice?",
+      "body": "The form has an invoice you haven't finished. The template will replace it.",
+      "confirm": "Replace"
+    },
+    "link": "My invoices in this browser"
   }
 }

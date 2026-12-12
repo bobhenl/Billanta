@@ -21928,5 +21928,41 @@
       "settings": "Pokračujete v neuložených změnách. Uložily se jen v tomto prohlížeči."
     },
     "discard": "Začít znovu"
+  },
+  "guestHistory": {
+    "title": "Moje faktury v tomto prohlížeči",
+    "description": "Faktury, které jste si stáhli bez registrace: znovu stáhnout PDF, použít jako šablonu nebo smazat.",
+    "lead": "Faktury, které jste si stáhli bez účtu. Pamatuje si je jen tento prohlížeč a po 90 dnech je sám smaže. Na jiném zařízení ani v jiném prohlížeči je neuvidíte.",
+    "loading": "Načítám…",
+    "empty": "Zatím tu žádné faktury nejsou. Jakmile si bez účtu stáhnete PDF faktury, objeví se tady.",
+    "emptyCta": "Vytvořit fakturu",
+    "newInvoice": "Nová faktura",
+    "download": "Stáhnout PDF",
+    "template": "Použít jako šablonu",
+    "delete": "Smazat",
+    "deleteOne": "Smazat fakturu {number}",
+    "deleteAll": "Smazat všechny",
+    "noCustomer": "Bez odběratele",
+    "documentTypes": {
+      "proforma": "Zálohová faktura",
+      "credit_note": "Dobropis"
+    },
+    "accountText": "Po registraci tyto faktury převezmeme: číslování bude pokračovat a odběratelé se uloží jako kontakty. Faktury pak pošlete zákazníkům e-mailem rovnou z aplikace.",
+    "accountCta": "Uložit do účtu a posílat e-mailem",
+    "back": "Zpět",
+    "confirmOne": {
+      "title": "Smazat fakturu {number}?",
+      "body": "Zmizí jen z tohoto prohlížeče. PDF, které už máte stažené, zůstane."
+    },
+    "confirmAll": {
+      "title": "Smazat všechny faktury?",
+      "body": "Zmizí z tohoto prohlížeče a nepůjde to vrátit. Stažená PDF zůstanou, ale do účtu se už nepřevezmou."
+    },
+    "confirmTemplate": {
+      "title": "Nahradit rozepsanou fakturu?",
+      "body": "Ve formuláři máte rozepsanou fakturu. Šablona ji nahradí.",
+      "confirm": "Nahradit"
+    },
+    "link": "Moje faktury v tomto prohlížeči"
   }
 }

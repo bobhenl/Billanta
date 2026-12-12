@@ -185,6 +185,7 @@ export function GuestInvoiceForm({
 }) {
   const t = useTranslations('guestInvoice');
   const tDemo = useTranslations('demo');
+  const tHistory = useTranslations('guestHistory');
   const locale = useLocale();
   const regionNames = useMemo(() => new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }), [locale]);
   const countryName = (code: string) => countryNames?.[code] ?? regionNames.of(code) ?? code;
@@ -715,6 +716,9 @@ export function GuestInvoiceForm({
           <Link href="/signup?from=guest" className="font-semibold text-primary hover:underline">
             {t('carryOver.cta')}
           </Link>
+          <Link href="/create-invoice/my-invoices" className="text-xs font-semibold text-muted-foreground hover:text-foreground hover:underline">
+            {tHistory('link')}
+          </Link>
           <button
             type="button"
             className="text-xs text-muted-foreground hover:text-foreground hover:underline"
@@ -1159,6 +1163,11 @@ export function GuestInvoiceForm({
                 <Link href="/signup?from=guest" className="inline-flex rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground hover:opacity-90">
                   {t('carryOver.cta')}
                 </Link>
+                {kept > 0 && (
+                  <Link href="/create-invoice/my-invoices" className="inline-flex rounded-full border border-border px-5 py-2 text-sm font-semibold hover:bg-accent">
+                    {tHistory('link')}
+                  </Link>
+                )}
               </div>
             </div>
           )}
