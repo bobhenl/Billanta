@@ -18339,5 +18339,41 @@
       "settings": "A mentetlen módosításokat folytatja. Csak ebben a böngészőben maradtak meg."
     },
     "discard": "Újrakezdés"
+  },
+  "guestHistory": {
+    "title": "Saját számláim ebben a böngészőben",
+    "description": "Regisztráció nélkül letöltött számlák: töltse le újra a PDF-et, használja sablonként vagy törölje.",
+    "lead": "A fiók nélkül letöltött számlái. Csak ez a böngésző jegyzi meg őket, és 90 nap után magától törli. Más eszközön vagy böngészőben nem látja őket.",
+    "loading": "Betöltés…",
+    "empty": "Még nincs itt számla. Amint fiók nélkül letölt egy számla PDF-et, itt megjelenik.",
+    "emptyCta": "Számla készítése",
+    "newInvoice": "Új számla",
+    "download": "PDF letöltése",
+    "template": "Használat sablonként",
+    "delete": "Törlés",
+    "deleteOne": "{number} számla törlése",
+    "deleteAll": "Összes törlése",
+    "noCustomer": "Vevő nélkül",
+    "documentTypes": {
+      "proforma": "Előlegszámla",
+      "credit_note": "Jóváíró számla"
+    },
+    "accountText": "Regisztráció után átvesszük ezeket a számlákat: a számozás folytatódik, a vevők pedig névjegyként mentődnek. Utána a számlákat közvetlenül az alkalmazásból küldheti e-mailben.",
+    "accountCta": "Mentés fiókba és küldés e-mailben",
+    "back": "Vissza",
+    "confirmOne": {
+      "title": "Törli a(z) {number} számlát?",
+      "body": "Csak ebből a böngészőből tűnik el. A már letöltött PDF megmarad."
+    },
+    "confirmAll": {
+      "title": "Törli az összes számlát?",
+      "body": "Eltűnnek ebből a böngészőből, és ez nem vonható vissza. A letöltött PDF-ek megmaradnak, de fiókba már nem kerülnek át."
+    },
+    "confirmTemplate": {
+      "title": "Lecseréli a félkész számlát?",
+      "body": "Az űrlapon van egy félkész számla. A sablon lecseréli.",
+      "confirm": "Csere"
+    },
+    "link": "Saját számláim ebben a böngészőben"
   }
 }

@@ -19214,5 +19214,41 @@
       "settings": "Jūs turpināt nesaglabātās izmaiņas. Tās tika saglabātas tikai šajā pārlūkā."
     },
     "discard": "Sākt no jauna"
+  },
+  "guestHistory": {
+    "title": "Mani rēķini šajā pārlūkā",
+    "description": "Bez reģistrācijas lejupielādētie rēķini: lejupielādē PDF vēlreiz, izmanto kā veidni vai dzēs.",
+    "lead": "Rēķini, ko lejupielādēji bez konta. Tos atceras tikai šis pārlūks, un pēc 90 dienām tas tos izdzēš. Citā ierīcē vai pārlūkā tu tos neredzēsi.",
+    "loading": "Ielādē…",
+    "empty": "Šeit vēl nav rēķinu. Tiklīdz bez konta lejupielādēsi rēķina PDF, tas parādīsies šeit.",
+    "emptyCta": "Izveidot rēķinu",
+    "newInvoice": "Jauns rēķins",
+    "download": "Lejupielādēt PDF",
+    "template": "Izmantot kā veidni",
+    "delete": "Dzēst",
+    "deleteOne": "Dzēst rēķinu {number}",
+    "deleteAll": "Dzēst visus",
+    "noCustomer": "Bez pircēja",
+    "documentTypes": {
+      "proforma": "Avansa rēķins",
+      "credit_note": "Kredītrēķins"
+    },
+    "accountText": "Pēc reģistrācijas mēs pārņemsim šos rēķinus: numerācija turpināsies, un pircēji tiks saglabāti kā kontakti. Pēc tam rēķinus sūtīsi pa e-pastu tieši no lietotnes.",
+    "accountCta": "Saglabāt kontā un sūtīt pa e-pastu",
+    "back": "Atpakaļ",
+    "confirmOne": {
+      "title": "Dzēst rēķinu {number}?",
+      "body": "Tas pazudīs tikai no šī pārlūka. Jau lejupielādētais PDF paliks."
+    },
+    "confirmAll": {
+      "title": "Dzēst visus rēķinus?",
+      "body": "Tie pazudīs no šī pārlūka, un to nevar atsaukt. Lejupielādētie PDF paliks, bet kontā tie vairs netiks pārņemti."
+    },
+    "confirmTemplate": {
+      "title": "Aizstāt nepabeigto rēķinu?",
+      "body": "Veidlapā ir nepabeigts rēķins. Veidne to aizstās.",
+      "confirm": "Aizstāt"
+    },
+    "link": "Mani rēķini šajā pārlūkā"
   }
 }

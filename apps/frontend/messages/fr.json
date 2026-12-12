@@ -18364,5 +18364,41 @@
       "settings": "Vous reprenez vos modifications non enregistrées. Elles ont été gardées uniquement dans ce navigateur."
     },
     "discard": "Recommencer"
+  },
+  "guestHistory": {
+    "title": "Mes factures dans ce navigateur",
+    "description": "Les factures téléchargées sans inscription : retéléchargez le PDF, utilisez-en une comme modèle ou supprimez-la.",
+    "lead": "Les factures que vous avez téléchargées sans compte. Seul ce navigateur les garde en mémoire, et il les supprime au bout de 90 jours. Vous ne les verrez pas sur un autre appareil ni dans un autre navigateur.",
+    "loading": "Chargement…",
+    "empty": "Aucune facture pour l'instant. Dès que vous téléchargez le PDF d'une facture sans compte, il apparaît ici.",
+    "emptyCta": "Créer une facture",
+    "newInvoice": "Nouvelle facture",
+    "download": "Télécharger le PDF",
+    "template": "Utiliser comme modèle",
+    "delete": "Supprimer",
+    "deleteOne": "Supprimer la facture {number}",
+    "deleteAll": "Tout supprimer",
+    "noCustomer": "Sans client",
+    "documentTypes": {
+      "proforma": "Facture d'acompte",
+      "credit_note": "Avoir"
+    },
+    "accountText": "Après l'inscription, nous reprenons ces factures : la numérotation continue et vos clients sont enregistrés comme contacts. Vous envoyez ensuite les factures par e-mail directement depuis l'application.",
+    "accountCta": "Enregistrer dans un compte et envoyer par e-mail",
+    "back": "Retour",
+    "confirmOne": {
+      "title": "Supprimer la facture {number} ?",
+      "body": "Elle disparaît seulement de ce navigateur. Le PDF déjà téléchargé reste."
+    },
+    "confirmAll": {
+      "title": "Supprimer toutes les factures ?",
+      "body": "Elles disparaissent de ce navigateur, sans retour possible. Les PDF téléchargés restent, mais ne seront plus repris dans un compte."
+    },
+    "confirmTemplate": {
+      "title": "Remplacer la facture en cours ?",
+      "body": "Le formulaire contient une facture non terminée. Le modèle va la remplacer.",
+      "confirm": "Remplacer"
+    },
+    "link": "Mes factures dans ce navigateur"
   }
 }

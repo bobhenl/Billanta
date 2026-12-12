@@ -18339,5 +18339,41 @@
       "settings": "Continúa con los cambios sin guardar. Se guardaron solo en este navegador."
     },
     "discard": "Empezar de nuevo"
+  },
+  "guestHistory": {
+    "title": "Mis facturas en este navegador",
+    "description": "Facturas descargadas sin registrarte: vuelve a descargar el PDF, úsala como plantilla o bórrala.",
+    "lead": "Las facturas que descargaste sin cuenta. Solo este navegador las recuerda y las borra a los 90 días. No las verás en otro dispositivo ni en otro navegador.",
+    "loading": "Cargando…",
+    "empty": "Aún no hay facturas. En cuanto descargues el PDF de una factura sin cuenta, aparecerá aquí.",
+    "emptyCta": "Crear una factura",
+    "newInvoice": "Nueva factura",
+    "download": "Descargar PDF",
+    "template": "Usar como plantilla",
+    "delete": "Borrar",
+    "deleteOne": "Borrar la factura {number}",
+    "deleteAll": "Borrar todas",
+    "noCustomer": "Sin cliente",
+    "documentTypes": {
+      "proforma": "Factura proforma",
+      "credit_note": "Factura rectificativa"
+    },
+    "accountText": "Al registrarte, nos quedamos con estas facturas: la numeración sigue y tus clientes se guardan como contactos. Después envías las facturas por correo directamente desde la aplicación.",
+    "accountCta": "Guardar en una cuenta y enviar por correo",
+    "back": "Volver",
+    "confirmOne": {
+      "title": "¿Borrar la factura {number}?",
+      "body": "Solo desaparece de este navegador. El PDF que ya descargaste se queda."
+    },
+    "confirmAll": {
+      "title": "¿Borrar todas las facturas?",
+      "body": "Desaparecen de este navegador y no se puede deshacer. Los PDF descargados se quedan, pero ya no pasarán a una cuenta."
+    },
+    "confirmTemplate": {
+      "title": "¿Reemplazar la factura a medias?",
+      "body": "En el formulario tienes una factura sin terminar. La plantilla la reemplazará.",
+      "confirm": "Reemplazar"
+    },
+    "link": "Mis facturas en este navegador"
   }
 }

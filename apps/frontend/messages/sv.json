@@ -19132,5 +19132,41 @@
       "settings": "Du fortsätter med osparade ändringar. De sparades bara i den här webbläsaren."
     },
     "discard": "Börja om"
+  },
+  "guestHistory": {
+    "title": "Mina fakturor i den här webbläsaren",
+    "description": "Fakturor du laddat ner utan konto: ladda ner pdf:en igen, använd en som mall eller ta bort den.",
+    "lead": "Fakturor du laddat ner utan konto. Bara den här webbläsaren kommer ihåg dem, och den tar bort dem efter 90 dagar. På en annan enhet eller i en annan webbläsare syns de inte.",
+    "loading": "Laddar…",
+    "empty": "Inga fakturor än. När du laddar ner en faktura-pdf utan konto dyker den upp här.",
+    "emptyCta": "Skapa en faktura",
+    "newInvoice": "Ny faktura",
+    "download": "Ladda ner pdf",
+    "template": "Använd som mall",
+    "delete": "Ta bort",
+    "deleteOne": "Ta bort faktura {number}",
+    "deleteAll": "Ta bort alla",
+    "noCustomer": "Ingen kund",
+    "documentTypes": {
+      "proforma": "Förskottsfaktura",
+      "credit_note": "Kreditfaktura"
+    },
+    "accountText": "När du registrerar dig tar vi över de här fakturorna: numreringen fortsätter och kunderna sparas som kontakter. Sedan mejlar du fakturor direkt från appen.",
+    "accountCta": "Spara i ett konto och skicka via e-post",
+    "back": "Tillbaka",
+    "confirmOne": {
+      "title": "Ta bort faktura {number}?",
+      "body": "Den försvinner bara från den här webbläsaren. En redan nedladdad pdf finns kvar."
+    },
+    "confirmAll": {
+      "title": "Ta bort alla fakturor?",
+      "body": "De försvinner från den här webbläsaren och det går inte att ångra. Nedladdade pdf:er finns kvar men följer inte med till ett konto."
+    },
+    "confirmTemplate": {
+      "title": "Ersätta den påbörjade fakturan?",
+      "body": "Formuläret har en påbörjad faktura. Mallen ersätter den.",
+      "confirm": "Ersätt"
+    },
+    "link": "Mina fakturor i den här webbläsaren"
   }
 }

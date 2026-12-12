@@ -19214,5 +19214,41 @@
       "settings": "Jätkate salvestamata muudatustega. Need salvestati ainult selles brauseris."
     },
     "discard": "Alusta uuesti"
+  },
+  "guestHistory": {
+    "title": "Minu arved selles brauseris",
+    "description": "Ilma kontota alla laaditud arved: laadi PDF uuesti alla, kasuta mallina või kustuta.",
+    "lead": "Arved, mille laadisid alla ilma kontota. Neid mäletab ainult see brauser ja kustutab need 90 päeva pärast. Teises seadmes või brauseris sa neid ei näe.",
+    "loading": "Laadimine…",
+    "empty": "Siin pole veel arveid. Kui laadid ilma kontota arve PDF-i alla, ilmub see siia.",
+    "emptyCta": "Koosta arve",
+    "newInvoice": "Uus arve",
+    "download": "Laadi PDF alla",
+    "template": "Kasuta mallina",
+    "delete": "Kustuta",
+    "deleteOne": "Kustuta arve {number}",
+    "deleteAll": "Kustuta kõik",
+    "noCustomer": "Ostjata",
+    "documentTypes": {
+      "proforma": "Ettemaksuarve",
+      "credit_note": "Kreeditarve"
+    },
+    "accountText": "Pärast registreerumist võtame need arved üle: numeratsioon jätkub ja ostjad salvestatakse kontaktidena. Seejärel saadad arved e-postiga otse rakendusest.",
+    "accountCta": "Salvesta kontole ja saada e-postiga",
+    "back": "Tagasi",
+    "confirmOne": {
+      "title": "Kas kustutada arve {number}?",
+      "body": "See kaob ainult sellest brauserist. Juba alla laaditud PDF jääb alles."
+    },
+    "confirmAll": {
+      "title": "Kas kustutada kõik arved?",
+      "body": "Need kaovad sellest brauserist ja seda ei saa tagasi võtta. Alla laaditud PDF-id jäävad alles, kuid kontole neid enam üle ei viida."
+    },
+    "confirmTemplate": {
+      "title": "Kas asendada pooleli arve?",
+      "body": "Vormis on pooleli arve. Mall asendab selle.",
+      "confirm": "Asenda"
+    },
+    "link": "Minu arved selles brauseris"
   }
 }

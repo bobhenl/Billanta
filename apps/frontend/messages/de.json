@@ -18654,5 +18654,41 @@
       "settings": "Sie setzen Ihre ungespeicherten Änderungen fort. Sie wurden nur in diesem Browser gespeichert."
     },
     "discard": "Neu beginnen"
+  },
+  "guestHistory": {
+    "title": "Meine Rechnungen in diesem Browser",
+    "description": "Rechnungen, die Sie ohne Registrierung heruntergeladen haben: PDF erneut herunterladen, als Vorlage nutzen oder löschen.",
+    "lead": "Rechnungen, die Sie ohne Konto heruntergeladen haben. Nur dieser Browser merkt sie sich und löscht sie nach 90 Tagen. Auf einem anderen Gerät oder in einem anderen Browser sehen Sie sie nicht.",
+    "loading": "Wird geladen…",
+    "empty": "Noch keine Rechnungen. Sobald Sie ohne Konto ein Rechnungs-PDF herunterladen, erscheint es hier.",
+    "emptyCta": "Rechnung erstellen",
+    "newInvoice": "Neue Rechnung",
+    "download": "PDF herunterladen",
+    "template": "Als Vorlage nutzen",
+    "delete": "Löschen",
+    "deleteOne": "Rechnung {number} löschen",
+    "deleteAll": "Alle löschen",
+    "noCustomer": "Ohne Kunde",
+    "documentTypes": {
+      "proforma": "Vorauszahlungsrechnung",
+      "credit_note": "Gutschrift"
+    },
+    "accountText": "Nach der Registrierung übernehmen wir diese Rechnungen: Die Nummerierung läuft weiter und Ihre Kunden werden als Kontakte gespeichert. Danach schicken Sie Rechnungen direkt aus der App per E-Mail.",
+    "accountCta": "Im Konto speichern und per E-Mail senden",
+    "back": "Zurück",
+    "confirmOne": {
+      "title": "Rechnung {number} löschen?",
+      "body": "Sie verschwindet nur aus diesem Browser. Ein bereits heruntergeladenes PDF bleibt."
+    },
+    "confirmAll": {
+      "title": "Alle Rechnungen löschen?",
+      "body": "Sie verschwinden aus diesem Browser, das lässt sich nicht rückgängig machen. Heruntergeladene PDFs bleiben, werden aber nicht mehr in ein Konto übernommen."
+    },
+    "confirmTemplate": {
+      "title": "Angefangene Rechnung ersetzen?",
+      "body": "Im Formular ist eine angefangene Rechnung. Die Vorlage ersetzt sie.",
+      "confirm": "Ersetzen"
+    },
+    "link": "Meine Rechnungen in diesem Browser"
   }
 }

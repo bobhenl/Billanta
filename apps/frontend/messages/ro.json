@@ -18339,5 +18339,41 @@
       "settings": "Continuați modificările nesalvate. Au fost salvate doar în acest browser."
     },
     "discard": "Începeți din nou"
+  },
+  "guestHistory": {
+    "title": "Facturile mele din acest browser",
+    "description": "Facturi descărcate fără înregistrare: descarcă din nou PDF-ul, folosește-o ca șablon sau șterge-o.",
+    "lead": "Facturile pe care le-ai descărcat fără cont. Doar acest browser le ține minte și le șterge singur după 90 de zile. Pe alt dispozitiv sau în alt browser nu le vei vedea.",
+    "loading": "Se încarcă…",
+    "empty": "Încă nu există facturi aici. După ce descarci PDF-ul unei facturi fără cont, apare aici.",
+    "emptyCta": "Creează o factură",
+    "newInvoice": "Factură nouă",
+    "download": "Descarcă PDF",
+    "template": "Folosește ca șablon",
+    "delete": "Șterge",
+    "deleteOne": "Șterge factura {number}",
+    "deleteAll": "Șterge toate",
+    "noCustomer": "Fără client",
+    "documentTypes": {
+      "proforma": "Factură proformă",
+      "credit_note": "Factură de stornare"
+    },
+    "accountText": "După înregistrare preluăm aceste facturi: numerotarea continuă, iar clienții se salvează ca contacte. Apoi trimiți facturile pe e-mail direct din aplicație.",
+    "accountCta": "Salvează în cont și trimite pe e-mail",
+    "back": "Înapoi",
+    "confirmOne": {
+      "title": "Ștergi factura {number}?",
+      "body": "Dispare doar din acest browser. PDF-ul deja descărcat rămâne."
+    },
+    "confirmAll": {
+      "title": "Ștergi toate facturile?",
+      "body": "Dispar din acest browser și nu se poate anula. PDF-urile descărcate rămân, dar nu mai sunt preluate într-un cont."
+    },
+    "confirmTemplate": {
+      "title": "Înlocuiești factura neterminată?",
+      "body": "În formular ai o factură neterminată. Șablonul o va înlocui.",
+      "confirm": "Înlocuiește"
+    },
+    "link": "Facturile mele din acest browser"
   }
 }

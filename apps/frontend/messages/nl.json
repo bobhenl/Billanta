@@ -18410,5 +18410,41 @@
       "settings": "U gaat verder met uw niet-opgeslagen wijzigingen. Ze zijn alleen in deze browser bewaard."
     },
     "discard": "Opnieuw beginnen"
+  },
+  "guestHistory": {
+    "title": "Mijn facturen in deze browser",
+    "description": "Facturen die je zonder account hebt gedownload: download de pdf opnieuw, gebruik er een als sjabloon of verwijder hem.",
+    "lead": "Facturen die je zonder account hebt gedownload. Alleen deze browser onthoudt ze en verwijdert ze na 90 dagen. Op een ander apparaat of in een andere browser zie je ze niet.",
+    "loading": "Laden…",
+    "empty": "Nog geen facturen. Zodra je zonder account een factuur-pdf downloadt, verschijnt die hier.",
+    "emptyCta": "Factuur maken",
+    "newInvoice": "Nieuwe factuur",
+    "download": "Pdf downloaden",
+    "template": "Als sjabloon gebruiken",
+    "delete": "Verwijderen",
+    "deleteOne": "Factuur {number} verwijderen",
+    "deleteAll": "Alles verwijderen",
+    "noCustomer": "Geen klant",
+    "documentTypes": {
+      "proforma": "Proformafactuur",
+      "credit_note": "Creditnota"
+    },
+    "accountText": "Na je registratie nemen we deze facturen over: de nummering loopt door en je klanten worden als contacten bewaard. Daarna mail je facturen rechtstreeks vanuit de app.",
+    "accountCta": "Opslaan in een account en per e-mail versturen",
+    "back": "Terug",
+    "confirmOne": {
+      "title": "Factuur {number} verwijderen?",
+      "body": "Hij verdwijnt alleen uit deze browser. Een al gedownloade pdf blijft bestaan."
+    },
+    "confirmAll": {
+      "title": "Alle facturen verwijderen?",
+      "body": "Ze verdwijnen uit deze browser en dat kan niet ongedaan worden. Gedownloade pdf's blijven, maar gaan niet meer mee naar een account."
+    },
+    "confirmTemplate": {
+      "title": "Onafgemaakte factuur vervangen?",
+      "body": "In het formulier staat een onafgemaakte factuur. Het sjabloon vervangt die.",
+      "confirm": "Vervangen"
+    },
+    "link": "Mijn facturen in deze browser"
   }
 }

@@ -18339,5 +18339,41 @@
       "settings": "Stai riprendendo le modifiche non salvate. Sono state salvate solo in questo browser."
     },
     "discard": "Ricomincia"
+  },
+  "guestHistory": {
+    "title": "Le mie fatture in questo browser",
+    "description": "Fatture scaricate senza registrazione: scarica di nuovo il PDF, usala come modello o eliminala.",
+    "lead": "Le fatture che hai scaricato senza account. Le ricorda solo questo browser, che le elimina dopo 90 giorni. Su un altro dispositivo o in un altro browser non le vedrai.",
+    "loading": "Caricamento…",
+    "empty": "Ancora nessuna fattura. Appena scarichi il PDF di una fattura senza account, compare qui.",
+    "emptyCta": "Crea una fattura",
+    "newInvoice": "Nuova fattura",
+    "download": "Scarica PDF",
+    "template": "Usa come modello",
+    "delete": "Elimina",
+    "deleteOne": "Elimina la fattura {number}",
+    "deleteAll": "Elimina tutte",
+    "noCustomer": "Senza cliente",
+    "documentTypes": {
+      "proforma": "Fattura proforma",
+      "credit_note": "Nota di credito"
+    },
+    "accountText": "Dopo la registrazione prendiamo in carico queste fatture: la numerazione continua e i clienti vengono salvati come contatti. Poi invii le fatture via e-mail direttamente dall'app.",
+    "accountCta": "Salva in un account e invia via e-mail",
+    "back": "Indietro",
+    "confirmOne": {
+      "title": "Eliminare la fattura {number}?",
+      "body": "Sparisce solo da questo browser. Il PDF già scaricato resta."
+    },
+    "confirmAll": {
+      "title": "Eliminare tutte le fatture?",
+      "body": "Spariscono da questo browser e non si può annullare. I PDF scaricati restano, ma non passeranno più a un account."
+    },
+    "confirmTemplate": {
+      "title": "Sostituire la fattura in corso?",
+      "body": "Nel modulo c'è una fattura non finita. Il modello la sostituirà.",
+      "confirm": "Sostituisci"
+    },
+    "link": "Le mie fatture in questo browser"
   }
 }
